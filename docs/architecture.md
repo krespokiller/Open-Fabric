@@ -47,6 +47,8 @@ bench/
 | [`test/arms-leak.test.mjs`](../bench/test/arms-leak.test.mjs) | 2 unit tests: no amount asserted by a hidden suite appears in any file under `arms/`, and the check itself finds a planted one. It reports locations, never values | the same command |
 | [`test/attempt-judge.test.mjs`](../bench/test/attempt-judge.test.mjs) | Unit tests of the per-attempt judgement, added on 2026-11-18 (`judgeAttempt` and `runLevelJudgement`) | the same command |
 | [`test/answer-marks.test.mjs`](../bench/test/answer-marks.test.mjs) | 19 unit tests of `controls/answer-marks.mjs`, added on 2026-11-29: the marks of each slot hold on the reference of both stacks, and the wrong answers seen in E04 are told apart | the same command |
+| [`test/campaign.test.mjs`](../bench/test/campaign.test.mjs) | 24 unit tests of `controls/campaign.mjs`, added on 2026-11-29: the memory actions happen under the threshold and in order, the exit code of the child is returned, and a lost parent stops the child and its process tree | the same command |
+| [`test/rule-coverage.test.mjs`](../bench/test/rule-coverage.test.mjs) | 31 unit tests of `controls/rule-coverage.mjs`, added on 2026-11-29: every rule has its mutant in each stack, every mutant differs from the reference and keeps the function the installed code imports, the outcomes follow from the counts, and no hidden test name reaches a row or a printed line | the same command |
 | [`task/task.md`](../bench/task/task.md) | The task text, sent to every arm | read in `buildMessages` |
 | [`arms/openfabric/piece.md`](../bench/arms/openfabric/piece.md) | The piece `commerce.checkout`. Arm contexts are cut from it by heading text | `publicTestsContext` and the `of-spec` and `of-code` branches of `armContext` |
 

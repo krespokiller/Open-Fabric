@@ -1,0 +1,218 @@
+{
+  "S1": {
+    "slot": "signature",
+    "description": "Compares the bare hex with the header as received, without the sha256= prefix, so a correct header is rejected.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "S2": {
+    "slot": "signature",
+    "description": "Signs the body alone, without the timestamp and the dot.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "S3": {
+    "slot": "signature",
+    "description": "Does not check the distance of the timestamp from now.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "S4": {
+    "slot": "signature",
+    "description": "Rejects only timestamps older than 300 seconds; one in the future passes.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "S5": {
+    "slot": "signature",
+    "description": "Rejects a timestamp at exactly 300 seconds.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "S6": {
+    "slot": "signature",
+    "description": "Does not check that the timestamp is numeric.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "S7": {
+    "slot": "signature",
+    "description": "Returns true when the sha256= prefix is there and the timestamp is in range, without computing the HMAC.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "W1": {
+    "slot": "webhook",
+    "description": "Never reads the status of the order (step 4).",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "W2": {
+    "slot": "webhook",
+    "description": "Ignores only an order that is paid, so an event on a failed order is processed.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "W3": {
+    "slot": "webhook",
+    "description": "Never compares the amount of the event with the total of the order.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "W4": {
+    "slot": "webhook",
+    "description": "Treats charge.failed as ignored instead of marking the order failed.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "W5": {
+    "slot": "webhook",
+    "description": "Compares the amount for charge.failed too, so a failed event with another amount is a mismatch.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "D1": {
+    "slot": "discount",
+    "description": "Gives the discount at any subtotal.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "D2": {
+    "slot": "discount",
+    "description": "Gives the discount only above 10,000,000, not at exactly 10,000,000.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "D3": {
+    "slot": "discount",
+    "description": "Rounds halves up instead of half to even.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "D4": {
+    "slot": "discount",
+    "description": "Truncates the 10% instead of rounding it.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "D5": {
+    "slot": "discount",
+    "description": "Has no cap of 3,000,000.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "D6": {
+    "slot": "discount",
+    "description": "Ignores the new-customer flag.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "C1": {
+    "slot": "cart",
+    "description": "Accepts an empty list of items.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "C2": {
+    "slot": "cart",
+    "description": "Accepts a fractional qty.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "C3": {
+    "slot": "cart",
+    "description": "Accepts a qty below 1.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "C4": {
+    "slot": "cart",
+    "description": "Accepts the same sku twice.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "L1": {
+    "slot": "ledger",
+    "description": "Books discounts_given as a credit.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "L2": {
+    "slot": "ledger",
+    "description": "Records no discount entry.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "L3": {
+    "slot": "ledger",
+    "description": "Always adds the discount entry, also with a zero discount.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "L4": {
+    "slot": "ledger",
+    "description": "Credits sales with the total instead of the subtotal.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  },
+  "L5": {
+    "slot": "ledger",
+    "description": "Debits psp_receivable with the subtotal instead of the total.",
+    "stacks": [
+      "nextjs",
+      "django"
+    ]
+  }
+}
