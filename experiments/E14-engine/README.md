@@ -1,23 +1,23 @@
 # E14: The engine
 
-**Proposed, not run.** E14 will test T25: does the gauge in view raise the correct runs, and does the loop repair wrong answers, when only the model changes? It is the design of [E04](../E04-slot-gauge/README.md) on the frozen instrument of E04, with one change: a newer local model, Qwen3.5 9B in 4 bits, in place of Qwen2.5-Coder 7B. It is 100 runs in one look. The owner approved running T25 on a newer model on 2026-11-29. **The owner has not confirmed any criterion, the model file or the settings.** Everything under "proposed" below is a proposal of the assistant of 2026-11-29, and the record cannot be tagged until the owner confirms it (section 7). A model that fits the machine has not been shown yet: that is the load check of section 3.
+**Proposed, not run.** E14 will test T25: does the gauge in view raise the correct runs, and does the loop repair wrong answers, when only the model changes? It is the design of [E04](../E04-slot-gauge/README.md) on the frozen instrument of E04, with one change: a newer local model, Qwen3.5 9B in 4 bits, in place of Qwen2.5-Coder 7B. It is 100 runs in one look. The owner approved running T25 on a newer model on 2026-11-29. **Preregistered on 2026-11-29 with the tag `prereg/E14`.** The owner confirmed the criteria that day, and the model file and the settings were fixed after the load check and the exploratory campaign (section 2, "Preregistered on 2026-11-29"). The text further down that is labelled "proposed" is kept as it was written before that. A model that fits the machine has not been shown yet: that is the load check of section 3.
 
 | Field | Value |
 | --- | --- |
-| Status | `proposed` |
-| Kind | confirmatory (planned), after an exploratory campaign. Not run |
-| Dates | Proposed on 2026-11-29. Not run |
+| Status | `preregistered` |
+| Kind | confirmatory. The exploratory campaign ran on 2026-11-29 |
+| Dates | Load check, exploratory campaign and preregistration on 2026-11-29. Confirmatory campaign not run yet |
 | Theses | T25, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ6 Model scale |
 | Scope | Next.js and Django; Qwen3.5 9B (4-bit, exact file to be fixed after the load check) on a local GPU; five slots of the checkout task. Every verdict would hold for this scope only |
-| Tag and hash | Tag `prereg/E14`, not made. Harness hash `3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60`, the one that E04 records, as long as the hashed folders do not change before the campaign (section 2) |
-| Data | None yet. After each campaign: `data/exploratory/` and `data/confirmatory/`, copied from the results directories after a scan for local paths and hidden-test names, as in E04 |
+| Tag and hash | Tag `prereg/E14`. Harness hash `3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60`, the one that E04 records |
+| Data | Exploratory campaign: [`data/exploratory/`](data/exploratory/) (`runs.csv` and `attempts.csv`). Confirmatory campaign: none yet |
 
 The owner's words, in Spanish: "Correr T25 con Qwen 3.5 sobre E04 congelado, de noche: 100 repeticiones, unas 4 horas si rinde como el 7B. Es el dato nuevo más barato y le responde al lector. [...] Antes hay que probar que el modelo carga en tu máquina." In English: run T25 with Qwen 3.5 on the frozen E04, overnight, 100 runs, about 4 hours if it performs like the 7B; it is the cheapest new data and it answers the reader; first, prove that the model loads on this machine. A reader of the article suggested a newer model of about the same size.
 
 ## 1. Verdict per thesis
 
-No verdict yet. **Every criterion in this section is a proposal of the assistant of 2026-11-29. The owner has not confirmed any of them.**
+No verdict yet. **The criteria of this section were proposed by the assistant on 2026-11-29 and confirmed by the owner the same day (section 2).**
 
 What the registry says about T25: the claim is "With a more capable model, the gauge in view raises correct runs and the loop repairs wrong answers". The owner's test is "the same experiment, changing only the model", and the thesis falls if "with the large model the same thing happens" (translated from the article of 2026-11-22; see [the note on T25, T27 and T28](../../docs/theses.md#the-three-theses-of-2026-11-22)). The row names two things, and [`docs/method.md`](../../docs/method.md) asks for one primary comparison per thesis. The proposal below takes the first as primary and the second as secondary, without a verdict.
 
@@ -44,6 +44,35 @@ What the registry says about T25: the claim is "With a more capable model, the g
 **Error rates.** The primary comparison uses a one-sided alpha of 0.025, as E04 did. T22 would be read with no verdict here, so no second alpha is spent.
 
 ## 2. Design as preregistered
+
+### Preregistered on 2026-11-29
+
+The tag `prereg/E14` marks the commit that holds this record. A change after the tag means a new experiment number. Where this block and the proposals further down disagree, this block is what is frozen.
+
+| Frozen item | Value |
+| --- | --- |
+| Tag | `prereg/E14` |
+| Harness hash | `3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60`, the one of E04. The exploratory campaign of this record wrote the same hash in its `meta.json` |
+| Model | Qwen3.5 9B, 4-bit: `hf.co/bartowski/Qwen_Qwen3.5-9B-GGUF:Q4_K_M` (9.20B parameters, `MOSTLY_Q4_K_M`, 5.74 GiB), served by Docker Model Runner with llama.cpp |
+| Runner configuration | Context of 32,768 tokens, set with `docker model configure --context-size 32768`. The default of the runner for this model is 262,144, and with it the model does not load on this machine. Nothing else is configured: the reasoning mode of the model is left as the runner starts it, which is on |
+| Harness settings | Temperature 0.2, at most 8,192 output tokens, call budget 6, Docker runtime, a seed per run and attempt. The same as E04 |
+| Arms, slots, stacks, runs | `kit-bare` and `kit-tests`; `discount`, `cart`, `signature`, `webhook`, `ledger`; Next.js and Django; 5 runs per cell, 100 runs |
+| Looks | One, after the 100 runs. A campaign that stops early is resumed with the same command and directory; nothing is analysed before the 100 runs exist |
+| Results directory | `bench/results/E14-engine-confirmatory`, used only for this campaign |
+| Launch command, from `bench/` | `node controls/campaign.mjs --free-gb 2 --poll-seconds 20 --log results/E14-engine-confirmatory.launcher.log -- node src/cli.mjs run --model "hf.co/bartowski/Qwen_Qwen3.5-9B-GGUF:Q4_K_M" --base-url http://localhost:12434/engines/v1 --stacks nextjs,django --arms kit-bare,kit-tests --slots discount,cart,signature,webhook,ledger --runs 5 --budget 6 --out results/E14-engine-confirmatory` |
+| Analysis | The two commands of [the analysis section](#the-analysis-commands), run once on the 100 runs |
+
+**The criteria are confirmed.** On 2026-11-29 the assistant asked the owner, in Spanish, whether he confirmed for T25 the criterion of E04: with tests against without tests on correct runs, 30 points, 5 runs per cell, one look. The owner answered "dale, intentemos no matar todos los tokens de esta semana" (go ahead, and let us try not to spend all the tokens of this week). The assistant records that answer as the owner's confirmation of:
+
+- **The primary comparison of T25:** `kit-tests` against `kit-bare` on correct runs, with the test, strata, alpha and d\* = 30 points of T11 in E04, as section 1 states it.
+- **The plan:** 5 runs per cell in one look, 100 runs.
+- **The loop as a secondary measure,** with an interval and no verdict.
+
+**The reasoning mode was fixed by a rule written before the exploratory data.** The load check showed that this model reasons before it answers, and that the reasoning counts against the output cap. Before the exploratory campaign ended, the assistant proposed this rule and the owner answered "dale": reasoning stays on, as the runner starts the model; it is turned off only if, in more than 2 of the 20 exploratory runs, the model spends its output on reasoning and gives no answer; and if both arms are near the ceiling (`kit-bare` correct in 9 of 10 runs or more), the confirmatory campaign does not run. The exploratory campaign gave 2 answers with no content out of 29, in at most 2 runs, and `kit-bare` correct in 7 of 10. So reasoning is on, and the campaign runs.
+
+**Reasoning is a fourth difference from E04.** The model of E04 does not reason before it answers. E14 changes the generation, the size, the specialization and the reasoning at once, and a difference from E04 is not attributed to any one of them.
+
+**Operation.** The launcher is `bench/controls/campaign.mjs`. In the exploratory campaign it ran with a threshold of 5.5 GB of free memory and acted on 119 of 233 polls: releasing the idle pages of the model server did not raise free memory with this model, which stayed between 2.4 and 2.9 GB. For the confirmatory campaign the threshold is 2 GB, so that the cache of the Docker virtual machine is dropped only when memory is really short. This changes how the machine is watched, not what the model receives or what the judge scores. The audit of runs that end without a build and the rule for runs recorded by an orphaned process are the ones of E04, section 5.
 
 **Not preregistered yet: this is the proposed design.** The design is E04's, item by item, and the only change is the model. The tag `prereg/E14` would mark the commit that holds this record after the owner confirms it. A change after the tag means a new experiment number.
 
@@ -137,6 +166,8 @@ E04's 100 runs took about 3.65 hours of run time in total (mean 2.2 minutes per 
 
 ### The load check
 
+**Result (2026-11-29).** With the default context of the runner, 262,144 tokens, the model did not load: "not enough GPU memory to load the model". With a context of 32,768 it loaded: 7,718 of 8,192 MiB of video memory in use with the model loaded, and free memory of the machine fell from 8.77 GB to 3.99 GB. Generation ran at 46 to 49 tokens per second, against about 50 for the model of E04. The answers carry a separate reasoning text before the content. In the first call, limited to 300 output tokens, the reasoning used all of them and the content was empty.
+
 Proposed steps, to be run by the owner's instruction, with the model call that this record does not run:
 
 1. Pull the exact file and write its name and source.
@@ -147,6 +178,34 @@ Proposed steps, to be run by the owner's instruction, with the model call that t
 If the model does not load with that context, the options are in section 7.
 
 ### The exploratory campaign
+
+**Result (2026-11-29).** 20 runs, 1 per cell, reasoning on, results directory `results/E14-engine-exploratory-think`. The data is in [`data/exploratory/`](data/exploratory/). These runs are never added to the confirmatory data.
+
+| Arm | Correct runs | Passed the visible checks | Ended without a build | Calls | Tokens |
+| --- | --- | --- | --- | --- | --- |
+| `kit-bare` | 7 of 10 | 10 of 10 | 0 | 10 | 43,217 |
+| `kit-tests` | 8 of 10 | 10 of 10 | 0 | 19 | 114,651 |
+
+| Stack and slot | `kit-bare` | `kit-tests` |
+| --- | --- | --- |
+| Django `cart` | correct | correct |
+| Django `discount` | correct | correct |
+| Django `ledger` | correct | correct |
+| Django `signature` | correct | correct, at the sixth call |
+| Django `webhook` | wrong | wrong |
+| Next.js `cart` | correct | correct, at the fourth call |
+| Next.js `discount` | wrong | correct |
+| Next.js `ledger` | correct | correct |
+| Next.js `signature` | wrong | wrong, after two calls |
+| Next.js `webhook` | correct | correct |
+
+- **No floor and no ceiling.** `kit-bare` is at 7 of 10, under the 9 of 10 of the redesign rule. The room for a gain is 3 runs in 10, so the largest difference this design can show is about 30 points, which is d\*.
+- **The loop.** 3 runs used more than one call, all in `kit-tests`, and in 2 of them the judge result changed after the first attempt, from wrong to correct. In E04 it was 0 of 24.
+- **The output cap.** 2 of the 29 answers reached the cap of 8,192 output tokens and had no content.
+- **Speed.** 82 minutes for 20 runs, 245 seconds per run, of which 57 are the model. At that rate the 100 runs take about 7 hours.
+- **Memory.** The lowest free memory seen was 2.38 GB. No run was lost.
+
+For comparison, and with no test: the exploratory campaign of E04, with the 7B, gave 4 of 10 correct in each arm.
 
 Proposed by the assistant on 2026-11-29. It runs in its own results directory and is never added to the confirmatory data.
 
@@ -168,6 +227,11 @@ Not run yet.
 ## 5. Deviations from the preregistration
 
 None. Not run yet.
+
+### Before the campaign (2026-11-29)
+
+- **The reference was validated again.** `validate-gold --stacks nextjs,django` passed 59 of 59 on both stacks on 2026-11-29, after the exploratory campaign and before the tag.
+- **What the assistant saw.** To read the result of that validation the assistant printed the last lines of its output, which list the tests of the second hidden suite as they pass. Six test descriptions of `hidden2` entered the context of the assistant that way. No value and no code of a hidden suite was read. The designs written that day (the parameters of E12 and the mutants of E11) were written before this and by other agents. The descriptions are not copied into any record or prompt, and the assistant does not use them in a design. From now on only the summary lines of a validation are read.
 
 ## 6. Limits
 

@@ -1,6 +1,6 @@
 # Thesis registry
 
-On 2026-11-22, one thesis is supported (T22) and one is refuted (T11), for one 7B model (Qwen2.5-Coder), two stacks (Next.js and Django) and five slots. Of 28 theses, 5 ended undecidable (T1, T2, T3, T12, T13), 2 were superseded, 3 were discarded before running, 1 is supported, 1 is refuted and 16 are proposed. T27 and T28 were registered on 2026-11-29.
+On 2026-11-22, one thesis is supported (T22) and one is refuted (T11), for one 7B model (Qwen2.5-Coder), two stacks (Next.js and Django) and five slots. Of 28 theses, 5 ended undecidable (T1, T2, T3, T12, T13), 2 were superseded, 3 were discarded before running, 1 is supported, 1 is refuted, 1 is preregistered (T25) and 15 are proposed. T27 and T28 were registered on 2026-11-29.
 
 | Status | Theses |
 | --- | --- |
@@ -9,7 +9,8 @@ On 2026-11-22, one thesis is supported (T22) and one is refuted (T11), for one 7
 | `undecidable` | T1, T2, T3, T12, T13 |
 | `superseded` | T4 (by T20), T5 (by T17) |
 | `discarded` | T8, T9, T10 |
-| `proposed` | T6, T7, T14, T15, T16, T17, T18, T19, T20, T21, T23, T24, T25, T26, T27, T28 |
+| `proposed` | T6, T7, T14, T15, T16, T17, T18, T19, T20, T21, T23, T24, T26, T27, T28 |
+| `preregistered` | T25 (E14, 2026-11-29) |
 
 ## How to read this registry
 
@@ -105,7 +106,7 @@ Does the result hold as models get stronger?
 | --- | --- | --- | --- | --- | --- |
 | T6 | It also helps with large models | The same experiment with a cloud model | To be fixed before running it. **Not set** | `proposed` | Not assigned |
 | T10 | The advantage holds with a bigger model | T9 repeated with a 14B model | T9 is also met with the 14B. **Proposed, never fixed** | `discarded` | [E02](../experiments/E02-no-model-controls/README.md) |
-| T25 | With a more capable model, the gauge in view raises correct runs and the loop repairs wrong answers | The design of E04 (same arms, slots, stacks and hidden suites) run with a more capable model. `kit-tests` against `kit-bare` on correct runs, and the share of runs with more than one attempt whose result changes after the first attempt | **Proposed**, not confirmed. Thesis stated by the owner on 2026-11-22. The assistant proposed on 2026-11-29, in E14, the same test and d* = 30 points as T11 on correct runs; the loop is secondary with no verdict. The owner has not confirmed it | `proposed` | [E14](../experiments/E14-engine/README.md) |
+| T25 | With a more capable model, the gauge in view raises correct runs and the loop repairs wrong answers | The design of E04 (same arms, slots, stacks and hidden suites) run with a more capable model. `kit-tests` against `kit-bare` on correct runs, and the share of runs with more than one attempt whose result changes after the first attempt | **Fixed on 2026-11-29 by the tag `prereg/E14`. Proposed by the assistant and confirmed by the owner the same day.** Thesis stated by the owner on 2026-11-22. The assistant proposed on 2026-11-29, in E14, the same test and d* = 30 points as T11 on correct runs; the loop is secondary with no verdict. The owner has not confirmed it | `preregistered` on 2026-11-29 | [E14](../experiments/E14-engine/README.md) |
 
 T25 differs from T6. T6 asks whether the piece helps with a large model. T25 asks whether the two things that failed in E04 with the 7B (the gauge in view raising correct runs, and the loop repairing wrong answers) change with a newer one. T25 is the first of [the three theses of 2026-11-22](#the-three-theses-of-2026-11-22). The owner approved the experiment on 2026-11-29: the design of E04 with only the model changed, candidate Qwen3.5 9B in 4 bits on a local GPU, 100 runs. It runs after a load check and an exploratory campaign of 20 runs, and the tag `prereg/E14` comes only after the owner confirms the criteria. It runs on the frozen instrument of E04, so it must run before any new arm lands.
 
@@ -143,7 +144,7 @@ A criterion that the owner has not confirmed stays `proposed` and cannot be prer
 | T15 (revised), T20, T21 | Proposed. The owner has not confirmed them | The assistant | 2026-11-17 |
 | T22 | Proposed after the E04 exploratory campaign. Confirmed by the owner on 2026-11-21 and preregistered with the tag `prereg/E04` on 2026-11-21 | The assistant | 2026-11-18 |
 | T23, T24 | Never set. The theses were proposed by the assistant after the owner's request of the same day. The owner has not confirmed them | The assistant | 2026-11-21 |
-| T25 | Proposed, not confirmed. The thesis was stated by the owner on 2026-11-22, after the E04 verdicts. The owner has not set a criterion. The assistant proposed one in [E14](../experiments/E14-engine/README.md) on 2026-11-29: the comparison and d* of T11 | The owner stated the thesis. The assistant proposed the criterion | 2026-11-22, criterion proposed 2026-11-29 |
+| T25 | Fixed by the tag `prereg/E14` on 2026-11-29. The thesis was stated by the owner on 2026-11-22. The assistant proposed the criterion in [E14](../experiments/E14-engine/README.md) on 2026-11-29, the comparison and d* of T11, and the owner confirmed it the same day | The owner stated the thesis. The assistant proposed the criterion | 2026-11-22, criterion confirmed 2026-11-29 |
 | T26 | Never set. The thesis was proposed by the assistant on 2026-11-22, at the owner's request of that day. The owner has not confirmed it | The assistant | 2026-11-22 |
 | T27, T28 | Never set. The owner stated both theses in the article of 2026-11-22, each with what would refute it in words and no number. The primary comparisons in the tables are the assistant's translation of the owner's test into arms, written on 2026-11-29 and not confirmed. For T27 the translation was rewritten on 2026-11-29 after the owner approved the freedom ladder: `kit-params` against `kit-bare` | Nobody. The owner stated the theses | 2026-11-22, registered 2026-11-29 |
 

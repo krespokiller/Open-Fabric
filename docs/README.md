@@ -56,7 +56,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E11 gauge coverage and replay](../experiments/E11-gauge-replay/README.md) | Not run | T26 (stage 2) | Proposed, two stages with no model. Stage 1: which gauge catches each missing rule. Stage 2: replay of the E04 wrong answers against an independent gauge. Stage 1 added on 2026-11-29 |
 | [E12 the freedom ladder](../experiments/E12-piece-knowledge/README.md) | Not run | T27 | Proposed, designed on 2026-11-29. Four arms, from the whole file of one function to only the values of its parameters, 200 runs on the 7B |
 | [E13 the full line](../experiments/E13-full-line/README.md) | Not run | T28 | Proposed, an outline. Parked on 2026-11-29 |
-| [E14 the engine](../experiments/E14-engine/README.md) | Not run | T25 | Proposed on 2026-11-29. The design of E04 with only the model changed, Qwen3.5 9B in 4 bits, 100 runs. Criteria not confirmed |
+| [E14 the engine](../experiments/E14-engine/README.md) | Exploratory on 2026-11-29 | T25 | Preregistered on 2026-11-29 (`prereg/E14`). The design of E04 with only the model changed, Qwen3.5 9B in 4 bits, 100 runs. The exploratory campaign gave 7 of 10 and 8 of 10 correct runs. Confirmatory campaign not run yet |
 
 E05 to E10 and E13 are parked since 2026-11-29, by the owner's decision, until E12, E14 and E11 report. The order of work is in [`roadmap.md`](roadmap.md#now).
 
