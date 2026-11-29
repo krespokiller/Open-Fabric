@@ -295,6 +295,32 @@ In 14 of the 20 cells the 5 runs agree on correct or wrong. The 6 mixed cells: `
 | T22 expected between 20 and 30 points, most of it from `signature`, and possibly `undecidable` | 20.0 points, all of it from `signature`. `supported`, not `undecidable` |
 | The loop expected to repair few runs or none | None in 24 runs |
 
+### Read after the verdicts (recorded on 2026-11-29)
+
+**These are readings, not results.** They were made on 2026-11-22, after the verdicts, by reading what the model wrote. No criterion was written for them before the run, so they cannot support or refute anything. They are the source of the theses stated after E04 (T25, T27 and T28 in [`docs/theses.md`](../../docs/theses.md)), and they are recorded here so that those theses point at data that the repository holds.
+
+The counts were made again on 2026-11-29 from `runs.csv`, `attempts.csv` and the transcripts of the results directory. The transcripts stay outside git, so a reader of the repository can check the first three rows only against the two CSV files.
+
+| Reading | Count | Source |
+| --- | --- | --- |
+| Correct runs with one slot to write | 40 of 100 (19 in `kit-tests`, 21 in `kit-bare`) | `runs.csv` |
+| Correct runs among the runs that the gauge approved | `kit-tests`: 19 of 32, 59.4%. `kit-bare`: 21 of 44, 47.7% | `runs.csv` |
+| Runs that the build stopped before any check | 13 of 100, all on Next.js (section 5) | `runs.csv` |
+| Runs that tried again, and what the retries changed | 24 runs tried again, with 120 further attempts between them. No run went from wrong to correct or from correct to wrong | `attempts.csv` |
+| The `sha256=` prefix of the signature header | The prompt of all 20 `signature` runs holds the rule with the prefix. The text `sha256=` appears in 0 of the 70 answers of those runs | Transcripts |
+| The rounding of the discount | The final answer uses the plain rounding of the language in 19 of the 20 `discount` runs: `round()` in 9 of 10 on Django and `Math.round()` in 10 of 10 on Next.js. None names half-to-even rounding. Correct runs: 9 of 10 on Django and 0 of 10 on Next.js | Transcripts and `runs.csv` |
+| The size of what the model reads | The first prompt of a `signature` run of `kit-bare` on Django is about 12,100 characters: about 900 of system message and about 11,200 of user message. `bench/task/task.md` is 6,010 of them. The rest is the file list, the project files and the slot | Transcripts and `bench/task/task.md` |
+
+What each reading suggests, as a hypothesis:
+
+- **The rule was in the prompt and the model did not use it.** The signature rule is written about 4,500 characters into the user message. The slot file, at the end of the prompt, only points to it ("Rule: task, endpoint ..., the headers and processing step 1").
+- **The discount came out right on Django without the rule being followed.** Python's `round()` rounds half to even and JavaScript's `Math.round()` does not. The same choice by the model gives a correct run in one stack and a wrong run in the other.
+- **Five stations in a row would rarely all come out right.** If each of five stations passed at the 59.4% of the row above, all five would be correct in 0.594^5, about 7 of 100 times. That figure assumes every station behaves like the average. With the rates of this campaign per slot it is zero, because `signature` and `webhook` were never correct (0 of 20 each).
+
+Two phrases of the article of 2026-11-22 are shorter than the counts above. "24 retries" are 24 runs that tried again, with 120 further attempts. "A task of 12 thousand characters" is the whole prompt; the task text is about half of it.
+
+**An informal probe, which is not evidence.** On 2026-11-22 the assistant ran 30 model calls without the owner asking for them: the rules of the function were placed next to the gap in 15 calls and left out in 15. No judge ran. The session notes say the model used the rule in 14 of 15 answers with it and in 1 of 15 without it. The raw answers were not kept in the repository, so these two numbers could not be checked on 2026-11-29. The probe is named here because it shaped T27; it is not counted as a result of any experiment.
+
 ## 5. Deviations from the preregistration
 
 Two stops of the campaign, both by the memory guard of the session that launched it, and five runs set aside and run again because of them. Nothing was analysed before this was written.
