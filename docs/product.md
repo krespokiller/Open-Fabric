@@ -93,7 +93,7 @@ Two approaches follow from it: [P6](#p6-catalog-access-how-the-agent-finds-the-p
 | Id | Approach | Rests on | Gate | Rung today | Needs a paid model |
 | --- | --- | --- | --- | --- | --- |
 | P1 | Gauge kit for existing stacks | T22, T12, T13, T18, T26 | G1 | 1, evidence in | No for rungs 1 and 2 |
-| P2 | Catalog and assembler | T14, T15, T16, T20 | G2, G3, G7 | 0 | Yes for the full E05 |
+| P2 | Catalog and assembler | T14, T15, T16, T20, T27, T28 | G2, G3, G7 | 0 | Yes for the full E05. No for E12 |
 | P3 | Pieces that carry business questions | T17 | G5 | 0 | Not set; decided when E06 is designed |
 | P4 | Blueprints | T19 | G6 | 0 | Not set; decided when E08 is designed |
 | P5 | A stack of its own | T21 | G4 | 0 | Not set; T21 has no experiment |
@@ -122,13 +122,13 @@ Two approaches follow from it: [P6](#p6-catalog-access-how-the-agent-finds-the-p
 | What it is | The tool installs verified pieces deterministically, and the model only fills the gaps. This is the production line of [`vision.md`](vision.md#the-production-line) |
 | Who it is for | A developer who wants the boring and dangerous part to come out verified. Not set beyond that |
 | The promise | The line reaches correct software more often than the workshop, at no higher cost per correct run. Number: not set; fixed before its rung. The criteria in the registry are proposals |
-| Rests on | [T14](theses.md#rq2-assembly), [T15](theses.md#rq2-assembly), [T16](theses.md#rq2-assembly) and [T20](theses.md#rq5-stack), all in [E05](../experiments/E05-line-vs-workshop/README.md) |
+| Rests on | [T14](theses.md#rq2-assembly), [T15](theses.md#rq2-assembly), [T16](theses.md#rq2-assembly) and [T20](theses.md#rq5-stack), all in [E05](../experiments/E05-line-vs-workshop/README.md). Since 2026-11-29 also [T27](theses.md#rq8-reach) in [E12](../experiments/E12-piece-knowledge/README.md), about what a piece of the catalog carries next to its gap, and [T28](theses.md#rq2-assembly) in [E13](../experiments/E13-full-line/README.md), about a line of many stations. The owner stated both theses on 2026-11-22. Placing them under P2 is the assistant's choice and the owner has not confirmed it; neither is in a gate of the decision map yet |
 | Smallest version that can be tested | The `line` arm of E05 against `workshop` and `workshop-gauge`, in the same stack |
 | Its test and number | The E05 comparisons. Not set; fixed before its rung |
 | What stops it | T14 refuted. That is gate G7 |
 | Cost to test | The full E05 needs a model that can sometimes build the whole task. The local 7B cannot: E01 and E03 ended at the floor. It waits for the owner's decision on model and budget. The local variant of E05 reads only T14 and T20 |
 | Depends on | P1 only in that the line uses gauges |
-| State | Stated. E05 is proposed and not designed. Criteria not confirmed |
+| State | Stated. E05 is proposed and not designed. E12 is designed and E13 is an outline, both proposals of 2026-11-29. Criteria not confirmed |
 
 ### P3. Pieces that carry business questions
 

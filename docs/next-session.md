@@ -10,23 +10,26 @@ You are continuing the OpenFabric research project. Work the way the last sessio
 
 1. `CLAUDE.md`, then your memory for this project and the Engram context of project `open-fabric`.
 2. `docs/method.md`, `docs/theses.md`, `docs/product.md`.
-3. `experiments/E04-slot-gauge/README.md`, sections 1, 4, 6 and 7.
+3. `experiments/E04-slot-gauge/README.md`, sections 1, 4, 6 and 7, then `experiments/E12-piece-knowledge/README.md` and `experiments/E13-full-line/README.md`.
 4. `research/2026-11-abstractions/` (every file). If `manufacturing.md` or `other-fields.md` is missing, the previous session was cut off: ask me before redoing the research.
 5. `docs/articles/2026-11-22-primer-experimento.es.md`, the article as it stands.
 
-## Where things stand (2026-11-22)
+## Where things stand (2026-11-29)
 
 - **E04 is reported.** T11 refuted (19 of 50 against 21 of 50), T22 supported (37 of 50 against 27 of 50, all of it from the `signature` slot), T12 and T13 undecidable. One 7B model, two stacks, five slots.
 - **What the recorded answers showed**, read after the experiment, so they are hypotheses:
   - The `sha256=` prefix was written in the task and appears in 0 of 70 `signature` attempts.
   - The discount code is the same plain `round()` in both stacks: correct 9 of 10 in Django, 0 of 10 in Next.js, because Python rounds half to even by default.
   - The task text is about 12,000 characters. The model wrote the whole service correctly 0 of 34 times, and one gap 40 of 100 times.
-- **An informal probe, not evidence** (30 calls, no judge, run without my asking): with the rules of the function placed next to the gap the model used the rule in 14 of 15 answers, against 1 of 15 without.
-- **The article** is a draft in my LinkedIn account. I publish it. The next publication goes with video, after the other theses are tested.
+- **An informal probe, not evidence** (30 calls, no judge, run without my asking): with the rules of the function placed next to the gap the model used the rule in 14 of 15 answers, against 1 of 15 without. Its raw answers were not kept.
+- **These readings are now in the record:** E04, section 4, "Read after the verdicts". The counts were made again on 2026-11-29 and they hold. Two phrases of the article are shorter than the data: "24 retries" are 24 runs that tried again (120 further attempts), and "12 thousand characters" is the whole prompt, of which the task is about half.
+- **The article is published** on LinkedIn. The next publication goes with video, after the other theses are tested.
+- **T27 and T28 are registered** (2026-11-29), criterion not set. E12 is the design for T27: three arms (`kit-bare`, `kit-rule`, `kit-piece`), one call per run, two local models. E13 is an outline for T28. Nothing has run.
+- **A reader suggested Qwen3.5.** Checked in public sources: it has a 4B and a 9B, no 7B, and both run locally. Not checked: whether the 9B loads on my machine and whether it beats Qwen2.5-Coder 7B on code. I said to try it first, before a paid model.
 
 ## The three theses to work on
 
-They are in the article and only the first is in the registry (T25).
+They are in the article and in the registry: T25, T27 and T28.
 
 1. **The engine.** A more capable model changes the result. Costs money; estimate the cost before asking me for a budget.
 2. **The piece carries the knowledge.** Each piece brings its rules next to the gap and the delicate part already solved.
@@ -62,9 +65,12 @@ Popular versions the sources do not support: Whitney as the father of interchang
 
 ## What I want from this session
 
-1. Register theses 2 and 3 in `docs/theses.md` and `docs/product.md`, with the criterion not set.
-2. Design, and do not run, the experiment for thesis 2, using the references. Then outline the one for thesis 3.
-3. Ask me before anything runs.
+1. Ask me the open questions of E12, one at a time: the criterion (30 points with 5 runs per cell, or 20 with 10), three arms or four, the second model, and whether T25 runs first on the frozen instrument of E04.
+2. Then read the wrong answers of E04 slot by slot to confirm the delicate part of each slot. That uses data that exists and calls no model.
+3. Then build the two arms and the controls of E12, if I say so.
+4. Ask me before anything runs. Checking that a model loads is a model call.
+
+Still waiting for me, from before: the amendment to G1, the order between E12 and E11, and whether E13 and E05 are merged.
 
 ## How to work
 

@@ -5,7 +5,7 @@ The instrument for E04 is landed on `main` and was hardened on 2026-11-18: the f
 | Horizon | Work | Theses | Waits for |
 | --- | --- | --- | --- |
 | [Now](#now) | The owner reads the E04 verdicts (2026-11-22) and decides on the amendment to G1 | T11, T12, T13, T22 | The owner's decision on the amendment to G1 |
-| [Next](#next) | E11 (T26), then E09 (T23), then E10 (T24). The order of E09 and E10 follows [`product.md`](product.md#the-order-today). Then E05 local variant (7B), if the owner chooses it, then E07, E06, E08 | T26, then T23 and T24, then T14 and T20 for the E05 local variant, then T18, T17, T19 | Nothing for E11 and E09. T25 waits for the owner's decision on model and budget. E10 needs the E04 attempts, which are recorded |
+| [Next](#next) | E12 (T27) is designed since 2026-11-29 and waits for the owner's answers; its place in this order is the owner's to set. E13 (T28) is an outline and comes after E12. E11 (T26), then E09 (T23), then E10 (T24). The order of E09 and E10 follows [`product.md`](product.md#the-order-today). Then E05 local variant (7B), if the owner chooses it, then E07, E06, E08 | T26, then T23 and T24, then T14 and T20 for the E05 local variant, then T18, T17, T19 | Nothing for E11 and E09. T25 waits for the owner's decision on model and budget. E10 needs the E04 attempts, which are recorded |
 | [Later](#later) | Stronger models, the full E05 (T15 and T16 included), Go as a fifth stack, the frontend gauge | T6, T15, T16, T21, T7 | The owner's decision on model and budget. T14 supported |
 
 This roadmap was proposed by the assistant on 2026-11-17, from the owner's statement of the same day: research first, several theses on several stacks, and decide from the results. The instrument state and the order of the "Now" steps were updated on 2026-11-18. The order of those steps is a proposal of the assistant. The owner's standing instruction of 2026-11-17 is to start testing the theses once the path is clear.
@@ -109,7 +109,17 @@ The confirmatory campaign ran on 2026-11-22: 100 runs, one look. T22 is `support
 
 [E11](../experiments/E11-gauge-replay/README.md) (T26) comes before E09 and E10. The assistant proposed it on 2026-11-22, at the owner's request of that day. It needs no model, it uses data that already exists (the answers of E04), and it answers the question E04 left open about P1: how many wrong answers a gauge lets through.
 
-T25 (a more capable model, stated by the owner on 2026-11-22) has no experiment. It waits for the owner's decision on model and budget, see the [open question](decisions.md#open-questions).
+T25 (a more capable model, stated by the owner on 2026-11-22) has no experiment record. Until 2026-11-29 it waited for the owner's decision on model and budget; see the next section for the local candidate.
+
+### E12 and E13, from the owner's theses of 2026-11-22
+
+The owner stated three theses in the article of 2026-11-22 and asked for the experiment of the second to be designed, and the third outlined, without running anything. Both records were written on 2026-11-29 and are proposals of the assistant.
+
+- [E12](../experiments/E12-piece-knowledge/README.md) (T27): the same five functions with the rule next to the gap, and with the delicate part installed as a helper. Three arms, one call per run, 150 runs for each of two local models, about 4 hours with the model of E04; the speed of the second model is not known. It needs two new arms in the bench, so a new harness hash. It waits for the owner's answers on the arms, the criterion and the second model.
+- [E13](../experiments/E13-full-line/README.md) (T28): the service built station by station with a gauge after each, against the service asked for whole. An outline only. It comes after E12, because with the stations of E04 a line of five would deliver no correct service. It overlaps with E05, and whether the two are merged is open.
+- **T25 can run before the new arms exist.** Its test is the design of E04 with only the model changed, 100 runs. It can use the instrument frozen by the tag `prereg/E04`, so it either runs before E12 changes the harness hash or from a checkout of the tag. The owner decided on 2026-11-29 to try a newer local model first ([decision log](decisions.md#decision-log)); which test that model enters first, E12 or the E04 design, is open.
+
+The order between E12 and E11 is not set. The owner asked for the design of E12 first. E11 needs no model and would qualify the gauge that E13 depends on.
 
 ### E09 and E10, proposed on 2026-11-21
 

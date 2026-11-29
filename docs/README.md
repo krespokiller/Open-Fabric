@@ -54,6 +54,8 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed |
 | [E10 lessons from the gauge](../experiments/E10-lessons-from-the-gauge/README.md) | Not run | T24 | Proposed |
 | [E11 gauge replay](../experiments/E11-gauge-replay/README.md) | Not run | T26 | Proposed |
+| [E12 the piece carries the knowledge](../experiments/E12-piece-knowledge/README.md) | Not run | T27 | Proposed, designed on 2026-11-29 |
+| [E13 the full line](../experiments/E13-full-line/README.md) | Not run | T28 | Proposed, an outline |
 
 ## History
 

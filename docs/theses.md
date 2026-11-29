@@ -1,6 +1,6 @@
 # Thesis registry
 
-On 2026-11-22, one thesis is supported (T22) and one is refuted (T11), for one 7B model (Qwen2.5-Coder), two stacks (Next.js and Django) and five slots. Of 26 theses, 5 ended undecidable (T1, T2, T3, T12, T13), 2 were superseded, 3 were discarded before running, 1 is supported, 1 is refuted and 14 are proposed.
+On 2026-11-22, one thesis is supported (T22) and one is refuted (T11), for one 7B model (Qwen2.5-Coder), two stacks (Next.js and Django) and five slots. Of 28 theses, 5 ended undecidable (T1, T2, T3, T12, T13), 2 were superseded, 3 were discarded before running, 1 is supported, 1 is refuted and 16 are proposed. T27 and T28 were registered on 2026-11-29.
 
 | Status | Theses |
 | --- | --- |
@@ -9,7 +9,7 @@ On 2026-11-22, one thesis is supported (T22) and one is refuted (T11), for one 7
 | `undecidable` | T1, T2, T3, T12, T13 |
 | `superseded` | T4 (by T20), T5 (by T17) |
 | `discarded` | T8, T9, T10 |
-| `proposed` | T6, T7, T14, T15, T16, T17, T18, T19, T20, T21, T23, T24, T25, T26 |
+| `proposed` | T6, T7, T14, T15, T16, T17, T18, T19, T20, T21, T23, T24, T25, T26, T27, T28 |
 
 ## How to read this registry
 
@@ -30,6 +30,8 @@ Terms used in the criteria:
 | `of-kit` | Arm proposed for Round 2 and never built: the tool installs the whole piece with its adapter for the stack, and the model gets the contract of the gaps and the public tests. Planned first for Next.js and Django |
 | `kit-bare`, `kit-tests` | Arms of E04: the tool installs the service and the model fills one slot |
 | `workshop`, `workshop-gauge`, `line` | Arms of E05, all inside the same stack: from scratch, from scratch with the visible gauge, and pieces installed deterministically with the model filling the gaps |
+| `kit-rule`, `kit-piece` | Arms of E12: `kit-bare` with the rule of the slot copied next to the gap, and the same with the delicate part installed as a helper |
+| `whole`, `all-at-once` | Arms sketched for E13: the service asked for whole, and every slot filled in one run with no gauge between them |
 | `full`, `index`, `similarity` | Arms of E09: every piece card in the prompt, one line per piece followed by a fetch of the full card, and the top cards by embedding similarity |
 | Slot | A gap as the bench cuts it: one pure function with one business rule |
 
@@ -62,6 +64,9 @@ Does the line (assembling verified pieces) reach correct software more often tha
 | T14 | The line reaches correct software more often than the workshop | `line` against `workshop` | `line` has at least 20 percentage points more correct runs. **Proposed** | `proposed` | [E05](../experiments/E05-line-vs-workshop/README.md) |
 | T15 | Assembly adds something beyond the gauge | `line` against `workshop-gauge`, in the same stack | `line` has more correct runs, or the same number with a lower cost per correct run. **Proposed**, carried over from the earlier wording, see [the note on T15](#t15-was-revised-on-2026-11-17) | `proposed` | [E05](../experiments/E05-line-vs-workshop/README.md) |
 | T16 | The line does not make the result more expensive | `line` against `workshop`, cost per correct run | `line` spends at most the same as `workshop` per correct run, in tokens and in dollars. **Proposed** | `proposed` | [E05](../experiments/E05-line-vs-workshop/README.md) |
+| T28 | A line of many stations with a gauge between them delivers more correct services than asking for the whole service, and it does not stop when a station fails | The service built station by station, with a gauge after each one, against the service asked for whole | **Not set.** Stated by the owner on 2026-11-22 with what would refute it and one condition, see [the note on T25, T27 and T28](#the-three-theses-of-2026-11-22) | `proposed` | [E13](../experiments/E13-full-line/README.md) |
+
+T28 differs from T14 in what it adds. T14 compares assembling with writing from scratch. T28 claims two more things: a gauge after every station, and a line that sets a failed piece aside and goes on. Whether they stay two theses is open, see [E13](../experiments/E13-full-line/README.md#6-limits).
 
 ## RQ3 Elicitation
 
@@ -100,7 +105,7 @@ Does the result hold as models get stronger?
 | T10 | The advantage holds with a bigger model | T9 repeated with a 14B model | T9 is also met with the 14B. **Proposed, never fixed** | `discarded` | [E02](../experiments/E02-no-model-controls/README.md) |
 | T25 | With a more capable model, the gauge in view raises correct runs and the loop repairs wrong answers | The design of E04 (same arms, slots, stacks and hidden suites) run with a more capable model. `kit-tests` against `kit-bare` on correct runs, and the share of runs with more than one attempt whose result changes after the first attempt | **Not set.** Stated by the owner on 2026-11-22 | `proposed` | Not assigned. It needs the owner's decision on model and budget, see the [open question](decisions.md#open-questions) |
 
-T25 differs from T6. T6 asks whether the piece helps with a large model. T25 asks whether the two things that failed in E04 with the 7B (the gauge in view raising correct runs, and the loop repairing wrong answers) change with a larger one.
+T25 differs from T6. T6 asks whether the piece helps with a large model. T25 asks whether the two things that failed in E04 with the 7B (the gauge in view raising correct runs, and the loop repairing wrong answers) change with a larger one. T25 is the first of [the three theses of 2026-11-22](#the-three-theses-of-2026-11-22).
 
 ## RQ7 Layers beyond backend
 
@@ -118,6 +123,9 @@ How should the pieces and what the line has learned reach the agent?
 | --- | --- | --- | --- | --- | --- |
 | T23 | The agent picks the right pieces from an index it can query, as often as from the whole catalog, with fewer tokens | `index` against `full`, with `similarity` as a third arm, at 10, 50 and 200 cards | **Not set.** Proposed by the assistant on 2026-11-21, after the owner's request of that day | `proposed` | [E09](../experiments/E09-finding-the-piece/README.md) |
 | T24 | Lessons kept from earlier visible check failures raise correctness at the first attempt | `kit-tests` with the lessons of the slot against `kit-tests` | **Not set.** Proposed by the assistant on 2026-11-21, after the owner's request of that day | `proposed` | [E10](../experiments/E10-lessons-from-the-gauge/README.md) |
+| T27 | A piece that carries its rules next to the gap and its delicate part already solved is filled correctly more often | `kit-piece` against `kit-bare`, at one call per run | **Not set.** Stated by the owner on 2026-11-22 with what would refute it, see [the note on T25, T27 and T28](#the-three-theses-of-2026-11-22) | `proposed` | [E12](../experiments/E12-piece-knowledge/README.md) |
+
+T27 differs from T24 in where the added text comes from. T24 gives the model lessons taken from earlier failures of the same slot. T27 gives it the rule of the slot, copied from the task by the author of the piece before any run, and a helper for the delicate part.
 
 ## Who set each criterion
 
@@ -135,6 +143,7 @@ A criterion that the owner has not confirmed stays `proposed` and cannot be prer
 | T23, T24 | Never set. The theses were proposed by the assistant after the owner's request of the same day. The owner has not confirmed them | The assistant | 2026-11-21 |
 | T25 | Never set. The thesis was stated by the owner on 2026-11-22, after the E04 verdicts. The owner has not set a criterion | Nobody. The owner stated the thesis | 2026-11-22 |
 | T26 | Never set. The thesis was proposed by the assistant on 2026-11-22, at the owner's request of that day. The owner has not confirmed it | The assistant | 2026-11-22 |
+| T27, T28 | Never set. The owner stated both theses in the article of 2026-11-22, each with what would refute it in words and no number. The primary comparisons in the tables are the assistant's translation of the owner's test into arms, written on 2026-11-29 and not confirmed | Nobody. The owner stated the theses | 2026-11-22, registered 2026-11-29 |
 
 ## Notes
 
@@ -209,6 +218,21 @@ Two limits on the `supported` verdict of T22:
 1. `supported` means the difference is above zero and d* is not excluded. The estimate is 20 points, below the 30 points named as d*.
 2. The whole difference comes from one slot, `signature`: 10 of 10 right decisions against 0 of 10. In the other four slots together the count is 27 against 27.
 
+### The three theses of 2026-11-22
+
+After the E04 verdicts the owner stated three theses in the article of 2026-11-22 ([`articles/2026-11-22-primer-experimento.es.md`](articles/2026-11-22-primer-experimento.es.md)). The first was registered that day as T25. The other two were registered on 2026-11-29 as T27 and T28. The owner's words are translated here from the Spanish.
+
+| Thesis | The owner's name for it | The data it comes from | The test | It falls if |
+| --- | --- | --- | --- | --- |
+| T25 | The engine | "The small AI did not improve with the tests (19 against 21) and did not fix one error in 24 retries" | "The same experiment, changing only the model" | "With the large model the same thing happens" |
+| T27 | The piece carries the knowledge | "The rule of the signature was written in the task and in 70 attempts it did not use it. And in the discount Python got it right without meaning to: 9 of 10, against 0 of 10 in JavaScript with the same code" | "The same functions, with their rules next to the gap and the rounding already done" | "With all of that next to it, it still fails. Then the problem would be the engine" |
+| T28 | The full line | "With the whole service, 0 of 34. With one gap, 40 of 100. And the compiler stopped 13 of the 100 runs without spending anything: not every machine has to be AI" | "Build the service station by station, with a gauge after each one, against asking for it whole" | "The line does not deliver more correct services, or the gauges let so much through that the error reaches the end" |
+
+- **The condition of T28,** in the owner's words: "that it does not stop. If a station fails, the line sets that piece aside, goes on with the rest and says what it is waiting for, what is missing and what help it needs."
+- **The order,** in the owner's words: "first the stations, then the line." T25 and T27 are about the stations and T28 about the line.
+- **The data** behind each row is recorded in [E04, "Read after the verdicts"](../experiments/E04-slot-gauge/README.md#read-after-the-verdicts-recorded-on-2026-11-29). Those are readings made after the verdicts, so they are the source of the theses and not evidence for them.
+- **What "falls if" is not.** Each one says in words what would count against the thesis. None has a number, a test or a number of runs, so none is a criterion yet.
+
 ### T15 was revised on 2026-11-17
 
 T15 was never preregistered, so the method allows editing it. The assistant proposed the revision and the owner has not confirmed it.
@@ -235,6 +259,7 @@ Secondary comparisons are described and never get a verdict.
 ### Evidence that is not a verdict
 
 - **The gauge caught a subtle error.** In the no-model controls, the two hidden suites, written separately, both flag ordinary rounding where the rule asks for half-to-even (tests H07, X09 and X10). It is the first data point in favour of the idea. See [E02](../experiments/E02-no-model-controls/README.md).
+- **What the model wrote in E04.** The rule of the signature header was in the prompt and none of 70 answers used it, and the discount was correct only where the default rounding of the language matches the rule. These are readings made after the verdicts. See [E04](../experiments/E04-slot-gauge/README.md#read-after-the-verdicts-recorded-on-2026-11-29).
 - **The 7B cannot do the whole task.** 34 runs between the pilot and the exploratory run, about 1.83 million tokens, 0 hidden tests passed. See [E01](../experiments/E01-pilot-full-task/README.md) and [E03](../experiments/E03-exploratory-loop-fixes/README.md).
 
 ### Claims named but not numbered
