@@ -23,7 +23,7 @@ const gold = (stack, slot) =>
 const REFERENCE = {
   signature: { defines_function: true, handles_prefix: true, signs_received_timestamp: true, names_300_seconds: true },
   webhook: { defines_function: true, reads_order_status: true, compares_amount: true },
-  discount: { defines_function: true, language_rounding: false, applies_cap: true },
+  discount: { defines_function: true, language_rounding: false, applies_cap: true, names_threshold: true, applies_ten_percent: true },
   cart: { defines_function: true, duplicate_check: true, integer_check: true, empty_check: true },
   ledger: { defines_function: true, discount_is_debit: true, skips_zero_discount: true },
 };
@@ -97,6 +97,14 @@ test('the default rounding of each language is marked, in both stacks', () => {
   assert.equal(markAnswer('discount', 'return Math.min(Math.round(subtotalMinor * 0.1), 3000000);').language_rounding, true);
   assert.equal(markAnswer('discount', '    discount_minor = round(subtotal_minor * 0.1)').language_rounding, true);
   assert.equal(markAnswer('discount', '    q, r = divmod(subtotal_minor, 10)').language_rounding, false);
+});
+
+test('the ten percent and the threshold of the discount are marked in the forms seen in E04', () => {
+  assert.equal(markAnswer('discount', '    discount_minor = round(subtotal_minor * 0.1)').applies_ten_percent, true);
+  assert.equal(markAnswer('discount', '    discount_minor = (subtotal_minor * 10) // 100').applies_ten_percent, true);
+  assert.equal(markAnswer('discount', '    discount_minor = round(subtotal_minor * 0.2)').applies_ten_percent, false);
+  assert.equal(markAnswer('discount', '  if (isNewCustomer && subtotalMinor >= 10000000) {').names_threshold, true);
+  assert.equal(markAnswer('discount', '  if (isNewCustomer && subtotalMinor >= 1000000) {').names_threshold, false);
 });
 
 test('an async ledger function breaks the contract and a credit discount is not a debit', () => {

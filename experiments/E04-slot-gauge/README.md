@@ -360,6 +360,8 @@ The 13 are exactly the runs that ended without a build. No wrong run was found w
 
 That leaves 24 of 100 runs where the marks show every rule of the slot: `ledger` 18, Next.js `cart` 4 and Django `cart` 2.
 
+**The numbers of the business are almost always in the code.** In the 20 first answers of `discount`, the 10% is written in 20 of 20, the threshold in 20 of 20 and the cap in 19 of 20. In the 20 first answers of `signature`, the 300 seconds are written in 20 of 20. What the answers leave out is the qualifier next to the number: the kind of rounding, the prefix of the header, the status of the order, the integer. This is a reading of four numbers in two slots, and it says nothing about the other slots.
+
 **The stack difference is mostly these two effects.** Django has 28 correct runs and Next.js 12. The 16 runs of difference are `discount` 9, `cart` 5 and `ledger` 2. The 9 of `discount` are the default rounding of Python. In `cart`, the Python check `isinstance(qty, int)` rejects a fractional quantity, and the usual JavaScript check `typeof qty === 'number'` does not; that is the likely cause of the 4 wrong runs that build.
 
 **What the loop was told.** Of the 120 further attempts, 93 sent the same code as the attempt before, apart from spacing and the fences around it.

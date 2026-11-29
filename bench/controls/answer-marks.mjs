@@ -61,6 +61,10 @@ const perSlot = {
     names_half_to_even: (code) => /half.?(to.?)?even|banker|ROUND_HALF_EVEN/i.test(code),
     // Task: never more than 3,000,000.
     applies_cap: (code) => /\b3_?000_?000\b/.test(code),
+    // Task: the subtotal must be at least 10,000,000.
+    names_threshold: (code) => /\b10_?000_?000\b/.test(code),
+    // Task: 10% off, written as a product by 0.1, as 10 over 100, or as a division by 10.
+    applies_ten_percent: (code) => /\*\s*0\.1\b|\*\s*10\s*\)?\s*\/\/?\s*100\b|\/\s*10\b|divmod\([^)]*,\s*10\s*\)/.test(code),
   },
   cart: {
     // Task: the same sku twice makes the cart invalid.
