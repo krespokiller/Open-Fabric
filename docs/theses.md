@@ -260,6 +260,7 @@ Secondary comparisons are described and never get a verdict.
 
 - **The gauge caught a subtle error.** In the no-model controls, the two hidden suites, written separately, both flag ordinary rounding where the rule asks for half-to-even (tests H07, X09 and X10). It is the first data point in favour of the idea. See [E02](../experiments/E02-no-model-controls/README.md).
 - **What the model wrote in E04.** The rule of the signature header was in the prompt and none of 70 answers used it, and the discount was correct only where the default rounding of the language matches the rule. These are readings made after the verdicts. See [E04](../experiments/E04-slot-gauge/README.md#read-after-the-verdicts-recorded-on-2026-11-29).
+- **Why the 60 wrong runs of E04 were wrong.** Read on 2026-11-29 from the first answer of each run: 47 build and leave out a rule that the task states, and 13 do not fit the piece and are stopped by the build. None computes a hard operation wrong. And 16 of the 40 correct runs leave out a rule too, and are correct because the default of the stack or the installed code covers for them. See [E04](../experiments/E04-slot-gauge/README.md#what-the-model-wrote-slot-by-slot-read-on-2026-11-29).
 - **The 7B cannot do the whole task.** 34 runs between the pilot and the exploratory run, about 1.83 million tokens, 0 hidden tests passed. See [E01](../experiments/E01-pilot-full-task/README.md) and [E03](../experiments/E03-exploratory-loop-fixes/README.md).
 
 ### Claims named but not numbered

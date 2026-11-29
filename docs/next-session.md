@@ -25,6 +25,7 @@ You are continuing the OpenFabric research project. Work the way the last sessio
 - **These readings are now in the record:** E04, section 4, "Read after the verdicts". The counts were made again on 2026-11-29 and they hold. Two phrases of the article are shorter than the data: "24 retries" are 24 runs that tried again (120 further attempts), and "12 thousand characters" is the whole prompt, of which the task is about half.
 - **The article is published** on LinkedIn. The next publication goes with video, after the other theses are tested.
 - **T27 and T28 are registered** (2026-11-29), criterion not set. E12 is the design for T27: three arms (`kit-bare`, `kit-rule`, `kit-piece`), one call per run, two local models. E13 is an outline for T28. Nothing has run.
+- **Why E04 failed, read from the answers** (E04, section 4, "What the model wrote, slot by slot"): 47 of the 60 wrong runs build and leave out a rule that is in the prompt, 13 do not fit the piece (the build stops them), and none gets a hard operation wrong. 16 of the 40 correct runs leave out a rule too and are saved by Python's rounding or by the installed code. So `kit-piece` in E12 is now the rule, plus a frame where the model writes only the body, plus a helper only for rounding and for the integer check. The marks are in `bench/controls/answer-marks.mjs`.
 - **A reader suggested Qwen3.5.** Checked in public sources: it has a 4B and a 9B, no 7B, and both run locally. Not checked: whether the 9B loads on my machine and whether it beats Qwen2.5-Coder 7B on code. I said to try it first, before a paid model.
 
 ## The three theses to work on
@@ -66,7 +67,7 @@ Popular versions the sources do not support: Whitney as the father of interchang
 ## What I want from this session
 
 1. Ask me the open questions of E12, one at a time: the criterion (30 points with 5 runs per cell, or 20 with 10), three arms or four, the second model, and whether T25 runs first on the frozen instrument of E04.
-2. Then read the wrong answers of E04 slot by slot to confirm the delicate part of each slot. That uses data that exists and calls no model.
+2. The wrong answers of E04 are read (2026-11-29). Ask me whether the frame is part of `kit-piece`.
 3. Then build the two arms and the controls of E12, if I say so.
 4. Ask me before anything runs. Checking that a model loads is a model call.
 

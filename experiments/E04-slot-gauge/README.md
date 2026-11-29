@@ -11,7 +11,7 @@
 | Research questions | RQ1 Gauge |
 | Scope | Next.js and Django; Qwen2.5-Coder 7B (Q4_K_M) on a local GPU; five slots of the checkout task. Every verdict holds for this scope only |
 | Tag and hash | Tag `prereg/E04`. Harness hash `3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60` |
-| Data | Exploratory campaign: [`data/exploratory/`](data/exploratory/). Unfilled-slot control of 2026-11-21: [`data/control-unfilled/`](data/control-unfilled/). Confirmatory campaign: [`data/confirmatory/`](data/confirmatory/), with `runs.csv`, `attempts.csv`, the output of the two frozen analysis commands, the descriptive tables, the rebuild audit, the list of runs set aside and a copy of the harness report. The control results of 2026-11-11 are kept outside the repository and carried here from [`docs/context.md`](../../docs/context.md) |
+| Data | Exploratory campaign: [`data/exploratory/`](data/exploratory/). Unfilled-slot control of 2026-11-21: [`data/control-unfilled/`](data/control-unfilled/). Confirmatory campaign: [`data/confirmatory/`](data/confirmatory/), with `runs.csv`, `attempts.csv`, the output of the two frozen analysis commands, the descriptive tables, the rebuild audit, the list of runs set aside, a copy of the harness report and, since 2026-11-29, the marks on the first answer of each run (`answer-marks.csv`). The control results of 2026-11-11 are kept outside the repository and carried here from [`docs/context.md`](../../docs/context.md) |
 
 This experiment is called "Ronda 3" in `docs/context.md`. The task notes behind it are working notes kept outside the repository.
 
@@ -320,6 +320,65 @@ What each reading suggests, as a hypothesis:
 Two phrases of the article of 2026-11-22 are shorter than the counts above. "24 retries" are 24 runs that tried again, with 120 further attempts. "A task of 12 thousand characters" is the whole prompt; the task text is about half of it.
 
 **An informal probe, which is not evidence.** On 2026-11-22 the assistant ran 30 model calls without the owner asking for them: the rules of the function were placed next to the gap in 15 calls and left out in 15. No judge ran. The session notes say the model used the rule in 14 of 15 answers with it and in 1 of 15 without it. The raw answers were not kept in the repository, so these two numbers could not be checked on 2026-11-29. The probe is named here because it shaped T27; it is not counted as a result of any experiment.
+
+### What the model wrote, slot by slot (read on 2026-11-29)
+
+**A reading, not a result.** It was made after the verdicts and no criterion was written for it. It calls no model: it reads the answers of the campaign.
+
+How it was made:
+
+- **The first answer of each run decides the run,** because no run changed its result after the first attempt (section "The loop"). So the reading uses the first answer of each of the 100 runs.
+- **Marks.** `bench/controls/answer-marks.mjs` looks in each answer for the rules of its slot: for example, whether a `signature` answer holds the text `sha256=`, or whether a `webhook` answer reads the status of the order. A mark says that the rule is written in the code, not that the code is right. The marks of the 100 runs are in [`data/confirmatory/answer-marks.csv`](data/confirmatory/answer-marks.csv).
+- **By eye.** The assistant also read the distinct answers of every pair of stack and slot that has a wrong run, next to the reference code of the slot. The hidden suites were not read. Where the table says "likely", the cause is inferred from the code and the task, not from the name of a failed test.
+
+| Stack and slot | Correct runs | What the first answers do |
+| --- | --- | --- |
+| Django `signature` | 0 of 10 | All 10 compute the HMAC over the timestamp and the body and compare it with the header as received. None handles the `sha256=` prefix. 4 of the 10 also sign the timestamp after turning it into a number, which changes the signed text |
+| Next.js `signature` | 0 of 10 | The same: a correct HMAC over the right text in 10 of 10, and no `sha256=` prefix in any |
+| Django `webhook` | 0 of 10 | All 10 define the function and compare the amounts. None reads the status of the order, so step 4 of the task (an order that is not pending changes nothing) is missing |
+| Next.js `webhook` | 0 of 10 | None defines the function. All 10 write the caller instead: a handler that imports `decideWebhook` from the very file being written and runs SQL. The build stops all 10 |
+| Django `discount` | 9 of 10 | 9 multiply by 0.1 and call `round()`. None names half-to-even rounding. Python's `round()` happens to round half to even. The one wrong run truncates |
+| Next.js `discount` | 0 of 10 | All 10 multiply by 0.1 and call `Math.round()`, which rounds half up |
+| Django `cart` | 9 of 10 | All 10 check that `qty` is an integer. Only 2 check for a repeated sku. The wrong run accepts an empty list of items |
+| Next.js `cart` | 4 of 10 | The 4 correct runs check both the integer and the repeated sku. 4 runs check neither and build. 2 runs import a package that the project does not install, and the build stops them |
+| Django `ledger` | 10 of 10 | All 10 follow the rule |
+| Next.js `ledger` | 8 of 10 | 1 run makes the function `async`, which breaks the contract, and the build stops it. 1 run books the discount as a credit |
+
+**The 60 wrong runs fall into two kinds.**
+
+| Kind | Runs | Where |
+| --- | --- | --- |
+| The code builds and leaves out a rule that the task states, or writes it wrong | 47 | `signature` 20, Django `webhook` 10, Next.js `discount` 10, Next.js `cart` 4, and 1 each in Django `discount`, Django `cart` and Next.js `ledger` |
+| The answer does not fit the piece, and the build stops it | 13 | Next.js `webhook` 10 (the caller written in place of the function), Next.js `cart` 2 (a package that is not installed), Next.js `ledger` 1 (an `async` function) |
+
+The 13 are exactly the runs that ended without a build. No wrong run was found where the rule was applied and an operation such as the HMAC was computed wrong.
+
+**16 of the 40 correct runs also leave out a rule.** Something else covers for them:
+
+- **Django `discount`, 9 runs.** The rule asks for half-to-even rounding. The code asks for the default rounding of the language, and in Python the two are the same.
+- **Django `cart`, 7 runs.** The code does not check for a repeated sku. The installed handler rejects such a cart by itself, in both stacks: it compares the number of products found with the number of lines. So this rule of the `cart` slot cannot fail at the judge, whatever the model writes.
+
+That leaves 24 of 100 runs where the marks show every rule of the slot: `ledger` 18, Next.js `cart` 4 and Django `cart` 2.
+
+**The stack difference is mostly these two effects.** Django has 28 correct runs and Next.js 12. The 16 runs of difference are `discount` 9, `cart` 5 and `ledger` 2. The 9 of `discount` are the default rounding of Python. In `cart`, the Python check `isinstance(qty, int)` rejects a fractional quantity, and the usual JavaScript check `typeof qty === 'number'` does not; that is the likely cause of the 4 wrong runs that build.
+
+**What the loop was told.** Of the 120 further attempts, 93 sent the same code as the attempt before, apart from spacing and the fences around it.
+
+| Runs that tried again | What the feedback said |
+| --- | --- |
+| `signature`, `kit-tests`, 10 runs | Two public tests failed with "expected HTTP 200, got 401" and `INVALID_SIGNATURE`. It names the symptom and not the rule |
+| Next.js `webhook`, 10 runs | The build error, in full: the export `decideWebhook` was not found, "Did you mean to import handleWebhook?" |
+| Next.js `cart`, `kit-tests`, 2 runs | The build error, in full: the module was not found |
+| Next.js `ledger`, `kit-bare`, 1 run | **The error was hidden.** The type error is reported in the installed file that calls the slot, and the harness removes the lines that quote installed files (section 2). The model saw that the build failed, the note "errors in other files (installed code) are not shown", and no error. It sent the same answer 5 times |
+| Next.js `ledger`, `kit-tests`, 1 run | One public test failed |
+
+What follows from the reading, as hypotheses:
+
+1. **The first cause is a rule that is in the prompt and not in the code:** 47 of 60 wrong runs, and 16 of the 40 correct ones. This is what T27 says, and the arm that tests it is the rule copied next to the gap.
+2. **A helper for the hard operation has little to repair.** The model computed the HMAC right in 20 of 20 answers. The one operation where a helper would act is the rounding of `discount`.
+3. **A second cause is the shape of the answer:** 13 runs. A rule next to the gap does not address it. A piece that keeps the signature and lets the model write only the body would.
+4. **"Correct run" is weaker than "follows the rules".** A stack can make a run correct by its defaults, and the installed code can hide a missing rule from the judge. A design that compares stacks, or that counts a slot as a station that works, has to say which of the two it measures.
+5. **One retried run had no error to read.** It is 1 of 24, so the reading "the loop repaired nothing" stands. A campaign with a model that does repair would lose runs to this.
 
 ## 5. Deviations from the preregistration
 
