@@ -6,7 +6,7 @@ Summary:
 
 - The registry orders the claims. This document orders the product: seven approaches, each written so it can be tested and stopped.
 - Every approach climbs the same five rungs. A rung is passed by a number written before it runs.
-- Nothing of the product is built. Only P1 is in progress, at rung 1. E04 gave its verdicts on 2026-11-22: T22 supported (20 points, below d* = 30, all from the `signature` slot) and T11 refuted. P1 passes rung 1 only when the owner decides the amendment to G1.
+- Nothing of the product is built. Only P1 is in progress, at rung 1. E04 gave its verdicts on 2026-11-22: T22 supported (20 points, below d* = 30, all from the `signature` slot) and T11 refuted. P1 passes rung 1 only when the owner decides the amendment to G1. The owner parked that decision on 2026-11-29 until E12, E14 and E11 report.
 
 | Id | Approach | Gate | Rung today | State |
 | --- | --- | --- | --- | --- |
@@ -108,12 +108,12 @@ Two approaches follow from it: [P6](#p6-catalog-access-how-the-agent-finds-the-p
 | Who it is for | A developer whose agent works in an existing stack. Not set beyond that |
 | The promise | With the gauge in view, the agent's decision at the end of a gap agrees with the judge more often. Number: not set; fixed before its rung. For rung 1 the number is the d* of [T22](theses.md#rq1-gauge) |
 | Rests on | [T22](theses.md#rq1-gauge), [T12](theses.md#rq1-gauge) and [T13](theses.md#rq1-gauge) in [E04](../experiments/E04-slot-gauge/README.md); [T18](theses.md#rq1-gauge) in [E07](../experiments/E07-independent-gauge/README.md); [T26](theses.md#rq1-gauge) in [E11](../experiments/E11-gauge-replay/README.md) |
-| Smallest version that can be tested | The `kit-tests` arm of E04 is already close to it. The prototype is that loop packaged for a real agent, measured in the bench against the same agent without it. Proposed rung 2 test, proposed by the assistant on 2026-11-22: replay the wrong answers of the E04 campaign against other gauges ([E11](../experiments/E11-gauge-replay/README.md)), with no model call |
+| Smallest version that can be tested | The `kit-tests` arm of E04 is already close to it. The prototype is that loop packaged for a real agent, measured in the bench against the same agent without it. Proposed rung 2 test, proposed by the assistant on 2026-11-22: replay the wrong answers of the E04 campaign against other gauges ([E11](../experiments/E11-gauge-replay/README.md)), with no model call. Since 2026-11-29 E11 has a first stage of rule coverage of the current gauges, with no model and no criterion |
 | Its test and number | Rung 1: the criteria of E04, fixed by the tag `prereg/E04` on 2026-11-21. Gate G1 was written before T22 existed and names T11 or T18; the amendment that adds T22 is in the [decision map](decisions.md#decision-map). Rung 2: not set; fixed before its rung |
 | What stops it | T22 refuted and T18 refuted |
 | Cost to test | The local model is enough for rungs 1 and 2 |
 | Depends on | Nothing |
-| State | Rung 1: evidence in. E04 ran its confirmatory campaign on 2026-11-22: T22 `supported` (20 points, below d* = 30, and all from the `signature` slot), T11 `refuted`, T12 and T13 `undecidable`. It passes rung 1 only when the owner decides the amendment to G1 |
+| State | Rung 1: evidence in. E04 ran its confirmatory campaign on 2026-11-22: T22 `supported` (20 points, below d* = 30, and all from the `signature` slot), T11 `refuted`, T12 and T13 `undecidable`. It passes rung 1 only when the owner decides the amendment to G1. The owner parked that decision on 2026-11-29 until E12, E14 and E11 report |
 
 ### P2. Catalog and assembler (the production line)
 
@@ -128,7 +128,7 @@ Two approaches follow from it: [P6](#p6-catalog-access-how-the-agent-finds-the-p
 | What stops it | T14 refuted. That is gate G7 |
 | Cost to test | The full E05 needs a model that can sometimes build the whole task. The local 7B cannot: E01 and E03 ended at the floor. It waits for the owner's decision on model and budget. The local variant of E05 reads only T14 and T20 |
 | Depends on | P1 only in that the line uses gauges |
-| State | Stated. E05 is proposed and not designed. E12 is designed and E13 is an outline, both proposals of 2026-11-29. Criteria not confirmed |
+| State | Stated. E05 is proposed and not designed, and parked since 2026-11-29. E12, now a freedom ladder of four arms (`kit-bare`, `kit-rule`, `kit-frame`, `kit-params`), is designed and is one of the three experiments the owner kept active on 2026-11-29. E13 is an outline and is parked. Every design detail is a proposal of the assistant. Criteria not confirmed |
 
 ### P3. Pieces that carry business questions
 
@@ -231,7 +231,7 @@ Since 2026-11-17 the research treats the stack as an experimental factor, and th
 | 6 | P4 | Depends on P2, and the mix cannot be assembled yet |
 | 7 | P5 | The most expensive to test, and it depends on most of the others |
 
-"Now" is P1 at rung 1: its E04 evidence is in (2026-11-22), and what remains is the owner's decision on the amendment to G1. This matches the "Now" row of the [roadmap](roadmap.md).
+"Now" is P1 at rung 1: its E04 evidence is in (2026-11-22), and what remains is the owner's decision on the amendment to G1. That decision is parked since 2026-11-29 until E12, E14 and E11 report. The work in progress today is E14, E11 and E12, in the order of the [roadmap](roadmap.md). The experiments of P3, P4, P6 and P7 (E06, E08, E09 and E10) and the E05 of P2 are parked since the same date, so this table keeps the order of the approaches and not the order of the work.
 
 ## What only the owner can decide
 

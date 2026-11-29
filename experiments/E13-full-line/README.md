@@ -1,6 +1,6 @@
 # E13: The full line
 
-**Proposed, an outline only.** E13 asks whether a service built station by station, with a gauge after each station, comes out correct more often than a service asked for whole, and whether the line keeps moving when a station fails. Nothing is designed in detail, nothing is fixed, and it comes after [E12](../E12-piece-knowledge/README.md): the owner's order is the stations first, the line second.
+**Proposed, an outline only.** E13 asks whether a service built station by station, with a gauge after each station, comes out correct more often than a service asked for whole, and whether the line keeps moving when a station fails. Nothing is designed in detail, nothing is fixed, and it comes after [E12](../E12-piece-knowledge/README.md): the owner's order is the stations first, the line second. **Parked since 2026-11-29**, by the owner's decision, until E12, E14 and [E11](../E11-gauge-replay/README.md) report. Parked means not worked on; this outline and its thesis keep their status.
 
 | Field | Value |
 | --- | --- |

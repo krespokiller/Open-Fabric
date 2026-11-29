@@ -10,7 +10,7 @@ You are continuing the OpenFabric research project. Work the way the last sessio
 
 1. `CLAUDE.md`, then your memory for this project and the Engram context of project `open-fabric`.
 2. `docs/method.md`, `docs/theses.md`, `docs/product.md`.
-3. `experiments/E04-slot-gauge/README.md`, sections 1, 4, 6 and 7, then `experiments/E12-piece-knowledge/README.md` and `experiments/E13-full-line/README.md`.
+3. `experiments/E04-slot-gauge/README.md`, sections 1, 4, 6 and 7, then `experiments/E14-engine/README.md`, `experiments/E12-piece-knowledge/README.md` and `experiments/E11-gauge-replay/README.md`. `experiments/E13-full-line/README.md` is parked.
 4. `research/2026-11-abstractions/` (every file). If `manufacturing.md` or `other-fields.md` is missing, the previous session was cut off: ask me before redoing the research.
 5. `docs/articles/2026-11-22-primer-experimento.es.md`, the article as it stands.
 
@@ -24,9 +24,17 @@ You are continuing the OpenFabric research project. Work the way the last sessio
 - **An informal probe, not evidence** (30 calls, no judge, run without my asking): with the rules of the function placed next to the gap the model used the rule in 14 of 15 answers, against 1 of 15 without. Its raw answers were not kept.
 - **These readings are now in the record:** E04, section 4, "Read after the verdicts". The counts were made again on 2026-11-29 and they hold. Two phrases of the article are shorter than the data: "24 retries" are 24 runs that tried again (120 further attempts), and "12 thousand characters" is the whole prompt, of which the task is about half.
 - **The article is published** on LinkedIn. The next publication goes with video, after the other theses are tested.
-- **T27 and T28 are registered** (2026-11-29), criterion not set. E12 is the design for T27: three arms (`kit-bare`, `kit-rule`, `kit-piece`), one call per run, two local models. E13 is an outline for T28. Nothing has run.
-- **Why E04 failed, read from the answers** (E04, section 4, "What the model wrote, slot by slot"): 47 of the 60 wrong runs build and leave out a rule that is in the prompt, 13 do not fit the piece (the build stops them), and none gets a hard operation wrong. 16 of the 40 correct runs leave out a rule too and are saved by Python's rounding or by the installed code. So `kit-piece` in E12 is now the rule, plus a frame where the model writes only the body, plus a helper only for rounding and for the integer check. The marks are in `bench/controls/answer-marks.mjs`.
+- **T27 and T28 are registered** (2026-11-29), criterion not set. E13 is an outline for T28. Nothing has run.
+- **Why E04 failed, read from the answers** (E04, section 4, "What the model wrote, slot by slot"): 47 of the 60 wrong runs build and leave out a rule that is in the prompt, 13 do not fit the piece (the build stops them), and none gets a hard operation wrong. 16 of the 40 correct runs leave out a rule too and are saved by Python's rounding or by the installed code. The marks are in `bench/controls/answer-marks.mjs`.
 - **A reader suggested Qwen3.5.** Checked in public sources: it has a 4B and a 9B, no 7B, and both run locally. Not checked: whether the 9B loads on my machine and whether it beats Qwen2.5-Coder 7B on code. I said to try it first, before a paid model.
+- **On 2026-11-29 I approved a package of five decisions** that you proposed ("go, let's go with that package"):
+  1. E12 is rewritten as a freedom ladder for T27, first with the 7B: four arms (`kit-bare`, `kit-rule`, `kit-frame`, `kit-params`), one call per run, 200 runs, about 5.4 hours. The helper and the arm `kit-piece` of the earlier draft are gone, and the second model is no longer a block of E12.
+  2. T25 runs as a new record, E14: the design of E04 with only the model changed (candidate Qwen3.5 9B in 4 bits, local), 100 runs, on the frozen instrument of E04. First the load check, then an exploratory campaign of 20 runs, then I confirm the criteria, then the tag `prereg/E14`, then the confirmatory campaign.
+  3. E11 has two stages. Stage 1 is rule coverage of the gauges, with no model and no criterion. Stage 2 is the replay of T26, unchanged, after stage 1.
+  4. E05, E06, E07, E08, E09, E10, E13 and the amendment to G1 are parked until E12, E14 and E11 report. Their records and theses stay as they are.
+  5. A publication from data that already exists. A draft only; I publish.
+- **What exists now** (written on 2026-11-29; every design detail is a proposal of yours that I have not confirmed, and no criterion is set): the records of E12, E14 and E11, and the draft of the publication. Nothing has run and the model has not been checked to load.
+- **The order of work:** E14 first, because it must run before new arms change the harness hash. The rule-coverage script of E11 stage 1 can be built in parallel, because it lives in `bench/controls/`, outside the hash. The three new arms of E12 are built after the campaign of E14 ends.
 
 ## The three theses to work on
 
@@ -36,7 +44,7 @@ They are in the article and in the registry: T25, T27 and T28.
 2. **The piece carries the knowledge.** Each piece brings its rules next to the gap and the delicate part already solved.
 3. **The full line.** Many stations with a gauge between them. It must not stop: a failed piece is set aside, the rest goes on, and the line says what is waiting, what is missing and what help it needs.
 
-Order I chose: 1 and 2 fix the stations, 3 builds the line.
+Order I chose: 1 and 2 fix the stations, 3 builds the line. Since 2026-11-29 thesis 3 (E13) is parked.
 
 ## References and what each one gives the design
 
@@ -66,12 +74,13 @@ Popular versions the sources do not support: Whitney as the father of interchang
 
 ## What I want from this session
 
-1. Ask me the open questions of E12, one at a time: the criterion (30 points with 5 runs per cell, or 20 with 10), three arms or four, the second model, and whether T25 runs first on the frozen instrument of E04.
-2. The wrong answers of E04 are read (2026-11-29). Ask me whether the frame is part of `kit-piece`.
-3. Then build the two arms and the controls of E12, if I say so.
-4. Ask me before anything runs. Checking that a model loads is a model call.
+1. Ask me to confirm the criteria of T25 for E14, one at a time: the comparison and d* = 30 points, the model file, the reasoning mode, and who may resume the campaign if it stops. The record cannot be tagged until I answer.
+2. After the load check, the exploratory campaign of E14 (20 runs). Checking that the model loads is a model call, so ask me before it runs.
+3. Build the rule-coverage script of E11 stage 1, in `bench/controls/`, with its controls. Ask me first the open questions of its section 7 that block it.
+4. After the campaign of E14 ends, build the three arms of E12 (`kit-rule`, `kit-frame`, `kit-params`) with their controls, if I say so.
+5. Ask me the questions that E12 lists in its section 7: the criterion (30 points with 5 runs per cell, or 20 with 10), whether the parameter names are acceptable as part of the treatment, what happens to a slot whose parameters the judge cannot see, whether the task text sits next to the parameters, and when anything runs.
 
-Still waiting for me, from before: the amendment to G1, the order between E12 and E11, and whether E13 and E05 are merged.
+Parked by me on 2026-11-29, until E12, E14 and E11 report: E05, E06, E07, E08, E09, E10, E13 and the amendment to G1. Do not work on them and do not ask me about them.
 
 ## How to work
 

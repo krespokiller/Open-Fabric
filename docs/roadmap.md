@@ -1,11 +1,12 @@
 # Roadmap
 
-The instrument for E04 is landed on `main` and was hardened on 2026-11-18: the four problems that blocked the preregistration are closed. The judge result of each attempt has been recorded since 2026-11-18. The E04 exploratory campaign ran on 2026-11-18 on the local 7B model: both arms had 4 of 10 runs correct, with no verdict. The owner confirmed the E04 criteria, and E04 was preregistered on 2026-11-21 with the tag `prereg/E04`. The confirmatory campaign ran on 2026-11-22 (100 runs): T22 `supported`, T11 `refuted`, T12 and T13 `undecidable`. The owner reads the verdicts and decides on the amendment to G1. Nothing of the product is built, and no product code is written before a gate in the [decision map](decisions.md#decision-map) is met.
+The instrument for E04 is landed on `main` and was hardened on 2026-11-18: the four problems that blocked the preregistration are closed. The judge result of each attempt has been recorded since 2026-11-18. The E04 exploratory campaign ran on 2026-11-18 on the local 7B model: both arms had 4 of 10 runs correct, with no verdict. The owner confirmed the E04 criteria, and E04 was preregistered on 2026-11-21 with the tag `prereg/E04`. The confirmatory campaign ran on 2026-11-22 (100 runs): T22 `supported`, T11 `refuted`, T12 and T13 `undecidable`. The owner reads the verdicts and decides on the amendment to G1. On 2026-11-29 the owner parked that decision, and seven proposed experiments, until E12, E14 and E11 report (see [Parked on 2026-11-29](#parked-on-2026-11-29)). Nothing of the product is built, and no product code is written before a gate in the [decision map](decisions.md#decision-map) is met.
 
 | Horizon | Work | Theses | Waits for |
 | --- | --- | --- | --- |
-| [Now](#now) | The owner reads the E04 verdicts (2026-11-22) and decides on the amendment to G1 | T11, T12, T13, T22 | The owner's decision on the amendment to G1 |
-| [Next](#next) | E12 (T27) is designed since 2026-11-29 and waits for the owner's answers; its place in this order is the owner's to set. E13 (T28) is an outline and comes after E12. E11 (T26), then E09 (T23), then E10 (T24). The order of E09 and E10 follows [`product.md`](product.md#the-order-today). Then E05 local variant (7B), if the owner chooses it, then E07, E06, E08 | T26, then T23 and T24, then T14 and T20 for the E05 local variant, then T18, T17, T19 | Nothing for E11 and E09. T25 waits for the owner's decision on model and budget. E10 needs the E04 attempts, which are recorded |
+| [Now](#now) | E14 (T25) first: the load check of Qwen3.5 9B, then the exploratory campaign of 20 runs, then the owner confirms the criteria, then the tag `prereg/E14` and the confirmatory campaign of 100 runs. It must run before any new arm changes the harness hash. In parallel, the rule-coverage script of E11 stage 1, which lives outside the hash | T25, and E11 stage 1 (no thesis) | The load check. The owner's confirmation of the criteria of T25 |
+| [Next](#next) | E12 (T27), the freedom ladder with four arms, built after the confirmatory campaign of E14 ends. Then E11 stage 2 (T26), the replay against an independent gauge, after stage 1 | T27, then T26 | The owner's answers in section 7 of E12 and its criterion. The end of E14's campaign, because the new arms change the harness hash |
+| [Parked](#parked-on-2026-11-29) | E05, E06, E07, E08, E09, E10, E13 and the amendment to G1, parked by the owner on 2026-11-29 until E12, E14 and E11 report. Not worked on; their records and theses keep their status | T14 to T20, T23, T24, T28 | E12, E14 and E11 reporting |
 | [Later](#later) | Stronger models, the full E05 (T15 and T16 included), Go as a fifth stack, the frontend gauge | T6, T15, T16, T21, T7 | The owner's decision on model and budget. T14 supported |
 
 This roadmap was proposed by the assistant on 2026-11-17, from the owner's statement of the same day: research first, several theses on several stacks, and decide from the results. The instrument state and the order of the "Now" steps were updated on 2026-11-18. The order of those steps is a proposal of the assistant. The owner's standing instruction of 2026-11-17 is to start testing the theses once the path is clear.
@@ -81,7 +82,13 @@ The confirmatory campaign ran on 2026-11-22: 100 runs, one look. T22 is `support
 
 ## Next
 
-### E05 local variant (7B), if the owner chooses it
+The work of the next stretch is the package of 2026-11-29: E14, E11 and E12, in the order of the table above. It is described under "E14, E11 and E12" below. Everything the owner parked follows under [Parked on 2026-11-29](#parked-on-2026-11-29). Those sections keep the earlier dated material.
+
+### Parked on 2026-11-29
+
+On 2026-11-29 the owner decided, in words translated from Spanish: "Park E05 to E10, E13 and the amendment to G1 until these three report." The three are E12, E14 and E11. The owner's reason, translated: there are nine proposed experiments that have not run and that is noise. Parked means not worked on. The records and the theses of E05, E06, E07, E08, E09, E10 and E13 stay as they are, with their status unchanged, and the amendment to G1 stays open until the three report. The sections below are marked where they list a parked item.
+
+### E05 local variant (7B), if the owner chooses it (parked on 2026-11-29)
 
 [E05](../experiments/E05-line-vs-workshop/README.md) tests T14, T15, T16 and T20. Its local variant uses the 7B and the existing bench. It can read only T14 and T20: `workshop-gauge` is not specified for it, and T16 cannot be measured when `workshop` has no correct runs. The full E05 needs a stronger agent, so the model and budget decision gates it. The owner has not chosen the local variant.
 
@@ -97,7 +104,7 @@ The confirmatory campaign ran on 2026-11-22: 100 runs, one look. T22 is `support
 
 **A point to settle before preregistering.** With the 7B, `workshop` sits at the floor. [`method.md`](method.md#exploratory-campaign) redesigns an experiment when the exploratory run shows an arm at 0% or 100%. T16 compares cost per correct run, which is undefined for an arm with no correct runs. The exploratory run of E05 shows whether the 7B scope can be preregistered or whether E05 waits for a stronger model.
 
-### Then E07, E06 and E08
+### Then E07, E06 and E08 (parked on 2026-11-29)
 
 | Order | Experiment | Thesis | What it answers | Note |
 | --- | --- | --- | --- | --- |
@@ -105,25 +112,23 @@ The confirmatory campaign ran on 2026-11-22: 100 runs, one look. T22 is `support
 | 3 | [E06](../experiments/E06-piece-questions/README.md) | T17 | Do the piece's questions recover the rules the client did not say? | It tests promise 2 with a simulated client |
 | 4 | [E08](../experiments/E08-composition/README.md) | T19 | Do pieces that pass separately pass together? | It is the first experiment beyond the checkout task: a live-sales mix |
 
-### E11, proposed on 2026-11-22
+### E14, E11 and E12: the package of 2026-11-29
 
-[E11](../experiments/E11-gauge-replay/README.md) (T26) comes before E09 and E10. The assistant proposed it on 2026-11-22, at the owner's request of that day. It needs no model, it uses data that already exists (the answers of E04), and it answers the question E04 left open about P1: how many wrong answers a gauge lets through.
+The owner approved a package of five decisions on 2026-11-29, on a proposal of the assistant, after the assistant read the E04 answers: "go, let's go with that package" (translated from Spanish). The decisions are in the [decision log](decisions.md#decision-log). The three records below were written on 2026-11-29. The owner approved the idea of each, and every design detail inside them is a proposal of the assistant. No criterion is set.
 
-T25 (a more capable model, stated by the owner on 2026-11-22) has no experiment record. Until 2026-11-29 it waited for the owner's decision on model and budget; see the next section for the local candidate.
+- [E14](../experiments/E14-engine/README.md) (T25), the engine, runs first. It is the design of E04 with only the model changed: candidate Qwen3.5 9B in 4 bits, local, 100 runs, on the frozen instrument of E04. The hashed folders at HEAD are identical to the tag `prereg/E04` (checked on 2026-11-29), so it keeps the harness hash of E04 only if it runs before any new arm lands. Order: the load check, the exploratory campaign of 20 runs, the owner confirms the criteria, the tag `prereg/E14`, the confirmatory campaign. The proposed primary comparison is `kit-tests` against `kit-bare` on correct runs, with the criterion of T11 in E04; the loop is secondary. The owner has not confirmed it.
+- [E11](../experiments/E11-gauge-replay/README.md) (T26) has two stages. Stage 1 is new: rule coverage of the gauges, with no model and no criterion. Mutants of the reference with one rule removed, plus the distinct wrong answers of E04, judged by the 4 basic checks, the 12 public checks and the hidden judge. The script lives in `bench/controls/`, outside the hash, so it can be built in parallel with E14. Stage 2 is the replay against an independent gauge, unchanged, after stage 1. It answers the question E04 left open about P1: how many wrong answers a gauge lets through.
+- [E12](../experiments/E12-piece-knowledge/README.md) (T27) is the freedom ladder, with four arms and one call per run: `kit-bare` (the file of one function), `kit-rule` (the task paragraph copied next to the gap), `kit-frame` (the model writes only the body) and `kit-params` (the piece ships the parametrized function with no defaults and the model writes only the values). 200 runs, about 5.4 hours on the 7B. The primary comparison is `kit-params` against `kit-bare` on correct runs. The criterion is not set. The helper and the arm `kit-piece` of the earlier draft no longer exist, and the second model is no longer a block of E12. The three new arms change the harness hash, so they are built after the campaign of E14 ends.
 
-### E12 and E13, from the owner's theses of 2026-11-22
+The order is the one of the table at the top. T25 does not need the new arms. The order between E12 and E11 that was open before 2026-11-29 is closed: E14 first, E11 stage 1 in parallel, E12 after E14, E11 stage 2 after stage 1.
 
-The owner stated three theses in the article of 2026-11-22 and asked for the experiment of the second to be designed, and the third outlined, without running anything. Both records were written on 2026-11-29 and are proposals of the assistant.
+### E13, from the owner's thesis of 2026-11-22 (parked on 2026-11-29)
 
-- [E12](../experiments/E12-piece-knowledge/README.md) (T27): the same five functions with the rule next to the gap, and with the delicate part solved by the piece. The answers of E04 were read on 2026-11-29 to find that part: 47 of the 60 wrong runs leave out a rule, 13 do not fit the piece, and none gets a hard operation wrong. So the third arm adds a frame that fixes the shape of the answer, and a helper only for the rounding and for the integer check. Three arms, one call per run, 150 runs for each of two local models, about 4 hours with the model of E04; the speed of the second model is not known. It needs two new arms in the bench and a way for the harness to take only the body of a function, so a new harness hash. It waits for the owner's answers on the arms, the criterion and the second model.
-- [E13](../experiments/E13-full-line/README.md) (T28): the service built station by station with a gauge after each, against the service asked for whole. An outline only. It comes after E12, because with the stations of E04 a line of five would deliver no correct service. It overlaps with E05, and whether the two are merged is open.
-- **T25 can run before the new arms exist.** Its test is the design of E04 with only the model changed, 100 runs. It can use the instrument frozen by the tag `prereg/E04`, so it either runs before E12 changes the harness hash or from a checkout of the tag. The owner decided on 2026-11-29 to try a newer local model first ([decision log](decisions.md#decision-log)); which test that model enters first, E12 or the E04 design, is open.
+[E13](../experiments/E13-full-line/README.md) (T28): the service built station by station with a gauge after each, against the service asked for whole. An outline only, and parked by the owner on 2026-11-29 until E12, E14 and E11 report. It comes after E12, because with the stations of E04 a line of five would deliver no correct service. It overlaps with E05, and whether the two are merged is open.
 
-The order between E12 and E11 is not set. The owner asked for the design of E12 first. E11 needs no model and would qualify the gauge that E13 depends on.
+### E09 and E10, proposed on 2026-11-21 (parked on 2026-11-29)
 
-### E09 and E10, proposed on 2026-11-21
-
-Both were proposed by the assistant on 2026-11-21, after the owner's request of that day. Neither is designed or confirmed, and neither needs a paid model. See [`product.md`](product.md#deterministic-first).
+Both were proposed by the assistant on 2026-11-21, after the owner's request of that day. Neither is designed or confirmed, and neither needs a paid model. See [`product.md`](product.md#deterministic-first). The owner parked both on 2026-11-29. Before that date the order was E11, then E09, then E10.
 
 - [E09](../experiments/E09-finding-the-piece/README.md) (T23) comes first of the two: it needs no verdict, no Docker and no paid model.
 - [E10](../experiments/E10-lessons-from-the-gauge/README.md) (T24) comes second: its lessons come from the attempts of E04, whose analysis is done on 2026-11-22.
@@ -182,9 +187,9 @@ The earlier record had a plan in eight phases. Every phase has a place in this r
 | 1 | Round 3 as designed, with the 7B | T11 to T13 decided or reported as undecidable | Now: E04. The instrument is landed |
 | 2 | A minimal line inside `bench/`: the checkout reference in Go with PostgreSQL, split into pieces with a gauge and questions, and deterministic scaffolding | The Go reference passes 59 of 59 with the current suites. No-model controls run | Later: Go as a fifth stack, only if T14 is supported. The `line` arm is built first in the existing stacks |
 | 3 | A real agent in non-interactive mode, with its cost measured. A variant task. An exploratory run of one run per cell | No floor and no ceiling. The criteria of T14 to T16 fixed with a preregistration tag | Later: stronger models. The E05 local variant (7B) may run first, if the owner chooses it |
-| 4 | Experiment A: T14 to T16 | The report is published, whether the criteria are met or not | Next: the E05 local variant, if chosen, with T20 added. The full E05 waits for a stronger model |
-| 5 | Experiment B: T17 and T18 | The report is published, whether the criteria are met or not | Next: E06 and E07, as two experiments |
-| 6 | Experiment C: T19, with the live-sales mix | The report is published, whether the criteria are met or not | Next: E08 |
+| 4 | Experiment A: T14 to T16 | The report is published, whether the criteria are met or not | Next: the E05 local variant, if chosen, with T20 added. The full E05 waits for a stronger model. Parked on 2026-11-29 |
+| 5 | Experiment B: T17 and T18 | The report is published, whether the criteria are met or not | Next: E06 and E07, as two experiments. Parked on 2026-11-29 |
+| 6 | Experiment C: T19, with the live-sales mix | The report is published, whether the criteria are met or not | Next: E08. Parked on 2026-11-29 |
 | 7 | The decision to build | Proposal: the product is built only if T14 and T17 are met. If T15 is not met, the verification layer is built on top of existing frameworks | The [decision map](decisions.md#decision-map) |
 
 ## Limits the plan carries

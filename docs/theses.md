@@ -30,7 +30,7 @@ Terms used in the criteria:
 | `of-kit` | Arm proposed for Round 2 and never built: the tool installs the whole piece with its adapter for the stack, and the model gets the contract of the gaps and the public tests. Planned first for Next.js and Django |
 | `kit-bare`, `kit-tests` | Arms of E04: the tool installs the service and the model fills one slot |
 | `workshop`, `workshop-gauge`, `line` | Arms of E05, all inside the same stack: from scratch, from scratch with the visible gauge, and pieces installed deterministically with the model filling the gaps |
-| `kit-rule`, `kit-piece` | Arms of E12: `kit-bare` with the rule of the slot copied next to the gap, and the same with the delicate part installed as a helper |
+| `kit-rule`, `kit-frame`, `kit-params` | Arms of E12, with `kit-bare` as the first rung: `kit-rule` is `kit-bare` with the task paragraph copied word for word next to the gap; `kit-frame` is the same rule, and the model writes only the body of the function; `kit-params` is a parametrized function that the piece ships with no default values, and the model writes only the values |
 | `whole`, `all-at-once` | Arms sketched for E13: the service asked for whole, and every slot filled in one run with no gauge between them |
 | `full`, `index`, `similarity` | Arms of E09: every piece card in the prompt, one line per piece followed by a fetch of the full card, and the top cards by embedding similarity |
 | Slot | A gap as the bench cuts it: one pure function with one business rule |
@@ -49,6 +49,8 @@ Does a gauge the model can see make the gaps it fills correct, and does it matte
 | T26 | A gauge written independently from the contract of the piece lets through fewer real wrong answers than the current 12 checks, with the same model | The wrong answers of the E04 confirmatory campaign, replayed against the `public` gauge (the 12 checks of E04) and against an `independent` gauge. Outcome: the share of wrong answers that pass the gauge | To be fixed before any confirmatory replay. **Not set.** Proposed by the assistant on 2026-11-22, at the owner's request of that day | `proposed` | [E11](../experiments/E11-gauge-replay/README.md) |
 
 T26 differs from T18 in what it measures. T18 compares a gauge the agent wrote for itself with an independent one, during a run. T26 measures gauges on answers that already exist, with no model call.
+
+Since 2026-11-29 E11 has two stages. Stage 1 is rule coverage of the gauges: mutants of the reference with one rule removed, plus the distinct wrong answers of E04, judged by the 4 basic checks, the 12 public checks and the hidden judge. It uses no model and has no criterion, and it is not a thesis. Stage 2 is the replay of T26, unchanged, after stage 1. The owner approved stage 1 on 2026-11-29; its design details are a proposal of the assistant.
 
 ## RQ2 Assembly
 
@@ -103,9 +105,9 @@ Does the result hold as models get stronger?
 | --- | --- | --- | --- | --- | --- |
 | T6 | It also helps with large models | The same experiment with a cloud model | To be fixed before running it. **Not set** | `proposed` | Not assigned |
 | T10 | The advantage holds with a bigger model | T9 repeated with a 14B model | T9 is also met with the 14B. **Proposed, never fixed** | `discarded` | [E02](../experiments/E02-no-model-controls/README.md) |
-| T25 | With a more capable model, the gauge in view raises correct runs and the loop repairs wrong answers | The design of E04 (same arms, slots, stacks and hidden suites) run with a more capable model. `kit-tests` against `kit-bare` on correct runs, and the share of runs with more than one attempt whose result changes after the first attempt | **Not set.** Stated by the owner on 2026-11-22 | `proposed` | Not assigned. It needs the owner's decision on model and budget, see the [open question](decisions.md#open-questions) |
+| T25 | With a more capable model, the gauge in view raises correct runs and the loop repairs wrong answers | The design of E04 (same arms, slots, stacks and hidden suites) run with a more capable model. `kit-tests` against `kit-bare` on correct runs, and the share of runs with more than one attempt whose result changes after the first attempt | **Proposed**, not confirmed. Thesis stated by the owner on 2026-11-22. The assistant proposed on 2026-11-29, in E14, the same test and d* = 30 points as T11 on correct runs; the loop is secondary with no verdict. The owner has not confirmed it | `proposed` | [E14](../experiments/E14-engine/README.md) |
 
-T25 differs from T6. T6 asks whether the piece helps with a large model. T25 asks whether the two things that failed in E04 with the 7B (the gauge in view raising correct runs, and the loop repairing wrong answers) change with a larger one. T25 is the first of [the three theses of 2026-11-22](#the-three-theses-of-2026-11-22).
+T25 differs from T6. T6 asks whether the piece helps with a large model. T25 asks whether the two things that failed in E04 with the 7B (the gauge in view raising correct runs, and the loop repairing wrong answers) change with a newer one. T25 is the first of [the three theses of 2026-11-22](#the-three-theses-of-2026-11-22). The owner approved the experiment on 2026-11-29: the design of E04 with only the model changed, candidate Qwen3.5 9B in 4 bits on a local GPU, 100 runs. It runs after a load check and an exploratory campaign of 20 runs, and the tag `prereg/E14` comes only after the owner confirms the criteria. It runs on the frozen instrument of E04, so it must run before any new arm lands.
 
 ## RQ7 Layers beyond backend
 
@@ -123,9 +125,9 @@ How should the pieces and what the line has learned reach the agent?
 | --- | --- | --- | --- | --- | --- |
 | T23 | The agent picks the right pieces from an index it can query, as often as from the whole catalog, with fewer tokens | `index` against `full`, with `similarity` as a third arm, at 10, 50 and 200 cards | **Not set.** Proposed by the assistant on 2026-11-21, after the owner's request of that day | `proposed` | [E09](../experiments/E09-finding-the-piece/README.md) |
 | T24 | Lessons kept from earlier visible check failures raise correctness at the first attempt | `kit-tests` with the lessons of the slot against `kit-tests` | **Not set.** Proposed by the assistant on 2026-11-21, after the owner's request of that day | `proposed` | [E10](../experiments/E10-lessons-from-the-gauge/README.md) |
-| T27 | A piece that carries its rules next to the gap and its delicate part already solved is filled correctly more often | `kit-piece` against `kit-bare`, at one call per run | **Not set.** Stated by the owner on 2026-11-22 with what would refute it, see [the note on T25, T27 and T28](#the-three-theses-of-2026-11-22) | `proposed` | [E12](../experiments/E12-piece-knowledge/README.md) |
+| T27 | A piece that carries its rules next to the gap and its delicate part already solved is filled correctly more often | `kit-params` against `kit-bare` on correct runs, at one call per run. E12 is a freedom ladder of four arms: `kit-bare`, `kit-rule`, `kit-frame`, `kit-params` | **Not set.** Stated by the owner on 2026-11-22 with what would refute it, see [the note on T25, T27 and T28](#the-three-theses-of-2026-11-22) | `proposed` | [E12](../experiments/E12-piece-knowledge/README.md) |
 
-T27 differs from T24 in where the added text comes from. T24 gives the model lessons taken from earlier failures of the same slot. T27 gives it the rule of the slot, copied from the task by the author of the piece before any run, and a helper for the delicate part.
+T27 differs from T24 in where the added text comes from. T24 gives the model lessons taken from earlier failures of the same slot. T27 gives it the rule of the slot, copied from the task by the author of the piece before any run, and then takes freedom away step by step: first only the body of the function, then only the values of its parameters. The owner approved the ladder on 2026-11-29. The arms, the parameters and the controls are proposals of the assistant. An earlier draft with a `kit-piece` arm and a helper as a separate ingredient no longer exists.
 
 ## Who set each criterion
 
@@ -141,9 +143,9 @@ A criterion that the owner has not confirmed stays `proposed` and cannot be prer
 | T15 (revised), T20, T21 | Proposed. The owner has not confirmed them | The assistant | 2026-11-17 |
 | T22 | Proposed after the E04 exploratory campaign. Confirmed by the owner on 2026-11-21 and preregistered with the tag `prereg/E04` on 2026-11-21 | The assistant | 2026-11-18 |
 | T23, T24 | Never set. The theses were proposed by the assistant after the owner's request of the same day. The owner has not confirmed them | The assistant | 2026-11-21 |
-| T25 | Never set. The thesis was stated by the owner on 2026-11-22, after the E04 verdicts. The owner has not set a criterion | Nobody. The owner stated the thesis | 2026-11-22 |
+| T25 | Proposed, not confirmed. The thesis was stated by the owner on 2026-11-22, after the E04 verdicts. The owner has not set a criterion. The assistant proposed one in [E14](../experiments/E14-engine/README.md) on 2026-11-29: the comparison and d* of T11 | The owner stated the thesis. The assistant proposed the criterion | 2026-11-22, criterion proposed 2026-11-29 |
 | T26 | Never set. The thesis was proposed by the assistant on 2026-11-22, at the owner's request of that day. The owner has not confirmed it | The assistant | 2026-11-22 |
-| T27, T28 | Never set. The owner stated both theses in the article of 2026-11-22, each with what would refute it in words and no number. The primary comparisons in the tables are the assistant's translation of the owner's test into arms, written on 2026-11-29 and not confirmed | Nobody. The owner stated the theses | 2026-11-22, registered 2026-11-29 |
+| T27, T28 | Never set. The owner stated both theses in the article of 2026-11-22, each with what would refute it in words and no number. The primary comparisons in the tables are the assistant's translation of the owner's test into arms, written on 2026-11-29 and not confirmed. For T27 the translation was rewritten on 2026-11-29 after the owner approved the freedom ladder: `kit-params` against `kit-bare` | Nobody. The owner stated the theses | 2026-11-22, registered 2026-11-29 |
 
 ## Notes
 

@@ -47,15 +47,18 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E02 no-model controls](../experiments/E02-no-model-controls/README.md) | 2026-11-10 and 11 | T8 to T10 | Ran without a model. The three theses were discarded |
 | [E03 exploratory run with loop fixes](../experiments/E03-exploratory-loop-fixes/README.md) | 2026-11-11 (UTC) | None, exploratory | Ran. Floor again |
 | [E04 slot gauge](../experiments/E04-slot-gauge/README.md) | 2026-11-21 and 22 | T11 to T13, T22 | Ran, 100 runs. T11 refuted, T22 supported, T12 and T13 undecidable. The T22 difference is 20 points, below the 30 named as d*, and all of it comes from one slot |
-| [E05 line against workshop](../experiments/E05-line-vs-workshop/README.md) | Not run | T14, T15, T16, T20 | Proposed |
-| [E06 piece questions](../experiments/E06-piece-questions/README.md) | Not run | T17 | Proposed |
-| [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed |
-| [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed |
-| [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed |
-| [E10 lessons from the gauge](../experiments/E10-lessons-from-the-gauge/README.md) | Not run | T24 | Proposed |
-| [E11 gauge replay](../experiments/E11-gauge-replay/README.md) | Not run | T26 | Proposed |
-| [E12 the piece carries the knowledge](../experiments/E12-piece-knowledge/README.md) | Not run | T27 | Proposed, designed on 2026-11-29 |
-| [E13 the full line](../experiments/E13-full-line/README.md) | Not run | T28 | Proposed, an outline |
+| [E05 line against workshop](../experiments/E05-line-vs-workshop/README.md) | Not run | T14, T15, T16, T20 | Proposed. Parked on 2026-11-29 |
+| [E06 piece questions](../experiments/E06-piece-questions/README.md) | Not run | T17 | Proposed. Parked on 2026-11-29 |
+| [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
+| [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
+| [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |
+| [E10 lessons from the gauge](../experiments/E10-lessons-from-the-gauge/README.md) | Not run | T24 | Proposed. Parked on 2026-11-29 |
+| [E11 gauge coverage and replay](../experiments/E11-gauge-replay/README.md) | Not run | T26 (stage 2) | Proposed, two stages with no model. Stage 1: which gauge catches each missing rule. Stage 2: replay of the E04 wrong answers against an independent gauge. Stage 1 added on 2026-11-29 |
+| [E12 the freedom ladder](../experiments/E12-piece-knowledge/README.md) | Not run | T27 | Proposed, designed on 2026-11-29. Four arms, from the whole file of one function to only the values of its parameters, 200 runs on the 7B |
+| [E13 the full line](../experiments/E13-full-line/README.md) | Not run | T28 | Proposed, an outline. Parked on 2026-11-29 |
+| [E14 the engine](../experiments/E14-engine/README.md) | Not run | T25 | Proposed on 2026-11-29. The design of E04 with only the model changed, Qwen3.5 9B in 4 bits, 100 runs. Criteria not confirmed |
+
+E05 to E10 and E13 are parked since 2026-11-29, by the owner's decision, until E12, E14 and E11 report. The order of work is in [`roadmap.md`](roadmap.md#now).
 
 ## History
 
