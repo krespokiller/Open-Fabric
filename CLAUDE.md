@@ -28,7 +28,7 @@ Every arm gets the same task (`bench/task/task.md`, a checkout service) in one o
 # from bench/
 node src/cli.mjs validate-gold --stacks nextjs,django   # references must pass 59/59 per stack (Docker)
 node src/cli.mjs selftest --stacks nextjs,django        # whole loop with a fake model, no tokens
-node --test "test/*.test.mjs"                           # unit tests of the harness (56), no Docker, no model
+node --test "test/*.test.mjs"                           # unit tests of the harness and the controls (103), no Docker, no model
 node src/cli.mjs run --model <name> --stacks nextjs,django --runs 3 --budget 6
 node src/cli.mjs report results/<dir>
 

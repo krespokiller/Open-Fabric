@@ -46,6 +46,7 @@ bench/
 | [`test/harness.test.mjs`](../bench/test/harness.test.mjs) | 16 unit tests of the harness: the judge client sends `Connection: close`; the hash covers the references, ignores dependency folders and line endings, and treats binary files byte for byte; the report counts a correct run over both suites; `runs.csv` keeps its columns and adds `slot`, `gauge_pass` and `correct`; `meta.json` keeps the slot list and the resume with another slot list is refused; `kitFeedbackText` | the same command |
 | [`test/arms-leak.test.mjs`](../bench/test/arms-leak.test.mjs) | 2 unit tests: no amount asserted by a hidden suite appears in any file under `arms/`, and the check itself finds a planted one. It reports locations, never values | the same command |
 | [`test/attempt-judge.test.mjs`](../bench/test/attempt-judge.test.mjs) | Unit tests of the per-attempt judgement, added on 2026-11-18 (`judgeAttempt` and `runLevelJudgement`) | the same command |
+| [`test/answer-marks.test.mjs`](../bench/test/answer-marks.test.mjs) | 18 unit tests of `controls/answer-marks.mjs`, added on 2026-11-29: the marks of each slot hold on the reference of both stacks, and the wrong answers seen in E04 are told apart | the same command |
 | [`task/task.md`](../bench/task/task.md) | The task text, sent to every arm | read in `buildMessages` |
 | [`arms/openfabric/piece.md`](../bench/arms/openfabric/piece.md) | The piece `commerce.checkout`. Arm contexts are cut from it by heading text | `publicTestsContext` and the `of-spec` and `of-code` branches of `armContext` |
 
