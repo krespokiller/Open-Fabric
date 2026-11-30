@@ -228,6 +228,14 @@ Not run yet.
 
 None. Not run yet.
 
+### The campaign stopped after 9 runs (2026-11-30, UTC)
+
+**What happened.** The campaign started at 23:31 UTC on 2026-11-29. At about 00:16 UTC the memory guard of the session that launched it stopped the launcher, because the machine was low on memory. 9 runs had finished and a tenth was in progress and left no result. No campaign process survived the stop and no container was left running, so no run was recorded by an orphaned process. Nothing was analysed.
+
+**Cause, as far as it can be told.** The assistant had lowered the threshold of the memory watchdog from the 5.5 GB of the exploratory campaign to 2 GB for this campaign (section 2, Operation), to stop the frequent drops of the Docker file cache. With 5.5 GB the lowest free memory seen in 82 minutes was 2.38 GB. With 2 GB it was 1.55 GB in 45 minutes. The drops that looked useless were holding the margin. The assistant first told the owner that an open browser was the cause; the owner pointed out that the browser had also been open during the exploratory campaign, and he was right.
+
+**Change for the rest of the campaign.** The threshold goes back to 5.5 GB, the setting under which the exploratory campaign finished. Nothing else changes: the campaign is resumed with the same command, directory, model and settings, as section 2 says for a campaign that stops early. The threshold changes how the machine is watched, not what the model receives or what the judge scores. The owner asked for the relaunch on 2026-11-29 (local time).
+
 ### Before the campaign (2026-11-29)
 
 - **The reference was validated again.** `validate-gold --stacks nextjs,django` passed 59 of 59 on both stacks on 2026-11-29, after the exploratory campaign and before the tag.
