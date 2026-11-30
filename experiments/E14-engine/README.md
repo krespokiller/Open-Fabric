@@ -236,6 +236,14 @@ None. Not run yet.
 
 **Change for the rest of the campaign.** The threshold goes back to 5.5 GB, the setting under which the exploratory campaign finished. Nothing else changes: the campaign is resumed with the same command, directory, model and settings, as section 2 says for a campaign that stops early. The threshold changes how the machine is watched, not what the model receives or what the judge scores. The owner asked for the relaunch on 2026-11-29 (local time).
 
+### The campaign stopped a second time, with 27 runs (2026-11-30, 01:46 UTC)
+
+**What happened.** The campaign resumed at about 00:26 UTC with the threshold at 5.5 GB. At 01:46 UTC the memory guard of the launching session stopped it again. 27 runs had finished. No campaign process survived and no container was left running. Nothing was analysed.
+
+**Memory was not short this time.** The log of the launcher shows 4.69 GB free one poll before the stop and 3.94 GB at the last poll, and 3.84 GB right after. This matches the second stop of E04 (section 5 of that record): the guard acts with about a quarter of the memory free, while the session is idle. With this model the watchdog cannot hold free memory above that level: it dropped the cache 66 times over the two launches and free memory stayed near 4 GB.
+
+**What it means for the rest of the campaign.** A campaign launched from the session will be stopped again. The assistant did not relaunch it: the owner was away and had been told it would not be relaunched without him. The two ways to finish are to launch the same command from a terminal outside the session, or to start the session with the setting that turns the guard off. The command, the directory, the model and the settings do not change, and the 27 runs are kept.
+
 ### Written during the campaign, before any analysis (2026-11-30, 01:00 UTC)
 
 Added by the assistant with 17 of the 100 runs finished. It changes no criterion and no rule. The assistant has read the exploratory results (section 3). Of the confirmatory campaign it has read the count of finished runs, the memory log, and two lines of the campaign log seen while checking that the process was alive: one attempt that failed to build and one run that passed the first hidden suite. Nothing was counted.
