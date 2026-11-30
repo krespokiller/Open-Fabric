@@ -12,9 +12,18 @@
 // after. The install, build, start and judge step is the one of unfilled-slots.mjs (same functions, same order), with the
 // slot file replaced by the mutant or the answer instead of by the unfilled stub.
 //
+// A second catalog measures the rules that live OUTSIDE the slots (--catalog service). A mutant there is a set of exact text
+// edits (controls/mutants/service-rules.json) applied to any non-slot file of the installed reference: the reference is
+// installed with no slot replaced, each edit must find its text exactly once (a miss stops the run, never a silent no-op),
+// and a slot file is refused. The area of the rule goes in the slot column of the CSV. --check validates that catalog against
+// the gold files, with no Docker and no model.
+//
 // From bench/:  node controls/rule-coverage.mjs --stacks nextjs,django [--slots a,b] [--rules S1,W1]
 //                                              [--answers results/<campaign>] --out results/<dir>
-// Exit code: 0 everything ran; 1 the reference control failed, or a replay could not run for a machine reason, or the hash moved;
+//               node controls/rule-coverage.mjs --catalog service --stacks nextjs,django [--rules ID1] --out results/<dir>
+//               node controls/rule-coverage.mjs --catalog service --check
+// Exit code: 0 everything ran; 1 the reference control failed, or a replay could not run for a machine reason (a service edit
+//            that does not apply counts), or the hash moved, or --check found a problem;
 //            2 bad arguments or an unreadable --answers directory.
 // No hidden test id, name or expected value is printed or written: only counts. --answers reads runs.csv and the transcripts,
 // never metrics.json. Each row is appended to <out>/rule-coverage.csv as soon as its replay is judged; running again with
@@ -45,12 +54,16 @@ const TEXT_COLUMNS = new Set(['stack', 'slot', 'kind', 'id', 'experiment_hash', 
 
 class RuleCoverageArgError extends Error {}
 
-const USAGE = `Usage: node controls/rule-coverage.mjs --out DIR [--stacks a,b] [--slots a,b] [--rules S1,W1] [--answers DIR] [--runtime docker]
-  --out      output folder under results/ (required); running again with the same folder continues where it stopped
+const USAGE = `Usage: node controls/rule-coverage.mjs --out DIR [--catalog slots|service] [--stacks a,b] [--slots a,b] [--rules S1,W1] [--answers DIR] [--runtime docker]
+       node controls/rule-coverage.mjs --catalog service --check
+  --out      output folder under results/ (required, except with --check); running again with the same folder continues where it stopped
+  --catalog  slots|service. slots (default): one slot file replaced by a mutant. service: exact text edits to non-slot files of the
+             installed reference (controls/mutants/service-rules.json); the area of the rule goes in the slot column
   --stacks   default: every stack that has slots
-  --slots    default: every slot of the stacks
-  --rules    only these mutants (ids of controls/mutants/rules.json); it does not narrow the answers
-  --answers  a kit campaign folder (runs.csv and runs/*/transcript.jsonl): its distinct wrong first answers are replayed too`;
+  --slots    default: every slot of the stacks (not with --catalog service)
+  --rules    only these mutants (ids of controls/mutants/rules.json, or of service-rules.json with --catalog service); it does not narrow the answers
+  --answers  a kit campaign folder (runs.csv and runs/*/transcript.jsonl): its distinct wrong first answers are replayed too (not with --catalog service)
+  --check    with --catalog service: validate the whole service catalog against the gold files (no Docker, no model); one line per problem, then a count; exit 1 if any`;
 
 const csvList = (text) => text.split(',').map((s) => s.trim()).filter(Boolean);
 
@@ -180,6 +193,98 @@ export function mutantItems({ rules, cells, ruleIds = null, dir = MUTANTS_DIR, s
   return items;
 }
 
+// ---- the service catalog (rules outside the slots) -----------------------------------------------------------------------
+
+export const SERVICE_RULES_FILE = 'service-rules.json';
+export const CATALOGS = ['slots', 'service'];
+
+// A service edit that cannot be applied: a bug of the catalog, never a machine problem.
+export class CatalogEditError extends Error {}
+
+export function loadServiceRules(dir = MUTANTS_DIR) {
+  return JSON.parse(fs.readFileSync(path.join(dir, SERVICE_RULES_FILE), 'utf8'));
+}
+
+const occurrences = (text, find) => (find === '' ? 0 : text.split(find).length - 1);
+
+// The slot files of a stack, as the harness knows them.
+const stackSlotFiles = (stack) => Object.values(loadStack(stack).kit?.slots ?? {});
+const sameFile = (a, b) => path.posix.normalize(String(a).replace(/\\/g, '/')) === path.posix.normalize(String(b).replace(/\\/g, '/'));
+
+// One plan item per rule and selected stack that has edits, in the order of the catalog; a rule with no edits for a stack is
+// listed apart as skipped.
+export function serviceItems({ rules, stacks, ruleIds = null }) {
+  const items = [];
+  const skipped = [];
+  for (const stack of stacks) {
+    for (const [rule, info] of Object.entries(rules)) {
+      if (ruleIds && !ruleIds.includes(rule)) continue;
+      const edits = info.edits?.[stack];
+      if (!edits) skipped.push({ stack, id: rule });
+      else items.push({ stack, slot: info.area, kind: 'mutant', id: rule, multiplicity: 1, content: null, edits });
+    }
+  }
+  return { items, skipped };
+}
+
+// Applies the edits to the installed copy, in order. Each "find" must occur exactly once in the file as it is at that
+// moment; a missing file, a slot file or a path outside the workspace stops the item. `who` names rule and stack.
+export function applyEdits(workspace, edits, who, slotFiles = new Set()) {
+  const root = path.resolve(workspace);
+  for (const { file, find, replace } of edits) {
+    const target = path.resolve(root, file);
+    if (path.relative(root, target).startsWith('..') || path.isAbsolute(path.relative(root, target))) throw new CatalogEditError(`${who}: ${file} is outside the workspace`);
+    if ([...slotFiles].some((s) => sameFile(s, file))) throw new CatalogEditError(`${who}: ${file} is a slot file, and slots are measured by the slot catalog`);
+    if (!fs.existsSync(target) || !fs.statSync(target).isFile()) throw new CatalogEditError(`${who}: ${file} does not exist in the installed reference`);
+    const text = fs.readFileSync(target, 'utf8');
+    const n = occurrences(text, find);
+    if (n !== 1) throw new CatalogEditError(`${who}: "find" occurs ${n} times in ${file}, expected exactly once`);
+    fs.writeFileSync(target, text.replace(find, () => replace)); // a function: "$&" in the replacement stays literal
+  }
+}
+
+// Validates the whole service catalog against the gold files. One line per problem (empty: the catalog is fine) and the
+// number of edits looked at. `edits` of one file are followed in order, as applyEdits applies them.
+export function checkServiceCatalog(rules, { slotRules = {}, goldDir, slotFilesOf = stackSlotFiles, stacks }) {
+  const problems = [];
+  let edits = 0;
+  if (!rules || typeof rules !== 'object' || Array.isArray(rules)) return { problems: ['the catalog is not an object of rules'], rules: 0, edits };
+  const text = (v) => typeof v === 'string' && v.trim() !== '';
+  for (const [id, info] of Object.entries(rules)) {
+    if (slotRules[id]) problems.push(`${id}: the id is also a rule of the slot catalog`);
+    if (!info || typeof info !== 'object' || Array.isArray(info)) { problems.push(`${id}: the rule is not an object`); continue; }
+    for (const field of ['area', 'description', 'task']) if (!text(info[field])) problems.push(`${id}: "${field}" is missing or not a text`);
+    if (info.note !== undefined && typeof info.note !== 'string') problems.push(`${id}: "note" is not a text`);
+    if (info.area === ALL_SLOTS) problems.push(`${id}: the area "${ALL_SLOTS}" is reserved for the reference`);
+    if (!info.edits || typeof info.edits !== 'object' || Array.isArray(info.edits)) { problems.push(`${id}: "edits" is missing or not an object`); continue; }
+    if (!Object.keys(info.edits).length) problems.push(`${id}: "edits" has no stack`);
+    for (const [stack, list] of Object.entries(info.edits)) {
+      if (!Array.isArray(list)) { problems.push(`${id} ${stack}: edits is not a list`); continue; }
+      edits += list.length;
+      if (!stacks.includes(stack)) { problems.push(`${id} ${stack}: unknown stack (stacks with slots: ${stacks.join(', ')})`); continue; }
+      if (!list.length) { problems.push(`${id} ${stack}: no edits`); continue; }
+      const slotFiles = slotFilesOf(stack);
+      const current = new Map(); // file -> the text after the edits so far
+      list.forEach((e, i) => {
+        if (!e || !text(e.file) || typeof e.find !== 'string' || typeof e.replace !== 'string') { problems.push(`${id} ${stack} edit ${i + 1}: needs text "file", "find" and "replace"`); return; }
+        const who = `${id} ${stack} ${e.file}`;
+        if (path.posix.isAbsolute(e.file.replace(/\\/g, '/')) || path.isAbsolute(e.file) || path.posix.normalize(e.file.replace(/\\/g, '/')).startsWith('..')) { problems.push(`${who}: the path is not inside the gold`); return; }
+        if (slotFiles.some((s) => sameFile(s, e.file))) { problems.push(`${who}: it is a slot file, and slots are measured by the slot catalog`); return; }
+        const gold = path.join(goldDir(stack), e.file);
+        if (!current.has(e.file)) {
+          if (!fs.existsSync(gold) || !fs.statSync(gold).isFile()) { problems.push(`${who}: the file does not exist in the gold`); return; }
+          current.set(e.file, fs.readFileSync(gold, 'utf8'));
+        }
+        const n = occurrences(current.get(e.file), e.find);
+        if (n !== 1) problems.push(`${who}: "find" occurs ${n} times, expected exactly once`);
+        else current.set(e.file, current.get(e.file).replace(e.find, () => e.replace));
+        if (e.replace === e.find) problems.push(`${who}: "replace" is the same as "find"`);
+      });
+    }
+  }
+  return { problems, rules: Object.keys(rules).length, edits };
+}
+
 // ---- the wrong answers of a campaign ---------------------------------------------------------------------------------
 
 // The content of the slot file as the harness applies an answer: the same parser (blocks "<<<FILE", the "```FILE"
@@ -250,8 +355,8 @@ export function groupAnswers(answers) {
 // ---- the replay ----------------------------------------------------------------------------------------------------
 
 // The real replay of one plan item, with the steps of unfilled-slots.mjs: the reference installed, the slot file replaced
-// (here by the mutant or the answer; the reference control replaces nothing), built, started, judged by the four suites,
-// stopped. Returns { built, counts } with no test id or name. Throws InfraError on a machine problem.
+// (here by the mutant or the answer; the reference control replaces nothing; a service mutant has its text edits applied
+// instead), built, started, judged by the four suites, stopped. Returns { built, counts } with no test id or name. Throws InfraError on a machine problem.
 export function makeRunCell({ startApp: start = startApp, createWorkspace: create = createWorkspace, judge: judgeFn = judge, loadStack: load = loadStack, log = console.log } = {}) {
   return async (item, { out, runtime }) => {
     const stack = load(item.stack);
@@ -259,6 +364,7 @@ export function makeRunCell({ startApp: start = startApp, createWorkspace: creat
     try {
       const workspace = create(stack, path.join(dir, 'workspace'), { overlay: 'gold' });
       if (item.content !== null) fs.writeFileSync(path.join(workspace, stack.kit.slots[item.slot]), item.content);
+      if (item.edits) applyEdits(workspace, item.edits, `rule ${item.id}, stack ${item.stack}`, new Set(Object.values(stack.kit.slots)));
       log(`[${item.stack}/${item.slot}/${item.id}] building and starting (${runtime})...`);
       const app = await start(stack, workspace, { runtime, workDir: path.join(dir, 'app') }); // throws InfraError
       if (!app.ok) {
@@ -330,17 +436,43 @@ export function formatSummary(rows, rules) {
   return out.join('\n');
 }
 
+// The summary of the service catalog: one table per area (the area is in the slot column), then the mutants no gauge caught,
+// the ones that did not build and the rules skipped for a stack because the catalog has no edits there.
+export function formatServiceSummary(rows, rules, skipped = []) {
+  const order = Object.keys(rules);
+  const rank = (id) => (order.includes(id) ? order.indexOf(id) : order.length);
+  const mutants = rows.filter((r) => r.kind === 'mutant').sort((a, b) => a.stack.localeCompare(b.stack) || rank(a.id) - rank(b.id));
+  const areas = [...new Set([...order.map((id) => rules[id].area), ...mutants.map((r) => r.slot)])].filter((a) => mutants.some((r) => r.slot === a));
+  const out = [];
+  if (mutants.length) {
+    out.push('Service rule coverage: which gauge caught each mutant (basic = 4 checks, public = 12 checks, judge = both hidden suites)');
+    for (const area of areas) {
+      out.push('', `Area ${area}`);
+      out.push(table(['stack', 'rule', 'basic', 'public', 'judge'], mutants.filter((r) => r.slot === area).map((r) => [r.stack, r.id, r.basic_outcome, r.public_outcome, r.judge_outcome])));
+    }
+    out.push('', 'No gauge caught these mutants, the judge included:');
+    const hidden = invisibleMutants(rows);
+    out.push(hidden.length ? hidden.map((r) => `  ${r.stack} ${r.id} (${r.slot}): ${rules[r.id]?.description ?? ''}`.trimEnd()).join('\n') : '  (none)');
+    const stopped = mutants.filter((r) => !r.built);
+    if (stopped.length) out.push('', `The build stopped these mutants (a mutant is meant to build: read build-output.txt): ${stopped.map((r) => `${r.stack}/${r.id}`).join(', ')}`);
+  }
+  if (skipped.length) out.push('', `Skipped, the rule has no edits for the stack: ${skipped.map((s) => `${s.stack}/${s.id}`).join(', ')}`);
+  return out.join('\n');
+}
+
 // ---- the command line ----------------------------------------------------------------------------------------------
 
 // Validates the command line before anything is built. Stacks, slots and --out (and the refusal of a folder inside a
 // hashed folder) are checked by parseControlArgs of unfilled-slots.mjs. Throws RuleCoverageArgError.
-export function parseCoverageArgs(argv, { catalog = defaultCatalog(), rules = loadRules() } = {}) {
+// `serviceRules` is a function that loads the service catalog; it is called only with --catalog service.
+export function parseCoverageArgs(argv, { catalog = defaultCatalog(), rules = loadRules(), serviceRules = () => loadServiceRules() } = {}) {
   let values;
   try {
     ({ values } = parseArgs({
       args: argv,
       options: {
         stacks: { type: 'string' }, slots: { type: 'string' }, rules: { type: 'string' }, answers: { type: 'string' }, out: { type: 'string' },
+        catalog: { type: 'string', default: 'slots' }, check: { type: 'boolean' },
         runtime: { type: 'string', default: 'docker' }, help: { type: 'boolean', short: 'h' },
       },
     }));
@@ -348,6 +480,26 @@ export function parseCoverageArgs(argv, { catalog = defaultCatalog(), rules = lo
     throw new RuleCoverageArgError(`${e.message}\n${USAGE}`);
   }
   if (values.help) return { help: true };
+  if (!CATALOGS.includes(values.catalog)) throw new RuleCoverageArgError(`unknown --catalog "${values.catalog}" (${CATALOGS.join(' or ')})`);
+  const service = values.catalog === 'service';
+  if (values.check && !service) throw new RuleCoverageArgError('--check needs --catalog service');
+  if (service) {
+    for (const name of values.check ? ['slots', 'answers', 'stacks', 'rules', 'out'] : ['slots', 'answers']) {
+      if (values[name] === undefined) continue;
+      throw new RuleCoverageArgError(values.check
+        ? `--${name} does not apply with --check: --check validates the whole catalog`
+        : `--${name} does not apply with --catalog service (the service rules live outside the slots)`);
+    }
+  }
+  let serviceCatalog = null;
+  if (service) {
+    try {
+      serviceCatalog = serviceRules();
+    } catch (e) {
+      throw new RuleCoverageArgError(`cannot read controls/mutants/${SERVICE_RULES_FILE}: ${e.message}`);
+    }
+    if (values.check) return { mode: 'service', check: true, serviceRules: serviceCatalog, catalog };
+  }
   if (values.out === undefined) throw new RuleCoverageArgError(`--out is required\n${USAGE}`);
   const forward = ['--out', values.out, '--runtime', values.runtime];
   for (const name of ['stacks', 'slots']) if (values[name] !== undefined) forward.push(`--${name}`, values[name]);
@@ -362,23 +514,27 @@ export function parseCoverageArgs(argv, { catalog = defaultCatalog(), rules = lo
   if (values.rules !== undefined) {
     ruleIds = csvList(values.rules);
     if (!ruleIds.length) throw new RuleCoverageArgError('no rules selected');
-    for (const id of ruleIds) if (!rules[id]) throw new RuleCoverageArgError(`unknown rule "${id}" (known: ${Object.keys(rules).join(', ')})`);
+    const known = service ? serviceCatalog : rules;
+    for (const id of ruleIds) if (!known[id]) throw new RuleCoverageArgError(`unknown rule "${id}" (known: ${Object.keys(known).join(', ')})`);
   }
   let answers = null;
   if (values.answers !== undefined) {
     answers = path.resolve(values.answers);
     if (!fs.existsSync(path.join(answers, 'runs.csv'))) throw new RuleCoverageArgError(`--answers ${values.answers} has no runs.csv`);
   }
-  return { cells: base.plan, stacks: [...new Set(base.plan.map((c) => c.stack))], out: base.out, runtime: base.runtime, ruleIds, answers };
+  return {
+    mode: values.catalog, cells: base.plan, stacks: [...new Set(base.plan.map((c) => c.stack))], out: base.out, runtime: base.runtime, ruleIds, answers, serviceRules: serviceCatalog,
+  };
 }
 
 export async function main(argv, deps = {}) {
-  const { runCell = makeRunCell(), hash: hashOf = experimentHash, log = console.log, error = console.error, catalog, rulesDir = MUTANTS_DIR, slotFileOf = stackSlotInfo.slotFile, answerInfo = stackSlotInfo } = deps;
+  const { runCell = makeRunCell(), hash: hashOf = experimentHash, log = console.log, error = console.error, catalog, rulesDir = MUTANTS_DIR, slotFileOf = stackSlotInfo.slotFile, answerInfo = stackSlotInfo,
+    goldDir = (stack) => path.join(ROOT, 'stacks', stack, 'gold'), slotFilesOf = stackSlotFiles } = deps;
   let args;
   let rules;
   try {
     rules = loadRules(rulesDir);
-    args = parseCoverageArgs(argv, { catalog: catalog ?? defaultCatalog(), rules });
+    args = parseCoverageArgs(argv, { catalog: catalog ?? defaultCatalog(), rules, serviceRules: () => loadServiceRules(rulesDir) });
   } catch (e) {
     if (!(e instanceof RuleCoverageArgError)) throw e;
     error(`Error: ${e.message}`);
@@ -388,10 +544,20 @@ export async function main(argv, deps = {}) {
     log(USAGE);
     return 0;
   }
+  if (args.check) {
+    const stacks = args.catalog.all.filter((s) => args.catalog.slots[s].length);
+    const { problems, rules: ruleCount, edits } = checkServiceCatalog(args.serviceRules, { slotRules: rules, goldDir, slotFilesOf, stacks });
+    for (const p of problems) log(p);
+    log(`Checked ${ruleCount} rules and ${edits} edits: ${problems.length} problems`);
+    return problems.length ? 1 : 0;
+  }
+  const service = args.mode === 'service';
   let mutants;
+  let skipped = [];
   let answers = [];
   try {
-    mutants = mutantItems({ rules, cells: args.cells, ruleIds: args.ruleIds, dir: rulesDir, slotFileOf });
+    if (service) ({ items: mutants, skipped } = serviceItems({ rules: args.serviceRules, stacks: args.stacks, ruleIds: args.ruleIds }));
+    else mutants = mutantItems({ rules, cells: args.cells, ruleIds: args.ruleIds, dir: rulesDir, slotFileOf });
     if (args.answers) {
       const found = collectWrongAnswers(args.answers, answerInfo);
       const wanted = new Set(args.cells.map((c) => `${c.stack}/${c.slot}`));
@@ -448,11 +614,12 @@ export async function main(argv, deps = {}) {
     error('The reference does not pass every gauge, so nothing else can be read. No mutant or answer was replayed.');
     code = 1;
   } else if (args.stacks.every(referenceRow)) {
-    const summary = formatSummary(all.filter((r) => r.kind !== 'reference'), rules);
+    const rest = all.filter((r) => r.kind !== 'reference');
+    const summary = service ? formatServiceSummary(rest, args.serviceRules, skipped) : formatSummary(rest, rules);
     log(`\nThe reference passes every gauge in ${args.stacks.join(' and ')}.${summary ? `\n\n${summary}` : ''}`);
   }
   if (machineError) {
-    const kind = machineError instanceof InfraError ? `environment error (${machineError.kind})` : 'unexpected error';
+    const kind = machineError instanceof InfraError ? `environment error (${machineError.kind})` : machineError instanceof CatalogEditError ? 'catalog error' : 'unexpected error';
     error(`${kind}: ${String(machineError.message).split(/\r?\n/)[0]}; the control stopped, run it again with the same --out to continue`);
     code = 1;
   }

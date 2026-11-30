@@ -13,7 +13,7 @@ import { SUITES } from '../src/judge.mjs';
 import { loadStack } from '../src/workspace.mjs';
 import { SLOT_FUNCTION } from '../controls/answer-marks.mjs';
 import {
-  ALL_SLOTS, CSV_HEADER, MUTANTS_DIR, answerHash, collectWrongAnswers, extractSlotContent, formatSummary, gaugeCounts, gaugeOutcome,
+  ALL_SLOTS, CSV_HEADER, MUTANTS_DIR, answerHash, applyEdits, collectWrongAnswers, extractSlotContent, formatSummary, gaugeCounts, gaugeOutcome,
   groupAnswers, invisibleMutants, loadRules, main, makeRow, makeRunCell, parseCsv, referenceProblems, resumeState, rowKey, toCsv, toCsvRow,
 } from '../controls/rule-coverage.mjs';
 
@@ -545,4 +545,328 @@ test('nothing printed or written holds the id, the name or the message of a test
   assert.ok(everything.length > 1000);
   for (const secret of SECRETS) assert.ok(!everything.includes(secret), `leaked: ${secret}`);
   assert.equal(formatSummary(readCsv(out), rules).includes(SECRETS[1]), false);
+});
+
+// ---- the service catalog: rules that live outside the slots ----------------------------------------------------------------
+
+const GOLD_FILES = {
+  nextjs: { 'lib/of/handlers.ts': 'export const limit = 10;\nexport const mode = "strict";\n', 'lib/of/cart.ts': 'export const cart = 1;\n' },
+  django: { 'core/views.py': 'LIMIT = 10\nMODE = "strict"\n', 'core/cart.py': 'cart = 1\n' },
+};
+const edit = (file, find, replace) => ({ file, find, replace });
+const SERVICE_CATALOG = {
+  ID1: {
+    area: 'idempotency', description: 'a replayed request creates a second order', task: 'checkout',
+    edits: { nextjs: [edit('lib/of/handlers.ts', 'limit = 10', 'limit = 99; // MUTANT-ID1')], django: [edit('core/views.py', 'LIMIT = 10', 'LIMIT = 99  # MUTANT-ID1')] },
+  },
+  ID2: {
+    area: 'validation', description: 'the mode is not checked', task: 'checkout', note: 'only in nextjs',
+    edits: { nextjs: [edit('lib/of/handlers.ts', 'mode = "strict"', 'mode = "loose"; // MUTANT-ID2')] },
+  },
+  ID3: {
+    area: 'validation', description: 'the limit is not enforced', task: 'checkout',
+    edits: { nextjs: [edit('lib/of/handlers.ts', 'limit = 10', 'limit = 0; // MUTANT-ID3')], django: [edit('core/views.py', 'LIMIT = 10', 'LIMIT = 0  # MUTANT-ID3')] },
+  },
+};
+const SLOT_RULES_FIXTURE = { S1: { slot: 'signature', stacks: ['nextjs', 'django'], description: 'the signature is not checked at all' } };
+
+// A rules folder (rules.json and service-rules.json) and a gold root, in a temp folder.
+function serviceFixture(catalog = SERVICE_CATALOG, gold = GOLD_FILES) {
+  const base = path.join(tmp, `service-${++counter}`);
+  const rulesDir = path.join(base, 'mutants');
+  const goldRoot = path.join(base, 'gold');
+  fs.mkdirSync(rulesDir, { recursive: true });
+  fs.writeFileSync(path.join(rulesDir, 'rules.json'), JSON.stringify(SLOT_RULES_FIXTURE));
+  fs.writeFileSync(path.join(rulesDir, 'service-rules.json'), JSON.stringify(catalog));
+  for (const [stack, files] of Object.entries(gold)) {
+    for (const [file, text] of Object.entries(files)) {
+      fs.mkdirSync(path.dirname(path.join(goldRoot, stack, file)), { recursive: true });
+      fs.writeFileSync(path.join(goldRoot, stack, file), text);
+    }
+  }
+  return { rulesDir, goldRoot, goldDir: (stack) => path.join(goldRoot, stack) };
+}
+
+// A machine whose installed reference is the fixture gold of the stack. startApp reads the text of the files: the marker
+// "MUTANT-<id>" names the mutant, and no marker means the reference.
+function serviceMachine(fx, behaviour, { onStart = () => {} } = {}) {
+  const calls = [];
+  const apps = new Map();
+  const deps = {
+    loadStack,
+    log: () => {},
+    createWorkspace: (stack, dest) => {
+      fs.cpSync(path.join(fx.goldRoot, stack.name), dest, { recursive: true });
+      return dest;
+    },
+    startApp: async (stack, workspace) => {
+      const text = fs.readdirSync(workspace, { recursive: true, withFileTypes: true }).filter((e) => e.isFile())
+        .map((e) => fs.readFileSync(path.join(e.parentPath, e.name), 'utf8')).join('\n');
+      const id = /MUTANT-(\w+)/.exec(text)?.[1] ?? 'reference';
+      calls.push(`${stack.name}/${id}`);
+      onStart(stack, workspace, id);
+      const b = behaviour(id, stack.name);
+      if (!b.built) return { ok: false, phase: 'build', reason: 'x', output: 'build output' };
+      const baseUrl = `fake://${calls.length}`;
+      apps.set(baseUrl, b.failing ?? {});
+      return { ok: true, baseUrl, psp: { reset: async () => {} }, stop: async () => {} };
+    },
+    judge: async (baseUrl, psp, names) => names.flatMap((suite) => SUITES[suite].map((_, i) => ({ suite, pass: i >= (apps.get(baseUrl)[suite] ?? 0) }))),
+  };
+  return { calls, runCell: makeRunCell(deps) };
+}
+
+const serviceBehaviour = (id, stack) => {
+  if (id === 'reference') return { built: true };
+  if (id === 'ID2') return { built: true, failing: { hidden: 1 } }; // only the judge sees it
+  if (id === 'ID3' && stack === 'django') return { built: true }; // nothing sees it
+  if (id === 'ID3') return { built: false }; // does not build
+  return { built: true, failing: { smoke: 1, public: 1, hidden: 1 } };
+};
+
+const runService = (fx, args, machine, io = quiet()) => main(['--catalog', 'service', ...args], {
+  runCell: machine.runCell, hash: () => 'h1', rulesDir: fx.rulesDir, goldDir: fx.goldDir, ...io,
+});
+
+test('service mode loads the catalog and plans the reference of each stack, then one item per rule and stack that has edits, with the area in the slot column', async () => {
+  const fx = serviceFixture();
+  const out = outDir();
+  const io = quiet();
+  const m = serviceMachine(fx, serviceBehaviour);
+  const code = await runService(fx, ['--stacks', 'nextjs,django', '--out', out], m, io);
+  assert.equal(code, 0, io.text());
+  assert.deepEqual(m.calls, ['nextjs/reference', 'django/reference', 'nextjs/ID1', 'nextjs/ID2', 'nextjs/ID3', 'django/ID1', 'django/ID3']);
+  const rows = readCsv(out);
+  assert.equal(fs.readFileSync(path.join(out, 'rule-coverage.csv'), 'utf8').split('\n')[0], CSV_HEADER);
+  const cell = (stack, id) => rows.find((r) => r.stack === stack && r.id === id);
+  assert.deepEqual([cell('nextjs', 'ID1').slot, cell('nextjs', 'ID1').kind, cell('nextjs', 'ID1').multiplicity, cell('nextjs', 'ID1').experiment_hash], ['idempotency', 'mutant', 1, 'h1']);
+  assert.equal(cell('nextjs', 'ID2').slot, 'validation');
+  assert.deepEqual([cell('nextjs', 'reference').slot, cell('django', 'reference').judge_outcome], ['all', 'let through']);
+  assert.deepEqual([cell('nextjs', 'ID1').basic_outcome, cell('nextjs', 'ID2').public_outcome, cell('nextjs', 'ID2').judge_outcome], ['caught', 'let through', 'caught']);
+  assert.deepEqual([cell('nextjs', 'ID3').built, cell('django', 'ID3').judge_outcome], [0, 'let through']);
+  assert.equal(rows.length, 2 + 5);
+  assert.equal(fs.existsSync(path.join(out, 'nextjs', 'idempotency', 'ID1', 'workspace')), false);
+});
+
+test('service mode: --rules narrows by the ids of the service catalog, and an id of the slot catalog is unknown there', async () => {
+  const fx = serviceFixture();
+  const m = serviceMachine(fx, serviceBehaviour);
+  assert.equal(await runService(fx, ['--stacks', 'django', '--rules', 'ID3,ID1', '--out', outDir()], m), 0);
+  assert.deepEqual(m.calls, ['django/reference', 'django/ID1', 'django/ID3'], 'the order of the catalog, not of --rules');
+  const io = quiet();
+  const m2 = serviceMachine(fx, serviceBehaviour);
+  assert.equal(await runService(fx, ['--stacks', 'django', '--rules', 'S1', '--out', outDir()], m2, io), 2);
+  assert.match(io.errors.join('\n'), /unknown rule "S1" \(known: ID1, ID2, ID3\)/);
+  assert.deepEqual(m2.calls, []);
+});
+
+test('service mode refuses --slots and --answers, an unknown --catalog and a missing catalog file, before anything is built', async () => {
+  const fx = serviceFixture();
+  const cases = [
+    [['--slots', 'cart'], /--slots does not apply with --catalog service/],
+    [['--answers', makeCampaign([])], /--answers does not apply with --catalog service/],
+  ];
+  for (const [args, re] of cases) {
+    const io = quiet();
+    const m = serviceMachine(fx, serviceBehaviour);
+    assert.equal(await runService(fx, ['--stacks', 'nextjs', '--out', outDir(), ...args], m, io), 2, args.join(' '));
+    assert.match(io.errors.join('\n'), re);
+    assert.deepEqual(m.calls, []);
+  }
+  const io = quiet();
+  assert.equal(await main(['--catalog', 'nosuch', '--out', outDir()], { runCell: serviceMachine(fx, serviceBehaviour).runCell, hash: () => 'h1', rulesDir: fx.rulesDir, ...io }), 2);
+  assert.match(io.errors.join('\n'), /unknown --catalog "nosuch" \(slots or service\)/);
+  const empty = path.join(tmp, `service-empty-${++counter}`);
+  fs.mkdirSync(empty, { recursive: true });
+  fs.copyFileSync(path.join(fx.rulesDir, 'rules.json'), path.join(empty, 'rules.json'));
+  const io2 = quiet();
+  assert.equal(await main(['--catalog', 'service', '--out', outDir()], { runCell: serviceMachine(fx, serviceBehaviour).runCell, hash: () => 'h1', rulesDir: empty, ...io2 }), 2);
+  assert.match(io2.errors.join('\n'), /service-rules\.json/);
+  const io3 = quiet();
+  assert.equal(await main(['--check'], { rulesDir: fx.rulesDir, goldDir: fx.goldDir, ...io3 }), 2);
+  assert.match(io3.errors.join('\n'), /--check needs --catalog service/);
+  const io4 = quiet();
+  assert.equal(await main(['--catalog', 'service', '--check', '--rules', 'ID1'], { rulesDir: fx.rulesDir, goldDir: fx.goldDir, ...io4 }), 2);
+  assert.match(io4.errors.join('\n'), /--check validates the whole catalog/);
+});
+
+test('service mode installs the reference with no slot replaced, then applies each edit once to the installed copy and leaves the gold alone', async () => {
+  const fx = serviceFixture();
+  const seen = {};
+  const m = serviceMachine(fx, serviceBehaviour, {
+    onStart: (stack, workspace, id) => {
+      seen[`${stack.name}/${id}`] = Object.fromEntries(Object.keys(GOLD_FILES[stack.name]).map((f) => [f, fs.readFileSync(path.join(workspace, f), 'utf8')]));
+    },
+  });
+  assert.equal(await runService(fx, ['--stacks', 'nextjs', '--rules', 'ID1', '--out', outDir()], m), 0);
+  assert.deepEqual(seen['nextjs/reference'], GOLD_FILES.nextjs, 'the reference is installed as it is');
+  assert.deepEqual(seen['nextjs/ID1'], { 'lib/of/handlers.ts': 'export const limit = 99; // MUTANT-ID1;\nexport const mode = "strict";\n', 'lib/of/cart.ts': GOLD_FILES.nextjs['lib/of/cart.ts'] });
+  assert.equal(fs.readFileSync(path.join(fx.goldRoot, 'nextjs', 'lib/of/handlers.ts'), 'utf8'), GOLD_FILES.nextjs['lib/of/handlers.ts']);
+});
+
+test('service mode: several edits of one item apply in order, and a "$&" in the replacement stays literal', () => {
+  const dir = path.join(tmp, `apply-${++counter}`);
+  fs.mkdirSync(dir, { recursive: true });
+  fs.writeFileSync(path.join(dir, 'a.txt'), 'one two\n');
+  applyEdits(dir, [edit('a.txt', 'one', 'uno $&'), edit('a.txt', 'uno $& two', 'dos')], 'rule R, stack s', new Set());
+  assert.equal(fs.readFileSync(path.join(dir, 'a.txt'), 'utf8'), 'dos\n');
+});
+
+test('service mode: an edit whose "find" occurs zero or several times fails loudly, naming the rule, the stack and the file, and writes no row for it', async () => {
+  for (const [find, times] of [['absent text', 0], ['export', 2]]) {
+    const catalog = { ID1: { ...SERVICE_CATALOG.ID1, edits: { nextjs: [edit('lib/of/handlers.ts', find, 'x')] } } };
+    const fx = serviceFixture(catalog);
+    const out = outDir();
+    const io = quiet();
+    const m = serviceMachine(fx, serviceBehaviour);
+    assert.equal(await runService(fx, ['--stacks', 'nextjs', '--out', out], m, io), 1);
+    assert.match(io.errors.join('\n'), new RegExp(`rule ID1, stack nextjs: "find" occurs ${times} times in lib/of/handlers\\.ts, expected exactly once`));
+    assert.match(io.errors.join('\n'), /catalog error/);
+    assert.deepEqual(m.calls, ['nextjs/reference'], 'the broken mutant was never started');
+    assert.deepEqual(readCsv(out).map(rowKey), ['nextjs/all/reference/reference']);
+  }
+});
+
+test('service mode: an edit of a missing file, of a slot file or outside the workspace fails loudly', async () => {
+  const cases = [
+    ['lib/of/nosuch.ts', /lib\/of\/nosuch\.ts does not exist/],
+    ['lib/of/cart.ts', /lib\/of\/cart\.ts is a slot file/],
+    ['../escape.ts', /outside the workspace/],
+  ];
+  for (const [file, re] of cases) {
+    const fx = serviceFixture({ ID1: { ...SERVICE_CATALOG.ID1, edits: { nextjs: [edit(file, 'cart', 'x')] } } });
+    const io = quiet();
+    const m = serviceMachine(fx, serviceBehaviour);
+    assert.equal(await runService(fx, ['--stacks', 'nextjs', '--out', outDir()], m, io), 1, file);
+    assert.match(io.errors.join('\n'), re);
+    assert.match(io.errors.join('\n'), /rule ID1, stack nextjs/);
+    assert.deepEqual(m.calls, ['nextjs/reference']);
+  }
+});
+
+const check = async (fx, over = {}) => {
+  const io = quiet();
+  const code = await main(['--catalog', 'service', '--check'], { rulesDir: fx.rulesDir, goldDir: fx.goldDir, ...over, ...io });
+  return { code, lines: io.logs, io };
+};
+
+test('--check on a clean catalog prints the count line and exits 0, with no machine, no hash and no --out', async () => {
+  const fx = serviceFixture();
+  let hashed = false;
+  const { code, lines, io } = await check(fx, { hash: () => { hashed = true; return 'h'; }, runCell: () => { throw new Error('no machine'); } });
+  assert.equal(code, 0, io.text());
+  assert.deepEqual(lines, ['Checked 3 rules and 5 edits: 0 problems']);
+  assert.equal(hashed, false);
+  assert.deepEqual(io.errors, []);
+});
+
+test('--check prints one line per problem, then the count, and exits 1: file, slot file, find zero or several times, replace equal to find', async () => {
+  const catalog = {
+    ID1: { ...SERVICE_CATALOG.ID1, edits: { nextjs: [edit('lib/of/nosuch.ts', 'a', 'b')], django: [edit('core/views.py', 'LIMIT = 10', 'LIMIT = 10')] } },
+    ID2: { ...SERVICE_CATALOG.ID2, edits: { nextjs: [edit('lib/of/cart.ts', 'cart', 'x'), edit('lib/of/handlers.ts', 'absent', 'x'), edit('lib/of/handlers.ts', 'export', 'x')] } },
+  };
+  const { code, lines } = await check(serviceFixture(catalog));
+  assert.equal(code, 1);
+  assert.deepEqual(lines, [
+    'ID1 nextjs lib/of/nosuch.ts: the file does not exist in the gold',
+    'ID1 django core/views.py: "replace" is the same as "find"',
+    'ID2 nextjs lib/of/cart.ts: it is a slot file, and slots are measured by the slot catalog',
+    'ID2 nextjs lib/of/handlers.ts: "find" occurs 0 times, expected exactly once',
+    'ID2 nextjs lib/of/handlers.ts: "find" occurs 2 times, expected exactly once',
+    'Checked 2 rules and 5 edits: 5 problems',
+  ]);
+});
+
+test('--check follows the edits of one file in order, so a second edit can rely on the first', async () => {
+  const ok = { ID1: { ...SERVICE_CATALOG.ID1, edits: { nextjs: [edit('lib/of/handlers.ts', 'limit = 10', 'limit = 11'), edit('lib/of/handlers.ts', 'limit = 11', 'limit = 12')] } } };
+  assert.equal((await check(serviceFixture(ok))).code, 0);
+  const twice = { ID1: { ...SERVICE_CATALOG.ID1, edits: { nextjs: [edit('lib/of/handlers.ts', 'limit = 10', 'limit = 11'), edit('lib/of/handlers.ts', 'limit = 10', 'limit = 12')] } } };
+  const r = await check(serviceFixture(twice));
+  assert.equal(r.code, 1);
+  assert.match(r.lines[0], /ID1 nextjs lib\/of\/handlers\.ts: "find" occurs 0 times/);
+});
+
+test('--check reports missing fields, an id of the slot catalog, an unknown stack and empty or malformed edits', async () => {
+  const catalog = {
+    S1: SERVICE_CATALOG.ID1,
+    ID2: { description: 'x', task: 'checkout', edits: { nextjs: [edit('lib/of/handlers.ts', 'limit = 10', 'limit = 11')] } },
+    ID3: { ...SERVICE_CATALOG.ID1, edits: { spring: [edit('a', 'b', 'c')], django: [], nextjs: [{ file: 'lib/of/handlers.ts', find: 'limit = 10' }] } },
+    ID4: { ...SERVICE_CATALOG.ID1, edits: {} },
+    ID5: { ...SERVICE_CATALOG.ID1, area: 'all' },
+  };
+  delete catalog.ID5.edits;
+  const { code, lines: raw } = await check(serviceFixture(catalog));
+  const lines = raw.map((l) => l.replace(/\(stacks with slots: [^)]*\)/, '(stacks with slots: ...)'));
+  assert.equal(code, 1);
+  assert.deepEqual(lines, [
+    'S1: the id is also a rule of the slot catalog',
+    'ID2: "area" is missing or not a text',
+    'ID3 spring: unknown stack (stacks with slots: ...)',
+    'ID3 django: no edits',
+    'ID3 nextjs edit 1: needs text "file", "find" and "replace"',
+    'ID4: "edits" has no stack',
+    'ID5: the area "all" is reserved for the reference',
+    'ID5: "edits" is missing or not an object',
+    'Checked 5 rules and 5 edits: 8 problems',
+  ]);
+});
+
+test('--check refuses a catalog that is not an object', async () => {
+  const r = await check(serviceFixture([]));
+  assert.equal(r.code, 1);
+  assert.deepEqual(r.lines, ['the catalog is not an object of rules', 'Checked 0 rules and 0 edits: 1 problems']);
+});
+
+test('the service summary groups the mutants by area and lists apart those no gauge caught, those that did not build and those skipped for a stack', async () => {
+  const fx = serviceFixture();
+  const out = outDir();
+  const io = quiet();
+  const m = serviceMachine(fx, serviceBehaviour);
+  assert.equal(await runService(fx, ['--stacks', 'nextjs,django', '--out', out], m, io), 0, io.text());
+  const text = io.logs.join('\n');
+  assert.match(text, /The reference passes every gauge in nextjs and django/);
+  const area = (name) => text.split(new RegExp(`^Area ${name}\\b.*$`, 'm'))[1].split(/\n\n/)[0];
+  assert.match(area('idempotency'), /nextjs\s+ID1\s+caught\s+caught\s+caught/);
+  assert.match(area('idempotency'), /django\s+ID1\s+caught\s+caught\s+caught/);
+  assert.match(area('validation'), /nextjs\s+ID2\s+let through\s+let through\s+caught/);
+  assert.doesNotMatch(area('idempotency'), /ID2/);
+  assert.match(text, /No gauge caught these mutants[^\n]*\n\s+django ID3 \(validation\): the limit is not enforced/);
+  assert.match(text, /The build stopped these mutants[^\n]*: nextjs\/ID3/);
+  assert.match(text, /Skipped, the rule has no edits for the stack: django\/ID2/);
+});
+
+test('service mode: a second run with the same --out skips the rows already written, and another experiment hash is refused', async () => {
+  const fx = serviceFixture();
+  const out = outDir();
+  assert.equal(await runService(fx, ['--stacks', 'django', '--out', out], serviceMachine(fx, serviceBehaviour)), 0);
+  const second = serviceMachine(fx, serviceBehaviour);
+  const io = quiet();
+  assert.equal(await runService(fx, ['--stacks', 'django', '--out', out], second, io), 0);
+  assert.deepEqual(second.calls, []);
+  assert.equal(io.logs.filter((l) => /taken from the earlier run/.test(l)).length, 3);
+  const io2 = quiet();
+  assert.equal(await main(['--catalog', 'service', '--stacks', 'django', '--out', out], { runCell: second.runCell, hash: () => 'h2', rulesDir: fx.rulesDir, ...io2 }), 1);
+  assert.match(io2.errors.join('\n'), /different experiment hash/);
+});
+
+test('service mode: a reference that fails a gauge stops the run before any mutant', async () => {
+  const fx = serviceFixture();
+  const io = quiet();
+  const m = serviceMachine(fx, (id, stack) => (id === 'reference' && stack === 'django' ? { built: true, failing: { hidden2: 1 } } : serviceBehaviour(id, stack)));
+  assert.equal(await runService(fx, ['--stacks', 'nextjs,django', '--out', outDir()], m, io), 1);
+  assert.deepEqual(m.calls, ['nextjs/reference', 'django/reference']);
+  assert.match(io.errors.join('\n'), /PROBLEM reference django: hidden2 fails the reference/);
+});
+
+test('--catalog slots is the default: the same plan and the same rows as without the option, and the usage text documents the new options', async () => {
+  const rowsOf = async (extra) => {
+    const out = outDir();
+    const m = fakeMachine(behaviour);
+    assert.equal(await main(['--stacks', 'nextjs', '--slots', 'webhook', ...extra, '--out', out], { runCell: m.runCell, hash: () => 'h1', ...quiet() }), 0);
+    return [m.calls, fs.readFileSync(path.join(out, 'rule-coverage.csv'), 'utf8')];
+  };
+  assert.deepEqual(await rowsOf(['--catalog', 'slots']), await rowsOf([]));
+  const help = spawnSync(process.execPath, [SCRIPT, '--help'], { cwd: ROOT, encoding: 'utf8', timeout: 20000 });
+  assert.match(help.stdout, /--catalog slots\|service/);
+  assert.match(help.stdout, /--check/);
 });
