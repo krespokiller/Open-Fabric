@@ -26,6 +26,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | What would make us build something? | [`decisions.md`](decisions.md#decision-map) |
 | Which product approach are we testing, and what comes next? | [`product.md`](product.md) |
 | What does the market look like? | [`../research/README.md`](../research/README.md) |
+| How do I run a campaign and its analysis alone? | [`runbook.md`](runbook.md) |
 | How do I run the bench? | [`../bench/README.md`](../bench/README.md) |
 | What does a word mean? | [`method.md`](method.md#vocabulary) |
 
