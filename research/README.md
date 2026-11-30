@@ -11,6 +11,7 @@ This folder holds the outside evidence the project reads before it designs an ex
 | [`2026-11-competitors/notes/catalogs-and-verticals.md`](2026-11-competitors/notes/catalogs-and-verticals.md) | English | Catalogs and registries, vertical building blocks, multitenant starter kits, and prior uses of the project name |
 | [`2026-11-competitors/notes/language-and-frontend.md`](2026-11-competitors/notes/language-and-frontend.md) | English | How well models and agents write Go, Rust, TypeScript and Python, and the frontend and mobile options in Go and Rust |
 | [`2026-11-competitors/notes/spec-driven-and-gauges.md`](2026-11-competitors/notes/spec-driven-and-gauges.md) | English | Spec-driven tools, tests as a gauge, non-technical approvers, and prompt-to-app builders |
+| [`2026-11-e2e-factory/README.md`](2026-11-e2e-factory/README.md) | English | Searched 2026-11-30 by an AI agent in one session: prior art and measured evidence on end-to-end software from verified pieces, work inside existing repositories, and UI as a verified piece. Two abstracts were re-read by the assistant; the rest was not checked again |
 
 The notes carry the sources and tag every claim: read in the primary source, stated by a vendor, taken from a third party, or the researcher's own inference. The report is built from the notes and keeps the tags.
 
