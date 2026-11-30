@@ -4,39 +4,55 @@ Paste this whole file as the first message of a new session opened in this repos
 
 ---
 
-You are continuing the OpenFabric research project. Work the way the last session did, and tell me what each sub-agent does.
+You are continuing the OpenFabric research project. One front at a time, and few, short messages: I have access to you until 2026-12-17 and a weekly token limit. Answer me in Spanish. Everything in the repository is in English, except the articles.
 
 ## Read first, in this order
 
-1. `CLAUDE.md`, then your memory for this project and the Engram context of project `open-fabric`.
-2. `docs/method.md`, `docs/theses.md`, `docs/product.md`.
-3. `experiments/E04-slot-gauge/README.md`, sections 1, 4, 6 and 7, then `experiments/E14-engine/README.md`, `experiments/E12-piece-knowledge/README.md` and `experiments/E11-gauge-replay/README.md`. `experiments/E13-full-line/README.md` is parked.
-4. `research/2026-11-abstractions/` (every file). If `manufacturing.md` or `other-fields.md` is missing, the previous session was cut off: ask me before redoing the research.
-5. `docs/articles/2026-11-22-primer-experimento.es.md`, the article as it stands.
+1. `CLAUDE.md`, then your memory for this project and the Engram context of project `open-fabric` (topics `experiments/e14/state` and `odd/freedom-ladder/tasks`).
+2. `docs/method.md` and `docs/theses.md`.
+3. `experiments/E12-piece-knowledge/README.md`, whole. Then `experiments/E14-engine/README.md`, sections 1, 4 and 7; `experiments/E04-slot-gauge/README.md`, section 4 from "Read after the verdicts"; and `experiments/E11-gauge-replay/README.md`.
+4. `odd/tasks/freedom-ladder.md`, if it exists. It is local and not in git: the feature document of this package, with its tasks and its log.
 
-## Where things stand (2026-11-29)
+Do not read `research/` or a parked record unless a design question needs it.
 
-- **E04 is reported.** T11 refuted (19 of 50 against 21 of 50), T22 supported (37 of 50 against 27 of 50, all of it from the `signature` slot), T12 and T13 undecidable. One 7B model, two stacks, five slots.
-- **What the recorded answers showed**, read after the experiment, so they are hypotheses:
-  - The `sha256=` prefix was written in the task and appears in 0 of 70 `signature` attempts.
-  - The discount code is the same plain `round()` in both stacks: correct 9 of 10 in Django, 0 of 10 in Next.js, because Python rounds half to even by default.
-  - The task text is about 12,000 characters. The model wrote the whole service correctly 0 of 34 times, and one gap 40 of 100 times.
-- **An informal probe, not evidence** (30 calls, no judge, run without my asking): with the rules of the function placed next to the gap the model used the rule in 14 of 15 answers, against 1 of 15 without. Its raw answers were not kept.
-- **These readings are now in the record:** E04, section 4, "Read after the verdicts". The counts were made again on 2026-11-29 and they hold. Two phrases of the article are shorter than the data: "24 retries" are 24 runs that tried again (120 further attempts), and "12 thousand characters" is the whole prompt, of which the task is about half.
-- **The article is published** on LinkedIn. The next publication goes with video, after the other theses are tested.
-- **T27 and T28 are registered** (2026-11-29), criterion not set. E13 is an outline for T28. Nothing has run.
-- **Why E04 failed, read from the answers** (E04, section 4, "What the model wrote, slot by slot"): 47 of the 60 wrong runs build and leave out a rule that is in the prompt, 13 do not fit the piece (the build stops them), and none gets a hard operation wrong. 16 of the 40 correct runs leave out a rule too and are saved by Python's rounding or by the installed code. The marks are in `bench/controls/answer-marks.mjs`.
-- **A reader suggested Qwen3.5.** Checked in public sources: it has a 4B and a 9B, no 7B, and both run locally. Not checked: whether the 9B loads on my machine and whether it beats Qwen2.5-Coder 7B on code. I said to try it first, before a paid model.
-- **On 2026-11-29 I approved a package of five decisions** that you proposed ("go, let's go with that package"):
-  1. E12 is rewritten as a freedom ladder for T27, first with the 7B: four arms (`kit-bare`, `kit-rule`, `kit-frame`, `kit-params`), one call per run, 200 runs, about 5.4 hours. The helper and the arm `kit-piece` of the earlier draft are gone, and the second model is no longer a block of E12.
-  2. T25 runs as a new record, E14: the design of E04 with only the model changed (candidate Qwen3.5 9B in 4 bits, local), 100 runs, on the frozen instrument of E04. First the load check, then an exploratory campaign of 20 runs, then I confirm the criteria, then the tag `prereg/E14`, then the confirmatory campaign.
-  3. E11 has two stages. Stage 1 is rule coverage of the gauges, with no model and no criterion. Stage 2 is the replay of T26, unchanged, after stage 1.
-  4. E05, E06, E07, E08, E09, E10, E13 and the amendment to G1 are parked until E12, E14 and E11 report. Their records and theses stay as they are.
-  5. A publication from data that already exists. A draft only; I publish.
-- **What exists now** (written on 2026-11-29; every design detail is a proposal of yours that I have not confirmed, and no criterion is set): the records of E12, E14 and E11, and the draft of the publication. Nothing has run and the model has not been checked to load.
-- **The order of work:** E14 first, because it must run before new arms change the harness hash. The rule-coverage script of E11 stage 1 can be built in parallel, because it lives in `bench/controls/`, outside the hash. The three new arms of E12 are built after the campaign of E14 ends.
+## Where things stand (2026-11-30)
 
-## The three theses to work on
+- **E04 is reported,** for Qwen2.5-Coder 7B: T11 refuted (19 of 50 correct runs with the tests in view against 21 of 50), T22 supported (37 against 27 of 50 right decisions, all from `signature`).
+- **E14 is reported,** for Qwen3.5 9B on the same frozen instrument: T25 refuted, 37 of 50 correct runs in each arm. The loop changed the judge result in 5 of 15 runs that tried again, none in `signature` (47 attempts with the gauge in view). Silent defects: 6 with the tests in view, 13 without. Between the two campaigns, described and not tested: 74 of 100 correct runs against 40.
+- **What the 7B wrote** (E04, section 4, read after the verdicts, so a hypothesis): 47 of the 60 wrong runs build and leave out a rule that is in the task, 13 do not fit the piece, none gets a hard operation wrong, and 16 of the 40 correct runs leave out a rule too and are saved by the language or by installed code.
+- **Two articles are published** on LinkedIn: `docs/articles/2026-11-22-primer-experimento.es.md` and `docs/articles/2026-11-30-motor-nuevo.es.md`.
+- **E11 stage 1 was launched on 2026-11-30,** in a terminal window of its own, and nobody has read its result. From `bench/`: `node controls/rule-coverage.mjs --stacks nextjs,django --answers results/E04-slot-gauge-confirmatory --out results/E11-rule-coverage`. It needs Docker and no model: 2 references, 54 mutants and the 35 distinct wrong answers of E04, about 2.5 hours. It writes `bench/results/E11-rule-coverage/rule-coverage.csv`, and its printed output is in `bench/results/E11-rule-coverage.log` (UTF-16: read it with PowerShell `Get-Content`). If it stopped early, the same command continues where it stopped.
+- **E12, the freedom ladder for T27, is a proposal of the assistant.** Nothing is built and no criterion is set. Four arms: `kit-bare`, `kit-rule`, `kit-frame`, `kit-params`; one call per run; 200 runs.
+- **The harness hash is free to change:** the campaign of E14 ended, so new arms can land.
+- **Where each model leaves room** (E14, section 7): with Qwen3.5 9B, `kit-bare` is correct in 28 of 30 runs of `cart`, `discount` and `ledger`, in 7 of 10 of `webhook` and in 2 of 10 of `signature`. With the 7B it was correct in 21 of 50 and in none of `signature` or `webhook`. The assistant recommended the 7B for E12 for that reason. I have not decided.
+
+## What I want from this session
+
+1. **Report E11 stage 1.** Check that it finished, read the result, write it into the record of E11, copy the data next to the record after the scan for local paths and hidden-test texts, and update the roadmap. Then tell me in a few lines which rules the gauges miss. It has no thesis and no verdict.
+2. **E12: ask me the open questions of its section 7,** one at a time, each with your recommendation first: the model, the criterion (30 points with 5 runs per cell, or 20 with 10), whether the parameter names are acceptable as part of the treatment, what happens to a slot whose parameters the judge cannot see, and whether the task text sits next to the parameters.
+3. **After my answers, build the three arms** (`kit-rule`, `kit-frame`, `kit-params`) with their controls and unit tests, and run what `CLAUDE.md` asks after a change in `bench/arms/`, `bench/src/` or `bench/stacks/`.
+4. **Then the loop of the method:** the exploratory campaign when I say so, my confirmation of the criteria, the tag `prereg/E12`, the confirmatory campaign in a window of its own, the report, and a draft of the article.
+5. **Before 2026-12-17, write a runbook** in `docs/`: how to run a campaign and its analysis with Node alone, with no assistant, so that I can continue by myself.
+
+Parked by me on 2026-11-29, until E12 and E11 report: E05, E06, E07, E08, E09, E10, E13 and the amendment to G1. Do not work on them and do not ask me about them.
+
+## How to work
+
+- **One front at a time.** One experiment, one post. Do not open a second front while one is running.
+- **You decide the technical details,** by rules written before the data, and you tell me afterwards. I decide the direction, the criteria and when to publish.
+- **Check before you propose.** Verify a claim in the code or in the data before you state it. Evidence over agreement, numbers before opinions, also against my thesis.
+- **Work inline by default.** Delegate only independent units that run in parallel: Sonnet for code, Haiku for runs. Tell me what each agent does and check its work before you commit it.
+- **No model run unless I ask for it in so many words.** "Stop everything" means every agent too.
+- **A long run goes in a terminal window of its own** (the rule and the command form are in `CLAUDE.md`). If a campaign I asked for is cut, relaunch it with the same command without asking and record the stop.
+- **One question at a time,** then wait.
+- **Commit and push to `main`** as work lands. Conventional commits, no AI attribution.
+- **The hidden suites** and their test names never go into a prompt, a record or your context. Read only the `Summary` lines of `validate-gold`. No usernames, emails, absolute paths or hostnames in a commit.
+- **Publications:** sarcastic titles, storytelling first, the full technical sheet last, "repeticiones" and never "corridas", no "LÁMINA" inside images. Load the draft in LinkedIn and never press publish: I review and publish.
+- **Save decisions and discoveries to Engram** as you go, and a session summary before you finish.
+
+## Background, only if a design question needs it
+
+### The three theses
 
 They are in the article and in the registry: T25, T27 and T28.
 
@@ -46,7 +62,7 @@ They are in the article and in the registry: T25, T27 and T28.
 
 Order I chose: 1 and 2 fix the stations, 3 builds the line. Since 2026-11-29 thesis 3 (E13) is parked.
 
-## References and what each one gives the design
+### References and what each one gives the design
 
 Full entries, sources and confidence are in `research/2026-11-abstractions/`. Do not quote a number from this table without checking it there.
 
@@ -71,24 +87,3 @@ Full entries, sources and confidence are in `research/2026-11-abstractions/`. Do
 | The dynamo and the computer (David 1990) | Economic history | The idea | The source behind "the factory" paragraph: no gain until the factory was reorganised |
 
 Popular versions the sources do not support: Whitney as the father of interchangeable parts, the 1-10-100 cost rule, the 1935 origin of the checklist, organ donation rates read as donations.
-
-## What I want from this session
-
-1. E14 is done, do not run it again: T25 is `refuted` for Qwen3.5 9B (37 of 50 correct runs in each arm, reported on 2026-11-30). Read sections 1, 4 and 7 of its record. If I ask, rewrite the publication draft around that result.
-2. The rule-coverage script of E11 stage 1 is built and has not run. Run it when I say so, in a terminal window of its own (see the rule in `CLAUDE.md`).
-3. Then E11 stage 2 and the model of E12 are mine to decide. The record of E14, section 7, says where each model leaves room.
-4. The campaign of E14 ended, so new arms may change the harness hash. Build the three arms of E12 (`kit-rule`, `kit-frame`, `kit-params`) with their controls, if I say so.
-5. Ask me the questions that E12 lists in its section 7: the criterion (30 points with 5 runs per cell, or 20 with 10), whether the parameter names are acceptable as part of the treatment, what happens to a slot whose parameters the judge cannot see, whether the task text sits next to the parameters, and when anything runs.
-
-Parked by me on 2026-11-29, until E12, E14 and E11 report: E05, E06, E07, E08, E09, E10, E13 and the amendment to G1. Do not work on them and do not ask me about them.
-
-## How to work
-
-- Delegate: Sonnet for code units and research, Haiku for small document syncs. Tell me what each agent does in every update. Check each agent's work before you commit it.
-- Do only what I ask. No test, probe or model run unless I ask for it in so many words. "Stop everything" means every agent too.
-- Evidence over agreement. Numbers before opinions, also against my thesis.
-- One question at a time, then wait.
-- Commit and push to `main` as work lands. Conventional commits, no AI attribution.
-- The hidden suites and their test names never go into a prompt, a record or your context. No usernames, emails, absolute paths or hostnames in a commit.
-- Publications: sarcastic titles, storytelling first, the full technical sheet last, "repeticiones" and never "corridas", no "LÁMINA" inside images. Lead with the idea, use the amount of work only as support.
-- Save decisions and discoveries to Engram as you go, and a session summary before you finish.

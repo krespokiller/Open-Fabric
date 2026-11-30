@@ -6,7 +6,7 @@
 | --- | --- |
 | Status | `proposed` |
 | Kind | Stage 1: control and measurement, no thesis. Stage 2: confirmatory, planned |
-| Dates | Not run. The owner approved stage 1 on 2026-11-29 |
+| Dates | The owner approved stage 1 on 2026-11-29. Stage 1 was launched on 2026-11-30, on the owner's instruction, in a terminal window of its own. Its result has not been read. Stage 2 has not run |
 | Theses | T26 (stage 2 only), defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ1 Gauge |
 | Scope | The five slots of E04 in Next.js and Django, the checkout task, and the answers of Qwen2.5-Coder 7B |
