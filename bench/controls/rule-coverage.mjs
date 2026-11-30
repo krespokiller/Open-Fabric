@@ -4,6 +4,19 @@
 // database and judged by three gauges. With --answers, the distinct wrong first answers of a kit campaign are replayed
 // the same way. The question: when a rule is missing, which gauge notices?
 //
+// --answers-scope widens what --answers replays (--answers-scope needs --answers):
+//   wrong-first  (default) the first answer of every run the campaign did not count correct
+//   all-first    the first answer of every run
+//   all-final    the answer the run's result rests on: the harness applies the answers of a run one after the other to the
+//                same workspace, and only the slot file can change, so the final slot file is the one written by the LAST
+//                attempt whose answer wrote it (an attempt that writes nothing leaves the earlier file in place). A run no
+//                attempt of which wrote the slot file ends on the unfilled stub: it is counted as "unwritten".
+// With all-first and all-final, <out>/answer-runs.csv has one row per run (stack,slot,arm,run,attempt,campaign_correct,
+// answer_id,state) and the summary counts, per stack, slot and arm, the runs the campaign counted correct that the judge
+// now fails. state is replayed, unwritten (the answer wrote no slot file) or missing (no readable transcript); a run that
+// was not replayed is counted apart, never as passing or failing. --no-mutants (needs --answers) replays the answers only;
+// the reference control still runs first.
+//
 //   basic   the 4 basic checks (smoke)                      caught when at least one fails
 //   public  the 12 public checks (smoke + public tests)     caught when at least one fails
 //   judge   the two hidden suites (hidden + hidden2)        caught when at least one test fails
@@ -20,6 +33,8 @@
 //
 // From bench/:  node controls/rule-coverage.mjs --stacks nextjs,django [--slots a,b] [--rules S1,W1]
 //                                              [--answers results/<campaign>] --out results/<dir>
+//               node controls/rule-coverage.mjs --stacks nextjs,django --answers results/<campaign>
+//                                              --answers-scope all-final --no-mutants --out results/<dir>
 //               node controls/rule-coverage.mjs --catalog service --stacks nextjs,django [--rules ID1] --out results/<dir>
 //               node controls/rule-coverage.mjs --catalog service --check
 // Exit code: 0 everything ran; 1 the reference control failed, or a replay could not run for a machine reason (a service edit
@@ -27,7 +42,7 @@
 //            2 bad arguments or an unreadable --answers directory.
 // No hidden test id, name or expected value is printed or written: only counts. --answers reads runs.csv and the transcripts,
 // never metrics.json. Each row is appended to <out>/rule-coverage.csv as soon as its replay is judged; running again with
-// the same --out keeps those rows and skips them.
+// the same --out keeps those rows and skips them (answer-runs.csv is derived from the campaign and written again each time).
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -54,7 +69,12 @@ const TEXT_COLUMNS = new Set(['stack', 'slot', 'kind', 'id', 'experiment_hash', 
 
 class RuleCoverageArgError extends Error {}
 
-const USAGE = `Usage: node controls/rule-coverage.mjs --out DIR [--catalog slots|service] [--stacks a,b] [--slots a,b] [--rules S1,W1] [--answers DIR] [--runtime docker]
+export const ANSWER_SCOPES = ['wrong-first', 'all-first', 'all-final'];
+export const ANSWER_RUNS_HEADER = 'stack,slot,arm,run,attempt,campaign_correct,answer_id,state';
+export const ANSWER_STATES = ['replayed', 'unwritten', 'missing'];
+
+const USAGE = `Usage: node controls/rule-coverage.mjs --out DIR [--catalog slots|service] [--stacks a,b] [--slots a,b] [--rules S1,W1] [--answers DIR]
+                                         [--answers-scope wrong-first|all-first|all-final] [--no-mutants] [--runtime docker]
        node controls/rule-coverage.mjs --catalog service --check
   --out      output folder under results/ (required, except with --check); running again with the same folder continues where it stopped
   --catalog  slots|service. slots (default): one slot file replaced by a mutant. service: exact text edits to non-slot files of the
@@ -63,6 +83,10 @@ const USAGE = `Usage: node controls/rule-coverage.mjs --out DIR [--catalog slots
   --slots    default: every slot of the stacks (not with --catalog service)
   --rules    only these mutants (ids of controls/mutants/rules.json, or of service-rules.json with --catalog service); it does not narrow the answers
   --answers  a kit campaign folder (runs.csv and runs/*/transcript.jsonl): its distinct wrong first answers are replayed too (not with --catalog service)
+  --answers-scope  which answers --answers replays (needs --answers; not with --catalog service). wrong-first (default): the first answer of the
+             runs the campaign did not count correct. all-first: the first answer of every run. all-final: the answer each run ended on (the last
+             attempt that wrote the slot file). The last two also write <out>/answer-runs.csv and count the correct runs that now fail the judge
+  --no-mutants  replay the reference and the answers only (needs --answers; not with --catalog service)
   --check    with --catalog service: validate the whole service catalog against the gold files (no Docker, no model); one line per problem, then a count; exit 1 if any`;
 
 const csvList = (text) => text.split(',').map((s) => s.trim()).filter(Boolean);
@@ -313,30 +337,74 @@ const stackSlotInfo = {
   readOnly: (stack) => loadStack(stack).readOnly || [],
 };
 
-// The first answer of every run of a kit campaign whose `correct` is not 1, with the content of its slot file.
-// Reads runs.csv and the transcripts, never metrics.json. `unwritten` are answers that wrote no slot file, `missing` are
-// runs whose transcript or slot cannot be read: both are counted and not replayed.
-export function collectWrongAnswers(resultsDir, info = stackSlotInfo) {
+// The answers of one run, in order, from its transcript: one line per attempt, { attempt, messages, answer: { content } }.
+// Only the first line is read unless `all`. Throws when a line has no answer text or the transcript has no line.
+function readTranscriptAnswers(file, all) {
+  const lines = fs.readFileSync(file, 'utf8').split('\n');
+  const picked = all ? lines.filter((l) => l.trim()) : lines.slice(0, 1);
+  if (!picked.length) throw new Error('the transcript has no attempt');
+  return picked.map((line, i) => {
+    const entry = JSON.parse(line);
+    if (typeof entry.answer?.content !== 'string') throw new Error('an attempt has no answer text');
+    return { attempt: Number.isInteger(entry.attempt) ? entry.attempt : i + 1, text: entry.answer.content };
+  });
+}
+
+// runs.csv names the arm with its slot ("kit-bare.cart"); the arm of the experiment is the part before it.
+const armOf = (run) => (run.arm.endsWith(`.${run.slot}`) ? run.arm.slice(0, -run.slot.length - 1) : run.arm);
+
+// The answers of a kit campaign, with the content of the slot file each one writes. `scope` says which: wrong-first (the
+// first answer of every run whose `correct` is not 1), all-first (the first answer of every run) or all-final (the last
+// answer of each run that wrote the slot file: the harness applies the answers of a run one after the other to one
+// workspace, so that file is what the final judgement saw). Reads runs.csv and the transcripts, never metrics.json.
+// `answers` are the replayable ones, `unwritten` the runs whose answers wrote no slot file, `missing` the runs whose
+// transcript or slot cannot be read: the last two are counted and not replayed. `runs` has one row per run of the scope,
+// in the columns of answer-runs.csv (attempt is "" for a missing run, answer_id "" unless the state is replayed).
+export function collectCampaignAnswers(resultsDir, info = stackSlotInfo, scope = 'wrong-first') {
+  if (!ANSWER_SCOPES.includes(scope)) throw new RangeError(`unknown answers scope "${scope}"`);
   const answers = [];
   const unwritten = [];
   const missing = [];
+  const runs = [];
   for (const run of readRunsCsv(path.join(resultsDir, 'runs.csv'))) {
-    if (!run.slot || run.correct === '1') continue;
+    if (!run.slot || (scope === 'wrong-first' && run.correct === '1')) continue;
     const who = { stack: run.stack, slot: run.slot, run: run.run };
+    const row = { ...who, arm: armOf(run), attempt: '', campaign_correct: run.correct ?? '', answer_id: '', state: 'missing' };
     const slotFile = info.slotFile(run.stack, run.slot);
     const transcript = path.join(resultsDir, 'runs', `${run.stack}__${run.arm}__${run.run}`, 'transcript.jsonl');
-    let text;
+    let attempts;
     try {
-      text = JSON.parse(fs.readFileSync(transcript, 'utf8').split('\n')[0]).answer?.content;
+      attempts = readTranscriptAnswers(transcript, scope === 'all-final');
     } catch {
-      text = undefined;
+      attempts = null;
     }
-    if (!slotFile || typeof text !== 'string') { missing.push(who); continue; }
-    const content = extractSlotContent(text, slotFile, info.readOnly(run.stack));
-    if (content === null) unwritten.push(who);
-    else answers.push({ ...who, content });
+    if (!slotFile || !attempts) { missing.push(who); runs.push(row); continue; }
+    let last = null; // the last attempt that wrote the slot file
+    for (const a of attempts) {
+      const content = extractSlotContent(a.text, slotFile, info.readOnly(run.stack));
+      if (content !== null) last = { attempt: a.attempt, content };
+    }
+    if (!last) {
+      unwritten.push(who);
+      runs.push({ ...row, attempt: attempts.at(-1).attempt, state: 'unwritten' });
+    } else {
+      answers.push({ ...who, arm: row.arm, attempt: last.attempt, content: last.content });
+      runs.push({ ...row, attempt: last.attempt, answer_id: answerHash(last.content), state: 'replayed' });
+    }
   }
+  return { answers, unwritten, missing, runs };
+}
+
+// The first answer of every run of a kit campaign whose `correct` is not 1, with the content of its slot file.
+export function collectWrongAnswers(resultsDir, info = stackSlotInfo) {
+  const { answers, unwritten, missing } = collectCampaignAnswers(resultsDir, info, 'wrong-first');
   return { answers, unwritten, missing };
+}
+
+// answer-runs.csv: one row per run of the scope, sorted by stack, slot, arm and run number.
+export function answerRunsCsv(runs) {
+  const sorted = [...runs].sort((a, b) => a.stack.localeCompare(b.stack) || a.slot.localeCompare(b.slot) || a.arm.localeCompare(b.arm) || Number(a.run) - Number(b.run));
+  return `${[ANSWER_RUNS_HEADER, ...sorted.map((r) => ANSWER_RUNS_HEADER.split(',').map((c) => String(r[c])).join(','))].join('\n')}\n`;
 }
 
 // Identical contents of one stack and slot become one replay with its multiplicity (the number of runs it stands for).
@@ -395,7 +463,44 @@ function table(head, lines) {
 // A mutant that every gauge lets through, the hidden judge included.
 export const invisibleMutants = (rows) => rows.filter((r) => r.kind === 'mutant' && r.built && GAUGES.every((g) => r[`${g}_outcome`] === 'let through'));
 
-export function formatSummary(rows, rules) {
+// The campaign judged again, for the scopes that replay correct runs too (all-first, all-final): per stack, slot and arm,
+// the runs the campaign counted correct that the judge now fails (a build that stops counts as failing, and is counted
+// again apart), and the wrong runs that now pass. A run that was not replayed (no slot file written, no readable
+// transcript) or whose replay is not judged yet is counted apart, never as passing or failing. Counts only.
+export function formatAnswerRunsSummary(rows, runs, scope) {
+  const judged = new Map(rows.filter((r) => r.kind === 'e04-answer').map((r) => [rowKey(r), r]));
+  const cells = new Map();
+  for (const run of runs) {
+    const key = `${run.stack}/${run.slot}/${run.arm}`;
+    const c = cells.get(key) ?? { stack: run.stack, slot: run.slot, arm: run.arm, runs: 0, correct: 0, correctFail: 0, buildStops: 0, wrong: 0, wrongPass: 0, notReplayed: 0, pending: 0 };
+    cells.set(key, c);
+    c.runs += 1;
+    const correct = run.campaign_correct === '1';
+    c[correct ? 'correct' : 'wrong'] += 1;
+    if (run.state !== 'replayed') { c.notReplayed += 1; continue; }
+    const row = judged.get(`${run.stack}/${run.slot}/e04-answer/${run.answer_id}`);
+    if (!row) { c.pending += 1; continue; }
+    const fails = !row.built || row.judge_outcome === 'caught';
+    if (correct && fails) {
+      c.correctFail += 1;
+      if (!row.built) c.buildStops += 1;
+    }
+    if (!correct && !fails) c.wrongPass += 1;
+  }
+  if (!cells.size) return '';
+  return [
+    `Campaign answers (${scope}), counted in runs: the runs the campaign counted correct that the judge now fails`,
+    table(
+      ['stack', 'slot', 'arm', 'runs', 'campaign correct', 'correct now fail', 'of which build stops', 'campaign wrong', 'wrong now pass', 'not replayed', 'not judged yet'],
+      [...cells.values()].sort((a, b) => a.stack.localeCompare(b.stack) || a.slot.localeCompare(b.slot) || a.arm.localeCompare(b.arm))
+        .map((c) => [c.stack, c.slot, c.arm, c.runs, c.correct, c.correctFail, c.buildStops, c.wrong, c.wrongPass, c.notReplayed, c.pending]),
+    ),
+    'not replayed: the answer wrote no slot file or the transcript cannot be read. not judged yet: the answer was not replayed in this run of the control.',
+  ].join('\n');
+}
+
+// `answerRuns` is { scope, runs } for the scopes that replay correct runs too; without it the summary is the one of wrong-first.
+export function formatSummary(rows, rules, answerRuns = null) {
   const order = Object.keys(rules);
   const mutants = rows.filter((r) => r.kind === 'mutant')
     .sort((a, b) => a.stack.localeCompare(b.stack) || order.indexOf(a.id) - order.indexOf(b.id));
@@ -411,7 +516,10 @@ export function formatSummary(rows, rules) {
     if (stopped.length) out.push('', `The build stopped these mutants (a mutant is meant to build: read build-output.txt): ${stopped.map((r) => `${r.stack}/${r.id}`).join(', ')}`);
   }
   const answers = rows.filter((r) => r.kind === 'e04-answer');
-  if (answers.length) {
+  if (answerRuns) {
+    const section = formatAnswerRunsSummary(rows, answerRuns.runs, answerRuns.scope);
+    if (section) out.push('', section);
+  } else if (answers.length) {
     const cells = new Map();
     for (const r of answers) {
       const key = `${r.stack}/${r.slot}`;
@@ -472,6 +580,7 @@ export function parseCoverageArgs(argv, { catalog = defaultCatalog(), rules = lo
       args: argv,
       options: {
         stacks: { type: 'string' }, slots: { type: 'string' }, rules: { type: 'string' }, answers: { type: 'string' }, out: { type: 'string' },
+        'answers-scope': { type: 'string' }, 'no-mutants': { type: 'boolean' },
         catalog: { type: 'string', default: 'slots' }, check: { type: 'boolean' },
         runtime: { type: 'string', default: 'docker' }, help: { type: 'boolean', short: 'h' },
       },
@@ -484,7 +593,7 @@ export function parseCoverageArgs(argv, { catalog = defaultCatalog(), rules = lo
   const service = values.catalog === 'service';
   if (values.check && !service) throw new RuleCoverageArgError('--check needs --catalog service');
   if (service) {
-    for (const name of values.check ? ['slots', 'answers', 'stacks', 'rules', 'out'] : ['slots', 'answers']) {
+    for (const name of values.check ? ['slots', 'answers', 'answers-scope', 'no-mutants', 'stacks', 'rules', 'out'] : ['slots', 'answers', 'answers-scope', 'no-mutants']) {
       if (values[name] === undefined) continue;
       throw new RuleCoverageArgError(values.check
         ? `--${name} does not apply with --check: --check validates the whole catalog`
@@ -499,6 +608,12 @@ export function parseCoverageArgs(argv, { catalog = defaultCatalog(), rules = lo
       throw new RuleCoverageArgError(`cannot read controls/mutants/${SERVICE_RULES_FILE}: ${e.message}`);
     }
     if (values.check) return { mode: 'service', check: true, serviceRules: serviceCatalog, catalog };
+  }
+  if (values['answers-scope'] !== undefined && !ANSWER_SCOPES.includes(values['answers-scope'])) {
+    throw new RuleCoverageArgError(`unknown --answers-scope "${values['answers-scope']}" (${ANSWER_SCOPES.slice(0, -1).join(', ')} or ${ANSWER_SCOPES.at(-1)})`);
+  }
+  for (const name of ['answers-scope', 'no-mutants']) {
+    if (values[name] !== undefined && values.answers === undefined) throw new RuleCoverageArgError(`--${name} needs --answers`);
   }
   if (values.out === undefined) throw new RuleCoverageArgError(`--out is required\n${USAGE}`);
   const forward = ['--out', values.out, '--runtime', values.runtime];
@@ -524,6 +639,7 @@ export function parseCoverageArgs(argv, { catalog = defaultCatalog(), rules = lo
   }
   return {
     mode: values.catalog, cells: base.plan, stacks: [...new Set(base.plan.map((c) => c.stack))], out: base.out, runtime: base.runtime, ruleIds, answers, serviceRules: serviceCatalog,
+    answersScope: values['answers-scope'] ?? 'wrong-first', noMutants: Boolean(values['no-mutants']),
   };
 }
 
@@ -555,15 +671,24 @@ export async function main(argv, deps = {}) {
   let mutants;
   let skipped = [];
   let answers = [];
+  let answerRuns = null; // { scope, runs } for the scopes that replay correct runs too
   try {
     if (service) ({ items: mutants, skipped } = serviceItems({ rules: args.serviceRules, stacks: args.stacks, ruleIds: args.ruleIds }));
+    else if (args.noMutants) mutants = [];
     else mutants = mutantItems({ rules, cells: args.cells, ruleIds: args.ruleIds, dir: rulesDir, slotFileOf });
     if (args.answers) {
-      const found = collectWrongAnswers(args.answers, answerInfo);
+      const found = collectCampaignAnswers(args.answers, answerInfo, args.answersScope);
       const wanted = new Set(args.cells.map((c) => `${c.stack}/${c.slot}`));
-      const selected = found.answers.filter((a) => wanted.has(`${a.stack}/${a.slot}`));
+      const inCells = (a) => wanted.has(`${a.stack}/${a.slot}`);
+      const selected = found.answers.filter(inCells);
       answers = groupAnswers(selected);
-      log(`answers: ${selected.length} wrong first answers in the selected cells, ${answers.length} distinct (in the whole campaign ${found.unwritten.length} wrote no slot file and ${found.missing.length} could not be read: they are not replayed)`);
+      if (args.answersScope === 'wrong-first') {
+        log(`answers: ${selected.length} wrong first answers in the selected cells, ${answers.length} distinct (in the whole campaign ${found.unwritten.length} wrote no slot file and ${found.missing.length} could not be read: they are not replayed)`);
+      } else {
+        answerRuns = { scope: args.answersScope, runs: found.runs.filter(inCells) };
+        const count = (state) => answerRuns.runs.filter((r) => r.state === state).length;
+        log(`answers (${args.answersScope}): ${selected.length} runs with a replayable answer in the selected cells, ${answers.length} distinct (${count('unwritten')} wrote no slot file and ${count('missing')} could not be read: they are not replayed)`);
+      }
     }
   } catch (e) {
     error(`Error: ${e.message}`);
@@ -584,6 +709,7 @@ export async function main(argv, deps = {}) {
     return 1;
   }
   fs.mkdirSync(args.out, { recursive: true });
+  if (answerRuns) fs.writeFileSync(path.join(args.out, 'answer-runs.csv'), answerRunsCsv(answerRuns.runs)); // derived from the campaign alone: written before any replay
   if (state.needsHeader) fs.writeFileSync(csvFile, `${CSV_HEADER}\n`);
   else if (!state.endsWithNewline) fs.appendFileSync(csvFile, '\n');
   for (const item of state.skipped) log(`[${item.stack}/${item.slot}/${item.id}] taken from the earlier run (already in rule-coverage.csv)`);
@@ -615,7 +741,7 @@ export async function main(argv, deps = {}) {
     code = 1;
   } else if (args.stacks.every(referenceRow)) {
     const rest = all.filter((r) => r.kind !== 'reference');
-    const summary = service ? formatServiceSummary(rest, args.serviceRules, skipped) : formatSummary(rest, rules);
+    const summary = service ? formatServiceSummary(rest, args.serviceRules, skipped) : formatSummary(rest, rules, answerRuns);
     log(`\nThe reference passes every gauge in ${args.stacks.join(' and ')}.${summary ? `\n\n${summary}` : ''}`);
   }
   if (machineError) {

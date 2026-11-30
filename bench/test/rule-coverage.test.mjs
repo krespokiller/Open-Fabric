@@ -13,7 +13,7 @@ import { SUITES } from '../src/judge.mjs';
 import { loadStack } from '../src/workspace.mjs';
 import { SLOT_FUNCTION } from '../controls/answer-marks.mjs';
 import {
-  ALL_SLOTS, CSV_HEADER, MUTANTS_DIR, answerHash, applyEdits, collectWrongAnswers, extractSlotContent, formatSummary, gaugeCounts, gaugeOutcome,
+  ALL_SLOTS, ANSWER_RUNS_HEADER, CSV_HEADER, MUTANTS_DIR, answerHash, applyEdits, collectCampaignAnswers, collectWrongAnswers, extractSlotContent, formatSummary, gaugeCounts, gaugeOutcome,
   groupAnswers, invisibleMutants, loadRules, main, makeRow, makeRunCell, parseCsv, referenceProblems, resumeState, rowKey, toCsv, toCsvRow,
 } from '../controls/rule-coverage.mjs';
 
@@ -159,6 +159,9 @@ function makeCampaign(runs) {
     if (r.answer !== undefined) {
       const first = JSON.stringify({ attempt: 1, messages: [], answer: { content: r.answer } });
       fs.writeFileSync(path.join(runDir, 'transcript.jsonl'), `${first}\n${JSON.stringify({ attempt: 2, answer: { content: 'later' } })}\n`);
+    }
+    if (r.attempts !== undefined) { // one transcript line per attempt, as the harness appends them
+      fs.writeFileSync(path.join(runDir, 'transcript.jsonl'), r.attempts.map((content, i) => `${JSON.stringify({ attempt: i + 1, messages: [], answer: { content } })}\n`).join(''));
     }
   }
   fs.writeFileSync(path.join(dir, 'runs.csv'), `${lines.join('\n')}\n`);
@@ -869,4 +872,225 @@ test('--catalog slots is the default: the same plan and the same rows as without
   const help = spawnSync(process.execPath, [SCRIPT, '--help'], { cwd: ROOT, encoding: 'utf8', timeout: 20000 });
   assert.match(help.stdout, /--catalog slots\|service/);
   assert.match(help.stdout, /--check/);
+});
+
+// ---- --answers-scope: every answer of a campaign, replayed against the judge as it is now ---------------------------------------
+
+const cartCode = (tag) => `# ${tag}\ndef parse_cart(body):\n    return None\n`;
+const cartBlock = (tag) => block('core/cart.py', cartCode(tag));
+const otherBlock = block('core/other.py', 'x = 1\n');
+const idOf = (tag) => answerHash(cartCode(tag));
+// RIGHT passes every gauge; the other tags behave as in the default behaviour (BROKEN does not build, JUDGEONLY only the judge sees).
+const scopeBehaviour = (id, stack) => (id.startsWith('answer:') && id.includes('RIGHT') ? { built: true } : behaviour(id, stack));
+
+// One kit campaign (django, cart) with a run for each case the scopes must tell apart.
+function scopeCampaign() {
+  return makeCampaign([
+    { stack: 'django', slot: 'cart', run: 1, correct: 1, attempts: [cartBlock('JUDGEONLY')] }, // counted correct, the judge now fails it
+    { stack: 'django', slot: 'cart', run: 2, correct: 1, attempts: [cartBlock('BROKEN'), cartBlock('RIGHT')] }, // first answer broken, final answer right
+    { stack: 'django', slot: 'cart', run: 3, correct: 0, attempts: [cartBlock('OTHER'), otherBlock] }, // the last answer wrote no slot file: the final one is the first
+    { stack: 'django', slot: 'cart', run: 4, correct: 0, attempts: [otherBlock, cartBlock('RIGHT')] }, // no slot file at first, right at the end: a wrong run that now passes
+    { stack: 'django', slot: 'cart', run: 5, correct: 1 }, // no transcript
+    { stack: 'django', slot: 'cart', arm: 'kit-tests.cart', run: 1, correct: 0, attempts: [otherBlock, otherBlock] }, // never wrote the slot file
+    { stack: 'django', slot: 'cart', arm: 'kit-tests.cart', run: 2, correct: 1, attempts: [cartBlock('BROKEN')] },
+    { stack: 'django', arm: 'bare', run: 1, correct: 1, attempts: ['whole service'] }, // not a kit run
+    { stack: 'django', slot: 'ledger', run: 1, correct: 1, attempts: [block('core/ledger.py', '# RIGHT\ndef ledger_entries(a, b, c):\n    return []\n')] }, // another slot
+  ]);
+}
+const readAnswerRuns = (out) => fs.readFileSync(path.join(out, 'answer-runs.csv'), 'utf8').trim().split('\n');
+const scopeArgs = (dir, out, ...more) => ['--stacks', 'django', '--slots', 'cart', '--answers', dir, '--out', out, '--no-mutants', ...more];
+const scopeDeps = (m, io) => ({ runCell: m.runCell, hash: () => 'h1', ...io });
+
+test('all-first picks the first answer of every run, correct or not, and says why a run has none', () => {
+  const found = collectCampaignAnswers(scopeCampaign(), undefined, 'all-first');
+  const who = (a) => `${a.stack}/${a.slot}/${a.arm}/${a.run}/${a.attempt}`;
+  assert.deepEqual(found.answers.map(who), ['django/cart/kit-bare/1/1', 'django/cart/kit-bare/2/1', 'django/cart/kit-bare/3/1', 'django/cart/kit-tests/2/1', 'django/ledger/kit-bare/1/1']);
+  assert.equal(found.answers[1].content, cartCode('BROKEN'), 'the first answer of run 2, not the one that came after');
+  assert.equal(found.unwritten.length, 2, 'run 4 and the first run of kit-tests wrote no slot file in their first answer');
+  assert.equal(found.missing.length, 1);
+  assert.deepEqual(found.runs.map((r) => r.state), ['replayed', 'replayed', 'replayed', 'unwritten', 'missing', 'unwritten', 'replayed', 'replayed']);
+});
+
+test('all-final picks, for each run, the last answer that wrote the slot file, as the harness leaves the workspace', () => {
+  const found = collectCampaignAnswers(scopeCampaign(), undefined, 'all-final');
+  const who = (a) => `${a.stack}/${a.slot}/${a.arm}/${a.run}/${a.attempt}`;
+  assert.deepEqual(found.answers.map(who), ['django/cart/kit-bare/1/1', 'django/cart/kit-bare/2/2', 'django/cart/kit-bare/3/1', 'django/cart/kit-bare/4/2', 'django/cart/kit-tests/2/1', 'django/ledger/kit-bare/1/1']);
+  assert.equal(found.answers[1].content, cartCode('RIGHT'), 'run 2: the second answer replaces the first');
+  assert.equal(found.answers[2].content, cartCode('OTHER'), 'run 3: a later answer that writes no slot file leaves the earlier one in place');
+  assert.equal(found.unwritten.length, 1, 'no answer of the first run of kit-tests wrote the slot file');
+  assert.equal(found.missing.length, 1);
+  assert.deepEqual(found.runs.find((r) => r.arm === 'kit-tests' && r.run === '1'), { stack: 'django', slot: 'cart', arm: 'kit-tests', run: '1', attempt: 2, campaign_correct: '0', answer_id: '', state: 'unwritten' }, 'the attempt of an unwritten run is its last attempt');
+});
+
+test('wrong-first stays the default scope: the same answers as collectWrongAnswers, with no answer-runs.csv', async () => {
+  const dir = scopeCampaign();
+  const old = collectWrongAnswers(dir);
+  const found = collectCampaignAnswers(dir, undefined, 'wrong-first');
+  assert.deepEqual(found.answers.map((a) => a.content), old.answers.map((a) => a.content));
+  assert.equal(found.answers.length, 1, 'the wrong runs that wrote a slot file in their first answer; the correct runs are skipped');
+  const run = async (extra) => {
+    const out = outDir();
+    const io = quiet();
+    const m = fakeMachine(scopeBehaviour);
+    assert.equal(await main(['--stacks', 'django', '--slots', 'cart', '--answers', dir, '--out', out, '--no-mutants', ...extra], scopeDeps(m, io)), 0, io.text());
+    return { out, m, io };
+  };
+  const implicit = await run([]);
+  const explicit = await run(['--answers-scope', 'wrong-first']);
+  assert.deepEqual(implicit.m.calls, explicit.m.calls);
+  assert.equal(fs.existsSync(path.join(implicit.out, 'answer-runs.csv')), false);
+  assert.equal(fs.existsSync(path.join(explicit.out, 'answer-runs.csv')), false);
+  assert.match(implicit.io.logs.join('\n'), /answers: 1 wrong first answers in the selected cells, 1 distinct \(in the whole campaign 2 wrote no slot file and 0 could not be read/);
+  assert.match(implicit.io.logs.join('\n'), /Wrong first answers of the campaign, counted in runs/);
+  assert.doesNotMatch(implicit.io.logs.join('\n'), /Campaign answers/);
+});
+
+test('--answers-scope all-final replays identical answers once with their multiplicity, and writes answer-runs.csv with one row per run', async () => {
+  const dir = scopeCampaign();
+  const out = outDir();
+  const io = quiet();
+  const m = fakeMachine(scopeBehaviour);
+  assert.equal(await main(scopeArgs(dir, out, '--answers-scope', 'all-final'), scopeDeps(m, io)), 0, io.text());
+  assert.equal(m.calls.length, 1 + 4, 'the reference and four distinct final answers: RIGHT stands for two runs');
+  const rows = readCsv(out).filter((r) => r.kind === 'e04-answer');
+  assert.deepEqual(rows.map((r) => [r.id, r.multiplicity]).sort(), [[idOf('BROKEN'), 1], [idOf('JUDGEONLY'), 1], [idOf('OTHER'), 1], [idOf('RIGHT'), 2]].sort());
+  assert.equal(readCsv(out).filter((r) => r.kind === 'mutant').length, 0, '--no-mutants: the answers only');
+  assert.equal(ANSWER_RUNS_HEADER, 'stack,slot,arm,run,attempt,campaign_correct,answer_id,state');
+  assert.deepEqual(readAnswerRuns(out), [
+    ANSWER_RUNS_HEADER,
+    `django,cart,kit-bare,1,1,1,${idOf('JUDGEONLY')},replayed`,
+    `django,cart,kit-bare,2,2,1,${idOf('RIGHT')},replayed`,
+    `django,cart,kit-bare,3,1,0,${idOf('OTHER')},replayed`,
+    `django,cart,kit-bare,4,2,0,${idOf('RIGHT')},replayed`,
+    'django,cart,kit-bare,5,,1,,missing',
+    'django,cart,kit-tests,1,2,0,,unwritten',
+    `django,cart,kit-tests,2,1,1,${idOf('BROKEN')},replayed`,
+  ]);
+  assert.match(io.logs.join('\n'), /answers \(all-final\): 5 runs with a replayable answer in the selected cells, 4 distinct \(1 wrote no slot file and 1 could not be read: they are not replayed\)/);
+});
+
+test('--answers-scope all-first replays the first answer of every run, including those the campaign counted correct', async () => {
+  const dir = scopeCampaign();
+  const out = outDir();
+  const io = quiet();
+  const m = fakeMachine(scopeBehaviour);
+  assert.equal(await main(scopeArgs(dir, out, '--answers-scope', 'all-first'), scopeDeps(m, io)), 0, io.text());
+  assert.equal(m.calls.length, 1 + 3, 'the reference and three distinct first answers: BROKEN stands for two runs');
+  assert.deepEqual(readCsv(out).filter((r) => r.kind === 'e04-answer').map((r) => [r.id, r.multiplicity]).sort(), [[idOf('BROKEN'), 2], [idOf('JUDGEONLY'), 1], [idOf('OTHER'), 1]].sort());
+  assert.deepEqual(readAnswerRuns(out), [
+    ANSWER_RUNS_HEADER,
+    `django,cart,kit-bare,1,1,1,${idOf('JUDGEONLY')},replayed`,
+    `django,cart,kit-bare,2,1,1,${idOf('BROKEN')},replayed`,
+    `django,cart,kit-bare,3,1,0,${idOf('OTHER')},replayed`,
+    'django,cart,kit-bare,4,1,0,,unwritten',
+    'django,cart,kit-bare,5,,1,,missing',
+    'django,cart,kit-tests,1,1,0,,unwritten',
+    `django,cart,kit-tests,2,1,1,${idOf('BROKEN')},replayed`,
+  ]);
+});
+
+test('the summary of a new scope counts, per stack, slot and arm, the correct runs that now fail the judge and the wrong runs that now pass it', async () => {
+  const run = async (scope) => {
+    const io = quiet();
+    assert.equal(await main(scopeArgs(scopeCampaign(), outDir(), '--answers-scope', scope), scopeDeps(fakeMachine(scopeBehaviour), io)), 0, io.text());
+    return io.logs.join('\n');
+  };
+  const final = await run('all-final');
+  assert.match(final, /Campaign answers \(all-final\)/);
+  assert.match(final, /stack\s+slot\s+arm\s+runs\s+campaign correct\s+correct now fail\s+of which build stops\s+campaign wrong\s+wrong now pass\s+not replayed\s+not judged yet/);
+  assert.match(final, /django\s+cart\s+kit-bare\s+5\s+3\s+1\s+0\s+2\s+1\s+1\s+0\n/, 'run 1 now fails, run 2 passes, run 4 (wrong) passes, run 5 has no transcript');
+  assert.match(final, /django\s+cart\s+kit-tests\s+2\s+1\s+1\s+1\s+1\s+0\s+1\s+0\n/, 'run 2 no longer builds, run 1 wrote no slot file');
+  assert.doesNotMatch(final, /Wrong first answers of the campaign/);
+  const first = await run('all-first');
+  assert.match(first, /Campaign answers \(all-first\)/);
+  assert.match(first, /django\s+cart\s+kit-bare\s+5\s+3\s+2\s+1\s+2\s+0\s+2\s+0\n/, 'run 2 first answer does not build; runs 4 and 5 are not replayed');
+  assert.match(first, /django\s+cart\s+kit-tests\s+2\s+1\s+1\s+1\s+1\s+0\s+1\s+0\n/);
+});
+
+test('answer-runs.csv is written before the replays and resume replays only what is missing', async () => {
+  const out = outDir();
+  const io = quiet();
+  const m = fakeMachine(scopeBehaviour, { stopAfter: 3 }); // the reference and two answers, then the machine goes away
+  assert.equal(await main(scopeArgs(scopeCampaign(), out, '--answers-scope', 'all-final'), scopeDeps(m, io)), 1);
+  const all = fs.readFileSync(path.join(out, 'answer-runs.csv'), 'utf8');
+  assert.equal(all.trim().split('\n').length, 1 + 7);
+  const again = quiet();
+  const m2 = fakeMachine(scopeBehaviour);
+  assert.equal(await main(scopeArgs(scopeCampaign(), out, '--answers-scope', 'all-final'), scopeDeps(m2, again)), 0, again.text());
+  assert.equal(m2.calls.length, 2, 'resume: only the two answers the first run did not judge');
+  assert.match(again.logs.join('\n'), /django\s+cart\s+kit-bare\s+5\s+3\s+1\s+0\s+2\s+1\s+1\s+0\n/);
+  assert.equal(fs.readFileSync(path.join(out, 'answer-runs.csv'), 'utf8'), all, 'the same campaign gives the same answer-runs.csv');
+  const third = quiet();
+  const m3 = fakeMachine(scopeBehaviour);
+  assert.equal(await main(scopeArgs(scopeCampaign(), out, '--answers-scope', 'all-final'), scopeDeps(m3, third)), 0);
+  assert.deepEqual(m3.calls, [], 'resume: everything is already in rule-coverage.csv');
+  assert.match(third.logs.join('\n'), /experiment hash after:  h1 \(unchanged\)/);
+});
+
+test('a run whose answer is not judged yet is counted under "not judged yet", never as passing or failing', async () => {
+  const out = outDir();
+  const io = quiet();
+  const m = fakeMachine(scopeBehaviour, { stopAfter: 2 }); // the reference and one answer, then the machine goes away
+  assert.equal(await main(scopeArgs(scopeCampaign(), out, '--answers-scope', 'all-final'), scopeDeps(m, io)), 1);
+  const judged = readCsv(out).filter((r) => r.kind === 'e04-answer');
+  assert.equal(judged.length, 1);
+  const rows = [...io.logs.join('\n').matchAll(/^django\s+cart\s+(kit-bare|kit-tests)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)\s+(\d+)$/gm)].map((x) => x.slice(2).map(Number));
+  assert.equal(rows.length, 2);
+  const sum = (col) => rows.reduce((n, r) => n + r[col], 0);
+  const [runs, correct, correctFail, , wrong, wrongPass, notReplayed, pending] = [0, 1, 2, 3, 4, 5, 6, 7].map(sum);
+  assert.equal(runs, 7);
+  assert.equal(notReplayed, 2, 'one run without a transcript and one that wrote no slot file');
+  assert.equal(pending, 5 - judged[0].multiplicity, 'the replayable runs whose answer was not judged');
+  assert.ok(correctFail + wrongPass <= judged[0].multiplicity, 'only the judged answer can make a run fail or pass');
+  assert.equal(correct + wrong, runs);
+});
+
+test('answer-runs.csv and the summary of a new scope hold no path, no user name and no hidden test id', async () => {
+  const out = outDir();
+  const io = quiet();
+  assert.equal(await main(scopeArgs(scopeCampaign(), out, '--answers-scope', 'all-final'), scopeDeps(fakeMachine(scopeBehaviour), io)), 0);
+  const csv = fs.readFileSync(path.join(out, 'answer-runs.csv'), 'utf8');
+  for (const secret of SECRETS) assert.ok(![csv, io.text()].join('\n').includes(secret), `leaked: ${secret}`);
+  assert.ok(!csv.includes(os.tmpdir()), 'no path');
+  assert.ok(!csv.includes(os.userInfo().username), 'no user name');
+  assert.ok(!/[\\/]/.test(csv), 'no path separator at all');
+});
+
+test('--no-mutants replays the reference and the answers only, while --rules alone still narrows the mutants', async () => {
+  const dir = scopeCampaign();
+  const plain = fakeMachine(scopeBehaviour);
+  assert.equal(await main(['--stacks', 'django', '--slots', 'cart', '--rules', 'C1', '--answers', dir, '--out', outDir()], scopeDeps(plain, quiet())), 0);
+  assert.ok(plain.calls.includes('django/C1'), 'without --no-mutants the mutant is replayed');
+  const out = outDir();
+  const m = fakeMachine(scopeBehaviour);
+  assert.equal(await main(['--stacks', 'django', '--slots', 'cart', '--rules', 'C1', '--answers', dir, '--no-mutants', '--out', out], scopeDeps(m, quiet())), 0);
+  assert.equal(m.calls[0], 'django/reference', 'the reference control runs first');
+  assert.ok(!m.calls.includes('django/C1'));
+  assert.equal(m.calls.length, 1 + 1, 'the reference and the one distinct wrong first answer');
+  assert.deepEqual([...new Set(readCsv(out).map((r) => r.kind))].sort(), ['e04-answer', 'reference']);
+});
+
+test('refused combinations: a scope without --answers, an unknown scope, --no-mutants without --answers, and both with --catalog service', async () => {
+  const dir = scopeCampaign();
+  const cases = [
+    [['--out', outDir(), '--answers-scope', 'all-final'], /--answers-scope needs --answers/],
+    [['--out', outDir(), '--answers', dir, '--answers-scope', 'everything'], /unknown --answers-scope "everything" \(wrong-first, all-first or all-final\)/],
+    [['--out', outDir(), '--no-mutants'], /--no-mutants needs --answers/],
+    [['--catalog', 'service', '--out', outDir(), '--answers-scope', 'all-first'], /--answers-scope does not apply with --catalog service/],
+    [['--catalog', 'service', '--out', outDir(), '--no-mutants'], /--no-mutants does not apply with --catalog service/],
+    [['--catalog', 'service', '--check', '--answers-scope', 'all-first'], /--answers-scope does not apply with --check/],
+  ];
+  for (const [args, re] of cases) {
+    const io = quiet();
+    const m = fakeMachine(scopeBehaviour);
+    assert.equal(await main(args, scopeDeps(m, io)), 2, args.join(' '));
+    assert.match(io.errors.join('\n'), re);
+    assert.deepEqual(m.calls, []);
+  }
+});
+
+test('the usage text documents --answers-scope and --no-mutants', () => {
+  const help = spawnSync(process.execPath, [SCRIPT, '--help'], { cwd: ROOT, encoding: 'utf8', timeout: 20000 });
+  assert.match(help.stdout, /--answers-scope wrong-first\|all-first\|all-final/);
+  assert.match(help.stdout, /--no-mutants/);
 });
