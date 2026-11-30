@@ -244,6 +244,8 @@ None. Not run yet.
 
 **What it means for the rest of the campaign.** A campaign launched from the session will be stopped again. The assistant did not relaunch it: the owner was away and had been told it would not be relaunched without him. The two ways to finish are to launch the same command from a terminal outside the session, or to start the session with the setting that turns the guard off. The command, the directory, the model and the settings do not change, and the 27 runs are kept.
 
+**Resumed on 2026-11-30 at 04:25 UTC, outside the session.** The owner asked the assistant to relaunch it. The assistant set the context of 32,768 tokens again with `docker model configure`, which is the frozen runner configuration, and started the frozen launch command in a terminal window of its own, so that the campaign is not a background command of the session. The command, the threshold of 5.5 GB and the results directory are the same, and the 27 finished runs are skipped. Nothing was analysed before the relaunch.
+
 ### Written during the campaign, before any analysis (2026-11-30, 01:00 UTC)
 
 Added by the assistant with 17 of the 100 runs finished. It changes no criterion and no rule. The assistant has read the exploratory results (section 3). Of the confirmatory campaign it has read the count of finished runs, the memory log, and two lines of the campaign log seen while checking that the process was alive: one attempt that failed to build and one run that passed the first hidden suite. Nothing was counted.
