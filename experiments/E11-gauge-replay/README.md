@@ -1,17 +1,19 @@
 # E11: Gauge coverage and replay
 
-**Proposed, designed in outline. It has two stages and calls no model in either.** Stage 1 measures, for each rule of the checkout task, which gauge notices when that rule is missing: the 4 basic checks, the 12 public checks or the hidden judge. Its output is a table of rule by gauge, "caught" or "let through". It has no criterion and no verdict. Stage 2 is the replay of T26: it takes the wrong answers of the [E04](../E04-slot-gauge/README.md) confirmatory campaign and asks how many of them a new, independent gauge lets through, against the 12 public checks. Stage 1 comes first because it shows where the current gauges have holes before a new gauge is written. Nothing is fixed, and no control has run.
+**Stage 1 ran on 2026-11-30 and is reported in [section 4](#4-results-per-stack-then-pooled). Stage 2 is proposed.** In stage 1 the 4 basic checks caught none of the 54 mutants, the 12 public checks caught 16 and the hidden judge caught 45. Of the 9 mutants that no gauge caught, the assistant reads 4 as rules the judge cannot see and 5 as holes in the judge. Of the 47 wrong first answers of E04 that build, the 4 basic checks reject none and the 12 public checks reject 21. Stage 1 has no thesis and no verdict.
+
+The experiment has two stages and calls no model in either. Stage 1 measures, for each rule of the checkout task, which gauge notices when that rule is missing: the 4 basic checks, the 12 public checks or the hidden judge. Its output is a table of rule by gauge, "caught" or "let through". It has no criterion and no verdict. Stage 2 is the replay of T26: it takes the wrong answers of the [E04](../E04-slot-gauge/README.md) confirmatory campaign and asks how many of them a new, independent gauge lets through, against the 12 public checks. Stage 1 comes first because it shows where the current gauges have holes before a new gauge is written. For stage 2 nothing is fixed.
 
 | Field | Value |
 | --- | --- |
-| Status | `proposed` |
+| Status | Stage 1: run and reported on 2026-11-30. Stage 2: `proposed` |
 | Kind | Stage 1: control and measurement, no thesis. Stage 2: confirmatory, planned |
-| Dates | The owner approved stage 1 on 2026-11-29. Stage 1 was launched on 2026-11-30, on the owner's instruction, in a terminal window of its own. Its result has not been read. Stage 2 has not run |
+| Dates | The owner approved stage 1 on 2026-11-29. Stage 1 was launched on 2026-11-30, on the owner's instruction, in a terminal window of its own, and ended the same day at 16:40 UTC. The owner asked for its result to be read on 2026-11-30. Stage 2 has not run |
 | Theses | T26 (stage 2 only), defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ1 Gauge |
 | Scope | The five slots of E04 in Next.js and Django, the checkout task, and the answers of Qwen2.5-Coder 7B |
-| Tag and hash | None |
-| Data | None |
+| Tag and hash | No tag. Stage 1 ran on the experiment hash `3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60`, the one frozen for E04 and E14, printed before and after the run and unchanged |
+| Data | [`data/stage1/`](data/stage1/): `rule-coverage.csv` (one row per replay, counts only), `summary.txt` (the printed tables) and `meta.json` |
 
 Stage 2 was proposed by the assistant on 2026-11-22, at the owner's request of that day. It follows the cheap first step that the assistant proposed in [section 7 of E04](../E04-slot-gauge/README.md#7-what-changes): replay the wrong answers of the campaign against other gauges. The owner has not confirmed its design or a criterion.
 
@@ -190,11 +192,123 @@ None of these controls has run. All of them are required before any confirmatory
 | Denominator | Stage 1: a rule with no mutant that builds has no cell, and is reported as "the build stops it". Stage 2: a gauge or a slot with no wrong answers has no share to report |
 | Exploratory run | Not needed for stage 1, which is the exploration of the gauges. Open for stage 2 |
 
+### What ran for stage 1 (2026-11-30)
+
+The table above was written on 2026-11-29, before the script existed. This is what was done, control by control. The differences are listed again in [section 5](#5-deviations-from-the-preregistration).
+
+| Control | What was done | Result |
+| --- | --- | --- |
+| Reference | The script replays the reference once per stack, with no slot replaced, before any mutant. Not three times, and one replay per stack in place of one per cell, because with no slot replaced the 5 cells of a stack are the same service | Passed: 4 of 4, 12 of 12, 21 of 21 and 26 of 26 in Next.js and in Django |
+| Empty | Not run in this stage. The script uses the install, build, start and judge functions of [`unfilled-slots.mjs`](../../bench/controls/unfilled-slots.mjs), and that control ran for E04 | Not checked here |
+| Determinism | Checked after the run, from the CSV, cell by cell and not answer by answer, because the CSV names an answer by a hash of its text and not by its run. For each stack and slot the replays, weighted by their multiplicity, were compared with the first attempt of each wrong run in the [E04 data](../E04-slot-gauge/data/confirmatory/): number of runs, builds that stop, judge result, and the gauge result of the arm of each run. The assistant ran this check after it had read the printed tables, not before | 9 of 9 cells agree. For the 36 wrong runs with one call, the pair of judge counts that E04 recorded is among the pairs of the replays of the same cell |
+| Mutant author | The mutants were written on 2026-11-29 in an assistant session, with the script (commit `bab99fb`). The prompt and the list of files given to their author were not kept | Not met |
+| One rule per mutant | No reviewer checked the 54 files. On 2026-11-30 the assistant compared each mutant with the reference mechanically: 6 change one line, 45 change two, 2 change three and 1 changes four. It read 7 of them in full (the Next.js S5, S6, W5, L3, C4 and D3, and the Django S6) and the changed lines of 6 more (the Next.js D1 and D5, and the Django S5, W5, L3 and C4): each matches its description | Partly met |
+| Can it fail | It did not come out empty of holes: see section 4 | Met |
+| Denominator | Every mutant built, so every rule has its cells | Met |
+
 ## 4. Results per stack, then pooled
 
-Not run yet.
+### Stage 1 (2026-11-30)
 
-The tables will have this form, once per stack: one row per rule, the counts of passed and total checks for `basic`, `public`, `hidden` and `hidden2`, the cell "caught" or "let through" for each of the three gauges, and the outcome "the judge cannot see it" or "a hole in the judge" where it applies. Counts come first and no percentage is computed from 27 rules. Next to them, the rows for the E04 answers: distinct answers, runs they stand for, and the same cells.
+Run from `bench/`, in a terminal window of its own:
+
+```bash
+node controls/rule-coverage.mjs --stacks nextjs,django --answers results/E04-slot-gauge-confirmatory --out results/E11-rule-coverage
+```
+
+91 replays in about 1 hour 43 minutes: the reference in 2 stacks, 54 mutants and the 35 distinct wrong first answers of E04, which stand for 60 runs. No model was called. It was not interrupted. Counts come first and no percentage is computed.
+
+#### The mutants, per rule
+
+`basic` passed 4 of 4 for every one of the 54 mutants, so its column is left out: it caught none. Next.js and Django gave the same counts for every rule except S6, which has two rows.
+
+| Rule | Slot | `public`, passed of 12 | `hidden`, passed of 21 | `hidden2`, passed of 26 | `public` | `judge` |
+| --- | --- | --- | --- | --- | --- | --- |
+| S1 | signature | 10 | 16 | 16 | caught | caught |
+| S2 | signature | 10 | 16 | 16 | caught | caught |
+| S3 | signature | 12 | 20 | 25 | let through | caught |
+| S4 | signature | 12 | 21 | 25 | let through | caught |
+| S5 | signature | 12 | 21 | 26 | let through | let through |
+| S6, Next.js | signature | 12 | 21 | 26 | let through | let through |
+| S6, Django | signature | 12 | 21 | 25 | let through | caught |
+| S7 | signature | 11 | 20 | 25 | caught | caught |
+| W1 | webhook | 12 | 20 | 24 | let through | caught |
+| W2 | webhook | 12 | 20 | 25 | let through | caught |
+| W3 | webhook | 12 | 20 | 25 | let through | caught |
+| W4 | webhook | 11 | 20 | 25 | caught | caught |
+| W5 | webhook | 12 | 21 | 26 | let through | let through |
+| D1 | discount | 12 | 20 | 23 | let through | caught |
+| D2 | discount | 12 | 20 | 25 | let through | caught |
+| D3 | discount | 12 | 20 | 24 | let through | caught |
+| D4 | discount | 12 | 20 | 24 | let through | caught |
+| D5 | discount | 12 | 19 | 25 | let through | caught |
+| D6 | discount | 12 | 20 | 25 | let through | caught |
+| C1 | cart | 12 | 20 | 25 | let through | caught |
+| C2 | cart | 12 | 20 | 25 | let through | caught |
+| C3 | cart | 12 | 20 | 25 | let through | caught |
+| C4 | cart | 12 | 21 | 26 | let through | let through |
+| L1 | ledger | 11 | 20 | 24 | caught | caught |
+| L2 | ledger | 11 | 20 | 24 | caught | caught |
+| L3 | ledger | 12 | 21 | 26 | let through | let through |
+| L4 | ledger | 11 | 20 | 24 | caught | caught |
+| L5 | ledger | 11 | 20 | 24 | caught | caught |
+
+#### The mutants, counted
+
+Mutants caught by each gauge, both stacks together:
+
+| Slot | Mutants | `basic` | `public` | `judge` | `public` lets through and `judge` catches |
+| --- | --- | --- | --- | --- | --- |
+| signature | 14 | 0 | 6 | 11 | 5 |
+| webhook | 10 | 0 | 2 | 8 | 6 |
+| discount | 12 | 0 | 0 | 12 | 12 |
+| cart | 8 | 0 | 0 | 6 | 6 |
+| ledger | 10 | 0 | 8 | 8 | 0 |
+| **All** | **54** | **0** | **16** | **45** | **29** |
+
+- **`basic` sees no rule.** A service with any one of the 27 rules missing passes the 4 basic checks.
+- **`public` sees 8 of the 27 rules,** the same 8 in both stacks: S1, S2, S7, W4, L1, L2, L4 and L5. It sees no rule of `discount` and no rule of `cart`.
+- **The judge sees 22 of the 27 rules in Next.js and 23 in Django.** Every mutant that `public` catches, the judge catches too.
+- **The two hidden suites are not equal.** `hidden` alone catches 42 of the 54 mutants and `hidden2` alone catches 45. S4 in both stacks and S6 in Django are caught by `hidden2` only. No mutant is caught by `hidden` only.
+- **The two holes already found are confirmed.** W1 (the status of the order is never read) and D3 (halves rounded up) pass the 12 public checks in both stacks and fail the judge, as the E04 answers did.
+
+#### The 9 mutants that no gauge caught
+
+Five rules, four of them in both stacks. The run cannot tell a rule the judge cannot see from a hole in the judge. The classification below is a reading by the assistant of the task text, the mutant and the installed handler, made on 2026-11-30 without reading the hidden suites. It is not a measurement. The printed output in `summary.txt` lists all 9 under the heading "The judge cannot see it", which is the name the script gives to every mutant that passes all three gauges; the table below is the reading.
+
+| Rule | Stacks | Reading | Why |
+| --- | --- | --- | --- |
+| C4, the same sku twice | Both | The judge cannot see it | As expected: the installed handler rejects such a cart by itself |
+| L3, the discount entry with a zero discount | Both | The judge cannot see it | The service shows the ledger only through `GET /ledger/summary`, which returns four sums. An entry of zero changes none of them |
+| W5, the amount compared for `charge.failed` too | Both | A hole in the judge | With the mutant, a `charge.failed` event whose amount differs from the total gets `422 AMOUNT_MISMATCH` and the order stays `pending`. The task says to mark it `failed` and answer `200`. The service behaves differently and no test fails |
+| S5, exactly 300 seconds is rejected | Both | A hole in the judge, hard to close from outside | The mutant differs only when the timestamp is exactly 300 seconds from the clock of the service. A test over HTTP reads its own clock at another moment, so a test at the exact second would fail at random |
+| S6, the timestamp is not checked to be numeric | Next.js only | A hole in the judge | In TypeScript a non-numeric timestamp becomes `NaN`, the range comparison is false, and the request goes on to the signature comparison. It is accepted only if it was signed over that same text. In Django the mutant raises an error on such a timestamp and one test of `hidden2` fails |
+
+So 4 of the 9 are rules the judge cannot see (C4 and L3, in two stacks) and 5 are holes in the judge (W5 and S5 in two stacks, S6 in Next.js).
+
+#### The wrong first answers of E04
+
+60 wrong runs, 35 distinct first answers. Counted in runs:
+
+| Stack | Slot | Runs | Distinct | The build stops it | `basic` rejects | `public` rejects | `judge` rejects | `public` passes and `judge` rejects |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Django | cart | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+| Django | discount | 1 | 1 | 0 | 0 | 0 | 1 | 1 |
+| Django | signature | 10 | 9 | 0 | 0 | 10 | 10 | 0 |
+| Django | webhook | 10 | 2 | 0 | 0 | 0 | 10 | 10 |
+| Next.js | cart | 6 | 3 | 2 | 0 | 0 | 4 | 4 |
+| Next.js | discount | 10 | 4 | 0 | 0 | 0 | 10 | 10 |
+| Next.js | ledger | 2 | 2 | 1 | 0 | 1 | 1 | 0 |
+| Next.js | signature | 10 | 3 | 0 | 0 | 10 | 10 | 0 |
+| Next.js | webhook | 10 | 10 | 10 | 0 | 0 | 0 | 0 |
+| **All** | | **60** | **35** | **13** | **0** | **21** | **47** | **26** |
+
+- **Of the 47 wrong answers that build, `basic` rejects none.** In `kit-bare` the only thing that stopped a wrong answer was the build, in 13 runs.
+- **`public` rejects 21 of the 47:** the 20 of `signature` and 1 of `ledger`. It passes the other 26, which are 9 distinct answers in `webhook`, `discount` and `cart`.
+- **No wrong answer passes every gauge,** which follows from how a wrong answer is defined: the judge fails it.
+- **The answers agree with the mutants.** `public` rejects answers in `signature` and `ledger`, two of the three slots where it catches a mutant. In `webhook` the one rule it catches is W4, and the Django answers of the 7B leave out W1 ([E04, read after the verdicts](../E04-slot-gauge/README.md#read-after-the-verdicts-recorded-on-2026-11-29)).
+
+This describes why the right decisions of E04 differed between the arms only in `signature` ([E04, section 4](../E04-slot-gauge/README.md)): it is where the 12 checks see the rule that the model left out.
 
 ### Corrections
 
@@ -202,9 +316,24 @@ None.
 
 ## 5. Deviations from the preregistration
 
-None. Nothing is preregistered.
+Nothing is preregistered. Stage 1 departed from the outline of sections 2 and 3 in these points:
+
+- **The table was read before the determinism control was checked.** The script prints the tables at the end of the run, and the assistant read them on 2026-11-30 when the owner asked. The determinism check was made afterwards, from the CSV, and it passed. No criterion depended on the order, because stage 1 has none.
+- **The reference ran once per stack,** not three times, and not once per cell.
+- **The empty control did not run** in this stage.
+- **The prompt of the mutant author was not kept,** and no reviewer who had not read the answers checked the 54 files. The assistant's mechanical comparison of 2026-11-30 stands in its place and is weaker.
+- **91 replays, not 111.** The outline counted 10 reference replays and up to 47 answers that build. The run had 2 reference replays and 35 distinct answers, 13 of which the build stops.
+- **The correct answers of E04 were not replayed.** The outline listed them as optional, for the determinism control and for stage 2.
+- **The first answers were read from the transcripts of the E04 results directory,** which is not in the repository. The count of 60 wrong runs and their cells agree with the published `runs.csv`.
 
 ## 6. Limits
+
+Found in the run of stage 1:
+
+- **Whether a gauge catches a rule was measured with one mutant.** "The judge sees 22 of 27 rules" means it fails these 22 mutants. Another way of leaving out the same rule can pass.
+- **The classification of the 9 uncaught mutants is a reading,** by the assistant, whose session of 2026-11-29 also wrote the mutants. Nobody else checked it and no targeted test was run.
+- **The judge of E04 and E14 does not see three behaviours** the task asks for: the amount of a `charge.failed` event must not be compared (W5), a timestamp at exactly 300 seconds is accepted (S5) and, in Next.js, a non-numeric timestamp is rejected even when it is signed (S6). A run that those campaigns counted as correct can carry one of these faults. How many do is not counted here.
+- **The two stacks gave the same counts for 26 of the 27 rules.** The mutants of the two stacks were written together, from the same one-line descriptions, so this is not two independent measurements.
 
 Known before running:
 
@@ -221,11 +350,19 @@ Known before running:
 
 ## 7. What changes
 
-Nothing yet. What each verdict would justify is in [`docs/decisions.md`](../../docs/decisions.md).
+What each verdict would justify is in [`docs/decisions.md`](../../docs/decisions.md).
+
+### After stage 1 (2026-11-30)
+
+No thesis changes status and no gate is touched. What follows is proposed by the assistant and not confirmed by the owner.
 
 - **Registry:** T26 stays `proposed` until the owner confirms a criterion. Stage 1 has no thesis.
-- **Roadmap:** stage 1 is the next step for E11 in [`docs/roadmap.md`](../../docs/roadmap.md#next), because it needs no model and qualifies the gauge that [E13](../E13-full-line/README.md) depends on. The order against [E09](../E09-finding-the-piece/README.md) and [E10](../E10-lessons-from-the-gauge/README.md) is still the owner's.
-- **Next:** the controls of section 3, then the script, then stage 1, then the criterion of T26.
+- **T26 is not moot.** Stage 1 could have shown that `public` has no hole left to cover. It shows 29 mutants that `public` passes and the judge fails, in 14 of the 27 rules or 15 in Django, and 26 real wrong answers of E04 that `public` passes. An independent gauge has room in `discount`, `cart` and `webhook`, and none in `ledger`.
+- **For E12:** a wrong value of a parameter must fail the judge. The judge sees every rule of `discount`, 3 of the 4 of `cart`, 4 of the 5 of `webhook` and of `ledger`, and 4 of the 7 of `signature` in Next.js or 5 in Django. A parameter that stands for C4, L3, W5, S5 or S6 cannot be judged with the suites as they are. This is input for the open question of E12 about a slot whose parameters the judge cannot see.
+- **For the reading of E04 and E14:** the gauge of `kit-bare` rejected no wrong answer that builds. The comparison of those campaigns was between the 12 checks and, in effect, the build alone. Their verdicts do not change.
+- **The judge has holes** (W5, S5, S6 in Next.js). Closing them would change `bench/suites/`, the experiment hash and the judge of two reported campaigns. Whether to do it, and when, is the owner's decision. The assistant's proposal is to leave the suites as they are while E12 is compared with E04 and E14, and to record the holes as a limit.
+- **Roadmap:** stage 1 is done. Stage 2 comes after E12, as the order of 2026-11-29 says.
+- **Next for E11:** the criterion of T26, then the `independent` gauge.
 
 ### Open design questions
 

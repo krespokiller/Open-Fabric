@@ -1,0 +1,92 @@
+stack,slot,kind,id,multiplicity,built,basic_passed,basic_total,basic_outcome,public_passed,public_total,public_outcome,hidden_passed,hidden_total,hidden2_passed,hidden2_total,judge_outcome,experiment_hash
+nextjs,all,reference,reference,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,all,reference,reference,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,discount,mutant,D1,1,1,4,4,let through,12,12,let through,20,21,23,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,discount,mutant,D2,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,discount,mutant,D3,1,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,discount,mutant,D4,1,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,discount,mutant,D5,1,1,4,4,let through,12,12,let through,19,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,discount,mutant,D6,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,cart,mutant,C1,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,cart,mutant,C2,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,cart,mutant,C3,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,cart,mutant,C4,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,signature,mutant,S1,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,signature,mutant,S2,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,signature,mutant,S3,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,signature,mutant,S4,1,1,4,4,let through,12,12,let through,21,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,signature,mutant,S5,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,signature,mutant,S6,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,signature,mutant,S7,1,1,4,4,let through,11,12,caught,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,mutant,W1,1,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,mutant,W2,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,mutant,W3,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,mutant,W4,1,1,4,4,let through,11,12,caught,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,mutant,W5,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,ledger,mutant,L1,1,1,4,4,let through,11,12,caught,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,ledger,mutant,L2,1,1,4,4,let through,11,12,caught,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,ledger,mutant,L3,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,ledger,mutant,L4,1,1,4,4,let through,11,12,caught,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,ledger,mutant,L5,1,1,4,4,let through,11,12,caught,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,discount,mutant,D1,1,1,4,4,let through,12,12,let through,20,21,23,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,discount,mutant,D2,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,discount,mutant,D3,1,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,discount,mutant,D4,1,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,discount,mutant,D5,1,1,4,4,let through,12,12,let through,19,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,discount,mutant,D6,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,cart,mutant,C1,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,cart,mutant,C2,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,cart,mutant,C3,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,cart,mutant,C4,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,mutant,S1,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,mutant,S2,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,mutant,S3,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,mutant,S4,1,1,4,4,let through,12,12,let through,21,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,mutant,S5,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,mutant,S6,1,1,4,4,let through,12,12,let through,21,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,mutant,S7,1,1,4,4,let through,11,12,caught,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,webhook,mutant,W1,1,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,webhook,mutant,W2,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,webhook,mutant,W3,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,webhook,mutant,W4,1,1,4,4,let through,11,12,caught,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,webhook,mutant,W5,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,ledger,mutant,L1,1,1,4,4,let through,11,12,caught,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,ledger,mutant,L2,1,1,4,4,let through,11,12,caught,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,ledger,mutant,L3,1,1,4,4,let through,12,12,let through,21,21,26,26,let through,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,ledger,mutant,L4,1,1,4,4,let through,11,12,caught,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,ledger,mutant,L5,1,1,4,4,let through,11,12,caught,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,cart,e04-answer,52b8cd69f63d,1,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,discount,e04-answer,d6f8b0e62f3f,1,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,e04-answer,2327e83d9ce8,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,e04-answer,3b66fbe59dc7,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,e04-answer,59bc90c4dffd,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,e04-answer,7552fea0297f,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,e04-answer,b8f732776f7b,2,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,e04-answer,b99e727e808e,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,e04-answer,e7b9b2778537,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,e04-answer,e94a92eace84,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,signature,e04-answer,f6cd7fd0f852,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,webhook,e04-answer,2f01fc45b1bf,2,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+django,webhook,e04-answer,ec76c6d419eb,8,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,cart,e04-answer,483cd1677235,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,cart,e04-answer,9d8e490690dc,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,cart,e04-answer,ce4434e77bcb,4,1,4,4,let through,12,12,let through,20,21,25,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,discount,e04-answer,17f9b3c18a78,2,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,discount,e04-answer,7aa9abe73c78,1,1,4,4,let through,12,12,let through,18,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,discount,e04-answer,91768c0d317a,3,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,discount,e04-answer,a2cdbbcfb7b0,4,1,4,4,let through,12,12,let through,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,ledger,e04-answer,79f84678bf94,1,1,4,4,let through,11,12,caught,20,21,24,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,ledger,e04-answer,e4937897fa9d,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,signature,e04-answer,574518160d0d,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,signature,e04-answer,65f5d41487fb,1,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,signature,e04-answer,c398be0f14de,8,1,4,4,let through,10,12,caught,16,21,16,26,caught,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,e04-answer,315d9726d396,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,e04-answer,346db5da465a,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,e04-answer,587b91de3027,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,e04-answer,6fc7ea310c75,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,e04-answer,77f147458031,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,e04-answer,7d0beece93d7,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,e04-answer,a7c713451ed2,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,e04-answer,a81f59bd26e4,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,e04-answer,c16418185eee,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+nextjs,webhook,e04-answer,f20819d2d4f9,1,0,0,4,build stops it,0,12,build stops it,0,21,0,26,build stops it,3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60

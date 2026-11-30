@@ -50,7 +50,7 @@ Does a gauge the model can see make the gaps it fills correct, and does it matte
 
 T26 differs from T18 in what it measures. T18 compares a gauge the agent wrote for itself with an independent one, during a run. T26 measures gauges on answers that already exist, with no model call.
 
-Since 2026-11-29 E11 has two stages. Stage 1 is rule coverage of the gauges: mutants of the reference with one rule removed, plus the distinct wrong answers of E04, judged by the 4 basic checks, the 12 public checks and the hidden judge. It uses no model and has no criterion, and it is not a thesis. Stage 2 is the replay of T26, unchanged, after stage 1. The owner approved stage 1 on 2026-11-29; its design details are a proposal of the assistant.
+Since 2026-11-29 E11 has two stages. Stage 1 is rule coverage of the gauges: mutants of the reference with one rule removed, plus the distinct wrong answers of E04, judged by the 4 basic checks, the 12 public checks and the hidden judge. It uses no model and has no criterion, and it is not a thesis. Stage 2 is the replay of T26, unchanged, after stage 1. The owner approved stage 1 on 2026-11-29; its design details are a proposal of the assistant. Stage 1 ran on 2026-11-30 and is reported in the record of E11. It changes the status of no thesis.
 
 ## RQ2 Assembly
 

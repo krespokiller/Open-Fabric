@@ -10,7 +10,7 @@ You are continuing the OpenFabric research project. One front at a time, and few
 
 1. `CLAUDE.md`, then your memory for this project and the Engram context of project `open-fabric` (topics `experiments/e14/state` and `odd/freedom-ladder/tasks`).
 2. `docs/method.md` and `docs/theses.md`.
-3. `experiments/E12-piece-knowledge/README.md`, whole. Then `experiments/E14-engine/README.md`, sections 1, 4 and 7; `experiments/E04-slot-gauge/README.md`, section 4 from "Read after the verdicts"; and `experiments/E11-gauge-replay/README.md`.
+3. `experiments/E12-piece-knowledge/README.md`, whole. Then `experiments/E14-engine/README.md`, sections 1, 4 and 7; `experiments/E04-slot-gauge/README.md`, section 4 from "Read after the verdicts"; and `experiments/E11-gauge-replay/README.md`, sections 4 and 7.
 4. `odd/tasks/freedom-ladder.md`, if it exists. It is local and not in git: the feature document of this package, with its tasks and its log.
 
 Do not read `research/` or a parked record unless a design question needs it.
@@ -21,20 +21,19 @@ Do not read `research/` or a parked record unless a design question needs it.
 - **E14 is reported,** for Qwen3.5 9B on the same frozen instrument: T25 refuted, 37 of 50 correct runs in each arm. The loop changed the judge result in 5 of 15 runs that tried again, none in `signature` (47 attempts with the gauge in view). Silent defects: 6 with the tests in view, 13 without. Between the two campaigns, described and not tested: 74 of 100 correct runs against 40.
 - **What the 7B wrote** (E04, section 4, read after the verdicts, so a hypothesis): 47 of the 60 wrong runs build and leave out a rule that is in the task, 13 do not fit the piece, none gets a hard operation wrong, and 16 of the 40 correct runs leave out a rule too and are saved by the language or by installed code.
 - **Two articles are published** on LinkedIn: `docs/articles/2026-11-22-primer-experimento.es.md` and `docs/articles/2026-11-30-motor-nuevo.es.md`.
-- **E11 stage 1 was launched on 2026-11-30,** in a terminal window of its own, and nobody has read its result. From `bench/`: `node controls/rule-coverage.mjs --stacks nextjs,django --answers results/E04-slot-gauge-confirmatory --out results/E11-rule-coverage`. It needs Docker and no model: 2 references, 54 mutants and the 35 distinct wrong answers of E04, about 2.5 hours. It writes `bench/results/E11-rule-coverage/rule-coverage.csv`, and its printed output is in `bench/results/E11-rule-coverage.log` (UTF-16: read it with PowerShell `Get-Content`). If it stopped early, the same command continues where it stopped.
+- **E11 stage 1 is reported (2026-11-30),** with no thesis and no verdict. The 4 basic checks caught 0 of the 54 mutants, the 12 public checks 16 and the hidden judge 45. Of the 47 wrong first answers of E04 that build, the 12 checks reject 21. The 12 checks see 8 of the 27 rules and none of `discount` or `cart`. The judge lets 9 mutants through: by the assistant's reading, 4 are rules it cannot see (the repeated sku, the ledger entry of a zero discount) and 5 are holes in it (the amount compared for `charge.failed`, the timestamp at exactly 300 seconds, and in Next.js the non-numeric timestamp). The assistant proposed to leave the suites as they are while E12 is compared with E04 and E14. I have not decided.
 - **E12, the freedom ladder for T27, is a proposal of the assistant.** Nothing is built and no criterion is set. Four arms: `kit-bare`, `kit-rule`, `kit-frame`, `kit-params`; one call per run; 200 runs.
 - **The harness hash is free to change:** the campaign of E14 ended, so new arms can land.
 - **Where each model leaves room** (E14, section 7): with Qwen3.5 9B, `kit-bare` is correct in 28 of 30 runs of `cart`, `discount` and `ledger`, in 7 of 10 of `webhook` and in 2 of 10 of `signature`. With the 7B it was correct in 21 of 50 and in none of `signature` or `webhook`. The assistant recommended the 7B for E12 for that reason. I have not decided.
 
 ## What I want from this session
 
-1. **Report E11 stage 1.** Check that it finished, read the result, write it into the record of E11, copy the data next to the record after the scan for local paths and hidden-test texts, and update the roadmap. Then tell me in a few lines which rules the gauges miss. It has no thesis and no verdict.
-2. **E12: ask me the open questions of its section 7,** one at a time, each with your recommendation first: the model, the criterion (30 points with 5 runs per cell, or 20 with 10), whether the parameter names are acceptable as part of the treatment, what happens to a slot whose parameters the judge cannot see, and whether the task text sits next to the parameters.
-3. **After my answers, build the three arms** (`kit-rule`, `kit-frame`, `kit-params`) with their controls and unit tests, and run what `CLAUDE.md` asks after a change in `bench/arms/`, `bench/src/` or `bench/stacks/`.
-4. **Then the loop of the method:** the exploratory campaign when I say so, my confirmation of the criteria, the tag `prereg/E12`, the confirmatory campaign in a window of its own, the report, and a draft of the article.
-5. **Before 2026-12-17, write a runbook** in `docs/`: how to run a campaign and its analysis with Node alone, with no assistant, so that I can continue by myself.
+1. **E12: ask me the open questions of its section 7,** one at a time, each with your recommendation first: the model, the criterion (30 points with 5 runs per cell, or 20 with 10), whether the parameter names are acceptable as part of the treatment, what happens to a slot whose parameters the judge cannot see (E11, section 7, lists the five rules), and whether the task text sits next to the parameters.
+2. **After my answers, build the three arms** (`kit-rule`, `kit-frame`, `kit-params`) with their controls and unit tests, and run what `CLAUDE.md` asks after a change in `bench/arms/`, `bench/src/` or `bench/stacks/`.
+3. **Then the loop of the method:** the exploratory campaign when I say so, my confirmation of the criteria, the tag `prereg/E12`, the confirmatory campaign in a window of its own, the report, and a draft of the article.
+4. **Before 2026-12-17, write a runbook** in `docs/`: how to run a campaign and its analysis with Node alone, with no assistant, so that I can continue by myself.
 
-Parked by me on 2026-11-29, until E12 and E11 report: E05, E06, E07, E08, E09, E10, E13 and the amendment to G1. Do not work on them and do not ask me about them.
+Parked by me on 2026-11-29, until E12 and E11 report (stage 1 of E11 has reported, stage 2 has not run): E05, E06, E07, E08, E09, E10, E13 and the amendment to G1. Do not work on them and do not ask me about them.
 
 ## How to work
 

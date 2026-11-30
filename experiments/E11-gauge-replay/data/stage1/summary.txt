@@ -1,0 +1,85 @@
+answers: 60 wrong first answers in the selected cells, 35 distinct (in the whole campaign 0 wrote no slot file and 0 could not be read: they are not replayed)
+experiment hash before: 3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60
+
+The reference passes every gauge in nextjs and django.
+
+Rule coverage: which gauge caught each mutant (basic = 4 checks, public = 12 checks, judge = both hidden suites)
+stack   rule  slot       basic        public       judge
+django  S1    signature  let through  caught       caught
+django  S2    signature  let through  caught       caught
+django  S3    signature  let through  let through  caught
+django  S4    signature  let through  let through  caught
+django  S5    signature  let through  let through  let through
+django  S6    signature  let through  let through  caught
+django  S7    signature  let through  caught       caught
+django  W1    webhook    let through  let through  caught
+django  W2    webhook    let through  let through  caught
+django  W3    webhook    let through  let through  caught
+django  W4    webhook    let through  caught       caught
+django  W5    webhook    let through  let through  let through
+django  D1    discount   let through  let through  caught
+django  D2    discount   let through  let through  caught
+django  D3    discount   let through  let through  caught
+django  D4    discount   let through  let through  caught
+django  D5    discount   let through  let through  caught
+django  D6    discount   let through  let through  caught
+django  C1    cart       let through  let through  caught
+django  C2    cart       let through  let through  caught
+django  C3    cart       let through  let through  caught
+django  C4    cart       let through  let through  let through
+django  L1    ledger     let through  caught       caught
+django  L2    ledger     let through  caught       caught
+django  L3    ledger     let through  let through  let through
+django  L4    ledger     let through  caught       caught
+django  L5    ledger     let through  caught       caught
+nextjs  S1    signature  let through  caught       caught
+nextjs  S2    signature  let through  caught       caught
+nextjs  S3    signature  let through  let through  caught
+nextjs  S4    signature  let through  let through  caught
+nextjs  S5    signature  let through  let through  let through
+nextjs  S6    signature  let through  let through  let through
+nextjs  S7    signature  let through  caught       caught
+nextjs  W1    webhook    let through  let through  caught
+nextjs  W2    webhook    let through  let through  caught
+nextjs  W3    webhook    let through  let through  caught
+nextjs  W4    webhook    let through  caught       caught
+nextjs  W5    webhook    let through  let through  let through
+nextjs  D1    discount   let through  let through  caught
+nextjs  D2    discount   let through  let through  caught
+nextjs  D3    discount   let through  let through  caught
+nextjs  D4    discount   let through  let through  caught
+nextjs  D5    discount   let through  let through  caught
+nextjs  D6    discount   let through  let through  caught
+nextjs  C1    cart       let through  let through  caught
+nextjs  C2    cart       let through  let through  caught
+nextjs  C3    cart       let through  let through  caught
+nextjs  C4    cart       let through  let through  let through
+nextjs  L1    ledger     let through  caught       caught
+nextjs  L2    ledger     let through  caught       caught
+nextjs  L3    ledger     let through  let through  let through
+nextjs  L4    ledger     let through  caught       caught
+nextjs  L5    ledger     let through  caught       caught
+
+The judge cannot see it (every gauge lets the mutant through):
+  nextjs C4 (cart): Accepts the same sku twice.
+  nextjs S5 (signature): Rejects a timestamp at exactly 300 seconds.
+  nextjs S6 (signature): Does not check that the timestamp is numeric.
+  nextjs W5 (webhook): Compares the amount for charge.failed too, so a failed event with another amount is a mismatch.
+  nextjs L3 (ledger): Always adds the discount entry, also with a zero discount.
+  django C4 (cart): Accepts the same sku twice.
+  django S5 (signature): Rejects a timestamp at exactly 300 seconds.
+  django W5 (webhook): Compares the amount for charge.failed too, so a failed event with another amount is a mismatch.
+  django L3 (ledger): Always adds the discount entry, also with a zero discount.
+
+Wrong first answers of the campaign, counted in runs: which gauge caught them
+stack   slot       runs  distinct  build stops  basic  public  judge  public misses, judge catches  no gauge catches
+django  cart       1     1         0            0      0       1      1                             0
+django  discount   1     1         0            0      0       1      1                             0
+django  signature  10    9         0            0      10      10     0                             0
+django  webhook    10    2         0            0      0       10     10                            0
+nextjs  cart       6     3         2            0      0       4      4                             0
+nextjs  discount   10    4         0            0      0       10     10                            0
+nextjs  ledger     2     2         1            0      1       1      0                             0
+nextjs  signature  10    3         0            0      10      10     0                             0
+nextjs  webhook    10    10        10           0      0       0      0                             0
+experiment hash after:  3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60 (unchanged)
