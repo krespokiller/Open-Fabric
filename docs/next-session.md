@@ -15,13 +15,14 @@ You are continuing the OpenFabric research project. One front at a time, and few
 
 Do not read `research/` or a parked record unless a design question needs it.
 
-## Where things stand (2026-11-30, evening)
+## Where things stand (2026-11-30, night)
 
 - **The goal, in my words of 2026-11-30:** "reach open fabric. or reject completely". The end is end-to-end software built by the factory, inside existing repositories, with a person steering. What the outside evidence says is in `research/2026-11-e2e-factory/README.md`.
 - **E04, E14 and E11 stage 1 are reported.** T11 and T25 refuted, T22 supported. The numbers are in `docs/theses.md` and in each record.
 - **The judge is tuned, step 1 (commit `916f9fa`).** `hidden.mjs` has 23 tests (H22 for W5, H23 for S6). The four references pass 61 of 61. The judge fails 24 of the 27 slot rules in each stack; S5, C4 and L3 stay unseen. New experiment hash `573a6ad7...`. It is recorded in E11, section 4, "The judge after stage 1".
-- **Step 2 was launched on 2026-11-30 at 18:59 UTC** in a terminal window of its own: 104 rules of the task outside the slots, 207 mutants (`bench/controls/mutants/service-rules.json`), `node controls/rule-coverage.mjs --catalog service --stacks nextjs,django --out results/E11-service-rules`. Not reported.
-- **Step 3 is queued behind it** in a second window (`bench/results/E11-queue.ps1`): the final answers of E04 and of E14 replayed against the tuned judge, into `results/E11-replay-E04` and `results/E11-replay-E14`. `results/E11-queue.log` says when each ended. Not reported.
+- **Step 2 is stopped at 154 of 207 mutants.** It was launched on 2026-11-30 at 18:59 UTC in a terminal window of its own: 104 rules of the task outside the slots, 207 mutants (`bench/controls/mutants/service-rules.json`). I stopped the session at 22:43 UTC to shut the machine down, and the assistant stopped the run. Nothing is lost: the run resumes from `results/E11-service-rules/rule-coverage.csv` and each mutant is built in a temporary folder, so the references were not touched. About 53 mutants remain, about 75 minutes. Interim tally of the first 152, not a result: 132 caught, 19 let through, 1 stopped by the build. Not reported.
+- **Step 3 has not started.** The queue script is `bench/results/E11-queue.ps1` (local, not in git): it waits for the service run to end, then replays the final answers of E04 and of E14 against the tuned judge into `results/E11-replay-E04` and `results/E11-replay-E14`, about 3.3 hours. `results/E11-queue.log` says when each ended. Not reported.
+- **We agreed to start again on Friday 2026-12-04 at 00:00 GMT-5.**
 - **E15 is designed, not run:** an exploratory pilot of the full task with Qwen3.5 9B, 20 runs, output cap 16,384. I told the assistant to decide what runs first ("do it by yourself") and it chose this pilot over E12. It runs after the instrument is tuned.
 - **The runbook exists:** `docs/runbook.md`.
 - **E12 is a proposal** and waits for E15.
@@ -29,7 +30,7 @@ Do not read `research/` or a parked record unless a design question needs it.
 
 ## What I want from this session
 
-1. **Read step 2.** If the windows are still running, wait. If a run stopped, relaunch it with the same command and directory. From `results/E11-service-rules`: which rules of the full task no gauge catches. Classify each one (the judge cannot see it, or a hole), close the holes that can be closed as in step 1 (an agent that may read the hidden suites writes the tests from a kept prompt; you never read them), then `validate-gold` on four stacks, the selftest, the unit tests, and the mutants again. Record it in E11 with its data.
+1. **Relaunch step 2 and step 3, then read step 2.** Both in terminal windows of their own, from `bench/`, without asking me. Window 1: `node controls/rule-coverage.mjs --catalog service --stacks nextjs,django --out results/E11-service-rules` (it keeps the 154 rows done). Window 2, started after window 1: `powershell -File results/E11-queue.ps1`. If the script is gone, run the two replay commands of `docs/runbook.md` one after the other. Do not start a watcher in the session: the session stops it when memory is low. From `results/E11-service-rules`: which rules of the full task no gauge catches. Classify each one (the judge cannot see it, or a hole), close the holes that can be closed as in step 1 (an agent that may read the hidden suites writes the tests from a kept prompt; you never read them), then `validate-gold` on four stacks, the selftest, the unit tests, and the mutants again. Record it in E11 with its data.
 2. **Read step 3.** How many runs that E04 and E14 counted as correct fail the tuned judge, per arm, stack and slot. It goes next to each report as a dated note and changes no verdict. If step 1 of this list added tests, replay again.
 3. **Run E15** on the tuned instrument, in a window of its own, with the command in its record. Fill the placeholders (hash, commit, test counts) and commit before the launch. Report it by its own rules.
 4. **Then tell me what the result means for reach or reject,** with your recommendation for the next run: the line arm against writing from scratch, or E12.
