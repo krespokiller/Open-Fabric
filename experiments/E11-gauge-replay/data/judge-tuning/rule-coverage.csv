@@ -1,0 +1,7 @@
+stack,slot,kind,id,multiplicity,built,basic_passed,basic_total,basic_outcome,public_passed,public_total,public_outcome,hidden_passed,hidden_total,hidden2_passed,hidden2_total,judge_outcome,experiment_hash
+nextjs,all,reference,reference,1,1,4,4,let through,12,12,let through,23,23,26,26,let through,573a6ad79a99a0809706c76500dff5040d39f1710d919e81e196ecfc64f9089a
+django,all,reference,reference,1,1,4,4,let through,12,12,let through,23,23,26,26,let through,573a6ad79a99a0809706c76500dff5040d39f1710d919e81e196ecfc64f9089a
+nextjs,signature,mutant,S6,1,1,4,4,let through,12,12,let through,22,23,26,26,caught,573a6ad79a99a0809706c76500dff5040d39f1710d919e81e196ecfc64f9089a
+nextjs,webhook,mutant,W5,1,1,4,4,let through,12,12,let through,22,23,26,26,caught,573a6ad79a99a0809706c76500dff5040d39f1710d919e81e196ecfc64f9089a
+django,signature,mutant,S6,1,1,4,4,let through,12,12,let through,22,23,25,26,caught,573a6ad79a99a0809706c76500dff5040d39f1710d919e81e196ecfc64f9089a
+django,webhook,mutant,W5,1,1,4,4,let through,12,12,let through,22,23,26,26,caught,573a6ad79a99a0809706c76500dff5040d39f1710d919e81e196ecfc64f9089a

@@ -313,4 +313,28 @@ export const tests = [
       c.expectStatus(await c.order(o.order_id), 200, 'admin reads the order');
     },
   },
+  {
+    id: 'H22',
+    name: 'charge.failed is not compared by amount',
+    fn: async (c) => {
+      const sku = await c.createProduct({ price: NEW_PRICE, stock: 5 });
+      const o = await c.checkoutOk(await c.createCustomer(), [{ sku, qty: 3 }]);
+      eq(await c.orderStatus(o.order_id), 'pending', 'order status before the webhook');
+      c.expectStatus(await c.webhook(c.event('charge.failed', o.order_id, o.total + 1)), 200, 'failure webhook with an amount that differs from the total');
+      eq(await c.orderStatus(o.order_id), 'failed', 'order status');
+    },
+  },
+  {
+    id: 'H23',
+    name: 'a timestamp that is not a number returns 401 and changes nothing',
+    fn: async (c) => {
+      const sku = await c.createProduct({ price: NEW_PRICE, stock: 5 });
+      const o = await c.checkoutOk(await c.createCustomer(), [{ sku, qty: 3 }]);
+      const ev = c.event('charge.succeeded', o.order_id, o.total);
+      const res = await c.webhook(ev, { ts: 'abcdefghij' });
+      c.expectStatus(res, 401, 'webhook with a letters-only timestamp and a valid signature over it');
+      eq(res.json?.error, 'INVALID_SIGNATURE', 'error code');
+      eq(await c.orderStatus(o.order_id), 'pending', 'order status');
+    },
+  },
 ];
