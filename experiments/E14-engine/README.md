@@ -1,32 +1,41 @@
 # E14: The engine
 
-**Proposed, not run.** E14 will test T25: does the gauge in view raise the correct runs, and does the loop repair wrong answers, when only the model changes? It is the design of [E04](../E04-slot-gauge/README.md) on the frozen instrument of E04, with one change: a newer local model, Qwen3.5 9B in 4 bits, in place of Qwen2.5-Coder 7B. It is 100 runs in one look. The owner approved running T25 on a newer model on 2026-11-29. **Preregistered on 2026-11-29 with the tag `prereg/E14`.** The owner confirmed the criteria that day, and the model file and the settings were fixed after the load check and the exploratory campaign (section 2, "Preregistered on 2026-11-29"). The text further down that is labelled "proposed" is kept as it was written before that. A model that fits the machine has not been shown yet: that is the load check of section 3.
+**Reported. The confirmatory campaign of 100 runs finished on 2026-11-30: T25 is `refuted` for this model.** With Qwen3.5 9B the gauge in view did not raise the correct runs: 37 of 50 with the public tests in view against 37 of 50 without, a difference of 0.0 points with an upper limit of +17.7, below d\* = 30. The loop changed the judge result in 5 of 15 runs that tried again; in `signature` it used 47 attempts with the gauge in view and repaired nothing. What the tests did change is what is known at the end of a run: 6 silent defects with the gauge in view against 13 without. E14 is the design of [E04](../E04-slot-gauge/README.md) on the frozen instrument of E04, with one change: a newer local model, Qwen3.5 9B in 4 bits, in place of Qwen2.5-Coder 7B. Between the two campaigns the correct runs went from 40 of 100 to 74 of 100; that difference is described and not tested. Preregistered on 2026-11-29 with the tag `prereg/E14`; the owner confirmed the criteria that day (section 2). The text further down that is labelled "proposed" is kept as it was written before that.
 
 | Field | Value |
 | --- | --- |
-| Status | `preregistered` |
-| Kind | confirmatory. The exploratory campaign ran on 2026-11-29 |
-| Dates | Load check, exploratory campaign and preregistration on 2026-11-29. Confirmatory campaign not run yet |
+| Status | `reported` |
+| Kind | confirmatory |
+| Dates | Load check, exploratory campaign and preregistration on 2026-11-29. The confirmatory campaign ran from 2026-11-29 23:31 UTC to 2026-11-30 11:12 UTC, in three launches |
 | Theses | T25, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ6 Model scale |
-| Scope | Next.js and Django; Qwen3.5 9B (4-bit, exact file to be fixed after the load check) on a local GPU; five slots of the checkout task. Every verdict would hold for this scope only |
+| Scope | Next.js and Django; Qwen3.5 9B in 4 bits (`hf.co/bartowski/Qwen_Qwen3.5-9B-GGUF:Q4_K_M`) on a local GPU, with reasoning on; five slots of the checkout task. Every verdict holds for this scope only |
 | Tag and hash | Tag `prereg/E14`. Harness hash `3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60`, the one that E04 records |
-| Data | Exploratory campaign: [`data/exploratory/`](data/exploratory/) (`runs.csv` and `attempts.csv`). Confirmatory campaign: none yet |
+| Data | Confirmatory campaign: [`data/confirmatory/`](data/confirmatory/) (`runs.csv`, `attempts.csv`, the harness report, the two analysis outputs, `describe.md` and `answer-marks.csv`). Exploratory campaign: [`data/exploratory/`](data/exploratory/) |
 
 The owner's words, in Spanish: "Correr T25 con Qwen 3.5 sobre E04 congelado, de noche: 100 repeticiones, unas 4 horas si rinde como el 7B. Es el dato nuevo más barato y le responde al lector. [...] Antes hay que probar que el modelo carga en tu máquina." In English: run T25 with Qwen 3.5 on the frozen E04, overnight, 100 runs, about 4 hours if it performs like the 7B; it is the cheapest new data and it answers the reader; first, prove that the model loads on this machine. A reader of the article suggested a newer model of about the same size.
 
 ## 1. Verdict per thesis
 
-No verdict yet. **The criteria of this section were proposed by the assistant on 2026-11-29 and confirmed by the owner the same day (section 2).**
+**T25 is `refuted` for this model (2026-11-30).** The numbers are under "Verdict (2026-11-30)" below. **The criteria of this section were proposed by the assistant on 2026-11-29 and confirmed by the owner the same day (section 2).**
 
 What the registry says about T25: the claim is "With a more capable model, the gauge in view raises correct runs and the loop repairs wrong answers". The owner's test is "the same experiment, changing only the model", and the thesis falls if "with the large model the same thing happens" (translated from the article of 2026-11-22; see [the note on T25, T27 and T28](../../docs/theses.md#the-three-theses-of-2026-11-22)). The row names two things, and [`docs/method.md`](../../docs/method.md) asks for one primary comparison per thesis. The proposal below takes the first as primary and the second as secondary, without a verdict.
 
 | Thesis | Claim | Proposed primary comparison and criterion | Verdict |
 | --- | --- | --- | --- |
-| T25 | With a more capable model, the gauge in view raises correct runs | `kit-tests` (treatment) against `kit-bare` (control), on correct runs: every test of `hidden` and `hidden2` passes. The same test, strata, alpha and d\* as T11 in E04: exact conditional Cochran-Mantel-Haenszel test stratified by stack and slot, one-sided alpha 0.025. `supported` needs the test to pass and a positive observed difference in every stack. `refuted` when the Newcombe upper limit of the difference is below d\*. d\* = 30 percentage points. `undecidable` otherwise, and by the floor and ceiling rule of the method. **Proposed, not confirmed** | None yet |
+| T25 | With a more capable model, the gauge in view raises correct runs | `kit-tests` (treatment) against `kit-bare` (control), on correct runs: every test of `hidden` and `hidden2` passes. The same test, strata, alpha and d\* as T11 in E04: exact conditional Cochran-Mantel-Haenszel test stratified by stack and slot, one-sided alpha 0.025. `supported` needs the test to pass and a positive observed difference in every stack. `refuted` when the Newcombe upper limit of the difference is below d\*. d\* = 30 percentage points. `undecidable` otherwise, and by the floor and ceiling rule of the method. **Proposed, not confirmed** | `refuted` on 2026-11-30 |
 | T25, second part | The loop repairs wrong answers | Secondary, with an interval and no verdict: among the runs with more than one attempt, the share whose judge result changes after the first attempt, with its 95% Wilson interval (the one-sided bound of the method when the count is zero). In E04 it was 0 of 24 runs | No verdict |
 
-**What the verdicts would mean.** In E04 the same primary comparison gave 19 of 50 correct runs with the gauge in view against 21 of 50 without, a difference of -4.0 points with an upper limit of +15.5, and the verdict was `refuted`. In E14, `refuted` would mean that a gain of 30 points is excluded for this model: "the same thing happens" in the owner's sense. `supported` would mean a positive difference with a gain of 30 points not excluded. It would not mean the gain reaches 30 points. `undecidable` would say the data cannot tell, with its cause.
+### Verdict (2026-11-30)
+
+| Thesis | Result | Verdict |
+| --- | --- | --- |
+| T25 | `kit-tests` 37 of 50 correct runs, `kit-bare` 37 of 50. Difference 0.0 points, Newcombe interval -17.7 to +17.7 (z_R = 2.05). Exact stratified test, one-sided p = 0.6348. Not positive in every stack: Django -4.0, Next.js +4.0 | `refuted`: the upper limit of the difference, +17.7 points, is below d\* = 30 |
+| T25, second part | The judge result changed after the first attempt in 5 of 15 runs with more than one attempt, 33.3% (Wilson 15.2% to 58.3%). `kit-tests`: 3 of 12, 25.0% (Wilson 8.9% to 53.2%). `kit-bare`: 2 of 3. Every change is from wrong to correct and every one is in `cart` on Next.js | No verdict, as preregistered |
+
+**What it means.** A gain of 30 points from seeing the public tests is excluded for this model, on these two stacks and five slots. It is "the same thing happens" in the owner's sense, for the first half of the thesis. The second half is not the same as in E04: the loop repaired 5 runs, where the 7B repaired 0 of 24. All 5 are one kind of repair in one cell, and the slot where the loop worked hardest, `signature`, got none.
+
+**What the verdicts would mean.** (Written before the run.) In E04 the same primary comparison gave 19 of 50 correct runs with the gauge in view against 21 of 50 without, a difference of -4.0 points with an upper limit of +15.5, and the verdict was `refuted`. In E14, `refuted` would mean that a gain of 30 points is excluded for this model: "the same thing happens" in the owner's sense. `supported` would mean a positive difference with a gain of 30 points not excluded. It would not mean the gain reaches 30 points. `undecidable` would say the data cannot tell, with its cause.
 
 **Why these choices, as proposals:**
 
@@ -222,11 +231,106 @@ Proposed by the assistant on 2026-11-29. It runs in its own results directory an
 
 ## 4. Results per stack, then pooled
 
-Not run yet.
+100 runs, 5 per cell, one look, analysed once on 2026-11-30 with the two commands of section 2. The outputs are in [`data/confirmatory/`](data/confirmatory/): `analysis-T25.md`, `analysis-decision-right.md` and `describe.md`.
+
+### Correct runs, the primary comparison
+
+| Stratum | `kit-tests` | `kit-bare` | Difference (points) | Newcombe interval (points) |
+| --- | --- | --- | --- | --- |
+| Django | 19 of 25 | 20 of 25 | -4.0 | -26.4 to +18.9 |
+| Next.js | 18 of 25 | 17 of 25 | +4.0 | -20.5 to +27.9 |
+| `cart` | 10 of 10 | 9 of 10 | +10.0 | -18.9 to +40.4 |
+| `discount` | 8 of 10 | 9 of 10 | -10.0 | -42.1 to +23.6 |
+| `ledger` | 10 of 10 | 10 of 10 | 0.0 | -27.8 to +27.8 |
+| `signature` | 0 of 10 | 2 of 10 | -20.0 | -51.0 to +11.2 |
+| `webhook` | 9 of 10 | 7 of 10 | +20.0 | -16.0 to +51.4 |
+| **Pooled** | **37 of 50** | **37 of 50** | **0.0** | **-17.7 to +17.7** (z_R = 2.05) |
+
+Stack and slot rows use 95% intervals. Exact stratified test, 5 informative strata of 10: one-sided p = 0.6348. No interaction between stacks is flagged.
+
+| Stack and slot | `kit-bare` correct | `kit-tests` correct |
+| --- | --- | --- |
+| Django `cart` | 5 of 5 | 5 of 5 |
+| Django `discount` | 5 of 5 | 5 of 5 |
+| Django `ledger` | 5 of 5 | 5 of 5 |
+| Django `signature` | 2 of 5 | 0 of 5 |
+| Django `webhook` | 3 of 5 | 4 of 5 |
+| Next.js `cart` | 4 of 5 | 5 of 5 |
+| Next.js `discount` | 4 of 5 | 3 of 5 |
+| Next.js `ledger` | 5 of 5 | 5 of 5 |
+| Next.js `signature` | 0 of 5 | 0 of 5 |
+| Next.js `webhook` | 4 of 5 | 5 of 5 |
+
+- **At the first attempt, calls held equal:** `kit-tests` 34 of 50, `kit-bare` 35 of 50, -2.0 points (-19.6 to +15.8). Secondary, no verdict.
+- **On `hidden2` alone,** the independent suite: 37 of 50 in each arm. Every run that passes `hidden2` also passes `hidden`. `hidden` alone passes 42 runs of `kit-bare` and 40 of `kit-tests`, so the independent suite is the one that decides 8 runs.
+- **The 26 wrong runs:** `signature` 18 (Next.js 10, Django 8), `webhook` 4 (Django 3, Next.js 1), `discount` 3 (Next.js) and `cart` 1 (Next.js). `ledger` has none.
+
+### The loop, the second part of T25
+
+| Arm | Runs | Attempts | Runs with more than one attempt | Judge result changed | Runs that ended at the call budget |
+| --- | --- | --- | --- | --- | --- |
+| `kit-bare` | 50 | 53 | 3 | 2 | 0 |
+| `kit-tests` | 50 | 95 | 12 | 3 | 7 |
+
+- **Where it repaired.** All 5 changes are from wrong to correct and all are in `cart` on Next.js, 3 with the gauge in view and 2 without. No run went from correct to wrong.
+- **Where it did not.** With the gauge in view, `signature` used 47 attempts in 10 runs. The gauge failed 44 of them and the judge failed all 47. 7 runs ended at the budget of 6 calls (4 on Django, 3 on Next.js), and the other 3 passed the 12 checks with wrong code. Without the gauge the same slot was correct in 2 of 10 runs.
+- **What it cost.** 66.3% of the tokens of `kit-tests` were spent after the first attempt, against 7.7% in `kit-bare`.
+
+### Whether the decision is right (reported with no verdict)
+
+| Arm | Delivered correct | Known failure | Silent defect | False rejection | Right decisions |
+| --- | --- | --- | --- | --- | --- |
+| `kit-bare` | 37 | 0 | 13 | 0 | 37 of 50 |
+| `kit-tests` | 37 | 7 | 6 | 0 | 44 of 50 |
+
+- **The difference:** +14.0 points, Newcombe interval -2.3 to +29.7, exact one-sided p = 0.0373, positive in both stacks (Django +12.0, Next.js +16.0). The analysis tool prints the word "refuted" for this outcome, because the upper limit of +29.7 is below 30 points. E14 gives no verdict on T22: it was preregistered as a number to report, and T22 stays `supported` for the 7B.
+- **Where it comes from.** `signature`: 7 of 10 right decisions against 2 of 10 (+50.0 points, +6.6 to +74.0). As in E04, the gain is in the slot the model cannot write.
+- **Detection.** Of the 13 wrong runs of each arm, the gauge in view stopped 7 (53.8%, Wilson 29.1% to 76.8%) and the 4 basic checks stopped 0 (Wilson 0.0% to 22.8%).
+- **The silent defects that remain with the gauge in view,** 6: `signature` 3, `discount` 2 and `webhook` 1.
+
+### Tokens and time
+
+| Arm | Tokens | Mean per run | Tokens per correct run |
+| --- | --- | --- | --- |
+| `kit-bare` | 235,036 | 4,701 | 6,352 (limits 5,069 to 8,682) |
+| `kit-tests` | 701,939 | 14,039 | 18,971 (limits 10,630 to 32,755) |
+
+A correct run costs 2.99 times more with the gauge in view (limits 1.08 to 7.13). A run took 5.3 minutes on average, and the model 28% of that.
+
+### Next to E04 (described, not tested)
+
+The two campaigns share the instrument, the harness hash and the design. They are not pooled and no test compares them (section 6).
+
+| Measure | E04, Qwen2.5-Coder 7B | E14, Qwen3.5 9B |
+| --- | --- | --- |
+| Correct runs, `kit-bare` | 21 of 50 | 37 of 50 |
+| Correct runs, `kit-tests` | 19 of 50 | 37 of 50 |
+| Difference between the arms | -4.0 points (upper limit +15.5) | 0.0 points (upper limit +17.7) |
+| Right decisions, `kit-tests` against `kit-bare` | 37 against 27 of 50 | 44 against 37 of 50 |
+| Silent defects with the gauge in view | 13 | 6 |
+| Runs that ended without a build | 13 of 100 | 0 of 100 |
+| Runs with more than one attempt whose judge result changed | 0 of 24 | 5 of 15 |
+| `webhook`, correct runs | 0 of 20 | 16 of 20 |
+| `signature`, correct runs | 0 of 20 | 2 of 20 |
+
+### What the model wrote (answer marks, read after the verdict)
+
+[`data/confirmatory/answer-marks.csv`](data/confirmatory/answer-marks.csv) holds the marks of [`bench/controls/answer-marks.mjs`](../../bench/controls/answer-marks.mjs) on the first answer of each run. A mark is a pattern found in the code. It shows that a rule is written in a recognised form, and a missing mark does not prove that the rule is missing.
+
+| Slot | Marks in the first answers, of 20 |
+| --- | --- |
+| `cart` | Duplicate check 20, empty check 20, integer check 19 |
+| `ledger` | Discount as a debit 20, zero discount skipped 20 |
+| `webhook` | Compares the amount 19, reads the order status 17 |
+| `discount` | Cap 19, threshold 19, ten percent 16, names half-to-even 16 |
+| `signature` | Signs the timestamp as received 19, handles the prefix 8 (Django 3, Next.js 5), names the 300 seconds 4 (Django 4, Next.js 0) |
+
+- **No first answer imports a package the skeleton does not install,** and every one of the 100 runs built.
+- **`signature` is the slot left.** The first answers show the prefix rule in 8 of 20 and the number of the time window in 4 of 20. In E04 the 300 seconds were written in 20 of 20 first answers. This is a reading for a later design and it was not checked by hand.
 
 ## 5. Deviations from the preregistration
 
-None. Not run yet.
+The campaign stopped twice and was resumed with the frozen command; no criterion, setting or file of the harness changed. The stops, the end of the campaign and the expectations written during it follow in the order they happened.
 
 ### The campaign stopped after 9 runs (2026-11-30, UTC)
 
@@ -245,6 +349,27 @@ None. Not run yet.
 **What it means for the rest of the campaign.** A campaign launched from the session will be stopped again. The assistant did not relaunch it: the owner was away and had been told it would not be relaunched without him. The two ways to finish are to launch the same command from a terminal outside the session, or to start the session with the setting that turns the guard off. The command, the directory, the model and the settings do not change, and the 27 runs are kept.
 
 **Resumed on 2026-11-30 at 04:25 UTC, outside the session.** The owner asked the assistant to relaunch it. The assistant set the context of 32,768 tokens again with `docker model configure`, which is the frozen runner configuration, and started the frozen launch command in a terminal window of its own, so that the campaign is not a background command of the session. The command, the threshold of 5.5 GB and the results directory are the same, and the 27 finished runs are skipped. Nothing was analysed before the relaunch.
+
+### The campaign ended (2026-11-30, 11:12 UTC)
+
+- **100 runs, exit code 0.** The third launch, in a terminal window of its own, ran 6 h 47 min without a stop, from run 28 to run 100. The memory guard of the session acted once more during that time and stopped only a script of the assistant that was counting finished runs. The launcher released memory 518 times and dropped the cache 513 times, and the lowest free memory it saw was 1.39 GB.
+- **Three launches in all:** 2026-11-29 23:31 UTC (9 runs), 2026-11-30 about 00:26 UTC (to 27 runs) and 04:25 UTC (to 100 runs). The harness skipped the finished runs each time, and the hash and the results directory never changed. `meta.json` records the commit of the tag and no changed file.
+- **No fake run is among the 100.** No run has under 2 s of build time per call, the mark of a run recorded without Docker (E04, section 5).
+- **No run ended without a build,** so the rebuild audit had nothing to audit and did not run. No run is set aside.
+- **One look.** The two analysis commands ran once, on the 100 runs. The assistant read no result before that: the count of finished runs, the memory log and the lines named under "Written during the campaign".
+- **The copied report leaves out one section.** `data/confirmatory/report.md` is the harness report without its table of pass rates per hidden test, as in E04. The files of that folder were scanned for local paths and for texts of the hidden suites before the commit.
+- **The answer marks were read after the verdict.** They were listed in section 1 as a number to report. Their reading in section 4 is the assistant's.
+
+### The expectations against the results
+
+Written at 01:00 UTC with 17 runs finished (below). All four held.
+
+| Expectation | Result |
+| --- | --- |
+| T25 ends `refuted` or `undecidable`, a difference between -10 and +15 points | `refuted`, 0.0 points |
+| `kit-bare` between 30 and 40 correct runs of 50 | 37 |
+| The loop repairs some runs, in fewer than half of the runs that try again | 5 of 15 |
+| Fewer than 5 of 100 runs end without a build | 0 |
 
 ### Written during the campaign, before any analysis (2026-11-30, 01:00 UTC)
 
@@ -278,6 +403,16 @@ What a result of E14 can and cannot mean, written before it runs:
 - **One task, one run of the design.** Nothing here speaks of writing a whole service.
 
 ## 7. What changes
+
+### After the report (2026-11-30)
+
+- **Registry:** T25 is `refuted` for Qwen3.5 9B, two stacks and five slots. T22 and T11 keep their verdicts, which are for the 7B.
+- **Roadmap:** E14 is done. The instrument is free: new arms may now change the harness hash. The next step of the package of 2026-11-29 is the run of E11 stage 1, which needs Docker and no model.
+- **For the design of E12, as a proposal of the assistant.** With this model `kit-bare` is correct in 28 of 30 runs of `cart`, `discount` and `ledger`, in 7 of 10 of `webhook` and in 2 of 10 of `signature`. A ladder run with Qwen3.5 9B would start near the ceiling in three slots and would have most of its room in `signature`. With the 7B, `kit-bare` was correct in 21 of 50 runs and in none of `signature` or `webhook`. The owner decides the model of E12.
+- **For the gauge.** With the gauge in view 6 wrong runs still passed the 12 checks, 3 of them in `signature`. That is the question of [E11](../E11-gauge-replay/README.md).
+- **The publication.** The draft of 2026-11-29 was held to be rewritten around this result. The owner publishes.
+
+Written before the run:
 
 - **Registry:** T25 stays `proposed` until the owner confirms the criteria and the model. After that it moves to `designed`, and to `preregistered` at the tag. Nothing is registered by this record.
 - **Roadmap:** it unblocks the first measurement of T25. It does not block anything: E14 runs on the frozen instrument and must run before the new arms of E12 land (section 2).

@@ -74,10 +74,10 @@ Popular versions the sources do not support: Whitney as the father of interchang
 
 ## What I want from this session
 
-1. Ask me to confirm the criteria of T25 for E14, one at a time: the comparison and d* = 30 points, the model file, the reasoning mode, and who may resume the campaign if it stops. The record cannot be tagged until I answer.
-2. After the load check, the exploratory campaign of E14 (20 runs). Checking that the model loads is a model call, so ask me before it runs.
-3. Build the rule-coverage script of E11 stage 1, in `bench/controls/`, with its controls. Ask me first the open questions of its section 7 that block it.
-4. After the campaign of E14 ends, build the three arms of E12 (`kit-rule`, `kit-frame`, `kit-params`) with their controls, if I say so.
+1. E14 is done, do not run it again: T25 is `refuted` for Qwen3.5 9B (37 of 50 correct runs in each arm, reported on 2026-11-30). Read sections 1, 4 and 7 of its record. If I ask, rewrite the publication draft around that result.
+2. The rule-coverage script of E11 stage 1 is built and has not run. Run it when I say so, in a terminal window of its own (see the rule in `CLAUDE.md`).
+3. Then E11 stage 2 and the model of E12 are mine to decide. The record of E14, section 7, says where each model leaves room.
+4. The campaign of E14 ended, so new arms may change the harness hash. Build the three arms of E12 (`kit-rule`, `kit-frame`, `kit-params`) with their controls, if I say so.
 5. Ask me the questions that E12 lists in its section 7: the criterion (30 points with 5 runs per cell, or 20 with 10), whether the parameter names are acceptable as part of the treatment, what happens to a slot whose parameters the judge cannot see, whether the task text sits next to the parameters, and when anything runs.
 
 Parked by me on 2026-11-29, until E12, E14 and E11 report: E05, E06, E07, E08, E09, E10, E13 and the amendment to G1. Do not work on them and do not ask me about them.
