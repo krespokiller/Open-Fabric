@@ -236,6 +236,18 @@ None. Not run yet.
 
 **Change for the rest of the campaign.** The threshold goes back to 5.5 GB, the setting under which the exploratory campaign finished. Nothing else changes: the campaign is resumed with the same command, directory, model and settings, as section 2 says for a campaign that stops early. The threshold changes how the machine is watched, not what the model receives or what the judge scores. The owner asked for the relaunch on 2026-11-29 (local time).
 
+### Written during the campaign, before any analysis (2026-11-30, 01:00 UTC)
+
+Added by the assistant with 17 of the 100 runs finished. It changes no criterion and no rule. The assistant has read the exploratory results (section 3). Of the confirmatory campaign it has read the count of finished runs, the memory log, and two lines of the campaign log seen while checking that the process was alive: one attempt that failed to build and one run that passed the first hidden suite. Nothing was counted.
+
+**Expectations of the assistant. They are not results.**
+
+- T25 is expected to end `refuted` or `undecidable`, as T11 did in E04: a difference between -10 and +15 points. With `kit-bare` near 7 of 10, the largest gain the design can show is about 30 points.
+- `kit-bare` is expected between 30 and 40 correct runs of 50. In E04 it was 21 of 50.
+- The loop is expected to repair some runs, in fewer than half of the runs that try again. In E04 it repaired none of 24.
+- Fewer than 5 of the 100 runs are expected to end without a build. In E04 they were 13.
+- If these hold, the difference that matters is between the two campaigns, the model of E04 and this one, and this design describes that difference and does not test it.
+
 ### Before the campaign (2026-11-29)
 
 - **The reference was validated again.** `validate-gold --stacks nextjs,django` passed 59 of 59 on both stacks on 2026-11-29, after the exploratory campaign and before the tag.
