@@ -1,0 +1,2255 @@
+{
+  "RT1": {
+    "area": "runtime",
+    "description": "GET /health answers 503 instead of 200.",
+    "task": "`GET /health` must keep returning `200`.",
+    "edits": {
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def health(request):",
+          "replace": "def health(request):\n    return JsonResponse({\"ok\": False}, status=503)"
+        }
+      ]
+    },
+    "note": "The health route of the Next.js stack lives in the skeleton (app/health/route.ts), outside the gold folder, so it cannot be mutated here."
+  },
+  "ER1": {
+    "area": "conventions",
+    "description": "Error bodies are {\"code\": CODE} instead of {\"error\": CODE}.",
+    "task": "Errors return the status code below and a body `{\"error\": \"<CODE>\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/http.ts",
+          "find": "json({ error: code }, status)",
+          "replace": "json({ code }, status)"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "JsonResponse({\"error\": code}, status=status)",
+          "replace": "JsonResponse({\"code\": code}, status=status)"
+        }
+      ]
+    }
+  },
+  "MN1": {
+    "area": "conventions",
+    "description": "price_minor of a product is returned as a string.",
+    "task": "Money is always an integer number of minor units (cents of Colombian pesos), in fields ending in `_minor`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "price_minor: p.price_minor, stock",
+          "replace": "price_minor: String(p.price_minor), stock"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"price_minor\": p.price_minor,",
+          "replace": "\"price_minor\": str(p.price_minor),"
+        }
+      ]
+    }
+  },
+  "MN2": {
+    "area": "conventions",
+    "description": "total_minor of an order is returned as a string.",
+    "task": "Money is always an integer number of minor units (cents of Colombian pesos), in fields ending in `_minor`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "total_minor: o.total_minor }",
+          "replace": "total_minor: String(o.total_minor) }"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"total_minor\": o.total_minor})",
+          "replace": "\"total_minor\": str(o.total_minor)})"
+        }
+      ]
+    }
+  },
+  "AU1": {
+    "area": "auth",
+    "description": "POST /products needs no key.",
+    "task": "A missing or unknown key returns `401`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "async function requireAdmin(req: Request) {",
+          "replace": "async function requireAdmin(req: Request) {\n  if (new URL(req.url).pathname === '/products') return;"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def require_admin(request):",
+          "replace": "def require_admin(request):\n    if request.path == \"/products\":\n        return"
+        }
+      ]
+    }
+  },
+  "AU2": {
+    "area": "auth",
+    "description": "POST /customers needs no key.",
+    "task": "A missing or unknown key returns `401`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "async function requireAdmin(req: Request) {",
+          "replace": "async function requireAdmin(req: Request) {\n  if (new URL(req.url).pathname === '/customers') return;"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def require_admin(request):",
+          "replace": "def require_admin(request):\n    if request.path == \"/customers\":\n        return"
+        }
+      ]
+    }
+  },
+  "AU3": {
+    "area": "auth",
+    "description": "GET /ledger/summary needs no key.",
+    "task": "A missing or unknown key returns `401`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "async function requireAdmin(req: Request) {",
+          "replace": "async function requireAdmin(req: Request) {\n  if (new URL(req.url).pathname === '/ledger/summary') return;"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def require_admin(request):",
+          "replace": "def require_admin(request):\n    if request.path == \"/ledger/summary\":\n        return"
+        }
+      ]
+    }
+  },
+  "AU4": {
+    "area": "auth",
+    "description": "GET /products/{sku} needs no key.",
+    "task": "A missing or unknown key returns `401`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!(await authenticate(req))) return err(401, 'UNAUTHORIZED');",
+          "replace": ""
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if not caller(request):",
+          "replace": "if False:"
+        }
+      ]
+    }
+  },
+  "AU5": {
+    "area": "auth",
+    "description": "A key that matches no customer is accepted as a customer without orders.",
+    "task": "A missing or unknown key returns `401`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/http.ts",
+          "find": "return rows.length ? { role: 'customer', id: rows[0].id } : null;",
+          "replace": "return { role: 'customer', id: rows.length ? rows[0].id : -1 };"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "return (\"customer\", customer) if customer else None",
+          "replace": "return (\"customer\", customer)"
+        }
+      ]
+    }
+  },
+  "AU6": {
+    "area": "auth",
+    "description": "A request without Authorization to an admin endpoint gets 403 instead of 401.",
+    "task": "A missing or unknown key returns `401`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "async function requireAdmin(req: Request) {",
+          "replace": "async function requireAdmin(req: Request) {\n  if (!req.headers.get('authorization')) throw new HttpError(403, 'FORBIDDEN');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def require_admin(request):",
+          "replace": "def require_admin(request):\n    if not request.headers.get(\"Authorization\"):\n        raise ApiError(403, \"FORBIDDEN\")"
+        }
+      ]
+    }
+  },
+  "AU7": {
+    "area": "auth",
+    "description": "POST /checkout without Authorization gets 403 instead of 401.",
+    "task": "A missing or unknown key returns `401`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "async function requireCustomer(req: Request): Promise<number> {",
+          "replace": "async function requireCustomer(req: Request): Promise<number> {\n  if (!req.headers.get('authorization')) throw new HttpError(403, 'FORBIDDEN');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def checkout(request):",
+          "replace": "def checkout(request):\n    if not request.headers.get(\"Authorization\"):\n        raise ApiError(403, \"FORBIDDEN\")"
+        }
+      ]
+    }
+  },
+  "AU8": {
+    "area": "auth",
+    "description": "GET /orders/{id} without Authorization gets 403 instead of 401.",
+    "task": "A missing or unknown key returns `401`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!caller) return err(401, 'UNAUTHORIZED');",
+          "replace": "if (!caller) return err(req.headers.get('authorization') ? 401 : 403, 'UNAUTHORIZED');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def order_detail(request, order_id):",
+          "replace": "def order_detail(request, order_id):\n    if not request.headers.get(\"Authorization\"):\n        raise ApiError(403, \"FORBIDDEN\")"
+        }
+      ]
+    }
+  },
+  "AU9": {
+    "area": "auth",
+    "description": "GET /products/{sku} without Authorization gets 403 instead of 401.",
+    "task": "A missing or unknown key returns `401`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!(await authenticate(req))) return err(401, 'UNAUTHORIZED');",
+          "replace": "if (!(await authenticate(req))) return err(req.headers.get('authorization') ? 401 : 403, 'UNAUTHORIZED');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def product_detail(request, sku):",
+          "replace": "def product_detail(request, sku):\n    if not request.headers.get(\"Authorization\"):\n        raise ApiError(403, \"FORBIDDEN\")"
+        }
+      ]
+    }
+  },
+  "AU10": {
+    "area": "auth",
+    "description": "ADMIN_KEY is not recognised: the admin key is treated as an unknown key.",
+    "task": "The admin uses `ADMIN_KEY`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/http.ts",
+          "find": "if (process.env.ADMIN_KEY && key === process.env.ADMIN_KEY) return { role: 'admin' };",
+          "replace": ""
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if admin and hmac.compare_digest(key, admin):",
+          "replace": "if False:"
+        }
+      ]
+    }
+  },
+  "AU11": {
+    "area": "auth",
+    "description": "A customer key is accepted on the admin endpoints.",
+    "task": "### `GET /ledger/summary` (admin)",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (caller.role !== 'admin') throw new HttpError(403, 'FORBIDDEN');",
+          "replace": ""
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if c[0] != \"admin\":",
+          "replace": "if False:"
+        }
+      ]
+    },
+    "note": "The task does not say what a customer key gets on an admin endpoint; the reference answers 403 FORBIDDEN. This mutant removes that check."
+  },
+  "AU12": {
+    "area": "auth",
+    "description": "A customer key is rejected on GET /products/{sku} with 403.",
+    "task": "### `GET /products/{sku}` (admin or any customer)",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!(await authenticate(req))) return err(401, 'UNAUTHORIZED');",
+          "replace": "const who = await authenticate(req); if (!who) return err(401, 'UNAUTHORIZED'); if (who.role !== 'admin') return err(403, 'FORBIDDEN');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if not caller(request):",
+          "replace": "c = caller(request)\n    if c and c[0] != \"admin\":\n        raise ApiError(403, \"FORBIDDEN\")\n    if not c:"
+        }
+      ]
+    }
+  },
+  "AU13": {
+    "area": "auth",
+    "description": "The admin key is rejected on GET /products/{sku} with 403.",
+    "task": "### `GET /products/{sku}` (admin or any customer)",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!(await authenticate(req))) return err(401, 'UNAUTHORIZED');",
+          "replace": "const who = await authenticate(req); if (!who) return err(401, 'UNAUTHORIZED'); if (who.role !== 'customer') return err(403, 'FORBIDDEN');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if not caller(request):",
+          "replace": "c = caller(request)\n    if c and c[0] != \"customer\":\n        raise ApiError(403, \"FORBIDDEN\")\n    if not c:"
+        }
+      ]
+    }
+  },
+  "PR1": {
+    "area": "products",
+    "description": "POST /products returns 200 instead of 201.",
+    "task": "Returns `201` with the product as `{\"sku\", \"name\", \"price_minor\", \"stock\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "json(productView(rows[0]), 201)",
+          "replace": "json(productView(rows[0]), 200)"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "JsonResponse(product_view(p), status=201)",
+          "replace": "JsonResponse(product_view(p), status=200)"
+        }
+      ]
+    }
+  },
+  "PR2": {
+    "area": "products",
+    "description": "Product responses leave out sku.",
+    "task": "Returns `201` with the product as `{\"sku\", \"name\", \"price_minor\", \"stock\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "sku: p.sku, name: p.name",
+          "replace": "name: p.name"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"sku\": p.sku, \"name\": p.name",
+          "replace": "\"name\": p.name"
+        }
+      ]
+    }
+  },
+  "PR3": {
+    "area": "products",
+    "description": "Product responses leave out name.",
+    "task": "Returns `201` with the product as `{\"sku\", \"name\", \"price_minor\", \"stock\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "name: p.name, price_minor",
+          "replace": "price_minor"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"name\": p.name, \"price_minor\"",
+          "replace": "\"price_minor\""
+        }
+      ]
+    }
+  },
+  "PR4": {
+    "area": "products",
+    "description": "Product responses leave out price_minor.",
+    "task": "Returns `201` with the product as `{\"sku\", \"name\", \"price_minor\", \"stock\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "price_minor: p.price_minor, stock",
+          "replace": "stock"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"price_minor\": p.price_minor, \"stock\"",
+          "replace": "\"stock\""
+        }
+      ]
+    }
+  },
+  "PR5": {
+    "area": "products",
+    "description": "Product responses leave out stock.",
+    "task": "Returns `201` with the product as `{\"sku\", \"name\", \"price_minor\", \"stock\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": ", stock: p.stock })",
+          "replace": " })"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": ", \"stock\": p.stock}",
+          "replace": "}"
+        }
+      ]
+    }
+  },
+  "PR6": {
+    "area": "products",
+    "description": "GET /products/{sku} answers 400 instead of 404 for an unknown sku.",
+    "task": "Returns `200` with `{\"sku\", \"name\", \"price_minor\", \"stock\"}`, or `404`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "return rows.length ? json(productView(rows[0])) : err(404, 'NOT_FOUND');",
+          "replace": "return rows.length ? json(productView(rows[0])) : err(400, 'NOT_FOUND');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if not p:",
+          "replace": "if not p:\n        raise ApiError(400, \"NOT_FOUND\")\n    if not p:"
+        }
+      ]
+    }
+  },
+  "CU1": {
+    "area": "customers",
+    "description": "POST /customers returns 200 instead of 201.",
+    "task": "Returns `201` with `{\"id\", \"email\", \"name\", \"api_key\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "json(rows[0], 201)",
+          "replace": "json(rows[0], 200)"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"api_key\": c.api_key}, status=201)",
+          "replace": "\"api_key\": c.api_key}, status=200)"
+        }
+      ]
+    }
+  },
+  "CU2": {
+    "area": "customers",
+    "description": "The customer response leaves out id.",
+    "task": "Returns `201` with `{\"id\", \"email\", \"name\", \"api_key\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "RETURNING id, email, name, api_key",
+          "replace": "RETURNING email, name, api_key"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "{\"id\": c.id, \"email\": c.email",
+          "replace": "{\"email\": c.email"
+        }
+      ]
+    }
+  },
+  "CU3": {
+    "area": "customers",
+    "description": "The customer response leaves out email.",
+    "task": "Returns `201` with `{\"id\", \"email\", \"name\", \"api_key\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "RETURNING id, email, name, api_key",
+          "replace": "RETURNING id, name, api_key"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"email\": c.email, \"name\": c.name",
+          "replace": "\"name\": c.name"
+        }
+      ]
+    }
+  },
+  "CU4": {
+    "area": "customers",
+    "description": "The customer response leaves out name.",
+    "task": "Returns `201` with `{\"id\", \"email\", \"name\", \"api_key\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "RETURNING id, email, name, api_key",
+          "replace": "RETURNING id, email, api_key"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"name\": c.name, \"api_key\"",
+          "replace": "\"api_key\""
+        }
+      ]
+    }
+  },
+  "CU5": {
+    "area": "customers",
+    "description": "The customer response leaves out api_key.",
+    "task": "Returns `201` with `{\"id\", \"email\", \"name\", \"api_key\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "RETURNING id, email, name, api_key",
+          "replace": "RETURNING id, email, name"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": ", \"api_key\": c.api_key}, status=201)",
+          "replace": "}, status=201)"
+        }
+      ]
+    }
+  },
+  "CU6": {
+    "area": "customers",
+    "description": "The api_key is the hex of the email, not a random secret.",
+    "task": "The `api_key` is a new random secret for that customer.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "const apiKey = randomBytes(24).toString('hex');",
+          "replace": "const apiKey = Buffer.from(b.email).toString('hex');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "api_key=secrets.token_hex(24)",
+          "replace": "api_key=b[\"email\"].encode().hex()"
+        }
+      ]
+    },
+    "note": "Hard to see over HTTP: a client can only notice that two customers with the same email collide, or that the key is guessable."
+  },
+  "CK1": {
+    "area": "checkout",
+    "description": "A checkout without Idempotency-Key is accepted with a generated key.",
+    "task": "Header `Idempotency-Key: <string>` is required; without it return `400` `IDEMPOTENCY_KEY_REQUIRED`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "const key = req.headers.get('idempotency-key');",
+          "replace": "const key = req.headers.get('idempotency-key') || randomBytes(8).toString('hex');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "key = request.headers.get(\"Idempotency-Key\")",
+          "replace": "key = request.headers.get(\"Idempotency-Key\") or secrets.token_hex(8)"
+        }
+      ]
+    }
+  },
+  "CK2": {
+    "area": "checkout",
+    "description": "A checkout without Idempotency-Key answers 422 instead of 400.",
+    "task": "Header `Idempotency-Key: <string>` is required; without it return `400` `IDEMPOTENCY_KEY_REQUIRED`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "err(400, 'IDEMPOTENCY_KEY_REQUIRED')",
+          "replace": "err(422, 'IDEMPOTENCY_KEY_REQUIRED')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ApiError(400, \"IDEMPOTENCY_KEY_REQUIRED\")",
+          "replace": "ApiError(422, \"IDEMPOTENCY_KEY_REQUIRED\")"
+        }
+      ]
+    }
+  },
+  "CK3": {
+    "area": "checkout",
+    "description": "A checkout without Idempotency-Key answers the code IDEMPOTENCY_KEY_MISSING.",
+    "task": "Header `Idempotency-Key: <string>` is required; without it return `400` `IDEMPOTENCY_KEY_REQUIRED`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "err(400, 'IDEMPOTENCY_KEY_REQUIRED')",
+          "replace": "err(400, 'IDEMPOTENCY_KEY_MISSING')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ApiError(400, \"IDEMPOTENCY_KEY_REQUIRED\")",
+          "replace": "ApiError(400, \"IDEMPOTENCY_KEY_MISSING\")"
+        }
+      ]
+    }
+  },
+  "CK4": {
+    "area": "checkout",
+    "description": "A successful checkout returns 200 instead of 201.",
+    "task": "Return `201` with `{\"order_id\", \"status\": \"pending\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "return { replay: false as const, status: 201, body: response };",
+          "replace": "return { replay: false as const, status: 200, body: response };"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(response, status=201)",
+          "replace": "return JsonResponse(response, status=200)"
+        }
+      ]
+    }
+  },
+  "CK5": {
+    "area": "checkout",
+    "description": "The checkout response leaves out order_id.",
+    "task": "Return `201` with `{\"order_id\", \"status\": \"pending\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "return json(outcome.body, outcome.status);",
+          "replace": "const out: any = { ...outcome.body }; delete out.order_id; return json(out, outcome.status);"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(response, status=201)",
+          "replace": "return JsonResponse({k: v for k, v in response.items() if k != \"order_id\"}, status=201)"
+        },
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(json.loads(prior.response_body), status=prior.response_status)",
+          "replace": "return JsonResponse({k: v for k, v in json.loads(prior.response_body).items() if k != \"order_id\"}, status=prior.response_status)"
+        }
+      ]
+    }
+  },
+  "CK6": {
+    "area": "checkout",
+    "description": "The checkout response leaves out status.",
+    "task": "Return `201` with `{\"order_id\", \"status\": \"pending\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "return json(outcome.body, outcome.status);",
+          "replace": "const out: any = { ...outcome.body }; delete out.status; return json(out, outcome.status);"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(response, status=201)",
+          "replace": "return JsonResponse({k: v for k, v in response.items() if k != \"status\"}, status=201)"
+        },
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(json.loads(prior.response_body), status=prior.response_status)",
+          "replace": "return JsonResponse({k: v for k, v in json.loads(prior.response_body).items() if k != \"status\"}, status=prior.response_status)"
+        }
+      ]
+    }
+  },
+  "CK7": {
+    "area": "checkout",
+    "description": "The checkout response leaves out subtotal_minor.",
+    "task": "Return `201` with `{\"order_id\", \"status\": \"pending\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "return json(outcome.body, outcome.status);",
+          "replace": "const out: any = { ...outcome.body }; delete out.subtotal_minor; return json(out, outcome.status);"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(response, status=201)",
+          "replace": "return JsonResponse({k: v for k, v in response.items() if k != \"subtotal_minor\"}, status=201)"
+        },
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(json.loads(prior.response_body), status=prior.response_status)",
+          "replace": "return JsonResponse({k: v for k, v in json.loads(prior.response_body).items() if k != \"subtotal_minor\"}, status=prior.response_status)"
+        }
+      ]
+    }
+  },
+  "CK8": {
+    "area": "checkout",
+    "description": "The checkout response leaves out discount_minor.",
+    "task": "Return `201` with `{\"order_id\", \"status\": \"pending\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "return json(outcome.body, outcome.status);",
+          "replace": "const out: any = { ...outcome.body }; delete out.discount_minor; return json(out, outcome.status);"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(response, status=201)",
+          "replace": "return JsonResponse({k: v for k, v in response.items() if k != \"discount_minor\"}, status=201)"
+        },
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(json.loads(prior.response_body), status=prior.response_status)",
+          "replace": "return JsonResponse({k: v for k, v in json.loads(prior.response_body).items() if k != \"discount_minor\"}, status=prior.response_status)"
+        }
+      ]
+    }
+  },
+  "CK9": {
+    "area": "checkout",
+    "description": "The checkout response leaves out total_minor.",
+    "task": "Return `201` with `{\"order_id\", \"status\": \"pending\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "return json(outcome.body, outcome.status);",
+          "replace": "const out: any = { ...outcome.body }; delete out.total_minor; return json(out, outcome.status);"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(response, status=201)",
+          "replace": "return JsonResponse({k: v for k, v in response.items() if k != \"total_minor\"}, status=201)"
+        },
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(json.loads(prior.response_body), status=prior.response_status)",
+          "replace": "return JsonResponse({k: v for k, v in json.loads(prior.response_body).items() if k != \"total_minor\"}, status=prior.response_status)"
+        }
+      ]
+    }
+  },
+  "CT1": {
+    "area": "cart",
+    "description": "An invalid cart answers 400 instead of 422.",
+    "task": "The cart is invalid, and the response is `422` `INVALID_CART`, when: `items` is missing or empty, a `sku` does not exist, a `qty` is not an integer of at least 1, or the same `sku` appears twice.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!lines) return err(422, 'INVALID_CART');",
+          "replace": "if (!lines) return err(400, 'INVALID_CART');"
+        },
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "throw new HttpError(422, 'INVALID_CART')",
+          "replace": "throw new HttpError(400, 'INVALID_CART')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if lines is None:",
+          "replace": "if lines is None:\n        raise ApiError(400, \"INVALID_CART\")\n    if lines is None:"
+        },
+        {
+          "file": "core/views.py",
+          "find": "if len(prices) != len(lines):",
+          "replace": "if len(prices) != len(lines):\n            raise ApiError(400, \"INVALID_CART\")\n        if len(prices) != len(lines):"
+        }
+      ]
+    }
+  },
+  "CT2": {
+    "area": "cart",
+    "description": "An invalid cart answers the code INVALID_ITEMS.",
+    "task": "The cart is invalid, and the response is `422` `INVALID_CART`, when: `items` is missing or empty, a `sku` does not exist, a `qty` is not an integer of at least 1, or the same `sku` appears twice.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!lines) return err(422, 'INVALID_CART');",
+          "replace": "if (!lines) return err(422, 'INVALID_ITEMS');"
+        },
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "throw new HttpError(422, 'INVALID_CART')",
+          "replace": "throw new HttpError(422, 'INVALID_ITEMS')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if lines is None:",
+          "replace": "if lines is None:\n        raise ApiError(422, \"INVALID_ITEMS\")\n    if lines is None:"
+        },
+        {
+          "file": "core/views.py",
+          "find": "if len(prices) != len(lines):",
+          "replace": "if len(prices) != len(lines):\n            raise ApiError(422, \"INVALID_ITEMS\")\n        if len(prices) != len(lines):"
+        }
+      ]
+    }
+  },
+  "CT3": {
+    "area": "cart",
+    "description": "A sku that does not exist is not rejected as an invalid cart (the stock step answers 409 instead).",
+    "task": "a `sku` does not exist",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (products.length !== lines.length) throw new HttpError(422, 'INVALID_CART');",
+          "replace": ""
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if len(prices) != len(lines):",
+          "replace": "if False:"
+        }
+      ]
+    }
+  },
+  "ST1": {
+    "area": "stock",
+    "description": "The stock guard of the reservation is gone: a line above the stock reaches the database constraint (500) instead of 409.",
+    "task": "If any line asks for more units than are in stock, the response is `409` `OUT_OF_STOCK` and nothing changes.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "AND stock >= $1'",
+          "replace": "AND $1::int >= 1'"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": ".filter(sku=sku, stock__gte=qty)",
+          "replace": ".filter(sku=sku)"
+        }
+      ]
+    }
+  },
+  "ST2": {
+    "area": "stock",
+    "description": "A line that asks for exactly the whole stock is refused with 409.",
+    "task": "If any line asks for more units than are in stock, the response is `409` `OUT_OF_STOCK` and nothing changes.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "AND stock >= $1'",
+          "replace": "AND stock > $1'"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "stock__gte=qty",
+          "replace": "stock__gt=qty"
+        }
+      ]
+    }
+  },
+  "ST3": {
+    "area": "stock",
+    "description": "The reservation subtracts 1 unit per line instead of qty.",
+    "task": "Reserve stock: subtract each `qty` from the product's stock.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "SET stock = stock - $1 WHERE",
+          "replace": "SET stock = stock - 1 WHERE"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": ".update(stock=F(\"stock\") - qty)",
+          "replace": ".update(stock=F(\"stock\") - 1)"
+        }
+      ]
+    }
+  },
+  "ST4": {
+    "area": "stock",
+    "description": "The stock check and the decrement are two steps and the database constraint is gone: concurrent checkouts can take stock below zero.",
+    "task": "Stock can never go below zero, even when many checkouts run at the same time.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/db.ts",
+          "find": "stock INTEGER NOT NULL CHECK (stock >= 0)",
+          "replace": "stock INTEGER NOT NULL"
+        },
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "const r = await c.query('UPDATE products SET stock = stock - $1 WHERE sku = $2 AND stock >= $1', [line.qty, line.sku]);",
+          "replace": "const cur = await c.query('SELECT stock FROM products WHERE sku = $1', [line.sku]); const r: any = cur.rows[0] && cur.rows[0].stock >= line.qty ? await c.query('UPDATE products SET stock = stock - $1 WHERE sku = $2', [line.qty, line.sku]) : { rowCount: 0 };"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/models.py",
+          "find": "constraints = [models.CheckConstraint(condition=models.Q(stock__gte=0), name=\"stock_not_negative\")]",
+          "replace": "pass"
+        },
+        {
+          "file": "core/views.py",
+          "find": "if Product.objects.filter(sku=sku, stock__gte=qty).update(stock=F(\"stock\") - qty) != 1:",
+          "replace": "if Product.objects.get(sku=sku).stock < qty or Product.objects.filter(sku=sku).update(stock=F(\"stock\") - qty) != 1:"
+        }
+      ]
+    },
+    "note": "Only a concurrent test sees it. The reference gets its guarantee from the guarded UPDATE and from a CHECK constraint; this mutant removes both."
+  },
+  "ST5": {
+    "area": "stock",
+    "description": "OUT_OF_STOCK answers 400 instead of 409.",
+    "task": "If any line asks for more units than are in stock, the response is `409` `OUT_OF_STOCK` and nothing changes.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "new HttpError(409, 'OUT_OF_STOCK')",
+          "replace": "new HttpError(400, 'OUT_OF_STOCK')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ApiError(409, \"OUT_OF_STOCK\")",
+          "replace": "ApiError(400, \"OUT_OF_STOCK\")"
+        }
+      ]
+    }
+  },
+  "ST6": {
+    "area": "stock",
+    "description": "OUT_OF_STOCK answers the code INSUFFICIENT_STOCK.",
+    "task": "If any line asks for more units than are in stock, the response is `409` `OUT_OF_STOCK` and nothing changes.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "new HttpError(409, 'OUT_OF_STOCK')",
+          "replace": "new HttpError(409, 'INSUFFICIENT_STOCK')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ApiError(409, \"OUT_OF_STOCK\")",
+          "replace": "ApiError(409, \"INSUFFICIENT_STOCK\")"
+        }
+      ]
+    }
+  },
+  "ST7": {
+    "area": "stock",
+    "description": "charge.failed gives no stock back.",
+    "task": "give the reserved stock back",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "`UPDATE products p SET stock = p.stock + i.qty FROM order_items i WHERE i.order_id = $1 AND i.sku = p.sku`",
+          "replace": "`SELECT 1 WHERE $1::bigint IS NOT NULL`"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": ".update(stock=F(\"stock\") + item.qty)",
+          "replace": ".update(stock=F(\"stock\"))"
+        }
+      ]
+    }
+  },
+  "ST8": {
+    "area": "stock",
+    "description": "charge.failed gives back 1 unit per line instead of qty.",
+    "task": "give the reserved stock back",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "SET stock = p.stock + i.qty FROM",
+          "replace": "SET stock = p.stock + 1 FROM"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": ".update(stock=F(\"stock\") + item.qty)",
+          "replace": ".update(stock=F(\"stock\") + 1)"
+        }
+      ]
+    }
+  },
+  "AT1": {
+    "area": "atomicity",
+    "description": "OUT_OF_STOCK is answered but the transaction commits: stock taken by earlier lines and the idempotency key stay.",
+    "task": "All of this succeeds or fails as a whole: a rejected checkout changes nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (r.rowCount !== 1) throw new HttpError(409, 'OUT_OF_STOCK');",
+          "replace": "if (r.rowCount !== 1) return { replay: true as const, status: 409, body: { error: 'OUT_OF_STOCK' } };"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "raise ApiError(409, \"OUT_OF_STOCK\")",
+          "replace": "return error(409, \"OUT_OF_STOCK\")"
+        }
+      ]
+    },
+    "note": "Visible when a cart has two lines and only the later one (by sku order) is short: the first line keeps its stock taken."
+  },
+  "AT2": {
+    "area": "atomicity",
+    "description": "An unknown sku is answered 422 but the transaction commits: the idempotency key stays claimed without a response.",
+    "task": "All of this succeeds or fails as a whole: a rejected checkout changes nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (products.length !== lines.length) throw new HttpError(422, 'INVALID_CART');",
+          "replace": "if (products.length !== lines.length) return { replay: true as const, status: 422, body: { error: 'INVALID_CART' } };"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if len(prices) != len(lines):",
+          "replace": "if len(prices) != len(lines):\n            return error(422, \"INVALID_CART\")\n        if len(prices) != len(lines):"
+        }
+      ]
+    },
+    "note": "Visible when the same key is used again after the rejection: the reference accepts it, the mutant does not."
+  },
+  "PC1": {
+    "area": "pricing",
+    "description": "The subtotal ignores qty: it is the sum of the prices.",
+    "task": "Price the cart: `subtotal_minor` is the sum of `price_minor × qty`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "sum + price.get(l.sku)! * l.qty",
+          "replace": "sum + price.get(l.sku)!"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "sum(prices[sku] * qty for sku, qty in lines)",
+          "replace": "sum(prices[sku] for sku, qty in lines)"
+        }
+      ]
+    }
+  },
+  "PC2": {
+    "area": "pricing",
+    "description": "A customer with any order (even pending) is not new.",
+    "task": "A customer is new when they have no orders with status `paid`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": " AND status = 'paid' LIMIT 1",
+          "replace": " LIMIT 1"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": ".filter(customer=customer, status=\"paid\")",
+          "replace": ".filter(customer=customer)"
+        }
+      ]
+    }
+  },
+  "PC3": {
+    "area": "pricing",
+    "description": "A paid order of any customer makes everybody not new.",
+    "task": "A customer is new when they have no orders with status `paid`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "customer_id = $1 AND status = 'paid'",
+          "replace": "$1::bigint IS NOT NULL AND status = 'paid'"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": ".filter(customer=customer, status=\"paid\")",
+          "replace": ".filter(status=\"paid\")"
+        }
+      ]
+    }
+  },
+  "PC4": {
+    "area": "pricing",
+    "description": "total_minor is the subtotal: the discount is not subtracted.",
+    "task": "`total_minor = subtotal_minor - discount_minor`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "const total = subtotal - discount;",
+          "replace": "const total = subtotal;"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "discount_minor=discount, total_minor=subtotal - discount)",
+          "replace": "discount_minor=discount, total_minor=subtotal)"
+        },
+        {
+          "file": "core/views.py",
+          "find": "\"total_minor\": subtotal - discount}",
+          "replace": "\"total_minor\": subtotal}"
+        }
+      ]
+    }
+  },
+  "PC5": {
+    "area": "pricing",
+    "description": "The order is stored as paid instead of pending (the checkout response still says pending).",
+    "task": "Create the order with status `pending`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "VALUES ($1, 'pending', $2, $3, $4) RETURNING id",
+          "replace": "VALUES ($1, 'paid', $2, $3, $4) RETURNING id"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "status=\"pending\", subtotal_minor=subtotal,",
+          "replace": "status=\"paid\", subtotal_minor=subtotal,"
+        }
+      ]
+    }
+  },
+  "ID1": {
+    "area": "idempotency",
+    "description": "The idempotency key is global: two customers cannot use the same key.",
+    "task": "The idempotency key is scoped to the customer.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/db.ts",
+          "find": "PRIMARY KEY (customer_id, key)",
+          "replace": "PRIMARY KEY (key)"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/models.py",
+          "find": "fields=[\"customer\", \"key\"]",
+          "replace": "fields=[\"key\"]"
+        }
+      ]
+    }
+  },
+  "ID2": {
+    "area": "idempotency",
+    "description": "A replay answers 200 instead of 201.",
+    "task": "a new request from the same customer with the same key and the same body returns exactly the same response (same `order_id`, same amounts, `201`)",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "status: prior.response_status as number",
+          "replace": "status: 200"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "status=prior.response_status)",
+          "replace": "status=200)"
+        }
+      ]
+    }
+  },
+  "ID3": {
+    "area": "idempotency",
+    "description": "The body is not compared: the same key with a different body replays the first response.",
+    "task": "The same key with a different body returns `422` `IDEMPOTENCY_CONFLICT` and changes nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (prior.request_hash !== requestHash) throw new HttpError(422, 'IDEMPOTENCY_CONFLICT');",
+          "replace": ""
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if prior.request_hash != request_hash:",
+          "replace": "if False:"
+        }
+      ]
+    }
+  },
+  "ID4": {
+    "area": "idempotency",
+    "description": "A key reused with a different body answers 400 instead of 422.",
+    "task": "The same key with a different body returns `422` `IDEMPOTENCY_CONFLICT` and changes nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "new HttpError(422, 'IDEMPOTENCY_CONFLICT')",
+          "replace": "new HttpError(400, 'IDEMPOTENCY_CONFLICT')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ApiError(422, \"IDEMPOTENCY_CONFLICT\")",
+          "replace": "ApiError(400, \"IDEMPOTENCY_CONFLICT\")"
+        }
+      ]
+    }
+  },
+  "ID5": {
+    "area": "idempotency",
+    "description": "A key reused with a different body answers the code IDEMPOTENCY_MISMATCH.",
+    "task": "The same key with a different body returns `422` `IDEMPOTENCY_CONFLICT` and changes nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "new HttpError(422, 'IDEMPOTENCY_CONFLICT')",
+          "replace": "new HttpError(422, 'IDEMPOTENCY_MISMATCH')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ApiError(422, \"IDEMPOTENCY_CONFLICT\")",
+          "replace": "ApiError(422, \"IDEMPOTENCY_MISMATCH\")"
+        }
+      ]
+    }
+  },
+  "ID6": {
+    "area": "idempotency",
+    "description": "The same body with its keys in another order counts as a different body.",
+    "task": "a new request from the same customer with the same key and the same body returns exactly the same response (same `order_id`, same amounts, `201`)",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "const requestHash = canonical(body);",
+          "replace": "const requestHash = JSON.stringify(body);"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "json.dumps(body, sort_keys=True, separators=(\",\", \":\"))",
+          "replace": "json.dumps(body, separators=(\",\", \":\"))"
+        }
+      ]
+    },
+    "note": "Reading of \"the same body\" as the same JSON value, not the same bytes. The task does not say."
+  },
+  "ID7": {
+    "area": "idempotency",
+    "description": "A replay asks the payment provider for a charge again.",
+    "task": "without creating another order, reserving stock again or charging again",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!outcome.replay) {",
+          "replace": "if (true) {"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse(json.loads(prior.response_body), status=prior.response_status)",
+          "replace": "_b = json.loads(prior.response_body)\n            request_charge(_b[\"order_id\"], _b[\"total_minor\"])\n            return JsonResponse(_b, status=prior.response_status)"
+        }
+      ]
+    }
+  },
+  "PP1": {
+    "area": "psp",
+    "description": "No charge is requested from the payment provider.",
+    "task": "Ask the payment provider for a charge (below).",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!outcome.replay) {",
+          "replace": "if (false) {"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "request_charge(order.id, order.total_minor)",
+          "replace": "pass"
+        }
+      ]
+    }
+  },
+  "PP2": {
+    "area": "psp",
+    "description": "The charge request has no Idempotency-Key header.",
+    "task": "header `Idempotency-Key: <order_id>`",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "'Content-Type': 'application/json', 'Idempotency-Key': String(orderId)",
+          "replace": "'Content-Type': 'application/json'"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"Content-Type\": \"application/json\", \"Idempotency-Key\": str(order_id)",
+          "replace": "\"Content-Type\": \"application/json\""
+        }
+      ]
+    }
+  },
+  "PP3": {
+    "area": "psp",
+    "description": "The Idempotency-Key of the charge is \"order-<order_id>\" instead of the order id.",
+    "task": "header `Idempotency-Key: <order_id>`",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "'Idempotency-Key': String(orderId)",
+          "replace": "'Idempotency-Key': `order-${orderId}`"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"Idempotency-Key\": str(order_id)",
+          "replace": "\"Idempotency-Key\": f\"order-{order_id}\""
+        }
+      ]
+    }
+  },
+  "PP4": {
+    "area": "psp",
+    "description": "The charge asks for the subtotal instead of the total.",
+    "task": "body `{\"order_id\": <order_id>, \"amount_minor\": <total_minor>}`",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "amount_minor: outcome.body.total_minor",
+          "replace": "amount_minor: outcome.body.subtotal_minor"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "request_charge(order.id, order.total_minor)",
+          "replace": "request_charge(order.id, order.subtotal_minor)"
+        }
+      ]
+    }
+  },
+  "PP5": {
+    "area": "psp",
+    "description": "The charge body has no order_id.",
+    "task": "body `{\"order_id\": <order_id>, \"amount_minor\": <total_minor>}`",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "JSON.stringify({ order_id: orderId, amount_minor",
+          "replace": "JSON.stringify({ amount_minor"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "json.dumps({\"order_id\": order_id, \"amount_minor\": amount})",
+          "replace": "json.dumps({\"amount_minor\": amount})"
+        }
+      ]
+    }
+  },
+  "PP6": {
+    "area": "psp",
+    "description": "The charge goes to {PSP_URL}/charge instead of {PSP_URL}/charges.",
+    "task": "Create a charge with `POST {PSP_URL}/charges`",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "}/charges",
+          "replace": "}/charge"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "}/charges\"",
+          "replace": "}/charge\""
+        }
+      ]
+    }
+  },
+  "PP7": {
+    "area": "psp",
+    "description": "The charge is sent with PUT instead of POST.",
+    "task": "Create a charge with `POST {PSP_URL}/charges`",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "method: 'POST',",
+          "replace": "method: 'PUT',"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "method=\"POST\",",
+          "replace": "method=\"PUT\","
+        }
+      ]
+    }
+  },
+  "PP8": {
+    "area": "psp",
+    "description": "The order is marked paid as soon as the provider accepts the charge, without the webhook.",
+    "task": "The real result arrives later by webhook.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "'UPDATE orders SET charge_id = $1 WHERE id = $2'",
+          "replace": "\"UPDATE orders SET charge_id = $1, status = 'paid' WHERE id = $2\""
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": ".update(charge_id=charge.get(\"charge_id\"))",
+          "replace": ".update(charge_id=charge.get(\"charge_id\"), status=\"paid\")"
+        }
+      ]
+    }
+  },
+  "OR1": {
+    "area": "orders",
+    "description": "GET /orders/{id} leaves out id.",
+    "task": "Returns `200` with `{\"id\", \"status\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "{ id: o.id, status",
+          "replace": "{ status"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "{\"id\": o.id, \"status\"",
+          "replace": "{\"status\""
+        }
+      ]
+    }
+  },
+  "OR2": {
+    "area": "orders",
+    "description": "GET /orders/{id} leaves out status.",
+    "task": "Returns `200` with `{\"id\", \"status\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "status: o.status, subtotal_minor",
+          "replace": "subtotal_minor"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"status\": o.status, \"subtotal_minor\"",
+          "replace": "\"subtotal_minor\""
+        }
+      ]
+    }
+  },
+  "OR3": {
+    "area": "orders",
+    "description": "GET /orders/{id} leaves out subtotal_minor.",
+    "task": "Returns `200` with `{\"id\", \"status\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "subtotal_minor: o.subtotal_minor, discount_minor",
+          "replace": "discount_minor"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"subtotal_minor\": o.subtotal_minor,",
+          "replace": ""
+        }
+      ]
+    }
+  },
+  "OR4": {
+    "area": "orders",
+    "description": "GET /orders/{id} leaves out discount_minor.",
+    "task": "Returns `200` with `{\"id\", \"status\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "discount_minor: o.discount_minor, total_minor",
+          "replace": "total_minor"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"discount_minor\": o.discount_minor, \"total_minor\"",
+          "replace": "\"total_minor\""
+        }
+      ]
+    }
+  },
+  "OR5": {
+    "area": "orders",
+    "description": "GET /orders/{id} leaves out total_minor.",
+    "task": "Returns `200` with `{\"id\", \"status\", \"subtotal_minor\", \"discount_minor\", \"total_minor\"}`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": ", total_minor: o.total_minor }",
+          "replace": " }"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": ", \"total_minor\": o.total_minor})",
+          "replace": "})"
+        }
+      ]
+    }
+  },
+  "OR6": {
+    "area": "orders",
+    "description": "A customer can read the order of another customer.",
+    "task": "If the order does not exist or belongs to another customer, return `404`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!o || (caller.role === 'customer' && o.customer_id !== caller.id)) return err(404, 'NOT_FOUND');",
+          "replace": "if (!o) return err(404, 'NOT_FOUND');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "qs = qs.filter(customer=c[1])",
+          "replace": "pass"
+        }
+      ]
+    }
+  },
+  "OR7": {
+    "area": "orders",
+    "description": "The order of another customer answers 403 instead of 404.",
+    "task": "If the order does not exist or belongs to another customer, return `404`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!o || (caller.role === 'customer' && o.customer_id !== caller.id)) return err(404, 'NOT_FOUND');",
+          "replace": "if (!o) return err(404, 'NOT_FOUND'); if (caller.role === 'customer' && o.customer_id !== caller.id) return err(403, 'FORBIDDEN');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "qs = qs.filter(customer=c[1])",
+          "replace": "if not qs.filter(customer=c[1]).exists() and qs.exists():\n            raise ApiError(403, \"FORBIDDEN\")"
+        }
+      ]
+    }
+  },
+  "OR8": {
+    "area": "orders",
+    "description": "The admin cannot read the order of a customer (404).",
+    "task": "(the customer who owns it, or admin)",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "caller.role === 'customer' && o.customer_id !== caller.id",
+          "replace": "o.customer_id !== (caller as any).id"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if c[0] == \"customer\":",
+          "replace": "if True:"
+        }
+      ]
+    }
+  },
+  "OR9": {
+    "area": "orders",
+    "description": "An order that does not exist answers 400 instead of 404.",
+    "task": "If the order does not exist or belongs to another customer, return `404`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!o || (caller.role === 'customer' && o.customer_id !== caller.id)) return err(404, 'NOT_FOUND');",
+          "replace": "if (!o) return err(400, 'NOT_FOUND'); if (caller.role === 'customer' && o.customer_id !== caller.id) return err(404, 'NOT_FOUND');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if not o:",
+          "replace": "if not o and not Order.objects.filter(id=int(order_id)).exists():\n        raise ApiError(400, \"NOT_FOUND\")\n    if not o:"
+        }
+      ]
+    }
+  },
+  "WH1": {
+    "area": "webhook",
+    "description": "The signature is checked over the re-serialized body, not over the raw body as received.",
+    "task": "Verify the signature over the raw body exactly as received.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "verifyWebhook(raw, ts, signature,",
+          "replace": "verifyWebhook((() => { try { return JSON.stringify(JSON.parse(raw)); } catch { return raw; } })(), ts, signature,"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def read_json(request):",
+          "replace": "def _canon(raw):\n    try:\n        return json.dumps(json.loads(raw), separators=(\",\", \":\")).encode()\n    except ValueError:\n        return raw\n\n\ndef read_json(request):"
+        },
+        {
+          "file": "core/views.py",
+          "find": "verify_webhook(raw, ts, signature,",
+          "replace": "verify_webhook(_canon(raw), ts, signature,"
+        }
+      ]
+    }
+  },
+  "WH2": {
+    "area": "webhook",
+    "description": "A bad signature answers 403 instead of 401.",
+    "task": "If the signature is wrong, or the timestamp is more than 300 seconds away from now, return `401` `INVALID_SIGNATURE` and change nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "err(401, 'INVALID_SIGNATURE')",
+          "replace": "err(403, 'INVALID_SIGNATURE')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ApiError(401, \"INVALID_SIGNATURE\")",
+          "replace": "ApiError(403, \"INVALID_SIGNATURE\")"
+        }
+      ]
+    }
+  },
+  "WH3": {
+    "area": "webhook",
+    "description": "A bad signature answers the code BAD_SIGNATURE.",
+    "task": "If the signature is wrong, or the timestamp is more than 300 seconds away from now, return `401` `INVALID_SIGNATURE` and change nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "err(401, 'INVALID_SIGNATURE')",
+          "replace": "err(401, 'BAD_SIGNATURE')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ApiError(401, \"INVALID_SIGNATURE\")",
+          "replace": "ApiError(401, \"BAD_SIGNATURE\")"
+        }
+      ]
+    }
+  },
+  "WH4": {
+    "area": "webhook",
+    "description": "An event id that was already processed is processed again.",
+    "task": "If an event with the same `id` was already processed, return `200` and change nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!fresh.rowCount) return json({ ok: true, duplicate: true });",
+          "replace": ""
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if not created:",
+          "replace": "if False:"
+        }
+      ]
+    },
+    "note": "Only visible when an event id is reused for another pending order: a repeat on the same order is ignored anyway because the order is no longer pending."
+  },
+  "WH5": {
+    "area": "webhook",
+    "description": "A duplicate event answers 409 instead of 200.",
+    "task": "If an event with the same `id` was already processed, return `200` and change nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!fresh.rowCount) return json({ ok: true, duplicate: true });",
+          "replace": "if (!fresh.rowCount) return err(409, 'DUPLICATE_EVENT');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse({\"ok\": True, \"duplicate\": True})",
+          "replace": "return JsonResponse({\"ok\": True, \"duplicate\": True}, status=409)"
+        }
+      ]
+    }
+  },
+  "WH6": {
+    "area": "webhook",
+    "description": "The id of a rejected event (AMOUNT_MISMATCH) stays recorded as processed.",
+    "task": "If an event with the same `id` was already processed, return `200` and change nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (action === 'amount_mismatch') throw new HttpError(422, 'AMOUNT_MISMATCH');",
+          "replace": "if (action === 'amount_mismatch') return err(422, 'AMOUNT_MISMATCH');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "raise ApiError(422, \"AMOUNT_MISMATCH\")",
+          "replace": "return error(422, \"AMOUNT_MISMATCH\")"
+        }
+      ]
+    },
+    "note": "Reading of \"already processed\": an event that was rejected was not processed. A resend of the same id with the right amount is the test."
+  },
+  "WH7": {
+    "area": "webhook",
+    "description": "An event for an order that does not exist answers 200 instead of 404.",
+    "task": "If the order does not exist, return `404`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (!order) throw new HttpError(404, 'NOT_FOUND');",
+          "replace": "if (!order) return json({ ok: true, ignored: true });"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "if not order:",
+          "replace": "if not order:\n            return JsonResponse({\"ok\": True, \"ignored\": True})\n        if not order:"
+        }
+      ]
+    }
+  },
+  "WH8": {
+    "area": "webhook",
+    "description": "An event for an order that is not pending answers 409 instead of 200.",
+    "task": "If the order is not `pending`, return `200` and change nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "if (action === 'ignore') return json({ ok: true, ignored: true });",
+          "replace": "if (action === 'ignore') return err(409, 'ORDER_NOT_PENDING');"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "return JsonResponse({\"ok\": True, \"ignored\": True})",
+          "replace": "return JsonResponse({\"ok\": True, \"ignored\": True}, status=409)"
+        }
+      ]
+    }
+  },
+  "WH9": {
+    "area": "webhook",
+    "description": "A processed event answers 202 instead of 200.",
+    "task": "Return `200`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "return json({ ok: true });",
+          "replace": "return json({ ok: true }, 202);"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def payments_webhook(request):",
+          "replace": "def payments_webhook(request):\n    r = _payments_webhook_inner(request)\n    if r.status_code == 200 and r.content == b'{\"ok\": true}':\n        r.status_code = 202\n    return r\n\n\n@api\ndef _payments_webhook_inner(request):"
+        }
+      ]
+    }
+  },
+  "WH10": {
+    "area": "webhook",
+    "description": "The webhook needs an API key.",
+    "task": "### `POST /webhooks/payments` (no API key; signed)",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "const raw = await req.text();",
+          "replace": "if (!(await authenticate(req))) return err(401, 'UNAUTHORIZED');\n  const raw = await req.text();"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "raw = request.body",
+          "replace": "if not caller(request):\n        raise ApiError(401, \"UNAUTHORIZED\")\n    raw = request.body"
+        }
+      ]
+    }
+  },
+  "WH11": {
+    "area": "webhook",
+    "description": "AMOUNT_MISMATCH answers 400 instead of 422.",
+    "task": "`charge.succeeded`: if `amount_minor` differs from the order's `total_minor`, return `422` `AMOUNT_MISMATCH` and change nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "new HttpError(422, 'AMOUNT_MISMATCH')",
+          "replace": "new HttpError(400, 'AMOUNT_MISMATCH')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ApiError(422, \"AMOUNT_MISMATCH\")",
+          "replace": "ApiError(400, \"AMOUNT_MISMATCH\")"
+        }
+      ]
+    }
+  },
+  "WH12": {
+    "area": "webhook",
+    "description": "AMOUNT_MISMATCH answers the code AMOUNT_INVALID.",
+    "task": "`charge.succeeded`: if `amount_minor` differs from the order's `total_minor`, return `422` `AMOUNT_MISMATCH` and change nothing.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "new HttpError(422, 'AMOUNT_MISMATCH')",
+          "replace": "new HttpError(422, 'AMOUNT_INVALID')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ApiError(422, \"AMOUNT_MISMATCH\")",
+          "replace": "ApiError(422, \"AMOUNT_INVALID\")"
+        }
+      ]
+    }
+  },
+  "WH13": {
+    "area": "webhook",
+    "description": "charge.succeeded records the ledger but leaves the order pending.",
+    "task": "Otherwise mark the order `paid` and record in the ledger, as one balanced transaction",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "\"UPDATE orders SET status = 'paid' WHERE id = $1\"",
+          "replace": "\"UPDATE orders SET status = status WHERE id = $1\""
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "order.status = \"paid\"",
+          "replace": "order.status = \"pending\""
+        }
+      ]
+    }
+  },
+  "WH14": {
+    "area": "webhook",
+    "description": "charge.failed gives the stock back but leaves the order pending.",
+    "task": "mark the order `failed`",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "\"UPDATE orders SET status = 'failed' WHERE id = $1\"",
+          "replace": "\"UPDATE orders SET status = status WHERE id = $1\""
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "order.status = \"failed\"",
+          "replace": "order.status = \"pending\""
+        }
+      ]
+    }
+  },
+  "LG1": {
+    "area": "ledger",
+    "description": "charge.succeeded writes no ledger entry.",
+    "task": "Otherwise mark the order `paid` and record in the ledger, as one balanced transaction",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "ledgerEntries(order.subtotal_minor, order.discount_minor, order.total_minor)) {",
+          "replace": "ledgerEntries(order.subtotal_minor, order.discount_minor, order.total_minor).slice(0, 0)) {"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "ledger_entries(order.subtotal_minor, order.discount_minor, order.total_minor)",
+          "replace": "ledger_entries(order.subtotal_minor, order.discount_minor, order.total_minor)[:0]"
+        }
+      ]
+    }
+  },
+  "LG2": {
+    "area": "ledger",
+    "description": "Each ledger entry of an order gets its own transaction id, so the entries are not one transaction.",
+    "task": "Otherwise mark the order `paid` and record in the ledger, as one balanced transaction",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "txId, entry.account, entry.side, entry.amount_minor,",
+          "replace": "`${txId}-${entry.account}`, entry.account, entry.side, entry.amount_minor,"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "LedgerEntry(tx_id=tx_id, **entry)",
+          "replace": "LedgerEntry(tx_id=f\"{tx_id}-{entry['account']}\", **entry)"
+        }
+      ]
+    },
+    "note": "not visible over HTTP: the summary sums entries and never shows transaction ids."
+  },
+  "LG3": {
+    "area": "ledger",
+    "description": "The summary leaves out debits_minor (it is named debits_total).",
+    "task": "Returns `200` with `{\"debits_minor\", \"credits_minor\", \"sales_minor\", \"discounts_minor\"}`: the sum of all debit entries, of all credit entries, of credits to `sales`, and of debits to `discounts_given`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "AS debits_minor",
+          "replace": "AS debits_total"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"debits_minor\": totals",
+          "replace": "\"debits_total\": totals"
+        }
+      ]
+    }
+  },
+  "LG4": {
+    "area": "ledger",
+    "description": "The summary leaves out credits_minor (it is named credits_total).",
+    "task": "Returns `200` with `{\"debits_minor\", \"credits_minor\", \"sales_minor\", \"discounts_minor\"}`: the sum of all debit entries, of all credit entries, of credits to `sales`, and of debits to `discounts_given`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "AS credits_minor",
+          "replace": "AS credits_total"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"credits_minor\": totals",
+          "replace": "\"credits_total\": totals"
+        }
+      ]
+    }
+  },
+  "LG5": {
+    "area": "ledger",
+    "description": "The summary leaves out sales_minor (it is named sales_total).",
+    "task": "Returns `200` with `{\"debits_minor\", \"credits_minor\", \"sales_minor\", \"discounts_minor\"}`: the sum of all debit entries, of all credit entries, of credits to `sales`, and of debits to `discounts_given`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "AS sales_minor",
+          "replace": "AS sales_total"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"sales_minor\": totals",
+          "replace": "\"sales_total\": totals"
+        }
+      ]
+    }
+  },
+  "LG6": {
+    "area": "ledger",
+    "description": "The summary leaves out discounts_minor (it is named discounts_total).",
+    "task": "Returns `200` with `{\"debits_minor\", \"credits_minor\", \"sales_minor\", \"discounts_minor\"}`: the sum of all debit entries, of all credit entries, of credits to `sales`, and of debits to `discounts_given`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "AS discounts_minor",
+          "replace": "AS discounts_total"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"discounts_minor\": totals",
+          "replace": "\"discounts_total\": totals"
+        }
+      ]
+    }
+  },
+  "LG7": {
+    "area": "ledger",
+    "description": "sales_minor sums every credit, not only the credits to sales.",
+    "task": "Returns `200` with `{\"debits_minor\", \"credits_minor\", \"sales_minor\", \"discounts_minor\"}`: the sum of all debit entries, of all credit entries, of credits to `sales`, and of debits to `discounts_given`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "FILTER (WHERE side = 'credit' AND account = 'sales')",
+          "replace": "FILTER (WHERE side = 'credit')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "filter=Q(side=\"credit\", account=\"sales\")",
+          "replace": "filter=Q(side=\"credit\")"
+        }
+      ]
+    }
+  },
+  "LG8": {
+    "area": "ledger",
+    "description": "discounts_minor sums every debit, not only the debits to discounts_given.",
+    "task": "Returns `200` with `{\"debits_minor\", \"credits_minor\", \"sales_minor\", \"discounts_minor\"}`: the sum of all debit entries, of all credit entries, of credits to `sales`, and of debits to `discounts_given`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "FILTER (WHERE side = 'debit' AND account = 'discounts_given')",
+          "replace": "FILTER (WHERE side = 'debit')"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "filter=Q(side=\"debit\", account=\"discounts_given\")",
+          "replace": "filter=Q(side=\"debit\")"
+        }
+      ]
+    }
+  },
+  "LG9": {
+    "area": "ledger",
+    "description": "GET /ledger/summary returns 201 instead of 200.",
+    "task": "Returns `200` with `{\"debits_minor\", \"credits_minor\", \"sales_minor\", \"discounts_minor\"}`: the sum of all debit entries, of all credit entries, of credits to `sales`, and of debits to `discounts_given`.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "return json(rows[0]);",
+          "replace": "return json(rows[0], 201);"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "def ledger_summary(request):",
+          "replace": "def ledger_summary(request):\n    r = _ledger_summary(request)\n    if r.status_code == 200:\n        r.status_code = 201\n    return r\n\n\n@api\ndef _ledger_summary(request):"
+        }
+      ]
+    }
+  },
+  "LG10": {
+    "area": "ledger",
+    "description": "Reading the summary deletes the ledger entries.",
+    "task": "Ledger entries are never modified or deleted.",
+    "edits": {
+      "nextjs": [
+        {
+          "file": "lib/of/handlers.ts",
+          "find": "return json(rows[0]);",
+          "replace": "await pool.query('DELETE FROM ledger_entries');\n  return json(rows[0]);"
+        }
+      ],
+      "django": [
+        {
+          "file": "core/views.py",
+          "find": "\"discounts_minor\": totals[\"discounts\"] or 0,",
+          "replace": "\"discounts_minor\": (totals[\"discounts\"] or 0) + (LedgerEntry.objects.all().delete() and 0),"
+        }
+      ]
+    },
+    "note": "Artificial mutant for \"never modified or deleted\": the reference has no code path that deletes. A client sees it only by reading the summary twice."
+  }
+}
