@@ -18,7 +18,7 @@ Every arm gets the same task ([task/task.md](task/task.md)): a checkout service 
 
 **Stop rule (same for every arm):** a run stops when every check its arm can see passes, or when the budget runs out, so arms that see more checks may use more calls. **`tests` is the control:** it has the same feedback and stop rule as `of-spec`, without the piece, so `of-spec` versus `tests` measures the value of the piece rather than the value of having tests.
 
-**The judge** is a hidden suite of 21 black-box HTTP tests ([suites/hidden.mjs](suites/hidden.mjs)) that no model ever sees. It runs at the end of each run on a fresh start with an empty database. A second hidden suite of 26 tests ([suites/hidden2.mjs](suites/hidden2.mjs)) was written by an agent that read only the task and the suite helpers, never the piece or the first suite; its score is reported separately to check that results do not depend on who wrote the judge. Its values differ from those in the task, the piece and the public tests.
+**The judge** is a hidden suite of 23 black-box HTTP tests ([suites/hidden.mjs](suites/hidden.mjs)) that no model ever sees. It runs at the end of each run on a fresh start with an empty database. A second hidden suite of 26 tests ([suites/hidden2.mjs](suites/hidden2.mjs)) was written by an agent that read only the task and the suite helpers, never the piece or the first suite; its score is reported separately to check that results do not depend on who wrote the judge. Its values differ from those in the task, the piece and the public tests.
 
 **Stacks:** Next.js 16 + Postgres (primary; the only one with a code piece), Django 5.2, Spring Boot 3.5 and Laravel 12, all on PostgreSQL.
 
@@ -28,17 +28,17 @@ Every arm gets the same task ([task/task.md](task/task.md)): a checkout service 
 
 | Stack | Reference implementation | Validated |
 | --- | --- | --- |
-| Next.js | 59/59 tests (smoke, public, both hidden suites) | Docker (2026-11-09) |
-| Django | 59/59 | Docker (2026-11-09) |
-| Spring Boot | 59/59 | Docker (2026-11-09) |
-| Laravel | 59/59 | Docker (2026-11-09) |
+| Next.js | 61/61 tests (smoke, public, both hidden suites) | Docker (2026-11-30) |
+| Django | 61/61 | Docker (2026-11-30) |
+| Spring Boot | 61/61 | Docker (2026-11-30) |
+| Laravel | 61/61 | Docker (2026-11-30) |
 
 Mutation checks confirmed that the judge catches a stock race (H15), a missing signature check (H16), a replay that creates a second order (H09, H10) and a discount without cap or half-even rounding (H05 to H07). An independent review looked for bias and bugs; its findings are fixed. Docker mode has been validated on all four stacks, but step 1 below is still mandatory on every new machine.
 
 ## Quick start
 
 ```bash
-# 1. The judge must be fair on your machine: all four stacks must report 59/59 and some charge requests.
+# 1. The judge must be fair on your machine: all four stacks must report 61/61 and some charge requests.
 node src/cli.mjs validate-gold
 
 # 2. The harness end to end with a fake model (no tokens spent).

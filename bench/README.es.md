@@ -18,7 +18,7 @@ Todos los brazos reciben la misma tarea ([task/task.md](task/task.md)): un servi
 
 **Regla de parada (igual para todos):** un run termina cuando pasan todos los checks que ese brazo puede ver, o cuando se acaban las llamadas. Por eso los brazos que ven más checks pueden usar más llamadas. **El brazo `tests` es el control:** tiene el mismo feedback y la misma regla de parada que `of-spec`, pero sin la pieza. Así, `of-spec` contra `tests` mide el valor de la pieza y no el de tener tests.
 
-**El juez** es una suite oculta de 21 tests HTTP de caja negra ([suites/hidden.mjs](suites/hidden.mjs)) que ningún modelo ve nunca. Una segunda suite oculta de 26 tests ([suites/hidden2.mjs](suites/hidden2.mjs)) la escribió un agente que solo leyó la tarea y los helpers de las suites, sin ver la pieza ni la primera suite; su puntaje sale aparte en el reporte y sirve para comprobar que el resultado no depende de quién escribió el juez. Se corre al final de cada run, sobre un arranque limpio con la base de datos vacía. Sus valores son distintos a los de la tarea, la pieza y los tests públicos.
+**El juez** es una suite oculta de 23 tests HTTP de caja negra ([suites/hidden.mjs](suites/hidden.mjs)) que ningún modelo ve nunca. Una segunda suite oculta de 26 tests ([suites/hidden2.mjs](suites/hidden2.mjs)) la escribió un agente que solo leyó la tarea y los helpers de las suites, sin ver la pieza ni la primera suite; su puntaje sale aparte en el reporte y sirve para comprobar que el resultado no depende de quién escribió el juez. Se corre al final de cada run, sobre un arranque limpio con la base de datos vacía. Sus valores son distintos a los de la tarea, la pieza y los tests públicos.
 
 **Stacks:** Next.js 16 + Postgres (el principal, el único con pieza en código), Django 5.2, Spring Boot 3.5 y Laravel 12, todos con PostgreSQL.
 
@@ -28,10 +28,10 @@ Todos los brazos reciben la misma tarea ([task/task.md](task/task.md)): un servi
 
 | Stack | Implementación de referencia | Validación |
 | --- | --- | --- |
-| Next.js | 59/59 tests (humo, públicos y las dos suites ocultas) | Docker (2026-11-09) |
-| Django | 59/59 | Docker (2026-11-09) |
-| Spring Boot | 59/59 | Docker (2026-11-09) |
-| Laravel | 59/59 | Docker (2026-11-09) |
+| Next.js | 61/61 tests (humo, públicos y las dos suites ocultas) | Docker (2026-11-30) |
+| Django | 61/61 | Docker (2026-11-30) |
+| Spring Boot | 61/61 | Docker (2026-11-30) |
+| Laravel | 61/61 | Docker (2026-11-30) |
 
 También verifiqué que el juez detecta bugs reales: una carrera de stock (falla H15), una firma sin verificar (H16), un replay que crea otra orden (H09, H10) y un descuento sin tope ni half-even (H05 a H07). Además, una revisión independiente buscó sesgos y bugs, y sus hallazgos ya están corregidos. El modo Docker ya se validó con los cuatro stacks, pero el paso 1 sigue siendo obligatorio en cada máquina nueva.
 
@@ -51,7 +51,7 @@ También verifiqué que el juez detecta bugs reales: una carrera de stock (falla
 node src/cli.mjs validate-gold
 ```
 
-Construye cada stack con su implementación de referencia en Docker y corre las cuatro suites. **Los cuatro stacks deben dar 59/59**, y la línea de cada stack debe mostrar más de 0 `charge requests`. Si Spring o Laravel fallan, el problema está en la referencia o en el Dockerfile, no en los modelos: no corras el experimento en ese stack hasta arreglarlo. Si quieres, me pegas el error y lo corregimos.
+Construye cada stack con su implementación de referencia en Docker y corre las cuatro suites. **Los cuatro stacks deben dar 61/61**, y la línea de cada stack debe mostrar más de 0 `charge requests`. Si Spring o Laravel fallan, el problema está en la referencia o en el Dockerfile, no en los modelos: no corras el experimento en ese stack hasta arreglarlo. Si quieres, me pegas el error y lo corregimos.
 
 ### 2. Probar el harness sin gastar tokens
 

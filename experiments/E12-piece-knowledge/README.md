@@ -210,7 +210,7 @@ All of it changes the harness hash. The hashed folders at the time of writing ar
 | --- | --- |
 | The slot files of `kit-rule` | A new set under `bench/arms/kit/`, for both stacks. The pointer is replaced by the copied paragraphs |
 | The frame mechanism | The harness takes only the body of the function from the answer and places it in the file of the piece. Today the model writes the whole file. This is the largest change to the instrument. The slot files of `kit-frame` follow from it |
-| The parametrized pieces | One per slot and stack, ten in all, with no default value. Each must pass `validate-gold` at 59 of 59 when filled with the reference values, and fail to build, or fail the 4 basic checks, when a value is missing. The reference values live with the references under `bench/stacks/*/gold` |
+| The parametrized pieces | One per slot and stack, ten in all, with no default value. Each must pass `validate-gold` at 61 of 61 when filled with the reference values, and fail to build, or fail the 4 basic checks, when a value is missing. The reference values live with the references under `bench/stacks/*/gold` |
 | The slot files of `kit-params` | The list of parameters, each with its kind of value and its options, next to the copied paragraphs. The harness reads the values from the answer and installs them. The format of the values block (an object in TypeScript, a dict in Python) is decided when this is built |
 | The harness support for the three arms | In `bench/src/`, with the three arms covered by the selftest |
 | The unit tests | The rule lines of a slot file are substrings of the task text. Every parameter has at least two options and no default. The piece fails without a value. The frame takes a body and refuses a whole file. The leak test over `bench/arms/` still passes. The existing tests of `kit-bare` and `kit-tests` still pass |
@@ -222,7 +222,7 @@ None of these has run. All are required before a confirmatory run.
 
 | Control | What it needs here |
 | --- | --- |
-| Reference | The reference of each slot passes 59 of 59 in the workspace of every arm, in both stacks. For `kit-params` the reference values, installed in the parametrized piece, pass 59 of 59 too |
+| Reference | The reference of each slot passes 61 of 61 in the workspace of every arm, in both stacks. For `kit-params` the reference values, installed in the parametrized piece, pass 61 of 61 too |
 | Empty | The unfilled slot scores in every arm what the unfilled-slot control of E04 recorded. A parametrized piece with no values must fail and never fall back to a value |
 | Wrong solution | The most frequent wrong answer of E04 for each slot is installed in the workspace of each arm, and the judge still fails it. For `kit-params` the wrong answers of E04 that can be written as values are installed as values: the half-up rounding, the plain hex without the prefix, the order that is not pending left out of step 4, the empty cart accepted, the discount booked as a credit |
 | The parameters are not correct by construction | **One wrong value per parameter, in each stack, is installed in the parametrized piece and the judge must fail it.** That is 22 parameters and 44 installs. A parameter whose wrong value the judge passes is reported by name. It does not count toward the check, it inflates `kit-params`, and the owner decides whether its slot stays (see section 7). The proposal flags two before any run and expects more |

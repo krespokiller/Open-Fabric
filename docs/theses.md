@@ -24,7 +24,7 @@ Terms used in the criteria:
 
 | Term | Meaning |
 | --- | --- |
-| `hidden`, `hidden2` | The two hidden suites: 21 tests, and 26 tests written independently from the task alone |
+| `hidden`, `hidden2` | The two hidden suites: 23 tests since 2026-11-30 (21 when E04 and E14 ran), and 26 tests written independently from the task alone |
 | Correct run | A run that passes every test of `hidden` and of `hidden2` |
 | `bare`, `docs`, `tests`, `of-spec`, `of-code` | Arms of E01, defined in [`../bench/README.md`](../bench/README.md) |
 | `of-kit` | Arm proposed for Round 2 and never built: the tool installs the whole piece with its adapter for the stack, and the model gets the contract of the gaps and the public tests. Planned first for Next.js and Django |

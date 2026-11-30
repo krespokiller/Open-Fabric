@@ -173,7 +173,7 @@ The illustration is the owner's description of 2026-11-16: verticals such as fin
 | Smallest version that can be tested | `line` in the candidate stack (Go plus PostgreSQL) against `line` in the best existing stack, as T21 states |
 | Its test and number | Not set; T21 has no criterion |
 | What stops it | T21 not supported, or T14 not supported, because T21 runs only if T14 is supported |
-| Cost to test | The highest. The Go stack must pass 59 of 59 with the current suites before it enters the bench |
+| Cost to test | The highest. The Go stack must pass 61 of 61 with the current suites before it enters the bench |
 | Depends on | P2 and on T20 |
 | State | Stated. Gate G4 |
 

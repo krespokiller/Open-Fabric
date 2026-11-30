@@ -310,6 +310,46 @@ So 4 of the 9 are rules the judge cannot see (C4 and L3, in two stacks) and 5 ar
 
 This describes why the right decisions of E04 differed between the arms only in `signature` ([E04, section 4](../E04-slot-gauge/README.md)): it is where the 12 checks see the rule that the model left out.
 
+### The judge after stage 1: two holes closed (2026-11-30)
+
+Added on 2026-11-30. The sections above are not rewritten: they describe the judge as it was when stage 1 ran.
+
+**Who decided what.** The owner said on 2026-11-30: "si mis pruebas estan mal toca afinarlas no? antes de tirar la fabrica con los brazos". After the assistant's plan for the two tests, the owner said "lets go". Closing the holes was the owner's decision. The details of the two tests were the assistant's plan.
+
+**What was added.** `bench/suites/hidden.mjs` went from 21 to 23 tests, with the new IDs H22 and H23, in commit `916f9fa`. `hidden2.mjs` is unchanged, at 26.
+
+- H22: a `charge.failed` event whose amount differs from the order total is not an amount mismatch. This is rule W5 (task, webhook steps 5 and 6).
+- H23: a timestamp that is not a number is rejected. This is rule S6 (task, header `X-Timestamp: <unix seconds>` and step 1). S6 is a reading of the task: the task never says "reject a non-numeric timestamp" in those words. `hidden2` already asked for a weaker form of it.
+
+**Who wrote it.** An AI agent (Claude Sonnet) wrote the two tests. It may read the hidden suites. Its prompt is kept word for word in [`data/judge-tuning/prompt-judge-tests-2026-11-30.md`](data/judge-tuning/prompt-judge-tests-2026-11-30.md). It was told not to open the mutants. The assistant did not read the two tests and checked them by their effects only. The author reported that H23 asserts the error code as well as the status, which is stricter than the other 401 checks of that suite.
+
+**Checks.**
+
+- `validate-gold` passed 61 of 61 once in each of Next.js, Django, Spring Boot and Laravel (4 smoke, 8 public, 23 and 26 hidden).
+- The selftest on Next.js and Django exited 0.
+- The unit tests passed, 175 of 175.
+
+**Replay of the mutants.** Command: `node controls/rule-coverage.mjs --stacks nextjs,django --rules W5,S6`. Data: [`data/judge-tuning/W5-S6-rule-coverage.csv`](data/judge-tuning/W5-S6-rule-coverage.csv). The reference passed 23 of 23 and 26 of 26 in both stacks.
+
+| Stack | Rule | `hidden`, passed of 23 | `hidden2`, passed of 26 | Result |
+| --- | --- | --- | --- | --- |
+| Next.js | W5 | 22 | 26 | Caught, by `hidden` |
+| Django | W5 | 22 | 26 | Caught, by `hidden` |
+| Next.js | S6 | 22 | 26 | Caught, by `hidden` |
+| Django | S6 | 22 | 25 | Caught by both. `hidden2` already caught it before |
+
+**What the judge sees now.** By these mutants, the judge fails 24 of the 27 rules in each stack. It was 22 in Next.js and 23 in Django. The other 50 mutants were not replayed against the new judge. A test that is added cannot make a caught mutant pass, so their result stands by argument, not by a new run.
+
+**What the judge still does not see.** Three rules, as in "The 9 mutants that no gauge caught":
+
+- S5, a timestamp at exactly 300 seconds. A test from outside would fail at random.
+- C4, the repeated sku. The installed handler rejects it.
+- L3, the ledger entry of a zero discount. It is not visible through the summary.
+
+**The experiment hash.** Before the change, for E04, E14 and E11 stage 1: `3b3adef503d66d977fe99c64924513771c43d94abe4a77408a22ead031fb3b60`. After: `573a6ad79a99a0809706c76500dff5040d39f1710d919e81e196ecfc64f9089a`.
+
+**E04 and E14 are not edited.** Their reports keep the judge they ran with. How many of their correct runs fail the tuned judge is not counted yet. A replay with no model is planned.
+
 ### Corrections
 
 None.
@@ -325,6 +365,7 @@ Nothing is preregistered. Stage 1 departed from the outline of sections 2 and 3 
 - **91 replays, not 111.** The outline counted 10 reference replays and up to 47 answers that build. The run had 2 reference replays and 35 distinct answers, 13 of which the build stops.
 - **The correct answers of E04 were not replayed.** The outline listed them as optional, for the determinism control and for stage 2.
 - **The first answers were read from the transcripts of the E04 results directory,** which is not in the repository. The count of 60 wrong runs and their cells agree with the published `runs.csv`.
+- **2026-11-30, the judge tuning (added).** `validate-gold` and the selftest ran once each. While the output of `validate-gold` was filtered, a filter on the word "summary" let the name of one test of `hidden2` (no value) reach the assistant's context.
 
 ## 6. Limits
 
@@ -333,6 +374,7 @@ Found in the run of stage 1:
 - **Whether a gauge catches a rule was measured with one mutant.** "The judge sees 22 of 27 rules" means it fails these 22 mutants. Another way of leaving out the same rule can pass.
 - **The classification of the 9 uncaught mutants is a reading,** by the assistant, whose session of 2026-11-29 also wrote the mutants. Nobody else checked it and no targeted test was run.
 - **The judge of E04 and E14 does not see three behaviours** the task asks for: the amount of a `charge.failed` event must not be compared (W5), a timestamp at exactly 300 seconds is accepted (S5) and, in Next.js, a non-numeric timestamp is rejected even when it is signed (S6). A run that those campaigns counted as correct can carry one of these faults. How many do is not counted here.
+- **2026-11-30 (added).** Since that date W5 and S6 are tested by `hidden` (H22 and H23), and S5 is not. The count of the runs of E04 and E14 that are affected is still not made.
 - **The two stacks gave the same counts for 26 of the 27 rules.** The mutants of the two stacks were written together, from the same one-line descriptions, so this is not two independent measurements.
 
 Known before running:
@@ -363,6 +405,7 @@ No thesis changes status and no gate is touched. What follows is proposed by the
 - **The judge has holes** (W5, S5, S6 in Next.js). Closing them would change `bench/suites/`, the experiment hash and the judge of two reported campaigns. Whether to do it, and when, is the owner's decision. The assistant's proposal is to leave the suites as they are while E12 is compared with E04 and E14, and to record the holes as a limit.
 - **Roadmap:** stage 1 is done. Stage 2 comes after E12, as the order of 2026-11-29 says.
 - **Next for E11:** the criterion of T26, then the `independent` gauge.
+- **2026-11-30 (added).** The owner decided to tune the judge first. The assistant's earlier proposal, in the bullet about the holes above, to leave the suites as they were is withdrawn. E12 and any run of the full task wait for the tuned instrument. Next is the coverage of the rules of the task outside the five slots, then the replay of the first answers of E04 and E14 against the tuned judge. The first step was started on 2026-11-30: `bench/controls/mutants/service-rules.json` holds 104 rules and 207 mutants over Next.js and Django, written by an AI agent that did not read the hidden suites (its prompt is in `data/judge-tuning/prompt-service-mutants-2026-11-30.md`), and `rule-coverage.mjs` gained `--catalog service` and `--check`. The catalog passed `--check` with 0 problems. The run was launched at 18:59 UTC in a terminal window of its own. Nothing is reported from it.
 
 ### Open design questions
 
