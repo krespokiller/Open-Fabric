@@ -1,6 +1,6 @@
 # Research
 
-This folder holds the outside evidence the project reads before it designs an experiment: literature and competitor studies. It holds one study today, the competitor study of November 2026. Nothing here is a verdict. A finding becomes a risk or a design input for a thesis in [`../docs/theses.md`](../docs/theses.md), and only an experiment run under [`../docs/method.md`](../docs/method.md) gives a verdict.
+This folder holds the outside evidence the project reads before it designs an experiment: literature and competitor studies. It holds five: competitors, abstractions and end-to-end software (November 2026), and reuse and automation in other industries (December 2026). Nothing here is a verdict. A finding becomes a risk or a design input for a thesis in [`../docs/theses.md`](../docs/theses.md), and only an experiment run under [`../docs/method.md`](../docs/method.md) gives a verdict.
 
 ## Index
 
@@ -12,6 +12,9 @@ This folder holds the outside evidence the project reads before it designs an ex
 | [`2026-11-competitors/notes/language-and-frontend.md`](2026-11-competitors/notes/language-and-frontend.md) | English | How well models and agents write Go, Rust, TypeScript and Python, and the frontend and mobile options in Go and Rust |
 | [`2026-11-competitors/notes/spec-driven-and-gauges.md`](2026-11-competitors/notes/spec-driven-and-gauges.md) | English | Spec-driven tools, tests as a gauge, non-technical approvers, and prompt-to-app builders |
 | [`2026-11-e2e-factory/README.md`](2026-11-e2e-factory/README.md) | English | Searched 2026-11-30 by an AI agent in one session: prior art and measured evidence on end-to-end software from verified pieces, work inside existing repositories, and UI as a verified piece. Two abstracts were re-read by the assistant; the rest was not checked again |
+| [`2026-11-abstractions/`](2026-11-abstractions/) | English | Ideas borrowed from manufacturing and other fields |
+| [`2026-12-reuse-and-agents/README.md`](2026-12-reuse-and-agents/README.md) | English | Searched 2026-12-22 by an AI agent. What reuse has cost since 1968, and what the papers of 2026 measured about agents that reuse code, use skills or keep memory. **No source was opened: every number is from a search result** |
+| [`2026-12-industries/README.md`](2026-12-industries/README.md) | English | Searched 2026-12-22 by an AI agent. How chips, containers, cars, buildings, aviation and telephony moved from craft to assembly, with failures. **The same limit: no source was opened** |
 
 The notes carry the sources and tag every claim: read in the primary source, stated by a vendor, taken from a third party, or the researcher's own inference. The report is built from the notes and keeps the tags.
 
