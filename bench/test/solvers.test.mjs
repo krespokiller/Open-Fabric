@@ -1,0 +1,125 @@
+// The two ports added for coding agents: the catalog of pieces and the solver. No model and no Docker.
+// The sandbox needs Linux and Engram needs its binary: those tests are skipped where they are missing.
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { ROOT, copyDir } from '../src/util.mjs';
+import { loadStack, listFiles } from '../src/workspace.mjs';
+import { loadTask } from '../src/tasks.mjs';
+import { buildAgentPrompt } from '../src/prompts.mjs';
+import { installCatalog, loadPieces } from '../src/catalog/install.mjs';
+import { collectChanges } from '../src/solvers/agent.mjs';
+import { claudeCode } from '../src/solvers/claude-code.mjs';
+import { codex } from '../src/solvers/codex.mjs';
+import { createSolver } from '../src/solvers/index.mjs';
+import { runSandboxed, sandboxProblem } from '../src/solvers/sandbox.mjs';
+
+const stack = loadStack('nextjs');
+const gold = path.join(stack.dir, 'gold');
+function tmp(t) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'solvers-test-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  return dir;
+}
+
+const engramBin = process.env.ENGRAM_BIN || 'engram';
+const hasEngram = spawnSync(engramBin, ['--help']).status === 0;
+
+for (const kind of ['sqlite', 'engram']) {
+  test(`${kind}: the piece is installed byte for byte and never over other content`, { skip: kind === 'engram' && !hasEngram && 'engram is not installed' }, async (t) => {
+    const dir = tmp(t);
+    const tools = path.join(dir, 'tools');
+    const project = path.join(dir, 'project');
+    fs.mkdirSync(tools);
+    fs.mkdirSync(project);
+    await installCatalog(tools, stack, kind);
+    const pieces = (...args) => spawnSync(path.join(tools, 'pieces'), args, { cwd: project, encoding: 'utf8' });
+    assert.match(pieces('list').stdout, /^checkout {2}v/);
+    assert.match(pieces('search', 'webhook').stdout, /^checkout/);
+    assert.match(pieces('search', 'no such thing').stdout, /No piece matches/);
+    assert.match(pieces('show', 'checkout').stdout, /lib\/of\/handlers\.ts/);
+    assert.equal(pieces('add', 'nothing').status, 1);
+
+    fs.mkdirSync(path.join(project, 'lib/of'), { recursive: true });
+    fs.writeFileSync(path.join(project, 'lib/of/db.ts'), 'mine');
+    const refused = pieces('add', 'checkout');
+    assert.equal(refused.status, 1);
+    assert.deepEqual(listFiles(project), ['lib/of/db.ts'], 'a refused install writes nothing');
+
+    assert.equal(pieces('add', 'checkout', '--force').status, 0);
+    assert.deepEqual(listFiles(project), listFiles(gold));
+    for (const f of listFiles(gold)) assert.ok(fs.readFileSync(path.join(project, f)).equals(fs.readFileSync(path.join(gold, f))), `${f} differs from the verified file`);
+  });
+}
+
+test('the piece on its own carries nothing of the extension', () => {
+  const text = loadPieces('nextjs').flatMap((p) => [p.summary, p.card, ...p.files.map((f) => f.content)]).join('\n');
+  assert.doesNotMatch(text, /refund|cancel|max_per_customer|LIMIT_EXCEEDED/i);
+});
+
+test('the prompts of the two arms differ only in the paragraph about the catalog', () => {
+  const task = loadTask('extended');
+  const [workshop, line] = ['workshop', 'line'].map((arm) => buildAgentPrompt({ stack, arm, task, feedback: '' }).split('\n\n---\n\n'));
+  assert.equal(line.length, workshop.length + 1);
+  assert.deepEqual(line.filter((p) => !workshop.includes(p)).length, 1);
+  assert.doesNotMatch(workshop.join('\n'), /pieces|catalog/);
+  assert.match(workshop.join('\n'), /max_per_customer/);
+});
+
+test('changes are read back without build folders, and read-only files keep their content', (t) => {
+  const dir = tmp(t);
+  const from = path.join(dir, 'from');
+  const to = path.join(dir, 'to');
+  copyDir(path.join(stack.dir, 'skeleton'), to);
+  copyDir(to, from);
+  fs.mkdirSync(path.join(from, 'node_modules/x'), { recursive: true });
+  fs.writeFileSync(path.join(from, 'node_modules/x/index.js'), 'x');
+  fs.writeFileSync(path.join(from, 'new.ts'), 'new');
+  fs.writeFileSync(path.join(from, 'Dockerfile'), 'changed');
+  fs.rmSync(path.join(from, 'README.md'));
+  fs.symlinkSync('/etc/hostname', path.join(from, 'link'));
+  const dockerfile = fs.readFileSync(path.join(to, 'Dockerfile'), 'utf8');
+  assert.deepEqual(collectChanges(from, to, ['Dockerfile']), { written: ['new.ts'], deleted: ['README.md'], rejected: [{ path: 'Dockerfile', why: 'read-only file' }] });
+  assert.equal(fs.readFileSync(path.join(to, 'Dockerfile'), 'utf8'), dockerfile);
+});
+
+test('claude-code: usage is summed over models, a cost cap is a result and any other error is of the environment', () => {
+  const usage = { inputTokens: 1, outputTokens: 20, cacheReadInputTokens: 300, cacheCreationInputTokens: 4000 };
+  const ok = { type: 'result', subtype: 'success', is_error: false, result: 'done', num_turns: 7, total_cost_usd: 0.5, modelUsage: { a: usage, b: usage } };
+  const r = claudeCode.readResult([{ type: 'system' }, ok]);
+  assert.deepEqual([r.promptTokens, r.cacheReadTokens, r.completionTokens, r.costUsd, r.turns, r.finishReason], [8602, 600, 40, 0.5, 7, 'done']);
+  assert.equal(claudeCode.readResult([{ ...ok, subtype: 'error_max_budget_usd', is_error: true }]).finishReason, 'cost_cap');
+  assert.throws(() => claudeCode.readResult([{ ...ok, is_error: true, result: 'not logged in' }]), { kind: 'model' });
+  assert.equal(claudeCode.readResult([]), null);
+});
+
+test('codex: tokens are summed over turns, a failed turn is of the environment and local: picks the local provider', () => {
+  const turn = { type: 'turn.completed', usage: { input_tokens: 10, cached_input_tokens: 4, output_tokens: 2 } };
+  const r = codex.readResult([turn, { type: 'item.completed', item: { type: 'agent_message', text: 'done' } }, turn]);
+  assert.deepEqual([r.promptTokens, r.cacheReadTokens, r.completionTokens, r.costUsd, r.text], [20, 8, 4, null, 'done']);
+  assert.throws(() => codex.readResult([{ type: 'turn.failed', error: { message: 'no login' } }]), { kind: 'model' });
+  assert.ok(codex.command({ model: 'local:qwen' }).includes('--oss'));
+  assert.ok(!codex.command({ model: 'x' }).includes('--oss'));
+});
+
+test('an unknown solver is refused by name', () => {
+  assert.throws(() => createSolver('nobody', {}), /unknown solver "nobody"/);
+});
+
+const noSandbox = sandboxProblem() ?? false;
+test('the sandbox hides the repository, returns the output and ends what the agent left running', { skip: noSandbox }, async (t) => {
+  const dir = tmp(t);
+  const marker = `sleep 98${process.pid}`;
+  const run = (script, timeoutMs = 20000) => runSandboxed(['sh', '-c', script], { cwd: dir, env: { PATH: process.env.PATH }, hide: [path.dirname(ROOT), '/no/such/folder'], input: 'hello', timeoutMs });
+  const seen = await run(`cat; ls -A ${path.dirname(ROOT)} | wc -l; pwd; ${marker} >/dev/null 2>&1 & wait %none 2>/dev/null; echo end`);
+  assert.equal(seen.code, 0);
+  assert.match(seen.stdout, /end/);
+  const hidden = await run(`ls -A ${path.dirname(ROOT)} | wc -l; pwd`);
+  assert.deepEqual(hidden.stdout.trim().split('\n').map((s) => s.trim()), ['0', fs.realpathSync(dir)]);
+  assert.ok(fs.existsSync(path.join(ROOT, 'suites')), 'the repository is still there outside');
+  assert.doesNotMatch(spawnSync('ps', ['ax', '-o', 'args'], { encoding: 'utf8' }).stdout, new RegExp(`^${marker}$`, 'm'));
+  assert.equal((await run('sleep 30', 300)).timedOut, true);
+});

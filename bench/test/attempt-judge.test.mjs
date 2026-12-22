@@ -200,7 +200,7 @@ test('runs.csv adds first_correct, first_correct_attempt and judge_agrees after 
   const { cols, rows } = readCsv(dir, 'runs.csv');
   const original = 'stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total,slot,gauge_pass,correct'.split(',');
   assert.equal(original.length, 20);
-  assert.deepEqual(cols, [...original, 'first_correct', 'first_correct_attempt', 'judge_agrees']);
+  assert.deepEqual(cols, [...original, 'first_correct', 'first_correct_attempt', 'judge_agrees', 'solver', 'task', 'cost_usd', 'turns', 'hidden3_passed', 'hidden3_total']);
   const by = Object.fromEntries(rows.map((r) => [`${r.stack}/${r.arm}`, r]));
   const get = (k) => [by[k].first_correct, by[k].first_correct_attempt, by[k].judge_agrees];
   assert.deepEqual(get('django/bare'), ['0', '2', '1']);

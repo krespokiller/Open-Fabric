@@ -8,10 +8,10 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { InfraError, ROOT, readJson, sh, tail, writeJson } from './util.mjs';
-import { loadStack, createWorkspace, applyChanges, listFiles } from './workspace.mjs';
-import { DEFAULT_ARMS, armApplies, armSeesPublicTests, buildMessages, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm } from './prompts.mjs';
-import { chat } from './model.mjs';
-import { parseAnswer } from './protocol.mjs';
+import { loadStack, createWorkspace, listFiles } from './workspace.mjs';
+import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm } from './prompts.mjs';
+import { createSolver } from './solvers/index.mjs';
+import { loadTask } from './tasks.mjs';
 import { startApp } from './runner.mjs';
 import { NOT_JUDGED, judge, judgeAttempt, runLevelJudgement, suiteHashes, experimentHash } from './judge.mjs';
 import { startPsp } from './psp.mjs';
@@ -58,7 +58,7 @@ function readOnlyFor(stack, arm) {
   return ro;
 }
 
-async function runOne({ stack, arm, runIndex, opts, localPsp, runDir, params }) {
+async function runOne({ stack, arm, runIndex, opts, solver, task, localPsp, runDir, params }) {
   fs.rmSync(runDir, { recursive: true, force: true });
   const workspace = path.join(runDir, 'workspace');
   const kit = parseArm(arm);
@@ -76,26 +76,27 @@ async function runOne({ stack, arm, runIndex, opts, localPsp, runDir, params }) 
   const metrics = {
     stack: stack.name, arm, run: runIndex, params,
     calls: 0, promptTokens: 0, completionTokens: 0, promptEstimate: 0, tokensEstimated: false, suspiciousUsageCalls: 0,
-    modelMs: 0, buildMs: 0, attempts: [], stopReason: 'budget', builtFinal: false, hidden: [], hidden2: [], startedAt: new Date().toISOString(),
+    modelMs: 0, buildMs: 0, costUsd: null, cacheReadTokens: null, turns: 0, audit: [], attempts: [], stopReason: 'budget', builtFinal: false, hidden: [], hidden2: [], startedAt: new Date().toISOString(),
   };
   const started = Date.now();
   let feedback = '';
   const history = [];
   let lastContent = null;
   for (let attempt = 1; attempt <= opts.budget; attempt++) {
-    const messages = buildMessages({ stack, arm, workspace, feedback, attempt, budget: opts.budget, history });
-    const answer = await chat({ ...opts.modelConfig, messages, seed: runIndex * 1000 + attempt }); // throws InfraError
+    const turn = await solver.attempt({ stack, arm, task, workspace, runDir, feedback, attempt, budget: opts.budget, history, seed: runIndex * 1000 + attempt, readOnly, slotFile }); // throws InfraError
+    const { usage, applied, parsed } = turn;
     metrics.calls++;
-    metrics.promptTokens += answer.promptTokens;
-    metrics.completionTokens += answer.completionTokens;
-    metrics.promptEstimate += answer.promptEstimate;
-    metrics.tokensEstimated ||= answer.estimated;
-    if (answer.suspicious) metrics.suspiciousUsageCalls++;
-    metrics.modelMs += answer.ms;
-    fs.appendFileSync(transcript, JSON.stringify({ attempt, messages, answer }) + '\n');
-
-    const parsed = parseAnswer(answer.content);
-    const applied = applyChanges(workspace, parsed, { readOnly, writable: slotFile ? [slotFile] : null });
+    metrics.promptTokens += usage.promptTokens;
+    metrics.completionTokens += usage.completionTokens;
+    metrics.promptEstimate += usage.promptEstimate;
+    metrics.tokensEstimated ||= usage.estimated;
+    if (usage.suspicious) metrics.suspiciousUsageCalls++;
+    if (usage.costUsd !== null) metrics.costUsd = (metrics.costUsd ?? 0) + usage.costUsd;
+    if (usage.cacheReadTokens !== null) metrics.cacheReadTokens = (metrics.cacheReadTokens ?? 0) + usage.cacheReadTokens;
+    metrics.turns += usage.turns ?? 0;
+    metrics.audit.push(...turn.audit);
+    metrics.modelMs += turn.ms;
+    fs.appendFileSync(transcript, JSON.stringify(turn.record) + '\n');
     const app = await startApp(stack, workspace, appOpts); // throws InfraError
     metrics.buildMs += app.buildMs || 0;
     let visible = [];
@@ -108,23 +109,23 @@ async function runOne({ stack, arm, runIndex, opts, localPsp, runDir, params }) 
         if (visible.some((r) => !r.pass)) logs = forModel(await app.logs());
         // Only now, with the logs for the model already read, the hidden suites run. The result goes to metrics.json
         // and nowhere else: nothing below hands `judgement` to the text the model reads.
-        judgement = await judgeAttempt(app);
+        judgement = await judgeAttempt(app, task.suites);
       } finally {
         await app.stop();
       }
     }
     const passed = visible.filter((r) => r.pass).length;
-    const repeated = lastContent !== null && answer.content === lastContent;
-    lastContent = answer.content;
+    const repeated = lastContent !== null && turn.content === lastContent;
+    lastContent = turn.content;
     history.push(historyLine({ attempt, applied, app, visible, repeated }));
     metrics.attempts.push({
       repeated,
-      attempt, promptTokens: answer.promptTokens, completionTokens: answer.completionTokens, promptEstimate: answer.promptEstimate,
-      finishReason: answer.finishReason, filesWritten: applied.written.length, rejected: applied.rejected.length,
+      attempt, promptTokens: usage.promptTokens, completionTokens: usage.completionTokens, promptEstimate: usage.promptEstimate,
+      costUsd: usage.costUsd, turns: usage.turns, finishReason: turn.finishReason, filesWritten: applied.written.length, rejected: applied.rejected.length,
       truncated: parsed.truncated, malformed: parsed.malformed.length, built: app.ok, visiblePassed: passed, visibleTotal: visible.length,
       ...judgement,
     });
-    process.stdout.write(`    attempt ${attempt}: ${answer.promptTokens}+${answer.completionTokens} tok, ${applied.written.length} files, ${app.ok ? `checks ${passed}/${visible.length}` : `${app.phase} failed`}\n`);
+    process.stdout.write(`    attempt ${attempt}: ${usage.promptTokens}+${usage.completionTokens} tok${usage.costUsd === null ? '' : `, $${usage.costUsd.toFixed(3)}, ${usage.turns} turns, ${Math.round(turn.ms / 1000)} s, ${turn.finishReason}`}, ${applied.written.length} files, ${app.ok ? `checks ${passed}/${visible.length}` : `${app.phase} failed`}\n`);
     if (app.ok && passed === visible.length) {
       metrics.stopReason = 'visible_checks_pass';
       break;
@@ -132,15 +133,14 @@ async function runOne({ stack, arm, runIndex, opts, localPsp, runDir, params }) 
     feedback = formatFeedback({ applied, parsed, app: slotFile ? { ...app, output: forModel(app.output) } : app, visible, logs, repeated });
   }
 
-  // Final judgement: fresh build, empty database, hidden suites only (hidden first, then hidden2).
+  // Final judgement: fresh build, empty database, hidden suites of the task only.
   const app = await startApp(stack, workspace, appOpts); // throws InfraError
   if (app.ok) {
     metrics.builtFinal = true;
     try {
       await app.psp.reset();
-      const results = await judge(app.baseUrl, app.psp, ['hidden', 'hidden2']);
-      metrics.hidden = results.filter((r) => r.suite === 'hidden');
-      metrics.hidden2 = results.filter((r) => r.suite === 'hidden2');
+      const results = await judge(app.baseUrl, app.psp, task.suites);
+      for (const suite of task.suites) metrics[suite] = results.filter((r) => r.suite === suite);
     } finally {
       await app.stop();
     }
@@ -148,13 +148,12 @@ async function runOne({ stack, arm, runIndex, opts, localPsp, runDir, params }) 
     metrics.finalBuildError = `${app.phase}: ${app.reason}`;
     const { SUITES } = await import('./judge.mjs');
     const notBuilt = (suite) => SUITES[suite].map((t) => ({ suite, id: t.id, name: t.name, pass: false, error: 'app did not build or start' }));
-    metrics.hidden = notBuilt('hidden');
-    metrics.hidden2 = notBuilt('hidden2');
+    for (const suite of task.suites) metrics[suite] = notBuilt(suite);
   }
-  metrics.hiddenPassed = metrics.hidden.filter((r) => r.pass).length;
-  metrics.hiddenTotal = metrics.hidden.length;
-  metrics.hidden2Passed = metrics.hidden2.filter((r) => r.pass).length;
-  metrics.hidden2Total = metrics.hidden2.length;
+  for (const suite of task.suites) {
+    metrics[`${suite}Passed`] = metrics[suite].filter((r) => r.pass).length;
+    metrics[`${suite}Total`] = metrics[suite].length;
+  }
   Object.assign(metrics, runLevelJudgement(metrics.attempts, bothSuitesPerfect(metrics)));
   metrics.wallMs = Date.now() - started;
   // Keep the produced code, drop heavy build folders.
@@ -165,7 +164,7 @@ async function runOne({ stack, arm, runIndex, opts, localPsp, runDir, params }) 
 
 // Settings a resume must repeat. `slots` is the --slots list (sorted), or null for every slot of the stack;
 // `kitArms` is every kit arm with its slot that the selected stacks will run (for example kit-bare.cart).
-const COMPARED = ['model', 'baseUrl', 'temperature', 'maxTokens', 'budget', 'runtime', 'slots', 'kitArms', 'experimentHash'];
+const COMPARED = ['solver', 'solverVersion', 'task', 'maxCostUsd', 'timeoutMs', 'catalog', 'model', 'baseUrl', 'temperature', 'maxTokens', 'budget', 'runtime', 'slots', 'kitArms', 'experimentHash'];
 
 export async function runMatrix({ cmd, values, stacks, stamp }) {
   const selftest = cmd === 'selftest';
@@ -184,6 +183,14 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
   const selftestArms = () => [...DEFAULT_ARMS, ...(stacks.some(hasSlots) ? ['kit-bare.cart', 'kit-tests.discount'] : [])];
   const arms = values.arms ? values.arms.split(',').map((a) => a.trim()) : selftest ? selftestArms() : DEFAULT_ARMS;
   for (const a of arms) if (!isKnownArm(a)) throw new Error(`unknown arm ${a}`);
+  const solverName = values.solver || 'chat';
+  const task = loadTask(values.task || 'checkout');
+  const agentArms = arms.filter((a) => AGENT_ARMS.includes(a));
+  if (solverName === 'chat' ? agentArms.length : agentArms.length !== arms.length) {
+    throw new Error(`the arms ${AGENT_ARMS.join(' and ')} are for coding agents and the others for --solver chat: ${solverName} cannot run ${arms.filter((a) => AGENT_ARMS.includes(a) === (solverName === 'chat')).join(', ')}`);
+  }
+  if (solverName === 'chat' && task.name !== 'checkout') throw new Error('--solver chat runs only --task checkout');
+  if (solverName !== 'chat' && values.runtime !== 'native') throw new Error('coding agents need --runtime native: they use the same PostgreSQL as the judge');
   const slots = values.slots === undefined ? null : values.slots.split(',').map((s) => s.trim());
   if (slots || arms.some((a) => parseArm(a).kit)) {
     const problem = kitSelectionProblem(stacks.map((name) => loadStack(name)), arms, slots);
@@ -212,7 +219,13 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
     const stack = loadStack(name);
     return arms.flatMap((a) => expandArm(stack, a, slots)).filter((a) => parseArm(a).kit && armApplies(stack, a));
   }))].sort();
+  const localPsp = opts.runtime === 'native' ? await startPsp() : null;
+  const solver = createSolver(solverName, {
+    modelConfig: opts.modelConfig, pgAdminUrl: opts.pgAdminUrl, localPsp,
+    maxCostUsd: Number(values['max-cost-usd']), timeoutMs: Number(values['timeout-min']) * 60000, catalog: values.catalog,
+  });
   const params = {
+    ...(await solver.describe()), task: task.name,
     model, baseUrl: selftest ? 'fake' : opts.modelConfig.baseUrl, temperature: opts.modelConfig.temperature,
     maxTokens: opts.modelConfig.maxTokens, budget: opts.budget, runtime: opts.runtime,
     slots: slots && [...slots].sort(), kitArms, experimentHash: experimentHash(),
@@ -233,7 +246,6 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
   };
   if (!fs.existsSync(metaFile)) writeJson(metaFile, meta);
   console.log(`Results in ${outDir}`);
-  const localPsp = opts.runtime === 'native' ? await startPsp() : null;
   const infraErrors = [];
   const selftestProblems = [];
   try {
@@ -251,8 +263,8 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
           if (fake) fake.setScenario({ stack: name, arm });
           let finished = null;
           try {
-            const m = await runOne({ stack, arm, runIndex: r, opts, localPsp, runDir, params });
-            console.log(`  => hidden ${m.hiddenPassed}/${m.hiddenTotal}, ${m.calls} calls, ${m.promptTokens + m.completionTokens} tokens${m.tokensEstimated ? ' (estimated)' : ''}, ${m.stopReason}`);
+            const m = await runOne({ stack, arm, runIndex: r, opts, solver, task, localPsp, runDir, params });
+            console.log(`  => hidden ${task.suites.map((x) => `${m[`${x}Passed`]}/${m[`${x}Total`]}`).join(' ')}, ${m.calls} calls, ${m.promptTokens + m.completionTokens} tokens${m.tokensEstimated ? ' (estimated)' : ''}, ${m.stopReason}`);
             finished = m;
           } catch (e) {
             const kind = e instanceof InfraError ? e.kind : 'harness';

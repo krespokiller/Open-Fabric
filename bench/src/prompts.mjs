@@ -18,13 +18,17 @@ export const DEFAULT_ARMS = ['bare', 'docs', 'tests', 'of-spec', 'of-code'];
 // the public tests and their results. A kit arm id carries its slot: `kit-tests.discount`.
 export const KIT_ARMS = ['kit-bare', 'kit-tests'];
 
+// Agent arms: for coding agents that run commands. `workshop` builds the service from the starting project. `line` is the
+// same with a local catalog of verified pieces at hand (the `pieces` command). Both get the same task and environment.
+export const AGENT_ARMS = ['workshop', 'line'];
+
 export function parseArm(arm) {
   const [base, slot] = arm.split('.');
   return KIT_ARMS.includes(base) ? { base, slot: slot || null, kit: true } : { base: arm, slot: null, kit: false };
 }
 
 export function isKnownArm(arm) {
-  return ARMS.includes(arm) || parseArm(arm).kit;
+  return ARMS.includes(arm) || AGENT_ARMS.includes(arm) || parseArm(arm).kit;
 }
 
 // `kit-bare` becomes one arm per slot of the stack; other arms are returned as they are.
@@ -77,6 +81,7 @@ export function armApplies(stack, arm) {
   const { slot, kit } = parseArm(arm);
   if (kit) return Boolean(slot && stack.kit?.slots?.[slot]);
   if (arm === 'of-code') return Boolean(stack.codePiece);
+  if (arm === 'line') return fs.existsSync(path.join(ROOT, 'arms', 'catalog', stack.name));
   if (arm === 'docs') return fs.existsSync(path.join(ROOT, 'arms', 'docs', `${stack.name}.md`));
   return true;
 }
@@ -154,4 +159,22 @@ export function buildMessages({ stack, arm, workspace, feedback, attempt, budget
     { role: 'system', content: system },
     { role: 'user', content: user },
   ];
+}
+
+// The prompt of a coding agent. One paragraph separates the two arms: the one about the catalog.
+export function buildAgentPrompt({ stack, arm, task, feedback }) {
+  return [
+    `You are working in an existing ${stack.label} project, in the current directory. Implement the task below completely. Nobody can answer questions: decide by yourself, following the text.`,
+    arm === 'line'
+      ? 'This machine has a local catalog of verified pieces of code, reached with the command `pieces` (`pieces list`, `pieces show NAME`, `pieces add NAME`). Look there before writing. When a piece covers part of the task, install it instead of writing that part again, and then change or add only what the task asks for and the piece does not do.'
+      : '',
+    task.texts.join('\n\n'),
+    [
+      '# Environment',
+      'You can run commands. `DATABASE_URL` points to an empty PostgreSQL database that is yours to use, `PSP_URL` to a running mock of the payment provider, and `ADMIN_KEY` and `WEBHOOK_SECRET` are set.',
+      `The finished project is installed with \`${stack.native.install}\`${stack.native.build ? `, built with \`${stack.native.build}\`` : ''} and started with \`${stack.native.start}\` against another empty database and with other secrets. It is then judged only through its HTTP API.`,
+      `Do not change these files: ${(stack.readOnly || []).join(', ') || 'none'}. Work only inside the current directory. Finish when the whole task works.`,
+    ].join('\n\n'),
+    feedback ? `# Result of the previous attempt\n\nThe project already holds what was written before. Fix what this says:\n\n${feedback}` : '',
+  ].filter(Boolean).join('\n\n---\n\n');
 }

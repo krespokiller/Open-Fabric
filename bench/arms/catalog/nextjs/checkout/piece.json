@@ -1,0 +1,22 @@
+{
+  "version": "1.0.0",
+  "summary": "Checkout service: products, customers, cart, idempotent checkout, stock, payment webhook and ledger",
+  "files": [
+    "app/checkout/route.ts",
+    "app/customers/route.ts",
+    "app/ledger/summary/route.ts",
+    "app/orders/[id]/route.ts",
+    "app/products/[sku]/route.ts",
+    "app/products/route.ts",
+    "app/webhooks/payments/route.ts",
+    "instrumentation.ts",
+    "lib/of/cart.ts",
+    "lib/of/db.ts",
+    "lib/of/discount.ts",
+    "lib/of/handlers.ts",
+    "lib/of/http.ts",
+    "lib/of/ledger.ts",
+    "lib/of/signature.ts",
+    "lib/of/webhook.ts"
+  ]
+}

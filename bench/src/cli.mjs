@@ -7,10 +7,13 @@ import { listStacks } from './workspace.mjs';
 const HELP = `openfabric-bench
 
 Usage:
-  node src/cli.mjs validate-gold [--stacks a,b] [--runtime docker|native] [--pg-admin-url URL]
+  node src/cli.mjs validate-gold [--stacks a,b] [--task checkout|extended] [--runtime docker|native] [--pg-admin-url URL]
   node src/cli.mjs run --model NAME [--base-url URL] [--api-key KEY] [--stacks a,b] [--arms a,b] [--slots a,b]
                        [--runs N] [--budget N] [--temperature T] [--max-tokens N]
                        [--runtime docker|native] [--pg-admin-url URL] [--out DIR] [--label TEXT]
+  node src/cli.mjs run --solver claude-code|codex --model NAME --task extended --stacks nextjs --arms workshop,line
+                       --budget 1 --runtime native --pg-admin-url URL [--max-cost-usd N] [--timeout-min N]
+                       [--catalog sqlite|engram] [--out DIR]
   node src/cli.mjs report DIR
   node src/cli.mjs selftest [--stacks a,b] [--runtime docker|native] [--pg-admin-url URL]
 
@@ -21,6 +24,10 @@ Arms:   bare, docs, tests, of-spec, of-code (all by default; tests is the contro
         Not run by default. Each expands to one arm per slot (kit-tests.discount, ...); --slots a,b
         limits the slots. Slots are listed under "kit" in the stack's stack.json. A slot that no
         selected stack has is an error, and so is --slots without kit-bare or kit-tests.
+        workshop, line: for coding agents. line adds a local catalog of verified pieces, kept in a SQLite file or in
+        Engram (--catalog engram; the binary is found in PATH or in ENGRAM_BIN).
+Solver: who writes the code. chat (default) is any OpenAI-compatible server, local or hosted. claude-code and codex are
+        coding agents: they run on Linux only, in a sandbox that hides this repository, and accept only workshop and line.
 `;
 
 const { positionals, values } = parseArgs({
@@ -29,6 +36,11 @@ const { positionals, values } = parseArgs({
     stacks: { type: 'string' },
     arms: { type: 'string' },
     slots: { type: 'string' },
+    solver: { type: 'string', default: 'chat' },
+    task: { type: 'string', default: 'checkout' },
+    catalog: { type: 'string', default: 'sqlite' },
+    'max-cost-usd': { type: 'string', default: '3' },
+    'timeout-min': { type: 'string', default: '45' },
     runs: { type: 'string', default: '5' },
     budget: { type: 'string', default: '8' },
     model: { type: 'string' },
@@ -56,8 +68,10 @@ if (!cmd || values.help) {
 try {
 if (cmd === 'validate-gold') {
   const { validateGold } = await import('./gold.mjs');
+  const { loadTask } = await import('./tasks.mjs');
   const ok = await validateGold({
     stacks,
+    task: loadTask(values.task),
     runtime: values.runtime,
     pgAdminUrl: values['pg-admin-url'],
     outDir: values.out || path.join(ROOT, 'results', `gold-${stamp}`),

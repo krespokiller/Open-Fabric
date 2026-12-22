@@ -6,14 +6,15 @@ import { startApp } from './runner.mjs';
 import { judge } from './judge.mjs';
 import { startPsp } from './psp.mjs';
 import { writeJson } from './util.mjs';
+import { loadTask } from './tasks.mjs';
 
-export async function validateGold({ stacks, runtime, pgAdminUrl, outDir }) {
+export async function validateGold({ stacks, runtime, pgAdminUrl, outDir, task = loadTask('checkout') }) {
   const localPsp = runtime === 'native' ? await startPsp() : null;
   const summary = [];
   try {
     for (const name of stacks) {
       const stack = loadStack(name);
-      const ws = createWorkspace(stack, path.join(outDir, name, 'workspace'), { overlay: 'gold' });
+      const ws = createWorkspace(stack, path.join(outDir, name, 'workspace'), { overlay: task.overlay });
       process.stdout.write(`\n[${name}] building and starting the reference implementation (${runtime})...\n`);
       let app;
       try {
@@ -29,7 +30,7 @@ export async function validateGold({ stacks, runtime, pgAdminUrl, outDir }) {
         continue;
       }
       await app.psp.reset();
-      const results = await judge(app.baseUrl, app.psp, ['smoke', 'public', 'hidden', 'hidden2']);
+      const results = await judge(app.baseUrl, app.psp, ['smoke', 'public', ...task.suites]);
       const pspStats = await app.psp.stats();
       await app.stop();
       const failed = results.filter((r) => !r.pass);

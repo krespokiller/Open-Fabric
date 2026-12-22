@@ -6,15 +6,17 @@ import { tests as smoke } from '../suites/smoke.mjs';
 import { tests as pub } from '../suites/public.mjs';
 import { tests as hidden } from '../suites/hidden.mjs';
 import { tests as hidden2 } from '../suites/hidden2.mjs';
+import { tests as hidden3 } from '../suites/hidden3.mjs';
 import { ROOT, sha256File } from './util.mjs';
 import { SECRETS } from './runner.mjs';
 
 // hidden is the primary judge. hidden2 was written independently, from task/task.md only,
 // without seeing the piece or hidden.mjs; it is reported as a separate score.
-export const SUITES = { smoke, public: pub, hidden, hidden2 };
+// hidden3 judges task/extension.md only, and was written from the task text alone. It runs only for the extended task.
+export const SUITES = { smoke, public: pub, hidden, hidden2, hidden3 };
 
 export function suiteHashes() {
-  return Object.fromEntries(['lib', 'smoke', 'public', 'hidden', 'hidden2'].map((n) => [n, sha256File(path.join(ROOT, 'suites', `${n}.mjs`))]));
+  return Object.fromEntries(['lib', 'smoke', 'public', 'hidden', 'hidden2', 'hidden3'].map((n) => [n, sha256File(path.join(ROOT, 'suites', `${n}.mjs`))]));
 }
 
 // A text file is hashed with CRLF turned into LF, so one commit gives one hash on a checkout with LF and on one with
@@ -68,11 +70,11 @@ export async function judge(baseUrl, psp, suiteNames, { stopAtFirstFailure = fal
 // logs for the model were read. A missing app is a failed judgement that ran nothing.
 export const NOT_JUDGED = Object.freeze({ judgeCorrect: false, judgeTestsRun: 0, judgeFirstFail: null, judgeMs: 0 });
 
-export async function judgeAttempt(app) {
+export async function judgeAttempt(app, suites = ['hidden', 'hidden2']) {
   if (!app.ok) return { ...NOT_JUDGED };
   const started = Date.now();
   await app.psp.reset();
-  const results = await judge(app.baseUrl, app.psp, ['hidden', 'hidden2'], { stopAtFirstFailure: true });
+  const results = await judge(app.baseUrl, app.psp, suites, { stopAtFirstFailure: true });
   const failed = results.find((r) => !r.pass);
   return {
     judgeCorrect: !failed,

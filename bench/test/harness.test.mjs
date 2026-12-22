@@ -165,7 +165,7 @@ test('runs.csv keeps its original columns in place and adds slot, gauge_pass, co
   const { cols, rows } = csvRows(dir);
   const original = 'stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total'.split(',');
   assert.deepEqual(cols.slice(0, original.length), original);
-  assert.deepEqual(cols.slice(original.length), ['slot', 'gauge_pass', 'correct', 'first_correct', 'first_correct_attempt', 'judge_agrees']);
+  assert.deepEqual(cols.slice(original.length), ['slot', 'gauge_pass', 'correct', 'first_correct', 'first_correct_attempt', 'judge_agrees', 'solver', 'task', 'cost_usd', 'turns', 'hidden3_passed', 'hidden3_total']);
   const by = Object.fromEntries(rows.map((r) => [`${r.stack}/${r.arm}/${r.run}`, r]));
   assert.deepEqual([by['django/bare/1'].slot, by['django/bare/1'].gauge_pass, by['django/bare/1'].correct], ['', '1', '1']);
   assert.deepEqual([by['django/tests/2'].slot, by['django/tests/2'].gauge_pass, by['django/tests/2'].correct], ['', '0', '0']);

@@ -19,7 +19,9 @@ const armsInOrder = (present) => [
 ];
 const armRank = (a) => (ARM_ORDER.includes(a) ? String(ARM_ORDER.indexOf(a)).padStart(2, '0') : `99${slotKey(a)}`);
 // A run is correct only when it passes every test of both hidden suites. A run without the second suite is not correct.
-export const bothSuitesPerfect = (r) => r.hiddenTotal > 0 && r.hiddenPassed === r.hiddenTotal && r.hidden2Total > 0 && r.hidden2Passed === r.hidden2Total;
+// The extended task has a third suite, and then all three count.
+export const bothSuitesPerfect = (r) => r.hiddenTotal > 0 && r.hiddenPassed === r.hiddenTotal && r.hidden2Total > 0 && r.hidden2Passed === r.hidden2Total
+  && (r.hidden3Total === undefined || (r.hidden3Total > 0 && r.hidden3Passed === r.hidden3Total));
 // Every check the arm could see passed at the end of the run (the stop rule ends a run exactly then).
 const gaugePassed = (r) => r.stopReason === 'visible_checks_pass';
 // Results written before the per-attempt judgement have none of these fields; every use below leaves them empty then.
@@ -152,6 +154,29 @@ export function writeReport(dir) {
     lines.push('');
   }
 
+  // Coding agents: money and the third suite, which the tables above do not have.
+  const agentRuns = runs.filter((r) => r.params?.solver && r.params.solver !== 'chat');
+  if (agentRuns.length) {
+    lines.push('## Coding agents');
+    lines.push('');
+    lines.push('Input tokens include what was read from the cache, which costs much less, so compare money before tokens. A silent defect is a run whose app starts and answers the smoke checks but fails the judge.');
+    lines.push('');
+    lines.push('| Stack | Arm | Runs | Correct | Silent defects | Base rules passed | Extension rules passed | Dollars per run | Dollars per correct run | Output tokens | Turns | Agent minutes |');
+    lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+    for (const [key, rs] of group(agentRuns, (r) => `${r.stack} | ${r.arm}`)) {
+      const correct = rs.filter(bothSuitesPerfect).length;
+      const cost = rs.every((r) => Number.isFinite(r.costUsd)) ? rs.map((r) => r.costUsd) : [];
+      const share = (passed, total) => pm(rs.filter((r) => total(r)).map((r) => (100 * passed(r)) / total(r)), 1);
+      lines.push(`| ${key} | ${rs.length} | ${correct} | ${rs.filter((r) => gaugePassed(r) && !bothSuitesPerfect(r)).length} | ${share((r) => r.hiddenPassed + r.hidden2Passed, (r) => r.hiddenTotal + r.hidden2Total)}% | ${share((r) => r.hidden3Passed, (r) => r.hidden3Total)}% | ${pm(cost, 3)} | ${cost.length && correct ? fmt(cost.reduce((a, b) => a + b, 0) / correct, 3) : '—'} | ${pm(rs.map((r) => r.completionTokens))} | ${pm(rs.map((r) => r.turns), 1)} | ${pm(rs.map((r) => r.modelMs / 60000), 1)} |`);
+    }
+    const flagged = agentRuns.filter((r) => r.audit?.length);
+    lines.push('');
+    lines.push(flagged.length
+      ? `**Warning:** ${flagged.length} run(s) hold a command that may have looked for the judge (field \`audit\` of metrics.json): ${flagged.map((r) => `${r.stack} / ${r.arm} / ${r.run}`).join(', ')}. Read it before using them.`
+      : 'No run holds a command that names the judge or its repository.');
+    lines.push('');
+  }
+
   // Per-test pass rates.
   const rank = (k) => {
     const [s, a] = k.split(' / ');
@@ -159,14 +184,14 @@ export function writeReport(dir) {
   };
   const cells = [...group(runs, (r) => `${r.stack} / ${r.arm}`)].sort(([a], [b]) => rank(a).localeCompare(rank(b)));
   if (cells.length) {
-    const testIds = [...new Map(runs.flatMap((r) => [...r.hidden, ...(r.hidden2 || [])].map((h) => [h.id, h.name]))).entries()].sort();
+    const testIds = [...new Map(runs.flatMap((r) => [...r.hidden, ...(r.hidden2 || []), ...(r.hidden3 || [])].map((h) => [h.id, h.name]))).entries()].sort();
     lines.push('## Hidden tests: pass rate per cell');
     lines.push('');
     lines.push(`| Test | ${cells.map(([k]) => k).join(' | ')} |`);
     lines.push(`| --- | ${cells.map(() => '---').join(' | ')} |`);
     for (const [id, name] of testIds) {
       const row = cells.map(([, rs]) => {
-        const xs = rs.map((r) => [...r.hidden, ...(r.hidden2 || [])].find((h) => h.id === id)).filter(Boolean);
+        const xs = rs.map((r) => [...r.hidden, ...(r.hidden2 || []), ...(r.hidden3 || [])].find((h) => h.id === id)).filter(Boolean);
         return xs.length ? `${Math.round((100 * xs.filter((h) => h.pass).length) / xs.length)}%` : '—';
       });
       lines.push(`| ${id} ${name} | ${row.join(' | ')} |`);
@@ -205,10 +230,11 @@ export function writeReport(dir) {
   const file = path.join(dir, 'report.md');
   fs.writeFileSync(file, lines.join('\n'));
 
-  const csv = ['stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total,slot,gauge_pass,correct,first_correct,first_correct_attempt,judge_agrees'];
+  const csv = ['stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total,slot,gauge_pass,correct,first_correct,first_correct_attempt,judge_agrees,solver,task,cost_usd,turns,hidden3_passed,hidden3_total'];
   for (const r of runs) {
     csv.push([r.stack, r.arm, r.run, r.calls, r.promptTokens, r.completionTokens, r.promptTokens + r.completionTokens, r.tokensEstimated, r.hiddenPassed, r.hiddenTotal, r.stopReason, r.builtFinal, r.wallMs, r.modelMs, r.buildMs, r.hidden2Passed ?? '', r.hidden2Total ?? '', slotOf(r), gaugePassed(r) ? 1 : 0, bothSuitesPerfect(r) ? 1 : 0,
-      hasAttemptJudge(r) ? (r.firstAttemptCorrect ? 1 : 0) : '', r.firstCorrectAttempt ?? '', typeof r.lastAttemptAgreesWithFinal === 'boolean' ? (r.lastAttemptAgreesWithFinal ? 1 : 0) : ''].join(','));
+      hasAttemptJudge(r) ? (r.firstAttemptCorrect ? 1 : 0) : '', r.firstCorrectAttempt ?? '', typeof r.lastAttemptAgreesWithFinal === 'boolean' ? (r.lastAttemptAgreesWithFinal ? 1 : 0) : '',
+      r.params?.solver ?? '', r.params?.task ?? '', r.costUsd ?? '', r.turns ?? '', r.hidden3Passed ?? '', r.hidden3Total ?? ''].join(','));
   }
   fs.writeFileSync(path.join(dir, 'runs.csv'), csv.join('\n') + '\n');
 
