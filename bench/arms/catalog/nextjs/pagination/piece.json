@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "summary": "Keyset pagination with an opaque cursor over any SELECT",
+  "files": [
+    "lib/pagination/index.ts"
+  ]
+}

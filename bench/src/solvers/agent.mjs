@@ -7,8 +7,9 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { InfraError, ROOT, copyDir, sh, tail } from '../util.mjs';
-import { buildAgentPrompt } from '../prompts.mjs';
+import { buildAgentPrompt, usesCatalog, usesGauge } from '../prompts.mjs';
 import { installCatalog } from '../catalog/install.mjs';
+import { installGauge } from '../gauge/install.mjs';
 import { listFiles } from '../workspace.mjs';
 import { estimateTokens } from '../model.mjs';
 import { runSandboxed, sandboxProblem } from './sandbox.mjs';
@@ -76,14 +77,14 @@ export function agentSolver(cli, { modelConfig, maxCostUsd, timeoutMs, catalog, 
       return { solver: cli.name, solverVersion: v.stdout.trim(), maxCostUsd, timeoutMs, catalog };
     },
     async attempt({ stack, arm, task, workspace, feedback, attempt, readOnly }) {
-      const base = fs.mkdtempSync(path.join(os.tmpdir(), 'agent-'));
+      const base = fs.mkdtempSync('/var/tmp/agent-'); // not under /tmp, which the sandbox replaces
       const project = path.join(base, 'project');
       const tools = path.join(base, 'tools');
       try {
         copyDir(workspace, project);
         fs.mkdirSync(tools);
-        const usesCatalog = arm === 'line';
-        if (usesCatalog) await installCatalog(tools, stack, catalog);
+        if (usesCatalog(arm)) await installCatalog(tools, stack, catalog);
+        if (usesGauge(arm)) installGauge(tools, task);
         const prompt = buildAgentPrompt({ stack, arm, task, feedback });
         const run = await withDevDatabase(pgAdminUrl, (db) => runSandboxed(cli.command({ model: modelConfig.model, maxCostUsd }), {
           cwd: project,
@@ -92,11 +93,11 @@ export function agentSolver(cli, { modelConfig, maxCostUsd, timeoutMs, catalog, 
           env: {
             ...Object.fromEntries(cli.hostEnv.filter((k) => process.env[k]).map((k) => [k, process.env[k]])),
             ...Object.fromEntries(['HOME', 'LANG', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE'].filter((k) => process.env[k]).map((k) => [k, process.env[k]])),
-            PATH: usesCatalog ? `${tools}:${process.env.PATH}` : process.env.PATH,
+            PATH: usesCatalog(arm) || usesGauge(arm) ? `${tools}:${process.env.PATH}` : process.env.PATH,
             ...db, ...DEV_SECRETS, PSP_URL: `http://127.0.0.1:${localPsp.port}`, ...(stack.native?.env || {}),
           },
           // The repository holds the judge and the references. The other two hold transcripts of whoever runs the bench.
-          hide: [path.dirname(ROOT), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions'), `/tmp/claude-${process.getuid()}`],
+          hide: [path.dirname(ROOT), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions')],
         }));
         const events = parseEvents(run.stdout);
         const result = cli.readResult(events); // throws InfraError when the agent never got to work

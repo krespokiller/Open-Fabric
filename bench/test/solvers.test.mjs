@@ -2,14 +2,16 @@
 // The sandbox needs Linux and Engram needs its binary: those tests are skipped where they are missing.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
+import { execFile, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
-import os from 'node:os';
+import http from 'node:http';
 import path from 'node:path';
 import { ROOT, copyDir } from '../src/util.mjs';
 import { loadStack, listFiles } from '../src/workspace.mjs';
 import { TASK_NAMES, loadTask } from '../src/tasks.mjs';
 import { AGENT_ARMS, buildAgentPrompt } from '../src/prompts.mjs';
+import { installGauge } from '../src/gauge/install.mjs';
+import { startPsp } from '../src/psp.mjs';
 import { installCatalog, loadPieces } from '../src/catalog/install.mjs';
 import { collectChanges } from '../src/solvers/agent.mjs';
 import { claudeCode } from '../src/solvers/claude-code.mjs';
@@ -20,7 +22,7 @@ import { runSandboxed, sandboxProblem } from '../src/solvers/sandbox.mjs';
 const stack = loadStack('nextjs');
 const gold = path.join(stack.dir, 'gold');
 function tmp(t) {
-  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'solvers-test-'));
+  const dir = fs.mkdtempSync('/var/tmp/solvers-test-');
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   return dir;
 }
@@ -37,8 +39,8 @@ for (const kind of ['sqlite', 'engram']) {
     fs.mkdirSync(project);
     await installCatalog(tools, stack, kind);
     const pieces = (...args) => spawnSync(path.join(tools, 'pieces'), args, { cwd: project, encoding: 'utf8' });
-    assert.match(pieces('list').stdout, /^checkout {2}v/);
-    assert.match(pieces('search', 'webhook').stdout, /^checkout/);
+    assert.match(pieces('list').stdout, /^checkout {2}v/m);
+    assert.match(pieces('search', 'webhook').stdout, /^checkout/m);
     assert.match(pieces('search', 'no such thing').stdout, /No piece matches/);
     assert.match(pieces('show', 'checkout').stdout, /lib\/of\/handlers\.ts/);
     assert.equal(pieces('add', 'nothing').status, 1);
@@ -55,8 +57,8 @@ for (const kind of ['sqlite', 'engram']) {
   });
 }
 
-test('the piece on its own carries nothing of the extension', () => {
-  const text = loadPieces('nextjs').flatMap((p) => [p.summary, p.card, ...p.files.map((f) => f.content)]).join('\n');
+test('the checkout piece on its own carries nothing of the extension', () => {
+  const text = loadPieces('nextjs').filter((p) => p.name === 'checkout').flatMap((p) => [p.summary, p.card, ...p.files.map((f) => f.content)]).join('\n');
   assert.doesNotMatch(text, /refund|cancel|max_per_customer|LIMIT_EXCEEDED/i);
 });
 
@@ -70,7 +72,49 @@ test('the prompts of the arms differ only in one part, and the brief says nothin
     }
     assert.doesNotMatch(workshop.join('\n'), /pieces|catalog/);
   }
-  assert.doesNotMatch(loadTask('brief').texts.join('\n'), /concurren|simultaneous|twice|duplicate|replay|forge|race/i);
+  for (const name of ['brief', 'booking', 'giftcards', 'dispatch']) assert.doesNotMatch(loadTask(name).texts.join('\n'), /concurren|simultaneous|twice|duplicate|replay|forge|\brace/i, name);
+});
+
+test('every piece of the catalog lists exactly the files it has, and they live apart from the others', () => {
+  const pieces = loadPieces('nextjs').filter((p) => p.name !== 'checkout');
+  assert.ok(pieces.length >= 10);
+  for (const p of pieces) {
+    assert.deepEqual(p.files.map((f) => f.path).sort(), listFiles(path.join(ROOT, 'arms/catalog/nextjs', p.name, 'files')), p.name);
+    assert.match(p.version, /^\d+\.\d+\.\d+$/);
+  }
+  const lib = pieces.flatMap((p) => p.files.map((f) => f.path)).filter((f) => f.startsWith('lib/'));
+  assert.equal(new Set(lib).size, lib.length, 'two pieces share a file of lib/');
+});
+
+test('the gauge runs away from the repository, says what fails and exits with 1', async (t) => {
+  const dir = tmp(t);
+  installGauge(dir, loadTask('dispatch'));
+  const server = http.createServer((req, res) => { res.writeHead(404, { 'Content-Type': 'application/json' }); res.end('{}'); });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const run = (args) => new Promise((resolve) => execFile(path.join(dir, 'gauge'), args, { env: { PATH: process.env.PATH, ADMIN_KEY: 'k' } }, (e, stdout) => resolve({ code: e?.code ?? 0, stdout })));
+  const r = await run(['--url', url, '--only', 'C01']);
+  assert.equal(r.code, 1);
+  assert.match(r.stdout, /^FAIL C01 .+\n {5}\S/);
+  assert.match(r.stdout, /0\/1 passed/);
+  assert.equal((await run(['--url', 'http://127.0.0.1:1'])).code, 2);
+});
+
+test('the mock provider fails on demand, and a lost answer is a charge all the same', async (t) => {
+  const psp = await startPsp();
+  t.after(() => psp.close());
+  const charge = () => fetch(`${psp.client.baseUrl}/charges`, { method: 'POST', headers: { 'Idempotency-Key': 'a' }, body: JSON.stringify({ order_id: 'a', amount_minor: 5 }) });
+  await psp.client.mode('503');
+  assert.equal((await charge()).status, 503);
+  await psp.client.mode('drop');
+  await assert.rejects(charge());
+  assert.equal((await psp.client.chargesFor('a')).length, 0);
+  await psp.client.mode('lost');
+  await assert.rejects(charge());
+  assert.equal((await psp.client.chargesFor('a')).length, 1);
+  await psp.client.reset();
+  assert.equal((await charge()).status, 200);
 });
 
 test('changes are read back without build folders, and read-only files keep their content', (t) => {

@@ -2,12 +2,15 @@ import fs from 'node:fs';
 import { createHash, randomBytes } from 'node:crypto';
 import path from 'node:path';
 import { makeCtx, runSuite } from '../suites/lib.mjs';
-import { tests as smoke } from '../suites/smoke.mjs';
+import { health, tests as smoke } from '../suites/smoke.mjs';
 import { tests as pub } from '../suites/public.mjs';
 import { tests as hidden } from '../suites/hidden.mjs';
 import { tests as hidden2 } from '../suites/hidden2.mjs';
 import { tests as hidden3 } from '../suites/hidden3.mjs';
 import { functional, hazards } from '../suites/brief.mjs';
+import * as booking from '../suites/booking.mjs';
+import * as giftcards from '../suites/giftcards.mjs';
+import * as dispatch from '../suites/dispatch.mjs';
 import { ROOT, sha256File } from './util.mjs';
 import { SECRETS } from './runner.mjs';
 
@@ -15,10 +18,17 @@ import { SECRETS } from './runner.mjs';
 // without seeing the piece or hidden.mjs; it is reported as a separate score.
 // hidden3 judges task/extension.md only, and was written from the task text alone. It runs only for the extended task.
 // functional and hazards judge task/brief.md, and were written from the brief alone: what it says, and what it leaves out.
-export const SUITES = { smoke, public: pub, hidden, hidden2, hidden3, functional, hazards };
+// booking, giftcards and dispatch are the same for their own brief, each written by an author who saw neither the pieces nor
+// the gauge of arms/gauge/.
+export const SUITES = {
+  smoke, health, public: pub, hidden, hidden2, hidden3, functional, hazards,
+  'booking-functional': booking.functional, 'booking-hazards': booking.hazards,
+  'giftcards-functional': giftcards.functional, 'giftcards-hazards': giftcards.hazards,
+  'dispatch-functional': dispatch.functional, 'dispatch-hazards': dispatch.hazards,
+};
 
 export function suiteHashes() {
-  return Object.fromEntries(['lib', 'smoke', 'public', 'hidden', 'hidden2', 'hidden3', 'brief'].map((n) => [n, sha256File(path.join(ROOT, 'suites', `${n}.mjs`))]));
+  return Object.fromEntries(['lib', 'smoke', 'public', 'hidden', 'hidden2', 'hidden3', 'brief', 'booking', 'giftcards', 'dispatch'].map((n) => [n, sha256File(path.join(ROOT, 'suites', `${n}.mjs`))]));
 }
 
 // A text file is hashed with CRLF turned into LF, so one commit gives one hash on a checkout with LF and on one with

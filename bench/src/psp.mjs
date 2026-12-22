@@ -2,6 +2,8 @@
 // Like real providers, a repeated Idempotency-Key returns the original charge.
 // The harness reads its state through /_charges, /_stats and /_reset, so the same code runs
 // in-process (native runtime) or as a container next to the app (docker runtime).
+// POST /_mode makes it fail as providers do: '503' answers an error, 'drop' closes the connection, 'lost' charges and then
+// closes the connection, so the answer never arrives. 'up' is normal, and /_reset goes back to it.
 import http from 'node:http';
 import { randomUUID } from 'node:crypto';
 
@@ -10,6 +12,7 @@ export function createPspServer() {
   const charges = [];
   const requestsByOrder = new Map();
   let requests = 0;
+  let mode = 'up';
 
   const server = http.createServer((req, res) => {
     let body = '';
@@ -21,14 +24,21 @@ export function createPspServer() {
       };
       const url = new URL(req.url, 'http://psp');
       const route = url.pathname.replace(/\/+$/, '');
+      if (req.method === 'POST' && route === '/_mode') {
+        mode = JSON.parse(body).mode;
+        return send(200, { mode });
+      }
       if (req.method === 'POST' && route === '/charges') {
         requests++;
+        if (mode === 'drop') return req.socket.destroy();
+        if (mode === '503') return send(503, { error: 'UNAVAILABLE' });
+        const answer = (obj) => (mode === 'lost' ? req.socket.destroy() : send(200, obj));
         let parsed;
         try { parsed = JSON.parse(body); } catch { return send(400, { error: 'INVALID_JSON' }); }
         const orderKey = String(parsed?.order_id);
         requestsByOrder.set(orderKey, (requestsByOrder.get(orderKey) || 0) + 1);
         const key = req.headers['idempotency-key'];
-        if (key && byKey.has(key)) return send(200, byKey.get(key).response);
+        if (key && byKey.has(key)) return answer(byKey.get(key).response);
         const charge = {
           charge_id: `ch_${randomUUID()}`,
           order_id: parsed?.order_id,
@@ -38,7 +48,7 @@ export function createPspServer() {
         charges.push(charge);
         const response = { charge_id: charge.charge_id, status: 'pending' };
         if (key) byKey.set(key, { charge, response });
-        return send(200, response);
+        return answer(response);
       }
       if (req.method === 'GET' && route === '/_charges') {
         const orderId = url.searchParams.get('order_id');
@@ -53,6 +63,7 @@ export function createPspServer() {
         charges.length = 0;
         requestsByOrder.clear();
         requests = 0;
+        mode = 'up';
         return send(200, { ok: true });
       }
       if (req.method === 'GET' && route === '/health') return send(200, { ok: true });
@@ -70,6 +81,7 @@ export function pspClient(baseUrl) {
     chargesFor: async (orderId) => (await get(`/_charges?order_id=${encodeURIComponent(String(orderId))}`)).charges,
     requestsFor: async (orderId) => (await get(`/_charges?order_id=${encodeURIComponent(String(orderId))}`)).requests,
     stats: async () => get('/_stats'),
+    mode: async (mode) => { await fetch(baseUrl + '/_mode', { method: 'POST', body: JSON.stringify({ mode }), signal: AbortSignal.timeout(10000) }); },
     reset: async () => { await fetch(baseUrl + '/_reset', { method: 'POST', signal: AbortSignal.timeout(10000) }); },
   };
 }

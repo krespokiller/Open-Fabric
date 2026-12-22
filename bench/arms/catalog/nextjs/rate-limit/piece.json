@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "summary": "Limit of requests per key in a sliding window, counted in PostgreSQL and shared by all processes",
+  "files": [
+    "lib/rate-limit/index.ts"
+  ]
+}

@@ -1,13 +1,14 @@
 // Runs a coding agent where it cannot see the judge. The agent can run any command, and the hidden suites live in this
 // repository, so the repository (and every other folder in `hide`) is covered by an empty file system. The agent also gets
-// its own process space: when it ends, every server it left running ends with it.
+// its own process space: when it ends, every server it left running ends with it. And it gets an empty /tmp of its own,
+// because what an agent leaves there would be seen by the agent of the next run.
 //
 // Linux only (util-linux `unshare`). There is no fallback on purpose: a run without the sandbox would not be evidence.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { InfraError } from '../util.mjs';
 
-const COVER = 'n="$1"; shift; while [ "$n" -gt 0 ]; do mount -t tmpfs -o size=1m none "$1" || exit 97; shift; n=$((n-1)); done; cd "$1" || exit 97; shift; exec "$@"';
+const COVER = 'mount -t tmpfs -o size=2g,mode=1777 none /tmp || exit 97; n="$1"; shift; while [ "$n" -gt 0 ]; do mount -t tmpfs -o size=1m none "$1" || exit 97; shift; n=$((n-1)); done; cd "$1" || exit 97; shift; exec "$@"';
 // Root covers folders directly. Anyone else needs a user namespace first.
 const isolation = () => ['-m', '-p', '-f', '--mount-proc', '--kill-child', ...(process.getuid?.() === 0 ? [] : ['-r'])];
 

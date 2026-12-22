@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "summary": "Streams a query or any iterable as a CSV download, safe to open in a spreadsheet",
+  "files": [
+    "lib/csv-export/index.ts"
+  ]
+}

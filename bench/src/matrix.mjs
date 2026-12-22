@@ -9,7 +9,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { InfraError, ROOT, readJson, sh, tail, writeJson } from './util.mjs';
 import { loadStack, createWorkspace, listFiles } from './workspace.mjs';
-import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm } from './prompts.mjs';
+import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm, usesGauge } from './prompts.mjs';
 import { createSolver } from './solvers/index.mjs';
 import { loadTask } from './tasks.mjs';
 import { startApp } from './runner.mjs';
@@ -70,7 +70,7 @@ async function runOne({ stack, arm, runIndex, opts, solver, task, localPsp, runD
   // In a kit run the installed code stays hidden, so build and runtime output reaches the model without quotes of it.
   const forModel = (text) => (slotFile ? kitFeedbackText(text, slotFile) : text);
   const transcript = path.join(runDir, 'transcript.jsonl');
-  const visibleSuites = armSeesPublicTests(arm) ? ['smoke', 'public'] : ['smoke'];
+  const visibleSuites = armSeesPublicTests(arm) ? ['smoke', 'public'] : task.visible;
   const readOnly = readOnlyFor(stack, arm);
   const appOpts = { runtime: opts.runtime, workDir: path.join(runDir, 'app'), pgAdminUrl: opts.pgAdminUrl, localPsp };
   const metrics = {
@@ -190,6 +190,7 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
     throw new Error(`the arms ${AGENT_ARMS.join(' and ')} are for coding agents and the others for --solver chat: ${solverName} cannot run ${arms.filter((a) => AGENT_ARMS.includes(a) === (solverName === 'chat')).join(', ')}`);
   }
   if (solverName === 'chat' && task.name !== 'checkout') throw new Error('--solver chat runs only --task checkout');
+  if (arms.some(usesGauge) && !task.gauge) throw new Error(`the task ${task.name} has no gauge`);
   if (solverName !== 'chat' && values.runtime !== 'native') throw new Error('coding agents need --runtime native: they use the same PostgreSQL as the judge');
   const slots = values.slots === undefined ? null : values.slots.split(',').map((s) => s.trim());
   if (slots || arms.some((a) => parseArm(a).kit)) {

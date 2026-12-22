@@ -1,6 +1,7 @@
 // Smoke checks. Every arm sees these results after each attempt.
 import { ok, eq } from './lib.mjs';
 
+// `health` is for the services that have no checkout.
 export const tests = [
   {
     id: 'S1',
@@ -36,3 +37,5 @@ export const tests = [
     },
   },
 ];
+
+export const health = tests.slice(0, 1);

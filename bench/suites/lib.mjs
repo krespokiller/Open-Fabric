@@ -167,12 +167,13 @@ export async function runSuite(name, tests, makeTestCtx, { perTestTimeoutMs = 60
     let timer;
     let pass = false;
     let error = null;
+    const limit = t.timeoutMs ?? perTestTimeoutMs; // a test that waits for slow but sound designs says so
     try {
       const ctx = makeTestCtx(t.id, controller.signal);
       await Promise.race([
         t.fn(ctx),
         new Promise((_, rej) => {
-          timer = setTimeout(() => rej(new AssertionError(`timed out after ${perTestTimeoutMs} ms`)), perTestTimeoutMs);
+          timer = setTimeout(() => rej(new AssertionError(`timed out after ${limit} ms`)), limit);
         }),
       ]);
       pass = true;

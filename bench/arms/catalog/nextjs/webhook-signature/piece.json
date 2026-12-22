@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "summary": "Receives signed webhooks: HMAC-SHA256 of timestamp and raw body, time window, each event processed once",
+  "files": [
+    "lib/webhook-signature/index.ts"
+  ]
+}

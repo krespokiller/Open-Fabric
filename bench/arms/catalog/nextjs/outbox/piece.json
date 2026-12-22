@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "summary": "Calls to external HTTP services recorded in your transaction and delivered with retries and backoff",
+  "files": [
+    "lib/outbox/index.ts"
+  ]
+}

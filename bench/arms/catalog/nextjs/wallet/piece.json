@@ -1,0 +1,33 @@
+{
+  "version": "1.0.1",
+  "summary": "Stored balance accounts: customers, top-ups confirmed by the payment webhook, spends, reversals, transfers, history, double-entry ledger and admin report",
+  "files": [
+    "app/wallet/accounts/[id]/history/route.ts",
+    "app/wallet/accounts/[id]/route.ts",
+    "app/wallet/accounts/[id]/spends/route.ts",
+    "app/wallet/accounts/[id]/topups/route.ts",
+    "app/wallet/accounts/route.ts",
+    "app/wallet/admin/report/route.ts",
+    "app/wallet/customers/route.ts",
+    "app/wallet/spends/[id]/reversal/route.ts",
+    "app/wallet/topups/[id]/route.ts",
+    "app/wallet/transfers/route.ts",
+    "app/wallet/webhooks/payments/route.ts",
+    "lib/wallet/access.ts",
+    "lib/wallet/accounts.ts",
+    "lib/wallet/db.ts",
+    "lib/wallet/fees.ts",
+    "lib/wallet/http.ts",
+    "lib/wallet/idempotency.ts",
+    "lib/wallet/ledger.ts",
+    "lib/wallet/limits.ts",
+    "lib/wallet/provider.ts",
+    "lib/wallet/report.ts",
+    "lib/wallet/reversal.ts",
+    "lib/wallet/signature.ts",
+    "lib/wallet/spending.ts",
+    "lib/wallet/topups.ts",
+    "lib/wallet/validate.ts",
+    "lib/wallet/webhook.ts"
+  ]
+}

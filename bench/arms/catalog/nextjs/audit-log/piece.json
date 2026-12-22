@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "summary": "Append-only record of who changed what, with the values before and after",
+  "files": [
+    "lib/audit-log/index.ts"
+  ]
+}

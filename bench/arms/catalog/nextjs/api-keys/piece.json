@@ -1,0 +1,7 @@
+{
+  "version": "1.0.0",
+  "summary": "Bearer authentication: one admin key from the environment and one revocable key per person, stored hashed",
+  "files": [
+    "lib/api-keys/index.ts"
+  ]
+}

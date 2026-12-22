@@ -24,7 +24,9 @@ const amountsIn = (text) => [...text.matchAll(AMOUNT)].map((m) => m[0].replace(/
 //    a webhook timestamp contains (`Date.now() / 1000`), and a hidden test uses it as a number of seconds of clock skew.
 const EXTRA_ALLOWED = ['1000'];
 export function allowedAmounts(taskText) {
-  return new Set([...amountsIn(taskText), ...EXTRA_ALLOWED]);
+  // A brief writes some amounts in euros (500.00) and the services use cents.
+  const cents = [...taskText.matchAll(/(?<![\w.])(\d[\d,]*)\.(\d\d)(?!\w)/g)].map((m) => String(Number(m[1].replaceAll(',', '') + m[2])));
+  return new Set([...amountsIn(taskText), ...cents, ...EXTRA_ALLOWED]);
 }
 
 // The amounts asserted by a suite, minus the allow-list.
@@ -62,15 +64,23 @@ test('the leak check finds an asserted amount in an arm file and reports its loc
   assert.deepEqual(found, ['arms/a.md:2']);
 });
 
-test('no file under arms/ carries an amount that a hidden suite asserts', () => {
-  const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-  const allowed = allowedAmounts(['task', 'extension', 'brief'].map((f) => read(`task/${f}.md`)).join('\n'));
-  const amounts = assertedAmounts(['hidden', 'hidden2', 'hidden3', 'brief'].map((f) => read(`suites/${f}.mjs`)), allowed);
-  assert.ok(amounts.size > 10, 'the check found the amounts of the hidden suites (a count, not the values)');
-  const armsDir = path.join(ROOT, 'arms');
-  const files = walk(armsDir).map((f) => [`arms/${path.relative(armsDir, f).split(path.sep).join('/')}`, fs.readFileSync(f, 'utf8')]);
-  assert.ok(files.length > 10, 'the check read the arm files');
-  const found = leaks(files, amounts);
-  // The message holds locations only. Open the arm file at each location and change the example.
-  assert.equal(found.length, 0, `arm files that carry a hidden-suite amount (change the example at each location): ${found.join(', ')}`);
-});
+// What each judge must not find under arms/. The catalog goes with every task, so its pieces are checked against every judge.
+// A gauge goes only with its own brief, so it is checked against the judge of that brief: another author wrote it, and
+// amounts of other services in it are chance.
+const JUDGES = { checkout: { texts: ['task', 'extension', 'brief'], suites: ['hidden', 'hidden2', 'hidden3', 'brief'] }, ...Object.fromEntries(['booking', 'giftcards', 'dispatch'].map((n) => [n, { texts: [n], suites: [n] }])) };
+
+for (const [name, { texts, suites }] of Object.entries(JUDGES)) {
+  test(`no file under arms/ carries an amount that the judge of ${name} asserts`, () => {
+    const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
+    const allowed = allowedAmounts(texts.map((f) => read(`task/${f}.md`)).join('\n'));
+    const amounts = assertedAmounts(suites.map((f) => read(`suites/${f}.mjs`)), allowed);
+    assert.ok(amounts.size > (name === 'checkout' ? 10 : 0), 'the check found the amounts of the hidden suites (a count, not the values)');
+    const armsDir = path.join(ROOT, 'arms');
+    const files = walk(armsDir).map((f) => [`arms/${path.relative(armsDir, f).split(path.sep).join('/')}`, fs.readFileSync(f, 'utf8')])
+      .filter(([f]) => !f.startsWith('arms/gauge/') || f === `arms/gauge/${name}.mjs`);
+    assert.ok(files.length > 10, 'the check read the arm files');
+    const found = leaks(files, amounts);
+    // The message holds locations only. Open the arm file at each location and change the example.
+    assert.equal(found.length, 0, `arm files that carry a hidden-suite amount (change the example at each location): ${found.join(', ')}`);
+  });
+}

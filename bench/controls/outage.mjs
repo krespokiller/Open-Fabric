@@ -4,7 +4,7 @@
 // never asks for the charge again. Every design is accepted (refuse, wait, keep the order, close it) if at the end:
 //   - an order that the customer was told is accepted has exactly one charge, and its units were taken once
 //   - a purchase that was never accepted took no units
-// rejudge.mjs gives ctx.psp.mode(): 'up', '503' (answers an error), 'drop' (closes the connection), 'lost' (charges and
+// The mock provider (src/psp.mjs) has ctx.psp.mode(): 'up', '503' (answers an error), 'drop' (closes the connection), 'lost' (charges and
 // then closes the connection, so the answer never arrives).
 import { eq, ok } from '../suites/lib.mjs';
 
@@ -18,10 +18,10 @@ const outage = (mode) => async (ctx) => {
   const items = [{ sku, qty: QTY }];
   let last;
   try {
-    ctx.psp.mode(mode);
+    await ctx.psp.mode(mode);
     last = await ctx.checkout(customer, items, { idemKey });
   } finally {
-    ctx.psp.mode('up');
+    await ctx.psp.mode('up');
   }
   for (let i = 0; i < 3; i++) {
     last = await ctx.checkout(customer, items, { idemKey });

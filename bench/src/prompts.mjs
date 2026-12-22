@@ -21,9 +21,17 @@ export const KIT_ARMS = ['kit-bare', 'kit-tests'];
 // Agent arms: for coding agents that run commands. All get the same task and environment. `workshop` builds the service
 // from the starting project. `line` also has a local catalog of verified pieces (the `pieces` command). `checklist` has
 // what the piece knows and not its code: the list of risks it covers. It is the cheap rival of the catalog.
-export const AGENT_ARMS = ['workshop', 'checklist', 'line'];
+// The arms that end in -gauge also have the `gauge` command: checks of this service written by somebody else, which the
+// agent can run as often as it wants. The gauge is never the judge: another author wrote that one.
+export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge'];
+export const usesCatalog = (arm) => arm.startsWith('line');
+export const usesGauge = (arm) => arm.endsWith('-gauge');
+const CATALOG_TEXT = 'This machine has a local catalog of verified pieces of code, reached with the command `pieces` (`pieces list`, `pieces show NAME`, `pieces add NAME`). Look there before writing. When a piece covers part of the task, install it instead of writing that part again, and then change or add only what the task asks for and the piece does not do.';
+const GAUGE_TEXT = 'This machine has an independent gauge for this service, reached with the command `gauge`. It sends real requests to your running service (by default at http://127.0.0.1:8080; `gauge --url URL` for another address) and says what fails. Run it when the service works, fix what it finds and run it again until everything passes. It does not cover everything the task asks for.';
 const EXTRA = {
-  line: 'This machine has a local catalog of verified pieces of code, reached with the command `pieces` (`pieces list`, `pieces show NAME`, `pieces add NAME`). Look there before writing. When a piece covers part of the task, install it instead of writing that part again, and then change or add only what the task asks for and the piece does not do.',
+  line: CATALOG_TEXT,
+  'workshop-gauge': GAUGE_TEXT,
+  'line-gauge': `${CATALOG_TEXT}\n\n${GAUGE_TEXT}`,
   checklist: () => `Services like this one fail in production in known ways. Whatever the task says or leaves out, the result must hold against these risks:\n\n${read('arms/checklist.md').trim()}`,
 };
 
@@ -86,7 +94,7 @@ export function armApplies(stack, arm) {
   const { slot, kit } = parseArm(arm);
   if (kit) return Boolean(slot && stack.kit?.slots?.[slot]);
   if (arm === 'of-code') return Boolean(stack.codePiece);
-  if (arm === 'line') return fs.existsSync(path.join(ROOT, 'arms', 'catalog', stack.name));
+  if (usesCatalog(arm)) return fs.existsSync(path.join(ROOT, 'arms', 'catalog', stack.name));
   if (arm === 'docs') return fs.existsSync(path.join(ROOT, 'arms', 'docs', `${stack.name}.md`));
   return true;
 }
@@ -174,7 +182,9 @@ export function buildAgentPrompt({ stack, arm, task, feedback }) {
     task.texts.join('\n\n'),
     [
       '# Environment',
-      'You can run commands. `DATABASE_URL` points to an empty PostgreSQL database that is yours to use, `PSP_URL` to a running mock of the payment provider, and `ADMIN_KEY` and `WEBHOOK_SECRET` are set.',
+      task.psp
+        ? 'You can run commands. `DATABASE_URL` points to an empty PostgreSQL database that is yours to use, `PSP_URL` to a running mock of the payment provider, and `ADMIN_KEY` and `WEBHOOK_SECRET` are set.'
+        : 'You can run commands. `DATABASE_URL` points to an empty PostgreSQL database that is yours to use, and `ADMIN_KEY` is set.',
       `The finished project is installed with \`${stack.native.install}\`${stack.native.build ? `, built with \`${stack.native.build}\`` : ''} and started with \`${stack.native.start}\` against another empty database and with other secrets. It is then judged only through its HTTP API.`,
       `Do not change these files: ${(stack.readOnly || []).join(', ') || 'none'}. Work only inside the current directory. Finish when the whole task works.`,
     ].join('\n\n'),

@@ -1,5 +1,6 @@
 // Builds the local catalog of a stack from arms/catalog/<stack>/*/piece.json and puts the `pieces` command next to it.
-// The code of a piece is not stored twice: piece.json says which files of the verified reference belong to it.
+// The code of a piece is in its folder `files/`. The piece `checkout` has none: its code is the verified reference, and
+// piece.json says which files of it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -15,11 +16,12 @@ export function loadPieces(stackName) {
   if (!fs.existsSync(dir)) return [];
   return fs.readdirSync(dir).sort().map((name) => {
     const meta = readJson(path.join(dir, name, 'piece.json'));
-    const gold = path.join(ROOT, 'stacks', stackName, 'gold');
+    const own = path.join(dir, name, 'files');
+    const source = fs.existsSync(own) ? own : path.join(ROOT, 'stacks', stackName, 'gold');
     return {
       name, stack: stackName, version: meta.version, summary: meta.summary,
       card: fs.readFileSync(path.join(dir, name, 'CARD.md'), 'utf8'),
-      files: meta.files.map((f) => ({ path: f, content: fs.readFileSync(path.join(gold, f), 'utf8') })),
+      files: meta.files.map((f) => ({ path: f, content: fs.readFileSync(path.join(source, f), 'utf8') })),
     };
   });
 }

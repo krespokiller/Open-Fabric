@@ -30,16 +30,16 @@ export async function validateGold({ stacks, runtime, pgAdminUrl, outDir, task =
         continue;
       }
       await app.psp.reset();
-      const results = await judge(app.baseUrl, app.psp, [...(task.name === 'brief' ? ['smoke'] : ['smoke', 'public']), ...Object.values(task.suites)]);
+      const results = await judge(app.baseUrl, app.psp, [...task.visible, ...(['checkout', 'extended'].includes(task.name) ? ['public'] : []), ...Object.values(task.suites)]);
       const pspStats = await app.psp.stats();
       await app.stop();
       const failed = results.filter((r) => !r.pass);
       for (const r of results) console.log(`  ${r.pass ? 'PASS' : 'FAIL'} ${r.id.padEnd(4)} ${r.name}${r.pass ? '' : `\n         ${r.error}`}`);
-      if (pspStats.requests === 0) {
+      if (task.psp && pspStats.requests === 0) {
         console.log(`  !! The app never reached the payment provider mock. Check that the app container can reach the "psp" service.`);
       }
       console.log(`[${name}] ${results.length - failed.length}/${results.length} passed, build ${(app.buildMs / 1000).toFixed(0)} s, ${pspStats.requests} charge requests`);
-      summary.push({ stack: name, ok: failed.length === 0 && pspStats.requests > 0, passed: results.length - failed.length, total: results.length, failed: failed.map((f) => f.id) });
+      summary.push({ stack: name, ok: failed.length === 0 && (!task.psp || pspStats.requests > 0), passed: results.length - failed.length, total: results.length, failed: failed.map((f) => f.id) });
       writeJson(path.join(outDir, name, 'results.json'), results);
     }
   } finally {

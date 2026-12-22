@@ -1,0 +1,30 @@
+{
+  "version": "1.0.1",
+  "summary": "Booking service: resources, customers, availability, bookings with a deposit and no double booking, cancellation, payment webhook, refunds owed and admin report",
+  "files": [
+    "app/admin/refunds/[id]/settle/route.ts",
+    "app/admin/refunds/route.ts",
+    "app/admin/report/route.ts",
+    "app/bookings/[id]/cancel/route.ts",
+    "app/bookings/[id]/route.ts",
+    "app/bookings/route.ts",
+    "app/customers/route.ts",
+    "app/resources/[id]/availability/route.ts",
+    "app/resources/route.ts",
+    "app/webhooks/payments/route.ts",
+    "lib/booking/admin.ts",
+    "lib/booking/bookings.ts",
+    "lib/booking/cancellation.ts",
+    "lib/booking/catalog.ts",
+    "lib/booking/db.ts",
+    "lib/booking/http.ts",
+    "lib/booking/opening.ts",
+    "lib/booking/payments.ts",
+    "lib/booking/pricing.ts",
+    "lib/booking/provider.ts",
+    "lib/booking/signature.ts",
+    "lib/booking/slots.ts",
+    "lib/booking/validate.ts",
+    "lib/booking/webhook.ts"
+  ]
+}

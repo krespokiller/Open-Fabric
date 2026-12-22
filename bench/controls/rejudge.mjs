@@ -15,45 +15,19 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { randomBytes } from 'node:crypto';
-import http from 'node:http';
 import { startPsp } from '../src/psp.mjs';
 import { startApp } from '../src/runner.mjs';
 import { createWorkspace, loadStack } from '../src/workspace.mjs';
 import { SECRETS } from '../src/runner.mjs';
 import { makeCtx, runSuite } from '../suites/lib.mjs';
 
-// The mock provider behind a switch: ctx.psp.mode() makes it fail (see outage.mjs). It starts in 'up', where it changes nothing.
-async function startSwitchablePsp() {
-  const inner = await startPsp();
-  let mode = 'up';
-  const server = http.createServer(async (req, res) => {
-    const chunks = [];
-    for await (const c of req) chunks.push(c);
-    const now = mode;
-    if (now === 'drop') return req.socket.destroy();
-    if (now === '503') { res.writeHead(503, { 'Content-Type': 'application/json' }); return res.end('{"error":"UNAVAILABLE"}'); }
-    const headers = { ...req.headers };
-    for (const h of ['host', 'connection', 'content-length', 'transfer-encoding']) delete headers[h];
-    const r = await fetch(`http://127.0.0.1:${inner.port}${req.url}`, { method: req.method, headers, body: chunks.length ? Buffer.concat(chunks) : undefined });
-    const text = await r.text();
-    if (now === 'lost') return req.socket.destroy();
-    res.writeHead(r.status, { 'Content-Type': 'application/json' });
-    res.end(text);
-  });
-  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
-  return {
-    port: server.address().port,
-    client: { ...inner.client, mode: (m) => { mode = m; } },
-    close: async () => { server.closeAllConnections(); await new Promise((r) => server.close(r)); await inner.close(); },
-  };
-}
-
 const { values } = parseArgs({ options: {
   suite: { type: 'string' }, out: { type: 'string' }, stack: { type: 'string', default: 'nextjs' }, 'pg-admin-url': { type: 'string' },
   only: { type: 'string', multiple: true, default: [] }, repeat: { type: 'string', default: '1' }, logs: { type: 'string' },
   overlay: { type: 'string', multiple: true, default: [] }, runs: { type: 'string', multiple: true, default: [] },
 } });
-const suite = (await import(pathToFileURL(path.resolve(values.suite)))).tests;
+const file = await import(pathToFileURL(path.resolve(values.suite)));
+const suite = file.tests ?? [...file.functional, ...file.hazards];
 const chosen = values.only.length ? suite.filter((t) => values.only.includes(t.id)) : suite;
 const tests = Array.from({ length: Number(values.repeat) }, (_, i) => chosen.map((t) => ({ ...t, id: i ? `${t.id}r${i + 1}` : t.id }))).flat();
 const stack = loadStack(values.stack);
@@ -64,7 +38,7 @@ const targets = [
     .filter((n) => fs.existsSync(path.join(dir, n, 'metrics.json')))
     .map((n) => ({ name: `${path.basename(path.dirname(path.resolve(dir)))}/${n}`, make: (to) => { fs.cpSync(path.join(dir, n, 'workspace'), to, { recursive: true }); fs.rmSync(path.join(to, '.bench-install'), { force: true }); return to; } }))),
 ];
-const psp = await startSwitchablePsp();
+const psp = await startPsp();
 const rows = [];
 const errors = [];
 try {
