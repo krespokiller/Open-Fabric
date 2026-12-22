@@ -20,7 +20,7 @@ There is no product code. Do not write any until a gate in the decision map is m
 
 ## bench/ in one paragraph
 
-Every arm gets the same task (`bench/task/task.md`, a checkout service) in one of four stacks (`bench/stacks/{nextjs,django,spring,laravel}`). The full-task arms (`bare`, `docs`, `tests`, `of-spec`, `of-code`) build the service from the skeleton. The kit arms (`kit-bare`, `kit-tests`) install the reference service and let the model write one slot (one business rule) per run; they exist for Next.js and Django. A run is a loop of model calls with build and test feedback. At the end, the hidden suite `bench/suites/hidden.mjs` (23 black-box HTTP tests) and `bench/suites/hidden2.mjs` (26 tests, written independently from `task.md` only) judge it. Since 2026-11-18 both hidden suites also judge every attempt that builds and starts, and the model never sees that result. Since 2026-12-22 the model can also be a coding agent (Claude Code, Codex): the arms `workshop`, `checklist` and `line`, and the tasks `extended` and `brief`. See [`docs/architecture.md`](docs/architecture.md).
+Every arm gets the same task (`bench/task/task.md`, a checkout service) in one of four stacks (`bench/stacks/{nextjs,django,spring,laravel}`). The full-task arms (`bare`, `docs`, `tests`, `of-spec`, `of-code`) build the service from the skeleton. The kit arms (`kit-bare`, `kit-tests`) install the reference service and let the model write one slot (one business rule) per run; they exist for Next.js and Django. A run is a loop of model calls with build and test feedback. At the end, the hidden suite `bench/suites/hidden.mjs` (23 black-box HTTP tests) and `bench/suites/hidden2.mjs` (26 tests, written independently from `task.md` only) judge it. Since 2026-11-18 both hidden suites also judge every attempt that builds and starts, and the model never sees that result. Since 2026-12-22 the model can also be a coding agent (Claude Code, Codex): the arms `workshop`, `checklist`, `line`, `workshop-gauge` and `line-gauge`, and the tasks `extended`, `brief`, `booking`, `giftcards` and `dispatch`. See [`docs/architecture.md`](docs/architecture.md).
 
 ## Commands
 
@@ -28,7 +28,7 @@ Every arm gets the same task (`bench/task/task.md`, a checkout service) in one o
 # from bench/
 node src/cli.mjs validate-gold --stacks nextjs,django   # references must pass 61/61 per stack (Docker)
 node src/cli.mjs selftest --stacks nextjs,django        # whole loop with a fake model, no tokens
-node --test "test/*.test.mjs"                           # unit tests of the harness and the controls (196 on 2026-12-22; check `fail 0`, not the number), no Docker, no model
+node --test "test/*.test.mjs"                           # unit tests of the harness and the controls (202 on 2026-12-22; check `fail 0`, not the number), no Docker, no model
 node src/cli.mjs run --model <name> --stacks nextjs,django --runs 3 --budget 6
 node src/cli.mjs run --solver claude-code --model haiku --task brief --arms workshop,checklist,line --stacks nextjs --budget 1 \
   --runtime native --pg-admin-url postgres://... --max-cost-usd 3   # a coding agent. It costs money: only with the owner's go-ahead
@@ -43,7 +43,7 @@ For harness work without Docker: `--runtime native --pg-admin-url postgres://...
 
 ## Rules
 
-- **The hidden suites are the judge.** Never show `bench/suites/hidden.mjs`, `hidden2.mjs`, `hidden3.mjs`, `brief.mjs` or `bench/controls/hazards2.mjs`, or their values, to a model under test, and never put their contents in any arm's context, including examples inside a piece.
+- **The hidden suites are the judge.** Never show `bench/suites/hidden.mjs`, `hidden2.mjs`, `hidden3.mjs`, `brief.mjs`, `booking.mjs`, `giftcards.mjs`, `dispatch.mjs` or `bench/controls/hazards2.mjs`, or their values, to a model under test, and never put their contents in any arm's context, including examples inside a piece.
 - **Follow the loop in `docs/method.md`**: thesis, design, controls, exploratory campaign, preregistration, confirmatory campaign, report, decision. Record every experiment under `experiments/` from `experiments/TEMPLATE.md`, and update `docs/theses.md` and `docs/roadmap.md` after each report.
 - **Publish every result**, whether it helps the idea or not. Never edit a report to improve a verdict; append dated corrections.
 - **After changing anything in `bench/stacks/`**, run `validate-gold` for that stack; the reference must stay at 61/61.

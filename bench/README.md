@@ -39,22 +39,25 @@ Since 2026-12-22 the model can also be a coding agent that runs commands. The mo
 | --- | --- |
 | `workshop` | nothing |
 | `checklist` | a short list of the risks that the piece covers, as text ([arms/checklist.md](arms/checklist.md)) |
-| `line` | the command `pieces`: a local catalog with one verified piece ([arms/catalog](arms/catalog)) |
+| `line` | the command `pieces`: a local catalog with 11 reviewed pieces ([arms/catalog](arms/catalog)) |
+| `workshop-gauge` | the command `gauge`: checks against its own running service, written by an author who saw neither the pieces nor the judge ([arms/gauge](arms/gauge)) |
+| `line-gauge` | both commands |
 
 | Task (`--task`) | What it is | Judge |
 | --- | --- | --- |
 | `checkout` | the task of this page | `hidden`, `hidden2` |
 | `extended` | the same plus [extension.md](task/extension.md): rules that no piece carries | the same and `hidden3` |
 | `brief` | [brief.md](task/brief.md): what a client would write, without the risks | `functional` and `hazards` of `suites/brief.mjs` |
+| `booking`, `giftcards`, `dispatch` | three briefs of other businesses, in [task](task): appointments with a deposit, gift cards, couriers with cash. The only tasks with a gauge | `functional` and `hazards` of `suites/<task>.mjs` |
 
 ```bash
 node src/cli.mjs run --solver claude-code --model haiku --task brief --stacks nextjs --arms workshop,checklist,line \
   --runs 5 --budget 1 --max-cost-usd 3 --runtime native --pg-admin-url postgres://... --catalog engram
 ```
 
-The agent runs in a Linux sandbox where this repository looks empty, without web tools and with secrets that are not the judge's. It needs root or user namespaces, and `extended` and `brief` have a reference only for Next.js. **An agent run costs money: `--max-cost-usd` is a limit per run.**
+The agent runs in a Linux sandbox where this repository looks empty, without web tools and with secrets that are not the judge's. It needs root or user namespaces, and every task but `checkout` has a reference only for Next.js. Since the evening of 2026-12-22 the agent also gets an empty `/tmp` of its own. **An agent run costs money: `--max-cost-usd` is a limit per run.**
 
-`runs.csv` ends with `solver`, `task`, `cost_usd`, `turns`, `hidden3_passed` and `hidden3_total`. For `brief`, the columns `hidden_*` hold `functional` and `hidden2_*` hold `hazards`.
+`runs.csv` ends with `solver`, `task`, `cost_usd`, `turns`, `hidden3_passed` and `hidden3_total`. For `brief` and the three briefs, the columns `hidden_*` hold `functional` and `hidden2_*` hold `hazards`.
 
 ### Project memory
 

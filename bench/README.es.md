@@ -39,22 +39,25 @@ Desde el 2026-12-22 el modelo también puede ser un agente de código que ejecut
 | --- | --- |
 | `workshop` | nada |
 | `checklist` | una lista corta de los riesgos que cubre la pieza, como texto ([arms/checklist.md](arms/checklist.md)) |
-| `line` | el comando `pieces`: un catálogo local con una pieza verificada ([arms/catalog](arms/catalog)) |
+| `line` | el comando `pieces`: un catálogo local con 11 piezas revisadas ([arms/catalog](arms/catalog)) |
+| `workshop-gauge` | el comando `gauge`: pruebas contra su propio servicio en marcha, escritas por un autor que no vio las piezas ni el juez ([arms/gauge](arms/gauge)) |
+| `line-gauge` | los dos comandos |
 
 | Tarea (`--task`) | Qué es | Juez |
 | --- | --- | --- |
 | `checkout` | la tarea de esta página | `hidden`, `hidden2` |
 | `extended` | la misma más [extension.md](task/extension.md): reglas que ninguna pieza trae | los mismos y `hidden3` |
 | `brief` | [brief.md](task/brief.md): lo que escribiría un cliente, sin los riesgos | `functional` y `hazards` de `suites/brief.mjs` |
+| `booking`, `giftcards`, `dispatch` | tres encargos de otros negocios, en [task](task): citas con depósito, tarjetas de regalo, mensajeros con efectivo. Las únicas tareas con `gauge` | `functional` y `hazards` de `suites/<tarea>.mjs` |
 
 ```bash
 node src/cli.mjs run --solver claude-code --model haiku --task brief --stacks nextjs --arms workshop,checklist,line \
   --runs 5 --budget 1 --max-cost-usd 3 --runtime native --pg-admin-url postgres://... --catalog engram
 ```
 
-El agente corre en un sandbox de Linux donde este repositorio se ve vacío, sin herramientas web y con secretos distintos a los del juez. Necesita root o user namespaces, y `extended` y `brief` solo tienen referencia en Next.js. **Una corrida con agente cuesta dinero: `--max-cost-usd` es un límite por corrida.**
+El agente corre en un sandbox de Linux donde este repositorio se ve vacío, sin herramientas web y con secretos distintos a los del juez. Necesita root o user namespaces, y todas las tareas menos `checkout` tienen referencia solo en Next.js. Desde la noche del 2026-12-22 el agente recibe además un `/tmp` propio y vacío. **Una corrida con agente cuesta dinero: `--max-cost-usd` es un límite por corrida.**
 
-`runs.csv` termina con `solver`, `task`, `cost_usd`, `turns`, `hidden3_passed` e `hidden3_total`. En `brief`, las columnas `hidden_*` guardan `functional` e `hidden2_*` guardan `hazards`.
+`runs.csv` termina con `solver`, `task`, `cost_usd`, `turns`, `hidden3_passed` e `hidden3_total`. En `brief` y en los tres encargos, las columnas `hidden_*` guardan `functional` e `hidden2_*` guardan `hazards`.
 
 ### Memoria del proyecto
 

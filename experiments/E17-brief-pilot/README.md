@@ -254,6 +254,8 @@ Neither was corrected. This reader did not read the services of the other arms, 
 - The assistant read the messages of some failing tests of `brief.mjs` while it looked for the cause of a hang, after the pilot had ended.
 - The cost of reviewing the piece (three agents that wrote or judged suites, and the time of the assistant) is not in the numbers. It is many times the cost of one service.
 
+- **Added on 2026-12-22, after the report.** The sandbox hid the repository but not `/tmp`, where services of earlier runs and files of earlier agents stayed. The transcripts of the 50 runs of E16 and E17 were searched: no command listed `/tmp` or opened those folders. No number changes. Since E18 the agent gets an empty `/tmp`.
+
 ## 7. What changes
 
 - Proposed: [E18](../E18-cost-and-serious-defects/README.md), confirmatory, with several briefs and pieces, and an arm from scratch with an independent gauge.

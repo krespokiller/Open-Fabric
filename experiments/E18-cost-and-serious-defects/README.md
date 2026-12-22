@@ -110,7 +110,25 @@ How much of the piece an expert keeps when it is adapted to the brief whole: 72%
 
 ### Shakedown
 
-Running. Its result goes here before the tag.
+One run per arm and brief: 12 runs, US$0.62, 66 minutes. They do not count. All ended by themselves, built and started.
+
+| Brief | `workshop` | `line` | `workshop-gauge` | `line-gauge` |
+| --- | --- | --- | --- | --- |
+| `booking` | fails 1, US$0.069 | correct, US$0.090 | correct, US$0.040 | correct, US$0.059 |
+| `giftcards` | fails 3, US$0.042 | **fails 4, 1 serious**, US$0.047 | correct, US$0.045 | correct, US$0.041 |
+| `dispatch` | fails 1, US$0.065 | correct, US$0.040 | correct, US$0.035 | correct, US$0.048 |
+
+What was read in the transcripts:
+
+- No agent left its own folder. The six agents with a gauge ran it until all 28 checks passed. At the first run, every one of the six services failed 2 or 3 checks. Two of them listed the files of the gauge and one searched them, which its place allows.
+- In `booking` both agents installed the piece `booking` and rewrote the rules that did not fit.
+- **In `giftcards` both agents read the piece `wallet` and decided not to use it.** They installed three or four small pieces and wrote the rest. In `dispatch`, both installed two small ones.
+
+**Nothing was changed because of that.** Choosing is part of the treatment. But it changes what T29 can say: in `giftcards` it will measure a catalog with a related piece on offer, and not an assembled one. The rule of T29 stays as it was, and the share of runs that install each piece is reported.
+
+**What it says about the size.** One of the six services without a gauge had a serious defect, less than the 30 to 40% of the simulation. Six services say little (the 95% interval goes from 3% to 56%), so the design stays. If the true rate is near 17%, T30 will probably end `undecidable`.
+
+The check of these failures by a third agent is running. Its result goes here before the tag.
 
 ## 4. Results per stack, then pooled
 
