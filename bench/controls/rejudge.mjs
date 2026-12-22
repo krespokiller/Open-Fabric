@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // Judges services that are already built with one more suite, written after the runs. No model and no cost.
 //
-// From bench/:  node controls/rejudge.mjs --suite controls/hazards2.mjs --out <file.csv> [--overlay gold-brief] [--runs <directory with run folders>]... \
+// From bench/:  node controls/rejudge.mjs --suite <suite.mjs> --out <file.csv> [--overlay gold-brief] [--runs <directory with run folders>]... \
 //                 --pg-admin-url postgres://...
 // --overlay judges a reference of the stack: the suite is fair only when the reference passes it whole.
 // --only ID and --repeat N run some tests several times: a race shows in some passes and not in others.
@@ -15,11 +15,38 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 import { randomBytes } from 'node:crypto';
+import http from 'node:http';
 import { startPsp } from '../src/psp.mjs';
 import { startApp } from '../src/runner.mjs';
 import { createWorkspace, loadStack } from '../src/workspace.mjs';
 import { SECRETS } from '../src/runner.mjs';
 import { makeCtx, runSuite } from '../suites/lib.mjs';
+
+// The mock provider behind a switch: ctx.psp.mode() makes it fail (see outage.mjs). It starts in 'up', where it changes nothing.
+async function startSwitchablePsp() {
+  const inner = await startPsp();
+  let mode = 'up';
+  const server = http.createServer(async (req, res) => {
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const now = mode;
+    if (now === 'drop') return req.socket.destroy();
+    if (now === '503') { res.writeHead(503, { 'Content-Type': 'application/json' }); return res.end('{"error":"UNAVAILABLE"}'); }
+    const headers = { ...req.headers };
+    for (const h of ['host', 'connection', 'content-length', 'transfer-encoding']) delete headers[h];
+    const r = await fetch(`http://127.0.0.1:${inner.port}${req.url}`, { method: req.method, headers, body: chunks.length ? Buffer.concat(chunks) : undefined });
+    const text = await r.text();
+    if (now === 'lost') return req.socket.destroy();
+    res.writeHead(r.status, { 'Content-Type': 'application/json' });
+    res.end(text);
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  return {
+    port: server.address().port,
+    client: { ...inner.client, mode: (m) => { mode = m; } },
+    close: async () => { server.closeAllConnections(); await new Promise((r) => server.close(r)); await inner.close(); },
+  };
+}
 
 const { values } = parseArgs({ options: {
   suite: { type: 'string' }, out: { type: 'string' }, stack: { type: 'string', default: 'nextjs' }, 'pg-admin-url': { type: 'string' },
@@ -37,7 +64,7 @@ const targets = [
     .filter((n) => fs.existsSync(path.join(dir, n, 'metrics.json')))
     .map((n) => ({ name: `${path.basename(path.dirname(path.resolve(dir)))}/${n}`, make: (to) => { fs.cpSync(path.join(dir, n, 'workspace'), to, { recursive: true }); fs.rmSync(path.join(to, '.bench-install'), { force: true }); return to; } }))),
 ];
-const psp = await startPsp();
+const psp = await startSwitchablePsp();
 const rows = [];
 const errors = [];
 try {

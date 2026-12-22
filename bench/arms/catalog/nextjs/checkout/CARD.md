@@ -11,5 +11,5 @@ Where things are:
 
 How it works:
 
-- Checkout claims the idempotency key, takes the stock and creates the order in one transaction. The payment provider is called after the commit.
+- Checkout claims the idempotency key, takes the stock and creates the order in one transaction. The payment provider is called after the commit. When it does not answer, checkout returns 502 and the same key asks for the charge again.
 - The webhook records the event id in the same transaction as its effect, and locks the order row.

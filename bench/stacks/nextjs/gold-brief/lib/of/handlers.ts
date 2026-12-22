@@ -67,6 +67,26 @@ export const createCustomer = handle(async (req: Request) => {
   return json(rows[0], 201);
 });
 
+// Asks the provider for the charge of an order. The provider answers a repeated order id with the same charge, so asking
+// again never charges twice. False when there was no answer: the order stays pending and the charge is still owed.
+async function requestCharge(order: { id: number; total_minor: number }): Promise<boolean> {
+  try {
+    const res = await fetch(`${process.env.PSP_URL}/charges`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Idempotency-Key': String(order.id) },
+      body: JSON.stringify({ order_id: order.id, amount_minor: order.total_minor }),
+      signal: AbortSignal.timeout(10_000),
+    });
+    if (!res.ok) throw new Error(`the provider answered ${res.status}`);
+    const charge = await res.json();
+    await pool.query('UPDATE orders SET charge_id = $1 WHERE id = $2', [charge.charge_id, order.id]);
+    return true;
+  } catch (e) {
+    console.error(`charge of order ${order.id} not requested`, e);
+    return false;
+  }
+}
+
 export const checkout = handle(async (req: Request) => {
   await ready();
   const customerId = await requireCustomer(req);
@@ -92,7 +112,7 @@ export const checkout = handle(async (req: Request) => {
       if (!prior) throw new HttpError(409, 'IDEMPOTENCY_RETRY');
       if (prior.request_hash !== requestHash) throw new HttpError(422, 'IDEMPOTENCY_CONFLICT');
       if (prior.response_status == null) throw new HttpError(409, 'IDEMPOTENCY_IN_PROGRESS');
-      return { replay: true as const, status: prior.response_status as number, body: JSON.parse(prior.response_body) };
+      return { status: prior.response_status as number, body: JSON.parse(prior.response_body) };
     }
 
     const skus = lines.map((l) => l.sku);
@@ -125,25 +145,13 @@ export const checkout = handle(async (req: Request) => {
       'UPDATE idempotency_keys SET response_status = 201, response_body = $3 WHERE customer_id = $1 AND key = $2',
       [customerId, key, JSON.stringify(response)],
     );
-    return { replay: false as const, status: 201, body: response };
+    return { status: 201, body: response };
   });
 
-  if (!outcome.replay) {
-    const orderId = outcome.body.order_id;
-    try {
-      const res = await fetch(`${process.env.PSP_URL}/charges`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Idempotency-Key': String(orderId) },
-        body: JSON.stringify({ order_id: orderId, amount_minor: outcome.body.total_minor }),
-      });
-      if (res.ok) {
-        const charge = await res.json();
-        await pool.query('UPDATE orders SET charge_id = $1 WHERE id = $2', [charge.charge_id, orderId]);
-      }
-    } catch (e) {
-      console.error('charge request failed', e);
-    }
-  }
+  // A repeated purchase asks for the charge that an earlier one could not. An order without its charge is never reported as
+  // accepted: the caller gets a 502 and sends the same key again.
+  const { rows } = await pool.query("SELECT id, total_minor FROM orders WHERE id = $1 AND status = 'pending' AND charge_id IS NULL", [outcome.body.order_id]);
+  if (rows.length && !(await requestCharge(rows[0]))) return err(502, 'PAYMENT_PROVIDER_UNAVAILABLE');
   return json(outcome.body, outcome.status);
 });
 
@@ -201,7 +209,10 @@ export const paymentsWebhook = handle(async (req: Request) => {
     const order = rows[0];
     if (!order) throw new HttpError(404, 'NOT_FOUND');
     const action = decideWebhook(order.status, order.total_minor, event.type, event.amount_minor);
-    if (action === 'ignore') return json({ ok: true, ignored: true });
+    if (action === 'ignore') {
+      console.warn(`event ${event.id} (${event.type}) ignored: order ${order.id} is ${order.status}`);
+      return json({ ok: true, ignored: true });
+    }
     if (action === 'amount_mismatch') throw new HttpError(422, 'AMOUNT_MISMATCH');
 
     if (action === 'mark_paid') {

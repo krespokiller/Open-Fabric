@@ -170,3 +170,43 @@ Version 1.0.1. One rule in the error handler of the piece: a value that the data
 Version 1.0.2 of the piece, with that correction. The references pass 61 of 61, 86 of 86, 38 of 38 and 25 of 25. `line` and `workshop` run 5 more times each, interleaved, on one hash. `workshop` runs again so that the two arms are compared on the same hash and its serious defects are counted over 10 services and not 5. Both suites judge the ten services, and the second one adds 20 passes of the test of the deadlock.
 
 What is expected: `line` 5 of 5 with no serious defect, at 45 to 60% of the cost; `workshop` 3 to 5 of 5, with one or two serious defects.
+
+**Result.** Hash `bdb284ae2421bb76`. Data: [`data/iteration-2/`](data/iteration-2/).
+
+| | `line`, piece 1.0.2 | `workshop` |
+| --- | --- | --- |
+| **Correct runs** (34 of 34) | **5 of 5** | **3 of 5** |
+| Whole second suite (25 of 25) | 5 of 5 | 0 of 5 |
+| Passes of the deadlock test | 100 of 100 | 98 of 100 |
+| **Dollars per run** (range) | **0.015** (0.014 to 0.018) | **0.041** (0.031 to 0.048) |
+| Minutes of the agent | 1.3 | 3.6 |
+
+`line` costs 37% of `workshop`. The two failures of `workshop` are serious and real, by the same arbiter with new random labels. In run 3 a payment event repeated many times at once hangs the whole shop: the block of connections again, now in another place. In run 5 a payment that arrives for a cancelled order marks it paid and leaves its units on sale.
+
+### What no suite could see: the piece loses the charge
+
+The table above looks like a win. It is not the whole truth. The arbiter was also asked to read the code of the ten services for serious defects that no test had caught. It found one **in the piece**: when the payment provider does not answer, the service tells the customer that the order is accepted, and never asks for the charge again, not even when the same purchase is repeated. The order keeps its units and nobody pays. The three suites use a mock provider that never fails, so they could not find it.
+
+The assistant wrote a control for it, [`bench/controls/outage.mjs`](../../bench/controls/outage.mjs): the provider fails during a purchase, comes back, and the same purchase is sent again. It ran on every service of the pilot and of the two iterations. Data: [`data/outage.csv`](data/outage.csv).
+
+| | Services that lose the charge |
+| --- | --- |
+| `workshop` | **0 of 10** |
+| `checklist` | **0 of 5** |
+| `line`, pieces 1.0.0 to 1.0.2 | **9 of 15** |
+
+In the other six services of `line`, the agent noticed the defect and corrected the piece without being told. **The agent alone never makes this mistake. With the piece in front, it trusts it and makes it in 9 of 15.**
+
+### Serious defects so far, with every judge together
+
+| | Services with a serious defect | Which |
+| --- | --- | --- |
+| `workshop` | 4 of 10 | Two shops that hang, two that sell units twice. Different code each time |
+| `checklist` | 0 of 5 | One more has the block of connections and recovers alone in five seconds |
+| `line`, pieces 1.0.0 to 1.0.2 | **9 of 15** | The same one in the nine |
+
+**This corrects what this record says above,** in "The second judge": that the defects of the piece are "so far slight". They were slight for the judges of that moment.
+
+### Iteration 3, written before it runs
+
+Version 1.0.3 of the piece. The charge is asked again when the purchase is repeated, and an order without its charge is answered with 502 and not as accepted. A payment that arrives for a closed order leaves a line in the log. The references pass 61, 86, 38 and 25 of 25, 50 of 50 passes of the deadlock test and 3 of 3 of the outage. `line` runs 5 more times and every judge runs on the result. It is the last iteration: from here on, more runs on this brief only tune the piece to it. As before, a pass is not evidence that the piece has no other defect. Four rounds of review found one each time.
