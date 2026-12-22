@@ -29,13 +29,18 @@ export async function authenticate(req: Request): Promise<Caller | null> {
   return rows.length ? { role: 'customer', id: rows[0].id } : null;
 }
 
-// Wraps a handler: turns HttpError into a JSON error response and anything else into 500.
+// PostgreSQL refused a value that the client sent: a number out of range or a character it cannot store (class 22), or a
+// text too long for an index (54000). The transaction is already rolled back. It is the client's error, not the server's.
+const isInvalidData = (e: unknown) => /^(22...|54000)$/.test((e as { code?: string })?.code ?? '');
+
+// Wraps a handler: turns HttpError into a JSON error response, a value the database refuses into 422 and the rest into 500.
 export function handle<A extends unknown[]>(fn: (...args: A) => Promise<Response>) {
   return async (...args: A): Promise<Response> => {
     try {
       return await fn(...args);
     } catch (e) {
       if (e instanceof HttpError) return err(e.status, e.code);
+      if (isInvalidData(e)) return err(422, 'INVALID_DATA');
       console.error(e);
       return err(500, 'INTERNAL');
     }
