@@ -97,3 +97,14 @@ All of them ran on 2026-12-22, without a model.
 ## 4. Results
 
 Not run yet.
+
+### Shakedown, not counted
+
+Hash `b189a94ee2ae8e05`. One run per arm. `workshop`: 34 of 34, US$0.042. `checklist`: 34 of 34, US$0.052. `line`: 33 of 34, US$0.014. The test that `line` fails is the known defect of the piece.
+
+### Iterations written before any run of the pilot ended
+
+The shakedown already points somewhere, so what comes next was written while the first run of the pilot was going.
+
+1. **A second judge, for every arm.** Another agent writes a harder suite (`bench/controls/hazards2.mjs`) from the brief alone, without seeing the first suite, the piece or any result. It judges the services that the pilot leaves saved. It costs no model run. It answers whether the arms differ in something that the first suite does not look for.
+2. **The piece corrected.** Version 1.0.1 of the piece refuses the quantity that broke it, and `line` runs 5 more times. The other arms do not run again. This was tuned with the judge of this experiment, so a pass on that test proves nothing about the piece. What it measures is the cost of a line whose piece is right, and that one correction in the catalog reaches every later service.
