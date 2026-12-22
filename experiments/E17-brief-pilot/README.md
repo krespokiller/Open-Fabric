@@ -195,7 +195,7 @@ The assistant wrote a control for it, [`bench/controls/outage.mjs`](../../bench/
 | `checklist` | **0 of 5** |
 | `line`, pieces 1.0.0 to 1.0.2 | **9 of 15** |
 
-In the other six services of `line`, the agent noticed the defect and corrected the piece without being told. **The agent alone never makes this mistake. With the piece in front, it trusts it and makes it in 9 of 15.**
+In the other six services of `line`, the agent noticed the defect and corrected the piece without being told. **The agent alone never makes this mistake. With the piece in front, it trusts it and makes it in 9 of 15.** The same control on the services of [E16](../E16-agent-pilot/README.md#correction-of-2026-12-22-after-e17) gives 5 of 5 with the piece and 0 of 5 without it. Together: 14 of 20 against 0 of 20.
 
 ### Serious defects so far, with every judge together
 
@@ -210,3 +210,52 @@ In the other six services of `line`, the agent noticed the defect and corrected 
 ### Iteration 3, written before it runs
 
 Version 1.0.3 of the piece. The charge is asked again when the purchase is repeated, and an order without its charge is answered with 502 and not as accepted. A payment that arrives for a closed order leaves a line in the log. The references pass 61, 86, 38 and 25 of 25, 50 of 50 passes of the deadlock test and 3 of 3 of the outage. `line` runs 5 more times and every judge runs on the result. It is the last iteration: from here on, more runs on this brief only tune the piece to it. As before, a pass is not evidence that the piece has no other defect. Four rounds of review found one each time.
+
+**Result.** Hash `838e48f9f06fa60e`. Data: [`data/iteration-3/`](data/iteration-3/). `line` with the piece 1.0.3: **5 of 5 correct**, 25 of 25 of the second suite in the five, 100 of 100 passes of the deadlock test, and no service loses the charge. US$0.019 per run (0.016 to 0.021), 1.6 minutes. That is 47% of the mean of the ten runs of `workshop`.
+
+### The whole campaign
+
+| Arm | Runs | Correct | Dollars per run | Serious defect, with every judge |
+| --- | --- | --- | --- | --- |
+| `workshop` | 10 | 7 | 0.041 | 4 |
+| `checklist` | 5 | 4 | 0.051 | 0 |
+| `line`, 1.0.0 | 5 | 0 | 0.019 | 4 |
+| `line`, 1.0.1 | 5 | 5 | 0.021 | 2 |
+| `line`, 1.0.2 | 5 | 5 | 0.015 | 3 |
+| `line`, 1.0.3 | 5 | 5 | 0.019 | 0 found by the tests, see below |
+
+The dearest of the 20 runs of `line` (0.029) cost less than the cheapest of the 10 of `workshop` (0.031).
+
+### A last reader, on the piece 1.0.3
+
+Another agent, new to the project, read one of the last services against the brief and looked for serious defects. It found none in what had been corrected: overselling, lock order, repeated purchases and events, returned units. **It still found two:**
+
+- **High.** A payment that succeeds after the order was cancelled is ignored, with one line in the log. The customer paid, and nothing says that the money must go back. The brief does not say what to do. The suites accept it, and three services of `workshop` in iteration 2 do the same.
+- **Medium.** When the provider is down and the customer gives up, the order keeps its units until somebody cancels it.
+
+Neither was corrected. This reader did not read the services of the other arms, so the finding does not compare them. It says that "no serious defect found" in the table means **by the tests**.
+
+## 5. What it means
+
+1. **The saving is real in this task and it is large.** About half the money and half the time, in four versions of the piece and with the two tasks of E16 and E17. It is the only result that did not change in any iteration.
+2. **A piece is not safer because it is called verified.** It passed 61 of 61 tests and had five defects, one of them serious. The agent trusted it: where it wrote the code itself, it never lost a charge; with the piece in front, it did in 9 of 15 services.
+3. **What a piece gives is one place to correct.** Three corrections of the piece, and the next services came out without the defect. The serious defects of the services written from scratch are of two kinds, but each one is in code of its own and has to be looked for again.
+4. **The list of risks did not help.** `checklist` was right as often as `workshop` in the pilot and cost more. What the agent lacks is not knowledge of the risks. It named them, wrote code for them and got it wrong in a detail that its own tests did not reach.
+5. **What found every defect was a judge that was not the author.** This holds for the piece and for the services from scratch. The most valuable part of the project may be the gauge, and not the catalog.
+
+## 6. Limits
+
+- One brief, one stack, one model, one piece that fits. The catalog has no other piece.
+- 5 runs per version. The services of one version share its defects, so they are not independent.
+- **The piece was corrected with these same judges.** The row of 1.0.3 says that the known defects are gone. It does not say that there are no others.
+- `workshop` had no iterations. The same reviews could improve a prompt for it, and nobody tried.
+- The control of the outage was written by the assistant, which knew the piece and knew that it would fail it. The services from scratch pass it whole.
+- The arbiter was an agent, not a person. It read code and did not run it. The services of `line` share files, so it could tell that they belong together.
+- The assistant read the messages of some failing tests of `brief.mjs` while it looked for the cause of a hang, after the pilot had ended.
+- The cost of reviewing the piece (three agents that wrote or judged suites, and the time of the assistant) is not in the numbers. It is many times the cost of one service.
+
+## 7. What changes
+
+- Proposed: [E18](../E18-cost-and-serious-defects/README.md), confirmatory, with several briefs and pieces, and an arm from scratch with an independent gauge.
+- Proposed: a procedure of admission for pieces. Two suites of different authors, repeated passes, a reader who looks for serious defects, and the failure of each external service.
+- The other references (Django, Spring Boot, Laravel) were not reviewed for these defects. Their charge code follows the same task and may lose the charge too.

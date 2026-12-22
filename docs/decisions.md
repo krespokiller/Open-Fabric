@@ -110,6 +110,19 @@ Two limits of that research apply to every row:
 
 Three more recommendations come from the assistant on 2026-11-17 and are also unconfirmed: the revision of T15, the new theses T20 and T21, and the [decision map](#decision-map).
 
+### Counter-proposals after E16 and E17 (2026-12-22)
+
+**Proposed by the assistant. Not confirmed by the owner.** They come from [E16](../experiments/E16-agent-pilot/README.md), [E17](../experiments/E17-brief-pilot/README.md) and the research of December. Those runs are exploratory: they justify experiments, not verdicts.
+
+| Today the project says | Counter-proposal | Why |
+| --- | --- | --- |
+| The main promise is correctness | **Promise less cost and less time first.** Correctness is a promise only for pieces that passed a hard admission | `line` cost 37 to 59% of writing from scratch in every comparison of five runs. It was not more correct until the piece was corrected |
+| A piece is verified when it passes its tests | **A piece is admitted by judges that are not its author,** and the admission has a price that is published | The piece passed 61 of 61 and had five defects, one serious. The agent trusts what the catalog calls verified |
+| Pieces are copied code, almost never updated | **The catalog must be able to recall.** Each install records the piece and its version, and a correction reaches the projects that have it | One serious defect was in 14 of 20 services, with E16. Copied and forgotten, it stays there |
+| The catalog is the product and the gauge comes with it | **Test the gauge alone (T15) before building the catalog** | Every defect, of the piece and of the agent, was found by an independent judge. The services from scratch need it as much |
+| The piece carries what the agent does not know | **The agent knows the risks and fails in the detail** | A list of risks changed nothing. Four of ten services from scratch had a serious defect, in code written on purpose against that risk |
+| Engram as memory of the line | **Engram as a store, yes; as a way to be more correct, only after measuring** | It kept and returned the pieces without a failure in 27 runs of `line`. Whether memory helps the agent is not measured here, and the papers found say that it seldom does (read in search results, not at the source) |
+
 ## Discarded ideas
 
 | Idea | Why it was discarded | Later |

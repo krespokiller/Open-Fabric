@@ -149,3 +149,14 @@ The expectation of the assistant was wrong about correctness: it said 1 to 3 of 
 
 - A confirmatory run on cost is worth designing, with several tasks and the cost of the pieces inside. Proposed by the assistant.
 - The question of correctness moves to a task that does not state every rule: [E17](../E17-brief-pilot/README.md).
+
+## Correction of 2026-12-22, after E17
+
+**The table of section 4 says "Silent defects: 0" in both arms. For `line` that is not true.** Later the same day, E17 found that the piece loses the charge when the payment provider does not answer: the customer is told that the order is accepted, and nobody ever asks for the money again. The control written there, [`outage.mjs`](../../bench/controls/outage.mjs), then ran on the ten services of this pilot. Data: [`outage.csv`](data/pilot-1/outage.csv).
+
+| | Services that lose the charge |
+| --- | --- |
+| `workshop` | 0 of 5 |
+| `line`, piece 1.0.0 | **5 of 5** |
+
+The specification does not say what to do when the provider is down, and no suite of this experiment looks for it. By the judges fixed before the run, "correct" stays at 5 of 5 in both arms and the cost does not change. The sentence "with no fewer correct runs" holds only for those judges.

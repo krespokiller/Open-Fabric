@@ -39,7 +39,9 @@ La idea hace tres promesas: menos tokens para llegar a software correcto, prompt
 
 **El instrumento.** [`bench/`](bench) construye el mismo servicio de checkout en Next.js, Django, Spring Boot y Laravel bajo distintos tratamientos, y dos suites ocultas juzgan cada resultado: 21 tests HTTP y otros 26 escritos de forma independiente, solo a partir de la tarea. Aquí el stack es un factor del experimento; el stack del producto se elige con los resultados. Ver [bench/README.es.md](bench/README.es.md).
 
-**Dónde está.** Todas las corridas de la tarea completa con un modelo local de 7B sacaron cero en las suites ocultas, en todos los brazos, así que las primeras tesis quedaron indecidibles. El siguiente experimento prueba el calibre sobre una regla de negocio a la vez. Los veredictos están en [docs/theses.md](docs/theses.md) y los registros en [experiments/](experiments).
+**Dónde está (diciembre de 2026).** Con un agente de código real (Claude Code con Haiku) y una pieza verificada, un servicio costó entre el 37 y el 59% de uno escrito desde cero, en la mitad del tiempo. No salió más correcto por sí solo: la pieza había pasado todas sus pruebas y aun así tenía cinco defectos, y los servicios los heredaron hasta que se corrigieron una vez, en un solo lugar. Escritos desde cero, 4 de 10 servicios tenían un defecto grave, cada uno en su propio código. Son corridas exploratorias con un solo tipo de servicio. Ver [E16](experiments/E16-agent-pilot/README.md) y [E17](experiments/E17-brief-pilot/README.md).
+
+Antes, todas las corridas de la tarea completa con un modelo local de 7B sacaron cero en las suites ocultas, en todos los brazos, así que las primeras tesis quedaron indecidibles. Los veredictos están en [docs/theses.md](docs/theses.md) y los registros en [experiments/](experiments).
 
 ## Estructura
 

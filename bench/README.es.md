@@ -56,6 +56,12 @@ El agente corre en un sandbox de Linux donde este repositorio se ve vacío, sin 
 
 `runs.csv` termina con `solver`, `task`, `cost_usd`, `turns`, `hidden3_passed` e `hidden3_total`. En `brief`, las columnas `hidden_*` guardan `functional` e `hidden2_*` guardan `hazards`.
 
+### Memoria del proyecto
+
+Las decisiones y los resultados del proyecto también están en Engram, proyecto `open-fabric`. Para cargarlos en una máquina, desde la raíz del repositorio: `engram sync --import`, y después `engram search "<palabras>" --project open-fabric`. La fuente son los registros de `experiments/` y `docs/`; la memoria solo apunta a ellos.
+
+`engram sync` escribe el nombre del usuario y la carpeta de trabajo en lo que exporta. Guarda desde `/`, exporta con `USER=openfabric` y lee el resultado antes de subirlo.
+
 ## Qué está validado y qué no
 
 | Stack | Implementación de referencia | Validación |

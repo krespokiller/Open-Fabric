@@ -39,7 +39,9 @@ The idea makes three promises: fewer tokens to reach correct software, vague pro
 
 **The instrument.** [`bench/`](bench) builds the same checkout service in Next.js, Django, Spring Boot and Laravel under different treatments, and two hidden suites judge every result: 21 HTTP tests, plus 26 written independently from the task alone. A stack is an experimental factor here; the product stack is chosen from the results. See [bench/README.md](bench/README.md).
 
-**Where it stands.** Every full-task run with a 7B local model scored zero on the hidden suites, in every arm, so the first theses are undecidable. The next experiment tests the gauge on one business rule at a time. The verdicts are in [docs/theses.md](docs/theses.md) and the records in [experiments/](experiments).
+**Where it stands (December 2026).** With a real coding agent (Claude Code with Haiku) and one verified piece, a service cost between 37 and 59% of one written from scratch, in half the time. It was not more correct by itself: the piece had passed all its tests and still had five defects, and the services inherited them until they were corrected once, in one place. Written from scratch, 4 of 10 services had a serious defect, each in code of its own. These are exploratory runs with one kind of service. See [E16](experiments/E16-agent-pilot/README.md) and [E17](experiments/E17-brief-pilot/README.md).
+
+Before that, every full-task run with a 7B local model scored zero on the hidden suites, in every arm, so the first theses are undecidable. The verdicts are in [docs/theses.md](docs/theses.md) and the records in [experiments/](experiments).
 
 ## Repository layout
 

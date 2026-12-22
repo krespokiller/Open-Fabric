@@ -1,5 +1,7 @@
 # Prompt for the next session
 
+> **Out of date since 2026-12-22 (note of the assistant).** The owner moved the focus to users of Claude Code and Codex. The current state is the first row of the table in [`roadmap.md`](roadmap.md), with [E16](../experiments/E16-agent-pilot/README.md), [E17](../experiments/E17-brief-pilot/README.md) and the proposal [E18](../experiments/E18-cost-and-serious-defects/README.md). The list of work below waits. The project memory is in `.engram/`, see [`bench/README.md`](../bench/README.md#project-memory).
+
 Paste this whole file as the first message of a new session opened in this repository.
 
 ---
