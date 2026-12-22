@@ -1,0 +1,16 @@
+stack,arm,slot,run,attempt,built,visible_passed,visible_total,gauge_pass,judge_correct,prompt_tokens,completion_tokens
+nextjs,checklist,,1,1,1,4,4,1,1,1210420,56352
+nextjs,checklist,,2,1,1,4,4,1,1,652513,53614
+nextjs,checklist,,3,1,1,4,4,1,0,1001823,58541
+nextjs,checklist,,4,1,1,4,4,1,1,1297514,64502
+nextjs,checklist,,5,1,1,4,4,1,1,735784,55723
+nextjs,line,,1,1,1,4,4,1,0,341180,18461
+nextjs,line,,2,1,1,4,4,1,0,315733,16192
+nextjs,line,,3,1,1,4,4,1,0,511805,20132
+nextjs,line,,4,1,1,4,4,1,0,264201,15100
+nextjs,line,,5,1,1,4,4,1,0,421235,17416
+nextjs,workshop,,1,1,1,4,4,1,1,583199,40110
+nextjs,workshop,,2,1,1,4,4,1,1,757578,48634
+nextjs,workshop,,3,1,1,4,4,1,0,652704,44650
+nextjs,workshop,,4,1,1,4,4,1,1,663521,48063
+nextjs,workshop,,5,1,1,4,4,1,1,765144,55883

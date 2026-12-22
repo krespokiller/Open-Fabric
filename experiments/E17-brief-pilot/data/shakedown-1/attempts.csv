@@ -1,0 +1,4 @@
+stack,arm,slot,run,attempt,built,visible_passed,visible_total,gauge_pass,judge_correct,prompt_tokens,completion_tokens
+nextjs,checklist,,1,1,1,4,4,1,1,1019880,58545
+nextjs,line,,1,1,1,4,4,1,0,201233,13273
+nextjs,workshop,,1,1,1,4,4,1,1,762861,47067

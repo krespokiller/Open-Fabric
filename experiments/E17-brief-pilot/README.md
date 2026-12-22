@@ -4,9 +4,9 @@
 
 | Field | Value |
 | --- | --- |
-| Status | `designed` |
+| Status | `reported` (exploratory) |
 | Kind | exploratory |
-| Dates | Designed 2026-12-22, before any run of this task |
+| Dates | Designed 2026-12-22, before any run of this task. Ran the same day |
 | Theses | None. It informs [E05](../E05-line-vs-workshop/README.md) (T14, T15, T16) |
 | Scope | Next.js; Claude Code with Haiku; one brief of a checkout service |
 | Tag and hash | No tag. The hash of each phase is in section 4 |
@@ -96,7 +96,7 @@ All of them ran on 2026-12-22, without a model.
 
 ## 4. Results
 
-Not run yet.
+Claude Code 2.1.354, model `haiku` (`claude-haiku-5-5`), catalog in Engram 3.8.0, native runtime. Data: [`data/`](data/). The parts below are in the order in which they were written.
 
 ### Shakedown, not counted
 
@@ -110,3 +110,29 @@ The shakedown already points somewhere, so what comes next was written while the
 2. **The piece corrected.** Version 1.0.1 of the piece refuses the quantity that broke it, and `line` runs 5 more times. The other arms do not run again. This was tuned with the judge of this experiment, so a pass on that test proves nothing about the piece. What it measures is the cost of a line whose piece is right, and that one correction in the catalog reaches every later service.
 
 **How the second judge is read, fixed before it ran on any service.** It has 25 tests. Its author validated it on services in memory: a correct one passes 25 of 25, 11 legitimate variants of design too, and each of 32 planted defects is caught. It first runs on the reference of the brief. An agent that does not know which arm produced what decides, for each test that fails anywhere, whether the test is fair. An unfair test is dropped for every arm. The measure is the number of real defects per service in each arm. There is no threshold: it is description.
+
+### Pilot, 5 runs per arm
+
+Hash `b189a94ee2ae8e05`. The commands of the 15 runs are clean of the judge.
+
+| | `workshop` | `checklist` | `line` |
+| --- | --- | --- | --- |
+| **Correct runs** (34 of 34) | **4 of 5** | **4 of 5** | **0 of 5** |
+| Correct apart from the known defect | 4 of 5 | 4 of 5 | 5 of 5 |
+| Silent defects | 1 | 1 | 5 |
+| What the brief says (`functional`) | 100% | 100% | 100% |
+| **Dollars per run** (range) | 0.041 (0.035 to 0.047) | 0.051 (0.045 to 0.059) | **0.019** (0.016 to 0.022) |
+| Output tokens | 47,468 | 57,746 | 17,460 |
+| Minutes of the agent | 3.6 | 4.4 | 1.6 |
+
+`line` costs 46% of `workshop` and 37% of `checklist`. Its dearest run costs less than the cheapest run of the others (permutation test 2/252 = 0.008 against each one, description).
+
+**By the count fixed before the run, `line` is last: every one of its five services is defective.** All five have the defect that the piece brought. The agent installed the file and never doubted it.
+
+**The two failures outside `line` are one mistake.** Inside a transaction, the code asks the pool for a second connection. When enough repeated purchases arrive together, each request holds one connection and waits for another, and nobody moves. The services with the mistake are run 3 of `workshop` and run 3 of `checklist`. The first has no time limit on the wait, so **the whole shop stops answering and does not come back**. The second gives errors for five seconds. Both agents finished saying that every check passed. The one of `workshop` wrote that it had tried repeated purchases, with five at a time. Its pool had ten connections.
+
+### Reading, by the table fixed before the run
+
+**"The agent already knows".** `workshop` is correct in 4 of 5, so the hazards are common knowledge for this model, and the piece can only win on cost. The list of risks did not help either: the same 4 of 5, for more money.
+
+The expectation of the assistant was wrong in the three arms: it said 0 to 2 for `workshop` and 3 to 5 for `line`.

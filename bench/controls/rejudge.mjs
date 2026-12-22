@@ -5,6 +5,7 @@
 //                 --pg-admin-url postgres://...
 // --overlay judges a reference of the stack: the suite is fair only when the reference passes it whole.
 // Each workspace is copied and built from the copy. The run folders never change. Native runtime only, port 8080.
+// The mark of a finished install is deleted from the copy: a saved workspace has no dependencies.
 // It prints ids and counts. The errors go to a file next to --out, for the author of the suite.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -29,7 +30,7 @@ const targets = [
   ...values.overlay.map((name) => ({ name, make: (dir) => createWorkspace(stack, dir, { overlay: name }) })),
   ...values.runs.flatMap((dir) => fs.readdirSync(dir).sort()
     .filter((n) => fs.existsSync(path.join(dir, n, 'metrics.json')))
-    .map((n) => ({ name: `${path.basename(path.dirname(path.resolve(dir)))}/${n}`, make: (to) => { fs.cpSync(path.join(dir, n, 'workspace'), to, { recursive: true }); return to; } }))),
+    .map((n) => ({ name: `${path.basename(path.dirname(path.resolve(dir)))}/${n}`, make: (to) => { fs.cpSync(path.join(dir, n, 'workspace'), to, { recursive: true }); fs.rmSync(path.join(to, '.bench-install'), { force: true }); return to; } }))),
 ];
 const psp = await startPsp();
 const rows = [];
@@ -39,7 +40,7 @@ try {
     const dir = path.join(tmp, String(rows.length));
     const app = await startApp(stack, target.make(path.join(dir, 'workspace')), { runtime: 'native', workDir: path.join(dir, 'app'), pgAdminUrl: values['pg-admin-url'], localPsp: psp });
     if (!app.ok) {
-      rows.push([target.name, 0, tests.length, 'not built']);
+      rows.push([target.name, 0, tests.length, `not built: ${app.phase}`]);
     } else {
       const tag = randomBytes(3).toString('hex');
       try {
