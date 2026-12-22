@@ -23,6 +23,8 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E13](E13-full-line/README.md) | Not run | T28 | `proposed` | None yet | Does a service built station by station, with a gauge after each one, come out correct more often than one asked for whole, and does the line keep moving when a station fails? An outline. Parked on 2026-11-29. It overlaps with E05 |
 | [E14](E14-engine/README.md) | 2026-11-30 | T25 | `reported` | T25 `refuted` (2026-11-30) | 100 runs, one look. The design of E04 with only the model changed, Qwen3.5 9B in 4 bits. T25: 37 of 50 against 37 of 50 correct runs, 0.0 points, upper limit +17.7, below d* = 30 points. The loop changed the judge result in 5 of 15 runs that tried again, none in `signature`. Right decisions 44 against 37 of 50, reported with no verdict. Next to E04, described and not tested: 74 of 100 correct runs against 40 |
 | [E15](E15-full-task-pilot/README.md) | Not run (designed 2026-11-30) | None (exploratory) | `designed` (exploratory) | None | With Qwen3.5 9B, is the full checkout task off the floor? The 7B scored 0 correct runs in 34. 20 runs: arms `bare` and `tests`, Next.js and Django, 5 per cell, output cap 16,384 tokens. The reading of the result (off the floor, partial, floor) is fixed before the data. The design is the assistant's. The owner's "do it by yourself" of 2026-11-30 is read as the go-ahead, and he can withdraw it |
+| [E16](E16-agent-pilot/README.md) | 2026-12-22 | None (exploratory) | `reported` (exploratory) | None | The first coding agent: Claude Code with Haiku, from scratch (`workshop`) and with a catalog of one verified piece (`line`). A complete specification with rules that the piece does not carry. Both arms 5 of 5 correct. `line` costs 59% of `workshop` |
+| [E17](E17-brief-pilot/README.md) | 2026-12-22 | None (exploratory) | `reported` (exploratory) | None | The same service from a short brief that does not name the risks. Pilot: `workshop` 4 of 5 correct, a list of risks 4 of 5, `line` 0 of 5, because the piece had a defect and every service inherited it. `line` costs 46% of `workshop`. With the piece corrected, 5 of 5. Iteration 2 is running |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 
@@ -40,6 +42,8 @@ Recounted from the `data/` folders of E01 and E03.
 
 E04 has another task, one slot per run, so it is not added to that total. Its exploratory campaign took 20 runs and 206,343 tokens, with 8 correct runs. Its confirmatory campaign took 100 runs and 954,079 tokens, with 40 correct runs.
 | E01, aborted first attempt (not counted) | 4 | 0 | 182,597 |
+
+E16 and E17 are the first experiments that cost money. Until iteration 1 of E17: 35 runs of Claude Code with Haiku, US$1.25, as Claude Code reports it.
 
 ## Status values
 
