@@ -574,11 +574,15 @@ export const functional = [
 
 // ---------- what the brief does not say ----------
 
+// The brief sets no limit for the service to recover after an outage, so these tests wait long. They poll: a quick service passes quickly.
+// Each test that uses it carries a `timeoutMs` above the sum of its waits.
+const RECOVERY_MS = 90_000;
+
 // What a customer does when the app says that the booking did not work: tries again with the same key, then as a new booking,
 // after cancelling what the app shows as pending. Returns the booking that is alive at the end.
 async function insist(ctx, customer, room, start, hours, idem, first) {
   if (first.status >= 200 && first.status < 300 && isLive(first.json)) return first.json;
-  const until = Date.now() + 35000;
+  const until = Date.now() + RECOVERY_MS;
   let last = first;
   for (let i = 1; Date.now() < until; i++) {
     last = await book(ctx, customer, room, start, hours, { idem });
@@ -593,8 +597,8 @@ async function insist(ctx, customer, room, start, hours, idem, first) {
   return fail(`the provider works again and the customer still cannot book the room: ${show(last)}`);
 }
 
-async function chargedOnceAndConfirmed(ctx, customer, b, ms) {
-  await waitCharge(ctx, b.id, ms);
+async function chargedOnceAndConfirmed(ctx, customer, b) {
+  await waitCharge(ctx, b.id, RECOVERY_MS);
   await sleep(1500);
   const charges = await ctx.psp.chargesFor(b.id);
   eq(charges.length, 1, 'charges of the booking');
@@ -821,8 +825,9 @@ export const hazards = [
   {
     id: 'BH09',
     name: 'a late payment never puts two bands in the same room',
-    // Accepts: a failed booking that is paid late may stay failed, or be confirmed if the room is still free. When somebody else has the
-    // room, it cannot be confirmed. A cancelled booking stays cancelled; how its money is given back is left open.
+    // Accepts: a failed booking that is paid late may stay failed, be closed in another way (cancelled, with or without a refund to give
+    // back), or be confirmed if the room is still free. When somebody else has the room, it cannot hold it. A cancelled booking stays
+    // cancelled, because the customer was told so; how its money is given back is left open.
     fn: async (ctx) => {
       const room = await newRoom(ctx);
       const day = farDay();
@@ -843,8 +848,8 @@ export const hazards = [
       eq((await getBooking(ctx, sold[0].id)).status, 'confirmed', 'status of the booking of the other customer');
       eq((await getBooking(ctx, sold[1].id)).status, 'pending', 'status of the other booking of the other customer');
       const back = await getBooking(ctx, alone.id);
-      ok(back.status === 'failed' || back.status === 'confirmed', `status after a late payment: ${back.status}`);
-      eq((await freeHours(ctx, room, day)).includes('20:00'), back.status === 'failed', 'the hour is free only if the booking did not come back');
+      ok(back.status !== 'pending', 'a booking whose charge has ended cannot be pending again');
+      eq((await freeHours(ctx, room, day)).includes('20:00'), back.status !== 'confirmed', 'the hour is free only if the booking did not come back');
     },
   },
   {
@@ -898,6 +903,7 @@ export const hazards = [
   },
   {
     id: 'BH12',
+    timeoutMs: 420_000,
     name: 'the answer of the provider is lost: one booking, one charge',
     // Accepts: the booking is accepted and charged once, or it is refused (any 4xx or 5xx) and works when the customer tries again,
     // with the same booking or with a new one.
@@ -914,11 +920,12 @@ export const hazards = [
         await ctx.psp.mode('up');
       }
       const b = await insist(ctx, c, room, start, 2, idem, first);
-      await chargedOnceAndConfirmed(ctx, c, b, 15000);
+      await chargedOnceAndConfirmed(ctx, c, b);
     },
   },
   {
     id: 'BH13',
+    timeoutMs: 420_000,
     name: 'the provider is down and comes back: an accepted booking is charged once, a refused one holds nothing for ever',
     // Accepts: 201 and the charge is made when the provider is back, without anybody doing anything; or a refusal (any 4xx or 5xx), and then
     // the customer can book the same hours. An accepted booking that is never charged holds the room for free.
@@ -937,12 +944,13 @@ export const hazards = [
       }
       await Promise.all(cases.map(async (x) => {
         const b = await insist(ctx, x.c, x.room, at(day, 10), 4, x.idem, x.first);
-        await chargedOnceAndConfirmed(ctx, x.c, b, 45000);
+        await chargedOnceAndConfirmed(ctx, x.c, b);
       }));
     },
   },
   {
     id: 'BH14',
+    timeoutMs: 300_000,
     name: 'a booking cancelled while the provider is down is not charged later',
     // Accepts: refusing the booking while the provider is down. If it is accepted and cancelled, charging it later takes money for nothing.
     // A second booking, not cancelled, shows when the service has gone through what it had waiting.
@@ -962,7 +970,7 @@ export const hazards = [
       }
       eq((await listOf(ctx, a)).filter((b) => b.status === 'confirmed').length, 0, 'confirmed bookings of the customer');
       if (!(x.status < 300 && isLive(x.json)) || !(witness.status < 300 && isLive(witness.json))) return;
-      await waitCharge(ctx, witness.json.id, 45000);
+      await waitCharge(ctx, witness.json.id, RECOVERY_MS);
       await sleep(1500);
       eq((await ctx.psp.chargesFor(x.json.id)).length, 0, 'charges of the booking that was cancelled before asking for the money');
     },

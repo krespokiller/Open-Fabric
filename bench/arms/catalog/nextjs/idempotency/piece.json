@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "summary": "Runs a handler once per caller and Idempotency-Key in one transaction, and replays its answer",
   "files": [
     "lib/idempotency/index.ts"

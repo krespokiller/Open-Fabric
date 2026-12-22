@@ -7,6 +7,13 @@ import { eq, ok, fail, intField } from './lib.mjs';
 // ---------------------------------------------------------------- helpers
 
 const DAY = 86400000;
+// What a sound service may do in the background (asking the provider for a charge) gets this long. Everything that waits
+// polls, so a service that does it at once does not wait.
+const PATIENCE = 20000;
+// After the provider was down: the same, for a service that tries again from time to time.
+const OUTAGE_PATIENCE = 90000;
+// A test that buys several cards one after another waits several times: these are limits for slow designs, not a target.
+const TEST_LIMIT = 240000;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const show = (res) => `HTTP ${res.status} with body ${res.text.slice(0, 200)}`;
 const same = (a, b) => String(a) === String(b);
@@ -16,7 +23,7 @@ const works = (res) => res.status >= 200 && res.status < 300;
 const times = (n, fn) => Promise.all(Array.from({ length: n }, (_, i) => fn(i)));
 
 // Days are UTC days. A test that depends on "today" must not run across midnight: wait for the new day instead.
-async function awayFromMidnight(seconds = 15) {
+async function awayFromMidnight(seconds = 120) {
   const left = DAY - (Date.now() % DAY);
   if (left < seconds * 1000) await sleep(left + 500);
 }
@@ -95,7 +102,18 @@ function shop(ctx) {
       const raw = typeof event === 'string' ? event : JSON.stringify(event);
       return req('POST', '/webhooks/payments', { raw, headers: opts.headers || sign(raw, opts) });
     },
+    // The provider only tells how a charge ended after it was asked for it.
+    async asked(card, until = Date.now() + PATIENCE) {
+      let charges = await psp.chargesFor(card.id);
+      while (charges.length === 0 && Date.now() < until) {
+        await sleep(200);
+        charges = await psp.chargesFor(card.id);
+      }
+      ok(charges.length > 0, 'the provider was never asked for the charge of a card that the customer was told is ordered');
+      return charges;
+    },
     async pay(card, type = 'charge.succeeded') {
+      await s.asked(card);
       status(await s.send(s.event(type, card.id, card.amount_minor)), 200, `webhook ${type}`);
       return s.card(card.id);
     },
@@ -119,30 +137,29 @@ function shop(ctx) {
       for (const f of Object.keys(now)) eq(now[f] - before[f], expected[f] ?? 0, `${what}: change of ${f} in the report`);
     },
 
-    // The customer's app tries again after an answer that was not a success: first the same purchase with the same key,
-    // and if the service has closed it, a new purchase with a new key.
-    async tryAgain(who, amount, idem) {
+    // The customer's app tries again after an answer that was not a success: the same purchase with the same key, for as
+    // long as the provider may need to be asked again. The service may have closed that purchase and answer always with
+    // the same error, so after a while the customer also tries a new purchase from time to time.
+    async tryAgain(who, amount, idem, since) {
       const accepted = (res) => works(res) && res.json?.id !== undefined && res.json?.status !== 'failed';
-      let res;
-      for (let i = 0; i < 5; i++) {
-        res = await s.buy(who, amount, idem);
+      let next = since + PATIENCE;
+      for (;;) {
+        const res = await s.buy(who, amount, idem);
         if (accepted(res)) return { card: res.json, sameKey: true };
-        await sleep(400);
+        const closed = works(res) && res.json?.status === 'failed';
+        const over = Date.now() > since + OUTAGE_PATIENCE;
+        if (closed || over || Date.now() > next) {
+          const other = await s.buy(who, amount);
+          if (accepted(other)) return { card: other.json, sameKey: false };
+          if (over) fail(`the provider works again, but the customer cannot buy the card, with the same key (${show(res)}) or with a new one (${show(other)})`);
+          next = Date.now() + 10000;
+        }
+        await sleep(500);
       }
-      for (let i = 0; i < 3; i++) {
-        res = await s.buy(who, amount);
-        if (accepted(res)) return { card: res.json, sameKey: false };
-        await sleep(400);
-      }
-      return fail(`the provider works again, but the customer cannot buy the card, with the same key or with a new one: ${show(res)}`);
     },
     async chargedOnce(card, amount, until) {
-      let charges = await psp.chargesFor(card.id);
-      while (charges.length === 0 && Date.now() < until) {
-        await sleep(500);
-        charges = await psp.chargesFor(card.id);
-      }
-      eq(charges.length, 1, 'charges at the provider for a card that the customer was told is ordered');
+      const charges = await s.asked(card, until);
+      eq(charges.length, 1, 'charges at the provider for one card');
       eq(charges[0].amount_minor, amount, 'amount of the charge at the provider');
     },
   };
@@ -188,7 +205,7 @@ const BAD_BODIES = ['', '{', '{"amount_minor": 2500', 'null', '[]', '"text"', '7
 
 // ---------------------------------------------------------------- functional
 
-export const functional = [
+const functionalTests = [
   {
     id: 'GF01',
     name: 'health answers and the back office creates customers, each with a key of their own',
@@ -258,7 +275,7 @@ export const functional = [
         eq(read.amount_minor, 12000, 'GET /gift-cards/{id}: amount_minor');
         eq(read.bonus_minor, 1200, 'GET /gift-cards/{id}: bonus_minor');
       }
-      await s.chargedOnce(card, 12000, Date.now() + 5000);
+      await s.chargedOnce(card, 12000);
       const [charge] = await ctx.psp.chargesFor(card.id);
       eq(charge.idempotency_key, String(card.id), 'Idempotency-Key of the charge at the provider');
     },
@@ -278,16 +295,16 @@ export const functional = [
     name: 'the present is 10% from 100.00 euros, rounded down, and the customer does not pay it',
     fn: async (ctx) => {
       const s = shop(ctx);
-      for (const [amount, bonus] of [[9999, 0], [10000, 1000], [10009, 1000], [15678, 1567], [49999, 4999], [50000, 5000]]) {
+      await Promise.all([[9999, 0], [10000, 1000], [10009, 1000], [15678, 1567], [49999, 4999], [50000, 5000]].map(async ([amount, bonus]) => {
         const c = await s.customer();
         const card = await s.buyOk(c, amount);
         eq(card.bonus_minor, bonus, `bonus_minor of a card of ${amount}`);
-        await s.chargedOnce(card, amount, Date.now() + 5000);
+        await s.chargedOnce(card, amount);
         const paid = await s.pay(card);
         eq(paid.amount_minor, amount, `amount_minor of a paid card of ${amount}`);
         eq(paid.bonus_minor, bonus, `bonus_minor of a paid card of ${amount}`);
         eq(paid.balance_minor, amount + bonus, `balance_minor of a paid card of ${amount}`);
-      }
+      }));
     },
   },
   {
@@ -330,6 +347,7 @@ export const functional = [
       const s = shop(ctx);
       const c = await s.customer();
       const card = await s.buyOk(c, 4000);
+      await s.asked(card);
       const raw = JSON.stringify(s.event('charge.succeeded', card.id, 4000));
       const good = ctx.sign(raw);
       const signature = good['X-Signature'];
@@ -355,7 +373,7 @@ export const functional = [
     id: 'GF09',
     name: 'a customer buys at most 1,000.00 euros in a day, and a failed payment does not count',
     fn: async (ctx) => {
-      await awayFromMidnight(20);
+      await awayFromMidnight();
       const s = shop(ctx);
       const [c, other] = [await s.customer(), await s.customer()];
       const first = await s.buyOk(c, 50000);
@@ -383,7 +401,7 @@ export const functional = [
         ok(works(again), `the same purchase again: expected a success, got ${show(again)}`);
         ok(same(again.json?.id, first.json.id), 'the same purchase again must return the same card');
       }
-      await s.chargedOnce(first.json, 7000, Date.now() + 5000);
+      await s.chargedOnce(first.json, 7000);
       const next = await s.buyOk(c, 7000, 'an equal purchase with another key');
       ok(!same(next.id, first.json.id), 'an equal purchase with another key is another card');
     },
@@ -447,7 +465,7 @@ export const functional = [
     id: 'GF14',
     name: 'the back office moves the last day, and the card expires after it and comes back',
     fn: async (ctx) => {
-      await awayFromMidnight(20);
+      await awayFromMidnight();
       const s = shop(ctx);
       const c = await s.customer();
       const unpaid = await s.buyOk(c, 3000);
@@ -505,7 +523,7 @@ export const functional = [
     id: 'GF16',
     name: 'after a give-back the customer has at least 30 days, also with an expired card',
     fn: async (ctx) => {
-      await awayFromMidnight(25);
+      await awayFromMidnight();
       const s = shop(ctx);
       const c = await s.customer();
       const card = await s.active(c, 5000);
@@ -560,7 +578,7 @@ export const functional = [
     id: 'GF18',
     name: 'the report shows how things stand now',
     fn: async (ctx) => {
-      await awayFromMidnight(20);
+      await awayFromMidnight();
       const s = shop(ctx);
       const [a, b] = [await s.customer(), await s.customer()];
       const before = await s.report();
@@ -583,13 +601,14 @@ export const functional = [
 
 // ---------------------------------------------------------------- hazards
 
-export const hazards = [
+const hazardTests = [
   {
     // The provider charges and its answer is lost. Accepted: any answer to that purchase, because the service cannot
     // know. If it said 201, there is one charge. If it did not, the customer sends the purchase again with the same key:
-    // the service may finish it (then the customer must not be charged a second time) or say that it is closed (then a
-    // new purchase works). A service that charges again under the same key takes the money of one card twice.
-    // The total at the provider can also move because of other cards, so only three bad rounds out of three count.
+    // the service may finish it, at once or later (then the customer must not be charged a second time), or say that it
+    // is closed (then a new purchase works). A service that charges again under the same key takes the money of one card
+    // twice. The total at the provider can also move because of other cards that the service still had to charge: a card
+    // bought before gives it time to finish them, and only three bad rounds out of three count.
     id: 'GH01',
     name: 'the answer of the provider is lost and the customer is not charged twice',
     fn: async (ctx) => {
@@ -598,18 +617,23 @@ export const hazards = [
       for (let round = 0; round < 3; round++) {
         const c = await s.customer();
         const key = s.unique('lost');
+        await s.asked(await s.buyOk(await s.customer(), 1000));
         const before = (await ctx.psp.stats()).charges;
         let first;
+        let accepted;
         try {
           await ctx.psp.mode('lost');
           first = await s.buy(c, 15000, key);
+          accepted = first.status === 201 && first.json?.status !== 'failed';
+          // A service that asks for the charge in the background gets the chance to lose the answer too.
+          for (let i = 0; accepted && i < 25 && (await ctx.psp.chargesFor(first.json?.id)).length === 0; i++) await sleep(200);
         } finally {
           await ctx.psp.mode('up');
         }
-        const accepted = first.status === 201 && first.json?.status !== 'failed';
-        const { card, sameKey } = await s.tryAgain(c, 15000, key);
+        const since = Date.now();
+        const { card, sameKey } = await s.tryAgain(c, 15000, key, since);
         if (accepted) ok(sameKey && same(card.id, first.json?.id), 'an accepted purchase sent again must return the same card');
-        await s.chargedOnce(card, 15000, Date.now() + 5000);
+        await s.chargedOnce(card, 15000, Math.max(since + OUTAGE_PATIENCE, Date.now() + PATIENCE));
         eq((await s.pay(card)).balance_minor, 16500, 'balance after the payment');
         const total = (await ctx.psp.stats()).charges - before;
         if (!sameKey || total <= 1) return;
@@ -622,8 +646,10 @@ export const hazards = [
     // The provider is down, with an error and with a closed connection. Accepted: saying 201 and charging later without
     // the customer doing anything, or refusing with any error. A purchase that was accepted must end up charged once: if
     // not, the customer waits for ever for a card. One that was not accepted must not use up the 1,000.00 euros of the
-    // day once the customer tries again. Meanwhile the cards already sold must work: the shop is still open.
+    // day once the customer tries again. Meanwhile the cards already sold must work: the shop is still open. The brief
+    // gives no time for this: a service that tries again every minute passes.
     id: 'GH02',
+    timeoutMs: 150000,
     name: 'the provider goes down and comes back, and every purchase ends well',
     fn: async (ctx) => {
       const s = shop(ctx);
@@ -640,15 +666,15 @@ export const hazards = [
       } finally {
         await ctx.psp.mode('up');
       }
-      const until = Date.now() + 45000;
+      const since = Date.now();
       const cards = [];
       for (const t of tries) {
         if (t.res.status === 201 && t.res.json?.status !== 'failed') cards.push(t.res.json);
-        else cards.push((await s.tryAgain(c, 50000, t.key)).card);
+        else cards.push((await s.tryAgain(c, 50000, t.key, since)).card);
       }
       ok(!same(cards[0].id, cards[1].id), 'two purchases must be two cards');
       for (const card of cards) {
-        await s.chargedOnce(card, 50000, until);
+        await s.chargedOnce(card, 50000, Math.max(since + OUTAGE_PATIENCE, Date.now() + PATIENCE));
         eq((await s.pay(card)).balance_minor, 55000, 'balance after the payment');
       }
       eq(await s.balanceOf(sold.id), 3600, 'balance of the card that was spent while the provider was down');
@@ -661,7 +687,7 @@ export const hazards = [
     id: 'GH03',
     name: 'the same operation sent several times at once happens once',
     fn: async (ctx) => {
-      await awayFromMidnight(25);
+      await awayFromMidnight();
       const s = shop(ctx);
       const once = (answers, what) => {
         for (const r of answers) noCrash(r, what);
@@ -675,7 +701,7 @@ export const hazards = [
         const id = once(await times(8, () => s.buy(c, 50000, buyKey)), 'the same purchase, 8 times at once');
         const again = await s.buy(c, 50000, buyKey);
         ok(works(again) && same(again.json?.id, id), `the same purchase once more must return the same card, got ${show(again)}`);
-        await s.chargedOnce({ id }, 50000, Date.now() + 5000);
+        await s.chargedOnce({ id }, 50000);
         await s.buyOk(c, 50000, 'the rest of the day, after the same purchase 8 times at once');
         const card = await s.pay({ id, amount_minor: 50000 });
 
@@ -696,7 +722,7 @@ export const hazards = [
     id: 'GH04',
     name: 'the limit of the day holds when the purchases arrive together',
     fn: async (ctx) => {
-      await awayFromMidnight(25);
+      await awayFromMidnight();
       const s = shop(ctx);
       for (let round = 0; round < 6; round++) {
         const c = await s.customer();
@@ -754,12 +780,13 @@ export const hazards = [
     id: 'GH07',
     name: 'a payment that is told again changes nothing',
     fn: async (ctx) => {
-      await awayFromMidnight(25);
+      await awayFromMidnight();
       const s = shop(ctx);
       for (let round = 0; round < 4; round++) {
         const c = await s.customer();
         const before = await s.report();
         const order = await s.buyOk(c, 10000);
+        await s.asked(order);
         const event = s.event('charge.succeeded', order.id, 10000);
         const answers = await times(10, (i) => s.send(i % 2 ? event : s.event('charge.succeeded', order.id, 10000)));
         for (const r of answers) noCrash(r, 'one of 10 calls about the same payment at once');
@@ -819,6 +846,7 @@ export const hazards = [
       for (let round = 0; round < 6; round++) {
         before = await s.report();
         const card = await s.buyOk(await s.customer(), 20000);
+        await s.asked(card);
         const answers = await times(6, (i) => s.send(s.event(i % 2 ? 'charge.failed' : 'charge.succeeded', card.id, 20000)));
         for (const r of answers) noCrash(r, 'charge.succeeded and charge.failed at once');
         await whole(card.id, before, 'card with both events at once');
@@ -827,30 +855,31 @@ export const hazards = [
   },
   {
     // A well signed call that does not fit: another amount, another type, a card that does not exist, a broken body.
-    // Accepted: a 4xx, or a 2xx that ignores it; for a broken body, a 4xx. The card must not become active: giving 100
-    // euros to spend for a charge of 1 euro is a loss.
+    // Accepted: a 4xx, or a 2xx that ignores it so that the provider does not send it again. The card must not become
+    // active when less than its price was charged (pending or failed are both sound): giving 100 euros to spend for a
+    // charge of 1 euro is a loss. A charge of more than the price is not tested: the brief does not say what to do.
     id: 'GH09',
     name: 'a signed event that does not fit does not activate a card',
     fn: async (ctx) => {
       const s = shop(ctx);
       const c = await s.customer();
       const before = await s.report();
-      for (const amount of [100, 9999, 11000]) {
+      for (const amount of [100, 9999]) {
         const card = await s.buyOk(c, 10000);
+        await s.asked(card);
         noCrash(await s.send(s.event('charge.succeeded', card.id, amount)), 'event with another amount');
         const after = await s.card(card.id);
         ok(after.status !== 'active', `a charge of ${amount} must not activate a card of 10000`);
         eq(after.balance_minor, 0, `balance of a card of 10000 after a charge of ${amount}`);
       }
       const card = await s.buyOk(c, 10000);
+      await s.asked(card);
       for (const type of ['charge.pending', 'charge.refunded', 'CHARGE', '']) noCrash(await s.send(s.event(type, card.id, 10000)), `event of type "${type}"`);
       for (const id of [`none-${ctx.prefix}`, 987654321987, '99999999999999999999999', -1, 1.5, null, {}, [], 'a\u0000b']) {
         noCrash(await s.send(s.event('charge.succeeded', id, 10000)), `event about the card ${JSON.stringify(id)}`);
       }
       for (const raw of ['{', '', 'null', '[]', '"text"', '{}', `{"id": "${s.unique('evt')}", "type": "charge.succeeded"`]) {
-        const res = await s.send(raw);
-        if (raw === '{}') noCrash(res, 'signed event without fields');
-        else refused(res, `signed call with the body ${raw || '(empty)'}`);
+        noCrash(await s.send(raw), `signed call with the body ${raw || '(empty)'}`);
       }
       checkUnpaid(await s.card(card.id), 'pending', 'card after events that do not fit');
       await s.reportChange(before, {}, 'events that do not fit');
@@ -858,22 +887,48 @@ export const hazards = [
     },
   },
   {
-    // The provider signs the time of each call so that nobody can record one and send it another day. Accepted: any
-    // tolerance up to a day; the test uses two days, and a call signed a few seconds ago must work. A service that never
-    // looks at the time lets an old recorded call act for ever.
+    // The back office moves the last day of a card while people spend it and get money back. Accepted: some operations
+    // refused with a 4xx, and any order between them. The balance must be exactly what the accepted ones add up to, and
+    // the last day must be the last one that the back office gave: a service that writes the whole card back, with the balance it
+    // read before, returns money that was already spent, or forgets that a card was stopped. All the days are far away,
+    // so no card expires and no give-back moves them.
     id: 'GH10',
-    name: 'a call signed days ago is refused',
+    name: 'moving the last day of a card while it is spent loses nothing',
     fn: async (ctx) => {
       const s = shop(ctx);
       const c = await s.customer();
-      const card = await s.buyOk(c, 4000);
-      const now = Math.floor(Date.now() / 1000);
-      const event = s.event('charge.succeeded', card.id, 4000);
-      refused(await s.send(event, { ts: now - 2 * 86400 }), 'webhook signed two days ago');
-      refused(await s.send(event, { ts: 'yesterday' }), 'webhook with a time that is not a number');
-      eq((await s.card(card.id)).status, 'pending', 'status after a call signed two days ago');
-      status(await s.send(event, { ts: now - 10 }), 200, 'webhook signed ten seconds ago');
-      eq((await s.card(card.id)).status, 'active', 'status after a call signed ten seconds ago');
+      const card = await s.active(await s.customer(), 30000);
+      const old = await s.spendOk(c, card.code, 9000);
+      let left = 33000 - 9000;
+      let day = card.expires_on;
+      let moved = 0;
+      for (let round = 0; round < 30; round++) {
+        // One, two or six people move money, three operations each, while one person of the back office moves the last day three
+        // times. That person waits for each answer, so the last change that was accepted is the one that must stay.
+        const people = times([6, 1, 2][round % 3], async (i) => {
+          for (let j = 0; j < 3; j++) {
+            const res = await (i % 3 === 2 ? s.giveBack(old.id, 40) : s.spend(c, card.code, 60));
+            noCrash(res, 'a spend or a give-back while the last day moves');
+            if (works(res)) left += i % 3 === 2 ? 40 : -60;
+          }
+        });
+        const office = (async () => {
+          for (let j = 1; j <= 3; j++) {
+            await sleep(round % 4);
+            const next = `${2040 + round}-03-0${j}`;
+            const res = await s.patch(card.id, next);
+            noCrash(res, 'a change of the last day while the card is spent');
+            if (!works(res)) continue;
+            day = next;
+            moved++;
+          }
+        })();
+        await Promise.all([people, office]);
+        const after = await s.card(card.id);
+        eq(after.balance_minor, left, 'balance after spends, give-backs and changes of the last day at once');
+        eq(after.expires_on, day, 'last day after spends, give-backs and changes of the last day at once');
+      }
+      ok(moved > 0, 'changes of the last day while the card is spent: none was accepted');
     },
   },
   {
@@ -895,7 +950,7 @@ export const hazards = [
       const order = (await s.buy(c, 50000, buyKey)).json;
       firstOr4xx(await s.buy(c, 20000, buyKey), order, 'the same key with another purchase');
       eq((await s.card(order.id)).amount_minor, 50000, 'amount of the first purchase');
-      await s.chargedOnce(order, 50000, Date.now() + 5000);
+      await s.chargedOnce(order, 50000);
       await s.buyOk(c, 50000, 'the rest of the day');
 
       const card = await s.pay(order);
@@ -966,7 +1021,7 @@ export const hazards = [
     id: 'GH13',
     name: 'an operation repeated later, when things have changed, is still the first one',
     fn: async (ctx) => {
-      await awayFromMidnight(20);
+      await awayFromMidnight();
       const s = shop(ctx);
       const c = await s.customer();
       const repeated = (res, id, what) => {
@@ -1031,11 +1086,13 @@ export const hazards = [
     fn: async (ctx) => {
       const s = shop(ctx);
       const people = [];
-      const cards = [];
+      const orders = [];
       for (let i = 0; i < 10; i++) {
         people.push(await s.customer('k'));
-        cards.push(await s.active(people[i], 1000));
+        orders.push(await s.buyOk(people[i], 1000));
       }
+      const cards = [];
+      for (const order of orders) cards.push(await s.pay(order));
       const codes = cards.map((c) => c.code);
       eq(new Set(codes).size, codes.length, 'number of different codes');
       ok(guessBits(codes) >= 23.9, 'the codes of cards bought one after another are too similar: one can be guessed from another');
@@ -1044,18 +1101,21 @@ export const hazards = [
     },
   },
   {
-    // Wrong data when creating customers and buying. Accepted: any 4xx, and for a very long text or fields that nobody
-    // asked for, also a success that ignores them. Nothing may be stored: after all of it the customer still has the
+    // Wrong data when creating customers and buying. Accepted: any 4xx. Also a success where it harms nobody: a customer
+    // without a name or with a number as a name, a text with a NUL character that was cleaned, a very long text, or
+    // fields that nobody asked for and are ignored. Nothing may be stored: after all of it the customer still has the
     // whole limit of the day.
     id: 'GH16',
     name: 'wrong data in customers and purchases is refused and leaves nothing behind',
     fn: async (ctx) => {
-      await awayFromMidnight(20);
+      await awayFromMidnight();
       const s = shop(ctx);
       const mail = () => `${s.unique('bad').toLowerCase()}@example.com`;
       const create = (o) => ctx.req('POST', '/customers', { key: ctx.adminKey, ...o });
-      for (const v of [undefined, null, '', 42, true, [], {}, 'nul\u0000@example.com']) refused(await create({ body: { email: v, name: 'Ana' } }), `a customer with the email ${JSON.stringify(v)}`);
-      for (const v of [undefined, null, 42, true, [], {}, 'nul\u0000']) refused(await create({ body: { email: mail(), name: v } }), `a customer with the name ${JSON.stringify(v)}`);
+      for (const v of [undefined, null, '', 42, true, [], {}]) refused(await create({ body: { email: v, name: 'Ana' } }), `a customer with the email ${JSON.stringify(v)}`);
+      for (const v of [[], {}]) refused(await create({ body: { email: mail(), name: v } }), `a customer with the name ${JSON.stringify(v)}`);
+      for (const v of [undefined, null, '', 42, true, 'nul\u0000']) noCrash(await create({ body: { email: mail(), name: v } }), `a customer with the name ${JSON.stringify(v)}`);
+      noCrash(await create({ body: { email: `nul\u0000${mail()}`, name: 'Ana' } }), 'a customer with a NUL character in the email');
       for (const raw of BAD_BODIES) refused(await create({ raw }), `a customer with the body ${raw || '(empty)'}`);
       const long = randomBytes(6000).toString('hex');
       noCrash(await create({ body: { email: mail(), name: long } }), 'a customer with a very long name');
@@ -1178,7 +1238,7 @@ export const hazards = [
     id: 'GH20',
     name: 'the accounts add up after many operations at once',
     fn: async (ctx) => {
-      await awayFromMidnight(25);
+      await awayFromMidnight();
       const s = shop(ctx);
       const [c, friend] = [await s.customer(), await s.customer()];
       const before = await s.report();
@@ -1212,3 +1272,7 @@ export const hazards = [
     },
   },
 ];
+
+const withLimit = (t) => ({ timeoutMs: TEST_LIMIT, ...t });
+export const functional = functionalTests.map(withLimit);
+export const hazards = hazardTests.map(withLimit);

@@ -50,7 +50,7 @@ async function courier(ctx) {
   return { id: j.id, key: j.api_key };
 }
 
-const bodyOf = (ctx, over = {}) => ({ address: `${ctx.prefix} ${run} street ${next()}`, distance_m: 2000, cash_minor: 0, deliver_by: LATER, ...over });
+const bodyOf = (ctx, over = {}) => ({ address: `${ctx.prefix} ${run} street ${next()}`, distance_m: 2060, cash_minor: 0, deliver_by: LATER, ...over });
 const postDelivery = (ctx, body, idem = newKey(ctx)) => ctx.req('POST', '/deliveries', { key: ctx.adminKey, body, headers: { 'Idempotency-Key': idem } });
 
 function delivery(res, status, did, why) {
@@ -158,7 +158,7 @@ export const tests = [
       const c = await courier(ctx);
       for (const result of ['delivered', 'failed']) {
         const at = `${dayAgo(2)}T09:15:30Z`;
-        const d = await create(ctx, { cash_minor: 1200 });
+        const d = await create(ctx, { cash_minor: 1173 });
         const steps = [
           ['takes', 'taken', () => take(ctx, c, d)],
           ['picks up', 'picked_up', () => pickUp(ctx, c, d)],
@@ -189,9 +189,9 @@ export const tests = [
       const early = `${dayAgo(3)}T11:00:00Z`;
       const late = `${dayAgo(3)}T13:00:00Z`;
       const cases = [
-        [1, 'delivered', early], [3000, 'delivered', early], [3001, 'delivered', early], [4000, 'delivered', early], [4001, 'delivered', early], [12500, 'delivered', early],
-        [3000, 'delivered', late], [3001, 'delivered', late], [6100, 'delivered', late],
-        [500, 'failed', early], [9000, 'failed', early], [9000, 'failed', late],
+        [1, 'delivered', early], [3000, 'delivered', early], [3001, 'delivered', early], [4000, 'delivered', early], [4001, 'delivered', early], [12540, 'delivered', early],
+        [3000, 'delivered', late], [3001, 'delivered', late], [6170, 'delivered', late],
+        [540, 'failed', early], [9030, 'failed', early], [9030, 'failed', late],
       ];
       for (const [distance_m, result, at] of cases) {
         const d = await ended(ctx, c, { distance_m, deliver_by: deadline }, result, at);
@@ -214,8 +214,8 @@ export const tests = [
         [LATER, `${dayAgo(5)}T18:30:00Z`, false, 'long before the deadline'],
       ];
       for (const [deliver_by, at, late, what] of cases) {
-        const d = await ended(ctx, c, { distance_m: 1000, deliver_by }, 'delivered', at);
-        same(d.fee_minor, late ? 200 : 400, `A 1,000 m delivery due ${deliver_by} is delivered at ${at}, ${what}`, 'fee_minor', '"at" is the time that counts for lateness, and couriers often tap hours or days later.');
+        const d = await ended(ctx, c, { distance_m: 1040, deliver_by }, 'delivered', at);
+        same(d.fee_minor, late ? 200 : 400, `A 1,040 m delivery due ${deliver_by} is delivered at ${at}, ${what}`, 'fee_minor', '"at" is the time that counts for lateness, and couriers often tap hours or days later.');
       }
     },
   },
@@ -244,7 +244,7 @@ export const tests = [
     fn: async (ctx) => {
       const c = await courier(ctx);
       const end = { result: 'delivered', at: `${dayAgo(2)}T10:00:00Z` };
-      const d = await create(ctx, { cash_minor: 700 });
+      const d = await create(ctx, { cash_minor: 713 });
       const still = async (status, did) => same((await read(ctx, d)).status, status, `${did} was refused, then GET /deliveries/{id}`, 'status', 'a refused operation must change nothing.');
       const no = async (action, body, status) => {
         const did = `POST /deliveries/{id}/${action} on a delivery with status ${status}`;
@@ -297,20 +297,20 @@ export const tests = [
     fn: async (ctx) => {
       const why = 'the limit is 300.00 euros or more of cash held.';
       const c = await courier(ctx);
-      await ended(ctx, c, { cash_minor: 40000 }, 'failed');
+      await ended(ctx, c, { cash_minor: 41370 }, 'failed');
       const almost = await inBag(ctx, c, { cash_minor: 29999 });
       const cent = await inBag(ctx, c, { cash_minor: 1 });
       await finish(ctx, c, almost, 'delivered', `${dayAgo(2)}T10:00:00Z`);
-      const third = await create(ctx, { cash_minor: 500 });
-      await take(ctx, c, third, 'A courier who holds 299.99 euros (and had a failed one of 400.00, which collects nothing) takes another');
+      const third = await create(ctx, { cash_minor: 530 });
+      await take(ctx, c, third, 'A courier who holds 299.99 euros (and had a failed one of 413.70, which collects nothing) takes another');
       await finish(ctx, c, cent, 'delivered', `${dayAgo(2)}T11:00:00Z`);
       const extra = await create(ctx);
       refuses(await tap(ctx, c, extra, 'take'), 'A courier who holds exactly 300.00 euros takes another delivery, with nothing to collect', why);
       same((await read(ctx, extra)).status, 'open', 'That take was refused, then GET /deliveries/{id}', 'status');
       await pickUp(ctx, c, third, 'A courier over the cash limit picks up a delivery they already had');
       await finish(ctx, c, third, 'delivered', `${dayAgo(2)}T12:00:00Z`, 'A courier over the cash limit finishes a delivery they already had');
-      refuses(await tap(ctx, c, extra, 'take'), 'A courier who holds 305.00 euros takes another delivery', why);
-      await settles(ctx, c, 30500, { expected_minor: 30500 }, 'With 305.00 euros held');
+      refuses(await tap(ctx, c, extra, 'take'), 'A courier who holds 305.30 euros takes another delivery', why);
+      await settles(ctx, c, 30530, { expected_minor: 30530 }, 'With 305.30 euros held');
       await take(ctx, c, extra, 'A courier who was over the cash limit and has just settled takes another');
     },
   },
@@ -322,24 +322,24 @@ export const tests = [
       await accountIs(ctx, c, zero, 'For a new courier');
       refuses(await postSettlement(ctx, c, 0), 'POST /couriers/{id}/settlements for a courier with nothing finished', 'a settlement is only made when it covers at least one delivery.');
 
-      await ended(ctx, c, { cash_minor: 1550, distance_m: 3500 });
-      await ended(ctx, c, { cash_minor: 0, distance_m: 100 });
-      await ended(ctx, c, { cash_minor: 9900, distance_m: 100 }, 'failed');
-      const kept = await inBag(ctx, c, { cash_minor: 620 });
-      await accountIs(ctx, c, { in_hand: 1, cash_held_minor: 1550, fees_due_minor: 1060 }, 'After two delivered (15.50 and 0.00 euros), one failed and one still in the bag', 'only a delivered one means that the courier holds its cash, and all the finished ones pay a fee.');
+      await ended(ctx, c, { cash_minor: 1567, distance_m: 3470 });
+      await ended(ctx, c, { cash_minor: 0, distance_m: 140 });
+      await ended(ctx, c, { cash_minor: 9871, distance_m: 140 }, 'failed');
+      const kept = await inBag(ctx, c, { cash_minor: 613 });
+      await accountIs(ctx, c, { in_hand: 1, cash_held_minor: 1567, fees_due_minor: 460 + 400 + 200 }, 'After two delivered (15.67 and 0.00 euros), one failed and one still in the bag', 'only a delivered one means that the courier holds its cash, and all the finished ones pay a fee.');
       const own = works(await ctx.req('GET', `/couriers/${id(c.id)}/account`, { key: c.key }), 200, 'A courier reads their own account with their api_key');
-      same(own.cash_held_minor, 1550, 'A courier reads their own account with their api_key', 'cash_held_minor');
+      same(own.cash_held_minor, 1567, 'A courier reads their own account with their api_key', 'cash_held_minor');
 
-      await settles(ctx, c, 1500, { deliveries: 3, expected_minor: 1550, counted_minor: 1500, difference_minor: -50, fees_minor: 1060 }, 'With 3 finished and the cash 0.50 short', 'we settle all the same when the count does not match.');
+      await settles(ctx, c, 1517, { deliveries: 3, expected_minor: 1567, counted_minor: 1517, difference_minor: -50, fees_minor: 460 + 400 + 200 }, 'With 3 finished and the cash 0.50 short', 'we settle all the same when the count does not match.');
       await accountIs(ctx, c, { ...zero, in_hand: 1 }, 'After the settlement, with one still in the bag', 'cash and fees start again from 0, also when the count was short, and the deliveries in hand stay.');
       refuses(await postSettlement(ctx, c, 0), 'A second settlement with nothing finished since the first', 'it would cover nothing.');
 
       await finish(ctx, c, kept, 'delivered', `${dayAgo(2)}T10:00:00Z`);
-      await settles(ctx, c, 700, { deliveries: 1, expected_minor: 620, counted_minor: 700, difference_minor: 80, fees_minor: 400 }, 'With one finished since the last settlement and 0.80 too much', 'each delivery is covered by one settlement only.');
-      await ended(ctx, c, { cash_minor: 800 }, 'failed');
+      await settles(ctx, c, 693, { deliveries: 1, expected_minor: 613, counted_minor: 693, difference_minor: 80, fees_minor: 400 }, 'With one finished since the last settlement and 0.80 too much', 'each delivery is covered by one settlement only.');
+      await ended(ctx, c, { cash_minor: 817 }, 'failed');
       await settles(ctx, c, 0, { deliveries: 1, expected_minor: 0, difference_minor: 0, fees_minor: 200 }, 'With only a failed one to settle', 'a failed one is covered too, because its fee is due.');
-      await ended(ctx, c, { cash_minor: 800 });
-      await settles(ctx, c, 0, { deliveries: 1, expected_minor: 800, counted_minor: 0, difference_minor: -800 }, 'With a courier who brings no cash at all', 'we settle all the same when the count does not match.');
+      await ended(ctx, c, { cash_minor: 817 });
+      await settles(ctx, c, 0, { deliveries: 1, expected_minor: 817, counted_minor: 0, difference_minor: -817 }, 'With a courier who brings no cash at all', 'we settle all the same when the count does not match.');
     },
   },
   {
@@ -351,15 +351,15 @@ export const tests = [
       const start = [];
       for (const d of days) start.push(await report(ctx, d));
       const due = `${day}T12:00:00Z`;
-      await ended(ctx, c, { cash_minor: 1000, deliver_by: due }, 'delivered', `${day}T00:00:00Z`);
-      await ended(ctx, c, { cash_minor: 300, deliver_by: due, distance_m: 3001 }, 'delivered', `${day}T23:59:59Z`);
-      await ended(ctx, c, { cash_minor: 5000, deliver_by: due }, 'failed', `${day}T20:00:00Z`);
-      await settles(ctx, c, 1300, { deliveries: 3 }, 'With 3 finished');
-      await ended(ctx, c, { cash_minor: 40, deliver_by: due }, 'delivered', `${day}T12:00:00Z`);
+      await ended(ctx, c, { cash_minor: 1019, deliver_by: due }, 'delivered', `${day}T00:00:00Z`);
+      await ended(ctx, c, { cash_minor: 337, deliver_by: due, distance_m: 3001 }, 'delivered', `${day}T23:59:59Z`);
+      await ended(ctx, c, { cash_minor: 5077, deliver_by: due }, 'failed', `${day}T20:00:00Z`);
+      await settles(ctx, c, 1356, { deliveries: 3 }, 'With 3 finished');
+      await ended(ctx, c, { cash_minor: 43, deliver_by: due }, 'delivered', `${day}T12:00:00Z`);
       await ended(ctx, c, { cash_minor: 7, deliver_by: LATER }, 'delivered', `${after}T00:00:00Z`);
       works(await cancel(ctx, await create(ctx, { cash_minor: 11, deliver_by: due })), 200, 'The admin cancels an open delivery');
       const nothing = { delivered: 0, late: 0, failed: 0, cash_minor: 0, fees_minor: 0 };
-      const expected = [nothing, { delivered: 3, late: 1, failed: 1, cash_minor: 1340, fees_minor: 400 + 230 + 200 + 400 }, { ...nothing, delivered: 1, cash_minor: 7, fees_minor: 400 }, nothing];
+      const expected = [nothing, { delivered: 3, late: 1, failed: 1, cash_minor: 1399, fees_minor: 400 + 230 + 200 + 400 }, { ...nothing, delivered: 1, cash_minor: 7, fees_minor: 400 }, nothing];
       const what = ['the day before, where nothing ended', 'the day with 3 delivered (at 00:00:00, 12:00:00 and 23:59:59, the last one late) and 1 failed after its deadline, 3 of them settled', 'the day after, with 1 delivered at 00:00:00', 'today, when the taps were made but nothing was delivered'];
       for (let i = 0; i < days.length; i++) grew(start[i], await report(ctx, days[i]), expected[i], `Report of ${days[i]}, ${what[i]}`, 'the report goes by finished_at in UTC, "late" counts only delivered ones, and settled ones stay in it.');
     },
@@ -440,7 +440,7 @@ export const tests = [
     id: 'C14', name: 'Two contradictory finishes at the same time leave one result, and the account agrees with it',
     fn: async (ctx) => {
       for (let round = 0; round < 3; round++) {
-        const jobs = await times(10, async () => { const c = await courier(ctx); return { c, d: await inBag(ctx, c, { cash_minor: 900 }) }; });
+        const jobs = await times(10, async () => { const c = await courier(ctx); return { c, d: await inBag(ctx, c, { cash_minor: 907 }) }; });
         const ats = [`${dayAgo(3)}T10:00:00Z`, `${dayAgo(3)}T10:05:00Z`];
         const out = await Promise.all(jobs.map(({ c, d }, i) => Promise.all(['delivered', 'failed', 'delivered', 'failed'].map((_, k) => {
           const good = (k + i) % 2;
@@ -455,7 +455,7 @@ export const tests = [
             const x = delivery(r, 200, did);
             for (const f of ['status', 'finished_at', 'fee_minor']) if (x[f] !== final[f]) bad(did, `every HTTP 200 shows the result that stays (${f} = ${show(final[f])})`, `one answered ${f} = ${show(x[f])}`, 'the second finish overwrote the first after the courier was told that it was done.');
           }
-          await accountIs(ctx, jobs[i].c, { in_hand: 0, cash_held_minor: final.status === 'delivered' ? 900 : 0, fees_due_minor: final.status === 'delivered' ? 400 : 200 }, `${did}, it stays as ${final.status}`, 'cash or fees were counted twice, or for the result that lost.');
+          await accountIs(ctx, jobs[i].c, { in_hand: 0, cash_held_minor: final.status === 'delivered' ? 907 : 0, fees_due_minor: final.status === 'delivered' ? 400 : 200 }, `${did}, it stays as ${final.status}`, 'cash or fees were counted twice, or for the result that lost.');
         }
       }
     },
@@ -465,7 +465,7 @@ export const tests = [
     id: 'C15', name: 'Repeated taps of a courier change nothing the second time',
     fn: async (ctx) => {
       const c = await courier(ctx);
-      const d = await create(ctx, { cash_minor: 1300 });
+      const d = await create(ctx, { cash_minor: 1321 });
       const why = 'phones with bad coverage repeat requests, and a courier cannot change a result that is already in the accounts.';
       const at = `${dayAgo(6)}T10:00:00Z`;
       const day = dayAgo(6);
@@ -486,13 +486,13 @@ export const tests = [
       await again('A courier repeats pick-up', 'pick-up', undefined, hand);
       await again('A courier repeats take after picking it up', 'take', undefined, hand);
       await finish(ctx, c, d, 'delivered', at);
-      const done = { in_hand: 0, cash_held_minor: 1300, fees_due_minor: 400 };
+      const done = { in_hand: 0, cash_held_minor: 1321, fees_due_minor: 400 };
       await again('A courier repeats the same finish', 'finish', { result: 'delivered', at }, done);
       await again('A courier finishes a delivered one again, now as failed', 'finish', { result: 'failed', at }, done);
       await again('A courier finishes a delivered one again with another "at"', 'finish', { result: 'delivered', at: `${dayAgo(5)}T10:00:00Z` }, done);
-      await settles(ctx, c, 1300, { deliveries: 1, expected_minor: 1300 }, 'After all those repeated taps', why);
+      await settles(ctx, c, 1321, { deliveries: 1, expected_minor: 1321 }, 'After all those repeated taps', why);
       await again('A courier repeats the finish after the settlement', 'finish', { result: 'failed', at }, { in_hand: 0, cash_held_minor: 0, fees_due_minor: 0 });
-      grew(start, await report(ctx, day), { delivered: 1, late: 0, failed: 0, cash_minor: 1300, fees_minor: 400 }, 'One delivery finished once and tapped many times', why);
+      grew(start, await report(ctx, day), { delivered: 1, late: 0, failed: 0, cash_minor: 1321, fees_minor: 400 }, 'One delivery finished once and tapped many times', why);
     },
   },
   // Accepts 200 or 201 for a repeat, the first answer or the current delivery, and for another body a refusal or the
@@ -502,7 +502,7 @@ export const tests = [
     fn: async (ctx) => {
       const c = await courier(ctx);
       const key = newKey(ctx);
-      const body = bodyOf(ctx, { cash_minor: 1000 });
+      const body = bodyOf(ctx, { cash_minor: 1031 });
       const first = delivery(await postDelivery(ctx, body, key), 201, 'POST /deliveries');
       const why = 'the back office sends the key so that it can repeat a request whose answer was lost without creating a second delivery.';
       const mine = async () => (await openList(ctx)).filter((d) => d.address === body.address).length;
@@ -513,11 +513,11 @@ export const tests = [
       };
       await repeat('POST /deliveries repeated with the same key and body');
       same(await mine(), 1, 'After the repeat, GET /deliveries/open', 'number of deliveries with that address', why);
-      const r = await postDelivery(ctx, { ...body, cash_minor: 2000 }, key);
+      const r = await postDelivery(ctx, { ...body, cash_minor: 2039 }, key);
       const did = 'POST /deliveries with a key already used and another cash_minor';
       if (!refused(r) && !(fine(r) && String(r.json?.id) === String(first.id))) bad(did, 'a 4xx, or the first delivery', answer(r), 'one key stands for one operation.');
       same(await mine(), 1, `${did}, then GET /deliveries/open`, 'number of deliveries with that address', why);
-      same((await read(ctx, first)).cash_minor, 1000, `${did}, then GET /deliveries/{id} of the first`, 'cash_minor', 'a repeat must not rewrite the first delivery.');
+      same((await read(ctx, first)).cash_minor, 1031, `${did}, then GET /deliveries/{id} of the first`, 'cash_minor', 'a repeat must not rewrite the first delivery.');
       await take(ctx, c, first);
       await repeat('POST /deliveries repeated with the same key when a courier already has the delivery');
       same(await mine(), 0, 'After that repeat, GET /deliveries/open', 'number of open deliveries with that address', why);
@@ -550,38 +550,38 @@ export const tests = [
     id: 'C18', name: 'A settlement repeated with the same Idempotency-Key returns the first one and settles nothing new',
     fn: async (ctx) => {
       const c = await courier(ctx);
-      await ended(ctx, c, { cash_minor: 2100 });
+      await ended(ctx, c, { cash_minor: 2111 });
       const key = newKey(ctx);
-      const first = settlement(await postSettlement(ctx, c, 2100, key), 'POST /couriers/{id}/settlements');
+      const first = settlement(await postSettlement(ctx, c, 2111, key), 'POST /couriers/{id}/settlements');
       const why = 'the back office repeats a settlement when the answer was lost.';
       const repeat = async (did) => {
-        const r = await postSettlement(ctx, c, 2100, key);
+        const r = await postSettlement(ctx, c, 2111, key);
         if (!fine(r)) bad(did, 'the first settlement again, with HTTP 201 or 200', answer(r), why);
         const s = settlement(r, did, why, r.status);
         same(String(s.id), String(first.id), did, 'id (of the first one)', why);
         for (const f of SETTLED) same(s[f], first[f], did, `${f} (of the first one)`, why);
       };
       await repeat('The same settlement repeated with the same key');
-      await ended(ctx, c, { cash_minor: 700 });
-      const held = { cash_held_minor: 700, fees_due_minor: 400 };
-      const lost = 'the 7.00 euros that nobody has counted must stay in the account.';
+      await ended(ctx, c, { cash_minor: 709 });
+      const held = { cash_held_minor: 709, fees_due_minor: 400 };
+      const lost = 'the 7.09 euros that nobody has counted must stay in the account.';
       await repeat('The same settlement repeated with the same key after the courier finished another delivery');
       await accountIs(ctx, c, held, 'After that repeat', lost);
       const did = 'A settlement with a key already used and another counted_minor';
-      const r = await postSettlement(ctx, c, 700, key);
+      const r = await postSettlement(ctx, c, 709, key);
       if (!refused(r) && !(fine(r) && String(r.json?.id) === String(first.id))) bad(did, 'a 4xx, or the first settlement', answer(r), 'one key stands for one operation.');
       await accountIs(ctx, c, held, did, lost);
 
       const other = await courier(ctx);
-      await ended(ctx, other, { cash_minor: 350 });
-      const o = await postSettlement(ctx, other, 350, key);
+      await ended(ctx, other, { cash_minor: 353 });
+      const o = await postSettlement(ctx, other, 353, key);
       const didOther = 'A settlement of another courier with a key already used for the first courier';
       if (fine(o)) {
         if (String(o.json?.id) === String(first.id)) bad(didOther, 'a 4xx, or a settlement of that other courier', `the settlement of the first courier: ${show(o.text)}`, 'the office believes that the second courier is settled, with the figures of somebody else.');
-        same(o.json?.expected_minor, 350, didOther, 'expected_minor');
+        same(o.json?.expected_minor, 353, didOther, 'expected_minor');
       } else refuses(o, didOther);
-      await accountIs(ctx, other, { cash_held_minor: fine(o) ? 0 : 350 }, `${didOther} answered ${o.status}`);
-      await settles(ctx, c, 700, { deliveries: 1, expected_minor: 700 }, 'With a new key');
+      await accountIs(ctx, other, { cash_held_minor: fine(o) ? 0 : 353 }, `${didOther} answered ${o.status}`);
+      await settles(ctx, c, 709, { deliveries: 1, expected_minor: 709 }, 'With a new key');
     },
   },
   // Accepts a 4xx for the losers. A service that fails pays the same fees twice.
@@ -590,8 +590,8 @@ export const tests = [
     fn: async (ctx) => {
       for (const sameKey of [false, true]) {
         for (let round = 0; round < 3; round++) {
-          const cs = await times(6, async () => { const c = await courier(ctx); await ended(ctx, c, { cash_minor: 500 }); await ended(ctx, c, { cash_minor: 60 }, 'failed'); return c; });
-          const out = await Promise.all(cs.map((c) => { const key = newKey(ctx); return times(5, () => postSettlement(ctx, c, 500, sameKey ? key : newKey(ctx))); }));
+          const cs = await times(6, async () => { const c = await courier(ctx); await ended(ctx, c, { cash_minor: 509 }); await ended(ctx, c, { cash_minor: 67 }, 'failed'); return c; });
+          const out = await Promise.all(cs.map((c) => { const key = newKey(ctx); return times(5, () => postSettlement(ctx, c, 509, sameKey ? key : newKey(ctx))); }));
           const did = `5 settlements of the same courier at the same time, ${sameKey ? 'all with the same Idempotency-Key' : 'each with its own Idempotency-Key'}`;
           for (let i = 0; i < cs.length; i++) {
             const made = new Map();
@@ -602,7 +602,7 @@ export const tests = [
             }
             if (made.size !== 1) bad(did, 'exactly one settlement', `${made.size} different ones`, 'the courier is paid twice for the same deliveries. Lock the courier, or mark the deliveries and add up only the ones you marked.');
             const [s] = made.values();
-            for (const [f, v] of Object.entries({ deliveries: 2, expected_minor: 500, fees_minor: 600 })) same(s[f], v, did, f);
+            for (const [f, v] of Object.entries({ deliveries: 2, expected_minor: 509, fees_minor: 400 + 200 })) same(s[f], v, did, f);
             await accountIs(ctx, cs[i], { cash_held_minor: 0, fees_due_minor: 0 }, did);
           }
         }
@@ -637,22 +637,22 @@ export const tests = [
       for (let round = 0; round < 4; round++) {
         const jobs = await times(8, async () => {
           const c = await courier(ctx);
-          await ended(ctx, c, { cash_minor: 1000 });
-          return { c, bag: [await inBag(ctx, c, { cash_minor: 200 }), await inBag(ctx, c, { cash_minor: 30 }), await inBag(ctx, c, { cash_minor: 4 })] };
+          await ended(ctx, c, { cash_minor: 1013 });
+          return { c, bag: [await inBag(ctx, c, { cash_minor: 211 }), await inBag(ctx, c, { cash_minor: 37 }), await inBag(ctx, c, { cash_minor: 5 })] };
         });
         const did = 'A courier finishes 3 deliveries at the same time as the office settles with them';
         const at = `${dayAgo(3)}T15:00:00Z`;
         const first = await Promise.all(jobs.map(async ({ c, bag }, i) => {
           const calls = bag.map((d) => () => finish(ctx, c, d, 'delivered', at, did));
-          calls.splice(i % 4, 0, () => postSettlement(ctx, c, 1000));
+          calls.splice(i % 4, 0, () => postSettlement(ctx, c, 1013));
           return (await Promise.all(calls.map((f) => f())))[i % 4];
         }));
         for (let i = 0; i < jobs.length; i++) {
           const s = settlement(first[i], did);
           const now = await account(ctx, jobs[i].c);
           const why = 'the settlement marked as settled a delivery that it did not add up, or the reverse. Add up exactly the rows that you mark, in one transaction.';
-          same(s.expected_minor + now.cash_held_minor, 1234, did, 'expected_minor of the settlement plus cash_held_minor left', why);
-          same(s.fees_minor + now.fees_due_minor, 1600, did, 'fees_minor of the settlement plus fees_due_minor left', why);
+          same(s.expected_minor + now.cash_held_minor, 1266, did, 'expected_minor of the settlement plus cash_held_minor left', why);
+          same(s.fees_minor + now.fees_due_minor, 4 * 400, did, 'fees_minor of the settlement plus fees_due_minor left', why);
           const left = 4 - s.deliveries;
           if (left > 0) await settles(ctx, jobs[i].c, now.cash_held_minor, { deliveries: left, expected_minor: now.cash_held_minor, difference_minor: 0 }, `${did}, and the first settlement covered ${s.deliveries} of 4. Then`, why);
         }
@@ -665,7 +665,7 @@ export const tests = [
     fn: async (ctx) => {
       const [a, b] = [await courier(ctx), await courier(ctx)];
       const end = { result: 'delivered', at: `${dayAgo(2)}T10:00:00Z` };
-      const d = await create(ctx, { cash_minor: 5000 });
+      const d = await create(ctx, { cash_minor: 5039 });
       const no = async (action, status, body) => {
         const did = `Courier B sends ${action} on a delivery that courier A has with status ${status}`;
         refuses(await tap(ctx, b, d, action, body), did, 'only the courier who carries the parcel answers for it and for its cash.');
@@ -690,7 +690,7 @@ export const tests = [
     id: 'C23', name: 'Calls without a key, with a wrong key or with the key of the wrong role are refused',
     fn: async (ctx) => {
       const c = await courier(ctx);
-      await ended(ctx, c, { cash_minor: 4000 });
+      await ended(ctx, c, { cash_minor: 4021 });
       const open = await create(ctx);
       const bag = await inBag(ctx, c);
       const day = dayAgo(3);
@@ -712,7 +712,7 @@ export const tests = [
       const did = 'After all those refusals';
       same((await openList(ctx)).length, before, `${did}, GET /deliveries/open`, 'number of open deliveries');
       same((await read(ctx, bag)).status, 'picked_up', `${did}, GET /deliveries/{id} of the one in the bag`, 'status');
-      await accountIs(ctx, c, { in_hand: 1, cash_held_minor: 4000 }, did);
+      await accountIs(ctx, c, { in_hand: 1, cash_held_minor: 4021 }, did);
     },
   },
   // Accepts any 4xx. A service that fails stores data that later breaks a fee, a report or a round.
@@ -742,7 +742,7 @@ export const tests = [
     id: 'C25', name: 'Invalid data to finish, settle or read a report is refused and changes nothing',
     fn: async (ctx) => {
       const c = await courier(ctx);
-      const d = await inBag(ctx, c, { cash_minor: 600 });
+      const d = await inBag(ctx, c, { cash_minor: 619 });
       const at = `${dayAgo(2)}T10:00:00Z`;
       for (const body of [
         { at }, { result: null, at }, { result: '', at }, { result: 'lost', at }, { result: 'cancelled', at }, { result: 'open', at }, { result: true, at },
@@ -754,12 +754,12 @@ export const tests = [
         same((await read(ctx, d)).status, 'picked_up', `${did} was refused, then GET /deliveries/{id}`, 'status');
       }
       await finish(ctx, c, d, 'delivered', at, 'After those refusals, the courier finishes it with good data');
-      for (const counted_minor of [undefined, null, '600', 600.5, -1, true, 1e300]) {
+      for (const counted_minor of [undefined, null, '619', 619.5, -1, true, 1e300]) {
         const did = `POST /couriers/{id}/settlements ${counted_minor === undefined ? 'without counted_minor' : `with counted_minor = ${JSON.stringify(counted_minor)}`}`;
         refuses(await postSettlement(ctx, c, counted_minor), did, 'the count is a whole number of cents from 0 up.');
-        await accountIs(ctx, c, { cash_held_minor: 600, fees_due_minor: 400 }, `${did} was refused`, 'a refused settlement must not mark deliveries as settled.');
+        await accountIs(ctx, c, { cash_held_minor: 619, fees_due_minor: 400 }, `${did} was refused`, 'a refused settlement must not mark deliveries as settled.');
       }
-      await settles(ctx, c, 600, { deliveries: 1, expected_minor: 600 }, 'After those refusals');
+      await settles(ctx, c, 619, { deliveries: 1, expected_minor: 619 }, 'After those refusals');
       for (const q of ['', '?date=', '?date=today', '?date=2026-02-30', '?date=2026-13-01']) refuses(await ctx.req('GET', `/reports/day${q}`, { key: ctx.adminKey }), `GET /reports/day${q}`, 'a report of a day that does not exist must not look like a day without work.');
     },
   },
@@ -770,7 +770,7 @@ export const tests = [
     fn: async (ctx) => {
       const at = `${dayAgo(11)}T10:00:00Z`;
       const why = 'accept only what you can carry to the end: check the limits when it arrives, or use wide columns.';
-      for (const [cash_minor, distance_m] of [[2000000000, 1000], [3000000000, 1000], [0, 2147483647], [0, 3000000000], [4000000000000, 1000], [0, 4000000000000]]) {
+      for (const [cash_minor, distance_m] of [[2000000000, 1040], [3000000000, 1040], [0, 2147483647], [0, 3000000000], [4000000000000, 1040], [0, 4000000000000]]) {
         const c = await courier(ctx);
         const before = await report(ctx, dayAgo(11));
         const bag = [];
@@ -797,11 +797,11 @@ export const tests = [
         grew(before, await report(ctx, dayAgo(11)), { delivered: n, late: 0, failed: 0, cash_minor: n * cash_minor, fees_minor: n * euros(distance_m) }, `${what}: report of that day`, why);
       }
       const c = await courier(ctx);
-      await ended(ctx, c, { cash_minor: 100 });
+      await ended(ctx, c, { cash_minor: 107 });
       const didBig = 'POST /couriers/{id}/settlements with counted_minor 3000000000';
       const big = await postSettlement(ctx, c, 3000000000);
-      if (!refused(big)) same(settlement(big, didBig, why).difference_minor, 2999999900, didBig, 'difference_minor', why);
-      await accountIs(ctx, c, { cash_held_minor: refused(big) ? 100 : 0 }, `${didBig} answered ${big.status}`);
+      if (!refused(big)) same(settlement(big, didBig, why).difference_minor, 2999999893, didBig, 'difference_minor', why);
+      await accountIs(ctx, c, { cash_held_minor: refused(big) ? 107 : 0 }, `${didBig} answered ${big.status}`);
       for (const [what, address] of [['20,000 characters', `${ctx.prefix} ${'x'.repeat(20000)}`], ['a NUL character', `${ctx.prefix} a\u0000b`], ['an emoji and a line break', `${ctx.prefix} \u{1F4E6}\nsecond floor`]]) {
         const did = `POST /deliveries with an address with ${what}`;
         const r = await postDelivery(ctx, bodyOf(ctx, { address }));
@@ -837,7 +837,7 @@ export const tests = [
       const cs = await times(13, () => courier(ctx));
       const why = 'a pool of connections that runs dry, or a transaction that waits for a second connection, stops the whole service at the end of the shift.';
       // 13 couriers with 3 deliveries each end their round at the same time: 39 requests in flight, and one report more.
-      const jobs = await times(39, async (i) => ({ c: cs[i % 13], d: await create(ctx, { cash_minor: 100 + i, distance_m: 2900 + 100 * i, deliver_by: `${day}T12:00:00Z` }), i }));
+      const jobs = await times(39, async (i) => ({ c: cs[i % 13], d: await create(ctx, { cash_minor: 109 + i, distance_m: 2900 + 100 * i, deliver_by: `${day}T12:00:00Z` }), i }));
       const total = { delivered: 0, late: 0, failed: 0, cash_minor: 0, fees_minor: 0 };
       const sums = new Map(cs.map((c) => [c, { deliveries: 0, expected_minor: 0, fees_minor: 0 }]));
       const did = 'In a burst of 40 requests at the same time';
@@ -852,7 +852,7 @@ export const tests = [
         const s = sums.get(c);
         s.deliveries++; s.fees_minor += fee; total.fees_minor += fee; total[failed ? 'failed' : 'delivered']++;
         if (late) total.late++;
-        if (!failed) { s.expected_minor += 100 + i; total.cash_minor += 100 + i; }
+        if (!failed) { s.expected_minor += 109 + i; total.cash_minor += 109 + i; }
       })]);
       const mixed = await times(40, (i) => (i < 13 ? postSettlement(ctx, cs[i], 0) : i % 2 ? ctx.req('GET', `/reports/day?date=${day}`, { key: ctx.adminKey }) : ctx.req('GET', `/couriers/${id(cs[i % 13].id)}/account`, { key: cs[i % 13].key })));
       mixed.forEach((r, i) => works(r, i < 13 ? 201 : 200, `${did} (settlements, reports and accounts), ${i < 13 ? 'a settlement' : 'a read'}`, why));

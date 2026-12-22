@@ -771,14 +771,16 @@ export const hazards = [
     expect(await postDelivery(ctx, good), 201, 'the right delivery after them');
   } },
 
-  // Accepts: any 4xx, with the delivery and the account as they were, and the right request works later.
+  // Accepts: any 4xx, with the delivery and the account as they were, and the right request works later. A report
+  // asked without a date can be refused or be the one of today, if the answer says so. A finish without `at` is
+  // refused: the brief says that `at` is not the time of the tap, so a service that guesses it pays the wrong fee.
   { id: 'DH16', name: 'a finish, a settlement or a report with wrong data is refused and changes nothing', fn: async (ctx) => {
     const c = await newCourier(ctx);
     const d = await pickedUpBy(ctx, c, { cash_minor: 900 });
     const at = `${dayAgo(2)}T10:00:00Z`;
     const bad = [
       {}, { result: 'delivered' }, { at }, { result: 'lost', at }, { result: 'cancelled', at }, { result: 'open', at }, { result: null, at }, { result: '', at },
-      { result: 'delivered\u0000', at }, { result: { a: 1 }, at }, { result: 'delivered', at: null }, { result: 'delivered', at: 'yesterday' }, { result: 'delivered', at: '' },
+      { result: 'lost\u0000', at }, { result: { a: 1 }, at }, { result: 'delivered', at: null }, { result: 'delivered', at: 'yesterday' }, { result: 'delivered', at: '' },
       { result: 'delivered', at: '2025-02-30T10:00:00Z' }, { result: 'failed', at: '2025-04-31T10:00:00Z' }, { result: 'delivered', at: '2025-05-10T10:61:00Z' }, { result: 'delivered', at: { a: 1 } },
     ];
     for (const body of bad) refused(await act(ctx, c, d.id, 'finish', body), `finish with ${JSON.stringify(body)}`);
@@ -793,7 +795,14 @@ export const hazards = [
     }
     await accountIs(ctx, c, 0, 900, 400, 'account after the wrong settlements');
     settlementIs(expect(await postSettlement(ctx, c, 900), 201, 'the right settlement'), 1, 900, 900, 400, 'the right settlement');
-    for (const q of ['', '?date=', '?date=today', '?date=2031-02-30', '?date=2031-13-01', '?date=%00']) {
+    for (const q of ['', '?date=']) {
+      const days = [new Date().toISOString().slice(0, 10)];
+      const res = await ctx.req('GET', `/reports/day${q}`, { key: ctx.adminKey });
+      days.push(new Date().toISOString().slice(0, 10));
+      answered(res, `the report with "${q}"`);
+      if (is2xx(res)) ok(days.includes(res.json?.date), `the report with "${q}": expected a refusal or the report of today, got ${short(res)}`);
+    }
+    for (const q of ['?date=today', '?date=2031-02-30', '?date=2031-13-01', '?date=%00']) {
       refused(await ctx.req('GET', `/reports/day${q}`, { key: ctx.adminKey }), `the report with "${q}"`);
     }
   } },

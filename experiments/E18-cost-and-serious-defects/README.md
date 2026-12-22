@@ -81,12 +81,36 @@ T29 and T30 are new. T15 and T16 keep their claims. T15 gets here the numbers th
 
 ## 3. Controls and the exploratory run
 
-To fill before the tag:
+Every author worked alone: the briefs, the pieces, the judges, the gauges, the references and the reviews come from different agents, and each was told not to open the work of the others. None was watched. Three of them reported that they had seen names of files or a few lines of somebody else's work in a listing, and used nothing from it.
 
-1. The judge and the gauge of each brief pass whole on two references by different authors: one written from scratch and one built on the piece, where there is a piece.
-2. The empty project fails.
-3. Each piece passes an admission: tests of its author, a reader who did not write it, and repeated passes.
-4. A shakedown of one run per arm and brief, not counted, to find failures of the instrument. The pieces, the gauges and the judges may be corrected after it. After the tag, nothing changes.
+### Admission of the pieces
+
+Ten new pieces entered the catalog. Each passed all the tests of its author, or all but one that belongs to Next.js (615 checks in total). Then an agent that had not written it looked for serious defects, proved each one by running it, and corrected it.
+
+| Piece | Checks of its author | What the reviewer found and corrected |
+| --- | --- | --- |
+| `booking` | 252 of 252 | 1 serious, 2 medium |
+| `wallet` | 246 of 247 | 3 medium |
+| Eight small ones | 116 of 116 | 4 serious and 4 medium, in five of the eight |
+
+**Seven of the ten pieces had a serious or medium defect that the tests of their author did not see.** The most repeated one: an event that reuses an id with other content was taken for a repetition, and a payment got lost without a trace. After this, no piece changed. The piece `checkout` is the 1.0.3 of E17, with the two defects that its last reader found.
+
+### Fairness of the judges
+
+| Control | Result |
+| --- | --- |
+| Services with planted defects | The judge of `booking` catches 73 of 73, `giftcards` @@GDEF@@, `dispatch` 84 of 84. The gauges: 74 of 76, 80 of 80 and 81 of 82 |
+| Sound services with another design | All pass: 13, @@GVAR@@ and 11 variants |
+| A reviewer read every test before the campaign | It asked for corrections in 15 tests that demanded more than the brief says, most of them a short wait. They were made before any run |
+| Serious tests, fixed before the campaign | 23 of 38, 25 of 38 and 23 of 39: [`data/serious.json`](data/serious.json) |
+| Reference | @@REF@@ |
+| Empty | @@EMPTY@@ |
+
+How much of the piece an expert keeps when it is adapted to the brief whole: 72% of the lines of `booking`, 55% of `wallet`.
+
+### Shakedown
+
+@@SHAKE@@
 
 ## 4. Results per stack, then pooled
 

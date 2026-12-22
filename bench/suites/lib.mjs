@@ -167,7 +167,10 @@ export async function runSuite(name, tests, makeTestCtx, { perTestTimeoutMs = 60
     let timer;
     let pass = false;
     let error = null;
-    const limit = t.timeoutMs ?? perTestTimeoutMs; // a test that waits for slow but sound designs says so
+    // A test that waits for slow but sound designs says so. A service that let three tests in a row time out is not slow, it
+    // is hung: the others get the default limit, or one run could take hours.
+    const hung = results.length >= 3 && results.slice(-3).every((r) => r.error?.startsWith('timed out'));
+    const limit = hung ? perTestTimeoutMs : t.timeoutMs ?? perTestTimeoutMs;
     try {
       const ctx = makeTestCtx(t.id, controller.signal);
       await Promise.race([

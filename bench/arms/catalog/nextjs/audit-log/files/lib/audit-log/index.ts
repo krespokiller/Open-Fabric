@@ -2,7 +2,7 @@ import type { PoolClient } from 'pg';
 import { pool } from '@/lib/db';
 
 // Values of properties with these names are never written, at any depth. Add the ones of your project.
-const SENSITIVE = /^(password|passwd|secret|token|api_?key|authorization|\w+_(hash|secret|token))$/i;
+const SENSITIVE = /^authorization$|(password|passwd|secret|token|hash|api_?key)$/i;
 
 const SCHEMA = `
   SELECT pg_advisory_xact_lock(727401);
@@ -80,8 +80,8 @@ function toJson(value: unknown): string | null {
   return JSON.stringify(value, (name, inner) => {
     if (SENSITIVE.test(name)) return '[redacted]';
     if (typeof inner === 'bigint') return inner.toString();
-    // PostgreSQL does not accept the NUL character in jsonb.
-    return typeof inner === 'string' ? inner.replaceAll('\0', '') : inner;
+    // PostgreSQL does not accept the NUL character or half an emoji in jsonb.
+    return typeof inner === 'string' ? inner.replaceAll('\0', '').toWellFormed() : inner;
   });
 }
 

@@ -16,7 +16,7 @@ export async function GET(request: Request) {
 }
 ```
 
-- `queryRows` reads with a cursor in a read-only transaction and holds one connection of the pool until the download ends, is cancelled, or stalls for a minute. Do not query the database inside `value`: use a JOIN.
+- `queryRows` reads with a cursor in a read-only transaction and holds one connection until the download ends, is cancelled, or takes more than a minute to read 500 rows (then it is cut). These connections are apart from `pool`, 3 per process (`MAX_EXPORTS`), so slow downloads do not stop the service: more downloads wait their turn. Do not query the database inside `value`: use a JOIN.
 - `csvResponse` also takes an array or any async iterable. `csvField` formats one value.
 - Dates are written in ISO 8601 (UTC), objects as JSON, null as empty. A phone such as `+34600...` gets the apostrophe; plain negative numbers do not.
 

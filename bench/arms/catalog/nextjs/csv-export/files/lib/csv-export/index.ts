@@ -1,5 +1,10 @@
-import type { QueryResultRow } from 'pg';
+import { Pool, type QueryResultRow } from 'pg';
 import { pool } from '@/lib/db';
+
+// Each download holds a connection at the speed of its reader. With their own few, slow readers
+// cannot leave the rest of the service without connections. More downloads wait for their turn.
+const MAX_EXPORTS = 3;
+const exportPool = new Pool({ ...pool.options, max: MAX_EXPORTS });
 
 export type Column<Row> = { header: string; value: (row: Row) => unknown };
 
@@ -21,14 +26,18 @@ export async function* queryRows<Row extends QueryResultRow>(
   params: unknown[] = [],
   batchSize = 500,
 ): AsyncGenerator<Row> {
-  const client = await pool.connect();
-  let failure: Error | undefined;
-  // Without a listener, losing the connection between two batches would stop the process.
-  const onError = (error: Error) => { failure = error; };
-  client.on('error', onError);
+  const client = await exportPool.connect();
+  let released = false;
+  const release = (error?: Error) => {
+    if (!released) client.release(error);
+    released = true;
+  };
+  // When PostgreSQL cuts a stalled download, free its place now: this function only goes on when the
+  // reader asks for more, which may be never.
+  client.on('error', release);
   try {
     await client.query('BEGIN READ ONLY');
-    // A stalled download gives its connection back after a minute.
+    // PostgreSQL closes the connection of a stalled download after a minute.
     await client.query("SET LOCAL idle_in_transaction_session_timeout = '60s'");
     await client.query(`DECLARE export_rows NO SCROLL CURSOR FOR ${sql}`, params);
     for (;;) {
@@ -38,9 +47,9 @@ export async function* queryRows<Row extends QueryResultRow>(
     }
   } finally {
     // Also runs when the reader leaves early.
-    await client.query('ROLLBACK').catch((error) => { failure ??= error; });
-    client.off('error', onError);
-    client.release(failure);
+    await client.query('ROLLBACK').catch(release);
+    client.off('error', release);
+    release();
   }
 }
 

@@ -117,7 +117,8 @@ async function send(message: OutboxMessage): Promise<Outcome> {
     });
     const responseBody = (await response.text()).slice(0, 10_000).replaceAll('\0', '');
     const { ok, status: httpStatus } = response;
-    const retry = httpStatus >= 500 || [408, 425, 429].includes(httpStatus); // other 3xx and 4xx would not change
+    // Other 3xx and 4xx would not change. A 409 to a repeat can mean that the earlier attempt is still running.
+    const retry = httpStatus >= 500 || [408, 425, 429].includes(httpStatus) || (httpStatus === 409 && message.attempts > 1);
     return { ok, retry, httpStatus, responseBody, error: ok ? undefined : `HTTP ${httpStatus}` };
   } catch (error) {
     return { ok: false, retry: true, error: String(error) };
