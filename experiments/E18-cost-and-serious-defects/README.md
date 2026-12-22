@@ -99,18 +99,18 @@ Ten new pieces entered the catalog. Each passed all the tests of its author, or 
 
 | Control | Result |
 | --- | --- |
-| Services with planted defects | The judge of `booking` catches 73 of 73, `giftcards` @@GDEF@@, `dispatch` 84 of 84. The gauges: 74 of 76, 80 of 80 and 81 of 82 |
-| Sound services with another design | All pass: 13, @@GVAR@@ and 11 variants |
-| A reviewer read every test before the campaign | It asked for corrections in 15 tests that demanded more than the brief says, most of them a short wait. They were made before any run |
-| Serious tests, fixed before the campaign | 23 of 38, 25 of 38 and 23 of 39: [`data/serious.json`](data/serious.json) |
-| Reference | @@REF@@ |
-| Empty | @@EMPTY@@ |
+| Services with planted defects | The judge of `booking` catches 73 of 73, `giftcards` 83 of 83, `dispatch` 84 of 84. The gauges: 74 of 76, 80 of 80 and 81 of 82 |
+| Sound services with another design | All pass: 13, 14 and 11 variants |
+| A reviewer read every test before the campaign | It asked for corrections in 15 tests that demanded more than the brief says, most of them a short wait. They were made before any run, and the reviewer read them again. One test was replaced |
+| Serious tests, fixed before the campaign | 23 of 38, 26 of 38 and 23 of 39: [`data/serious.json`](data/serious.json) |
+| Reference | Five references by two authors: three from scratch, and two that adapt the pieces `booking` and `wallet`. All pass the judge whole: 76 of 76 tests in two passes in `booking` and `giftcards`, on both references of each, and 39 of 39 in `dispatch`. They also pass the gauge, 28 of 28 each |
+| Empty | The project without code passes 0 of 38, 0 of 38 and 0 of 39 |
 
 How much of the piece an expert keeps when it is adapted to the brief whole: 72% of the lines of `booking`, 55% of `wallet`.
 
 ### Shakedown
 
-@@SHAKE@@
+Running. Its result goes here before the tag.
 
 ## 4. Results per stack, then pooled
 
