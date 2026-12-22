@@ -1,61 +1,108 @@
-# E18: Cheaper, and with how many serious defects?
+# E18: The piece, the gauge, or both
 
-**Proposed.** [E16](../E16-agent-pilot/README.md) and [E17](../E17-brief-pilot/README.md) gave one clear signal and one open question. The signal: with a piece that fits, the service costs between 37 and 59% of one written from scratch. The question: from scratch, 4 of 10 services had a serious defect, each its own; with the piece, 9 of 15 had the same one until the piece was corrected (14 of 20 with E16). This record outlines the experiment that could settle both. Everything here is a proposal of the assistant. Nothing has run and the owner has confirmed nothing.
+**It has not run.** [E16](../E16-agent-pilot/README.md) and [E17](../E17-brief-pilot/README.md) said that a piece halves the cost of a service and hands its defects to every copy, and that an independent judge finds what the author does not. This experiment separates the two: each service is built with and without the catalog, and with and without a gauge that the agent can run while it works.
 
 | Field | Value |
 | --- | --- |
-| Status | `proposed` |
+| Status | `designed` |
 | Kind | confirmatory |
-| Theses | T16 (cost). The one about serious defects is new and has no number until the owner accepts it |
-| Scope | To decide: at least 3 briefs, Claude Code with Haiku and, if it can be had, Codex |
+| Dates | Designed 2026-12-22 |
+| Theses | T15, T16, T29, T30, defined in [`docs/theses.md`](../../docs/theses.md) |
+| Scope | Next.js; Claude Code with Haiku; three briefs of services that no earlier experiment used |
+| Tag and hash | `prereg/E18`, when the controls pass |
+
+**Who decided what.** The owner authorized the experiment, its gauge arm and its budget on 2026-12-22, and told the assistant to do it without asking again. The criteria below, the design with four arms and the briefs are the assistant's, under that authorization. The owner has not reviewed them one by one.
 
 ## 1. Verdict per thesis
 
-None. It has not run.
+None yet.
 
-## 2. Design
+## 2. Design as preregistered
 
-### The two claims
+### Arms
 
-| Claim | Comparison | Proposed criterion |
+| | Without the catalog | With the catalog |
 | --- | --- | --- |
-| Assembling costs less | Dollars per run of `line` over `workshop` | The upper limit of the 95% interval of the ratio is under 0.80, **and** the ratio is under 1 in each brief |
-| A reviewed piece leaves fewer serious defects | Services with at least one serious defect (money, stock, privacy, or the service down) | `line` has fewer, exact two-sided test at 5%. **If it has more, the verdict is against the line.** E17 shows that this can happen |
+| **Without a gauge** | `workshop` | `line` |
+| **With a gauge** | `workshop-gauge` | `line-gauge` |
 
-Correct runs are reported too. They are not a claim: E17 gives no reason to expect a difference.
+All get the same brief, project, database and mock provider. The catalog adds one paragraph of prompt and the command `pieces`. The gauge adds one paragraph and the command `gauge`: it sends real requests to the running service and says what fails. Its checks were written for each brief by an author who saw neither the pieces nor the judge.
 
-### What E16 and E17 cannot say, and this one must
+### Services
 
-1. **Pieces reviewed before the first run,** with a written procedure of admission and its cost in dollars and hours: two hazard suites of different authors, repeated passes, a reader who looks for serious defects, and the failure of every external service. After that the piece does not change.
-2. **Several briefs.** Both used a checkout. Three briefs at least, written by somebody who has not read the piece: one where the piece fits almost whole, one where about half of it must change, one that the piece does not cover. In the last one the line should lose, and by how much is a result.
-3. **A catalog with noise.** Ten pieces or more, so that choosing is part of the work.
-4. **A judge that nobody tuned for.** The piece was corrected with the two suites of E17. A new suite, from a new author, for each brief. The tests that may be intermittent run 20 times.
-5. **Who decides what is serious,** and that this person does not know the arm. In E17 it was an agent with random labels.
+| Brief | Business | In the catalog |
+| --- | --- | --- |
+| `booking` | Appointments with a deposit | A piece `booking` |
+| `giftcards` | Gift cards sold and spent in parts | A piece `wallet`, a different product of the same family |
+| `dispatch` | Couriers, deliveries and cash on delivery | No piece for the service. Some small ones could help |
+
+The author of the briefs did not know the catalog, and the authors of the pieces did not know the briefs. So how well a piece fits is a result and not a choice. The catalog holds 11 pieces: `checkout`, `booking`, `wallet` and eight small ones.
 
 ### Size
 
-The runs of one piece share its defects, so they are not independent: ten services with one bad piece are one mistake and not ten. That is why the pieces must be several. With independent services, serious defects in 30% of `workshop` and 2% of `line` need 30 runs per arm for 81% power (exact Fisher test); 20% against 2%, 50 per arm for 78%. Cost needs far fewer runs. Proposed as a start: 3 briefs, each one with its own piece, 2 arms, 15 runs per cell, **90 runs, about US$3 and six hours of machine**.
+**132 runs:** 4 arms, 3 briefs, 11 runs per cell, 33 per arm. One attempt per run, at most US$3. One campaign per brief, with the arms interleaved. No look before the end.
 
-### The arm that is missing
+It is the size the owner approved (135), spread over four arms and not three. The comparison of the two factors uses 66 runs against 66.
 
-`workshop-gauge` (T15): from scratch, but the agent can run an independent suite of hazards while it works. It is the strongest rival of the catalog. The judge must then be another suite. If it ends with as few serious defects as `line`, the catalog is worth its saving in cost and nothing more. It adds 45 runs.
+### Judges
 
-## 3. Controls
+- **Correct run.** Passes every test of the judge of its brief: what the brief says and the hazards it does not mention, with the provider down among them.
+- **Serious defect.** The service loses or invents money, sells what it does not have, shows one customer the data of another, or stops for everybody. An arbiter decides which failed tests are serious, by test and before the campaign, from the text of each test and its brief. A service has a serious defect when it fails at least one of those tests. No reading of code after the runs enters this count, because reading is not equally careful with every service.
 
-To write.
+### Theses and rules
 
-## 4. Results
+Cost is dollars as Claude Code reports them. A ratio is the geometric mean of dollars in one arm over the other, per brief, and then the geometric mean of the three briefs with equal weight. Its 95% interval comes from a bootstrap inside each cell (10,000 samples, fixed seed). Counts are compared with the exact stratified test of [`analysis/`](../../analysis/), one stratum per brief, one-sided at 2.5%. The script is [`analysis/e18.mjs`](../../analysis/e18.mjs), written before any run.
+
+| Thesis | Comparison | `supported` | `refuted` |
+| --- | --- | --- | --- |
+| **T16.** The line does not cost more | `line` over `workshop`, dollars per correct run | Upper limit of the ratio at or under 1 | Lower limit over 1 |
+| **T29.** Where the catalog has a piece for the service, assembling costs at least 20% less | `line` over `workshop`, dollars per run, in `booking` and `giftcards` | Upper limit under 0.80, and the ratio under 1 in both briefs | Lower limit over 0.80 |
+| **T15.** Assembling adds something beyond the gauge | `line` against `workshop-gauge` | More correct runs (exact test), **or** correct runs no more than 10 points below and the upper limit of dollars per correct run under 1 | Fewer correct runs (exact test), or the lower limit of dollars per correct run over 1 |
+| **T30.** The gauge reduces serious defects | The two arms with a gauge against the two without it, services with a serious defect | Fewer, by the exact test with six strata (brief and catalog) | Upper limit of the reduction under 10 points |
+
+Anything else is `undecidable`. The four are read separately and none corrects for the others. T16 is not read when an arm has under 5 correct runs in total: the ratio would say nothing. Dollars per correct run are all the dollars of an arm over all its correct runs, in the three briefs together.
+
+T29 and T30 are new. T15 and T16 keep their claims. T15 gets here the numbers that its criterion lacked.
+
+**What this size can see** (simulation, before any run). T30: if 40% of the services without a gauge have a serious defect and 10% with it, 98% of the experiments find it; 30% against 10%, 78%; 40% against 20%, 65%. Correct runs of two arms: 90% against 50%, 94%; 70% against 50%, only 31%. That is why T14, whose claim is 20 points, gets no verdict here.
+
+### Also reported, without a verdict
+
+- T14: correct runs of `line` against `workshop`, with their interval.
+- `line-gauge` against each of the other three: do they add up?
+- `dispatch` alone: what a catalog costs when it has nothing for the service.
+- How much of each piece was changed, and which pieces were installed.
+- Serious defects of `line` against `workshop`. If the line has more, it is said in the first paragraph of this record.
+- The cost of making each piece, each gauge and each judge, in tokens.
+
+### What the assistant expects, written before any run
+
+`line` at 50 to 65% of the cost of `workshop` in `booking`, 60 to 85% in `giftcards` and 100 to 115% in `dispatch`. `workshop-gauge` with the most correct runs of the two arms without a catalog, at 130 to 180% of the cost. `line-gauge` the best in correct runs in `booking`. T30 `supported`.
+
+## 3. Controls and the exploratory run
+
+To fill before the tag:
+
+1. The judge and the gauge of each brief pass whole on two references by different authors: one written from scratch and one built on the piece, where there is a piece.
+2. The empty project fails.
+3. Each piece passes an admission: tests of its author, a reader who did not write it, and repeated passes.
+4. A shakedown of one run per arm and brief, not counted, to find failures of the instrument. The pieces, the gauges and the judges may be corrected after it. After the tag, nothing changes.
+
+## 4. Results per stack, then pooled
 
 None.
 
-## 5. What it means
+## 5. Deviations from the preregistration
 
-Nothing yet.
+None.
 
 ## 6. Limits
 
-To write.
+- One stack, one model, one attempt per run.
+- The runs of one piece share its defects, and those of one gauge share what it does not look for. The test counts runs, so its precision is about these pieces and gauges, not about any piece.
+- The authors of briefs, pieces, gauges, judges and references are agents of one family of models, the same as the agent under test. What none of them imagines, nobody sees.
+- The assistant, which wants the line to work as the owner does, designed the experiment.
 
 ## 7. What changes
 
-Waits for the owner: the criteria, the briefs and the budget.
+Waits for the results.
