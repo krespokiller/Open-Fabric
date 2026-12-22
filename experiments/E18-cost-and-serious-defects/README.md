@@ -1,15 +1,15 @@
 # E18: The piece, the gauge, or both
 
-**It has not run.** [E16](../E16-agent-pilot/README.md) and [E17](../E17-brief-pilot/README.md) said that a piece halves the cost of a service and hands its defects to every copy, and that an independent judge finds what the author does not. This experiment separates the two: each service is built with and without the catalog, and with and without a gauge that the agent can run while it works.
+**It is running, and nobody has compared the arms.** [E16](../E16-agent-pilot/README.md) and [E17](../E17-brief-pilot/README.md) said that a piece halves the cost of a service and hands its defects to every copy, and that an independent judge finds what the author does not. This experiment separates the two: each service is built with and without the catalog, and with and without a gauge that the agent can run while it works.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed` |
+| Status | `preregistered` |
 | Kind | confirmatory |
-| Dates | Designed 2026-12-22 |
+| Dates | Designed and preregistered 2026-12-22 |
 | Theses | T15, T16, T29, T30, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Scope | Next.js; Claude Code with Haiku; three briefs of services that no earlier experiment used |
-| Tag and hash | `prereg/E18`, when the controls pass |
+| Tag and hash | `prereg/E18`, experiment hash `c44c7358047540e2` |
 
 **Who decided what.** The owner authorized the experiment, its gauge arm and its budget on 2026-12-22, and told the assistant to do it without asking again. The criteria below, the design with four arms and the briefs are the assistant's, under that authorization. The owner has not reviewed them one by one.
 
@@ -78,6 +78,18 @@ T29 and T30 are new. T15 and T16 keep their claims. T15 gets here the numbers th
 ### What the assistant expects, written before any run
 
 `line` at 50 to 65% of the cost of `workshop` in `booking`, 60 to 85% in `giftcards` and 100 to 115% in `dispatch`. `workshop-gauge` with the most correct runs of the two arms without a catalog, at 130 to 180% of the cost. `line-gauge` the best in correct runs in `booking`. T30 `supported`.
+
+### Command
+
+From `bench/`, the same for each brief, with the pinned Claude Code 2.1.355. It is launched in blocks of 12 runs (one per arm and brief), so an interruption leaves whole blocks. A campaign that stops is resumed with the same command.
+
+```bash
+node src/cli.mjs run --solver claude-code --model haiku --task <brief> --stacks nextjs \
+  --arms workshop,line,workshop-gauge,line-gauge --runs 11 --budget 1 --runtime native --catalog engram \
+  --max-cost-usd 3 --timeout-min 45 --pg-admin-url postgres://... --out results/E18-<brief>
+```
+
+A run that ends for a cause outside the agent (a restart of the machine, a limit of the subscription) is repeated, and it is written in this record. A run that the agent ends badly counts as it is.
 
 ## 3. Controls and the exploratory run
 
