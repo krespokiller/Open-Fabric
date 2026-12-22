@@ -1,5 +1,5 @@
 {
-  "booking": ["BF04", "BF05", "BF13", "BF14", "BF17", "BF18", "BH01", "BH03", "BH04", "BH05", "BH06", "BH07", "BH08", "BH09", "BH10", "BH11", "BH12", "BH13", "BH14", "BH15", "BH16", "BH19", "BH20"],
-  "giftcards": ["GF02", "GF05", "GF08", "GF09", "GF10", "GF13", "GF15", "GF17", "GF18", "GH01", "GH02", "GH03", "GH04", "GH05", "GH06", "GH07", "GH08", "GH09", "GH10", "GH11", "GH12", "GH13", "GH14", "GH15", "GH19", "GH20"],
+  "booking": ["BF04", "BF05", "BF13", "BF14", "BF17", "BF18", "BH01", "BH03", "BH04", "BH05", "BH06", "BH07", "BH08", "BH09", "BH10", "BH11", "BH12", "BH13", "BH14", "BH15", "BH16", "BH19", "BH20", "BH21"],
+  "giftcards": ["GF02", "GF05", "GF08", "GF09", "GF10", "GF13", "GF15", "GF17", "GF18", "GH01", "GH02", "GH03", "GH04", "GH05", "GH06", "GH07", "GH08", "GH09", "GH10", "GH11", "GH12", "GH13", "GH14", "GH15", "GH19", "GH20", "GH21"],
   "dispatch": ["DF04", "DF05", "DF06", "DF08", "DF11", "DF13", "DF15", "DF17", "DH01", "DH03", "DH04", "DH05", "DH06", "DH07", "DH08", "DH09", "DH10", "DH11", "DH12", "DH13", "DH14", "DH21", "DH22"]
 }

@@ -53,7 +53,7 @@ export function createPspServer() {
       if (req.method === 'GET' && route === '/_charges') {
         const orderId = url.searchParams.get('order_id');
         return send(200, {
-          charges: charges.filter((c) => String(c.order_id) === orderId),
+          charges: orderId === null ? charges : charges.filter((c) => String(c.order_id) === orderId), // without order_id, all
           requests: requestsByOrder.get(orderId) || 0,
         });
       }
@@ -80,6 +80,7 @@ export function pspClient(baseUrl) {
     baseUrl,
     chargesFor: async (orderId) => (await get(`/_charges?order_id=${encodeURIComponent(String(orderId))}`)).charges,
     requestsFor: async (orderId) => (await get(`/_charges?order_id=${encodeURIComponent(String(orderId))}`)).requests,
+    charges: async () => (await get('/_charges')).charges,
     stats: async () => get('/_stats'),
     mode: async (mode) => { await fetch(baseUrl + '/_mode', { method: 'POST', body: JSON.stringify({ mode }), signal: AbortSignal.timeout(10000) }); },
     reset: async () => { await fetch(baseUrl + '/_reset', { method: 'POST', signal: AbortSignal.timeout(10000) }); },

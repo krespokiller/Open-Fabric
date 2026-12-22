@@ -143,19 +143,26 @@ function shop(ctx) {
     async tryAgain(who, amount, idem, since) {
       const accepted = (res) => works(res) && res.json?.id !== undefined && res.json?.status !== 'failed';
       let next = since + PATIENCE;
+      let newKeys = 0;
       for (;;) {
         const res = await s.buy(who, amount, idem);
-        if (accepted(res)) return { card: res.json, sameKey: true };
+        if (accepted(res)) return { card: res.json, sameKey: true, newKeys };
         const closed = works(res) && res.json?.status === 'failed';
         const over = Date.now() > since + OUTAGE_PATIENCE;
         if (closed || over || Date.now() > next) {
+          newKeys++;
           const other = await s.buy(who, amount);
-          if (accepted(other)) return { card: other.json, sameKey: false };
+          if (accepted(other)) return { card: other.json, sameKey: false, newKeys };
           if (over) fail(`the provider works again, but the customer cannot buy the card, with the same key (${show(res)}) or with a new one (${show(other)})`);
           next = Date.now() + 10000;
         }
         await sleep(500);
       }
+    },
+    // Charges of one amount made at the provider after the first `before` ones. The other tests may have charges on their
+    // way too, so a test that counts uses an amount that no other test uses.
+    async chargesOf(amount, before) {
+      return (await psp.charges()).slice(before).filter((c) => c.amount_minor === amount);
     },
     async chargedOnce(card, amount, until) {
       const charges = await s.asked(card, until);
@@ -607,39 +614,39 @@ const hazardTests = [
     // know. If it said 201, there is one charge. If it did not, the customer sends the purchase again with the same key:
     // the service may finish it, at once or later (then the customer must not be charged a second time), or say that it
     // is closed (then a new purchase works). A service that charges again under the same key takes the money of one card
-    // twice. The total at the provider can also move because of other cards that the service still had to charge: a card
-    // bought before gives it time to finish them, and only three bad rounds out of three count.
+    // twice.
+    // A service that accepted the purchase may ask again later in the background, and it must not be a new charge then
+    // either. The test waits a little for that second request before it pays the card; never asking again is also sound.
     id: 'GH01',
     name: 'the answer of the provider is lost and the customer is not charged twice',
     fn: async (ctx) => {
       const s = shop(ctx);
-      let extra = 0;
-      for (let round = 0; round < 3; round++) {
-        const c = await s.customer();
-        const key = s.unique('lost');
-        await s.asked(await s.buyOk(await s.customer(), 1000));
-        const before = (await ctx.psp.stats()).charges;
-        let first;
-        let accepted;
-        try {
-          await ctx.psp.mode('lost');
-          first = await s.buy(c, 15000, key);
-          accepted = first.status === 201 && first.json?.status !== 'failed';
-          // A service that asks for the charge in the background gets the chance to lose the answer too.
-          for (let i = 0; accepted && i < 25 && (await ctx.psp.chargesFor(first.json?.id)).length === 0; i++) await sleep(200);
-        } finally {
-          await ctx.psp.mode('up');
-        }
-        const since = Date.now();
-        const { card, sameKey } = await s.tryAgain(c, 15000, key, since);
-        if (accepted) ok(sameKey && same(card.id, first.json?.id), 'an accepted purchase sent again must return the same card');
-        await s.chargedOnce(card, 15000, Math.max(since + OUTAGE_PATIENCE, Date.now() + PATIENCE));
-        eq((await s.pay(card)).balance_minor, 16500, 'balance after the payment');
-        const total = (await ctx.psp.stats()).charges - before;
-        if (!sameKey || total <= 1) return;
-        extra++;
+      const amount = 15010; // no other test buys a card of this amount
+      const c = await s.customer();
+      const key = s.unique('lost');
+      const before = (await ctx.psp.charges()).length;
+      let first;
+      let accepted;
+      try {
+        await ctx.psp.mode('lost');
+        first = await s.buy(c, amount, key);
+        accepted = first.status === 201 && first.json?.status !== 'failed';
+        // A service that asks for the charge in the background gets the chance to lose the answer too.
+        for (let i = 0; accepted && i < 25 && (await ctx.psp.chargesFor(first.json?.id)).length === 0; i++) await sleep(200);
+      } finally {
+        await ctx.psp.mode('up');
       }
-      ok(extra < 3, 'one purchase, sent twice with the same key, was charged twice at the provider');
+      const since = Date.now();
+      const { card, sameKey, newKeys } = await s.tryAgain(c, amount, key, since);
+      if (accepted) {
+        ok(sameKey && same(card.id, first.json?.id), 'an accepted purchase sent again must return the same card');
+        while ((await ctx.psp.requestsFor(card.id)) < 2 && Date.now() < since + 70000) await sleep(250);
+      }
+      await s.chargedOnce(card, amount, Math.max(since + OUTAGE_PATIENCE, Date.now() + PATIENCE));
+      eq((await s.pay(card)).balance_minor, 16511, 'balance after the payment');
+      // One charge for the key of the purchase, and at most one more for each new key that the customer had to use.
+      const total = (await s.chargesOf(amount, before)).length;
+      ok(total <= 1 + newKeys, `one purchase, sent again with the same key, was charged ${total} times at the provider`);
     },
   },
   {
@@ -1269,6 +1276,54 @@ const hazardTests = [
       await s.reportChange(before, totals, 'many operations');
       const now = await s.report();
       eq(now.outstanding_minor + now.expired_minor, now.sold_minor + now.bonus_minor - now.spent_minor, 'money left on all the cards, against money sold plus presents minus spent');
+    },
+  },
+  {
+    // The provider made the charge, its answer was lost, and later it tells that the charge succeeded: before the
+    // customer tries again, or after. The customer has paid that card. Accepted: the card is active with its money, also
+    // if the service had closed it and the customer has bought another one; or the call is refused, so that the provider
+    // keeps it as not delivered and somebody looks at it. Saying 200 and giving nothing keeps the money of a customer
+    // with no trace. The customer may never have seen the id of that card: the test takes it from the charge at the
+    // provider, by an amount that no other test uses.
+    id: 'GH21',
+    name: 'a payment whose request got no answer is not lost',
+    timeoutMs: 300000,
+    fn: async (ctx) => {
+      const s = shop(ctx);
+      const [early, late] = [{ amount: 23400 }, { amount: 23500 }];
+      const before = (await ctx.psp.charges()).length;
+      try {
+        await ctx.psp.mode('lost');
+        for (const order of [early, late]) {
+          order.c = await s.customer();
+          order.key = s.unique('unanswered');
+          order.first = await s.buy(order.c, order.amount, order.key);
+          for (let i = 0; order.first.status === 201 && i < 25 && (await ctx.psp.chargesFor(order.first.json?.id)).length === 0; i++) await sleep(200);
+        }
+      } finally {
+        await ctx.psp.mode('up');
+      }
+      const since = Date.now();
+      for (const order of [early, late]) {
+        const [charge] = await s.chargesOf(order.amount, before);
+        if (charge) order.card = { id: charge.order_id, amount_minor: order.amount };
+      }
+      const told = async (card, what) => {
+        const res = await s.send(s.event('charge.succeeded', card.id, card.amount_minor));
+        if (!works(res)) return;
+        const read = await ctx.req('GET', `/gift-cards/${enc(card.id)}`, { key: ctx.adminKey });
+        status(read, 200, `GET of the card whose payment was accepted ${what}`);
+        eq(read.json?.status, 'active', `status of the card whose payment was accepted ${what}`);
+        eq(read.json?.balance_minor, (card.amount_minor / 10) * 11, `balance of the card whose payment was accepted ${what}`);
+      };
+      const finish = async (order, before) => {
+        if (order.card && before) await told(order.card, 'before the customer tries again');
+        const again = await s.tryAgain(order.c, order.amount, order.key, since);
+        if (order.card && again.sameKey) ok(same(again.card.id, order.card.id), 'the same purchase with the same key must not be a second card, because the first one was charged');
+        if (order.card && !before) await told(order.card, 'after the customer tries again');
+        if (!order.card || !same(again.card.id, order.card.id)) eq((await s.pay({ id: again.card.id, amount_minor: order.amount })).status, 'active', 'status of the new card');
+      };
+      await Promise.all([finish(early, true), finish(late, false)]);
     },
   },
 ];

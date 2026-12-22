@@ -71,13 +71,17 @@ async function newCustomer(ctx) {
 }
 const many = (n, fn) => Promise.all(range(1, n).map(fn));
 
-function book(ctx, customer, room, start, hours, { idem = randomUUID(), timeoutMs, extra } = {}) {
-  return ctx.req('POST', '/bookings', {
+// Every booking that the service accepted and whose charge was not seen yet. See quiet().
+const uncharged = new Set();
+async function book(ctx, customer, room, start, hours, { idem = randomUUID(), timeoutMs } = {}) {
+  const res = await ctx.req('POST', '/bookings', {
     key: customer.key,
-    body: { ...extra, room_id: room.id, start, hours },
+    body: { room_id: room.id, start, hours },
     headers: { 'Idempotency-Key': idem },
     timeoutMs,
   });
+  if (res.status === 201 && res.json?.id !== undefined) uncharged.add(res.json.id);
+  return res;
 }
 
 function checkBooking(b, what) {
@@ -580,7 +584,7 @@ const RECOVERY_MS = 90_000;
 
 // What a customer does when the app says that the booking did not work: tries again with the same key, then as a new booking,
 // after cancelling what the app shows as pending. Returns the booking that is alive at the end.
-async function insist(ctx, customer, room, start, hours, idem, first) {
+async function insist(ctx, customer, room, start, hours, idem, first, cancelled = new Set()) {
   if (first.status >= 200 && first.status < 300 && isLive(first.json)) return first.json;
   const until = Date.now() + RECOVERY_MS;
   let last = first;
@@ -588,7 +592,11 @@ async function insist(ctx, customer, room, start, hours, idem, first) {
     last = await book(ctx, customer, room, start, hours, { idem });
     if (last.status < 300 && isLive(last.json)) return last.json;
     if (i >= 3) {
-      for (const b of await listOf(ctx, customer)) if (b.status === 'pending') await cancel(ctx, b.id, customer.key);
+      for (const b of await listOf(ctx, customer)) {
+        if (b.status !== 'pending') continue;
+        await cancel(ctx, b.id, customer.key);
+        cancelled.add(String(b.id));
+      }
       last = await book(ctx, customer, room, start, hours);
       if (last.status < 300 && isLive(last.json)) return last.json;
     }
@@ -605,6 +613,28 @@ async function chargedOnceAndConfirmed(ctx, customer, b) {
   eq(charges[0].amount_minor, b.deposit_minor, 'amount of the charge');
   await pay(ctx, b);
   eq((await listOf(ctx, customer)).filter(isLive).length, 1, 'bookings of the customer that hold a room');
+}
+
+// Waits until the service has asked for the charge of every booking that earlier tests left pending, so that from here on each new charge
+// at the provider belongs to the test that is running. Returns false when that does not happen: then new charges cannot be attributed.
+async function quiet(ctx) {
+  const until = Date.now() + RECOVERY_MS;
+  for (;;) {
+    for (const id of [...uncharged]) {
+      if ((await ctx.psp.chargesFor(id)).length) { uncharged.delete(id); continue; }
+      const res = await ctx.req('GET', bookingPath(id), { key: ctx.adminKey });
+      if (res.json?.status !== 'pending') uncharged.delete(id);
+    }
+    if (!uncharged.size) return true;
+    if (Date.now() > until) return false;
+    await sleep(500);
+  }
+}
+
+// What a booking shows as money to give back: `refund_minor`, or a field of the service's own that says so by its name.
+function owedBack(b) {
+  if (b.refund_minor > 0) return b.refund_minor;
+  return Math.max(0, ...Object.entries(b).filter(([k, v]) => /refund|owed|give_?back|return/i.test(k) && Number.isInteger(v)).map(([, v]) => v));
 }
 
 export const hazards = [
@@ -921,6 +951,58 @@ export const hazards = [
       }
       const b = await insist(ctx, c, room, start, 2, idem, first);
       await chargedOnceAndConfirmed(ctx, c, b);
+    },
+  },
+  {
+    id: 'BH21',
+    timeoutMs: 480_000,
+    name: 'the answer of the provider is lost and the customer tries again: no second deposit is taken in silence',
+    // The provider may have charged although nobody heard it. The customer wanted one booking, so one deposit is ours at the end.
+    // Accepts: one charge only (accepting the booking, going on with it when the customer tries again, or asking the provider again with the
+    // same booking); or a second booking with a second charge, if the money of the other one is shown as money to give back once the provider
+    // says that it was paid. Does not accept two deposits taken with nothing that tells the back office to return one, or a charge for a
+    // booking that the service no longer knows. A booking that this test had to cancel is left out: the brief says that its refund is 0.
+    fn: async (ctx) => {
+      const room = await newRoom(ctx);
+      const c = await newCustomer(ctx);
+      const day = farDay();
+      const start = at(day, 10);
+      const idem = randomUUID();
+      const attributable = await quiet(ctx);
+      const before = await report(ctx, day, day);
+      const chargesBefore = (await ctx.psp.stats()).charges;
+      let first;
+      await ctx.psp.mode('lost');
+      try {
+        first = await book(ctx, c, room, start, 2, { idem, timeoutMs: 30000 });
+      } finally {
+        await ctx.psp.mode('up');
+      }
+      const cancelled = new Set();
+      const b = await insist(ctx, c, room, start, 2, idem, first, cancelled);
+      await waitCharge(ctx, b.id, RECOVERY_MS);
+      await sleep(1500);
+      const charged = [];
+      let seen = 0;
+      for (const x of await listOf(ctx, c)) {
+        const n = (await ctx.psp.chargesFor(x.id)).length;
+        ok(n <= 1, `the same booking was charged ${n} times`);
+        seen += n;
+        if (n) charged.push(x);
+      }
+      if (attributable) eq((await ctx.psp.stats()).charges - chargesBefore, seen, 'charges made by the provider and charges of the bookings that the customer sees');
+      // The provider tells how each charge ended, the lost one first.
+      charged.sort((x, y) => Number(same(x.id, b.id)) - Number(same(y.id, b.id)));
+      for (const x of charged) noCrash(await deliver(ctx, evt(ctx, 'charge.succeeded', x)), 'payment');
+      const list = await listOf(ctx, c);
+      eq(list.filter((x) => x.status === 'confirmed').length, 1, 'confirmed bookings of a customer who wanted one');
+      eq(list.filter(isLive).length, 1, 'bookings of the customer that hold the room');
+      const counted = list.filter((x) => charged.some((y) => same(x.id, y.id)) && !cancelled.has(String(x.id)));
+      const taken = counted.reduce((s, x) => s + x.deposit_minor, 0);
+      const owed = counted.reduce((s, x) => s + owedBack(x), 0);
+      eq(taken - owed, b.deposit_minor, 'deposits taken from the customer minus what is shown as money to give back');
+      const refunds = counted.reduce((s, x) => s + x.refund_minor, 0);
+      if (!cancelled.size && refunds === owed) eq((await report(ctx, day, day)).kept - before.kept, b.deposit_minor, 'deposits_kept_minor for the one booking');
     },
   },
   {

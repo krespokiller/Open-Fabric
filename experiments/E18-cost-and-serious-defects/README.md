@@ -99,12 +99,12 @@ Ten new pieces entered the catalog. Each passed all the tests of its author, or 
 
 | Control | Result |
 | --- | --- |
-| Services with planted defects | The judge of `booking` catches 73 of 73, `giftcards` 83 of 83, `dispatch` 84 of 84. The gauges: 74 of 76, 80 of 80 and 81 of 82 |
-| Sound services with another design | All pass: 13, 14 and 11 variants |
+| Services with planted defects | The judge of `booking` catches 78 of 78, `giftcards` 96 of 96, `dispatch` 84 of 84. The gauges: 74 of 76, 80 of 80 and 81 of 82 |
+| Sound services with another design | All pass: 15, 16 and 11 variants |
 | A reviewer read every test before the campaign | It asked for corrections in 15 tests that demanded more than the brief says, most of them a short wait. They were made before any run, and the reviewer read them again. One test was replaced |
-| Serious tests, fixed before the campaign | 23 of 38, 26 of 38 and 23 of 39: [`data/serious.json`](data/serious.json) |
-| Reference | Five references by two authors: three from scratch, and two that adapt the pieces `booking` and `wallet`. All pass the judge whole: 76 of 76 tests in two passes in `booking` and `giftcards`, on both references of each, and 39 of 39 in `dispatch`. They also pass the gauge, 28 of 28 each |
-| Empty | The project without code passes 0 of 38, 0 of 38 and 0 of 39 |
+| Serious tests, fixed before the campaign | 24 of 39, 27 of 39 and 23 of 39: [`data/serious.json`](data/serious.json) |
+| Reference | Five references by two authors: three from scratch, and two that adapt the pieces `booking` and `wallet`. All pass the final judge whole, twice in a row: 39 tests in each brief. They also pass the gauge, 28 of 28 each |
+| Empty | The project without code passes none of the tests |
 
 How much of the piece an expert keeps when it is adapted to the brief whole: 72% of the lines of `booking`, 55% of `wallet`.
 
@@ -128,7 +128,20 @@ What was read in the transcripts:
 
 **What it says about the size.** One of the six services without a gauge had a serious defect, less than the 30 to 40% of the simulation. Six services say little (the 95% interval goes from 3% to 56%), so the design stays. If the true rate is near 17%, T30 will probably end `undecidable`.
 
-The check of these failures by a third agent is running. Its result goes here before the tag.
+**A third agent checked the failures and looked for what the judges missed.** The nine failed tests are real defects of the services, each reproduced by running it. None is a mistake of a judge. Then it attacked the eight services that had passed whole, and proved four defects, all in `booking`:
+
+| Defect | Where | Decision, before the tag |
+| --- | --- | --- |
+| The provider charges and its answer gets lost. The retry books and charges again, and nothing shows the money as owed | `workshop-gauge` | **The judge now catches it**, with a new serious test, BH21. The service of the shakedown would have failed |
+| A payment for a booking already cancelled is kept, and nothing says so | `workshop-gauge` | Left out: the brief does not decide it |
+| The process dies between saving a booking and asking for the charge. Nobody asks later | `workshop-gauge` | Left out: a test over HTTP cannot stop the process |
+| The provider is down, the customer gets an error, and the booking keeps the room until somebody retries or cancels it | `line` and `line-gauge` | Left out: a test would need a deadline that the brief does not give |
+
+**The judge is blind to the last three, and the first of the four does not hurt the catalog.** So `booking` counts a serious defect that was seen from scratch and leaves out one that was seen with the piece. The author of the judge decided it by the text of the brief and was told where each one had been seen. It is a limit of this experiment.
+
+The author of the judge of `giftcards` looked for the first defect in its own judge. Two of its forms escaped. It closed them with one new serious test, GH21, and a stricter GH01. For that, the mock provider can now list every charge. The judge of `booking` was checked again and nothing escaped.
+
+The shakedown was not judged again with the new tests. Its numbers above are those of the judge before them.
 
 ## 4. Results per stack, then pooled
 
