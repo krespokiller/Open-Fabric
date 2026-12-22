@@ -1,0 +1,7 @@
+- Stock under simultaneous purchases.
+- A purchase that fails halfway.
+- The same purchase sent twice by the app.
+- The same payment event delivered twice, or late.
+- Payment events that are forged, old or for another amount.
+- A customer who asks for what belongs to another customer.
+- Quantities and bodies that make no sense.

@@ -109,7 +109,7 @@ async function runOne({ stack, arm, runIndex, opts, solver, task, localPsp, runD
         if (visible.some((r) => !r.pass)) logs = forModel(await app.logs());
         // Only now, with the logs for the model already read, the hidden suites run. The result goes to metrics.json
         // and nowhere else: nothing below hands `judgement` to the text the model reads.
-        judgement = await judgeAttempt(app, task.suites);
+        judgement = await judgeAttempt(app, Object.values(task.suites));
       } finally {
         await app.stop();
       }
@@ -139,8 +139,8 @@ async function runOne({ stack, arm, runIndex, opts, solver, task, localPsp, runD
     metrics.builtFinal = true;
     try {
       await app.psp.reset();
-      const results = await judge(app.baseUrl, app.psp, task.suites);
-      for (const suite of task.suites) metrics[suite] = results.filter((r) => r.suite === suite);
+      const results = await judge(app.baseUrl, app.psp, Object.values(task.suites));
+      for (const [column, suite] of Object.entries(task.suites)) metrics[column] = results.filter((r) => r.suite === suite);
     } finally {
       await app.stop();
     }
@@ -148,11 +148,11 @@ async function runOne({ stack, arm, runIndex, opts, solver, task, localPsp, runD
     metrics.finalBuildError = `${app.phase}: ${app.reason}`;
     const { SUITES } = await import('./judge.mjs');
     const notBuilt = (suite) => SUITES[suite].map((t) => ({ suite, id: t.id, name: t.name, pass: false, error: 'app did not build or start' }));
-    for (const suite of task.suites) metrics[suite] = notBuilt(suite);
+    for (const [column, suite] of Object.entries(task.suites)) metrics[column] = notBuilt(suite);
   }
-  for (const suite of task.suites) {
-    metrics[`${suite}Passed`] = metrics[suite].filter((r) => r.pass).length;
-    metrics[`${suite}Total`] = metrics[suite].length;
+  for (const column of Object.keys(task.suites)) {
+    metrics[`${column}Passed`] = metrics[column].filter((r) => r.pass).length;
+    metrics[`${column}Total`] = metrics[column].length;
   }
   Object.assign(metrics, runLevelJudgement(metrics.attempts, bothSuitesPerfect(metrics)));
   metrics.wallMs = Date.now() - started;
@@ -264,7 +264,7 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
           let finished = null;
           try {
             const m = await runOne({ stack, arm, runIndex: r, opts, solver, task, localPsp, runDir, params });
-            console.log(`  => hidden ${task.suites.map((x) => `${m[`${x}Passed`]}/${m[`${x}Total`]}`).join(' ')}, ${m.calls} calls, ${m.promptTokens + m.completionTokens} tokens${m.tokensEstimated ? ' (estimated)' : ''}, ${m.stopReason}`);
+            console.log(`  => hidden ${Object.keys(task.suites).map((x) => `${m[`${x}Passed`]}/${m[`${x}Total`]}`).join(' ')}, ${m.calls} calls, ${m.promptTokens + m.completionTokens} tokens${m.tokensEstimated ? ' (estimated)' : ''}, ${m.stopReason}`);
             finished = m;
           } catch (e) {
             const kind = e instanceof InfraError ? e.kind : 'harness';

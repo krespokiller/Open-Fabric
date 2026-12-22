@@ -17,7 +17,7 @@ const ASSERTION = /\b(eq|ok|expectStatus|fail)\(/;
 const amountsIn = (text) => [...text.matchAll(AMOUNT)].map((m) => m[0].replace(/[_,]/g, '')).filter((n) => n.length >= MIN_DIGITS);
 
 // Allow-list, two parts.
-// 1. Every amount written in task/task.md. The task is shown to every arm, so those amounts (catalogue prices
+// 1. Every amount written in the texts of the tasks (task/). The task is shown to every arm, so those amounts (catalogue prices
 //    such as the mug, the 10,000,000 threshold, the 3,000,000 cap, the 13,500,000 of the webhook example, the
 //    ports and the other numbers of its examples) are public by design.
 // 2. EXTRA_ALLOWED: numbers that are not amounts. 1000 is the milliseconds-per-second factor that any code reading
@@ -64,8 +64,8 @@ test('the leak check finds an asserted amount in an arm file and reports its loc
 
 test('no file under arms/ carries an amount that a hidden suite asserts', () => {
   const read = (rel) => fs.readFileSync(path.join(ROOT, rel), 'utf8');
-  const allowed = allowedAmounts(read('task/task.md'));
-  const amounts = assertedAmounts([read('suites/hidden.mjs'), read('suites/hidden2.mjs')], allowed);
+  const allowed = allowedAmounts(['task', 'extension', 'brief'].map((f) => read(`task/${f}.md`)).join('\n'));
+  const amounts = assertedAmounts(['hidden', 'hidden2', 'hidden3', 'brief'].map((f) => read(`suites/${f}.mjs`)), allowed);
   assert.ok(amounts.size > 10, 'the check found the amounts of the hidden suites (a count, not the values)');
   const armsDir = path.join(ROOT, 'arms');
   const files = walk(armsDir).map((f) => [`arms/${path.relative(armsDir, f).split(path.sep).join('/')}`, fs.readFileSync(f, 'utf8')]);

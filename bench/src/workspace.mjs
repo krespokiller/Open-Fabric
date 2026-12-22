@@ -14,14 +14,15 @@ export function listStacks() {
 }
 
 // Builds a fresh project directory for one run.
-//   overlay: 'gold' (reference implementation), 'gold-extended' (the reference of the extended task: its files over
-//   those of gold) or a directory of piece code to install, or null.
+//   overlay: 'gold' (reference implementation), 'gold-NAME' (the reference of another task: its files over those of
+//   gold) or a directory of piece code to install, or null.
 export function createWorkspace(stack, dest, { overlay = null } = {}) {
   fs.rmSync(dest, { recursive: true, force: true });
   copyDir(path.join(stack.dir, 'skeleton'), dest);
-  if (overlay === 'gold' || overlay === 'gold-extended') copyDir(path.join(stack.dir, 'gold'), dest);
-  if (overlay === 'gold') return dest;
-  if (overlay === 'gold-extended') copyDir(path.join(stack.dir, 'gold-extended'), dest);
+  if (/^gold(-|$)/.test(overlay || '')) {
+    copyDir(path.join(stack.dir, 'gold'), dest);
+    if (overlay !== 'gold') copyDir(path.join(stack.dir, overlay), dest);
+  }
   else if (overlay) copyDir(overlay, dest);
   return dest;
 }

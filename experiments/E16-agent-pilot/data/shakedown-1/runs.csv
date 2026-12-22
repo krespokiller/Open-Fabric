@@ -1,0 +1,3 @@
+stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total,slot,gauge_pass,correct,first_correct,first_correct_attempt,judge_agrees,solver,task,cost_usd,turns,hidden3_passed,hidden3_total
+nextjs,line,1,1,1024326,31381,1055707,false,23,23,visible_checks_pass,true,177914,156682,10031,26,26,,1,1,1,1,1,claude-code,extended,0.03624538,31,25,25
+nextjs,workshop,1,1,1266860,56774,1323634,false,23,23,visible_checks_pass,true,324075,303843,9447,26,26,,1,1,1,1,1,claude-code,extended,0.0547061,24,25,25

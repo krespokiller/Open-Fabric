@@ -2,6 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { mean, readJson, sd } from './util.mjs';
+import { loadTask } from './tasks.mjs';
 
 const ARM_LABEL = {
   bare: 'bare (task only)',
@@ -94,7 +95,8 @@ export function writeReport(dir) {
   lines.push('');
   if (meta.selftest) lines.push('> **Self-test run with a fake model that returns the reference implementation. These numbers only check the harness and say nothing about any real model.**\n');
   const p = meta.params || {};
-  lines.push(`Model \`${p.model}\` at \`${p.baseUrl}\`, temperature ${p.temperature}, max ${p.maxTokens} output tokens per call, at most ${p.budget} calls per run, ${meta.runs} run(s) per cell, runtime ${p.runtime}. Started ${meta.startedAt}. Harness commit \`${meta.harnessCommit}\`${meta.harnessDirty?.length ? ' (with uncommitted changes)' : ''}. Experiment hash \`${String(p.experimentHash).slice(0, 16)}\`.`);
+  const where = p.solver && p.solver !== 'chat' ? `with ${p.solver} ${p.solverVersion}, task \`${p.task}\`, catalog in ${p.catalog}, at most $${p.maxCostUsd} per call` : `at \`${p.baseUrl}\`, temperature ${p.temperature}, max ${p.maxTokens} output tokens per call`;
+  lines.push(`Model \`${p.model}\` ${where}, at most ${p.budget} calls per run, ${meta.runs} run(s) per cell, runtime ${p.runtime}. Started ${meta.startedAt}. Harness commit \`${meta.harnessCommit}\`${meta.harnessDirty?.length ? ' (with uncommitted changes)' : ''}. Experiment hash \`${String(p.experimentHash).slice(0, 16)}\`.`);
   lines.push('');
   if (runs.some((r) => r.tokensEstimated)) lines.push('**Warning:** the model server did not report token usage for some calls; those counts are estimated as characters / 4.\n');
   const suspicious = runs.reduce((a, r) => a + (r.suspiciousUsageCalls || 0), 0);
@@ -161,13 +163,14 @@ export function writeReport(dir) {
     lines.push('');
     lines.push('Input tokens include what was read from the cache, which costs much less, so compare money before tokens. A silent defect is a run whose app starts and answers the smoke checks but fails the judge.');
     lines.push('');
-    lines.push('| Stack | Arm | Runs | Correct | Silent defects | Base rules passed | Extension rules passed | Dollars per run | Dollars per correct run | Output tokens | Turns | Agent minutes |');
-    lines.push('| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |');
+    const { suites, labels } = loadTask(agentRuns[0].params.task);
+    lines.push(`| Stack | Arm | Runs | Correct | Silent defects | ${labels.join(' | ')} | Dollars per run | Dollars per correct run | Output tokens | Turns | Agent minutes |`);
+    lines.push(`|${' --- |'.repeat(10 + labels.length)}`);
     for (const [key, rs] of group(agentRuns, (r) => `${r.stack} | ${r.arm}`)) {
       const correct = rs.filter(bothSuitesPerfect).length;
       const cost = rs.every((r) => Number.isFinite(r.costUsd)) ? rs.map((r) => r.costUsd) : [];
-      const share = (passed, total) => pm(rs.filter((r) => total(r)).map((r) => (100 * passed(r)) / total(r)), 1);
-      lines.push(`| ${key} | ${rs.length} | ${correct} | ${rs.filter((r) => gaugePassed(r) && !bothSuitesPerfect(r)).length} | ${share((r) => r.hiddenPassed + r.hidden2Passed, (r) => r.hiddenTotal + r.hidden2Total)}% | ${share((r) => r.hidden3Passed, (r) => r.hidden3Total)}% | ${pm(cost, 3)} | ${cost.length && correct ? fmt(cost.reduce((a, b) => a + b, 0) / correct, 3) : '—'} | ${pm(rs.map((r) => r.completionTokens))} | ${pm(rs.map((r) => r.turns), 1)} | ${pm(rs.map((r) => r.modelMs / 60000), 1)} |`);
+      const shares = Object.keys(suites).map((column) => `${pm(rs.map((r) => (100 * r[`${column}Passed`]) / r[`${column}Total`]), 1)}%`);
+      lines.push(`| ${key} | ${rs.length} | ${correct} | ${rs.filter((r) => gaugePassed(r) && !bothSuitesPerfect(r)).length} | ${shares.join(' | ')} | ${pm(cost, 3)} | ${cost.length && correct ? fmt(cost.reduce((a, b) => a + b, 0) / correct, 3) : '—'} | ${pm(rs.map((r) => r.completionTokens))} | ${pm(rs.map((r) => r.turns), 1)} | ${pm(rs.map((r) => r.modelMs / 60000), 1)} |`);
     }
     const flagged = agentRuns.filter((r) => r.audit?.length);
     lines.push('');

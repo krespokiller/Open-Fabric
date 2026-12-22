@@ -8,8 +8,8 @@ import os from 'node:os';
 import path from 'node:path';
 import { ROOT, copyDir } from '../src/util.mjs';
 import { loadStack, listFiles } from '../src/workspace.mjs';
-import { loadTask } from '../src/tasks.mjs';
-import { buildAgentPrompt } from '../src/prompts.mjs';
+import { TASK_NAMES, loadTask } from '../src/tasks.mjs';
+import { AGENT_ARMS, buildAgentPrompt } from '../src/prompts.mjs';
 import { installCatalog, loadPieces } from '../src/catalog/install.mjs';
 import { collectChanges } from '../src/solvers/agent.mjs';
 import { claudeCode } from '../src/solvers/claude-code.mjs';
@@ -60,13 +60,17 @@ test('the piece on its own carries nothing of the extension', () => {
   assert.doesNotMatch(text, /refund|cancel|max_per_customer|LIMIT_EXCEEDED/i);
 });
 
-test('the prompts of the two arms differ only in the paragraph about the catalog', () => {
-  const task = loadTask('extended');
-  const [workshop, line] = ['workshop', 'line'].map((arm) => buildAgentPrompt({ stack, arm, task, feedback: '' }).split('\n\n---\n\n'));
-  assert.equal(line.length, workshop.length + 1);
-  assert.deepEqual(line.filter((p) => !workshop.includes(p)).length, 1);
-  assert.doesNotMatch(workshop.join('\n'), /pieces|catalog/);
-  assert.match(workshop.join('\n'), /max_per_customer/);
+test('the prompts of the arms differ only in one part, and the brief says nothing about the risks', () => {
+  for (const name of TASK_NAMES) {
+    const task = loadTask(name);
+    const [workshop, ...others] = AGENT_ARMS.map((arm) => buildAgentPrompt({ stack, arm, task, feedback: '' }).split('\n\n---\n\n'));
+    for (const other of others) {
+      assert.equal(other.length, workshop.length + 1);
+      assert.equal(other.filter((p) => !workshop.includes(p)).length, 1);
+    }
+    assert.doesNotMatch(workshop.join('\n'), /pieces|catalog/);
+  }
+  assert.doesNotMatch(loadTask('brief').texts.join('\n'), /concurren|simultaneous|twice|duplicate|replay|forge|race/i);
 });
 
 test('changes are read back without build folders, and read-only files keep their content', (t) => {

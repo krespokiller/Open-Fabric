@@ -24,6 +24,38 @@ Every arm gets the same task ([task/task.md](task/task.md)): a checkout service 
 
 **Per-run metrics:** input and output tokens, calls, attempts, hidden tests passed, wall time and stop reason. **Headline metric:** total tokens per passed hidden test.
 
+## Coding agents
+
+Since 2026-12-22 the model can also be a coding agent that runs commands. The model is an adapter behind a port (`src/solvers/`), and so is the catalog of pieces (`src/catalog/`), so an agent and a local model answer the same task and face the same judge.
+
+| Port | Adapters | Option |
+| --- | --- | --- |
+| Solver | `chat` (any OpenAI-compatible server), `claude-code`, `codex` (`--model local:NAME` uses a local model through Ollama) | `--solver` |
+| Catalog | `sqlite` (one local file), `engram` ([Engram](https://github.com/Gentleman-Programming/engram), found in `PATH` or in `ENGRAM_BIN`) | `--catalog` |
+
+`codex` was written against the help of its command line and has not run a real task yet.
+
+| Arm for agents | What the agent gets besides the task |
+| --- | --- |
+| `workshop` | nothing |
+| `checklist` | a short list of the risks that the piece covers, as text ([arms/checklist.md](arms/checklist.md)) |
+| `line` | the command `pieces`: a local catalog with one verified piece ([arms/catalog](arms/catalog)) |
+
+| Task (`--task`) | What it is | Judge |
+| --- | --- | --- |
+| `checkout` | the task of this page | `hidden`, `hidden2` |
+| `extended` | the same plus [extension.md](task/extension.md): rules that no piece carries | the same and `hidden3` |
+| `brief` | [brief.md](task/brief.md): what a client would write, without the risks | `functional` and `hazards` of `suites/brief.mjs` |
+
+```bash
+node src/cli.mjs run --solver claude-code --model haiku --task brief --stacks nextjs --arms workshop,checklist,line \
+  --runs 5 --budget 1 --max-cost-usd 3 --runtime native --pg-admin-url postgres://... --catalog engram
+```
+
+The agent runs in a Linux sandbox where this repository looks empty, without web tools and with secrets that are not the judge's. It needs root or user namespaces, and `extended` and `brief` have a reference only for Next.js. **An agent run costs money: `--max-cost-usd` is a limit per run.**
+
+`runs.csv` ends with `solver`, `task`, `cost_usd`, `turns`, `hidden3_passed` and `hidden3_total`. For `brief`, the columns `hidden_*` hold `functional` and `hidden2_*` hold `hazards`.
+
 ## What has been validated
 
 | Stack | Reference implementation | Validated |

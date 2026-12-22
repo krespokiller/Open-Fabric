@@ -24,6 +24,38 @@ Todos los brazos reciben la misma tarea ([task/task.md](task/task.md)): un servi
 
 **Métricas por run:** tokens de entrada y de salida, llamadas, intentos, tests ocultos pasados, tiempo y por qué terminó. **Métrica principal:** tokens totales por test oculto pasado.
 
+## Agentes de código
+
+Desde el 2026-12-22 el modelo también puede ser un agente de código que ejecuta comandos. El modelo es un adaptador detrás de un puerto (`src/solvers/`), y el catálogo de piezas también (`src/catalog/`): un agente y un modelo local responden la misma tarea y enfrentan el mismo juez.
+
+| Puerto | Adaptadores | Opción |
+| --- | --- | --- |
+| Quien resuelve | `chat` (cualquier servidor compatible con OpenAI), `claude-code`, `codex` (`--model local:NOMBRE` usa un modelo local con Ollama) | `--solver` |
+| Catálogo | `sqlite` (un archivo local), `engram` ([Engram](https://github.com/Gentleman-Programming/engram), se busca en `PATH` o en `ENGRAM_BIN`) | `--catalog` |
+
+`codex` se escribió a partir de la ayuda de su línea de comandos y todavía no ha corrido una tarea real.
+
+| Brazo para agentes | Qué recibe el agente además de la tarea |
+| --- | --- |
+| `workshop` | nada |
+| `checklist` | una lista corta de los riesgos que cubre la pieza, como texto ([arms/checklist.md](arms/checklist.md)) |
+| `line` | el comando `pieces`: un catálogo local con una pieza verificada ([arms/catalog](arms/catalog)) |
+
+| Tarea (`--task`) | Qué es | Juez |
+| --- | --- | --- |
+| `checkout` | la tarea de esta página | `hidden`, `hidden2` |
+| `extended` | la misma más [extension.md](task/extension.md): reglas que ninguna pieza trae | los mismos y `hidden3` |
+| `brief` | [brief.md](task/brief.md): lo que escribiría un cliente, sin los riesgos | `functional` y `hazards` de `suites/brief.mjs` |
+
+```bash
+node src/cli.mjs run --solver claude-code --model haiku --task brief --stacks nextjs --arms workshop,checklist,line \
+  --runs 5 --budget 1 --max-cost-usd 3 --runtime native --pg-admin-url postgres://... --catalog engram
+```
+
+El agente corre en un sandbox de Linux donde este repositorio se ve vacío, sin herramientas web y con secretos distintos a los del juez. Necesita root o user namespaces, y `extended` y `brief` solo tienen referencia en Next.js. **Una corrida con agente cuesta dinero: `--max-cost-usd` es un límite por corrida.**
+
+`runs.csv` termina con `solver`, `task`, `cost_usd`, `turns`, `hidden3_passed` e `hidden3_total`. En `brief`, las columnas `hidden_*` guardan `functional` e `hidden2_*` guardan `hazards`.
+
 ## Qué está validado y qué no
 
 | Stack | Implementación de referencia | Validación |

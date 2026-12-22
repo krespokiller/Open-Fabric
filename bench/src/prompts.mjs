@@ -18,9 +18,14 @@ export const DEFAULT_ARMS = ['bare', 'docs', 'tests', 'of-spec', 'of-code'];
 // the public tests and their results. A kit arm id carries its slot: `kit-tests.discount`.
 export const KIT_ARMS = ['kit-bare', 'kit-tests'];
 
-// Agent arms: for coding agents that run commands. `workshop` builds the service from the starting project. `line` is the
-// same with a local catalog of verified pieces at hand (the `pieces` command). Both get the same task and environment.
-export const AGENT_ARMS = ['workshop', 'line'];
+// Agent arms: for coding agents that run commands. All get the same task and environment. `workshop` builds the service
+// from the starting project. `line` also has a local catalog of verified pieces (the `pieces` command). `checklist` has
+// what the piece knows and not its code: the list of risks it covers. It is the cheap rival of the catalog.
+export const AGENT_ARMS = ['workshop', 'checklist', 'line'];
+const EXTRA = {
+  line: 'This machine has a local catalog of verified pieces of code, reached with the command `pieces` (`pieces list`, `pieces show NAME`, `pieces add NAME`). Look there before writing. When a piece covers part of the task, install it instead of writing that part again, and then change or add only what the task asks for and the piece does not do.',
+  checklist: () => `Services like this one fail in production in known ways. Whatever the task says or leaves out, the result must hold against these risks:\n\n${read('arms/checklist.md').trim()}`,
+};
 
 export function parseArm(arm) {
   const [base, slot] = arm.split('.');
@@ -161,13 +166,11 @@ export function buildMessages({ stack, arm, workspace, feedback, attempt, budget
   ];
 }
 
-// The prompt of a coding agent. One paragraph separates the two arms: the one about the catalog.
+// The prompt of a coding agent. What separates the arms is one part, EXTRA.
 export function buildAgentPrompt({ stack, arm, task, feedback }) {
   return [
     `You are working in an existing ${stack.label} project, in the current directory. Implement the task below completely. Nobody can answer questions: decide by yourself, following the text.`,
-    arm === 'line'
-      ? 'This machine has a local catalog of verified pieces of code, reached with the command `pieces` (`pieces list`, `pieces show NAME`, `pieces add NAME`). Look there before writing. When a piece covers part of the task, install it instead of writing that part again, and then change or add only what the task asks for and the piece does not do.'
-      : '',
+    typeof EXTRA[arm] === 'function' ? EXTRA[arm]() : EXTRA[arm],
     task.texts.join('\n\n'),
     [
       '# Environment',

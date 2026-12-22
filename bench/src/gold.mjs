@@ -30,7 +30,7 @@ export async function validateGold({ stacks, runtime, pgAdminUrl, outDir, task =
         continue;
       }
       await app.psp.reset();
-      const results = await judge(app.baseUrl, app.psp, ['smoke', 'public', ...task.suites]);
+      const results = await judge(app.baseUrl, app.psp, [...(task.name === 'brief' ? ['smoke'] : ['smoke', 'public']), ...Object.values(task.suites)]);
       const pspStats = await app.psp.stats();
       await app.stop();
       const failed = results.filter((r) => !r.pass);

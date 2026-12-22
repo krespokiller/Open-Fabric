@@ -7,7 +7,7 @@ import { listStacks } from './workspace.mjs';
 const HELP = `openfabric-bench
 
 Usage:
-  node src/cli.mjs validate-gold [--stacks a,b] [--task checkout|extended] [--runtime docker|native] [--pg-admin-url URL]
+  node src/cli.mjs validate-gold [--stacks a,b] [--task checkout|extended|brief] [--runtime docker|native] [--pg-admin-url URL]
   node src/cli.mjs run --model NAME [--base-url URL] [--api-key KEY] [--stacks a,b] [--arms a,b] [--slots a,b]
                        [--runs N] [--budget N] [--temperature T] [--max-tokens N]
                        [--runtime docker|native] [--pg-admin-url URL] [--out DIR] [--label TEXT]
@@ -24,10 +24,11 @@ Arms:   bare, docs, tests, of-spec, of-code (all by default; tests is the contro
         Not run by default. Each expands to one arm per slot (kit-tests.discount, ...); --slots a,b
         limits the slots. Slots are listed under "kit" in the stack's stack.json. A slot that no
         selected stack has is an error, and so is --slots without kit-bare or kit-tests.
-        workshop, line: for coding agents. line adds a local catalog of verified pieces, kept in a SQLite file or in
-        Engram (--catalog engram; the binary is found in PATH or in ENGRAM_BIN).
+        workshop, checklist, line: for coding agents. checklist adds the list of risks that the checkout piece covers,
+        as text. line adds a local catalog of verified pieces, kept in a SQLite file or in Engram (--catalog engram;
+        the binary is found in PATH or in ENGRAM_BIN).
 Solver: who writes the code. chat (default) is any OpenAI-compatible server, local or hosted. claude-code and codex are
-        coding agents: they run on Linux only, in a sandbox that hides this repository, and accept only workshop and line.
+        coding agents: they run on Linux only, in a sandbox that hides this repository, and accept only those three arms.
 `;
 
 const { positionals, values } = parseArgs({

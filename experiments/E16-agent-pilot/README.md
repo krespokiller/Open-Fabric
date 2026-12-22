@@ -4,9 +4,9 @@
 
 | Field | Value |
 | --- | --- |
-| Status | `designed` |
+| Status | `reported` (exploratory) |
 | Kind | exploratory |
-| Dates | Designed 2026-12-22, before any run |
+| Dates | Designed 2026-12-22, before any run. Ran the same day |
 | Theses | None. It informs [E05](../E05-line-vs-workshop/README.md) (T14, T16) |
 | Scope | Next.js; Claude Code with Haiku; the checkout task plus its extension |
 | Tag and hash | No tag. The hash of each iteration is in section 4 |
@@ -101,4 +101,51 @@ All of them ran on 2026-12-22, without a model, in the native runtime.
 
 ## 4. Results
 
-Not run yet.
+Hash of both phases: `bca614679fb3f9c3`. Claude Code 2.1.354, model `haiku` (`claude-haiku-5-5` in every transcript), catalog in Engram 3.8.0, native runtime. Data: [`data/`](data/). Dollars are the ones Claude Code reports.
+
+### Shakedown, not counted
+
+One run per arm, both correct (74 of 74). `line` US$0.036, `workshop` US$0.055. The instrument worked: no command named the judge, and the usage was complete.
+
+### Pilot, 5 runs per arm
+
+| | `line` | `workshop` | Line over workshop |
+| --- | --- | --- | --- |
+| **Correct runs** | **5 of 5** | **5 of 5** | |
+| Silent defects | 0 | 0 | |
+| **Dollars per run** (range) | **0.029** (0.024 to 0.032) | **0.049** (0.042 to 0.056) | **0.59** |
+| Output tokens | 27,963 | 53,482 | 0.52 |
+| Minutes of the agent | 2.1 | 4.1 | 0.52 |
+| Turns | 24 | 23 | |
+
+The dearest run of `line` cost less than the cheapest run of `workshop`. An exact permutation test gives p = 2/252 = 0.008 for dollars, output tokens and minutes. It is a description: no criterion was preregistered.
+
+Every run of `line` found the piece, read its card, installed it and edited it. It changed or added between 103 and 146 lines in `lib/`, on a piece of 451 lines. The runs of `workshop` ended with 760 to 925 lines of application code.
+
+### Reading, by the table fixed before the run
+
+Two rows apply.
+
+- **Too easy.** `workshop` is correct in 5 of 5, so this task cannot say whether a piece makes software more correct.
+- **Signal for the line, on cost.** 59% of the cost, under the 70% written before, with no fewer correct runs.
+
+The expectation of the assistant was wrong about correctness: it said 1 to 3 of 5 for `workshop`.
+
+## 5. What it means
+
+- **With a complete specification, this agent was right without the piece.** 5 of 5 still leaves room for a true rate as low as 48% (95% exact interval). The full-task runs with the 7B, where nothing passed, say little about an agent like this one.
+- **Here, assembling cost about 60% of writing, although the piece had to be changed.** The saving is US$0.020 and 2 minutes per service of this size.
+- **The saving is small in money.** A piece pays for itself when its cost, shared among its uses, is under US$0.02 per use. If writing and verifying a piece costs what 50 runs of `workshop` cost (US$2.45), it needs about 120 uses. The two minutes may be worth more to a person than the two cents.
+
+## 6. Limits
+
+- One task, one stack, one model, one piece, 5 runs per arm.
+- **The piece fits.** It is the reference of the base task. The catalog has one piece, so the agent cannot choose wrong. A piece that fits halfway, or a catalog of hundreds, is not measured.
+- The cost of writing and verifying the piece is not in the numbers.
+- The runs were in sequence and interleaved, on one machine.
+- **The assistant saw the names of four tests of `hidden.mjs`** while it scanned the report for this record, after both phases had ended. They name rules that `task.md` states. No arm, piece or task text changed afterwards because of them. The per-test table is cut from the published copy.
+
+## 7. What changes
+
+- A confirmatory run on cost is worth designing, with several tasks and the cost of the pieces inside. Proposed by the assistant.
+- The question of correctness moves to a task that does not state every rule: [E17](../E17-brief-pilot/README.md).
