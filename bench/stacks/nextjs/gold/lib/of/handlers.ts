@@ -1,4 +1,5 @@
 import { randomBytes } from 'node:crypto';
+import type { PoolClient } from 'pg';
 import { parseCart } from './cart';
 import { pool, ready, tx } from './db';
 import { computeDiscount } from './discount';
@@ -21,6 +22,13 @@ async function requireCustomer(req: Request): Promise<number> {
 }
 
 const productView = (p: any) => ({ sku: p.sku, name: p.name, price_minor: p.price_minor, stock: p.stock });
+
+// Everything that touches the stock of several products locks them first in the order of their sku. With one order for all,
+// a purchase and a return of units wait for each other in line and never in a circle (a deadlock).
+const giveStockBack = async (c: PoolClient, orderId: number) => {
+  await c.query('SELECT 1 FROM products WHERE sku IN (SELECT sku FROM order_items WHERE order_id = $1) ORDER BY sku FOR UPDATE', [orderId]);
+  await c.query('UPDATE products p SET stock = p.stock + i.qty FROM order_items i WHERE i.order_id = $1 AND i.sku = p.sku', [orderId]);
+};
 
 export const createProduct = handle(async (req: Request) => {
   await ready();
@@ -87,11 +95,11 @@ export const checkout = handle(async (req: Request) => {
     }
 
     const skus = lines.map((l) => l.sku);
-    const { rows: products } = await c.query('SELECT sku, price_minor FROM products WHERE sku = ANY($1::text[])', [skus]);
+    const { rows: products } = await c.query('SELECT sku, price_minor FROM products WHERE sku = ANY($1::text[]) ORDER BY sku FOR UPDATE', [skus]);
     if (products.length !== lines.length) throw new HttpError(422, 'INVALID_CART');
     const price = new Map<string, number>(products.map((p: any) => [p.sku, p.price_minor]));
 
-    for (const line of [...lines].sort((a, b) => a.sku.localeCompare(b.sku))) {
+    for (const line of lines) {
       const r = await c.query('UPDATE products SET stock = stock - $1 WHERE sku = $2 AND stock >= $1', [line.qty, line.sku]);
       if (r.rowCount !== 1) throw new HttpError(409, 'OUT_OF_STOCK');
     }
@@ -189,10 +197,7 @@ export const paymentsWebhook = handle(async (req: Request) => {
       }
     } else {
       await c.query("UPDATE orders SET status = 'failed' WHERE id = $1", [order.id]);
-      await c.query(
-        `UPDATE products p SET stock = p.stock + i.qty FROM order_items i WHERE i.order_id = $1 AND i.sku = p.sku`,
-        [order.id],
-      );
+      await giveStockBack(c, order.id);
     }
     return json({ ok: true });
   });

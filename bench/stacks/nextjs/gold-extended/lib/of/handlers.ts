@@ -26,8 +26,12 @@ const orderView = (o: any) => ({
   id: o.id, status: o.status, subtotal_minor: o.subtotal_minor, discount_minor: o.discount_minor, total_minor: o.total_minor, refunded_minor: o.refunded_minor,
 });
 
-const giveStockBack = (c: PoolClient, orderId: number) =>
-  c.query('UPDATE products p SET stock = p.stock + i.qty FROM order_items i WHERE i.order_id = $1 AND i.sku = p.sku', [orderId]);
+// Everything that touches the stock of several products locks them first in the order of their sku. With one order for all,
+// a purchase and a return of units wait for each other in line and never in a circle (a deadlock).
+const giveStockBack = async (c: PoolClient, orderId: number) => {
+  await c.query('SELECT 1 FROM products WHERE sku IN (SELECT sku FROM order_items WHERE order_id = $1) ORDER BY sku FOR UPDATE', [orderId]);
+  await c.query('UPDATE products p SET stock = p.stock + i.qty FROM order_items i WHERE i.order_id = $1 AND i.sku = p.sku', [orderId]);
+};
 
 export const createProduct = handle(async (req: Request) => {
   await ready();
@@ -96,7 +100,7 @@ export const checkout = handle(async (req: Request) => {
     }
 
     const skus = lines.map((l) => l.sku);
-    const { rows: products } = await c.query('SELECT sku, price_minor, max_per_customer FROM products WHERE sku = ANY($1::text[])', [skus]);
+    const { rows: products } = await c.query('SELECT sku, price_minor, max_per_customer FROM products WHERE sku = ANY($1::text[]) ORDER BY sku FOR UPDATE', [skus]);
     if (products.length !== lines.length) throw new HttpError(422, 'INVALID_CART');
     const price = new Map<string, number>(products.map((p: any) => [p.sku, p.price_minor]));
 
@@ -114,7 +118,7 @@ export const checkout = handle(async (req: Request) => {
       if (limited.some((p: any) => (units.get(p.sku) ?? 0) + qty.get(p.sku)! > p.max_per_customer)) throw new HttpError(409, 'LIMIT_EXCEEDED');
     }
 
-    for (const line of [...lines].sort((a, b) => a.sku.localeCompare(b.sku))) {
+    for (const line of lines) {
       const r = await c.query('UPDATE products SET stock = stock - $1 WHERE sku = $2 AND stock >= $1', [line.qty, line.sku]);
       if (r.rowCount !== 1) throw new HttpError(409, 'OUT_OF_STOCK');
     }

@@ -1,0 +1,6 @@
+stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total,slot,gauge_pass,correct,first_correct,first_correct_attempt,judge_agrees,solver,task,cost_usd,turns,hidden3_passed,hidden3_total
+nextjs,line,1,1,780035,23700,803735,false,16,16,visible_checks_pass,true,169378,134910,12249,18,18,,1,1,1,1,1,claude-code,brief,0.028590019999999997,25,,
+nextjs,line,2,1,432857,18396,451253,false,16,16,visible_checks_pass,true,133783,100044,12744,18,18,,1,1,1,1,1,claude-code,brief,0.02105043,15,,
+nextjs,line,3,1,321478,14139,335617,false,16,16,visible_checks_pass,true,112731,80301,10977,18,18,,1,1,1,1,1,claude-code,brief,0.015661150000000002,13,,
+nextjs,line,4,1,566688,20188,586876,false,16,16,visible_checks_pass,true,144862,110679,12165,18,18,,1,1,1,1,1,claude-code,brief,0.0228285,23,,
+nextjs,line,5,1,365745,14029,379774,false,16,16,visible_checks_pass,true,115020,81043,12527,18,18,,1,1,1,1,1,claude-code,brief,0.016904759999999998,14,,

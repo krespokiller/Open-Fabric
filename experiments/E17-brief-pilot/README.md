@@ -136,3 +136,37 @@ Hash `b189a94ee2ae8e05`. The commands of the 15 runs are clean of the judge.
 **"The agent already knows".** `workshop` is correct in 4 of 5, so the hazards are common knowledge for this model, and the piece can only win on cost. The list of risks did not help either: the same 4 of 5, for more money.
 
 The expectation of the assistant was wrong in the three arms: it said 0 to 2 for `workshop` and 3 to 5 for `line`.
+
+### The second judge, on the 15 services of the pilot
+
+Data: [`second-judge.csv`](data/pilot-1/second-judge.csv). The first pass of this control said "not built" for the 15 services. That was a mistake of the script: the copies kept the mark of a finished install without the dependencies. It was corrected and everything was judged again.
+
+An arbiter, another agent, received the services with random labels and read the code of the ones that fail. It judged every test fair. It could not know the arm from the label, but the five services of `line` share their files, so it saw that they belong together.
+
+| Defects per service, after grouping by cause | `workshop` | `checklist` | `line` |
+| --- | --- | --- | --- |
+| Serious: money, stock or the shop down | **2 of 5 services** | 1 of 5 | **0 of 5** |
+| Slight: a 500 instead of a refusal, nothing stored | 1 in each service | 1 in each, and 2 in one | **3 in each service** |
+
+- **Serious.** `workshop` 3 and `checklist` 3 are the block of connections already described (the one of `checklist` recovers alone, so the arbiter calls it medium). `workshop` 1 is new: a payment that arrives after the units were released takes them again without looking whether they are still there, and sells the same units twice.
+- **Slight.** All fifteen services answer 500 to a character that the database cannot store. The five of `line` add two more, both from the piece: numbers and texts too large.
+
+With 5 services per arm, 2 against 0 is not a difference that can be told from chance.
+
+**What it says, together with the first judge.** The defects of the agent are different in every service, and some are serious. The defects of the piece are the same in every service, and so far slight. The first kind has to be looked for in each service. The second is found once and corrected once.
+
+### Iteration 1: the piece corrected
+
+Version 1.0.1. One rule in the error handler of the piece: a value that the database refuses is an error of the client (422) and not of the server (500). It covers the three slight defects at once. The reference passes 61 of 61 of the base task, 86 of 86 of the extended one, 38 of 38 of the brief and 25 of 25 of the second suite. Only `line` runs again, 5 times. As written before, a pass on those tests proves nothing about the piece.
+
+**Result.** Hash `e75ec09203092f42`. `line` with the piece 1.0.1: **5 of 5 correct**, no silent defect, US$0.021 per run (0.016 to 0.029), 1.7 minutes. That is 52% of the `workshop` of the pilot. In the second suite, four services pass 25 of 25 and one passes 24. Data: [`data/iteration-1/`](data/iteration-1/).
+
+**The test that failed once led to a fourth defect of the piece.** The same service passes it in some passes and fails it in others. The arbiter and the assistant read the same cause in the code: a purchase locks its products in one order, and the return of units locks them in another. Two of them can wait for each other in a circle (a deadlock). PostgreSQL breaks the circle by aborting one, and the service answers 500. The stock stays right and a retry works, so it is medium. The piece had it from the first day. The single pass over the 15 services had not shown it, so the count of `line` above rises to 4 defects per service, one of them medium. With 20 passes per service, it appears in 5 of 100 passes of the `line` services of the pilot, in 1 of 100 of `workshop`, in 0 of 100 of `checklist` and in 0 of 100 of iteration 1.
+
+**The first correction was wrong.** The assistant made the transaction try again after a deadlock. The reference went from 2 failures in 20 passes to 11 in 100: the retries met each other again. That version was never run with a model. The correction that stayed removes the cause: purchase and return lock the products first, in the order of their sku, through one function. 100 of 100 passes, and the log of PostgreSQL has no deadlock.
+
+### Iteration 2, written before it runs
+
+Version 1.0.2 of the piece, with that correction. The references pass 61 of 61, 86 of 86, 38 of 38 and 25 of 25. `line` and `workshop` run 5 more times each, interleaved, on one hash. `workshop` runs again so that the two arms are compared on the same hash and its serious defects are counted over 10 services and not 5. Both suites judge the ten services, and the second one adds 20 passes of the test of the deadlock.
+
+What is expected: `line` 5 of 5 with no serious defect, at 45 to 60% of the cost; `workshop` 3 to 5 of 5, with one or two serious defects.

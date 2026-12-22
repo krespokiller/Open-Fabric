@@ -1,5 +1,5 @@
 {
-  "version": "1.0.1",
+  "version": "1.0.2",
   "summary": "Checkout service: products, customers, cart, idempotent checkout, stock, payment webhook and ledger",
   "files": [
     "app/checkout/route.ts",

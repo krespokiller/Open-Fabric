@@ -4,6 +4,8 @@
 // From bench/:  node controls/rejudge.mjs --suite controls/hazards2.mjs --out <file.csv> [--overlay gold-brief] [--runs <directory with run folders>]... \
 //                 --pg-admin-url postgres://...
 // --overlay judges a reference of the stack: the suite is fair only when the reference passes it whole.
+// --only ID and --repeat N run some tests several times: a race shows in some passes and not in others.
+// --logs DIR keeps the log of each service, to find the cause of a failure.
 // Each workspace is copied and built from the copy. The run folders never change. Native runtime only, port 8080.
 // The mark of a finished install is deleted from the copy: a saved workspace has no dependencies.
 // It prints ids and counts. The errors go to a file next to --out, for the author of the suite.
@@ -21,9 +23,12 @@ import { makeCtx, runSuite } from '../suites/lib.mjs';
 
 const { values } = parseArgs({ options: {
   suite: { type: 'string' }, out: { type: 'string' }, stack: { type: 'string', default: 'nextjs' }, 'pg-admin-url': { type: 'string' },
+  only: { type: 'string', multiple: true, default: [] }, repeat: { type: 'string', default: '1' }, logs: { type: 'string' },
   overlay: { type: 'string', multiple: true, default: [] }, runs: { type: 'string', multiple: true, default: [] },
 } });
-const { tests } = await import(pathToFileURL(path.resolve(values.suite)));
+const suite = (await import(pathToFileURL(path.resolve(values.suite)))).tests;
+const chosen = values.only.length ? suite.filter((t) => values.only.includes(t.id)) : suite;
+const tests = Array.from({ length: Number(values.repeat) }, (_, i) => chosen.map((t) => ({ ...t, id: i ? `${t.id}r${i + 1}` : t.id }))).flat();
 const stack = loadStack(values.stack);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ofb-rejudge-'));
 const targets = [
@@ -51,6 +56,7 @@ try {
         errors.push({ target: target.name, failed: failed.map(({ id, error }) => ({ id, error })) });
       } finally {
         await app.stop();
+        if (values.logs) fs.cpSync(path.join(dir, 'app', 'app.log'), path.join(values.logs, `${target.name.replaceAll('/', '_')}.log`));
       }
     }
     fs.rmSync(dir, { recursive: true, force: true });
