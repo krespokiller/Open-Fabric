@@ -1,5 +1,6 @@
 // Runs gauges over real services that a coding agent already built, such as those of E18. No model and no cost.
 //   node gauge-lab/replay.mjs --runs results/E18-booking/runs --gauge a=<contract.mjs> --gauge hand=arms/gauge/booking.mjs --out x.jsonl --pg-admin-url URL [--match line__]
+// Several contracts of one brief go together with commas: a=<contract.mjs>,<contract.mjs>.
 // A file whose name starts with "contract" or that lies in contracts/ is a contract; any other is a list of checks. One line per
 // service and gauge, and a line that is already in --out is not run again. Each workspace is built from a copy. Port 8080, native.
 import fs from 'node:fs';
@@ -12,14 +13,14 @@ import { startPsp } from '../src/psp.mjs';
 import { startApp, SECRETS } from '../src/runner.mjs';
 import { loadStack } from '../src/workspace.mjs';
 import { makeCtx, runSuite } from '../suites/lib.mjs';
-import { load, plan, checksOf, runChecks, connect } from './kit/check.mjs';
+import { loadAll, plan, checksOf, runChecks, connect } from './kit/check.mjs';
 
 const { values: v } = parseArgs({ options: { runs: { type: 'string' }, gauge: { type: 'string', multiple: true }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, match: { type: 'string', default: '' }, stack: { type: 'string', default: 'nextjs' } } });
 const gauges = [];
 for (const g of v.gauge) {
   const [name, file] = [g.slice(0, g.indexOf('=')), g.slice(g.indexOf('=') + 1)];
   if (!/(^|\/)contract|\/contracts\//.test(file)) { const { tests } = await import(pathToFileURL(path.resolve(file)).href); gauges.push({ name, run: (o) => runSuite('replay', tests, (id, signal) => makeCtx({ ...o, prefix: `${o.tag}${id}`, signal })) }); continue; }
-  const { k, problems } = await load(file);
+  const { k, problems } = await loadAll(file.split(','));
   if (problems.length) throw new Error(`${name}: ${problems.join('; ')}`);
   const p = plan(k);
   gauges.push({ name, run: (o) => runChecks(checksOf(k, p, connect(k, o))) });
