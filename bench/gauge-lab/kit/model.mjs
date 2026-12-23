@@ -142,7 +142,10 @@ export function goodValue(k, f, state, now, r) {
     }
     case 'text': return `${r.pick(['Zeta', 'Ñandú 7', "O'Brien", 'alfa'])} ${RUN}-${++serial}`;
     case 'email': return `u-${RUN}-${++serial}@example.com`;
-    case 'time': case 'day': { const v = tries.length ? r.pick(tries) : now + (r.int(9) - 4) * 86400_000; return typeof v === 'number' ? (f.type === 'day' ? isoDay(v) : isoTime(v)) : v; }
+    case 'time': case 'day': {
+      // Where a day ends is a limit too, when the contract counts by days.
+      if (f.type === 'time' && k.reads.some((c) => Object.values(c.fields).some((x) => x.type === 'day')) && r() < 0.12) return isoTime(Math.floor(now / 86400_000) * 86400_000 - r.pick([0, 0, 1, 1, 2]) * 86400_000 - r.pick([0, 1000]));
+      const v = tries.length ? r.pick(tries) : now + (r.int(9) - 4) * 86400_000; return typeof v === 'number' ? (f.type === 'day' ? isoDay(v) : isoTime(v)) : v; }
     case 'oneOf': return r.pick(f.values);
     case 'ref': if (r() < 0.02) return 'nobody'; return tries.length ? (r() < 0.4 ? tries.at(-1) : r.pick(tries)) : undefined;
     default: return undefined;
@@ -203,7 +206,7 @@ export function makeEvent(k, state, r) {
 }
 
 // The reads that show the state: each GET, with the people and the things that exist. The same list for the rules and for the service.
-export function probesOf(k, state, now, r, max = 24, all = false) {
+export function probesOf(k, state, now, r, max = 24, all = false, about = []) {
   const out = [];
   for (const call of k.reads) {
     const values = Object.entries(call.fields).map(([name, f]) => {
@@ -218,5 +221,10 @@ export function probesOf(k, state, now, r, max = 24, all = false) {
     const who = actorsFor(state, call);
     for (const args of combos) for (const me of r.shuffle(who).slice(0, all ? 999 : 2)) out.push({ call: call.name, me, args });
   }
-  return out.length > max ? r.shuffle(out).slice(0, max) : out;
+  if (out.length <= max) return out;
+  // Each kind of read gets its turn, so a report with many dates does not push out the read of the thing itself.
+  const turns = k.reads.map((c) => r.shuffle(out.filter((p) => p.call === c.name)).sort((a, b) => Number(about.some((v) => Object.values(b.args).includes(v))) - Number(about.some((v) => Object.values(a.args).includes(v)))));
+  const some = [];
+  while (some.length < max) for (const t of turns) if (t.length && some.length < max) some.push(t.shift());
+  return some;
 }

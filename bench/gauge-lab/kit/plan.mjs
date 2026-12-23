@@ -1,7 +1,7 @@
 // Decides what to send to the service, using only the contract. No service and no language model takes part.
 //  - stories: short series of calls that tell the rules from slightly wrong copies of them (mutants.mjs).
 //  - races: calls that are fine one by one, but not all together. They are sent at the same time.
-import { exec, emptyState, goodValue, makeStep, makeEvent, strange, newTag, probesOf, rng, isSymbol } from './model.mjs';
+import { exec, emptyState, goodValue, makeStep, makeEvent, strange, newTag, probesOf, rng, isSymbol, isoTime } from './model.mjs';
 
 // Each story likes some calls more than others (swarm testing), so a few stories go deep where an even mix never arrives.
 const taste = (k, r) => { const w = new Map(k.writes.map((c) => [c, (r() < 0.45 ? 0.15 : 1) * (c.login ? 0.35 : 1)])); return () => { let u = r() * [...w.values()].reduce((a, b) => a + b, 0); for (const [c, v] of w) if ((u -= v) <= 0) return c; return k.writes[0]; }; };
@@ -11,7 +11,7 @@ const pickStep = (k, state, now, r, choose = () => r.pick(k.writes), asked = nul
   for (let i = 0; i < 8; i++) {
     let step = k.provider && state.$charges.length && r() < 0.35 ? makeEvent(k, state, r) : makeStep(k, state, choose(), now, r, lead);
     if (!step) continue;
-    if (r() < 0.12) step = strange(k, state, step, now, r) || step;
+    if (r() < 0.12 && exec(k, state, step, now).kind === 'ok') step = strange(k, state, step, now, r) || step; // from a good call, so only one thing is odd
     const a = exec(k, state, step, now);
     if (a.kind === 'unsure') { asked?.(a.why, step); continue; }
     if (a.kind === 'ok' || r() < 0.25) return [step, a];
@@ -297,10 +297,14 @@ export function planPairs(k, ways, stories, now, seed = 3) {
       }
     }
     if (a_list(k)) {
-      let s = base; const steps = [];
-      for (let i = 0; i < 400 && steps.length < 110; i++) { const st = makeStep(k, s, call, now, r); if (!st) break; st.me = w.step.me; const a = exec(k, s, st, now); if (a.kind === 'ok' && a.value?.id) { steps.push(st); s = a.state; } }
+      let s = base; const steps = []; const used = new Set();
+      for (let i = 0; i < 400 && steps.length < 110; i++) { const st = makeStep(k, s, call, now, r); if (!st) break; st.me = w.step.me;
+        // Times that differ, so the order of the list is never in doubt.
+        const unused = (t) => { while (used.has(t)) t += 61_000; used.add(t); return isoTime(t); };
+        const apart = { ...st, args: Object.fromEntries(Object.entries(st.args).map(([f, v]) => [f, call.fields[f]?.type === 'time' ? unused(Date.parse(v)) : v])) };
+        for (const x of [apart, st]) { const a = exec(k, s, x, now); if (a.kind === 'ok' && a.value?.id) { steps.push(x); s = a.state; break; } } }
       if (steps.length < 110) continue;
-      const probes = k.reads.flatMap((c) => { if (Object.keys(c.fields).length) return []; const me = c.who.includes('admin') ? 'admin' : w.step.me; const p = { call: c.name, me, args: {} }; const v = exec(k, s, p, now); return v.kind === 'ok' && Object.values(v.value).some((x) => Array.isArray(x) && x.length >= 110) ? [p] : []; });
+      const probes = k.reads.flatMap((c) => { if (Object.keys(c.fields).length) return []; const me = c.who.includes('admin') ? 'admin' : c.who.includes(s.$actors.find((x) => x.id === w.step.me)?.role) ? w.step.me : s.$actors.find((x) => c.who.includes(x.role))?.id; if (!me) return []; const p = { call: c.name, me, args: {} }; const v = exec(k, s, p, now); return v.kind === 'ok' && Object.values(v.value).some((x) => Array.isArray(x) && x.length >= 110) ? [p] : []; });
       if (probes.length) long.push({ name: call.name, prefix: w.prefix, steps, probes });
     }
   }

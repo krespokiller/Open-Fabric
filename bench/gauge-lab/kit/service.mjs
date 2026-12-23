@@ -105,6 +105,9 @@ function own(k, step, expected, actual, before, names) {
   return out;
 }
 
+// The things that these calls name: what the service shows about them is asked first.
+const idsOf = (...steps) => steps.flatMap((s) => Object.values(s.args)).filter(isSymbol);
+
 export class Session {
   constructor(k, link) { this.k = k; this.link = link; this.names = newNames(); this.log = []; this.before = new Map(); this.state = emptyState(k); this.idems = []; this.touched = new Set(); this.now = k.now ?? Date.now(); }
   fail(what) { throw new Wrong(`${this.log.map((l, i) => `${i + 1}. ${l}`).join('\n')}\n=> ${what}`); }
@@ -258,7 +261,7 @@ async function raceOnce(k, link, plan, seed, alone = false) {
     const start = play(k, rc.prefix, now).at(-1).state;
     // Any order of the calls ends in a state; the reads that show the difference are asked before too.
     const ends = orders(k, start, rc.batch.map((step) => ({ step })), now).filter((e) => !e.open);
-    const probes = probesOf(k, (ends[0] || { state: start }).state, now, rng(seed), 14);
+    const probes = probesOf(k, (ends[0] || { state: start }).state, now, rng(seed), 14, false, idsOf(...rc.batch));
     await t.run(rc.prefix, { quick: true, probes });
     await t.charges();
     await t.ready(...rc.batch);
@@ -300,7 +303,7 @@ export async function doubleClick(k, link, prefix_, step_, { rounds = 3 } = {}) 
     const now = t.now;
     const start = play(k, prefix, now).at(-1)?.state || t.state;
     const a = exec(k, start, step, now);
-    const probes = probesOf(k, a.state, now, rng(9 + i), 14);
+    const probes = probesOf(k, a.state, now, rng(9 + i), 14, false, [...idsOf(step), a.value?.id]);
     await t.run(prefix, { quick: true, probes });
     await t.charges();
     await t.ready(step);
@@ -387,7 +390,7 @@ export async function access(k, link, ...plan) {
 export async function badInput(k, link, ...plan) {
   const [prefix, step] = renew(k, plan);
   const t = new Session(k, link);
-  const probes = probesOf(k, play(k, prefix, t.now).at(-1)?.state || t.state, t.now, rng(4), 10);
+  const probes = probesOf(k, play(k, prefix, t.now).at(-1)?.state || t.state, t.now, rng(4), 10, false, idsOf(step));
   await t.run(prefix, { quick: true, probes });
   await t.ready(step);
   const call = k.calls[step.call];
@@ -430,7 +433,7 @@ export async function badInput(k, link, ...plan) {
 export async function forgedEvents(k, link, ...plan) {
   const [prefix, step] = renew(k, plan);
   const t = new Session(k, link);
-  const probes = probesOf(k, play(k, prefix, t.now).at(-1).state, t.now, rng(6), 10);
+  const probes = probesOf(k, play(k, prefix, t.now).at(-1).state, t.now, rng(6), 10, false, idsOf(step));
   await t.run(prefix, { quick: true, probes });
   await t.charges();
   const old = Math.floor(Date.now() / 1000) - 86400;
@@ -466,7 +469,7 @@ export async function outage(k, link, prefix_, step_, mode, { patience = link.hu
   const now = t.now;
   const start = play(k, prefix, now).at(-1)?.state || t.state;
   const a = exec(k, start, step, now);
-  const probes = probesOf(k, a.state, now, rng(8), 14);
+  const probes = probesOf(k, a.state, now, rng(8), 14, false, [...idsOf(step), a.value?.id]);
   await t.run(prefix, { quick: true, probes });
   await t.charges();
   await t.ready(step);
@@ -512,7 +515,7 @@ export async function openCase(k, link, x) {
   const read = k.calls[step.call]?.read;
   const start = prefix.length ? play(k, prefix, t.now).at(-1).state : t.state;
   if (exec(k, start, step, t.now).kind !== 'unsure') return;
-  const probes = read ? [] : probesOf(k, start, t.now, rng(9), 12);
+  const probes = read ? [] : probesOf(k, start, t.now, rng(9), 12, false, idsOf(step));
   await t.run(prefix, { quick: true, probes });
   await t.ready(step);
   const r = await link.send(...link.request(step, t.names));
