@@ -248,6 +248,28 @@ With the kit corrected, the same contracts give no wrong check on either brief. 
 | `timesheets` | US$0.143 | US$0.064 |
 | `takeaway` | US$0.093 | US$0.082 |
 
+### The third held-out exam, first score (2026-12-23)
+
+**It counts against the idea, by the criteria written before.** 2 of the 4 groups have a wrong check and reject the reference, and the groups catch 26 of 80 defects on average, against 57 for the gauges by hand. The assistant had expected 3 of 4 groups with no wrong check and 70 to 90% caught.
+
+| Brief | Gauge | Checks | Wrong checks | Sound services passed | Defects caught |
+| --- | --- | --- | --- | --- | --- |
+| `timesheets` | three authors, 1 2 3 | 116 | 0 | 16 of 19 | 41 of 80 |
+| `timesheets` | three authors, 4 5 6 | 120 | 0 | 18 of 19 | 46 of 80 |
+| `timesheets` | by hand, 1, 2 and 3 | 40, 48, 46 | 0, 0, 1 | 17, 19, 0 of 19 | 56, 57, 55 of 80 |
+| `takeaway` | three authors, 1 2 3 | 50 | 1 | 0 of 19 | 9 of 80 |
+| `takeaway` | three authors, 4 5 6 | 47 | 1 | 0 of 19 | 7 of 80 |
+| `takeaway` | by hand, 1, 2 and 3 | 65, 69, 56 | 5, 2, 0 | 0, 0, 16 of 19 | 51, 64, 59 of 80 |
+
+The six contracts alone are still being scored.
+
+**Two exams in a row say the same: on a kind of business that the kit has not met, the checks made from the rules are worse than the checks that the same model writes by hand.** The kit then gets better at that business, and that work is part of the cost of the idea.
+
+**Why, looked at after the scores of the groups:**
+
+1. **`takeaway`.** The wrong check asks the service to refuse a dish without `options`, and the kit had no way to say that a field may be left out. Worse, it had no list of plain texts, so each author wrote the options of an order in another way. The three never agreed on `POST /orders`, so the checks never made one order. That is the 9 and the 7. The authors had said both things in their last message.
+2. **`timesheets`.** No wrong check, but few defects caught. The plan did not reach rules that need many calls, such as 50 hours in one week, and all six authors had said that too.
+
 ### Corrections
 
 - 2026-12-23. The first score of the giftcards gauge written by hand said 10 of 11 sound services. The scorer had a bug: it left out a check that fails the reference while other sound services were still being scored. The right figure is 0 of 11. The bug favoured `free`; no other cell changed.
