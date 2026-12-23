@@ -42,6 +42,8 @@ function translate(k, other, peer, step) {
     if (strict && Object.keys(args).some((f) => !(f in c.fields))) continue;
     const bad = Object.entries(c.fields).find(([f, t]) => !takes(t, args[f]));
     if (bad) { why = `a bad "${bad[0]}"`; continue; }
+    const odd = Object.entries(c.fields).find(([f, t]) => t.skip?.includes(args[f]));
+    if (odd) return { open: `"${odd[0]}" = ${args[odd[0]]}` };
     if (!c.who.includes(role)) { why = `not for a ${role}`; continue; }
     for (const [f, t] of Object.entries(c.fields)) if (args[f] === undefined && t.type === 'oneOf') args[f] = null;
     return { step: { tag: step.tag, call: c.name, me, args: Object.fromEntries(Object.keys(c.fields).map((f) => [f, args[f]])) } };
@@ -87,7 +89,7 @@ export function agree(k, state, step, now, a, solo) {
     if (old.off) { peers.push(old); continue; }
     const t = translate(k, other, old, step);
     if (!t) { peers.push(reading ? old : { ...old, off: a.kind === 'ok' }); continue; }
-    const b = t.refused ? { kind: 'refused', why: t.refused, state: old.s } : solo(other, old.s, t.step, now);
+    const b = t.open ? { kind: 'unsure', why: t.open, state: old.s } : t.refused ? { kind: 'refused', why: t.refused, state: old.s } : solo(other, old.s, t.step, now);
     if (b.kind === 'broken') { peers.push(reading ? old : { ...old, off: a.kind === 'ok' }); continue; }
     if (quiet(a.kind) && quiet(b.kind)) { if (b.kind === 'ignored' && out.kind === 'refused') out = { ...out, kind: 'ignored' }; peers.push(old); continue; }
     if (a.kind !== b.kind) { const why = `${label}: for one author ${tell(a)}, for another ${tell(b)}`; doubt(why); if (a.kind === 'unsure') return a; return { kind: 'unsure', why, state }; }
@@ -108,6 +110,6 @@ export function accepted(k, state, step, now, solo) {
     const old = state.$peers?.[i];
     if (!old || old.off) return false;
     const t = translate(k, other, old, step);
-    return Boolean(t?.step) && ['ok', 'unsure'].includes(solo(other, old.s, t.step, now).kind);
+    return Boolean(t?.open) || Boolean(t?.step) && ['ok', 'unsure'].includes(solo(other, old.s, t.step, now).kind);
   });
 }

@@ -305,7 +305,8 @@ export function planPairs(k, ways, stories, now, seed = 3) {
         // Times that differ, so the order of the list is never in doubt.
         const unused = (t) => { while (used.has(t)) t += 61_000; used.add(t); return isoTime(t); };
         const apart = { ...st, args: Object.fromEntries(Object.entries(st.args).map(([f, v]) => [f, call.fields[f]?.type === 'time' ? unused(Date.parse(v)) : v])) };
-        for (const x of [apart, st]) { const a = exec(k, s, x, now); if (a.kind === 'ok' && a.value?.id) { steps.push(x); s = a.state; break; } } }
+        const plain = { ...apart, args: Object.fromEntries(Object.entries(apart.args).map(([f, v]) => [f, call.fields[f]?.type === 'int' ? w.step.args[f] : v])) }; // the numbers of a call that works
+        for (const x of [plain, apart, st]) { const a = exec(k, s, x, now); if (a.kind === 'ok' && a.value?.id) { steps.push(x); s = a.state; break; } } }
       if (steps.length < 110) continue;
       const probes = k.reads.flatMap((c) => { if (Object.keys(c.fields).length) return []; const me = c.who.includes('admin') ? 'admin' : c.who.includes(s.$actors.find((x) => x.id === w.step.me)?.role) ? w.step.me : s.$actors.find((x) => c.who.includes(x.role))?.id; if (!me) return []; const p = { call: c.name, me, args: {} }; const v = exec(k, s, p, now); return v.kind === 'ok' && Object.values(v.value).some((x) => Array.isArray(x) && x.length >= 110) ? [p] : []; });
       if (probes.length) long.push({ name: call.name, prefix: w.prefix, steps, probes });

@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { any, prepare, exec, rng, planTime } from './model.mjs';
 import { loadMutants } from './mutants.mjs';
 import { planStories, planRaces, planPairs, planClosed, play, renamed } from './plan.mjs';
-import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, outage, endedInOutage, openCase, crowd, Wrong, SKIP } from './service.mjs';
+import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, oldEvent, outage, endedInOutage, openCase, crowd, Wrong, SKIP } from './service.mjs';
 
 export async function load(file, { copies = true } = {}) {
   const full = path.resolve(file);
@@ -119,7 +119,7 @@ export function assumptions(k, p, now = k.planned) {
 
 export function checksOf(k, p, link) {
   const out = [];
-  const add = (id, name, fn) => out.push({ id, name, fn: async () => { try { await fn(); } catch (e) { if (e !== SKIP) throw e; } } });
+  const add = (id, name, fn, more) => out.push({ id, name, ...more, fn: async () => { try { await fn(); } catch (e) { if (e !== SKIP) throw e; } } });
   p.stories.forEach((s, i) => add(`story-${i + 1}`, `Rules: ${[...new Set(s.steps.map((x) => x.step.call))].join(', ')}`, () => story(k, link, s)));
   p.races.forEach((r, i) => add(`race-${i + 1}`, `At the same moment: ${r.kind}`, () => race(k, link, r)));
   for (const [name, w] of p.ways) {
@@ -137,6 +137,7 @@ export function checksOf(k, p, link) {
   const ev = p.ways.get('$event');
   if (ev && link?.psp) {
     add('event-forged', 'Provider calls that are not signed, or make no sense, change nothing', () => forgedEvents(k, link, ev.prefix, ev.step));
+    add('event-old', 'Provider calls signed a day ago', () => oldEvent(k, link, ev.prefix, ev.step), { advice: true });
     add('event-twice', 'The same provider event many times at once counts once', () => doubleClick(k, link, ev.prefix, ev.step));
   }
   return out;
@@ -153,7 +154,8 @@ export async function runChecks(checks, { stopAtFirst = false, limitMs = 90000, 
     let error = await once();
     // A rule fails every time. If the second try is fine, the clock changed the hour or the day in the middle.
     if (error && c.id.startsWith('story')) error = await once();
-    const res = { id: c.id, name: c.name, pass: !error, error, ms: Date.now() - t0 };
+    // What the brief does not ask for is told, and never counts as a failure.
+    const res = { id: c.id, name: c.name, pass: !error || Boolean(c.advice), error: c.advice ? null : error, note: c.advice ? error : null, ms: Date.now() - t0 };
     results.push(res); onResult(res);
     if (error && stopAtFirst) break;
   }

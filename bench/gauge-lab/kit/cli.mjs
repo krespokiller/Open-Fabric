@@ -41,6 +41,7 @@ const failed = results.filter((r) => !r.pass);
 const shown = v.all ? failed : failed.sort((a, b) => a.error.length - b.error.length).slice(0, 6);
 for (const r of shown) console.log(`FAIL ${r.id}: ${r.name}\n${r.error}\n`);
 if (failed.length > shown.length) console.log(`... and ${failed.length - shown.length} more that fail: ${failed.slice(shown.length).map((r) => r.id).join(', ')}\n`);
+for (const r of results.filter((x) => x.note)) console.log(`NOTE, not a failure: ${r.note.split('\n=> ').at(-1)}`);
 console.log(`${results.length - failed.length}/${results.length} passed`);
 if (failed.length) console.log('Each failure is a difference between the service and the contract. Read the brief to see which of the two is wrong, and correct that one.');
 process.exit(failed.length ? 1 : 0);

@@ -273,7 +273,13 @@ async function raceOnce(k, link, plan, seed, alone = false) {
     if (!won.length) t.fail('at least one of them had to work: each one is fine alone');
     if (!rc.conflict && won.length < rc.batch.length) t.fail(`all of them fit, but ${rc.batch.length - won.length} did not work: ${short(rs.find((r) => !good(r)).text)}`);
     const fits = (w, a, names) => { const n = newNames(names || t.names); if (w.step.call === '$event' || a.kind === 'ignored') return n; if (a.again) return staysAs(k, w.step, a.again.value, w.answer.json, n) ? n : null; if (a.kind !== 'ok') return null; return compare(a.value, own(k, w.step, a.value, w.answer.json, null, n), n) ? null : n; };
+    // Numbered ids tell the order in which the service took them, so that order is tried first.
+    const id = (w) => Number(w.answer.json?.id);
+    if (won.every((w) => Number.isFinite(id(w)))) won.sort((a, b) => id(a) - id(b));
     let ways = orders(k, start, won, now, fits);
+    // Too many orders to try them all: then the order of a list proves nothing.
+    const list = (v) => Boolean(v) && typeof v === 'object' && (Array.isArray(v) ? v.length > 1 : Object.values(v).some(list));
+    const asked = ways.length < 200 ? probes : probes.filter((p) => !list(exec(k, ways[0].state, p, now).value));
     if (ways.some((w) => w.open)) return;
     if (!ways.length) t.fail(`${won.length} of them worked, and no order of those calls, one after another, gives these answers: ${won.map((w) => short(w.answer.text, 160)).join('  ||  ')}. The service checks the rule and writes in two steps, so calls at the same time pass the check together`);
     // The state must be the one that some order leaves.
@@ -284,7 +290,7 @@ async function raceOnce(k, link, plan, seed, alone = false) {
       let ok = false;
       for (const w of ways) {
         let bad = null;
-        for (const p of probes) { bad = await t.peek(p, w.state, w.carry || t.names); if (bad) { last = `${link.say(p, w.carry || t.names)}: ${bad}`; break; } }
+        for (const p of asked) { bad = await t.peek(p, w.state, w.carry || t.names); if (bad) { last = `${link.say(p, w.carry || t.names)}: ${bad}`; break; } }
         if (!bad) { ok = true; t.state = w.state; if (w.carry) { w.carry.keysOf = t.names.keysOf; t.names = w.carry; } break; }
       }
       if (ok) break;
@@ -430,6 +436,17 @@ export async function badInput(k, link, ...plan) {
   if (!changed) await t.look(probes, { why: 'the refused calls must leave nothing behind: ' });
 }
 
+// A call that was signed a day ago may be a copy that somebody keeps sending. Few briefs say how old it can be, so this is advice.
+export async function oldEvent(k, link, ...plan) {
+  const [prefix, step] = renew(k, plan);
+  const t = new Session(k, link);
+  await t.run(prefix, { quick: true });
+  await t.charges();
+  const r = await link.send(...link.request(step, t.names, { sig: { ts: Math.floor(Date.now() / 1000) - 86400 } }));
+  t.log.push(`${link.say(step, t.names)} signed a day ago -> ${r.status}`);
+  if (!refused(r)) t.fail('the brief does not say how old a signed call can be, and this one was accepted. A limit of some minutes stops copied calls');
+}
+
 // The signature of the provider, and events that must change nothing.
 export async function forgedEvents(k, link, ...plan) {
   const [prefix, step] = renew(k, plan);
@@ -437,8 +454,7 @@ export async function forgedEvents(k, link, ...plan) {
   const probes = probesOf(k, play(k, prefix, t.now).at(-1).state, t.now, rng(6), 10, false, idsOf(step));
   await t.run(prefix, { quick: true, probes });
   await t.charges();
-  const old = Math.floor(Date.now() / 1000) - 86400;
-  const cases = [['no signature', { sig: { none: true } }], ['a signature made with another secret', { sig: { secret: 'other' } }], ['a signature of another length', { sig: { short: true } }], ['a body changed after signing', { sig: { alter: true } }], ['a signature of a day ago (a copied call)', { sig: { ts: old } }]];
+  const cases = [['no signature', { sig: { none: true } }], ['a signature made with another secret', { sig: { secret: 'other' } }], ['a signature of another length', { sig: { short: true } }], ['a body changed after signing', { sig: { alter: true } }]];
   for (const [what, o] of cases) {
     const r = await link.send(...link.request(step, t.names, o));
     t.log.push(`${link.say(step, t.names)} with ${what} -> ${r.status}`);

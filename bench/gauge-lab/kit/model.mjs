@@ -71,9 +71,11 @@ const signature = (k, step) => JSON.stringify([step.call, k.calls[step.call]?.wh
 // `again` marks a refused call that the same person already made with success on the same thing: a service may
 // also answer it with 200 and the thing as it is, changing nothing.
 export function exec(k, state, step, now) {
-  const a = solo(k, state, step, now);
+  let a = solo(k, state, step, now);
+  if (a.kind === 'ok' && !exact(a.value)) a = { kind: 'unsure', why: 'a number too big to be exact', state };
   return k.peers && a.kind !== 'broken' ? agree(k, state, step, now, a, solo) : a;
 }
+const exact = (v) => (typeof v === 'number' ? Math.abs(v) <= Number.MAX_SAFE_INTEGER : !v || typeof v !== 'object' || Object.values(v).every(exact));
 export const othersAccept = (k, state, step, now) => accepted(k, state, step, now, solo);
 function solo(k, state, step, now) {
   // A read is run on the state itself: it is asked thousands of times and has nothing to change.
@@ -137,7 +139,8 @@ export function goodValue(k, f, state, now, r) {
       // An author also lists the numbers on the wrong side of a limit. Those are for the check of bad data, not for a good call.
       tries = tries.filter((n) => n >= f.min && (f.max === null || n <= f.max));
       if (tries.length && r() < 0.6) return r.pick(tries);
-      const max = f.max ?? Number.MAX_SAFE_INTEGER;
+      // Without a limit in the brief, a service may still refuse 150,000 units of a tool: the values stay near the ones of the author.
+      const max = f.max ?? (tries.length ? Math.max(1000, 20 * Math.max(...tries)) : Number.MAX_SAFE_INTEGER);
       // Each story has a favourite number, so several values of the same story meet at the same limit.
       const near = (r.favourite && r() < 0.7 ? [r.favourite] : k.numbers).flatMap((n) => [n - 1, n, n + 1]).filter((n) => n >= f.min && n <= max);
       const edge = [f.min, f.min + 1, ...(f.max === null ? [] : [f.max, f.max - 1])].filter((n) => n >= f.min && n <= max);
