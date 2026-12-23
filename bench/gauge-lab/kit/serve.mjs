@@ -68,21 +68,27 @@ export async function serve(k, { port = 0, adminKey, webhookSecret, pspUrl } = {
       return [200, a.kind === 'unsure' ? { open: `${OPEN}: ${a.why}` } : { ok: true }];
     }
     let path; try { path = decodeURIComponent(url.pathname); } catch { throw new No(400, 'bad path'); }
-    const hit = routes.map((r) => ({ c: r.c, m: r.c.method === req.method && r.re.exec(path) })).find((x) => x.m);
-    if (!hit) throw new No(404, 'no such call');
-    const { c, m } = hit;
+    const hits = routes.map((r) => ({ c: r.c, m: r.c.method === req.method && r.re.exec(path) })).filter((x) => x.m && x.c.inPath.length === (routes.find((r) => r.c.method === req.method && r.re.test(path))).open);
+    if (!hits.length) throw new No(404, 'no such call');
     const key = /^Bearer (.+)$/.exec(req.headers.authorization || '')?.[1];
     const me = key === adminKey ? { id: 'admin', role: 'admin' } : keys.get(key);
     if (!me) throw new No(401, 'no such key');
-    if (!c.who.includes(me.role)) throw new No(403, `only ${c.who.join(' and ')}`);
-    const body = Object.keys(c.bodyFields).length ? parse() : {};
-    const given = { ...m.groups, ...Object.fromEntries(url.searchParams), ...body };
-    const args = {};
-    for (const [f, t] of Object.entries(c.fields)) {
-      let v = given[f];
-      if (t.type === 'int' && !(f in c.bodyFields) && /^-?\d+$/.test(v || '')) v = Number(v);
-      args[f] = read(t, f, v, symbol);
+    // An author may write one endpoint as two calls, such as a keeper and a seller of POST /staff: the one that takes the data answers.
+    let c; let args; let no;
+    for (const x of hits) {
+      try {
+        if (!x.c.who.includes(me.role)) throw new No(403, `only ${x.c.who.join(' and ')}`);
+        const given = { ...Object.fromEntries(url.searchParams), ...(Object.keys(x.c.bodyFields).length ? parse() : {}), ...x.m.groups };
+        const got = {};
+        for (const [f, t] of Object.entries(x.c.fields)) {
+          let v = given[f];
+          if (t.type === 'int' && !(f in x.c.bodyFields) && /^-?\d+$/.test(v || '')) v = Number(v);
+          got[f] = read(t, f, v, symbol);
+        }
+        ({ c } = x); args = got; break;
+      } catch (e) { if (!(e instanceof No)) throw e; no ??= e; }
     }
+    if (!c) throw no;
     const idem = c.idempotent && req.headers['idempotency-key'] ? `${c.name} ${me.id} ${req.headers['idempotency-key']}` : null;
     if (idem && used.has(idem)) { const old = used.get(idem); if (old.args !== JSON.stringify(args)) throw new No(409, 'this key was used for another call'); return [c.status, old.body]; }
     const a = act({ tag: newTag(), call: c.name, me: me.id, args });

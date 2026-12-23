@@ -92,6 +92,8 @@ export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 200
 }
 const newNames = (from) => { const n = new Map(from); n.keysOf = new Map(from?.keysOf); n.lenient = from?.lenient; return n; };
 
+// What tells one row of a list from another: its id, or the first name in it (a line of the stock has a product_id and no id).
+const rowKey = (row) => { const f = isSymbol(row?.id) ? 'id' : Object.keys(row || {}).find((x) => isSymbol(row[x])); return (x) => (f ? String(x?.[f]) : JSON.stringify(x)); };
 // Lists and totals that hold the data of everybody: only what is new since the story began counts.
 function own(k, step, expected, actual, before, names) {
   // After an outage a service may keep the call that it refused, closed as failed, next to the good one.
@@ -99,7 +101,7 @@ function own(k, step, expected, actual, before, names) {
   if (!k.calls[step.call]?.shared || !actual || typeof actual !== 'object') return actual;
   const out = { ...actual };
   for (const [f, e] of Object.entries(expected || {})) {
-    if (Array.isArray(e) && Array.isArray(actual[f])) { const old = new Set((before?.[f] || []).map((x) => String(x?.id))); out[f] = actual[f].filter((x) => !old.has(String(x?.id))); }
+    if (Array.isArray(e) && Array.isArray(actual[f])) { const key = rowKey(e[0]); const old = new Set((before?.[f] || []).map(key)); out[f] = actual[f].filter((x) => !old.has(key(x))); }
     else if (typeof e === 'number' && Number.isInteger(actual[f]) && Number.isInteger(before?.[f])) out[f] = actual[f] - before[f];
   }
   return out;

@@ -8,6 +8,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { differences } from '../gauge-lab/kit/cross.mjs';
+import { serve } from '../gauge-lab/kit/serve.mjs';
 import { exec, emptyState } from '../gauge-lab/kit/model.mjs';
 import { load, loadAll, plan, advice, assumptions, checksOf, runChecks, connect } from '../gauge-lab/kit/check.mjs';
 
@@ -127,6 +128,18 @@ test('a contract that writes down the people by hand gives them their keys too',
   const { k: q } = await load(write('hand.mjs', EXAMPLE.replace(/login: 'member',.*\n/, '\n').replace("run: (s, a, x) => ({ id: x.fresh('member'), email: a.email, name: a.name, api_key: x.fresh('key') }),", "run: (s, a, x) => { const p = { id: x.fresh('member'), email: a.email, name: a.name, api_key: x.fresh('key') }; s.$actors.push({ role: 'member', id: p.id, key: p.api_key }); return p; },")), { copies: false });
   assert.ok(q.calls.addMember.byHand);
   assert.deepEqual((await differences(q, q, { ms: 1500 })).kinds, []);
+});
+
+// The service keeps the data of the checks before. A list of everybody's rows has to be read by what names each row.
+test('a contract passes its own checks on a service that is never reset', async () => {
+  const source = EXAMPLE.replace('  calls: {', `  calls: {
+    shelf: { who: 'admin', call: 'GET /shelf', run: (s) => ({ shelf: s.books.map((b) => ({ book_id: b.id, copies: b.copies })) }) },
+    addGift: { who: 'admin', call: 'POST /items', status: 201, body: { kind: oneOf('gift'), title: text() }, run: (s, a, x) => ({ id: x.fresh('item'), kind: 'gift' }) },
+    addToy: { who: 'admin', call: 'POST /items', status: 201, body: { kind: oneOf('toy') }, run: (s, a, x) => ({ id: x.fresh('item'), kind: 'toy' }) },`).replace(/import \{(.*?)\} from/, (all, names) => (names.includes('oneOf') ? all : `import {${names}, oneOf } from`));
+  const { k: q, problems: bad } = await load(write('shelf.mjs', source), { copies: false });
+  assert.deepEqual(bad, []);
+  const app = await serve(q, { adminKey: 'adm', webhookSecret: 's' });
+  try { assert.deepEqual((await runChecks(checksOf(q, plan(q, { ms: 2000 }), connect(q, { base: `http://127.0.0.1:${app.port}`, adminKey: 'adm', webhookSecret: 's', psp: null, hurry: true })))).filter((r) => !r.pass).map((r) => r.error), []); } finally { await app.close(); }
 });
 
 // Questions and their answers.
