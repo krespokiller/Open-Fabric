@@ -4,14 +4,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT } from '../util.mjs';
 
-// The same command from a contract: the rules that an agent wrote from the brief, and the kit that makes the checks from them.
-export function installContract(dir, file) {
+// The same command from contracts: the rules that agents wrote from the brief, each one alone, and the kit that makes the checks
+// from what all of them say.
+export function installContract(dir, files) {
   const at = path.join(dir, 'gauge-files');
   fs.mkdirSync(path.join(at, 'kit'), { recursive: true });
   for (const f of fs.readdirSync(path.join(ROOT, 'gauge-lab', 'kit')).filter((n) => n.endsWith('.mjs'))) fs.copyFileSync(path.join(ROOT, 'gauge-lab', 'kit', f), path.join(at, 'kit', f));
   fs.copyFileSync(path.join(ROOT, 'src', 'psp.mjs'), path.join(at, 'kit', 'psp.mjs'));
-  fs.copyFileSync(file, path.join(at, 'contract.mjs'));
-  fs.writeFileSync(path.join(dir, 'gauge'), `#!/bin/sh\nexec node --no-warnings "${path.join(at, 'kit', 'cli.mjs')}" gauge "${path.join(at, 'contract.mjs')}" "$@"\n`, { mode: 0o755 });
+  const mine = files.map((file, i) => { const to = path.join(at, `contract${i ? `-${i + 1}` : ''}.mjs`); fs.copyFileSync(file, to); return `"${to}"`; });
+  fs.writeFileSync(path.join(dir, 'gauge'), `#!/bin/sh\nexec node --no-warnings "${path.join(at, 'kit', 'cli.mjs')}" gauge ${mine.join(' ')} "$@"\n`, { mode: 0o755 });
 }
 
 export function installGauge(dir, task) {

@@ -1,19 +1,29 @@
-// contract check FILE | contract compare FILE OTHER | gauge [--contract FILE] [--url URL] [--only ID,ID] : the two commands that a developer or an agent uses.
+// contract check FILE | contract compare FILE OTHER | contract questions FILE... | gauge FILE... [--url URL] [--only ID,ID]
+// With several files, each one is the contract of another author, and only what all of them say is asked of the service (agree.mjs).
 import { parseArgs } from 'node:util';
-import { load, plan, advice, assumptions, checksOf, runChecks, connect } from './check.mjs';
+import { loadAll, plan, advice, assumptions, checksOf, runChecks, connect } from './check.mjs';
 import { emptyState } from './model.mjs';
 
-const { values: v, positionals: [cmd, file, other] } = parseArgs({ allowPositionals: true, options: { url: { type: 'string', default: 'http://127.0.0.1:8080' }, only: { type: 'string' }, seconds: { type: 'string', default: '8' }, all: { type: 'boolean' } } });
-if (!['check', 'compare', 'gauge'].includes(cmd) || !file) { console.log('contract check FILE\ncontract compare FILE OTHER\ngauge FILE [--url http://127.0.0.1:8080] [--only ID,ID]'); process.exit(2); }
+const { values: v, positionals: [cmd, file, ...others] } = parseArgs({ allowPositionals: true, options: { url: { type: 'string', default: 'http://127.0.0.1:8080' }, only: { type: 'string' }, seconds: { type: 'string', default: '8' }, all: { type: 'boolean' } } });
+if (!['check', 'compare', 'questions', 'gauge'].includes(cmd) || !file) { console.log('contract check FILE\ncontract compare FILE OTHER\ncontract questions FILE...\ngauge FILE... [--url http://127.0.0.1:8080] [--only ID,ID]'); process.exit(2); }
 
 let loaded;
-try { loaded = await load(file); } catch (e) { console.log(`${file} does not load: ${e.name}: ${e.message}\n${String(e.stack).split('\n').filter((l) => l.includes(file.split('/').at(-1))).slice(0, 3).join('\n')}`); process.exit(1); }
+try { loaded = await loadAll(cmd === 'compare' ? [file] : [file, ...others]); } catch (e) { console.log(`${file} does not load: ${e.name}: ${e.message}\n${String(e.stack).split('\n').filter((l) => l.includes(file.split('/').at(-1))).slice(0, 3).join('\n')}`); process.exit(1); }
 const { k, problems } = loaded;
 if (problems.length) { console.log(`${problems.length} problem(s) in the contract:\n${problems.map((p) => `- ${p}`).join('\n')}`); process.exit(1); }
 try { emptyState(k); } catch (e) { console.log(`"state" breaks: ${e.message}`); process.exit(1); }
-if (cmd === 'compare') { const { compareWith } = await import('./cross.mjs'); process.exit(await compareWith(file, other, Number(v.seconds) * 500)); }
+if (cmd === 'compare') { const { compareWith } = await import('./cross.mjs'); process.exit(await compareWith(file, others[0], Number(v.seconds) * 500)); }
 const p = plan(k, { ms: Number(v.seconds) * 1000 });
 const notes = advice(k, p);
+
+// What the brief leaves out, or says in a way that the authors read differently: for the person who knows the business.
+if (cmd === 'questions') {
+  const doubts = [...(k.doubts?.keys() || [])].filter((d) => !d.includes('too big'));
+  const open = new Set(doubts.map((d) => { const [call, what] = [d.slice(0, d.indexOf(': ')), /the brief does not say \((.*?)\)(?:, for another|$)/.exec(d)?.[1]]; return what ? `${call}: ${what}` : d; }));
+  for (const q of p.questions || []) if (!q.includes('author') && !q.includes('too big') && ![...open].some((o) => o.endsWith(`: ${q}`))) open.add(q);
+  console.log(open.size ? [...open].map((q, i) => `${i + 1}. ${q}`).join('\n') : 'No questions.');
+  process.exit(0);
+}
 
 if (cmd === 'check') {
   const asked = p.questions || [];

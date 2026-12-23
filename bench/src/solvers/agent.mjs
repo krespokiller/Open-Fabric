@@ -65,8 +65,12 @@ async function withDevDatabase(pgAdminUrl, fn) {
 
 const parseEvents = (stdout) => stdout.split('\n').flatMap((line) => { try { return [JSON.parse(line)]; } catch { return []; } });
 
-// The contract of a run: --contracts holds one file per task and run, such as booking-3.mjs.
-export const contractFile = (dir, task, run) => path.join(dir, `${task}-${run}.mjs`);
+// The contracts of a run: --contracts holds one file per task and run, such as booking-3.mjs. With several authors, the others are
+// booking-3.2.mjs, booking-3.3.mjs and so on.
+export const contractFiles = (dir, task, run) => {
+  const others = fs.readdirSync(dir).filter((f) => f.startsWith(`${task}-${run}.`) && /\.\d+\.mjs$/.test(f)).sort((a, b) => a.localeCompare(b, 'en', { numeric: true }));
+  return [`${task}-${run}.mjs`, ...others].map((f) => path.join(dir, f));
+};
 
 export function agentSolver(cli, { modelConfig, maxCostUsd, timeoutMs, catalog, contracts, pgAdminUrl, localPsp }) {
   return {
@@ -88,7 +92,7 @@ export function agentSolver(cli, { modelConfig, maxCostUsd, timeoutMs, catalog, 
         fs.mkdirSync(tools);
         if (usesCatalog(arm)) await installCatalog(tools, stack, catalog);
         if (usesGauge(arm)) installGauge(tools, task);
-        if (usesContract(arm)) installContract(tools, contractFile(contracts, task.name, runIndex));
+        if (usesContract(arm)) installContract(tools, contractFiles(contracts, task.name, runIndex));
         const prompt = buildAgentPrompt({ stack, arm, task, feedback });
         const run = await withDevDatabase(pgAdminUrl, (db) => runSandboxed(cli.command({ model: modelConfig.model, maxCostUsd }), {
           cwd: project,

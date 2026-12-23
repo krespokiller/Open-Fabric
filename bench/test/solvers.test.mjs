@@ -91,7 +91,7 @@ test('the gauge of a contract runs away from the repository, says what fails and
   const guide = fs.readFileSync(path.join(ROOT, 'gauge-lab', 'kit', 'GUIDE.md'), 'utf8');
   const contract = path.join(tmp(t), 'dispatch-1.mjs');
   fs.writeFileSync(contract, guide.match(/```js\n(import[\s\S]*?)```/)[1]);
-  installContract(dir, contract);
+  installContract(dir, [contract, contract]);
   const server = http.createServer((req, res) => { res.writeHead(404, { 'Content-Type': 'application/json' }); res.end('{}'); });
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
   t.after(() => server.close());
