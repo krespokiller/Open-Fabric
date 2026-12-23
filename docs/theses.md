@@ -9,7 +9,7 @@ On 2026-11-30, one thesis is supported (T22) and two are refuted (T11 and T25). 
 | `undecidable` | T1, T2, T3, T12, T13, T16, T30 |
 | `superseded` | T4 (by T20), T5 (by T17) |
 | `discarded` | T8, T9, T10 |
-| `proposed` | T6, T7, T14, T17, T18, T19, T20, T21, T23, T24, T26, T27, T28, T31 |
+| `proposed` | T6, T7, T14, T17, T18, T19, T20, T21, T23, T24, T26, T27, T28, T31, T32 |
 
 ## How to read this registry
 
@@ -70,6 +70,7 @@ Does the line (assembling verified pieces) reach correct software more often tha
 | T29 | Where the catalog has a piece for the service, assembling costs at least 20% less | `line` against `workshop`, dollars per run, in the briefs with a piece | The upper limit of the 95% interval of the ratio is under 0.80, and the ratio is under 1 in every such brief. **Fixed** by the assistant on 2026-12-22, under the owner's authorization to run E18 without asking | `refuted` | 2026-12-23: 1.84 times the cost (1.50 to 2.28). [E18](../experiments/E18-cost-and-serious-defects/README.md) |
 | T30 | An independent gauge that the agent can run while it works reduces the services with a serious defect | The arms with a gauge against the arms without it | Fewer services with a serious defect, by the exact stratified test. **Fixed** by the assistant on 2026-12-22, under the same authorization | `undecidable` | 2026-12-23: 5 of 66 against 3 of 66. [E18](../experiments/E18-cost-and-serious-defects/README.md) |
 | T31 | From the same brief, an agent that writes only the business rules gets a better gauge than one that writes the checks by hand, at no greater cost | Arm `contract` against arm `free`: planted defects caught, sound services passed, dollars | Not set. Proposed by the assistant on 2026-12-23 | `proposed` | [E19](../experiments/E19-who-writes-the-gauge/README.md) |
+| T32 | An agent that builds with a gauge made from rules that an agent like itself wrote from the same brief gets correct services more often than without a gauge, and the total cost, rules included, stays under twice the cost from scratch | Arm `workshop-contract` against arm `workshop`: correct runs, dollars of the build plus the contract and its panel | Not set. Proposed by the assistant on 2026-12-23 | `proposed` | [E20](../experiments/E20-building-with-its-own-gauge/README.md) |
 
 T28 differs from T14 in what it adds. T14 compares assembling with writing from scratch. T28 claims two more things: a gauge after every station, and a line that sets a failed piece aside and goes on. Whether they stay two theses is open, see [E13](../experiments/E13-full-line/README.md#6-limits).
 
