@@ -202,6 +202,35 @@ Still exploratory: 4 groups give no verdict. A confirmatory stage needs more bri
 
 **2026-12-23, before any score: the authors were stopped and start again.** Four contracts were finished or on their way when the check of one of them, for `invoices`, had been running for 17 minutes. To test itself, the kit makes slightly wrong copies of the contract. In one of them a walk from day to day never ended, and nothing stopped it. A user would have met the same. The kit now stops a rule that turns 100,000 times. The same commit also tries a time some seconds after a good one, which came from E20. No gauge of this exam had been scored. The stopped contracts are kept and not used, and all the authors start from zero with the new kit, frozen in commit `8f7c274`. To find the cause, the assistant read parts of that contract, so it knows some rules of `invoices` before the scores, and none of the exam.
 
+### The second held-out exam, first score (2026-12-23)
+
+**The groups failed, by the criteria written before.** 3 of the 4 groups have wrong checks and reject the reference, and the fourth catches 12 of 80 defects.
+
+| Brief | Gauge | Checks | Wrong checks | Sound services passed | Defects caught |
+| --- | --- | --- | --- | --- | --- |
+| `invoices` | three authors, 1 2 3 | 28 | 0 | 17 of 19 | 12 of 80 |
+| `invoices` | three authors, 4 5 6 | 29 | 1 | 0 of 19 | 11 of 80 |
+| `invoices` | by hand, 1, 2 and 3 | 27, 40, does not load | 0, 0, - | 15, 15, 0 of 19 | 68, 66, 0 of 80 |
+| `invoices` | one author, 1 to 6 | 89 to 106 | 57 to 69 | 0 of 19, all six | 35 to 53 of 80 |
+| `classes` | three authors, 1 2 3 | 108 | 28 | 0 of 19 | 80 of 80 |
+| `classes` | three authors, 4 5 6 | 106 | 37 | 0 of 19 | 44 of 80 |
+| `classes` | by hand, 1, 2 and 3 | 44, 63, 45 | 0, 3, 1 | 13, 0, 0 of 19 | 55, 51, 51 of 80 |
+| `classes` | one author, 1 to 5 | 103 to 112 | 29 to 40 | 0 of 19, all five | 48 to 80 of 80 |
+
+A gauge that rejects the reference is of no use, whatever it catches: the 80 of 80 of `classes` is not a merit. The sixth contract of `classes` is still being scored.
+
+**The gauges by hand did better here.** In 3 of 6 they had no wrong check, and those 3 caught 55 to 68 of 80. In the first exam they had none.
+
+### Why the second exam failed
+
+The assistant compared the answers of the reference with the wrong checks, and read both briefs, after the scores of the groups. It has not seen the defects. No wrong check came from an author who read the brief badly. All of them came from the kit:
+
+1. **It had no way to write a list of rows**, such as the lines of an invoice. Each author found their own, the kit did not accept that of the others, and so three authors agreed on almost nothing: that is the 28 checks.
+2. **It took for granted that everything a service shows can be taken apart.** The kit cannot empty the service between checks, so it takes away what was there before. That works for a sum. It does not for a number that goes on from one invoice to the next, nor for a percentage.
+3. **A limit to the second.** A class that starts in exactly 12 hours is on time when the check is made and late when the service gets it.
+
+With the kit corrected, the same contracts give no wrong check on either brief. Scored again, and apart, because `invoices` is no longer unseen: 74 and 73 of 80 defects, 17 of 19 sound services, against 12 and 11 before.
+
 ### The third held-out exam, written before it runs
 
 **2026-12-23.** The second exam went against the idea for its groups (section 4). Its two causes were errors of the kit, not of the authors, and the kit has changed because of them: `invoices` and `classes` are no longer unseen. So two more briefs, `timesheets` (no payment provider) and `takeaway` (with one), each written, with its 80 defects and 18 sound variants, by an agent that knows nothing of the kit. Proposed by the assistant.
