@@ -1,7 +1,7 @@
 // Decides what to send to the service, using only the contract. No service and no language model takes part.
 //  - stories: short series of calls that tell the rules from slightly wrong copies of them (mutants.mjs).
 //  - races: calls that are fine one by one, but not all together. They are sent at the same time.
-import { exec, emptyState, goodValue, makeStep, makeEvent, strange, newTag, probesOf, rng, isSymbol, isoTime } from './model.mjs';
+import { exec, emptyState, goodValue, makeStep, makeEvent, strange, newTag, probesOf, rng, isSymbol, namesIn, isoTime } from './model.mjs';
 
 // Time of the processor, not of the clock: on a busy machine the plan is as good as on a quiet one.
 const spent = () => { const c = process.cpuUsage(); return (c.user + c.system) / 1000; };
@@ -32,8 +32,7 @@ function shades(steps, seen) {
     const { a } = seen[i];
     const base = `${step.call} ${a.kind} ${a.why || ''}`;
     out.add(base);
-    for (const [f, v] of Object.entries(step.args)) {
-      if (!isSymbol(v)) continue;
+    for (const [f, v] of Object.entries(step.args).flatMap(([g, x]) => namesIn(x).map((n) => [g, n]))) {
       const was = last.get(v);
       if (was) out.add(`${base} | after ${was.what} by ${was.me === step.me ? 'the same' : 'other'}`);
       if (a.kind === 'ok') last.set(v, { what: step.call, me: step.me });
@@ -67,14 +66,14 @@ const settled = (a) => a.kind !== 'unsure' && a.kind !== 'broken';
 function legal(steps, seen) {
   let known = '';
   return steps.every((st, i) => {
-    const named = [st.step.me, ...Object.values(st.step.args)].filter(isSymbol);
+    const named = namesIn([st.step.me, st.step.args]);
     const fine = settled(seen[i].a) && seen[i].reads.every(settled) && named.every((n) => known.includes(n));
     known = JSON.stringify(seen[i].state);
     return fine;
   });
 }
 // Probes that name something that is no longer in the story go away with it.
-const clean = (k, steps, now) => { const seen = play(k, steps, now); return steps.map((st, i) => { const known = JSON.stringify(seen[i].state); return { ...st, probes: st.probes.filter((p) => [p.me, ...Object.values(p.args)].filter(isSymbol).every((n) => known.includes(n))) }; }); };
+const clean = (k, steps, now) => { const seen = play(k, steps, now); return steps.map((st, i) => { const known = JSON.stringify(seen[i].state); return { ...st, probes: st.probes.filter((p) => namesIn([p.me, p.args]).every((n) => known.includes(n))) }; }); };
 
 // True if this wrong copy gives some other answer in the series.
 function differs(copy, steps, seen, now) {
@@ -252,7 +251,7 @@ export function planClosed(k, ways, now, seed = 4) {
 }
 
 // All the things that a step touches: ids inside its arguments.
-const things = (step) => [step.me, ...Object.values(step.args)].filter(isSymbol);
+const things = (step) => namesIn([step.me, step.args]);
 
 // Serial check: some order of the calls that worked gives those answers. Returns the states that such orders end in.
 export function orders(k, state, steps, now, fits = () => true, max = 200) {
@@ -289,7 +288,7 @@ export function planPairs(k, ways, stories, now, seed = 3) {
       // The same story twice, with other people and other things: two worlds side by side.
       const { steps: twin, name } = renamed(k, [...w.prefix, { step: w.step, probes: [] }], r);
       const second = twin.pop().step;
-      for (const [f, t] of Object.entries(call.bodyFields)) if (t.type !== 'ref') second.args[f] = w.step.args[f]; // only the person or the thing tells one call from the other
+      for (const [f, t] of Object.entries(call.bodyFields)) if (t.type !== 'ref' && !namesIn(w.step.args[f]).length) second.args[f] = w.step.args[f]; // only the person or the thing tells one call from the other
       const prefix = [...w.prefix, ...twin];
       const s = prefix.length ? play(k, prefix, now).at(-1).state : emptyState(k);
       const a = exec(k, s, w.step, now);
@@ -317,7 +316,7 @@ export function planPairs(k, ways, stories, now, seed = 3) {
 // A copy of a series with new names for everything, and new texts.
 export function renamed(k, steps, r) {
   const tags = new Map(steps.map((s) => [String(s.step.tag), newTag()]));
-  const name = (v) => (isSymbol(v) ? v.replace(/:(\d+)(\.\d+)?»$/, (_, t, n = '') => `:${tags.get(t) ?? t}${n}»`) : v);
+  const name = (v) => (isSymbol(v) ? v.replace(/:(\d+)(\.\d+)?»$/, (_, t, n = '') => `:${tags.get(t) ?? t}${n}»`) : Array.isArray(v) ? v.map(name) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([f, x]) => [f, name(x)])) : v);
   return { name, steps: steps.map(({ step }) => ({ probes: [], step: { ...step, tag: tags.get(String(step.tag)), me: name(step.me), args: Object.fromEntries(Object.entries(step.args).map(([f, v]) => { const t = k.calls[step.call]?.fields[f]?.type; return [f, t === 'text' || t === 'email' ? goodValue(k, { type: t }, {}, 0, r) : name(v)]; })) } })) };
 }
 const a_list = (k) => k.reads.some((c) => !Object.keys(c.fields).length);

@@ -1,6 +1,6 @@
 // Sends the plan to a running service and compares what it does with what the contract says.
 import { createHmac, randomUUID } from 'node:crypto';
-import { any, exec, othersAccept, emptyState, badValues, isSymbol, isoTime, makeStep, makeEvent, probesOf, renew, rng } from './model.mjs';
+import { any, exec, othersAccept, emptyState, badValues, isSymbol, namesIn, isoTime, makeStep, makeEvent, probesOf, renew, rng } from './model.mjs';
 import { play, orders } from './plan.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -66,7 +66,7 @@ export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 200
 
   // Builds the HTTP request of a step. `change` overwrites single fields with bad values.
   function request(step, names, { change = {}, key, idem, me = step.me, sig, eventId } = {}) {
-    const args = { ...reveal(step.args, names), ...change };
+    const args = { ...reveal(step.args, names), ...reveal(change, names) };
     if (step.call === '$event') {
       const c = k.provider.webhook || '/webhooks/payments';
       const raw = JSON.stringify({ id: eventId || `evt_${RUN}_${++events}`, ...args });
@@ -108,7 +108,7 @@ function own(k, step, expected, actual, before, names) {
 }
 
 // The things that these calls name: what the service shows about them is asked first.
-const idsOf = (...steps) => steps.flatMap((s) => Object.values(s.args)).filter(isSymbol);
+const idsOf = (...steps) => steps.flatMap((s) => namesIn(s.args));
 
 export class Session {
   constructor(k, link) { this.k = k; this.link = link; this.names = newNames(); this.log = []; this.before = new Map(); this.state = emptyState(k); this.idems = []; this.touched = new Set(); this.now = k.now ?? Date.now(); }
@@ -117,7 +117,7 @@ export class Session {
   // The totals before the story, for the reads that it will ask.
   async baseline(probes) {
     if (this.alone) return;
-    const reads = new Map(probes.filter((p) => this.k.calls[p.call].shared && !Object.values(p.args).some(isSymbol)).map((p) => [JSON.stringify([p.call, p.args]), p]).filter(([key]) => !this.before.has(key)));
+    const reads = new Map(probes.filter((p) => this.k.calls[p.call].shared && !namesIn(p.args).length).map((p) => [JSON.stringify([p.call, p.args]), p]).filter(([key]) => !this.before.has(key)));
     const ask = async () => { for (const [key, p] of reads) this.before.set(key, (await this.link.send(...this.link.request({ ...p, me: 'admin' }, this.names, { me: 'admin' }))).json); return JSON.stringify([...reads.keys()].map((key) => this.before.get(key))); };
     if (!reads.size) return;
     // A service may still be at work on the last check, so the totals count only once they stand still.
@@ -129,8 +129,8 @@ export class Session {
   }
   // A value that the service chose and has not told yet, such as the code of a card: look for the read that shows it.
   async ready(...steps) {
-    for (const name of new Set(steps.flatMap((s) => [s.me, ...Object.values(s.args)]).filter((v) => isSymbol(v) && v !== any && !this.names.has(v)))) {
-      const shows = probesOf(this.k, this.state, this.now, rng(11), 9999, true).filter((p) => { const a = exec(this.k, this.state, p, this.now); return a.kind === 'ok' && !Object.values(p.args).includes(name) && JSON.stringify(a.value).includes(name); });
+    for (const name of new Set(steps.flatMap((s) => namesIn([s.me, s.args])).filter((v) => v !== any && !this.names.has(v)))) {
+      const shows = probesOf(this.k, this.state, this.now, rng(11), 9999, true).filter((p) => { const a = exec(this.k, this.state, p, this.now); return a.kind === 'ok' && !namesIn(p.args).includes(name) && JSON.stringify(a.value).includes(name); });
       if (shows.length) await this.look([shows[0]], { patience: 3000, shared: true });
     }
   }
@@ -145,7 +145,7 @@ export class Session {
     this.log[this.log.length - 1] += ` -> ${r.status}`;
     this.judge(step, a, r);
     this.state = a.state;
-    if (step.call !== '$event') for (const c of this.state.$charges) if (!a.charged?.includes(c.order) && Object.values(step.args).includes(c.order)) this.touched.add(c.order);
+    if (step.call !== '$event') for (const c of this.state.$charges) if (!a.charged?.includes(c.order) && namesIn(step.args).includes(c.order)) this.touched.add(c.order);
     if (a.kind === 'ok') { this.learn(step, a); if (step.call !== '$event' && this.k.calls[step.call].idempotent) this.idems.push({ step, idem, a, first: r }); if (step.call === '$event') this.idems.push({ step, eventId, a, first: r }); }
     return { a, r };
   }
@@ -167,7 +167,7 @@ export class Session {
   async look(probes, { state = this.state, why = '', patience = 1500 } = {}) {
     if (this.link.hurry) patience = 0;
     for (const p of probes) {
-      if (Object.values(p.args).some((v) => isSymbol(v) && !this.names.has(v))) { const st = this.state; this.state = state; await this.ready(p); this.state = st; }
+      if (namesIn(p.args).some((v) => !this.names.has(v))) { const st = this.state; this.state = state; await this.ready(p); this.state = st; }
       const until = Date.now() + patience;
       for (;;) {
         const bad = await this.peek(p, state, this.names);
@@ -178,7 +178,7 @@ export class Session {
     }
   }
   async peek(p, state, names) {
-    if (this.k.calls[p.call].shared && !Object.values(p.args).some(isSymbol) && !this.before.has(JSON.stringify([p.call, p.args]))) return null; // nobody read it before the story
+    if (this.k.calls[p.call].shared && !namesIn(p.args).length && !this.before.has(JSON.stringify([p.call, p.args]))) return null; // nobody read it before the story
     const a = exec(this.k, state, p, this.now);
     if (a.kind === 'unsure' || a.kind === 'broken') return null;
     const r = await this.link.send(...this.link.request(p, names));
@@ -404,20 +404,20 @@ export async function badInput(k, link, ...plan) {
   const wrong = [];
   let changed = false;
   let count = 0;
-  const jobs = Object.entries(call.fields).flatMap(([f, type]) => badValues(type).filter(({ v }) => !((call.inPath.includes(f)) && (v === undefined || v === null || v === '' || typeof v === 'object'))).map((b) => ({ f, ...b })));
+  const jobs = Object.entries(call.fields).flatMap(([f, type]) => badValues(type, step.args[f]).filter(({ v }) => !((call.inPath.includes(f)) && (v === undefined || v === null || v === '' || typeof v === 'object'))).map((b) => ({ f, ...b })));
   // A time a little later than the good one: a rule such as "on the hour" also counts the seconds. The contract says if it is refused.
   for (const [f, type] of Object.entries(call.bodyFields)) if (type.type === 'time' && !Number.isNaN(Date.parse(step.args[f]))) for (const ms of [1000, 30_000, 60_000]) {
     const v = isoTime(Date.parse(step.args[f]) + ms);
     if (exec(k, t.state, { ...step, args: { ...step.args, [f]: v } }, t.now).kind === 'refused') jobs.push({ f, v, sure: true });
   }
   const queries = Object.keys(call.queryFields);
-  for (const { f, v, sure } of jobs) {
+  for (const { f, v, sure, what } of jobs) {
     const text = queries.includes(f) || call.inPath.includes(f);
     if (text && call.fields[f].type === 'int' && typeof v === 'string' && /^\d+$/.test(v)) continue; // in a URL every number is text
     const [m, p, o] = link.request(step, t.names, { change: { [f]: v } });
     if (text && v === undefined) { /* the parameter is left out */ }
     const r = await link.send(m, p, o);
-    const told = `"${f}" = ${v === undefined ? 'missing' : short(v, 60)}`;
+    const told = what ? `${what} "${f}"` : `"${f}" = ${v === undefined ? 'missing' : short(v, 60)}`;
     if (r.status >= 500 || r.status === 0) wrong.push(`${told} -> ${r.status}`);
     else if (good(r)) {
       changed = true;

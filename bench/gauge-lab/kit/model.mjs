@@ -13,6 +13,9 @@ export const time = (values) => field('time', { try: values });
 export const day = (values) => field('day', { try: values });
 export const oneOf = (...values) => field('oneOf', { values });
 export const ref = (candidates) => field('ref', { try: candidates });
+// A number with decimals, such as 7.5 hours, and a list of rows, such as the lines of an order.
+export const dec = (min = 0, max = null, decimals = 2, more = {}) => field('dec', { min, max, decimals, ...more });
+export const rows = (fields, min = 1, max = 20) => field('rows', { fields, min, max });
 
 // ---- numbers of a seeded generator, so the same seed gives the same steps ----
 export function rng(seed) {
@@ -27,6 +30,8 @@ export function rng(seed) {
 // For what the brief does not say: any value is fine.
 export const any = '«any»';
 export const isSymbol = (v) => typeof v === 'string' && /^«[^»]+»$/.test(v);
+// Every name inside a value: the arguments of a call can hold rows, and the rows hold names.
+export const namesIn = (v) => (isSymbol(v) ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(namesIn) : []);
 export const isoTime = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z');
 export const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
 
@@ -41,7 +46,7 @@ export function prepare(raw, source = '') {
     const inPath = [...m[2].matchAll(/\{(\w+)\}/g)].map((x) => x[1]);
     const fields = { ...c.path, ...c.query, ...c.body };
     for (const p of inPath) if (!c.path?.[p]) problems.push(`calls.${name}: the path has {${p}}, so "path" must say what it is: path: { ${p}: ref(...) }`);
-    for (const [f, t] of Object.entries(fields)) if (!t?.type) problems.push(`calls.${name}: field "${f}" has no type (int, text, email, time, day, oneOf or ref)`);
+    for (const [f, t] of Object.entries(fields)) if (!t?.type) problems.push(`calls.${name}: field "${f}" has no type (int, dec, text, email, time, day, oneOf, ref or rows)`);
     calls[name] = { status: 200, ...c, ...(!c.login && /\$actors\s*\.\s*push/.test(String(c.run)) ? { byHand: true } : {}), name, method: m[1], path: m[2], read: m[1] === 'GET', inPath, fields, who: [].concat(c.who || 'admin'), pathFields: c.path || {}, queryFields: c.query || {}, bodyFields: c.body || {} };
   }
   if (typeof raw.state !== 'function') problems.push('"state" must be a function that returns the empty state');
@@ -65,7 +70,7 @@ export function copy(v) {
 }
 
 // When both the owner and the back office may do it, it does not matter which of them did it first.
-const signature = (k, step) => JSON.stringify([step.call, k.calls[step.call]?.who.length > 1 ? '' : step.me, ...Object.values(step.args).filter(isSymbol)]);
+const signature = (k, step) => JSON.stringify([step.call, k.calls[step.call]?.who.length > 1 ? '' : step.me, ...namesIn(step.args)]);
 
 // Runs one step on a copy of the state. The answer is { kind: 'ok' | 'refused' | 'ignored' | 'unsure' | 'broken', value, why }.
 // `again` marks a refused call that the same person already made with success on the same thing: a service may
@@ -154,6 +159,29 @@ export function goodValue(k, f, state, now, r) {
       if (u < 0.6) return r.pick(edge);
       return Math.min(max, f.min + Math.floor(10 ** (r() * Math.min(5, Math.log10(max - f.min + 1)))) - 1);
     }
+    case 'dec': {
+      const unit = 10 ** f.decimals;
+      const top = f.max ?? 1000;
+      const good = tries.filter((n) => typeof n === 'number' && n >= f.min && (f.max === null || n <= f.max) && Math.abs(n * unit - Math.round(n * unit)) < 1e-6);
+      if (good.length && r() < 0.5) return r.pick(good);
+      const u = r();
+      const near = k.numbers.filter((n) => n >= f.min && n <= top);
+      const n = u < 0.2 ? f.min + 1 / unit : u < 0.35 ? f.min + 1 : u < 0.5 && near.length ? r.pick(near) : u < 0.7 ? f.min + (1 + r.int(20)) / 2 : f.min + 10 ** (r() * Math.log10(top - f.min + 1)) - 1 + 1 / unit;
+      return Math.min(top, Math.round(n * unit) / unit);
+    }
+    case 'rows': {
+      // Mostly one to four rows, and now and then as many as there can be.
+      const u = r();
+      const n = Math.max(f.min, Math.min(f.max ?? 30, u < 0.04 ? f.max ?? 30 : 1 + r.int(4)));
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        // Rows that repeat a value of the row before, such as the same rate, show how the rows add up.
+        const row = {};
+        for (const [g, t] of Object.entries(f.fields)) { row[g] = i && t.type !== 'ref' && r() < 0.35 ? out[i - 1][g] : goodValue(k, t, state, now, r); if (row[g] === undefined) return undefined; }
+        out.push(row);
+      }
+      return out;
+    }
     case 'text': return `${r.pick(['Zeta', 'Ñandú 7', "O'Brien", 'alfa'])} ${RUN}-${++serial}`;
     case 'email': return `u-${RUN}-${++serial}@example.com`;
     case 'time': case 'day': {
@@ -167,12 +195,22 @@ export function goodValue(k, f, state, now, r) {
 }
 
 // ---- bad values: each one with `sure` when it must be refused. The others may be refused or kept, but never break ----
-export function badValues(f) {
+export function badValues(f, now_ = null) {
   const sure = (list_) => list_.map((v) => ({ v, sure: true }));
   const maybe = (list_) => list_.map((v) => ({ v, sure: false }));
   const shapes = [undefined, null, {}, [], true];
   switch (f.type) {
     case 'int': return [...sure([...shapes, 'abc', '', f.min + 0.5, f.min - 1, ...(f.max === null ? [] : [f.max + 1]), String(Math.max(f.min, 1))]), ...(f.max === null ? maybe([2147483648, Number.MAX_SAFE_INTEGER, 1e30]) : [])];
+    case 'dec': return [...sure([...shapes, 'abc', '', f.min - 1, ...(f.max === null ? [] : [f.max + 1]), f.min + 1 + 1 / 10 ** (f.decimals + 1), String(Math.max(f.min, 1))]), ...(f.max === null ? maybe([1e30]) : [])];
+    case 'rows': {
+      const row = Array.isArray(now_) && now_[0];
+      const wrong = [...sure([undefined, null, {}, 'abc', 7, [null], ['abc'], [[]]]), ...(f.min > 0 ? sure([[]]) : [])];
+      if (!row) return wrong;
+      if (f.max !== null) wrong.push({ v: Array.from({ length: f.max + 1 }, () => ({ ...row })), sure: true });
+      // One field of the first row is bad: a missing one is a row without it.
+      for (const [g, t] of Object.entries(f.fields)) for (const b of badValues(t, row[g])) { const r = { ...row, [g]: b.v }; if (b.v === undefined) delete r[g]; wrong.push({ v: [r, ...now_.slice(1)], sure: b.sure, what: `${g} = ${b.v === undefined ? 'missing' : JSON.stringify(b.v)?.slice(0, 50)} in a row of` }); }
+      return wrong;
+    }
     case 'text': return [...sure([undefined, null, {}, [], 7]), ...maybe(['', '   ', 'a\u0000b', 'ñ'.repeat(5000), '<b>"\'; --😀'])];
     case 'email': return sure([undefined, null, {}, 7, '']);
     case 'time': return [...sure([...shapes, 'tomorrow', '', '2031-02-30T10:00:00Z', '2031-13-01T10:00:00Z', '2031-05-10T25:00:00Z']), ...maybe([1935511200, '999999-01-01T10:00:00Z'])];
@@ -237,7 +275,7 @@ export function probesOf(k, state, now, r, max = 24, all = false, about = []) {
   }
   if (out.length <= max) return out;
   // Each kind of read gets its turn, so a report with many dates does not push out the read of the thing itself.
-  const turns = k.reads.map((c) => r.shuffle(out.filter((p) => p.call === c.name)).sort((a, b) => Number(about.some((v) => Object.values(b.args).includes(v))) - Number(about.some((v) => Object.values(a.args).includes(v)))));
+  const turns = k.reads.map((c) => r.shuffle(out.filter((p) => p.call === c.name)).sort((a, b) => Number(about.some((v) => namesIn(b.args).includes(v))) - Number(about.some((v) => namesIn(a.args).includes(v)))));
   const some = [];
   while (some.length < max) for (const t of turns) if (t.length && some.length < max) some.push(t.shift());
   return some;

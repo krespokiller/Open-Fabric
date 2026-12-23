@@ -15,14 +15,17 @@ function takes(f, v) {
     case 'time': { const t = str && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(v) ? Date.parse(v) : NaN; return !Number.isNaN(t) && isoTime(t) === v; }
     case 'day': { const t = str && /^\d{4}-\d\d-\d\d$/.test(v) ? Date.parse(`${v}T00:00:00Z`) : NaN; return !Number.isNaN(t) && isoDay(t) === v; }
     case 'oneOf': return f.values.includes(v ?? null) || f.values.includes(v);
-    case 'ref': return typeof v === 'string';
+    case 'dec': return typeof v === 'number' && Number.isFinite(v) && v >= f.min && (f.max === null || v <= f.max) && Math.abs(v * 10 ** f.decimals - Math.round(v * 10 ** f.decimals)) < 1e-6;
+    case 'rows': return Array.isArray(v) && v.length >= f.min && (f.max === null || v.length <= f.max) && v.every((row) => row && typeof row === 'object' && !Array.isArray(row) && Object.entries(f.fields).every(([g, t]) => takes(t, row[g])));
+    // An author can also give whole lists or objects to choose from, and check them in `run`.
+    case 'ref': return typeof v === 'string' || (typeof v === 'object' && v !== null);
     default: return true;
   }
 }
 
 // The step in the words of another contract: { step }, { refused: why }, or null when that contract does not have the call.
 function translate(k, other, peer, step) {
-  const name = (v) => (isSymbol(v) ? peer.ab[v] ?? v : v);
+  const name = (v) => (isSymbol(v) ? peer.ab[v] ?? v : Array.isArray(v) ? v.map(name) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([f, x]) => [f, name(x)])) : v);
   if (step.call === '$event') return other.provider ? { step: { ...step, args: Object.fromEntries(Object.entries(step.args).map(([f, v]) => [f, name(v)])) } } : null;
   const mine = k.calls[step.call];
   const routes = Object.values(other.calls).filter((c) => shape(c) === shape(mine));
@@ -43,7 +46,7 @@ function translate(k, other, peer, step) {
     const bad = Object.entries(c.fields).find(([f, t]) => !takes(t, args[f]));
     if (bad) { why = `a bad "${bad[0]}"`; continue; }
     const odd = Object.entries(c.fields).find(([f, t]) => t.skip?.includes(args[f]));
-    if (odd) return { open: `"${odd[0]}" = ${args[odd[0]]}` };
+    if (odd) return { open: `"${odd[0]}" = ${JSON.stringify(args[odd[0]])}` };
     if (!c.who.includes(role)) { why = `not for a ${role}`; continue; }
     for (const [f, t] of Object.entries(c.fields)) if (args[f] === undefined && t.type === 'oneOf') args[f] = null;
     return { step: { tag: step.tag, call: c.name, me, args: Object.fromEntries(Object.keys(c.fields).map((f) => [f, args[f]])) } };

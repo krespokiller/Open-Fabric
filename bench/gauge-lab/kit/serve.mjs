@@ -19,6 +19,8 @@ function read(f, name, v, symbol) {
     case 'time': { const t = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(str()) ? Date.parse(v) : NaN; return !Number.isNaN(t) && isoTime(t) === v ? v : no(); }
     case 'day': { const t = /^\d{4}-\d\d-\d\d$/.test(str()) ? Date.parse(`${v}T00:00:00Z`) : NaN; return !Number.isNaN(t) && isoDay(t) === v ? v : no(); }
     case 'oneOf': return f.values.includes(v ?? null) ? v ?? null : f.values.includes(v) ? v : no();
+    case 'dec': return typeof v === 'number' && Number.isFinite(v) && v >= f.min && (f.max === null || v <= f.max) && Math.abs(v * 10 ** f.decimals - Math.round(v * 10 ** f.decimals)) < 1e-6 ? v : no();
+    case 'rows': return Array.isArray(v) && v.length >= f.min && (f.max === null || v.length <= f.max) && v.every((row) => row && typeof row === 'object' && !Array.isArray(row)) ? v.map((row) => Object.fromEntries(Object.entries(f.fields).map(([g, t]) => [g, read(t, g, row[g], symbol)]))) : no();
     case 'ref': return typeof v === 'string' || Number.isInteger(v) ? symbol(String(v)) : no();
     default: return v;
   }

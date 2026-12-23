@@ -183,3 +183,32 @@ test('the count of loops starts again at each call, also when the contract bring
   const k = { calls: { sum: { who: ['admin'], run: () => { let n = 0; while (globalThis.$lap() && n < 60_000) n++; return { n }; } } }, raw: { state: {} }, fresh: {} };
   for (let i = 0; i < 5; i++) assert.equal(exec(k, { $actors: [], $charges: [], $done: {} }, { tag: i, call: 'sum', me: 'admin', args: {} }, 0).kind, 'ok');
 });
+
+test('a call with a list of rows: two authors who wrote it in two ways agree, and a service that adds up badly is caught', async () => {
+  const shop = (lines, more = '') => `import { int, dec, text, ref, rows } from './kit/model.mjs';
+const products = ref((s) => s.products.map((p) => p.id));
+const total = (s, lines) => lines.reduce((n, l) => n + Math.floor((Math.round(l.quantity * 100) * s.products.find((p) => p.id === l.product_id).price_minor + 50) / 100), 0);
+export default {
+  state: () => ({ products: [], orders: [] }),
+  calls: {
+    addProduct: { who: 'admin', call: 'POST /products', status: 201, body: { name: text(), price_minor: int(1) }, run: (s, a, x) => { const p = { id: x.fresh('product'), name: a.name, price_minor: a.price_minor }; s.products.push(p); return p; } },
+    order: { who: 'admin', call: 'POST /orders', status: 201, idempotent: true, body: { lines: ${lines} },
+      run: (s, a, x) => { ${more} for (const l of a.lines) if (!s.products.some((p) => p.id === l.product_id)) x.refuse('no such product'); const o = { id: x.fresh('order'), lines: a.lines, total_minor: total(s, a.lines) }; s.orders.push(o); return o; } },
+    show: { who: 'admin', call: 'GET /orders/{id}', path: { id: ref((s) => s.orders.map((o) => o.id)) }, run: (s, a, x) => s.orders.find((o) => o.id === a.id) || x.refuse('no such order') },
+  },
+};`;
+  const typed = write('rows-1.mjs', shop('rows({ product_id: products, quantity: dec(0.01) }, 1, 5)'));
+  const free = write('rows-2.mjs', shop('ref((s) => s.products.map((p) => [{ product_id: p.id, quantity: 2 }]))', "if (!Array.isArray(a.lines) || a.lines.length < 1 || a.lines.length > 5) x.refuse('1 to 5 lines'); for (const l of a.lines) if (!l || typeof l.quantity !== 'number' || l.quantity < 0.01 || Math.abs(l.quantity * 100 - Math.round(l.quantity * 100)) > 1e-6) x.refuse('a quantity');"));
+  const { k, problems } = await loadAll([typed, free]);
+  assert.deepEqual(problems, []);
+  const p = plan(k, { ms: 3000 });
+  assert.deepEqual([...(k.doubts?.keys() || [])].filter((d) => d.includes('/orders') && !d.includes('too big')), []);
+  const bad = async (file) => {
+    const { k: s } = await load(file, { copies: false });
+    const app = await serve(s, { adminKey: 'adm', webhookSecret: 's' });
+    try { return (await runChecks(checksOf(k, p, connect(k, { base: `http://127.0.0.1:${app.port}`, adminKey: 'adm', webhookSecret: 's', hurry: true })))).filter((r) => !r.pass); } finally { await app.close?.(); }
+  };
+  assert.deepEqual((await bad(typed)).map((r) => r.error.slice(-300)), []);
+  assert.notEqual((await bad(write('rows-3.mjs', shop('rows({ product_id: products, quantity: dec(0.01) }, 1, 5)').replace('+ 50) / 100', '+ 49) / 100')))).length, 0);
+  assert.notEqual((await bad(write('rows-4.mjs', shop('rows({ product_id: products, quantity: dec(0) }, 1, 6)')))).length, 0);
+});

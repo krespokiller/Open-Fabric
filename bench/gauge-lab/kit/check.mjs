@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { any, prepare, exec, rng, planTime } from './model.mjs';
+import { any, prepare, exec, rng, planTime, namesIn } from './model.mjs';
 import { loadMutants, loadText } from './mutants.mjs';
 import { planStories, planRaces, planPairs, planClosed, play, renamed } from './plan.mjs';
 import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, oldEvent, outage, endedInOutage, openCase, crowd, Wrong, SKIP } from './service.mjs';
@@ -99,11 +99,11 @@ export function assumptions(k, p, now = k.planned) {
       const before = i ? seen[i - 1].state : null;
       const c = k.calls[st.step.call];
       for (const pr of st.probes) {
-        const read = k.calls[pr.call]; const thing = Object.values(pr.args).find((v) => maker.has(v) && v !== pr.me);
+        const read = k.calls[pr.call]; const thing = namesIn(pr.args).find((v) => maker.has(v) && v !== pr.me);
         if (thing && pr.me !== 'admin' && maker.get(thing) !== pr.me && exec(k, state, pr, now).kind === 'ok') out.add(`${label(read)}: a ${state.$actors.find((x) => x.id === pr.me)?.role} may read what belongs to another person`);
       }
       if (!c || a.kind !== 'ok') return;
-      if (st.step.me !== 'admin') for (const v of [a.value?.id, ...Object.values(st.step.args)]) if (typeof v === 'string' && v.startsWith('«')) { if (!maker.has(v)) maker.set(v, st.step.me); }
+      if (st.step.me !== 'admin') for (const v of namesIn([a.value?.id, st.step.args])) { if (!maker.has(v)) maker.set(v, st.step.me); }
       if (st.step.me === 'admin' && a.value?.id && !maker.has(a.value.id)) maker.set(a.value.id, 'admin');
       for (const [f, t] of Object.entries(c.bodyFields)) {
         if (t.type !== 'time' && t.type !== 'day') continue;
