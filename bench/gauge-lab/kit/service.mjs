@@ -115,13 +115,12 @@ export class Session {
   // The totals before the story, for the reads that it will ask.
   async baseline(probes) {
     if (this.alone) return;
-    const reads = probes.filter((p) => this.k.calls[p.call].shared && !Object.values(p.args).some(isSymbol));
-    for (const p of reads) {
-      const key = JSON.stringify([p.call, p.args]);
-      if (this.before.has(key)) continue;
-      const r = await this.link.send(...this.link.request({ ...p, me: 'admin' }, this.names, { me: 'admin' }));
-      this.before.set(key, r.json);
-    }
+    const reads = new Map(probes.filter((p) => this.k.calls[p.call].shared && !Object.values(p.args).some(isSymbol)).map((p) => [JSON.stringify([p.call, p.args]), p]).filter(([key]) => !this.before.has(key)));
+    const ask = async () => { for (const [key, p] of reads) this.before.set(key, (await this.link.send(...this.link.request({ ...p, me: 'admin' }, this.names, { me: 'admin' }))).json); return JSON.stringify([...reads.keys()].map((key) => this.before.get(key))); };
+    if (!reads.size) return;
+    // A service may still be at work on the last check, so the totals count only once they stand still.
+    let last = await ask();
+    for (const until = Date.now() + 3000; !this.link.hurry && Date.now() < until;) { await sleep(120); const now = await ask(); if (now === last) break; last = now; }
   }
   learn(step, a) {
     const login = this.k.calls[step.call]?.login;
