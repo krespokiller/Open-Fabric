@@ -7,6 +7,7 @@ const isDate = (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\dT/.test(v);
 const shape = (c) => `${c.method} ${c.path.replace(/\{\w+\}/g, '{}')}`;
 // Would the author of this field take the value? The same reading of a type as in serve.mjs.
 function takes(f, v) {
+  if (f.optional && (v === undefined || v === null)) return true;
   const str = typeof v === 'string' && !v.includes('\0');
   switch (f.type) {
     case 'int': return Number.isSafeInteger(v) && v >= f.min && (f.max === null || v <= f.max);
@@ -17,12 +18,15 @@ function takes(f, v) {
     case 'oneOf': return (typeof v === 'object' && v !== null && f.values.some((x) => typeof x === 'object' && x !== null)) || f.values.includes(v ?? null) || f.values.includes(v);
     case 'dec': return typeof v === 'number' && Number.isFinite(v) && v >= f.min && (f.max === null || v <= f.max) && Math.abs(v * 10 ** f.decimals - Math.round(v * 10 ** f.decimals)) < 1e-6;
     case 'rows': return Array.isArray(v) && v.length >= f.min && (f.max === null || v.length <= f.max) && v.every((row) => row && typeof row === 'object' && !Array.isArray(row) && Object.entries(f.fields).every(([g, t]) => takes(t, row[g])));
+    case 'many': return Array.isArray(v) && v.length >= f.min && (f.max === null || v.length <= f.max) && v.every((x) => takes(f.of, x));
     // An author can also give whole lists or objects to choose from, and check them in `run`.
     case 'ref': return typeof v === 'string' || (typeof v === 'object' && v !== null);
     default: return true;
   }
 }
 
+// A row as its author writes it: null for what is left out, or no field at all when the author does not say that it may be.
+const inWords = (t, v) => (t.type === 'rows' && Array.isArray(v) ? v.map((row) => ({ ...Object.fromEntries(Object.entries(row).filter(([, x]) => x !== null)), ...Object.fromEntries(Object.entries(t.fields).filter(([g, x]) => x.optional && (row[g] === undefined || row[g] === null)).map(([g]) => [g, null])) })) : v);
 // The step in the words of another contract: { step }, { refused: why }, or null when that contract does not have the call.
 function translate(k, other, peer, step) {
   const name = (v) => (isSymbol(v) ? peer.ab[v] ?? v : Array.isArray(v) ? v.map(name) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([f, x]) => [f, name(x)])) : v);
@@ -48,7 +52,7 @@ function translate(k, other, peer, step) {
     const odd = Object.entries(c.fields).find(([f, t]) => t.skip?.includes(args[f]));
     if (odd) return { open: `"${odd[0]}" = ${JSON.stringify(args[odd[0]])}` };
     if (!c.who.includes(role)) { why = `not for a ${role}`; continue; }
-    for (const [f, t] of Object.entries(c.fields)) if (args[f] === undefined && t.type === 'oneOf') args[f] = null;
+    for (const [f, t] of Object.entries(c.fields)) { if (args[f] === undefined && (t.type === 'oneOf' || t.optional)) args[f] = null; args[f] = inWords(t, args[f]); }
     return { step: { tag: step.tag, call: c.name, me, args: Object.fromEntries(Object.keys(c.fields).map((f) => [f, args[f]])) } };
   }
   return { refused: why };

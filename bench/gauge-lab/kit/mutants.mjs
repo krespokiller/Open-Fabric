@@ -39,7 +39,7 @@ export function mutate(source) {
   const from = Math.max(0, source.search(/export default|const \w+ = \(|function /));
   const out = [];
   // Not a rule: how a call is written and which values to try.
-  const wiring = (at) => { const start = source.lastIndexOf('\n', at - 1) + 1; const line = source.slice(start, source.indexOf('\n', at)); const run = line.indexOf('run:'); return /^\s*(who|call|path|query|body|examples|login|state):|^\s+[\w$]+: \{ who:|^const [A-Z_, =\d*]+;|= (ref|int|time|day|oneOf|text)\(|\b\w+: (ref|int|time|day|oneOf|text|email)\(|x\.(unsure|ignore)\(/.test(line) && (run < 0 || at < start + run); };
+  const wiring = (at) => { const start = source.lastIndexOf('\n', at - 1) + 1; const line = source.slice(start, source.indexOf('\n', at)); const run = line.indexOf('run:'); return /^\s*(who|call|path|query|body|examples|login|state):|^\s+[\w$]+: \{ who:|^const [A-Z_, =\d*]+;|= (ref|int|dec|time|day|oneOf|text|rows|many|opt)\(|\b\w+: (ref|int|dec|time|day|oneOf|text|email|rows|many|opt)\(|x\.(unsure|ignore)\(/.test(line) && (run < 0 || at < start + run); };
   // The same when the fields take several lines: from `body: {` to its closing bracket.
   const blocks = [];
   const bare = blank(source);
@@ -67,15 +67,32 @@ export function mutate(source) {
   return out;
 }
 
+// The call whose `run` holds each line of the source, or null for what several calls may use.
+function callsByLine(source) {
+  const bare = blank(source); const out = [];
+  const at = bare.search(/^ {2}calls\s*:\s*\{/m);
+  if (at < 0) return out;
+  let depth = 0; let name = null; let line = bare.slice(0, at).split('\n').length;
+  for (let i = bare.indexOf('{', at); i < bare.length; i++) {
+    const c = bare[i];
+    if (c === '\n') line++;
+    if (depth === 1 && !name && /[\w$]/.test(c)) { name = /^['"]?([\w$]+)['"]?\s*:/.exec(source.slice(i))?.[1] ?? null; if (name) { i += name.length - 1; } }
+    if ('([{'.includes(c)) depth++; else if (')]}'.includes(c)) { if (--depth === 0) break; }
+    if (name) out[line] = line in out && out[line] !== name ? null : name;
+    if (depth === 1 && c === '}') name = null;
+  }
+  return out;
+}
 export async function loadMutants(file, max = 400) {
   const source = fs.readFileSync(file, 'utf8');
+  const owner = callsByLine(source);
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-'));
   let all = mutate(source);
   if (all.length > max) all = all.filter((_, i) => (i * max) % all.length < max);
   const out = [];
   try {
     for (const [i, m] of all.entries()) {
-      try { out.push({ line: m.line, what: m.what, code: source.split('\n')[m.line - 1].trim(), contract: await loadText(file, m.source, path.join(dir, `m${i}.mjs`)) }); } catch { /* not a program: nobody would ship it */ }
+      try { out.push({ line: m.line, only: owner[m.line] ?? null, what: m.what, code: source.split('\n')[m.line - 1].trim(), contract: await loadText(file, m.source, path.join(dir, `m${i}.mjs`)) }); } catch { /* not a program: nobody would ship it */ }
     }
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   return out;

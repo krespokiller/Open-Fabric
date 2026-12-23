@@ -7,6 +7,7 @@ import { any, prepare, exec, rng, planTime, namesIn } from './model.mjs';
 import { loadMutants, loadText } from './mutants.mjs';
 import { planStories, planRaces, planPairs, planClosed, play, renamed } from './plan.mjs';
 import { serve } from './serve.mjs';
+import { crowded, movable } from './windows.mjs';
 import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, oldEvent, outage, endedInOutage, openCase, crowd, counter, looseFields, Wrong, SKIP } from './service.mjs';
 
 export async function load(file, { copies = true } = {}) {
@@ -19,7 +20,7 @@ export async function load(file, { copies = true } = {}) {
   const k = prepare(raw, source);
   k.reasons = [...source.matchAll(/refuse\(\s*(['"`])(.*?)\1/g)].map((m) => m[2]);
   if (typeof raw.examples === 'function') for (const [i, [got, want]] of raw.examples().entries()) if (JSON.stringify(got) !== JSON.stringify(want)) k.problems.push(`examples, number ${i + 1}: the rules give ${JSON.stringify(got)}, and the example says ${JSON.stringify(want)}`);
-  if (copies) k.copies = (await loadMutants(full)).map((m) => ({ ...m, k: prepare(m.contract) }));
+  if (copies) k.copies = (await loadMutants(full)).map((m) => ({ ...m, k: { ...prepare(m.contract), only: m.only } }));
   return { k, problems: k.problems };
 }
 
@@ -37,6 +38,8 @@ export function plan(k, { now = planTime(), seed = 1, ms = 8000 } = {}) {
   if (k.peers) ms *= 1 + 0.7 * k.peers.length; // each step runs once per author
   const p = planStories(k, k.copies || [], { now, seed, ms });
   findShared(k, p.stories, now, seed + 7);
+  k.crowd = crowded(k, p.stories, now, seed + 9);
+  if (k.crowd) p.stories = movable(k, p.stories, now);
   const races = p.stories.length ? planRaces(k, p.stories, { now, seed: seed + 1, ms: ms * 0.6 }) : [];
   // For each call, the shortest story that makes it work: from there the machine tries wrong people and wrong data.
   const ways = new Map();

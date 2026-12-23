@@ -14,6 +14,7 @@ const deep = (v, symbol) => (typeof v === 'string' ? symbol(v) : Array.isArray(v
 function read(f, name, v, symbol) {
   const no = () => { throw new No(400, `bad "${name}"`); };
   const str = () => (typeof v === 'string' && v.trim() && v.length <= 1000 && !v.includes('\0') ? v : no());
+  if (f.optional && (v === undefined || v === null)) return null;
   switch (f.type) {
     case 'int': return Number.isSafeInteger(v) && v >= f.min && (f.max === null || v <= f.max) ? v : no();
     case 'text': return str();
@@ -23,6 +24,7 @@ function read(f, name, v, symbol) {
     case 'oneOf': if (typeof v === 'object' && v !== null && f.values.some((x) => typeof x === 'object' && x !== null)) return deep(v, symbol); return f.values.includes(v ?? null) ? v ?? null : f.values.includes(v) ? v : no();
     case 'dec': return typeof v === 'number' && Number.isFinite(v) && v >= f.min && (f.max === null || v <= f.max) && Math.abs(v * 10 ** f.decimals - Math.round(v * 10 ** f.decimals)) < 1e-6 ? v : no();
     case 'rows': return Array.isArray(v) && v.length >= f.min && (f.max === null || v.length <= f.max) && v.every((row) => row && typeof row === 'object' && !Array.isArray(row)) ? v.map((row) => Object.fromEntries(Object.entries(f.fields).map(([g, t]) => [g, read(t, g, row[g], symbol)]))) : no();
+    case 'many': return Array.isArray(v) && v.length >= f.min && (f.max === null || v.length <= f.max) ? v.map((x) => read(f.of, name, x, symbol)) : no();
     case 'ref': if (v && typeof v === 'object') return deep(v, symbol); return typeof v === 'string' || Number.isInteger(v) ? symbol(String(v)) : no();
     default: return v;
   }

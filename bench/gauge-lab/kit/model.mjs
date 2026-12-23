@@ -16,6 +16,9 @@ export const ref = (candidates) => field('ref', { try: candidates });
 // A number with decimals, such as 7.5 hours, and a list of rows, such as the lines of an order.
 export const dec = (min = 0, max = null, decimals = 2, more = {}) => field('dec', { min, max, decimals, ...more });
 export const rows = (fields, min = 1, max = 20) => field('rows', { fields, min, max });
+// A list of plain values, such as the names of the options of a dish, and a field that may be left out: then `run` gets null.
+export const many = (of, min = 0, max = 10) => field('many', { of, min, max });
+export const opt = (f) => ({ ...f, optional: true });
 
 // ---- numbers of a seeded generator, so the same seed gives the same steps ----
 export function rng(seed) {
@@ -32,8 +35,10 @@ export const any = '«any»';
 export const isSymbol = (v) => typeof v === 'string' && /^«[^»]+»$/.test(v);
 // Every name inside a value: the arguments of a call can hold rows, and the rows hold names.
 export const namesIn = (v) => (isSymbol(v) ? [v] : v && typeof v === 'object' ? Object.values(v).flatMap(namesIn) : []);
-export const isoTime = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z');
-export const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+// Contracts ask for the day of a moment all the time, and it was a third of the time of the plan: so the answers are kept.
+const kept = (write, unit) => { const known = new Map(); return (ms) => { const n = Math.floor(ms / unit); let t = known.get(n); if (t === undefined) { t = write(ms); if (known.size > 50_000) known.clear(); known.set(n, t); } return t; }; };
+export const isoTime = kept((ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z'), 1000);
+export const isoDay = kept((ms) => new Date(ms).toISOString().slice(0, 10), 86400_000);
 
 // ---- a contract, with its calls read ----
 export function prepare(raw, source = '') {
@@ -46,7 +51,7 @@ export function prepare(raw, source = '') {
     const inPath = [...m[2].matchAll(/\{(\w+)\}/g)].map((x) => x[1]);
     const fields = { ...c.path, ...c.query, ...c.body };
     for (const p of inPath) if (!c.path?.[p]) problems.push(`calls.${name}: the path has {${p}}, so "path" must say what it is: path: { ${p}: ref(...) }`);
-    for (const [f, t] of Object.entries(fields)) if (!t?.type) problems.push(`calls.${name}: field "${f}" has no type (int, dec, text, email, time, day, oneOf, ref or rows)`);
+    for (const [f, t] of Object.entries(fields)) if (!t?.type) problems.push(`calls.${name}: field "${f}" has no type (int, dec, text, email, time, day, oneOf, ref, rows or many)`);
     calls[name] = { status: 200, ...c, ...(!c.login && /\$actors\s*\.\s*push/.test(String(c.run)) ? { byHand: true } : {}), name, method: m[1], path: m[2], read: m[1] === 'GET', inPath, fields, who: [].concat(c.who || 'admin'), pathFields: c.path || {}, queryFields: c.query || {}, bodyFields: c.body || {} };
   }
   if (typeof raw.state !== 'function') problems.push('"state" must be a function that returns the empty state');
@@ -122,7 +127,7 @@ function solo(k, state, step, now) {
 }
 
 // ---- good values ----
-const list = (v, state, now) => { globalThis.$laps = 0; const l = typeof v === 'function' ? v(state, now) : v; return Array.isArray(l) ? l : []; };
+const list = (v, state, now, made = {}) => { globalThis.$laps = 0; const l = typeof v === 'function' ? v(state, now, made) : v; return Array.isArray(l) ? l : []; };
 let serial = 0;
 let tags = 0;
 export const newTag = () => ++tags;
@@ -139,13 +144,15 @@ export function renew(k, what, late = false) {
   k.now = k.planned ? k.planned + by : Date.now();
   return JSON.parse(JSON.stringify(what).replace(new RegExp(`${RUN}-(\\d+)`, 'g'), `${RUN}-$1-${n}`).replace(/"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)"/g, (_, t) => `"${later(t, by, late ? Math.ceil(by / 60_000) : 0)}"`));
 }
-export function goodValue(k, f, state, now, r) {
-  let tries = f.try ? list(f.try, state, now).filter((v) => v !== undefined && v !== null) : [];
+// `made` holds the fields of the same call, or of the same row, that already have a value: the options of the dish just chosen.
+export function goodValue(k, f, state, now, r, made = {}) {
+  if (f.optional) { const v = r() < 0.35 ? null : goodValue(k, { ...f, optional: false }, state, now, r, made); return v === undefined ? null : v; }
+  let tries = f.try ? list(f.try, state, now, made).filter((v) => v !== undefined && v !== null) : [];
   // Each story looks at a few neighbours of a long list, so its values meet: the same room at 10:00, 11:00 and 12:00.
   if (f.type !== 'ref' && tries.length > 6 && r.narrow !== undefined && r() < 0.75) { const at = Math.floor(r.narrow * tries.length); tries = tries.slice(at, at + 5); }
   switch (f.type) {
     case 'int': {
-      if (f.skip) { for (let i = 0; i < 9; i++) { const v = goodValue(k, { ...f, skip: null }, state, now, r); if (!f.skip.includes(v)) return v; } return undefined; }
+      if (f.skip) { for (let i = 0; i < 9; i++) { const v = goodValue(k, { ...f, skip: null }, state, now, r, made); if (!f.skip.includes(v)) return v; } return undefined; }
       // An author also lists the numbers on the wrong side of a limit. Those are for the check of bad data, not for a good call.
       tries = tries.filter((n) => n >= f.min && (f.max === null || n <= f.max));
       if (tries.length && r() < 0.6) return r.pick(tries);
@@ -177,10 +184,17 @@ export function goodValue(k, f, state, now, r) {
       for (let i = 0; i < n; i++) {
         // Rows that repeat a value of the row before, such as the same rate, show how the rows add up.
         const row = {};
-        for (const [g, t] of Object.entries(f.fields)) { row[g] = i && t.type !== 'ref' && r() < 0.35 ? out[i - 1][g] : goodValue(k, t, state, now, r); if (row[g] === undefined) return undefined; }
+        for (const [g, t] of Object.entries(f.fields)) { row[g] = i && !['ref', 'many'].includes(t.type) && r() < 0.35 ? out[i - 1][g] : goodValue(k, t, state, now, r, { ...made, ...row }); if (row[g] === undefined) return undefined; }
         out.push(row);
       }
       return out;
+    }
+    case 'many': {
+      const n = Math.max(f.min, Math.min(f.max ?? 10, r() < 0.04 ? f.max ?? 10 : r.int(4)));
+      const out = [];
+      // Mostly without repeating one. A repeated one is a case that briefs forget, and the contract says what it does.
+      for (let i = 0; i < 4 * n && out.length < n; i++) { const v = goodValue(k, f.of, state, now, r, made); if (v !== undefined && (!out.includes(v) || r() < 0.03)) out.push(v); }
+      return out.length < f.min ? undefined : out;
     }
     case 'text': return `${r.pick(['Zeta', 'Ñandú 7', "O'Brien", 'alfa'])} ${RUN}-${++serial}`;
     case 'email': return `u-${RUN}-${++serial}@example.com`;
@@ -199,6 +213,8 @@ export function badValues(f, now_ = null) {
   const sure = (list_) => list_.map((v) => ({ v, sure: true }));
   const maybe = (list_) => list_.map((v) => ({ v, sure: false }));
   const shapes = [undefined, null, {}, [], true];
+  // A field that may be left out: nothing to say when it is missing, and a null is taken by some and refused by others.
+  if (f.optional) return badValues({ ...f, optional: false }, now_).filter((b) => b.v !== undefined).map((b) => (b.v === null ? { ...b, sure: false } : b));
   switch (f.type) {
     case 'int': return [...sure([...shapes, 'abc', '', f.min + 0.5, f.min - 1, ...(f.max === null ? [] : [f.max + 1]), String(Math.max(f.min, 1))]), ...(f.max === null ? maybe([2147483648, Number.MAX_SAFE_INTEGER, 1e30]) : [])];
     case 'dec': return [...sure([...shapes, 'abc', '', f.min - 1, ...(f.max === null ? [] : [f.max + 1]), f.min + 1 + 1 / 10 ** (f.decimals + 1), String(Math.max(f.min, 1))]), ...(f.max === null ? maybe([1e30]) : [])];
@@ -210,6 +226,11 @@ export function badValues(f, now_ = null) {
       // One field of the first row is bad: a missing one is a row without it.
       for (const [g, t] of Object.entries(f.fields)) for (const b of badValues(t, row[g])) { const r = { ...row, [g]: b.v }; if (b.v === undefined) delete r[g]; wrong.push({ v: [r, ...now_.slice(1)], sure: b.sure, what: `${g} = ${b.v === undefined ? 'missing' : JSON.stringify(b.v)?.slice(0, 50)} in a row of` }); }
       return wrong;
+    }
+    case 'many': {
+      const one = Array.isArray(now_) ? now_.slice(0, f.max === null ? undefined : f.max - 1) : [];
+      const inside = badValues(f.of).filter((b) => b.v !== undefined && !(Array.isArray(b.v) && f.of.type === 'ref')).map((b) => ({ v: [...one, b.v], sure: b.sure }));
+      return [...sure([undefined, null, {}, 'abc', 7]), ...(f.min > 0 ? sure([[]]) : []), ...inside];
     }
     case 'text': return [...sure([undefined, null, {}, [], 7]), ...maybe(['', '   ', 'a\u0000b', 'ñ'.repeat(5000), '<b>"\'; --😀'])];
     case 'email': return sure([undefined, null, {}, 7, '']);
@@ -229,7 +250,7 @@ export function makeStep(k, state, call, now, r, lead = null) {
   if (!who.length) return null;
   const args = {};
   for (const [name, f] of Object.entries(call.fields)) {
-    args[name] = goodValue(k, f, state, now, r);
+    args[name] = goodValue(k, f, state, now, r, args);
     if (args[name] === undefined) return null;
   }
   return { tag: newTag(), call: call.name, me: who.includes(lead) && r() < 0.75 ? lead : r.pick(who), args };
@@ -266,7 +287,7 @@ export function probesOf(k, state, now, r, max = 24, all = false, about = []) {
       const shown = r.shuffle(vs).slice(0, all ? 999 : 5).map((v) => (typeof v !== 'number' ? v : f.type === 'day' ? isoDay(v) : f.type === 'time' ? isoTime(v) : v));
       // The day before and the day after show whether the limits of a day are right.
       if (f.type === 'day' && shown.length) for (const d of [-1, 1]) shown.push(isoDay(Date.parse(shown[0]) + d * 86400_000));
-      return [name, [...new Set(shown)]];
+      return [name, [...new Set(f.optional ? [null, ...shown] : shown)]];
     });
     let combos = [{}];
     for (const [name, vs] of values) combos = combos.flatMap((c) => vs.map((v) => ({ ...c, [name]: v }))).slice(0, all ? 999 : 12);

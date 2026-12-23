@@ -2,18 +2,16 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { any, exec, othersAccept, emptyState, badValues, isSymbol, namesIn, isoTime, makeStep, makeEvent, probesOf, renew as anew, rng } from './model.mjs';
 import { play, orders } from './plan.mjs';
+import { apart, elsewhere, fresh, plot } from './windows.mjs';
 
 // The steps with new names and new times. A time on the minute stays where it is, because it may be there for a rule such as "from
 // 10:00 to 20:00". But one that was a moment ahead when the plan was made is in the past by now, and the story would be another one:
 // then those times move too. The rules say if the story is still the same.
-const stepsOf = (what) => { const first = what.steps || what.prefix || (Array.isArray(what) ? what[0] : []) || []; return [first, Object.values(what).flat().filter((x) => x?.call && x.args)]; };
-const plot = (k, what, now) => {
-  const [prefix, rest] = stepsOf(what);
-  const seen = prefix.length ? play(k, prefix, now) : [];
-  const end = seen.at(-1)?.state || emptyState(k);
-  return JSON.stringify([seen.map((x) => x.a.kind), rest.map((step) => exec(k, end, step, now).kind)]);
-};
 function renew(k, what) {
+  const here = today(k, what);
+  return apart(k, what, here, k.now);
+}
+function today(k, what) {
   const same = anew(k, what);
   if (!k.planned || k.now - k.planned < 1000) return same;
   const want = plot(k, what, k.planned);
@@ -89,6 +87,7 @@ function reveal(v, names) {
 export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 20000, hurry = false, mirror = false }) {
   let events = 0;
   const RUN = randomUUID().slice(0, 6);
+  k.window = fresh(k.crowd);
 
   async function send(method, path, { key, body, raw, headers = {} } = {}) {
     const h = { ...headers, Connection: 'close' };
@@ -104,6 +103,8 @@ export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 200
   }
   const sign = (raw, { secret = webhookSecret, ts = Math.floor(Date.now() / 1000) } = {}) => ({ 'X-Timestamp': String(ts), 'X-Signature': `sha256=${createHmac('sha256', secret).update(`${ts}.${raw}`).digest('hex')}` });
 
+  // In a row too, null is a field left out.
+  const given = (t, v) => (t.type === 'rows' && Array.isArray(v) ? v.map((row) => Object.fromEntries(Object.entries(row).filter(([g, x]) => x !== null || !t.fields[g]?.optional).map(([g, x]) => [g, t.fields[g] ? given(t.fields[g], x) : x]))) : v);
   // Builds the HTTP request of a step. `change` overwrites single fields with bad values.
   function request(step, names, { change = {}, key, idem, me = step.me, sig, eventId } = {}) {
     const args = { ...reveal(step.args, names), ...reveal(change, names) };
@@ -115,10 +116,10 @@ export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 200
     const call = k.calls[step.call];
     const enc = (v) => encodeURIComponent(v === null || v === undefined ? '' : typeof v === 'object' ? JSON.stringify(v) : String(v));
     let path = call.path.replace(/\{(\w+)\}/g, (_, f) => enc(args[f]));
-    const q = Object.keys(call.queryFields).filter((f) => args[f] !== undefined).map((f) => `${f}=${enc(args[f])}`);
+    const q = Object.keys(call.queryFields).filter((f) => args[f] !== undefined && (args[f] !== null || !call.fields[f].optional || f in change)).map((f) => `${f}=${enc(args[f])}`);
     if (q.length) path += `?${q.join('&')}`;
     const fields = Object.keys(call.bodyFields);
-    const body = fields.length ? Object.fromEntries(fields.map((f) => [f, args[f]]).filter(([f, v]) => v !== null || f in (change || {}))) : undefined; // "comes without it": null in the rules is a field left out
+    const body = fields.length ? Object.fromEntries(fields.map((f) => [f, f in change ? args[f] : given(call.fields[f], args[f])]).filter(([f, v]) => v !== null || f in (change || {}))) : undefined; // "comes without it": null in the rules is a field left out
     const headers = call.idempotent && idem !== null ? { 'Idempotency-Key': idem || randomUUID() } : {};
     return [call.method, path, { key: key !== undefined ? key : me === 'admin' ? adminKey : names.get(keyOf(me, names)), body, headers }];
   }
@@ -189,7 +190,7 @@ const sameAt = (a, b, by) => a.kind === b.kind && alike(a.value, b.value, by) &&
 function steady(k, state, step, now, by = 15000) { return sameAt(exec(k, state, step, now), exec(k, state, step, now + by), by); }
 
 export class Session {
-  constructor(k, link) { this.k = k; this.link = link; this.names = newNames({ counted: k.counted, [Symbol.iterator]: () => [][Symbol.iterator]() }); this.log = []; this.before = new Map(); this.state = emptyState(k); this.idems = []; this.touched = new Set(); this.now = k.now ?? Date.now(); }
+  constructor(k, link) { this.k = k; this.link = link; this.names = newNames({ counted: k.counted, [Symbol.iterator]: () => [][Symbol.iterator]() }); this.log = []; this.before = new Map(); this.state = emptyState(k); this.idems = []; this.touched = new Set(); this.now = k.now ?? Date.now(); this.far = Boolean(k.window?.far); }
   fail(what) { throw new Wrong(`${this.log.map((l, i) => `${i + 1}. ${l}`).join('\n')}\n=> ${what}`); }
 
   // The totals before the story, for the reads that it will ask.
@@ -301,6 +302,7 @@ export class Session {
     return bad && !sameAt(exec(this.k, state, p, this.now), exec(this.k, state, p, late), late - this.now) ? this.peekAt(p, state, names, late) : bad;
   }
   async peekAt(p, state, names, now) {
+    if (this.far && elsewhere(p, now)) return null;
     if (this.k.calls[p.call].shared && !namesIn(p.args).length && !this.before.has(JSON.stringify([p.call, p.args]))) return null; // nobody read it before the story
     const a = exec(this.k, state, p, now);
     if (a.kind === 'unsure' || a.kind === 'broken') return null;

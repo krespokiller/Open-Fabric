@@ -1,7 +1,7 @@
 // Decides what to send to the service, using only the contract. No service and no language model takes part.
 //  - stories: short series of calls that tell the rules from slightly wrong copies of them (mutants.mjs).
 //  - races: calls that are fine one by one, but not all together. They are sent at the same time.
-import { exec, emptyState, goodValue, makeStep, makeEvent, strange, newTag, probesOf, rng, isSymbol, namesIn, isoTime } from './model.mjs';
+import { exec, emptyState, goodValue, makeStep, makeEvent, strange, newTag, probesOf, rng, isSymbol, namesIn, isoTime, isoDay } from './model.mjs';
 
 // Time of the processor, not of the clock: on a busy machine the plan is as good as on a quiet one.
 const spent = () => { const c = process.cpuUsage(); return (c.user + c.system) / 1000; };
@@ -48,7 +48,68 @@ function shades(steps, seen) {
   });
   return out;
 }
-const answer = (a) => JSON.stringify([a.kind, a.kind === 'ok' ? ('own' in a ? a.own : a.value) : null, a.charged]);
+// Limits that count, such as 3 orders in a day or 5 people waiting, need many calls of the same kind, and calls at random almost
+// never pile up on one person or on one thing. So now and then the machine insists: one more of the same, by the same person, a little
+// later, with another value, for another thing like it, or by another person who first does all that this one had to do. It goes on
+// with whatever still goes through, until a rule says no.
+const SPAN = [3600_000, 12 * 3600_000, 86400_000];
+const tagOf = (v) => /:(\d+)(?:\.\d+)?»$/.exec(v)?.[1];
+function onceMore(k, state, story, step, now, r, was, news) {
+  const call = k.calls[step.call];
+  const made = new Map(story.map((s) => [String(s.step.tag), s.step]));
+  const moved = (st, by) => { const c = k.calls[st.call]; const times = Object.entries(c.fields).filter(([f, t]) => ['time', 'day'].includes(t.type) && st.args[f]); return times.length ? Object.fromEntries(times.map(([f, t]) => [f, (t.type === 'day' ? isoDay : isoTime)(Date.parse(st.args[f]) + by)])) : null; };
+  const length = (st) => { const at = Object.entries(k.calls[st.call].fields).filter(([f, t]) => ['time', 'day'].includes(t.type) && st.args[f]).map(([f]) => Date.parse(st.args[f])); return at.length > 1 ? Math.max(...at) - Math.min(...at) : 0; };
+  const like = (st, more = {}) => ({ ...st, tag: newTag(), args: { ...freshTexts(k, k.calls[st.call], st.args, state, now, r), ...more } });
+  const value = (st) => { const free = Object.entries(k.calls[st.call].fields).filter(([, t]) => !['text', 'email'].includes(t.type)); if (!free.length) return null; const [f, t] = r.pick(free); const v = goodValue(k, t, state, now, r, st.args); return v === undefined ? null : like(st, { [f]: v }); };
+  const later = (st) => { was.by ??= r.pick(length(st) ? [length(st), length(st), ...SPAN] : SPAN) * (r() < 0.5 ? 1 : -1); const m = moved(st, was.by); return m && like(st, m); };
+  const ways = {
+    same: () => [like(step)],
+    later: () => [later(step)],
+    value: () => [value(step)],
+    other: () => { const who = state.$actors.filter((a) => a.id !== step.me && call.who.includes(a.role) && !was.full.has(a.id)); return who.length ? [{ ...like(step), me: r.pick(who).id }] : [null]; },
+    // The same call for another thing, made like the first one.
+    thing: () => {
+      const v = r.pick(namesIn(step.args).filter((n) => { const m = made.get(tagOf(n)); return m && k.calls[m.call] && !k.calls[m.call].login; }).concat(null));
+      if (!v) return [null];
+      const maker = made.get(tagOf(v));
+      const twin = [() => like(maker), () => later(maker), () => value(maker)].map((f) => f()).find((t) => t && exec(k, state, t, now).kind === 'ok');
+      return twin ? [twin, JSON.parse(JSON.stringify({ ...like(step) }).replaceAll(`:${maker.tag}»`, `:${twin.tag}»`).replaceAll(`:${maker.tag}.`, `:${twin.tag}.`))] : [null];
+    },
+    // Another person, with all that this one did to get here. What others made, such as the class to book, is shared.
+    person: () => {
+      const born = made.get(tagOf(step.me));
+      if (!born) return [null];
+      const need = new Set([String(born.tag)]);
+      const mine = (tag) => { const m = made.get(tag); if (!m || need.has(tag) || m.me !== step.me) return; need.add(tag); namesIn(m.args).forEach((n) => mine(tagOf(n))); };
+      namesIn(step.args).forEach((n) => mine(tagOf(n)));
+      // The things of this person that the call needs without naming them, such as a pass that was paid.
+      const all = story.map((s) => s.step).filter((s) => s !== step && (need.has(String(s.tag)) || (s.me === step.me && s.call !== step.call) || (s.call === '$event' && namesIn(s.args).some((n) => made.get(tagOf(n))?.me === step.me && made.get(tagOf(n))?.call !== step.call))));
+      return renamed(k, [...all, step].map((s) => ({ step: s })), r).steps.map((s) => s.step);
+    },
+  };
+  let refused = null;
+  for (const way of [was.way, ...r.shuffle(Object.keys(ways))].filter(Boolean)) {
+    const list = ways[way]();
+    if (list.some((x) => !x)) continue;
+    let s = state; const out = [];
+    for (const next of list) { const a = exec(k, s, next, now); out.push([next, a]); if (a.kind !== 'ok') break; s = a.state; }
+    const [next, a] = out.at(-1);
+    if (a.kind === 'refused' && next.call === step.call && news(next, a)) return out;
+    if (a.kind === 'refused' && way === 'same') was.full.add(step.me);
+    if (a.kind === 'ok' && out.length === list.length) { was.way = way; return out; }
+    if (a.kind === 'refused' && next.call === step.call) refused ??= out;
+  }
+  return refused;
+}
+// The same answer? Compared field by field and in order: writing it as text took more than half of the time of the plan.
+const alike = (a, b) => {
+  if (a === b) return true;
+  if (typeof a !== 'object' || typeof b !== 'object' || !a || !b) return Number.isNaN(a) && Number.isNaN(b);
+  const [f, g] = [Object.keys(a), Object.keys(b)];
+  return Array.isArray(a) === Array.isArray(b) && f.length === g.length && f.every((x, i) => x === g[i] && alike(a[x], b[x]));
+};
+const said = (a) => (a.kind === 'ok' ? ('own' in a ? a.own : a.value) : null);
+const sameAnswer = (a, b) => a.kind === b.kind && alike(said(a), said(b)) && alike(a.charged ?? null, b.charged ?? null);
 
 // Runs a series of steps on the rules, with the reads that follow each step.
 export function play(k, steps, now) {
@@ -77,17 +138,17 @@ const clean = (k, steps, now) => { const seen = play(k, steps, now); return step
 
 // True if this wrong copy gives some other answer in the series.
 function differs(copy, steps, seen, now) {
+  if (copy.only && !steps.some((st) => st.step.call === copy.only || st.probes.some((p) => p.call === copy.only))) return false; // the change is in a call that nobody makes
   let state;
   try { state = emptyState(copy); } catch { return true; }
   for (const [i, st] of steps.entries()) {
     const a = exec(copy, state, st.step, now);
-    if (answer(a) !== seen[i].answer) return true;
+    if (!sameAnswer(a, seen[i].a)) return true;
     state = a.state;
-    for (const [j, p] of st.probes.entries()) if (answer(exec(copy, state, p, now)) !== seen[i].readAnswers[j]) return true;
+    for (const [j, p] of st.probes.entries()) if (!sameAnswer(exec(copy, state, p, now), seen[i].reads[j])) return true;
   }
   return false;
 }
-const withAnswers = (seen) => seen.map((s) => ({ ...s, answer: answer(s.a), readAnswers: s.reads.map(answer) }));
 
 export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 14 } = {}) {
   const r = rng(seed);
@@ -113,15 +174,23 @@ export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 1
     const u = r();
     const base = u < 0.3 && close.length ? r.pick(close) : u < 0.65 ? r.pick(pool) : [];
     const steps = u < 0.3 || r() < 0.5 ? [...base] : base.slice(0, base.length ? 1 + r.int(base.length) : 0);
-    if (steps.length >= maxSteps) steps.length = maxSteps - 5;
+    if (steps.length >= maxSteps) steps.length = maxSteps - 5; // a story that insisted is too long to grow
     let state = steps.length ? play(k, steps, now).at(-1).state : emptyState(k);
     let news = false;
     let near = false;
     const choose = taste(k, r);
     r.narrow = r();
     r.favourite = k.numbers.length ? r.pick(k.numbers) : null;
-    for (let n = 2 + r.int(8); n > 0 && steps.length < maxSteps; n--) {
-      const got = pickStep(k, state, now, r, choose, ask(steps));
+    const stubborn = r() < 0.2; let last = null; let was = null;
+    const top = stubborn ? maxSteps + 22 : maxSteps;
+    for (let n = stubborn ? 14 : 2 + r.int(8); n > 0 && steps.length < top; n--) {
+      if (stubborn && !last && steps.length > 2) { const { step } = r.pick(steps); if (k.calls[step.call] && !k.calls[step.call].login && exec(k, state, { ...step, tag: newTag() }, now).kind === 'ok') { last = step; was = { full: new Set() }; } }
+      let got;
+      if (last) {
+        const more = onceMore(k, state, steps, last, now, r, was, (s, a) => !features.has(feature(s, a)));
+        for (const [step, a] of more?.slice(0, -1) || []) { state = a.state; steps.push({ step, probes: [] }); }
+        got = more?.at(-1);
+      } else got = pickStep(k, state, now, r, choose, ask(steps));
       if (!got) break;
       const [step, a] = got;
       if (a.kind === 'broken') { broken.set(`${step.call}: ${a.why}`, step); break; }
@@ -137,15 +206,16 @@ export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 1
       }
       steps.push({ step, probes: probes.filter((p) => !['unsure', 'broken'].includes(exec(k, state, p, now).kind)) });
       if (!features.has(feature(step, a))) { features.set(feature(step, a), 1); news = true; }
+      if (last) { if (a.kind !== 'ok') break; last = step; } else if (stubborn && a.kind === 'ok' && k.calls[step.call] && !k.calls[step.call].login && r() < 0.5) { last = step; was = { full: new Set() }; }
     }
     if (!steps.length) continue;
-    const seen = withAnswers(play(k, steps, now));
+    const seen = play(k, steps, now);
     if (!legal(steps, seen)) continue;
     const fresh = [...shades(steps, seen)].filter((x) => !shadesSeen.has(x));
     if (fresh.length) { news = true; fresh.forEach((x) => shadesSeen.add(x)); }
     // First look around, which is cheap. The wrong copies come later, and then they are tried on what was found.
     const looking = spent() - started < ms * 0.4;
-    if (!looking && !caught) { caught = true; for (const s of [...stories]) { const kills = [...alive].filter((c) => differs(c.k, s.steps, withAnswers(play(k, s.steps, now)), now)); if (kills.length) { for (const c of kills) alive.delete(c); stories.push({ steps: shorten(k, s.steps, kills, now), killed: kills }); } } }
+    if (!looking && !caught) { caught = true; for (const s of [...stories]) { const kills = [...alive].filter((c) => differs(c.k, s.steps, play(k, s.steps, now), now)); if (kills.length) { for (const c of kills) alive.delete(c); stories.push({ steps: shorten(k, s.steps, kills, now), killed: kills }); } } }
     const killed = looking ? [] : [...alive].filter((c) => differs(c.k, steps, seen, now));
     if (killed.length || news) {
       quiet = 0;
@@ -154,6 +224,30 @@ export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 1
       for (const c of killed) alive.delete(c);
       if (killed.length) stories.push({ steps: shorten(k, steps, killed, now), killed });
       if (news) stories.push({ steps, killed: [], news });
+    }
+    // One step further from every new situation: each call, by several people, on what the story has just touched. A rule such as "what
+    // was attended cannot be cancelled" is one step away from a booking that was attended, but chance seldom takes that step.
+    if (news) {
+      const end = seen.at(-1).state;
+      const hot = new Set(steps.slice(-3).flatMap((x) => namesIn([x.step.args])).concat(namesIn(seen.at(-1).a.value ?? null)));
+      for (const call of k.writes) {
+        if (call.login) continue;
+        const kinds = new Map();
+        for (let i = 0; i < 24; i++) {
+          const step = makeStep(k, end, call, now, r);
+          if (!step || (i < 18 && call.inPath.length && !namesIn(step.args).some((v) => hot.has(v)))) continue;
+          const a = exec(k, end, step, now);
+          const f = feature(step, a);
+          if (a.kind === 'unsure') { ask(steps)(a.why, step); continue; }
+          if (a.kind === 'broken') { broken.set(`${step.call}: ${a.why}`, step); continue; }
+          if (!features.has(f) && !kinds.has(f)) kinds.set(f, [step, a]);
+        }
+        for (const [f, [step, a]] of kinds) {
+          const longer = [...steps, { step, probes: probesOf(k, a.state, now, r, 10).filter((p) => settled(exec(k, a.state, p, now))) }];
+          if (!legal(longer, play(k, longer, now))) continue;
+          features.set(f, 1); stories.push({ steps: longer, killed: [], news }); if (longer.length < maxSteps) pool.push(longer);
+        }
+      }
     }
     if (near) { close.push(steps.slice(0, near)); quiet = 0; }
     // Some long walks go as they are: they mix values that no single wrong copy asks for.
@@ -165,7 +259,7 @@ export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 1
     let state = emptyState(k); const out = [];
     for (const { step } of steps) {
       const args = { ...step.args };
-      for (const [f, t] of Object.entries(k.calls[step.call]?.bodyFields || {})) if (t.type === 'int' && t.max === null) args[f] = 1_500_000_000 + (Number(args[f]) % 9) * 100_000_000;
+      for (const [f, t] of Object.entries(k.calls[step.call]?.bodyFields || {})) if (t.type === 'int' && t.max === null && args[f] !== null) args[f] = 1_500_000_000 + (Number(args[f]) % 9) * 100_000_000;
       const next = { ...step, args }; const a = exec(k, state, next, now);
       if (a.kind === 'unsure' || a.kind === 'broken') break;
       state = a.state;
@@ -194,7 +288,7 @@ function shorten(k, steps, killed, now) {
   for (let i = best.length - 1; i >= 0; i--) {
     const less = clean(k, best.filter((_, j) => j !== i), now);
     if (!less.length) continue;
-    const seen = withAnswers(play(k, less, now));
+    const seen = play(k, less, now);
     if (legal(less, seen) && killed.every((c) => differs(c.k, less, seen, now))) best = less;
   }
   return best;
@@ -204,7 +298,7 @@ function shorten(k, steps, killed, now) {
 function merge(k, stories, now) {
   const copies = [...new Set(stories.flatMap((s) => s.killed))];
   const power = stories.map((s) => {
-    const seen = withAnswers(play(k, s.steps, now));
+    const seen = play(k, s.steps, now);
     return { ...s, power: new Set([...copies.filter((c) => differs(c.k, s.steps, seen, now)), ...shades(s.steps, seen)]) };
   });
   const left = new Set(power.flatMap((s) => [...s.power]));
@@ -303,7 +397,7 @@ export function planPairs(k, ways, stories, now, seed = 3) {
       for (let i = 0; i < 400 && steps.length < 110; i++) { const st = makeStep(k, s, call, now, r); if (!st) break; st.me = w.step.me;
         // Times that differ, so the order of the list is never in doubt.
         const unused = (t) => { while (used.has(t)) t += 61_000; used.add(t); return isoTime(t); };
-        const apart = { ...st, args: Object.fromEntries(Object.entries(st.args).map(([f, v]) => [f, call.fields[f]?.type === 'time' ? unused(Date.parse(v)) : v])) };
+        const apart = { ...st, args: Object.fromEntries(Object.entries(st.args).map(([f, v]) => [f, call.fields[f]?.type === 'time' && v !== null ? unused(Date.parse(v)) : v])) };
         const plain = { ...apart, args: Object.fromEntries(Object.entries(apart.args).map(([f, v]) => [f, call.fields[f]?.type === 'int' ? w.step.args[f] : v])) }; // the numbers of a call that works
         for (const x of [plain, apart, st]) { const a = exec(k, s, x, now); if (a.kind === 'ok' && a.value?.id) { steps.push(x); s = a.state; break; } } }
       if (steps.length < 110) continue;
@@ -317,7 +411,7 @@ export function planPairs(k, ways, stories, now, seed = 3) {
 export function renamed(k, steps, r) {
   const tags = new Map(steps.map((s) => [String(s.step.tag), newTag()]));
   const name = (v) => (isSymbol(v) ? v.replace(/:(\d+)(\.\d+)?»$/, (_, t, n = '') => `:${tags.get(t) ?? t}${n}»`) : Array.isArray(v) ? v.map(name) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([f, x]) => [f, name(x)])) : v);
-  return { name, steps: steps.map(({ step }) => ({ probes: [], step: { ...step, tag: tags.get(String(step.tag)), me: name(step.me), args: Object.fromEntries(Object.entries(step.args).map(([f, v]) => { const t = k.calls[step.call]?.fields[f]?.type; return [f, t === 'text' || t === 'email' ? goodValue(k, { type: t }, {}, 0, r) : name(v)]; })) } })) };
+  return { name, steps: steps.map(({ step }) => ({ probes: [], step: { ...step, tag: tags.get(String(step.tag)), me: name(step.me), args: Object.fromEntries(Object.entries(step.args).map(([f, v]) => { const t = k.calls[step.call]?.fields[f]?.type; return [f, v !== null && (t === 'text' || t === 'email') ? goodValue(k, { type: t }, {}, 0, r) : name(v)]; })) } })) };
 }
 const a_list = (k) => k.reads.some((c) => !Object.keys(c.fields).length);
 
@@ -369,6 +463,6 @@ export function planRaces(k, stories, { now, seed = 2, ms = 6000, each = 1 } = {
 // Same call, but with other names and emails: two people never share them.
 function freshTexts(k, call, args, state, now, r) {
   const out = { ...args };
-  for (const [n, f] of Object.entries(call.fields)) if (f.type === 'text' || f.type === 'email') out[n] = makeStep(k, state, { ...call, fields: { [n]: f } }, now, r)?.args[n] ?? args[n];
+  for (const [n, f] of Object.entries(call.fields)) if (args[n] !== null && (f.type === 'text' || f.type === 'email')) out[n] = makeStep(k, state, { ...call, fields: { [n]: f } }, now, r)?.args[n] ?? args[n];
   return out;
 }

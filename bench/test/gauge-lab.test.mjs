@@ -214,6 +214,80 @@ export default {
   assert.notEqual((await bad(write('rows-4.mjs', shop('rows({ product_id: products, quantity: dec(0) }, 1, 6)')))).length, 0);
 });
 
+test('fields that may be left out, lists of plain values and limits that take many calls to reach', async () => {
+  const flowers = (more = {}) => `import { int, text, ref, day, opt, many, rows } from './kit/model.mjs';
+const D = 86400_000;
+const bunches = ref((s) => s.bunches.map((b) => b.id));
+const extrasOf = (s, id) => s.bunches.find((b) => b.id === id)?.extras.map((e) => e.name) ?? [];
+export default {
+  state: () => ({ bunches: [], orders: [] }),
+  calls: {
+    customer: { who: 'admin', call: 'POST /customers', status: 201, login: 'customer', body: { name: text() }, run: (s, a, x) => ({ id: x.fresh('customer'), name: a.name, api_key: x.fresh('key') }) },
+    bunch: { who: 'admin', call: 'POST /bunches', status: 201, body: { name: text(), price_minor: int(1), extras: rows({ name: text(), price_minor: int(0) }, 0, 5) }, run: (s, a, x) => { if (new Set(a.extras.map((e) => e.name)).size < a.extras.length) x.unsure('two extras with one name'); const b = { id: x.fresh('bunch'), ...a }; s.bunches.push(b); return b; } },
+    order: { who: 'customer', call: 'POST /orders', status: 201, body: { date: day((s, now) => [now + D, now + 2 * D]), card: ${more.card || 'opt(text())'}, items: rows({ bunch_id: bunches, extras: ${more.extras || 'opt(many(ref((s, now, a) => extrasOf(s, a.bunch_id))))'} }, 1, 6) },
+      run: (s, a, x) => {
+        let total = 0;
+        for (const i of a.items) {
+          const b = s.bunches.find((y) => y.id === i.bunch_id) || x.refuse('no such bunch');
+          const chosen = i.extras ?? [];
+          if (new Set(chosen).size < chosen.length) x.unsure('the same extra twice');
+          total += b.price_minor;
+          for (const e of chosen) total += (b.extras.find((y) => y.name === e) || x.refuse('no such extra')).price_minor${more.price || ''};
+        }
+        if (s.orders.filter((o) => o.date === a.date && o.who === x.me.id).length >= ${more.mine || 4}) x.refuse('at most 4 for one person');
+        if (s.orders.filter((o) => o.date === a.date).length >= ${more.all || 7}) x.refuse('the van is full');
+        const o = { id: x.fresh('order'), who: x.me.id, date: a.date, card: a.card${more.shown || ''}, total_minor: total };
+        s.orders.push(o); return { id: o.id, date: o.date, card: o.card, total_minor: total };
+      } },
+    show: { who: 'admin', call: 'GET /orders/{id}', path: { id: ref((s) => s.orders.map((o) => o.id)) }, run: (s, a, x) => { const o = s.orders.find((y) => y.id === a.id) || x.refuse('no such order'); return { id: o.id, card: o.card, total_minor: o.total_minor }; } },
+  },
+};`;
+  const file = write('opt-1.mjs', flowers());
+  const { k, problems } = await loadAll([file, write('opt-2.mjs', flowers({ card: 'opt(text({}))' }))]);
+  assert.deepEqual(problems, []);
+  const p = plan(k, { ms: 6000 });
+  assert.deepEqual([...(k.doubts?.keys() || [])].filter((d) => !d.includes('too big')), []);
+  const steps = p.stories.flatMap((s) => s.steps).filter((s) => s.step.call === 'order').map((s) => s.step.args);
+  assert.ok(steps.some((a) => a.card === null) && steps.some((a) => a.card !== null), 'with the field and without it');
+  assert.ok(steps.some((a) => a.items.some((i) => i.extras?.length > 1)), 'a list with several values');
+  for (const why of ['at most 4 for one person', 'the van is full', 'no such extra']) assert.ok(k.reasons.includes(why) && (why === 'no such extra' || p.features.some((f) => f.endsWith(why))), why);
+  const bad = async (more) => {
+    const { k: s, problems: q } = await load(write(`opt-${wait_++}.mjs`, flowers(more)), { copies: false });
+    assert.deepEqual(q, []);
+    const app = await serve(s, { adminKey: 'adm', webhookSecret: 's' });
+    try { return (await runChecks(checksOf(k, p, connect(k, { base: `http://127.0.0.1:${app.port}`, adminKey: 'adm', webhookSecret: 's', hurry: true })))).filter((r) => !r.pass).map((r) => r.error.slice(-300)); } finally { await app.close(); }
+  };
+  let wait_ = 10;
+  assert.deepEqual(await bad({}), []);
+  for (const fault of [{ card: 'text()' }, { extras: 'many(ref((s, now, a) => extrasOf(s, a.bunch_id)))' }, { price: ' + 1' }, { mine: 5 }, { mine: 3 }, { all: 8 }, { shown: " ?? ''" }]) assert.notEqual((await bad(fault)).length, 0, JSON.stringify(fault));
+});
+
+test('a month that one check closes for everybody does not spoil the others', async () => {
+  const cash = (more = {}) => `import { int, day, ref } from './kit/model.mjs';
+const D = 86400_000;
+const month = (t) => new Date(t).toISOString().slice(0, 7);
+const months = ref((s, now) => [...new Set([now, now - 20 * D, now - 40 * D].map(month))]);
+export default {
+  state: () => ({ entries: [], closed: [] }),
+  calls: {
+    write: { who: 'admin', call: 'POST /entries', status: 201, body: { date: day((s, now) => [now, now - D, now - 20 * D, now - 40 * D]), amount_minor: int(1) },
+      run: (s, a, x) => { if (Date.parse(a.date) > x.now) x.refuse('a day to come'); if (s.closed.includes(a.date.slice(0, 7))) x.refuse('a closed month'); const e = { id: x.fresh('entry'), date: a.date, amount_minor: a.amount_minor }; s.entries.push(e); return e; } },
+    close: { who: 'admin', call: 'POST /months/{month}/close', path: { month: months }, run: (s, a, x) => { if (a.month.length !== 7) x.refuse('no month'); if (s.closed.includes(a.month)) x.ignore('closed before'); s.closed.push(a.month); return { month: a.month, total_minor: s.entries.filter((e) => e.date.slice(0, 7) === a.month).reduce((n, e) => n + e.amount_minor, 0)${more.total || ''} }; } },
+    total: { who: 'admin', call: 'GET /months/{month}', path: { month: months }, run: (s, a, x) => { if (a.month.length !== 7) x.refuse('no month'); return { month: a.month, closed: ${more.closed || 's.closed.includes(a.month)'}, entries: s.entries.filter((e) => e.date.slice(0, 7) === a.month).length }; } },
+  },
+};`;
+  const { k, problems } = await load(write('cash-1.mjs', cash()));
+  assert.deepEqual(problems, []);
+  const p = plan(k, { ms: 3000 });
+  assert.equal(k.crowd?.mode, 'month');
+  const bad = async (name, more) => {
+    const app = await serve((await load(write(name, cash(more)), { copies: false })).k, { adminKey: 'adm', webhookSecret: 's' });
+    try { return (await runChecks(checksOf(k, p, connect(k, { base: `http://127.0.0.1:${app.port}`, adminKey: 'adm', webhookSecret: 's', hurry: true })))).filter((r) => !r.pass).map((r) => `${r.id} ${r.error.slice(-300)}`); } finally { await app.close(); }
+  };
+  assert.deepEqual(await bad('cash-2.mjs', {}), []);
+  for (const [i, fault] of [{ total: ' + 1' }, { closed: 'false' }].entries()) assert.notEqual((await bad(`cash-${i + 3}.mjs`, fault)).length, 0, JSON.stringify(fault));
+});
+
 test('a number that goes on for everybody may start anywhere, and then goes up one by one', async () => {
   const { compare } = await import('../gauge-lab/kit/service.mjs');
   const names = () => Object.assign(new Map(), { counted: new Set(['number']), past: new Map() });

@@ -101,9 +101,11 @@ A rule about whose thing it is belongs in `run`: `if (l.member !== x.me.id) x.re
 | `int(min, max)` | A whole number. Without `max` there is no limit. `int(1, null, { try: [9, 10, 11] })` gives values worth trying, and `try` can be a function `(s, now) => [...]`. Put there the values around each limit of the brief. `skip: [0]` is for a value that the brief does not clear up |
 | `dec(min, max, decimals)` | A number with decimals, two when it is left out: `dec(0.01, null, 2, { try: [7.5] })` |
 | `rows({ product_id: ref(...), units: int(1) }, min, max)` | A list of rows, such as the lines of an order. Say what each field of a row is, and how many rows there can be. The machine makes the lists, good and bad: in `run`, `a.lines` is already a list of good rows |
+| `many(ref(...), min, max)` | A list of plain values, such as `["Extra cheese", "No onion"]`: say what each one is. Without limits, from 0 to 10 |
+| `opt(text())` | A field that the caller may leave out. `run` gets `null` when it is left out. It goes around any other field, also inside `rows`. A field without `opt` must be there: the machine checks that the service refuses a call without it |
 | `text()`, `email()` | The machine makes new ones |
 | `oneOf('a', 'b')` | One of these |
-| `ref((s) => [...])` | The ids, or codes, that exist now |
+| `ref((s) => [...])` | The ids, or codes, that exist now. The function of any field also gets the fields before it: `options: many(ref((s, now, a) => s.dishes.find((d) => d.id === a.dish_id)?.options.map((o) => o.name) ?? []))` |
 | `time((s, now) => [...])` | Times, in milliseconds; the service gets `2031-05-10T18:00:00Z`, and so does `run`. Give good ones, bad ones and the ones around each limit. Few and close to each other, so that calls meet |
 | `day((s, now) => [...])` | The same for days, `2031-05-10`. For the date of a report, give the days of the things that exist |
 
