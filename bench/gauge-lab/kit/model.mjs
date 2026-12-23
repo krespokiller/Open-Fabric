@@ -77,11 +77,12 @@ export function exec(k, state, step, now) {
 }
 const exact = (v) => (typeof v === 'number' ? Math.abs(v) <= Number.MAX_SAFE_INTEGER : !v || typeof v !== 'object' || Object.values(v).every(exact));
 export const othersAccept = (k, state, step, now) => accepted(k, state, step, now, solo);
-// A rule that never ends is broken. Every turn of a loop in a contract asks here (countLoops in mutants.mjs).
-let laps = 0;
-globalThis.$lap = () => { if (++laps > 100_000) throw new Error('a loop that does not end'); return true; };
+// A rule that never ends is broken. Every turn of a loop in a contract asks here (countLoops in mutants.mjs). The count is global:
+// this file is loaded once by the gauge and once by each contract, from its own copy of the kit.
+globalThis.$laps = 0;
+globalThis.$lap = () => { if (++globalThis.$laps > 100_000) throw new Error('a loop that does not end'); return true; };
 function solo(k, state, step, now) {
-  laps = 0;
+  globalThis.$laps = 0;
   // A read is run on the state itself: it is asked thousands of times and has nothing to change.
   const reading = k.calls[step.call]?.read;
   let s;
@@ -116,7 +117,7 @@ function solo(k, state, step, now) {
 }
 
 // ---- good values ----
-const list = (v, state, now) => { laps = 0; const l = typeof v === 'function' ? v(state, now) : v; return Array.isArray(l) ? l : []; };
+const list = (v, state, now) => { globalThis.$laps = 0; const l = typeof v === 'function' ? v(state, now) : v; return Array.isArray(l) ? l : []; };
 let serial = 0;
 let tags = 0;
 export const newTag = () => ++tags;

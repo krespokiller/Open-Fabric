@@ -176,3 +176,10 @@ test('a loop that never ends is a broken rule, and the plan goes on', async () =
     assert.throws(() => run('for (;;) {}'), /stop/);
   } finally { globalThis.$lap = real; }
 });
+
+test('the count of loops starts again at each call, also when the contract brings its own copy of the kit', async () => {
+  const { exec } = await import('../gauge-lab/kit/model.mjs');
+  await import('../gauge-lab/kit/model.mjs?copy');
+  const k = { calls: { sum: { who: ['admin'], run: () => { let n = 0; while (globalThis.$lap() && n < 60_000) n++; return { n }; } } }, raw: { state: {} }, fresh: {} };
+  for (let i = 0; i < 5; i++) assert.equal(exec(k, { $actors: [], $charges: [], $done: {} }, { tag: i, call: 'sum', me: 'admin', args: {} }, 0).kind, 'ok');
+});
