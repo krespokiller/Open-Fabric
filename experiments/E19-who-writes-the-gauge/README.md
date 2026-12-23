@@ -200,6 +200,8 @@ Two new briefs, `invoices` (no payment provider) and `classes` (with one), each 
 
 Still exploratory: 4 groups give no verdict. A confirmatory stage needs more briefs.
 
+**2026-12-23, before any score: the authors were stopped and start again.** Four contracts were finished or on their way when the check of one of them, for `invoices`, had been running for 17 minutes. To test itself, the kit makes slightly wrong copies of the contract. In one of them a walk from day to day never ended, and nothing stopped it. A user would have met the same. The kit now stops a rule that turns 100,000 times. The same commit also tries a time some seconds after a good one, which came from E20. No gauge of this exam had been scored. The stopped contracts are kept and not used, and all the authors start from zero with the new kit. To find the cause, the assistant read parts of that contract, so it knows some rules of `invoices` before the scores, and none of the exam.
+
 ### Corrections
 
 - 2026-12-23. The first score of the giftcards gauge written by hand said 10 of 11 sound services. The scorer had a bug: it left out a check that fails the reference while other sound services were still being scored. The right figure is 0 of 11. The bug favoured `free`; no other cell changed.
