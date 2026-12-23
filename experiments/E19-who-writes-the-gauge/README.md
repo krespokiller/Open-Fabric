@@ -270,6 +270,24 @@ The six contracts alone are still being scored.
 1. **`takeaway`.** The wrong check asks the service to refuse a dish without `options`, and the kit had no way to say that a field may be left out. Worse, it had no list of plain texts, so each author wrote the options of an order in another way. The three never agreed on `POST /orders`, so the checks never made one order. That is the 9 and the 7. The authors had said both things in their last message.
 2. **`timesheets`.** No wrong check, but few defects caught. The plan did not reach rules that need many calls, such as 50 hours in one week, and all six authors had said that too.
 
+### Checks by hand and rules together (2026-12-23, exploratory)
+
+The third exam says that neither way is enough alone: the checks by hand catch more on a new business, and some of them are wrong. So the two were joined. Each contract is served as if it were the finished service and takes the checks by hand. A check that two of the three contracts contradict is dropped. A check that meets a case where the contract says that the brief is silent contradicts nobody. What is left is added to the checks of the kit (`kit/sift.mjs`).
+
+**This rule was chosen after seeing these exams, so these numbers do not confirm it.** The assistant proposed it. The first version counted a silence as a contradiction and threw away most of the good checks of `invoices` (12 to 28 kept of 27 to 43); that is why a silence is apart.
+
+| Brief | Contracts alone, caught | By hand alone, caught | Together, caught | Together, sound services passed |
+| --- | --- | --- | --- | --- |
+| `invoices` | 68 and 70 | 66 to 68 | 73 to 76 | 14 to 17 of 19 |
+| `classes` | 53 and 54 | 55 | 68 to 71 | 13 to 14 of 19 |
+| `timesheets` | 41 and 46 | 56 and 57 | 62 to 65 | 16 to 18 of 19 |
+| `takeaway` | 7 and 9 | 59 | 10 to 18 | 0 of 19 |
+
+- All out of 80 defects. Each number joins one group of three contracts with one author of checks. "By hand alone" counts only the authors with no wrong check. The third author of checks of `classes` is missing: the run did not end in its time.
+- **No wrong check is left.** The 11 authors measured wrote 11 wrong checks, and the contracts removed all of them.
+- **More sound services are rejected.** The checks by hand reject services that do in another way what the brief leaves open, and the contracts do not remove those: `classes` passes 19 of 19 with the contracts alone.
+- **`takeaway` shows the risk.** Its contracts had no way to write the options of an order, so they contradicted good checks too, and most were lost. New contracts are being written with the corrected guide.
+
 ### Corrections
 
 - 2026-12-23. The first score of the giftcards gauge written by hand said 10 of 11 sound services. The scorer had a bug: it left out a check that fails the reference while other sound services were still being scored. The right figure is 0 of 11. The bug favoured `free`; no other cell changed.

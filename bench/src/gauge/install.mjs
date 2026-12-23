@@ -9,14 +9,16 @@ export function copyKit(to) {
   fs.mkdirSync(to, { recursive: true });
   for (const f of fs.readdirSync(path.join(ROOT, 'gauge-lab', 'kit')).filter((n) => n.endsWith('.mjs'))) fs.copyFileSync(path.join(ROOT, 'gauge-lab', 'kit', f), path.join(to, f));
   fs.copyFileSync(path.join(ROOT, 'src', 'psp.mjs'), path.join(to, 'psp.mjs'));
+  fs.copyFileSync(path.join(ROOT, 'suites', 'lib.mjs'), path.join(to, 'lib.mjs')); // what checks by hand are written with
 }
 
 // The same command from contracts: the rules that agents wrote from the brief, each one alone, and the kit that makes the checks
 // from what all of them say.
-export function installContract(dir, files) {
+export function installContract(dir, files, hand = []) {
   const at = path.join(dir, 'gauge-files');
   copyKit(path.join(at, 'kit'));
   const mine = files.map((file, i) => { const to = path.join(at, `contract${i ? `-${i + 1}` : ''}.mjs`); fs.copyFileSync(file, to); return `"${to}"`; });
+  mine.push(...hand.map((file, i) => { const to = path.join(at, `checks${i ? `-${i + 1}` : ''}.mjs`); fs.copyFileSync(file, to); return `"${to}"`; }));
   fs.writeFileSync(path.join(dir, 'gauge'), `#!/bin/sh\nexec node --no-warnings "${path.join(at, 'kit', 'cli.mjs')}" gauge ${mine.join(' ')} "$@"\n`, { mode: 0o755 });
 }
 

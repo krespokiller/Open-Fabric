@@ -345,6 +345,24 @@ export default {
   assert.ok(wrong.some((r) => /percent/.test(r.error)), JSON.stringify(wrong));
 });
 
+test('checks by hand that the rules contradict are left out, and the others are asked', async () => {
+  const { byHand, sift, runByHand } = await import('../gauge-lab/kit/sift.mjs');
+  const mk = `const day = (n) => new Date(Date.now() + n * 86400000).toISOString().slice(0, 10);
+const start = async (ctx, copies) => { const b = await ctx.req('POST', '/books', { key: ctx.adminKey, body: { title: 'T ' + ctx.prefix, copies } }); const m = await ctx.req('POST', '/members', { key: ctx.adminKey, body: { email: ctx.prefix.toLowerCase() + '@example.com', name: 'Ana' } }); return { b: b.json, lend: (until) => ctx.req('POST', '/loans', { key: m.json.api_key, body: { book_id: b.json.id, until }, headers: { 'Idempotency-Key': crypto.randomUUID() } }) }; };
+const eq = (a, b) => { if (a !== b) throw new Error(a + ' is not ' + b); };
+export const tests = [
+  { id: 'R', name: 'one copy is lent once', fn: async (ctx) => { const { lend } = await start(ctx, 1); const r = await Promise.all([lend(day(3)), lend(day(3))]); eq(r.filter((x) => x.status === 201).length, 1); } },
+  { id: 'W', name: 'a wrong one: ninety days are fine', fn: async (ctx) => { const { lend } = await start(ctx, 1); eq((await lend(day(90))).status, 201); } },
+];`;
+  const file = write('checks-hand.mjs', mk); const tests = await byHand([file]);
+  const { kept, dropped } = await sift([write('library-sift.mjs', EXAMPLE)], tests, [file]);
+  assert.deepEqual([kept.map((t) => t.id), dropped.map((t) => t.id)], [['hand-R'], ['hand-W']]);
+  for (const [fault, pass] of [[undefined, true], ['race', false]]) {
+    const app = await library(fault);
+    try { assert.equal((await runByHand(kept, { base: app.base, adminKey: 'adm', webhookSecret: 's' }))[0].pass, pass, fault); } finally { await app.close(); }
+  }
+});
+
 test('the tool runs in the folder of an author, with nothing else of the repository', async () => {
   const { spawnSync } = await import('node:child_process');
   const at = path.join(dir, 'author'); copyKit(path.join(at, 'kit'));

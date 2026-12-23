@@ -1,10 +1,14 @@
 // contract check FILE | contract compare FILE OTHER | contract questions FILE... | gauge FILE... [--url URL] [--only ID,ID]
 // With several files, each one is the contract of another author, and only what all of them say is asked of the service (agree.mjs).
+// `gauge` also takes files whose name starts with "checks": checks by hand, asked too unless the contracts contradict them (sift.mjs).
+import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { loadAll, plan, planOnce, advice, assumptions, checksOf, runChecks, connect, mistaken } from './check.mjs';
 import { emptyState } from './model.mjs';
 
-const { values: v, positionals: [cmd, file, ...others] } = parseArgs({ allowPositionals: true, options: { url: { type: 'string', default: 'http://127.0.0.1:8080' }, only: { type: 'string' }, seconds: { type: 'string', default: '8' }, all: { type: 'boolean' } } });
+const { values: v, positionals: [cmd, ...given] } = parseArgs({ allowPositionals: true, options: { url: { type: 'string', default: 'http://127.0.0.1:8080' }, only: { type: 'string' }, seconds: { type: 'string', default: '8' }, all: { type: 'boolean' } } });
+const isHand = (f) => cmd === 'gauge' && /^checks[^/]*$/.test(path.basename(f));
+const hand = given.filter(isHand); const [file, ...others] = given.filter((f) => !isHand(f));
 if (!['check', 'compare', 'questions', 'gauge'].includes(cmd) || !file) { console.log('contract check FILE\ncontract compare FILE OTHER\ncontract questions FILE...\ngauge FILE... [--url http://127.0.0.1:8080] [--only ID,ID]'); process.exit(2); }
 
 let loaded;
@@ -46,8 +50,15 @@ if (k.provider && process.env.PSP_URL) { const { pspClient } = await import('./p
 const link = connect(k, { base: v.url, adminKey: process.env.ADMIN_KEY, webhookSecret: process.env.WEBHOOK_SECRET, psp });
 const checks = checksOf(k, p, link).filter((c) => !v.only || v.only.split(',').includes(c.id));
 let results = await runChecks(checks);
+if (hand.length) {
+  const { byHand, runByHand, sift } = await import('./sift.mjs');
+  const { kept, dropped } = await sift([file, ...others], await byHand(hand), hand);
+  if (dropped.length) console.log(`${dropped.length} checks by hand ask for something that the rules contradict, and are left out: ${dropped.map((d) => d.id).join(', ')}\n`);
+  const mine = kept.filter((t) => !v.only || v.only.split(',').includes(t.id));
+  results.push(...await runByHand(mine, { base: v.url, adminKey: process.env.ADMIN_KEY, webhookSecret: process.env.WEBHOOK_SECRET, psp }, { tag: Math.random().toString(36).slice(2, 7) }));
+}
 // Something fails: is it the service or the kit? The contract itself, served by the kit, takes the same checks.
-const off = results.some((r) => !r.pass) ? await mistaken(k, p) : new Map();
+const off = results.some((r) => !r.pass && !r.id.startsWith('hand')) ? await mistaken(k, p) : new Map();
 if (off.size) { console.log(`${off.size} of the checks are errors of the kit, not of the service, and are left out: ${[...off.keys()].join(', ')}\n`); results = results.filter((r) => !off.has(r.id)); }
 const mute = results.filter((r) => r.skipped);
 const failed = results.filter((r) => !r.pass);
