@@ -2,12 +2,14 @@
 //   node author/run.mjs --arms free,contract --briefs booking,giftcards,dispatch --runs 1 --out ../results/E19-x [--model haiku]
 // Arm `free` writes HTTP checks by hand. Arm `contract` writes the rules, and the kit makes the checks. Same agent, same brief, same
 // sandbox as in the bench: this repository cannot be seen from inside. It costs money.
+import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { claudeCode } from '../../src/solvers/claude-code.mjs';
 import { runSandboxed } from '../../src/solvers/sandbox.mjs';
+import { copyKit } from '../../src/gauge/install.mjs';
 import { ROOT } from '../../src/util.mjs';
 import { briefText } from '../briefs.mjs';
 
@@ -16,7 +18,6 @@ const LAB = path.join(ROOT, 'gauge-lab');
 const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs' };
 // Arm `pair` starts from two contracts that arm `contract` wrote apart (runs 2n-1 and 2n of --from) and settles their differences.
 const pairOf = (brief, run) => [2 * run - 1, 2 * run].map((n) => path.join(path.resolve(v.from), `${brief}__contract__${n}`, 'contract.mjs'));
-const KIT = ['model', 'mutants', 'plan', 'service', 'check', 'cli', 'serve', 'cross'];
 
 const brief_ = (brief) => `<brief>\n${briefText(brief)}\n</brief>\n`;
 const PAIR = (brief) => `A team is about to build the service of the brief below. Before they start, two people wrote its business rules as a contract, each one alone and from the brief only: contract.mjs and other.mjs, in this folder. The checks of the finished service will come from contract.mjs. The service does not exist yet. Nobody can answer questions.
@@ -57,9 +58,10 @@ function install(dir, arm, brief, run) {
   const command = (name, line) => fs.writeFileSync(path.join(dir, name), `#!/bin/sh\ncd "$(dirname "$0")" && exec node --no-warnings ${line} "$@"\n`, { mode: 0o755 });
   if (arm !== 'free') {
     if (arm === 'pair') pairOf(brief, run).forEach((f, i) => fs.copyFileSync(f, path.join(dir, ['contract.mjs', 'other.mjs'][i])));
-    fs.copyFileSync(path.join(ROOT, 'src', 'psp.mjs'), path.join(dir, 'kit', 'psp.mjs'));
-    for (const f of KIT) fs.copyFileSync(path.join(LAB, 'kit', `${f}.mjs`), path.join(dir, 'kit', `${f}.mjs`));
+    copyKit(path.join(dir, 'kit'));
     command('contract', 'kit/cli.mjs');
+    // An author who cannot run the tool wastes the run, so the tool runs once before the author starts.
+    const t = spawnSync('./contract', [], { cwd: dir, encoding: 'utf8' }); if (!t.stdout.startsWith('contract check')) throw new Error(`the kit does not run in the folder of the author: ${t.stderr}`);
   } else {
     fs.copyFileSync(path.join(ROOT, 'suites', 'lib.mjs'), path.join(dir, 'kit', 'lib.mjs'));
     fs.copyFileSync(path.join(LAB, 'author', 'list.mjs'), path.join(dir, 'kit', 'list.mjs'));

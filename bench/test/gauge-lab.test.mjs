@@ -10,6 +10,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { differences } from '../gauge-lab/kit/cross.mjs';
 import { serve } from '../gauge-lab/kit/serve.mjs';
 import { exec, emptyState } from '../gauge-lab/kit/model.mjs';
+import { copyKit } from '../src/gauge/install.mjs';
 import { load, loadAll, plan, advice, assumptions, checksOf, runChecks, connect } from '../gauge-lab/kit/check.mjs';
 
 const KIT = fileURLToPath(new URL('../gauge-lab/kit/', import.meta.url));
@@ -252,4 +253,12 @@ export default {
   assert.deepEqual((await bad(write('part-2.mjs', club()))).map((r) => r.error.slice(-300)), []);
   const wrong = await bad(write('part-3.mjs', club({ round: 'Math.floor' })));
   assert.ok(wrong.some((r) => /percent/.test(r.error)), JSON.stringify(wrong));
+});
+
+test('the tool runs in the folder of an author, with nothing else of the repository', async () => {
+  const { spawnSync } = await import('node:child_process');
+  const at = path.join(dir, 'author'); copyKit(path.join(at, 'kit'));
+  fs.writeFileSync(path.join(at, 'contract.mjs'), EXAMPLE);
+  const r = spawnSync('node', ['--no-warnings', 'kit/cli.mjs', 'check', 'contract.mjs', '--seconds', '1'], { cwd: at, encoding: 'utf8' });
+  assert.match(r.stdout, /checks for the service/, r.stderr);
 });
