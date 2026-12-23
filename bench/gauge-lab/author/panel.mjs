@@ -10,10 +10,11 @@ import { parseArgs } from 'node:util';
 import { claudeCode } from '../../src/solvers/claude-code.mjs';
 import { runSandboxed } from '../../src/solvers/sandbox.mjs';
 import { ROOT } from '../../src/util.mjs';
+import { briefText } from '../briefs.mjs';
 
-const { values: v } = parseArgs({ options: { contract: { type: 'string' }, brief: { type: 'string' }, 'brief-file': { type: 'string' }, out: { type: 'string' }, size: { type: 'string', default: '5' }, model: { type: 'string', default: 'haiku' } } });
+const { values: v } = parseArgs({ options: { contract: { type: 'string' }, brief: { type: 'string' }, out: { type: 'string' }, size: { type: 'string', default: '5' }, model: { type: 'string', default: 'haiku' } } });
 const source = fs.readFileSync(v.contract, 'utf8');
-const brief = fs.readFileSync(v['brief-file'] || path.join(ROOT, 'task', `${v.brief}.md`), 'utf8');
+const brief = briefText(v.brief);
 const lines = source.split('\n');
 const HEAD = 'export default {';
 const at = source.indexOf(HEAD);

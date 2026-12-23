@@ -7,6 +7,8 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { differences } from '../gauge-lab/kit/cross.mjs';
+import { exec, emptyState } from '../gauge-lab/kit/model.mjs';
 import { load, plan, advice, assumptions, checksOf, runChecks, connect } from '../gauge-lab/kit/check.mjs';
 
 const KIT = fileURLToPath(new URL('../gauge-lab/kit/', import.meta.url));
@@ -88,4 +90,37 @@ test('an example of the brief that the rules do not give is a problem', async ()
 test('a call that never works is reported', async () => {
   const { k: bad } = await load(write('never.mjs', EXAMPLE.replace("const b = s.books.find((y) => y.id === a.book_id) || x.refuse('no such book');", "x.refuse('always');const b = {};")));
   assert.match(advice(bad, plan(bad, { ms: 800 })).join(), /calls\.lend never works/);
+});
+
+// Two contracts of one brief, before any service exists.
+test('a contract agrees with itself, and shows where another one reads the brief otherwise', async () => {
+  const same = await differences(k, k, { ms: 1500 });
+  assert.deepEqual(same.kinds, []);
+  const { k: other } = await load(write('other.mjs', EXAMPLE.replace('.length >= 3)', '.length >= 4)')), { copies: true });
+  const found = await differences(other, k, { ms: 1500 });
+  assert.ok(found.kinds.length > 0);
+});
+
+// Questions and their answers.
+const lend = async (answers, line = "x.unsure('a day that has passed')") => {
+  const source = EXAMPLE.replace("if (a.until > isoDay(x.now + 30 * DAY))", `if (a.until < isoDay(x.now)) ${line};\n        if (a.until > isoDay(x.now + 30 * DAY))`).replace('export default {', `export default {\n  answers: ${JSON.stringify(answers)},`);
+  const { k: q } = await load(write(`answers-${Math.random()}.mjs`, source), { copies: false });
+  const now = Date.UTC(2031, 0, 10);
+  let state = emptyState(q);
+  const go = (step) => { const a = exec(q, state, step, now); state = a.state; return a; };
+  const member = go({ tag: 1, call: 'addMember', me: 'admin', args: { email: 'a@example.com', name: 'A' } }).value.id;
+  const book = go({ tag: 2, call: 'addBook', me: 'admin', args: { title: 'T', copies: 1 } }).value.id;
+  return go({ tag: 3, call: 'lend', me: member, args: { book_id: book, until: '2031-01-09' } }).kind;
+};
+test('a question stays open until it is answered, for one call or for all', async () => {
+  assert.equal(await lend({}), 'unsure');
+  assert.equal(await lend({ 'a day that has passed': 'refuse' }), 'refused');
+  assert.equal(await lend({ 'POST /loans: a day that has passed': 'nothing' }), 'ignored');
+  assert.equal(await lend({ 'POST /books: a day that has passed': 'refuse' }), 'unsure');
+  assert.equal(await lend({ 'a day that has passed': 'normal' }), 'ok');
+});
+test('a refusal that the client does not ask for is a question again', async () => {
+  const line = "x.refuse('a day that has passed')";
+  assert.equal(await lend({}, line), 'refused');
+  assert.equal(await lend({ 'a day that has passed': 'open' }, line), 'unsure');
 });

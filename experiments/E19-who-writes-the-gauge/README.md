@@ -42,6 +42,7 @@ The references with a link were found by search on 2026-12-23; their papers were
 | --- | --- | --- |
 | `free` | The HTTP checks, by hand | The brief, the [guide of the checks](../../bench/gauge-lab/author/free-guide.md) with a helper library, and a command that loads the file |
 | `contract` | The rules | The brief, the guide of the contract, and a command that tries the contract without a service |
+| `pair`, `panel` | Added in try 3 and after it: see the results | |
 
 Same agent, same brief, same sandbox as the bench. No service exists yet, so neither arm can run its checks. Both guides say what a sound gauge must not ask for, with the same words.
 
@@ -77,7 +78,9 @@ The figures come from different versions of the kit of the same night. They are 
 
 ## 4. Results so far
 
-Set A. One author per cell, so nothing here is more than a first look.
+Set A. One or two authors per cell, so nothing here is more than a first look.
+
+### Tries 1 and 2
 
 | Try | Brief | Arm | Lines | Dollars | Wrong checks | Sound passed | Caught |
 | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -94,6 +97,55 @@ Set A. One author per cell, so nothing here is more than a first look.
 - **Three of the four gauges written by hand had a check that fails the reference.** In try 1 the check of dispatch said that a take and a cancellation at the same moment cannot both work. They can: first one, then the other. The kit cannot make that mistake, because it accepts any order that the rules explain.
 - The four sound services that the first contract refused were built on points that the brief leaves open, and the agent had taken them for granted. The command that reads the contract now lists such points as questions.
 - **The second contract of dispatch failed the reference in 74 checks, and the kit was to blame.** The author had to mark by hand which reads mix the data of everybody, and forgot one. The kit now finds it alone: it tells the same story next to another one and looks at which answers change. The kit also planned times at one moment and sent them later, so "now" had become the past. The same file, with no change, went from 0 to 17 of 19 sound services.
+
+### Try 3: the new guide, two authors per cell, and pairs
+
+The guide now says which points a brief often leaves open and which go without saying. Arm `pair`: a third agent gets two contracts of the same brief, runs `contract compare`, which sends the checks of each one to the other as if it were the service, and settles the differences from the brief.
+
+| Brief | Arm | Lines | Dollars | Wrong checks | Sound passed | Caught |
+| --- | --- | --- | --- | --- | --- | --- |
+| booking | free 1 | 904 | 0.059 | 0 | 14/17 | 50/74 |
+| booking | free 2 | 774 | 0.050 | 1 | 0/17 | 46/74 |
+| booking | contract 1 | 223 | 0.042 | 0 | 17/17 | 63/74 |
+| booking | contract 2 | 222 | 0.032 | 0 | 17/17 | 62/74 |
+| giftcards | free 1 | 752 | 0.039 | 0 | 8/11 | 58/80 |
+| giftcards | free 2 | 869 | 0.050 | 1 | 0/11 | 57/80 |
+| giftcards | contract 1 | 178 | 0.015 | 8 | 0/11 | 75/80 |
+| giftcards | contract 2 | 177 | 0.022 | 0 | 10/11 | 74/80 |
+| giftcards | pair 1 | 182 | 0.015, plus 0.037 of the two contracts | 0 | 11/11 | 74/80 |
+| dispatch | free 1 | 671 | 0.041 | 0 | 16/19 | 57/82 |
+| dispatch | free 2 | 732 | 0.035 | 1 | 0/19 | 51/82 |
+| dispatch | contract 1 | 210 | 0.022 | 0 | 17/19 | 75/82 |
+| dispatch | contract 2 | 215 | 0.032 | 33 | 0/19 | 67/82 |
+| dispatch | pair 1 | 222 | 0.026, plus 0.054 of the two contracts | 19 | 0/19 | 71/82 |
+
+The pair of booking was made (228 lines, 0.031 dollars) and is not scored yet.
+
+- **A contract caught more than every gauge written by hand of the same brief**, in the six cases, with about a quarter of the lines.
+- **A contract still can reject every sound service**: two of six did. In giftcards 1 the kit was to blame: the author listed 50,001 as a number to try next to the limit of 50,000, and the kit sent it as a good amount. In dispatch 2 the author was: the brief says that `GET /deliveries/{id}` is for "courier, admin", and the contract refused the couriers who do not hold the delivery.
+- **The pair did not correct that mistake. It made it worse than one of its two sources**: contract 1 had marked the case as open, and the third agent took the side of contract 2. Two agents of the same model share their prejudices, so their agreement proves little.
+- **Most defects that a contract misses sit where the contract says "the brief does not say"**, because the kit then checked nothing.
+
+### What changed in the kit after try 3
+
+| Change | Why |
+| --- | --- |
+| A question can have an answer inside the contract: `answers: { 'POST /things: the words': 'refuse' }`. The client can give it, or a **panel**: five agents that read the brief and the cases, each one alone. A doubt is settled when the five agree. A refusal stays when four of five want it | What the brief leaves out is decided by somebody, and written down, not lost. The four of five was chosen after seeing votes on the three briefs |
+| An open case is sent anyway: any answer is fine, but the service must not break, and a call that it refuses changes nothing | Open is not the same as unchecked |
+| The kit tries strange values (a time that has passed, the email of somebody else, an empty text) when the contract says what happens then | A rule that is never reached is not checked |
+| What ends while the payment provider is down must not be charged when it comes back. Another order that stays alive shows when the service has asked again | A defect of set A that no gauge of try 3 saw |
+| Numbers outside the limits of a field are no longer sent as good ones. The check of forged events no longer ends early. A repeated call that "changes nothing" can answer anything in a race too | Three faults of the kit |
+
+### The held-out exam, written before it runs
+
+Everything above was tuned with set A in view. Two new exams measure it: [`stock`](../../bench/gauge-lab/heldout/stock/brief.md), warehouses, and [`rental`](../../bench/gauge-lab/heldout/rental/brief.md), tools for rent with payments. For each one an agent that knew nothing of the kit wrote the brief, a service with one flag per defect (80 and 79), 18 sound variants, and tests that prove the exam. The assistant asked for counts only and has not opened the services or their tests; the scorer never prints names for them. Those authors read one service of set A for the format.
+
+- **Arms:** `free`, `contract` and `panel` (the same contract, with the answers of the panel). Three authors per brief and arm, Haiku. No file is repaired or left out: a file that does not load counts as 0 sound and 0 caught.
+- **The kit is frozen** at the commit that adds this section. A later version of the kit is reported apart, and no longer as unseen.
+- **The assistant expects:** a contract catches more than `free` in both briefs; the panel passes at least as many sound services as the contract alone; and some contract still rejects every sound service because it misreads a sentence.
+- **It would count against the idea** if `free` caught as many defects, or if most of the contracts with a panel rejected the reference.
+
+This is still exploratory: 6 authors per arm give no verdict.
 
 ### Corrections
 

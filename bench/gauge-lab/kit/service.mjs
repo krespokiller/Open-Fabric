@@ -269,7 +269,7 @@ async function raceOnce(k, link, plan, seed, alone = false) {
     const won = rc.batch.map((step, i) => ({ step, answer: rs[i] })).filter((w) => good(w.answer));
     if (!won.length) t.fail('at least one of them had to work: each one is fine alone');
     if (!rc.conflict && won.length < rc.batch.length) t.fail(`all of them fit, but ${rc.batch.length - won.length} did not work: ${short(rs.find((r) => !good(r)).text)}`);
-    const fits = (w, a, names) => { const n = newNames(names || t.names); if (w.step.call === '$event') return n; if (a.again) return staysAs(k, w.step, a.again.value, w.answer.json, n) ? n : null; if (a.kind !== 'ok') return null; return compare(a.value, own(k, w.step, a.value, w.answer.json, null, n), n) ? null : n; };
+    const fits = (w, a, names) => { const n = newNames(names || t.names); if (w.step.call === '$event' || a.kind === 'ignored') return n; if (a.again) return staysAs(k, w.step, a.again.value, w.answer.json, n) ? n : null; if (a.kind !== 'ok') return null; return compare(a.value, own(k, w.step, a.value, w.answer.json, null, n), n) ? null : n; };
     let ways = orders(k, start, won, now, fits);
     if (ways.some((w) => w.open)) return;
     if (!ways.length) t.fail(`${won.length} of them worked, and no order of those calls, one after another, gives these answers: ${won.map((w) => short(w.answer.text, 160)).join('  ||  ')}. The service checks the rule and writes in two steps, so calls at the same time pass the check together`);
@@ -441,6 +441,12 @@ export async function forgedEvents(k, link, ...plan) {
     if (!refused(r)) t.fail(`expected a 4xx, got ${r.status} ${short(r.text)}`);
     await t.look(probes, { why: `an event with ${what} must change nothing: `, patience: 0 });
   }
+  for (const raw of ['{"id":', 'null', '[]']) {
+    const [m, p] = link.request(step, t.names);
+    const ts = String(Math.floor(Date.now() / 1000));
+    const r = await link.send(m, p, { raw, headers: { 'X-Timestamp': ts, 'X-Signature': `sha256=${createHmac('sha256', link.webhookSecret).update(`${ts}.${raw}`).digest('hex')}` } });
+    if (r.status === 0 || r.status >= 500) { t.log.push(`a signed event with the body ${raw} -> ${r.status}`); t.fail('must not break the service'); }
+  }
   for (const [what, change] of [['an order that does not exist', { order_id: 'nobody' }], ['an order that does not exist', { order_id: 999999999 }], ['an unknown type', { type: 'charge.dancing' }], ['a wrong amount', { amount_minor: step.args.amount_minor + 1 }], ['no amount', { amount_minor: undefined }], ['an amount in text', { amount_minor: 'abc' }]]) {
     const r = await link.send(...link.request(step, t.names, { change }));
     t.log.push(`a signed event with ${what} -> ${r.status}`);
@@ -448,14 +454,8 @@ export async function forgedEvents(k, link, ...plan) {
     await sleep(100);
     // With a wrong amount a service may also take the payment as failed. What it can never do is take it as good.
     const failed = change.amount_minor !== undefined || 'amount_minor' in change ? exec(k, t.state, { ...step, args: { ...step.args, type: 'charge.failed' } }, t.now) : null;
-    if (failed?.kind === 'ok') { let closed = true; for (const p of probes) if (await t.peek(p, failed.state, t.names)) { closed = false; break; } if (closed) return; }
+    if (failed?.kind === 'ok' && probes.some((p) => JSON.stringify(exec(k, failed.state, p, t.now).value) !== JSON.stringify(exec(k, t.state, p, t.now).value))) { let closed = true; for (const p of probes) if (await t.peek(p, failed.state, t.names)) { closed = false; break; } if (closed) return; }
     await t.look(probes, { why: `a signed event with ${what} must change nothing: `, patience: 0 });
-  }
-  for (const raw of ['{"id":', 'null', '[]']) {
-    const [m, p] = link.request(step, t.names);
-    const ts = String(Math.floor(Date.now() / 1000));
-    const r = await link.send(m, p, { raw, headers: { 'X-Timestamp': ts, 'X-Signature': `sha256=${createHmac('sha256', link.webhookSecret).update(`${ts}.${raw}`).digest('hex')}` } });
-    if (r.status === 0 || r.status >= 500) { t.log.push(`a signed event with the body ${raw} -> ${r.status}`); t.fail('must not break the service'); }
   }
 }
 
@@ -503,6 +503,51 @@ export async function outage(k, link, prefix_, step_, mode, { patience = link.hu
   t.state = a.state;
   await t.charges();
   await t.look(probes, { why: 'after the provider came back: ' });
+}
+
+// A case that the brief leaves open. Any answer is fine, but the service must not break, and a call that it refuses changes nothing.
+export async function openCase(k, link, x) {
+  const [prefix, step] = renew(k, [x.prefix, x.step]);
+  const t = new Session(k, link);
+  const read = k.calls[step.call]?.read;
+  const start = prefix.length ? play(k, prefix, t.now).at(-1).state : t.state;
+  if (exec(k, start, step, t.now).kind !== 'unsure') return;
+  const probes = read ? [] : probesOf(k, start, t.now, rng(9), 12);
+  await t.run(prefix, { quick: true, probes });
+  await t.ready(step);
+  const r = await link.send(...link.request(step, t.names));
+  t.log.push(`${link.say(step, t.names)} -> ${r.status}`);
+  if (r.status === 0 || r.status >= 500) t.fail(`the brief does not say how this ends (${x.why}), but the service must not break: ${r.status} ${short(r.text)}`);
+  if (step.call !== '$event' && refused(r)) await t.look(probes, { why: 'the call was refused, so nothing changes: ' });
+}
+
+// A thing that ends while the provider is down must not be charged when the provider comes back: the customer would pay for nothing.
+// A second one that stays alive shows when the service has asked again for its charges.
+export async function endedInOutage(k, link, x, { patience = link.hurry ? 3000 : 45000 } = {}) {
+  const make = () => { const [prefix, first, end] = renew(k, [x.prefix, x.first, x.end]); return Object.assign(new Session(k, link), { prefix, first, end }); };
+  const [t, other] = [make(), make()];
+  for (const s of [t, other]) { await s.run(s.prefix, { quick: true }); await s.charges(); await s.ready(s.first); }
+  const ids = [];
+  await link.psp.mode('503');
+  try {
+    t.log.push('the payment provider answers 503');
+    for (const s of [t, other]) {
+      const r = await link.send(...link.request(s.first, s.names));
+      s.log.push(`${link.say(s.first, s.names)} -> ${r.status}`);
+      if (!good(r) || r.json?.status === 'failed') return; // refused or closed: there is nothing to end
+      const a = exec(k, s.state, s.first, s.now);
+      if (compare({ id: a.value.id }, r.json, s.names)) return; // the stories tell this better
+      s.names.set(a.value.id, r.json.id); ids.push(r.json.id);
+    }
+    const r = await link.send(...link.request(t.end, t.names));
+    t.log.push(`${link.say(t.end, t.names)} -> ${r.status}`);
+    if (!good(r)) return;
+    await sleep(1000); // what was on its way has arrived, and has failed
+  } finally { await link.psp.mode('up'); }
+  t.log.push(`the payment provider works again, and the service asks for the charge of ${ids[1]}, which is alive`);
+  for (const until = Date.now() + patience; !(await link.psp.chargesFor(ids[1])).length;) { if (Date.now() > until) return; await sleep(250); }
+  await sleep(1500);
+  if ((await link.psp.chargesFor(ids[0])).length) t.fail(`the service asked the provider for the charge of ${ids[0]} after it had ended: the customer pays for nothing`);
 }
 
 // Many people at once, each with their own things: everybody is attended.

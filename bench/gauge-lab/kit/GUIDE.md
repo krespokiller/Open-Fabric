@@ -8,7 +8,9 @@ So the only thing that matters is that **every rule of the brief is in the contr
 
 A sound service can be built in more than one way, and a check that asks for one of them is wrong. For every rule you write, find the sentence of the brief that says it. Points where briefs are often silent: what one person may see of the things of another, which fields keep their value when something is cancelled or fails, whether a time may be in the future or in the past, what happens with a payment that arrives late or with a wrong amount, the order of things that are equal, and empty texts or zero amounts.
 
-Other points go without saying, and a service that gets them wrong is defective even if the brief is silent: only the person who owns a thing, or the back office, may change it; nobody else may see the money or the personal data of a person; a thing that has ended does not start again; the same payment does not count twice; and no limit of the brief can be passed by asking twice at the same moment. Check those. A silence of the brief is only a question when two careful builders could answer it in different ways.
+Other points go without saying, and a service that gets them wrong is defective even if the brief is silent: only the person who owns a thing, or the back office, may change it; nobody else may see the money or the personal data of a person; a thing that has ended does not start again; the same payment does not count twice; no limit of the brief can be passed by asking twice at the same moment; a payment that succeeded is not undone by a later event about the same charge; and asking again for what has already happened, such as cancelling twice, changes nothing: `x.ignore('...')`, not `x.refuse`. A silence of the brief is only a question when two careful builders could answer it in different ways.
+
+Read who may make a call as it is written. If the brief names a role, everybody with that role may, for every thing: do not add a refusal. If it names one person, such as "the customer who made it", only that person may.
 
 In a contract, the open cases are `x.unsure('question')`, or `any` in the field.
 

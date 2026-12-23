@@ -8,12 +8,15 @@ import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { load as planted } from './planted/index.mjs';
 import { load, plan, advice, checksOf, runChecks, connect } from './kit/check.mjs';
+import { HELD_OUT, hasProvider } from './briefs.mjs';
 import { startPsp } from '../src/psp.mjs';
 import { makeCtx, runSuite } from '../suites/lib.mjs';
 
 const { values: v } = parseArgs({ options: { brief: { type: 'string' }, set: { type: 'string', default: 'a' }, contract: { type: 'string' }, checks: { type: 'string' }, only: { type: 'string' }, sound: { type: 'boolean' }, json: { type: 'string' }, jobs: { type: 'string', default: '4' }, blind: { type: 'boolean' }, ms: { type: 'string', default: '8000' }, skip: { type: 'string', default: '' }, shard: { type: 'string', default: '0/1' }, times: { type: 'boolean' } } });
-const bed = await planted(v.brief, v.set);
-const need = v.brief !== 'dispatch';
+// A held-out exam has one set, and its names are never printed.
+if (HELD_OUT.includes(v.brief)) v.blind = true;
+const bed = HELD_OUT.includes(v.brief) ? await import(`./heldout/${v.brief}/bed.mjs`) : await planted(v.brief, v.set);
+const need = hasProvider(v.brief);
 let make;
 if (v.contract) {
   const { k, problems } = await load(v.contract);

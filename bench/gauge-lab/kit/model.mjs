@@ -75,10 +75,15 @@ export function exec(k, state, step, now) {
   let s;
   const stop = (kind) => (why = '') => { throw new Answer(kind, String(why)); };
   const charged = [];
+  let went = null; // a question answered with 'normal': the lines after it apply
   let made = 0; // names are made from the step, so taking a step out of a story does not rename the things of the others
+  const told = (why) => k.raw.answers?.[`${k.calls[step.call]?.call || 'POST /webhooks/payments'}: ${why}`] ?? k.raw.answers?.[why];
   const x = {
     now, me: { role: 'admin', id: null },
-    fresh: (kind) => `«${kind}:${step.tag}${made++ ? `.${made}` : ''}»`, refuse: stop('refused'), ignore: stop('ignored'), unsure: stop('unsure'),
+    fresh: (kind) => `«${kind}:${step.tag}${made++ ? `.${made}` : ''}»`, refuse: (why = '') => stop({ open: 'unsure', nothing: 'ignored' }[told(why)] || 'refused')(why), ignore: stop('ignored'),
+    // A question that the client has answered is no longer open, and a rule that the client does not ask for is a question again:
+    // answers: { 'the words of the rule': 'refuse' | 'nothing' | 'normal' | 'open' }, for one call: 'POST /things: the words'.
+    unsure: (why = '') => { const t = told(why); if (t === 'normal') { went = why; return; } stop({ refuse: 'refused', nothing: 'ignored' }[t] || 'unsure')(why); },
     charge: (order, amount) => { charged.push(order); s.$charges.push({ order, amount, events: 0 }); },
   };
   try {
@@ -93,6 +98,7 @@ export function exec(k, state, step, now) {
     return { kind: 'ok', value: value === undefined ? null : reading ? value : copy(value), state: s, charged };
   } catch (e) {
     if (e instanceof Answer) return { kind: e.kind, why: e.message, state, again: e.kind === 'refused' && signature(k, step) in state.$done ? { value: state.$done[signature(k, step)] } : null };
+    if (went !== null) return { kind: 'unsure', why: went, state }; // the contract has no rule for the case after all
     return { kind: 'broken', why: `${e.name}: ${e.message}`, state };
   }
 }
@@ -122,6 +128,8 @@ export function goodValue(k, f, state, now, r) {
   switch (f.type) {
     case 'int': {
       if (f.skip) { for (let i = 0; i < 9; i++) { const v = goodValue(k, { ...f, skip: null }, state, now, r); if (!f.skip.includes(v)) return v; } return undefined; }
+      // An author also lists the numbers on the wrong side of a limit. Those are for the check of bad data, not for a good call.
+      tries = tries.filter((n) => n >= f.min && (f.max === null || n <= f.max));
       if (tries.length && r() < 0.6) return r.pick(tries);
       const max = f.max ?? Number.MAX_SAFE_INTEGER;
       // Each story has a favourite number, so several values of the same story meet at the same limit.
@@ -170,6 +178,21 @@ export function makeStep(k, state, call, now, r, lead = null) {
     if (args[name] === undefined) return null;
   }
   return { tag: newTag(), call: call.name, me: who.includes(lead) && r() < 0.75 ? lead : r.pick(who), args };
+}
+// The same call with a value that a careful builder thinks of: a time that has passed, the email of somebody else, an empty text.
+// It is only sent when the contract says what happens then, or marks it as a question: null if the rules just let it through.
+export function strange(k, state, step, now, r) {
+  const fields = Object.entries(k.calls[step.call]?.fields || {}).filter(([, f]) => ['time', 'day', 'email', 'text'].includes(f.type));
+  if (!fields.length) return null;
+  const [name, f] = r.pick(fields);
+  // The same hour of the day, on a day that has passed: so it is refused for that, and not for the hour.
+  const good = Date.parse(step.args[name]);
+  const past = f.type === 'time' || f.type === 'day' ? good - Math.ceil(Math.max(0, good - now) / 86400_000 + r.pick([0, 1, 40])) * 86400_000 : null;
+  const emails = f.type === 'email' ? JSON.stringify(state).match(/u-[\w-]+@example\.com/g) || [] : [];
+  const value = past !== null && Number.isNaN(past) ? null : f.type === 'time' ? isoTime(past) : f.type === 'day' ? isoDay(past - 86400_000) : f.type === 'text' ? '' : emails.length ? r.pick(emails) : null;
+  if (value === null) return null;
+  const other = { ...step, tag: newTag(), args: { ...step.args, [name]: value } };
+  return ['refused', 'unsure'].includes(exec(k, state, other, now).kind) ? other : null;
 }
 // What the payment provider can tell us now: about a charge that was asked for, with the right amount or not.
 export function makeEvent(k, state, r) {

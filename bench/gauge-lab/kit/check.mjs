@@ -4,8 +4,8 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { any, prepare, exec, rng, planTime } from './model.mjs';
 import { loadMutants } from './mutants.mjs';
-import { planStories, planRaces, planPairs, play, renamed } from './plan.mjs';
-import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, outage, crowd, Wrong, SKIP } from './service.mjs';
+import { planStories, planRaces, planPairs, planClosed, play, renamed } from './plan.mjs';
+import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, outage, endedInOutage, openCase, crowd, Wrong, SKIP } from './service.mjs';
 
 export async function load(file, { copies = true } = {}) {
   const full = path.resolve(file);
@@ -36,7 +36,7 @@ export function plan(k, { now = planTime(), seed = 1, ms = 8000 } = {}) {
     const here = w.prefix.length ? play(k, w.prefix, now).at(-1).state.$actors.map((a) => a.role) : [];
     w.people = k.writes.filter((c) => c.login && !here.includes(c.login) && ways.has(c.name)).flatMap((c) => { const o = ways.get(c.name); return renamed(k, [...o.prefix, { step: o.step, probes: [] }], rng(seed + 5)).steps; });
   }
-  return { ...p, races, ways, ...planPairs(k, ways, p.stories, now, seed + 2) };
+  return { ...p, races, ways, closed: planClosed(k, ways, now, seed + 3), ...planPairs(k, ways, p.stories, now, seed + 2) };
 }
 
 // Which reads hold the data of everybody? Those whose answer changes when other people live another story next to this one. The
@@ -117,6 +117,8 @@ export function checksOf(k, p, link) {
     if (w.charged && link?.psp) for (const mode of ['503', 'drop', 'lost']) add(`outage-${mode}-${name}`, `The payment provider fails (${mode}): ${k.calls[name].call}`, () => outage(k, link, w.prefix, w.step, mode));
     if (!k.calls[name].read) add(`crowd-${name}`, `30 people at once: ${k.calls[name].call}`, () => crowd(k, link, w.prefix, w.step));
   }
+  for (const [i, x] of p.open.entries()) add(`open-${i + 1}`, `The brief does not say, but nothing may break: ${x.why}`, () => openCase(k, link, x));
+  if (link?.psp) for (const x of p.closed) add(`outage-ended-${x.name}`, `What ends while the provider is down is not charged later: ${k.calls[x.end.call].call}`, () => endedInOutage(k, link, x));
   for (const [i, x] of p.pairs.entries()) add(`samekey-${x.name}-${i + 1}`, `One key used for ${x.by}: ${k.calls[x.name].call}`, () => sharedKey(k, link, x.prefix, x.first, x.second));
   for (const x of p.long) add(`long-${x.name}`, `A long list is complete: ${x.probes.map((q) => k.calls[q.call].call).join(', ')}`, () => longList(k, link, x.prefix, x.steps, x.probes));
   const ev = p.ways.get('$event');

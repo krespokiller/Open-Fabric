@@ -9,6 +9,7 @@ import { parseArgs } from 'node:util';
 import { claudeCode } from '../../src/solvers/claude-code.mjs';
 import { runSandboxed } from '../../src/solvers/sandbox.mjs';
 import { ROOT } from '../../src/util.mjs';
+import { briefText } from '../briefs.mjs';
 
 const { values: v } = parseArgs({ options: { arms: { type: 'string', default: 'free,contract' }, briefs: { type: 'string', default: 'booking,giftcards,dispatch' }, runs: { type: 'string', default: '1' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, cost: { type: 'string', default: '1' }, from: { type: 'string' } } });
 const LAB = path.join(ROOT, 'gauge-lab');
@@ -17,7 +18,7 @@ const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs
 const pairOf = (brief, run) => [2 * run - 1, 2 * run].map((n) => path.join(path.resolve(v.from), `${brief}__contract__${n}`, 'contract.mjs'));
 const KIT = ['model', 'mutants', 'plan', 'service', 'check', 'cli', 'serve', 'cross'];
 
-const brief_ = (brief) => `<brief>\n${fs.readFileSync(path.join(ROOT, 'task', `${brief}.md`), 'utf8')}\n</brief>\n`;
+const brief_ = (brief) => `<brief>\n${briefText(brief)}\n</brief>\n`;
 const PAIR = (brief) => `A team is about to build the service of the brief below. Before they start, two people wrote its business rules as a contract, each one alone and from the brief only: contract.mjs and other.mjs, in this folder. The checks of the finished service will come from contract.mjs. The service does not exist yet. Nobody can answer questions.
 
 Run \`./contract compare contract.mjs other.mjs\`. It runs each contract as a service and shows where they answer differently. Each difference is a sentence that one of the two read wrong, or something that the brief does not say. Neither author is more reliable than the other. For each difference find the sentence of the brief that decides it, and then:
@@ -46,7 +47,7 @@ ${guide}
 </guide>
 
 <brief>
-${fs.readFileSync(path.join(ROOT, 'task', `${brief}.md`), 'utf8')}
+${briefText(brief)}
 </brief>
 `;
 }

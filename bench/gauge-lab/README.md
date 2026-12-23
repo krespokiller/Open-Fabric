@@ -7,7 +7,8 @@ An experiment ([E19](../../experiments/E19-who-writes-the-gauge/README.md)), not
 | `kit/GUIDE.md` | How to write a contract. It is what an agent reads |
 | `kit/` | The kit. `node kit/cli.mjs check FILE` tries a contract alone, `compare FILE OTHER` shows where two contracts of one brief differ, `gauge FILE` checks a running service |
 | `contracts/` | Three contracts written by the assistant that wrote the kit: the ceiling. Never shown to an agent under test |
-| `author/` | The runner of E19: a coding agent writes checks by hand (`free`), a contract (`contract`), or settles two contracts (`pair`). It costs money |
+| `author/` | The runner of E19: a coding agent writes checks by hand (`free`), a contract (`contract`), or settles two contracts (`pair`). `panel.mjs` gives the questions of a contract to five agents and writes the answers in it. It costs money |
+| `heldout/` | Two exams that nobody who works on the kit has seen: open only `brief.md` |
 | `planted/` | Services with planted defects, to score a gauge. **Set B is secret** for whoever writes a gauge or the kit |
 | `score.mjs`, `sweep.sh` | The score of a gauge on a planted set. `BLIND=1` and `--blind` show counts only |
 | `replay.mjs` | Runs gauges over services that agents built in a campaign |

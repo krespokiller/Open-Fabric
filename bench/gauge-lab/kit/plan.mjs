@@ -1,7 +1,7 @@
 // Decides what to send to the service, using only the contract. No service and no language model takes part.
 //  - stories: short series of calls that tell the rules from slightly wrong copies of them (mutants.mjs).
 //  - races: calls that are fine one by one, but not all together. They are sent at the same time.
-import { exec, emptyState, goodValue, makeStep, makeEvent, newTag, probesOf, rng, isSymbol } from './model.mjs';
+import { exec, emptyState, goodValue, makeStep, makeEvent, strange, newTag, probesOf, rng, isSymbol } from './model.mjs';
 
 // Each story likes some calls more than others (swarm testing), so a few stories go deep where an even mix never arrives.
 const taste = (k, r) => { const w = new Map(k.writes.map((c) => [c, (r() < 0.45 ? 0.15 : 1) * (c.login ? 0.35 : 1)])); return () => { let u = r() * [...w.values()].reduce((a, b) => a + b, 0); for (const [c, v] of w) if ((u -= v) <= 0) return c; return k.writes[0]; }; };
@@ -9,10 +9,11 @@ const pickStep = (k, state, now, r, choose = () => r.pick(k.writes), asked = nul
   let refused = null;
   const lead = state.$actors.at(0)?.id;
   for (let i = 0; i < 8; i++) {
-    const step = k.provider && state.$charges.length && r() < 0.35 ? makeEvent(k, state, r) : makeStep(k, state, choose(), now, r, lead);
+    let step = k.provider && state.$charges.length && r() < 0.35 ? makeEvent(k, state, r) : makeStep(k, state, choose(), now, r, lead);
     if (!step) continue;
+    if (r() < 0.12) step = strange(k, state, step, now, r) || step;
     const a = exec(k, state, step, now);
-    if (a.kind === 'unsure') { asked?.add(a.why); continue; }
+    if (a.kind === 'unsure') { asked?.(a.why, step); continue; }
     if (a.kind === 'ok' || r() < 0.25) return [step, a];
     refused ??= [step, a];
   }
@@ -91,6 +92,8 @@ export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 1
   const features = new Map();
   const broken = new Map();
   const questions = new Set();
+  const open = new Map(); // each question, with the shortest series that leads to it
+  const ask = (steps) => (why, step) => { questions.add(why); const id = `${step.call} ${why}`; if (!open.has(id) || steps.length < open.get(id).prefix.length) open.set(id, { why, prefix: [...steps], step }); };
   const alive = new Set(copies);
   const marks = new Set();
   const shadesSeen = new Set();
@@ -116,7 +119,7 @@ export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 1
     r.narrow = r();
     r.favourite = k.numbers.length ? r.pick(k.numbers) : null;
     for (let n = 2 + r.int(8); n > 0 && steps.length < maxSteps; n--) {
-      const got = pickStep(k, state, now, r, choose, questions);
+      const got = pickStep(k, state, now, r, choose, ask(steps));
       if (!got) break;
       const [step, a] = got;
       if (a.kind === 'broken') { broken.set(`${step.call}: ${a.why}`, step); break; }
@@ -125,7 +128,7 @@ export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 1
       for (const p of probes) {
         const b = exec(k, state, p, now);
         if (b.kind === 'broken') broken.set(`${p.call}: ${b.why}`, p);
-        if (b.kind === 'unsure') questions.add(b.why);
+        if (b.kind === 'unsure') ask([...steps, { step, probes: [] }])(b.why, p);
         if (!features.has(feature(p, b))) { features.set(feature(p, b), 1); news = true; }
         // A state where a total gets to a number of the rules is a good place to go on from.
         if (b.kind === 'ok') for (const [f, v] of Object.entries(b.value || {})) if (Number.isInteger(v)) for (const n of k.numbers) if (v >= n) { const mark = `${p.call}.${f} ${v === n ? '=' : '>'} ${n}`; if (!marks.has(mark)) { marks.add(mark); near = steps.length + 1; } }
@@ -179,7 +182,7 @@ export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 1
     }
     return out;
   };
-  return { stories: [...merge(k, stories, now), ...varied(walks, 8).map((steps) => ({ steps, tells: 0, walk: true })), ...(k.writes.some((c) => Object.values(c.bodyFields).some((f) => f.type === 'int' && f.max === null)) ? big.map((steps) => ({ steps, n: new Set(steps.map((x) => x.step.call)).size })).sort((a, b) => b.n - a.n || b.steps.length - a.steps.length).slice(0, 5).map(({ steps }) => steps).map((steps) => ({ steps, tells: 0, big: true })) : [])], features: [...features.keys()].sort(), survivors: [...alive], broken: [...broken.keys()], questions: [...questions], tried };
+  return { open: [...open.values()].filter((x) => !x.prefix.length || legal(x.prefix, play(k, x.prefix, now))), stories: [...merge(k, stories, now), ...varied(walks, 8).map((steps) => ({ steps, tells: 0, walk: true })), ...(k.writes.some((c) => Object.values(c.bodyFields).some((f) => f.type === 'int' && f.max === null)) ? big.map((steps) => ({ steps, n: new Set(steps.map((x) => x.step.call)).size })).sort((a, b) => b.n - a.n || b.steps.length - a.steps.length).slice(0, 5).map(({ steps }) => steps).map((steps) => ({ steps, tells: 0, big: true })) : [])], features: [...features.keys()].sort(), survivors: [...alive], broken: [...broken.keys()], questions: [...questions], tried };
 }
 
 // Takes away the steps that are not needed to tell the wrong copies: a short story says better what is wrong.
@@ -210,6 +213,37 @@ function merge(k, stories, now) {
     if (!best) break;
     for (const c of best.power) left.delete(c);
     out.push({ steps: best.steps, tells: n });
+  }
+  return out;
+}
+
+// A call that ends a thing before it was paid, such as a cancellation: after it, a payment that arrives changes nothing.
+// Returns [name, the call that asks for the charge, the call that ends it].
+export function planClosed(k, ways, now, seed = 4) {
+  if (!k.provider) return [];
+  const r = rng(seed);
+  const out = [];
+  const paid = (state, order) => { const c = state.$charges.find((x) => x.order === order); return exec(k, state, { tag: newTag(), call: '$event', me: 'provider', args: { type: 'charge.succeeded', order_id: order, amount_minor: c.amount } }, now); };
+  // The status of the thing says it best. A contract that keeps no status is compared whole.
+  const find = (v, id) => { if (!v || typeof v !== 'object') return null; if (v.id === id && typeof v.status === 'string') return v.status; for (const x of Object.values(v)) { const y = find(x, id); if (y) return y; } return null; };
+  const plain = (state, id) => find({ ...state, $charges: 0, $done: 0 }, id) ?? JSON.stringify({ ...state, $charges: 0, $done: 0 });
+  for (const [name, w] of ways) {
+    if (name === '$event' || !w.charged) continue;
+    const a = exec(k, w.prefix.length ? play(k, w.prefix, now).at(-1).state : emptyState(k), w.step, now);
+    const order = a.charged?.[0];
+    if (a.kind !== 'ok' || !order) continue;
+    const alive = paid(a.state, order);
+    if (alive.kind !== 'ok' || plain(alive.state, order) === plain(a.state, order)) continue;
+    for (const call of k.writes) {
+      for (let i = 0; i < 30; i++) {
+        const step = makeStep(k, a.state, call, now, r);
+        if (!step || !things(step).includes(order)) continue;
+        const b = exec(k, a.state, step, now);
+        if (b.kind !== 'ok' || b.charged.length) continue;
+        const late = paid(b.state, order);
+        if (['refused', 'ignored', 'unsure'].includes(late.kind) || (late.kind === 'ok' && plain(late.state, order) === plain(b.state, order))) { out.push({ name: `${name}-${call.name}`, prefix: w.prefix, first: w.step, end: step, order }); break; }
+      }
+    }
   }
   return out;
 }
