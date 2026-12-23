@@ -1,10 +1,10 @@
 # E22: Is the gauge worth more than one page of advice?
 
-In [E21](../E21-building-an-unseen-business/README.md) the builds with a gauge made from the rules were correct far more often than the builds without it. But the services without a gauge fail the same one or two tests every time, and in `stock` nearly all that the gauge finds in them is bad data that ends in an error 500, which has nothing to do with the rules of the business. One page of advice might be enough for that, and it costs nothing. This pilot compares the two. **It has not run yet.**
+In [E21](../E21-building-an-unseen-business/README.md) the builds with a gauge made from the rules were correct far more often than the builds without it. But the services without a gauge fail the same one or two tests every time, and in `stock` nearly all that the gauge finds in them is bad data that ends in an error 500, which has nothing to do with the rules of the business. One page of advice might be enough for that, and it costs nothing. This pilot compares the two. **It is running.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed` |
+| Status | `running` since 2026-12-23 |
 | Kind | exploratory. A confirmatory stage needs new businesses |
 | Dates | Designed 2026-12-23, before any build of `timesheets` or `takeaway` |
 | Theses | T32 (proposed), defined in [`docs/theses.md`](../../docs/theses.md) |
@@ -34,6 +34,8 @@ None. The stage is exploratory.
 
 **What the assistant expects, written before the runs.** `workshop` 0 to 2 of 8, `workshop-list` 2 to 5, `workshop-mixed` 3 to 6.
 
+**Also before the runs:** a control of [E21](../E21-building-an-unseen-business/README.md) showed that a zero byte in a text explains most of its difference. The page names that fault, so the assistant now thinks that a tie is the most likely result.
+
 **The page favours the rival on purpose.** It was written after seeing what the gauge finds in the services of E21, so it names those faults. If the gauge wins, it wins against a good page.
 
 ## 3. Controls
@@ -41,9 +43,9 @@ None. The stage is exploratory.
 | Control | Result |
 | --- | --- |
 | Each exam passes its own reference and its sound variants, and fails its planted defects | Done by its author, see [E19](../E19-who-writes-the-gauge/README.md) |
-| Unit tests of the harness, leak check included | To do before the runs, with the final code |
-| Selftest of the harness (Next.js, fake model) | To do before the runs |
-| Wrong checks left in each gauge, on the reference | To do before the runs. The gauge is used whatever the number is, and it is reported |
+| Unit tests of the harness, leak check included | 236 of 236 on 2026-12-23, with the code of the runs |
+| Selftest of the harness (Next.js, fake model) | Runs right before the builds, which only start if it passes |
+| Wrong checks left in each gauge, on the reference | 0. From the contracts: 137 and 124 checks for `takeaway`, 114 and 123 for `timesheets`. By hand: 324 written, 8 of them wrong; each group of three contracts drops those 8 and no other |
 
 ## 4. Results
 
