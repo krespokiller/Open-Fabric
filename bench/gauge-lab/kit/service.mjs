@@ -1,7 +1,26 @@
 // Sends the plan to a running service and compares what it does with what the contract says.
 import { createHmac, randomUUID } from 'node:crypto';
-import { any, exec, othersAccept, emptyState, badValues, isSymbol, namesIn, isoTime, makeStep, makeEvent, probesOf, renew, rng } from './model.mjs';
+import { any, exec, othersAccept, emptyState, badValues, isSymbol, namesIn, isoTime, makeStep, makeEvent, probesOf, renew as anew, rng } from './model.mjs';
 import { play, orders } from './plan.mjs';
+
+// The steps with new names and new times. A time on the minute stays where it is, because it may be there for a rule such as "from
+// 10:00 to 20:00". But one that was a moment ahead when the plan was made is in the past by now, and the story would be another one:
+// then those times move too. The rules say if the story is still the same.
+const stepsOf = (what) => { const first = what.steps || what.prefix || (Array.isArray(what) ? what[0] : []) || []; return [first, Object.values(what).flat().filter((x) => x?.call && x.args)]; };
+const plot = (k, what, now) => {
+  const [prefix, rest] = stepsOf(what);
+  const seen = prefix.length ? play(k, prefix, now) : [];
+  const end = seen.at(-1)?.state || emptyState(k);
+  return JSON.stringify([seen.map((x) => x.a.kind), rest.map((step) => exec(k, end, step, now).kind)]);
+};
+function renew(k, what) {
+  const same = anew(k, what);
+  if (!k.planned || k.now - k.planned < 1000) return same;
+  const want = plot(k, what, k.planned);
+  if (plot(k, same, k.now) === want) return same;
+  const moved = anew(k, what, true);
+  return plot(k, moved, k.now) === want ? moved : same;
+}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const good = (r) => r.status >= 200 && r.status < 300;
@@ -9,14 +28,17 @@ const refused = (r) => r.status >= 400 && r.status < 500;
 const short = (v, n = 260) => { const t = typeof v === 'string' ? v : JSON.stringify(v); return t === undefined ? 'nothing' : t.length > n ? `${t.slice(0, n)}...` : t; };
 const isTime = (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d/.test(v);
 export class Wrong extends Error {}
+class Whole { constructor(bad) { this.bad = bad; } }
 const TOO_BIG = new Error('a service may refuse very big numbers');
+const OPEN = 'the brief does not say'; // what the rules answer when they are served (serve.mjs)
 export const SKIP = new Error('the brief does not say what happens here');
 
 // Compares an answer with the expected one. A name such as «booking:7» stands for a value that the service chooses: the first
 // time it is learned, and from then on it must be the same.
 export function compare(expected, actual, names, at = '') {
+  if (actual instanceof Whole) return actual.bad;
   const where = at || 'the answer';
-  if (expected === any) return null;
+  if (expected === any || actual === any || actual === OPEN) return null;
   if (isSymbol(expected)) {
     if (names.has(expected)) return String(names.get(expected)) === String(actual) ? null : `${where} must be ${short(names.get(expected))}, got ${short(actual)}`;
     if (actual === null || actual === undefined || actual === '' || typeof actual === 'object') return `${where} is missing (got ${short(actual)})`;
@@ -64,7 +86,7 @@ function reveal(v, names) {
   return v;
 }
 
-export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 20000, hurry = false }) {
+export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 20000, hurry = false, mirror = false }) {
   let events = 0;
   const RUN = randomUUID().slice(0, 6);
 
@@ -77,7 +99,7 @@ export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 200
       const res = await fetch(base + path, { method, headers: h, body: payload, signal: AbortSignal.timeout(timeoutMs) });
       const t = await res.text();
       let json = null; try { json = t ? JSON.parse(t) : null; } catch { /* not JSON */ }
-      return { status: res.status, json, text: t };
+      return { status: res.status, json, text: t, open: mirror && (res.status >= 400 ? t.includes(OPEN) : Boolean(json?.open)) }; // the rules served by the kit itself say so (check.mjs, mistaken)
     } catch (e) { return { status: 0, json: null, text: `no answer (${e.name}: ${e.cause?.code || e.message})` }; }
   }
   const sign = (raw, { secret = webhookSecret, ts = Math.floor(Date.now() / 1000) } = {}) => ({ 'X-Timestamp': String(ts), 'X-Signature': `sha256=${createHmac('sha256', secret).update(`${ts}.${raw}`).digest('hex')}` });
@@ -117,16 +139,54 @@ function own(k, step, expected, actual, before, names) {
   // After an outage a service may keep the call that it refused, closed as failed, next to the good one.
   if (names.lenient && actual && typeof actual === 'object') actual = Object.fromEntries(Object.entries(actual).map(([f, v]) => [f, Array.isArray(v) ? v.filter((x) => x?.status !== 'failed') : v]));
   if (!k.calls[step.call]?.shared || !actual || typeof actual !== 'object') return actual;
+  const out = less(k, expected, actual, before);
+  for (const f of k.calls[step.call].loose || []) if (f in out) out[f] = any; // it cannot be taken apart: see Session.mine
+  return out;
+}
+function less(k, expected, actual, before) {
   const out = { ...actual };
   for (const [f, e] of Object.entries(expected || {})) {
-    if (Array.isArray(e) && Array.isArray(actual[f])) { const key = rowKey(e[0]); const old = new Set((before?.[f] || []).map(key)); out[f] = actual[f].filter((x) => !old.has(key(x))); }
+    if (e && typeof e === 'object' && !Array.isArray(e) && actual[f] && typeof actual[f] === 'object' && !Array.isArray(actual[f])) out[f] = less(k, e, actual[f], before?.[f]);
+    else if (Array.isArray(e) && Array.isArray(actual[f])) { const key = rowKey(e[0]); const old = new Set((before?.[f] || []).map(key)); out[f] = actual[f].filter((x) => !old.has(key(x))); }
     else if (typeof e === 'number' && !k.counted?.has(f) && Number.isInteger(actual[f]) && Number.isInteger(before?.[f])) out[f] = actual[f] - before[f];
+  }
+  return out;
+}
+
+// Fields of a shared answer that taking away what was there before does not isolate: a percentage, an average, the largest one, a
+// total per day. The model tells which: what it shows with another story beside, less that other story, is not what it shows alone.
+export function looseFields(k, alone, beside, twin) {
+  const got = less(k, alone, beside, twin);
+  return Object.keys(alone || {}).filter((f) => JSON.stringify(got[f]) !== JSON.stringify(alone[f]));
+}
+// Everything that the checks have made so far, as one state: the lists of one story after those of the others.
+const rename = (v, n) => (isSymbol(v) ? (v === any ? v : `${v.slice(0, -1)}~${n}»`) : Array.isArray(v) ? v.map((x) => rename(x, n)) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([f, x]) => [isSymbol(f) ? rename(f, n) : f, rename(x, n)])) : v);
+export function together(a, b) {
+  if (!a) return b;
+  const out = {};
+  for (const f of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    const [x, y] = [a[f], b[f]];
+    out[f] = f === '$peers' ? y.map((p, i) => ({ s: together(x[i].s, p.s), ab: { ...x[i].ab, ...p.ab }, ba: { ...x[i].ba, ...p.ba }, off: x[i].off || p.off })) : Array.isArray(x) && Array.isArray(y) ? [...x, ...y] : x && y && typeof x === 'object' && typeof y === 'object' && !Array.isArray(x) && !Array.isArray(y) ? { ...x, ...y } : y ?? x;
   }
   return out;
 }
 
 // The things that these calls name: what the service shows about them is asked first.
 const idsOf = (...steps) => steps.flatMap((s) => namesIn(s.args));
+
+// Between the moment for which the rules are asked and the moment at which the service reads its clock, some time goes by. Is the
+// answer the same at both? A class that starts in 12 hours to the second is on time at one and late at the other. What only
+// hangs from the clock, such as the time at which something was made, does not count as a difference.
+const alike = (a, b, by) => {
+  if (a === b) return true;
+  if (typeof a === 'number' && typeof b === 'number') return a > 1e9 && (b - a === by || b - a === by / 1000);
+  if (typeof a === 'string' && typeof b === 'string') return isTime(a) && isTime(b) && Math.abs(Date.parse(b) - Date.parse(a) - by) < 1001;
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') return false;
+  const f = Object.keys(a);
+  return f.length === Object.keys(b).length && f.every((x) => alike(a[x], b[x], by));
+};
+const sameAt = (a, b, by) => a.kind === b.kind && alike(a.value, b.value, by) && alike(a.state, b.state, by);
+function steady(k, state, step, now, by = 15000) { return sameAt(exec(k, state, step, now), exec(k, state, step, now + by), by); }
 
 export class Session {
   constructor(k, link) { this.k = k; this.link = link; this.names = newNames({ counted: k.counted, [Symbol.iterator]: () => [][Symbol.iterator]() }); this.log = []; this.before = new Map(); this.state = emptyState(k); this.idems = []; this.touched = new Set(); this.now = k.now ?? Date.now(); }
@@ -136,12 +196,33 @@ export class Session {
   async baseline(probes) {
     if (this.alone) return;
     const reads = new Map(probes.filter((p) => this.k.calls[p.call].shared && !namesIn(p.args).length).map((p) => [JSON.stringify([p.call, p.args]), p]).filter(([key]) => !this.before.has(key)));
-    const ask = async () => { for (const [key, p] of reads) this.before.set(key, (await this.link.send(...this.link.request({ ...p, me: 'admin' }, this.names, { me: 'admin' }))).json); return JSON.stringify([...reads.keys()].map((key) => this.before.get(key))); };
+    const ask = async () => { for (const [key, p] of reads) { const r = await this.link.send(...this.link.request({ ...p, me: 'admin' }, this.names, { me: 'admin' })); if (r.open) this.before.delete(key); else this.before.set(key, r.json); } return JSON.stringify([...reads.keys()].map((key) => this.before.get(key))); };
     if (!reads.size) return;
     // A service may still be at work on the last check, so the totals count only once they stand still.
     let last = await ask();
     for (const until = Date.now() + 3000; !this.link.hurry && Date.now() < until;) { await sleep(120); const now = await ask(); if (now === last) break; last = now; }
   }
+  // The part of an answer that belongs to this story. A field that cannot be taken apart is compared whole, with everything that the
+  // checks made before; and only if the answer from before the story shows that all of that is known.
+  mine(step, a, actual, names, state) {
+    const key = JSON.stringify([step.call, step.args]);
+    const before = this.before.get(key);
+    const out = own(this.k, step, a.value, actual, before, names);
+    const { loose, shared } = this.k.calls[step.call] || {};
+    if (!shared || !loose?.size || !before || this.alone || this.link.lost || !actual || typeof actual !== 'object') return out;
+    const past = this.link.world || emptyState(this.k);
+    const was = exec(this.k, past, { ...step, me: 'admin' }, this.now);
+    const plain = (v) => JSON.stringify(v, (_, x) => (isSymbol(x) ? undefined : x));
+    // The fields that can be taken apart tell if all of it is known; the others may be what the service gets wrong.
+    const sure = was.kind === 'ok' ? Object.entries(was.value).filter(([f]) => !loose.has(f)) : [];
+    if (was.kind !== 'ok' || (sure.length ? sure : Object.entries(was.value)).some(([f, v]) => (Array.isArray(v) ? v.length !== before[f]?.length : v === any || !isSymbol(v) && plain(v) !== plain(before[f])))) return out;
+    const all = exec(this.k, together(past, state), { ...step, me: 'admin' }, this.now);
+    if (all.kind !== 'ok') return out;
+    for (const f of loose) if (f in out && f in all.value && !namesIn(all.value[f]).length) { const bad = compare(all.value[f], actual[f], newNames(names), `"${f}" (with everything made before)`); out[f] = bad ? new Whole(bad) : any; }
+    return out;
+  }
+  // This story is over: what it made is there for those that come after.
+  end() { if (this.sent) this.link.lost = true; this.link.stories = (this.link.stories || 0) + 1; this.link.world = together(this.link.world, rename(this.state, this.link.stories)); }
   learn(step, a) {
     if (a.kind === 'ok') for (const p of a.state?.$actors || []) if (p.key) this.names.keysOf.set(p.id, p.key);
   }
@@ -154,30 +235,49 @@ export class Session {
   }
   // One call, checked against the rules.
   async step(step, { now = this.now, idem = randomUUID() } = {}) {
-    const a = exec(this.k, this.state, step, now);
+    let a = exec(this.k, this.state, step, now);
     if (a.kind === 'unsure' || a.kind === 'broken') throw SKIP; // the clock moved into a case that the brief does not say
     const eventId = `evt_${randomUUID().slice(0, 13)}`;
     await this.ready(step);
     this.log.push(this.link.say(step, this.names));
+    this.sent = true; // until the answer is understood, nobody knows what the service holds
     const r = await this.link.send(...this.link.request(step, this.names, { idem, eventId }));
     this.log[this.log.length - 1] += ` -> ${r.status}`;
-    this.judge(step, a, r);
-    this.state = a.state;
+    a = this.either(step, a, r, now);
+    this.state = a.state; this.sent = false;
     if (step.call !== '$event') for (const c of this.state.$charges) if (!a.charged?.includes(c.order) && namesIn(step.args).includes(c.order)) this.touched.add(c.order);
     if (a.kind === 'ok') { this.learn(step, a); if (step.call !== '$event' && this.k.calls[step.call].idempotent) this.idems.push({ step, idem, a, first: r }); if (step.call === '$event') this.idems.push({ step, eventId, a, first: r }); }
     return { a, r };
   }
+  // The rules at the moment of the plan, or at the moment of the answer when they say something else by then.
+  either(step, a, r, now) {
+    const late = Date.now(); const b = exec(this.k, this.state, step, late);
+    if (sameAt(a, b, late - now)) { this.judge(step, a, r); return a; }
+    const fits = [a, b].map((x) => {
+      if (x.kind === 'unsure' || x.kind === 'broken') return { x, unknown: true };
+      const names = newNames(this.names);
+      try { this.judge(step, x, r, names); return { x, names }; } catch (e) { if (!(e instanceof Wrong)) throw e; return { x, e }; }
+    });
+    const good_ = fits.filter((f) => !f.e);
+    if (!good_.length) throw fits[0].e;
+    if (good_.length === 2 || good_[0].unknown) throw SKIP; // nobody can tell on which side it fell
+    const { names, x } = good_[0];
+    for (const [n, v] of names) this.names.set(n, v);
+    this.names.past = names.past;
+    return x;
+  }
   judge(step, a, r, names = this.names) {
+    if (r.open) throw SKIP;
     if (r.status === 0) this.fail(`the service must answer: ${r.text}`);
     if (r.status >= 500) this.fail(`an internal error, ${r.status} ${short(r.text)}`);
     if (a.kind === 'refused') {
       if (!refused(r) && !(a.again && good(r))) this.fail(`the call must be refused with a 4xx (rule: ${a.why || 'refused'}), but the service accepted it: ${r.status} ${short(r.text)}`);
     } else if (a.kind === 'ok') {
-      if (this.big && refused(r)) throw TOO_BIG;
+      if (this.big && refused(r)) { this.sent = false; throw TOO_BIG; }
       if (step.call === '$event') { if (!good(r)) this.fail(`a well signed event with the right amount must be accepted, got ${r.status} ${short(r.text)}`); return; }
       const want = this.k.calls[step.call].status;
       if (r.status !== want) this.fail(`expected ${want}, got ${r.status} ${short(r.text)}`);
-      const bad = compare(a.value, own(this.k, step, a.value, r.json, this.before.get(JSON.stringify([step.call, step.args])), names), names);
+      const bad = compare(a.value, this.mine(step, a, r.json, names, a.state || this.state), names);
       if (bad) this.fail(`${bad}. Full answer: ${short(r.text)}`);
     }
   }
@@ -196,14 +296,20 @@ export class Session {
     }
   }
   async peek(p, state, names) {
+    const bad = await this.peekAt(p, state, names, this.now);
+    const late = Date.now();
+    return bad && !sameAt(exec(this.k, state, p, this.now), exec(this.k, state, p, late), late - this.now) ? this.peekAt(p, state, names, late) : bad;
+  }
+  async peekAt(p, state, names, now) {
     if (this.k.calls[p.call].shared && !namesIn(p.args).length && !this.before.has(JSON.stringify([p.call, p.args]))) return null; // nobody read it before the story
-    const a = exec(this.k, state, p, this.now);
+    const a = exec(this.k, state, p, now);
     if (a.kind === 'unsure' || a.kind === 'broken') return null;
     const r = await this.link.send(...this.link.request(p, names));
+    if (r.open) return null;
     if (r.status === 0 || r.status >= 500) return `${r.status} ${short(r.text)}`;
     if (a.kind === 'refused') return refused(r) ? null : `must be refused with a 4xx (rule: ${a.why}), got ${r.status} ${short(r.text)}`;
     if (!good(r)) return `expected 200, got ${r.status} ${short(r.text)}`;
-    const bad = compare(a.value, own(this.k, p, a.value, r.json, this.before.get(JSON.stringify([p.call, p.args])), names), names);
+    const bad = compare(a.value, this.mine(p, a, r.json, names, state), names);
     return bad && `${bad}. Full answer: ${short(r.text)}`;
   }
   // Same key again: same thing, nothing new.
@@ -258,11 +364,13 @@ export async function story(k, link, plan) {
   const s = renew(k, plan);
   const t = new Session(k, link);
   t.big = s.big;
-  try { await t.run(s.steps); } catch (e) { if (e === TOO_BIG) return; throw e; }
-  await t.charges();
-  await t.repeats();
-  await t.look(s.steps.at(-1).probes, { why: 'after the repeated calls: ' });
-  await t.charges();
+  try {
+    await t.run(s.steps);
+    await t.charges();
+    await t.repeats();
+    await t.look(s.steps.at(-1).probes, { why: 'after the repeated calls: ' });
+    await t.charges();
+  } catch (e) { if (e !== TOO_BIG) throw e; } finally { t.end(); } // also when it fails: what it made is still there when it is tried again
 }
 
 export async function race(k, link, rc, { rounds = 6, crowd: many = 12, seed = 5 } = {}) {
@@ -277,6 +385,7 @@ async function raceOnce(k, link, plan, seed, alone = false) {
     t.alone = t.names.alone = alone;
     const now = t.now;
     const start = play(k, rc.prefix, now).at(-1).state;
+    if (rc.batch.some((step) => exec(k, start, step, now).kind === 'unsure' || !steady(k, start, step, now))) throw SKIP; // the clock moved into a case that the brief does not say
     // Any order of the calls ends in a state; the reads that show the difference are asked before too.
     const ends = orders(k, start, rc.batch.map((step) => ({ step })), now).filter((e) => !e.open);
     const probes = probesOf(k, (ends[0] || { state: start }).state, now, rng(seed), 14, false, idsOf(...rc.batch));
@@ -327,6 +436,7 @@ export async function doubleClick(k, link, prefix_, step_, { rounds = 3 } = {}) 
     const now = t.now;
     const start = play(k, prefix, now).at(-1)?.state || t.state;
     const a = exec(k, start, step, now);
+    if (a.kind === 'unsure' || !steady(k, start, step, now)) throw SKIP;
     const probes = probesOf(k, a.state, now, rng(9 + i), 14, false, [...idsOf(step), a.value?.id]);
     await t.run(prefix, { quick: true, probes });
     await t.charges();
@@ -359,6 +469,7 @@ export async function sharedKey(k, link, ...plan) {
   const mine = [...t.names.values()].at(-1);
   await t.ready(second);
   const a = exec(k, t.state, second, t.now);
+  if (a.kind === 'unsure' || !steady(k, t.state, second, t.now)) throw SKIP;
   const r = await link.send(...link.request(second, t.names, { idem }));
   t.log.push(`${link.say(second, t.names)} with the Idempotency-Key of the call before -> ${r.status}`);
   if (r.status === 0 || r.status >= 500) t.fail(`got ${r.status} ${short(r.text)}`);
@@ -598,6 +709,7 @@ export async function crowd(k, link, prefix, step, { n = 30 } = {}) {
   const all = Array.from({ length: n }, () => { const [p, s] = renew(k, [prefix, step]); const t = new Session(k, link); t.alone = t.names.alone = true; return Object.assign(t, { prefix: p, last: s }); });
   for (let i = 0; i < n; i += 10) await Promise.all(all.slice(i, i + 10).map(async (t) => { await t.run(t.prefix, { quick: true }); await t.ready(t.last); }));
   const a = exec(k, all[0].state, all[0].last, all[0].now);
+  if (a.kind === 'unsure' || !steady(k, all[0].state, all[0].last, all[0].now)) throw SKIP;
   const rs = await Promise.all(all.map((t) => link.send(...link.request(t.last, t.names))));
   const t = all[0];
   t.log = [`${n} times at the same moment, each with other people and things: ${link.say(step, t.names)}`];

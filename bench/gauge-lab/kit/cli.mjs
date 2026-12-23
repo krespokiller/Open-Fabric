@@ -1,7 +1,7 @@
 // contract check FILE | contract compare FILE OTHER | contract questions FILE... | gauge FILE... [--url URL] [--only ID,ID]
 // With several files, each one is the contract of another author, and only what all of them say is asked of the service (agree.mjs).
 import { parseArgs } from 'node:util';
-import { loadAll, plan, advice, assumptions, checksOf, runChecks, connect } from './check.mjs';
+import { loadAll, plan, advice, assumptions, checksOf, runChecks, connect, mistaken } from './check.mjs';
 import { emptyState } from './model.mjs';
 
 const { values: v, positionals: [cmd, file, ...others] } = parseArgs({ allowPositionals: true, options: { url: { type: 'string', default: 'http://127.0.0.1:8080' }, only: { type: 'string' }, seconds: { type: 'string', default: '8' }, all: { type: 'boolean' } } });
@@ -45,7 +45,11 @@ let psp = null;
 if (k.provider && process.env.PSP_URL) { const { pspClient } = await import('./psp.mjs').catch(() => import('../../src/psp.mjs')); psp = pspClient(process.env.PSP_URL); await psp.reset(); }
 const link = connect(k, { base: v.url, adminKey: process.env.ADMIN_KEY, webhookSecret: process.env.WEBHOOK_SECRET, psp });
 const checks = checksOf(k, p, link).filter((c) => !v.only || v.only.split(',').includes(c.id));
-const results = await runChecks(checks);
+let results = await runChecks(checks);
+// Something fails: is it the service or the kit? The contract itself, served by the kit, takes the same checks.
+const off = results.some((r) => !r.pass) ? await mistaken(k, p) : new Map();
+if (off.size) { console.log(`${off.size} of the checks are errors of the kit, not of the service, and are left out: ${[...off.keys()].join(', ')}\n`); results = results.filter((r) => !off.has(r.id)); }
+const mute = results.filter((r) => r.skipped);
 const failed = results.filter((r) => !r.pass);
 // The same fault breaks many checks. The shortest stories say it best.
 const shown = v.all ? failed : failed.sort((a, b) => a.error.length - b.error.length).slice(0, 6);
@@ -53,5 +57,6 @@ for (const r of shown) console.log(`FAIL ${r.id}: ${r.name}\n${r.error}\n`);
 if (failed.length > shown.length) console.log(`... and ${failed.length - shown.length} more that fail: ${failed.slice(shown.length).map((r) => r.id).join(', ')}\n`);
 for (const r of results.filter((x) => x.note)) console.log(`NOTE, not a failure: ${r.note.split('\n=> ').at(-1)}`);
 console.log(`${results.length - failed.length}/${results.length} passed`);
+if (mute.length) console.log(`${mute.length} of them could not be asked this time and say nothing: ${mute.map((r) => r.id).join(', ')}`);
 if (failed.length) console.log('Each failure is a difference between the service and the contract. Read the brief to see which of the two is wrong, and correct that one.');
 process.exit(failed.length ? 1 : 0);

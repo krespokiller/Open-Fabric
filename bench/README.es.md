@@ -50,7 +50,7 @@ Desde el 2026-12-22 el modelo también puede ser un agente de código que ejecut
 | `extended` | la misma más [extension.md](task/extension.md): reglas que ninguna pieza trae | los mismos y `hidden3` |
 | `brief` | [brief.md](task/brief.md): lo que escribiría un cliente, sin los riesgos | `functional` y `hazards` de `suites/brief.mjs` |
 | `booking`, `giftcards`, `dispatch` | tres encargos de otros negocios, en [task](task): citas con depósito, tarjetas de regalo, mensajeros con efectivo. Las únicas tareas con `gauge` | `functional` y `hazards` de `suites/<tarea>.mjs` |
-| `stock`, `rental`, `invoices`, `classes` | los exámenes reservados de [gauge-lab](gauge-lab/heldout). Quien trabaja en el kit abre solo `brief.md`. No tienen referencia aquí, así que `validate-gold` no los acepta; cada examen se prueba con su propia referencia | `judge.mjs` de su carpeta, una suite |
+| `stock`, `rental`, `invoices`, `classes`, `timesheets`, `takeaway` | los exámenes reservados de [gauge-lab](gauge-lab/heldout). Quien trabaja en el kit abre solo `brief.md`. No tienen referencia aquí, así que `validate-gold` no los acepta; cada examen se prueba con su propia referencia | `judge.mjs` de su carpeta, una suite |
 
 ```bash
 node src/cli.mjs run --solver claude-code --model haiku --task brief --stacks nextjs --arms workshop,checklist,line \

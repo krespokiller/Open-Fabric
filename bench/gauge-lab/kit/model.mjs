@@ -131,13 +131,13 @@ let copies = 0;
 // The clock. A plan is made at one moment and sent later, so the times that hang from "now" move with the real clock. The ones on a
 // whole minute, such as a booking at 18:00, stay. While one check runs, the time of the rules stands still.
 export const planTime = (now = Date.now()) => { const s = Math.floor(now / 1000) * 1000; const at = (s / 1000) % 60; return at < 3 ? s + 3000 : at > 56 ? s - 3000 : s; };
-const later = (t, by) => (/:00Z$/.test(t) ? t : isoTime(Date.parse(t) + by));
+const later = (t, by, minutes) => isoTime(Date.parse(t) + (/:00Z$/.test(t) ? minutes * 60_000 : by));
 // The same steps with new texts and emails and with the times moved to now, so the service can run them many times.
-export function renew(k, what) {
+export function renew(k, what, late = false) {
   const n = ++copies;
   const by = k.planned ? Math.floor((Date.now() - k.planned) / 1000) * 1000 : 0;
   k.now = k.planned ? k.planned + by : Date.now();
-  return JSON.parse(JSON.stringify(what).replace(new RegExp(`${RUN}-(\\d+)`, 'g'), `${RUN}-$1-${n}`).replace(/"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)"/g, (_, t) => `"${later(t, by)}"`));
+  return JSON.parse(JSON.stringify(what).replace(new RegExp(`${RUN}-(\\d+)`, 'g'), `${RUN}-$1-${n}`).replace(/"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)"/g, (_, t) => `"${later(t, by, late ? Math.ceil(by / 60_000) : 0)}"`));
 }
 export function goodValue(k, f, state, now, r) {
   let tries = f.try ? list(f.try, state, now).filter((v) => v !== undefined && v !== null) : [];

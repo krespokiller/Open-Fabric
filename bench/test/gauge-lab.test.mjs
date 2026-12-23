@@ -226,3 +226,30 @@ test('a number that goes on for everybody may start anywhere, and then goes up o
   assert.equal(compare({ number: 'F2031-9999' }, { number: 'F2031-10003' }, names()), null);
   assert.ok(compare({ total: 1 }, { total: 2 }, names()));
 });
+
+test('a percentage of everything is checked too, although the service holds what other checks made; and a limit to the second is not a false alarm', async () => {
+  const club = (more = {}) => `import { int, text, ref, time } from './kit/model.mjs';
+const H = 3600_000;
+export default {
+  state: () => ({ trips: [], seats: [] }),
+  calls: {
+    trip: { who: 'admin', call: 'POST /trips', status: 201, body: { name: text(), places: int(1, 40), start: time((s, now) => [now + 12 * H, now + 30 * H, now + 40 * H]) },
+      run: (s, a, x) => { const start = Date.parse(a.start); if (start <= x.now) x.unsure('a trip in the past'); const t = { id: x.fresh('trip'), name: a.name, places: a.places, start }; s.trips.push(t); return { id: t.id, name: t.name, places: t.places }; } },
+    seat: { who: 'admin', call: 'POST /seats', status: 201, body: { trip_id: ref((s) => s.trips.map((t) => t.id)) },
+      run: (s, a, x) => { const t = s.trips.find((y) => y.id === a.trip_id) || x.refuse('no such trip'); if (s.seats.filter((y) => y.trip_id === t.id).length >= t.places) x.refuse('it is full'); const b = { id: x.fresh('seat'), trip_id: t.id, early: t.start - x.now >= 12 * H }; s.seats.push(b); return b; } },
+    report: { who: 'admin', call: 'GET /report', run: (s) => { const all = s.trips.reduce((n, t) => n + t.places, 0); return { trips: s.trips.length, percent: all ? ${more.round || 'Math.round'}(100 * s.seats.length / all) : 0 }; } },
+  },
+};`;
+  const { k, problems } = await loadAll([write('part-1.mjs', club())]);
+  assert.deepEqual(problems, []);
+  const p = plan(k, { ms: 3000 });
+  assert.deepEqual([...k.calls.report.loose], ['percent']);
+  const bad = async (file) => {
+    const { k: s } = await load(file, { copies: false });
+    const app = await serve(s, { adminKey: 'adm', webhookSecret: 's' });
+    try { return (await runChecks(checksOf(k, p, connect(k, { base: `http://127.0.0.1:${app.port}`, adminKey: 'adm', webhookSecret: 's', hurry: true })))).filter((r) => !r.pass); } finally { await app.close(); }
+  };
+  assert.deepEqual((await bad(write('part-2.mjs', club()))).map((r) => r.error.slice(-300)), []);
+  const wrong = await bad(write('part-3.mjs', club({ round: 'Math.floor' })));
+  assert.ok(wrong.some((r) => /percent/.test(r.error)), JSON.stringify(wrong));
+});

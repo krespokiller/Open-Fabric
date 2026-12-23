@@ -3,7 +3,7 @@
 //   extended   checkout plus rules that no piece carries, so installing a piece is never enough
 //   brief      what a client would really write: what the service does, without the hazards of running it in production
 //   booking, giftcards, dispatch   three more briefs of that kind, each for another business (E18)
-//   stock, rental, invoices, classes   the held-out exams of gauge-lab/heldout/ (E19). Nobody who works on the kit opens their judge.
+//   stock, rental, invoices, classes, timesheets, takeaway   the held-out exams of gauge-lab/heldout/ (E19). Nobody who works on the kit opens their judge.
 //              They have no reference service here, so validate-gold does not take them, and no gauge made by hand
 // `suites` maps the columns of the results (hidden, hidden2, hidden3) to the suites that judge the task (judge.mjs). A run
 // is correct when it passes all of them. `overlay` is the reference solution (workspace.mjs).
@@ -32,6 +32,8 @@ const TASKS = {
   rental: heldOut('rental'),
   invoices: heldOut('invoices', { psp: false }),
   classes: heldOut('classes'),
+  timesheets: heldOut('timesheets', { psp: false }),
+  takeaway: heldOut('takeaway'),
 };
 export const TASK_NAMES = Object.keys(TASKS);
 export const TASK_SUITES = Object.fromEntries(Object.entries(TASKS).map(([name, t]) => [name, t.suites]));

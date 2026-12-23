@@ -15,6 +15,8 @@ import { tests as stock } from '../gauge-lab/heldout/stock/judge.mjs';
 import { tests as rental } from '../gauge-lab/heldout/rental/judge.mjs';
 import { tests as invoices } from '../gauge-lab/heldout/invoices/judge.mjs';
 import { tests as classes } from '../gauge-lab/heldout/classes/judge.mjs';
+import { tests as timesheets } from '../gauge-lab/heldout/timesheets/judge.mjs';
+import { tests as takeaway } from '../gauge-lab/heldout/takeaway/judge.mjs';
 import { ROOT, sha256File } from './util.mjs';
 import { SECRETS } from './runner.mjs';
 
@@ -29,7 +31,7 @@ export const SUITES = {
   'booking-functional': booking.functional, 'booking-hazards': booking.hazards,
   'giftcards-functional': giftcards.functional, 'giftcards-hazards': giftcards.hazards,
   'dispatch-functional': dispatch.functional, 'dispatch-hazards': dispatch.hazards,
-  'stock-exam': stock, 'rental-exam': rental, 'invoices-exam': invoices, 'classes-exam': classes,
+  'stock-exam': stock, 'rental-exam': rental, 'invoices-exam': invoices, 'classes-exam': classes, 'timesheets-exam': timesheets, 'takeaway-exam': takeaway,
 };
 
 export function suiteHashes() {

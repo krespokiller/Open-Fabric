@@ -7,7 +7,7 @@ import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseArgs } from 'node:util';
 import { load as planted } from './planted/index.mjs';
-import { loadAll, plan, advice, checksOf, runChecks, connect } from './kit/check.mjs';
+import { loadAll, plan, advice, checksOf, runChecks, connect, mistaken } from './kit/check.mjs';
 import { HELD_OUT, hasProvider } from './briefs.mjs';
 import { startPsp } from '../src/psp.mjs';
 import { makeCtx, runSuite } from '../suites/lib.mjs';
@@ -25,7 +25,9 @@ if (v.contract) {
   const shown = checksOf(k, p, { psp: need });
   console.log(`contract: ${k.copies.length} wrong copies, ${k.copies.length - p.survivors.length} told apart; ${p.stories.length} stories, ${p.races.length} races, ${shown.length} checks`);
   if (!v.blind) for (const a of advice(k, p)) console.log('  advice:', a);
-  make = (o) => checksOf(k, p, connect(k, o));
+  const off = await mistaken(k, p);
+  if (off.size) console.log(`${off.size} checks left out: the contract served by the kit fails them, so they are errors of the kit`);
+  make = (o) => checksOf(k, p, connect(k, o)).filter((c) => !off.has(c.id));
 } else {
   const { tests } = await import(pathToFileURL(path.resolve(v.checks)).href);
   make = (o) => tests.map((t) => ({ ...t, fn: null, test: t, o }));
@@ -46,10 +48,12 @@ async function one(flags, stopAtFirst, without = []) {
     else results = await runSuite('gauge', make(o).filter((t) => !drop.has(t.id)).map((t) => t.test), (id, signal) => makeCtx({ ...o, prefix: id, signal }), { stopAtFirstFailure: stopAtFirst });
   } finally { await app.close(); await psp?.close(); }
   if (v.times) console.log(results.sort((a, b) => b.ms - a.ms).slice(0, 25).map((r) => `${r.ms} ${r.id}`).join('\n'));
-  return { flags, ms: Date.now() - started, failed: results.filter((r) => !r.pass), n: results.length };
+  return { flags, ms: Date.now() - started, failed: results.filter((r) => !r.pass), n: results.length, mute: results.filter((r) => r.skipped).length };
 }
 const only = v.only?.split(',');
-const wrong = (await one([], false)).failed.map((f) => f.id);
+const first = await one([], false);
+const wrong = first.failed.map((f) => f.id);
+if (first.mute) console.log(`say nothing on the reference: ${first.mute}`);
 if (wrong.length) console.log(`wrong checks: ${wrong.length}${v.blind ? '' : ` (${wrong.join(', ')})`}`);
 const jobs = [{ flags: [], kind: 'sound' }, ...bed.sound.map((f) => ({ flags: [].concat(f), kind: 'sound' })), ...(v.sound ? [] : bed.defects.map((f) => ({ flags: [].concat(f), kind: 'defect' })))].filter((j) => !only || only.includes(j.flags.join('+') || 'reference')).filter((_, i) => { const [a, b] = v.shard.split('/').map(Number); return i % b === a; });
 const out = [];

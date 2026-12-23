@@ -6,7 +6,8 @@ import { pathToFileURL } from 'node:url';
 import { any, prepare, exec, rng, planTime, namesIn } from './model.mjs';
 import { loadMutants, loadText } from './mutants.mjs';
 import { planStories, planRaces, planPairs, planClosed, play, renamed } from './plan.mjs';
-import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, oldEvent, outage, endedInOutage, openCase, crowd, counter, Wrong, SKIP } from './service.mjs';
+import { serve } from './serve.mjs';
+import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, oldEvent, outage, endedInOutage, openCase, crowd, counter, looseFields, Wrong, SKIP } from './service.mjs';
 
 export async function load(file, { copies = true } = {}) {
   const full = path.resolve(file);
@@ -84,6 +85,21 @@ function findShared(k, stories, now, seed) {
       }
     }
   }
+  // Which of their fields cannot be taken apart?
+  for (const s of some) {
+    const open = s.steps.flatMap((st, i) => st.probes.filter((pr) => k.calls[pr.call]?.shared && !namesIn(pr.args).length).map((pr) => ({ pr, i })));
+    if (!open.length) continue;
+    const alone = play(k, s.steps, now);
+    for (const twin of twins) {
+      const all = play(k, [...twin, ...s.steps], now); const beside = all.slice(twin.length);
+      for (const { pr: q, i } of open) {
+        const pr = { ...q, me: 'admin' };
+        const [a, b, c] = [alone[i].state, beside[i].state, all[twin.length - 1].state].map((x) => exec(k, x, pr, now));
+        if (a.kind !== 'ok' || b.kind !== 'ok' || c.kind !== 'ok' || alone.slice(0, i + 1).some((x, j) => x.a.kind !== beside[j].a.kind)) continue;
+        for (const f of looseFields(k, a.value, b.value, c.value)) if (!seen.has(f)) (k.calls[pr.call].loose ||= new Set()).add(f);
+      }
+    }
+  }
   k.counted = new Set([...seen].filter((f) => f && !seen.no.has(f)));
 }
 
@@ -131,7 +147,7 @@ export function assumptions(k, p, now = k.planned) {
 
 export function checksOf(k, p, link) {
   const out = [];
-  const add = (id, name, fn, more) => out.push({ id, name, ...more, fn: async () => { try { await fn(); } catch (e) { if (e !== SKIP) throw e; } } });
+  const add = (id, name, fn, more) => out.push({ id, name, ...more, fn: async () => { try { await fn(); } catch (e) { if (e !== SKIP) throw e; return 'skipped'; } } });
   p.stories.forEach((s, i) => add(`story-${i + 1}`, `Rules: ${[...new Set(s.steps.map((x) => x.step.call))].join(', ')}`, () => story(k, link, s)));
   p.races.forEach((r, i) => add(`race-${i + 1}`, `At the same moment: ${r.kind}`, () => race(k, link, r)));
   for (const [name, w] of p.ways) {
@@ -155,19 +171,31 @@ export function checksOf(k, p, link) {
   return out;
 }
 
+// The checks that this kit gets wrong. The rules of the first author are served as they are and take every check: whoever follows the
+// contract to the letter must pass, so a check that fails here is an error of the kit, and it is never asked of a service.
+export async function mistaken(k, p) {
+  const bad = new Map();
+  const { startPsp } = k.provider ? await import('./psp.mjs').catch(() => import('../../src/psp.mjs')) : {};
+  const psp = await startPsp?.(); const keys = { adminKey: 'mirror-key', webhookSecret: 'mirror-secret' };
+  const app = await serve({ ...k, peers: undefined }, { ...keys, pspUrl: psp && `http://127.0.0.1:${psp.port}` });
+  const link = connect(k, { base: `http://127.0.0.1:${app.port}`, ...keys, psp: psp?.client, hurry: true, mirror: true });
+  try { for (const r of await runChecks(checksOf(k, p, link))) if (!r.pass) bad.set(r.id, r.error); } finally { await app.close(); await psp?.close(); }
+  return bad;
+}
+
 export async function runChecks(checks, { stopAtFirst = false, limitMs = 90000, onResult = () => {} } = {}) {
   const results = [];
   for (const c of checks) {
-    const t0 = Date.now();
+    const t0 = Date.now(); let said;
     const once = async () => {
       let timer;
-      try { await Promise.race([c.fn(), new Promise((_, no) => { timer = setTimeout(() => no(new Wrong(`not finished after ${limitMs / 1000} s`)), limitMs); })]); return null; } catch (e) { return e instanceof Wrong ? e.message : `the kit broke: ${e.stack}`; } finally { clearTimeout(timer); }
+      try { said = await Promise.race([c.fn(), new Promise((_, no) => { timer = setTimeout(() => no(new Wrong(`not finished after ${limitMs / 1000} s`)), limitMs); })]); return null; } catch (e) { return e instanceof Wrong ? e.message : `the kit broke: ${e.stack}`; } finally { clearTimeout(timer); }
     };
     let error = await once();
     // A rule fails every time. If the second try is fine, the clock changed the hour or the day in the middle.
     if (error && c.id.startsWith('story')) error = await once();
     // What the brief does not ask for is told, and never counts as a failure.
-    const res = { id: c.id, name: c.name, pass: !error || Boolean(c.advice), error: c.advice ? null : error, note: c.advice ? error : null, ms: Date.now() - t0 };
+    const res = { id: c.id, name: c.name, pass: !error || Boolean(c.advice), error: c.advice ? null : error, note: c.advice ? error : null, skipped: !error && said === 'skipped', ms: Date.now() - t0 };
     results.push(res); onResult(res);
     if (error && stopAtFirst) break;
   }
