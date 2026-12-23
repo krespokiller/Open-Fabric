@@ -1,0 +1,41 @@
+business,run,front,passed,total,failed ids
+stock,1,none,21,22,S02
+stock,1,nul,22,22,
+stock,1,nul+day,22,22,
+stock,2,none,21,22,S02
+stock,2,nul,22,22,
+stock,2,nul+day,22,22,
+stock,3,none,21,22,S02
+stock,3,nul,22,22,
+stock,3,nul+day,22,22,
+stock,4,none,21,22,S02
+stock,4,nul,22,22,
+stock,4,nul+day,22,22,
+invoices,1,none,24,25,I04
+invoices,1,nul,25,25,
+invoices,1,nul+day,25,25,
+invoices,2,none,24,25,I04
+invoices,2,nul,25,25,
+invoices,2,nul+day,25,25,
+invoices,3,none,24,25,I04
+invoices,3,nul,25,25,
+invoices,3,nul+day,25,25,
+invoices,4,none,22,25,I04 I17 I19
+invoices,4,nul,23,25,I17 I19
+invoices,4,nul+day,23,25,I17 I19
+classes,1,none,28,30,C17 C21
+classes,1,nul,29,30,C19
+classes,1,nul+day,29,30,C19
+classes,2,none,28,30,C17 C21
+classes,2,nul,28,30,C17 C19
+classes,2,nul+day,29,30,C19
+classes,3,none,28,30,C17 C21
+classes,3,nul,28,30,C17 C19
+classes,3,nul+day,29,30,C19
+classes,4,none,28,30,C17 C21
+classes,4,nul,28,30,C17 C19
+classes,4,nul+day,29,30,C19
+classes,1,pass,28,30,C17 C21
+classes,2,pass,28,30,C17 C21
+classes,3,pass,28,30,C17 C21
+classes,4,pass,28,30,C17 C21
