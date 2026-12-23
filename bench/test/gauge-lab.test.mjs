@@ -212,3 +212,17 @@ export default {
   assert.notEqual((await bad(write('rows-3.mjs', shop('rows({ product_id: products, quantity: dec(0.01) }, 1, 5)').replace('+ 50) / 100', '+ 49) / 100')))).length, 0);
   assert.notEqual((await bad(write('rows-4.mjs', shop('rows({ product_id: products, quantity: dec(0) }, 1, 6)')))).length, 0);
 });
+
+test('a number that goes on for everybody may start anywhere, and then goes up one by one', async () => {
+  const { compare } = await import('../gauge-lab/kit/service.mjs');
+  const names = () => Object.assign(new Map(), { counted: new Set(['number']), past: new Map() });
+  const n = names();
+  assert.equal(compare({ number: 'F2031-0001' }, { number: 'F2031-0007' }, n), null);
+  assert.equal(compare({ number: 'F2031-0002' }, { number: 'F2031-0008' }, n), null);
+  assert.equal(compare({ number: 'C2031-0001' }, { number: 'C2031-0003' }, n), null);
+  assert.match(compare({ number: 'F2031-0003' }, { number: 'F2031-0010' }, n), /number 9 of the count/);
+  assert.match(compare({ number: 'F2031-0003' }, { number: 'F2031-0008' }, n), /number 9 of the count/);
+  for (const bad of ['F2032-0001', 'F2031-1', 'F2031-00001', null, 7]) assert.ok(compare({ number: 'F2031-0001' }, { number: bad }, names()), String(bad));
+  assert.equal(compare({ number: 'F2031-9999' }, { number: 'F2031-10003' }, names()), null);
+  assert.ok(compare({ total: 1 }, { total: 2 }, names()));
+});

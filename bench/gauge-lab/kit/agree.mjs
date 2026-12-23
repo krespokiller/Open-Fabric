@@ -14,7 +14,7 @@ function takes(f, v) {
     case 'email': return str && /^[^\s@]+@[^\s@]+$/.test(v);
     case 'time': { const t = str && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(v) ? Date.parse(v) : NaN; return !Number.isNaN(t) && isoTime(t) === v; }
     case 'day': { const t = str && /^\d{4}-\d\d-\d\d$/.test(v) ? Date.parse(`${v}T00:00:00Z`) : NaN; return !Number.isNaN(t) && isoDay(t) === v; }
-    case 'oneOf': return f.values.includes(v ?? null) || f.values.includes(v);
+    case 'oneOf': return (typeof v === 'object' && v !== null && f.values.some((x) => typeof x === 'object' && x !== null)) || f.values.includes(v ?? null) || f.values.includes(v);
     case 'dec': return typeof v === 'number' && Number.isFinite(v) && v >= f.min && (f.max === null || v <= f.max) && Math.abs(v * 10 ** f.decimals - Math.round(v * 10 ** f.decimals)) < 1e-6;
     case 'rows': return Array.isArray(v) && v.length >= f.min && (f.max === null || v.length <= f.max) && v.every((row) => row && typeof row === 'object' && !Array.isArray(row) && Object.entries(f.fields).every(([g, t]) => takes(t, row[g])));
     // An author can also give whole lists or objects to choose from, and check them in `run`.

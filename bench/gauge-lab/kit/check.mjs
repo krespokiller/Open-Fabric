@@ -6,7 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { any, prepare, exec, rng, planTime, namesIn } from './model.mjs';
 import { loadMutants, loadText } from './mutants.mjs';
 import { planStories, planRaces, planPairs, planClosed, play, renamed } from './plan.mjs';
-import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, oldEvent, outage, endedInOutage, openCase, crowd, Wrong, SKIP } from './service.mjs';
+import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, oldEvent, outage, endedInOutage, openCase, crowd, counter, Wrong, SKIP } from './service.mjs';
 
 export async function load(file, { copies = true } = {}) {
   const full = path.resolve(file);
@@ -57,16 +57,24 @@ export function plan(k, { now = planTime(), seed = 1, ms = 8000 } = {}) {
 
 // Which reads hold the data of everybody? Those whose answer changes when other people live another story next to this one. The
 // service keeps the data of all the checks before, so these reads can only be compared with what they said at the start.
+// The fields that count for everybody, such as the number of an invoice: beside another story, the same one gets a later number.
+const counts = (a, b, f, out) => {
+  if (a && b && typeof a === 'object' && typeof b === 'object') { for (const g of Object.keys(a)) counts(a[g], b[g], Array.isArray(a) ? f : g, out); return; }
+  if (a === b || typeof a !== typeof b) return;
+  const [x, y] = [counter(a), counter(b)];
+  if (x && y && x.before === y.before && y.n > x.n) out.add(f); else out.no.add(f);
+};
 function findShared(k, stories, now, seed) {
+  const seen = Object.assign(new Set(), { no: new Set() });
   const r = rng(seed);
   const some = stories.filter((s) => !s.big && s.steps.length);
   const twins = some.slice(0, 12).map((s) => renamed(k, s.steps, r).steps);
   for (const s of some) {
     const open = s.steps.flatMap((st, i) => st.probes.filter((pr) => k.calls[pr.call] && !k.calls[pr.call].shared).map((pr) => ({ pr, i })));
-    if (!open.length) continue;
     const alone = play(k, s.steps, now);
     for (const twin of twins) {
       const beside = play(k, [...twin, ...s.steps], now).slice(twin.length);
+      alone.every((x, j) => { if (x.a.kind !== beside[j].a.kind) return false; if (x.a.kind === 'ok') counts(x.a.value, beside[j].a.value, '', seen); return true; });
       for (const { pr, i } of open) {
         if (k.calls[pr.call].shared) continue;
         // A step that the twin made fail (the same email, for example) would change the answer for another reason.
@@ -76,6 +84,7 @@ function findShared(k, stories, now, seed) {
       }
     }
   }
+  k.counted = new Set([...seen].filter((f) => f && !seen.no.has(f)));
 }
 
 // Problems of the contract that can be seen without a service.

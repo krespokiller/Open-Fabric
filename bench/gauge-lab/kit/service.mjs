@@ -36,8 +36,26 @@ export function compare(expected, actual, names, at = '') {
     for (const [f, e] of Object.entries(expected)) { if (e === undefined) continue; const bad = compare(e, actual[f], names, at ? `${at}.${f}` : `"${f}"`); if (bad) return bad; }
     return null;
   }
+  const nth = names.counted?.has(/(\w+)"?$/.exec(at)?.[1]) && counter(expected);
+  if (nth) {
+    // A number that goes on from one thing to the next for everybody, such as F2031-0001: the checks before this one used some. The
+    // first one seen tells where the count was, and from then on it must go up one by one.
+    const got = typeof actual === typeof expected && counter(actual);
+    const like = `a number like ${short(expected)}`;
+    if (!got || got.before !== nth.before || (typeof expected === 'string' && (got.digits.length < nth.digits.length || (got.digits.length > nth.digits.length && got.digits[0] === '0')))) return `${where} must be ${like}, got ${short(actual)}`;
+    if (names.alone) return null; // other people get numbers at the same time
+    const past = got.n - nth.n;
+    if (!names.past.has(nth.before)) { if (past < 0) return `${where} must be ${like} or a later one, got ${short(actual)}`; names.past.set(nth.before, past); return null; }
+    const should = nth.n + names.past.get(nth.before);
+    return got.n === should ? null : `${where} must be number ${should} of the count, without gaps or repeats, got ${short(actual)}`;
+  }
   if (isTime(expected) && isTime(actual)) return Date.parse(expected) === Date.parse(actual) ? null : `${where} must be ${short(expected)}, got ${short(actual)}`;
   return expected === actual ? null : `${where} must be ${short(expected)}, got ${short(actual)}`;
+}
+// The count at the end of a value: F2031-0007 is number 7 of those that begin with F2031-.
+export function counter(v) {
+  const m = typeof v === 'number' ? Number.isSafeInteger(v) && v >= 0 && [null, '#', String(v)] : typeof v === 'string' && !/^\d{4}-\d\d-\d\d/.test(v) && /^(.*?)(\d+)$/.exec(v);
+  return m ? { before: m[1], digits: m[2], n: Number(m[2]) } : null;
 }
 function reveal(v, names) {
   if (isSymbol(v)) return names.has(v) ? names.get(v) : v;
@@ -90,7 +108,7 @@ export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 200
   };
   return { send, request, say, psp, adminKey, webhookSecret, hurry }; // hurry: this service does everything before it answers
 }
-const newNames = (from) => { const n = new Map(from); n.keysOf = new Map(from?.keysOf); n.lenient = from?.lenient; return n; };
+const newNames = (from) => { const n = new Map(from); n.keysOf = new Map(from?.keysOf); n.lenient = from?.lenient; n.counted = from?.counted; n.alone = from?.alone; n.past = new Map(from?.past); return n; };
 
 // What tells one row of a list from another: its id, or the first name in it (a line of the stock has a product_id and no id).
 const rowKey = (row) => { const f = isSymbol(row?.id) ? 'id' : Object.keys(row || {}).find((x) => isSymbol(row[x])); return (x) => (f ? String(x?.[f]) : JSON.stringify(x)); };
@@ -102,7 +120,7 @@ function own(k, step, expected, actual, before, names) {
   const out = { ...actual };
   for (const [f, e] of Object.entries(expected || {})) {
     if (Array.isArray(e) && Array.isArray(actual[f])) { const key = rowKey(e[0]); const old = new Set((before?.[f] || []).map(key)); out[f] = actual[f].filter((x) => !old.has(key(x))); }
-    else if (typeof e === 'number' && Number.isInteger(actual[f]) && Number.isInteger(before?.[f])) out[f] = actual[f] - before[f];
+    else if (typeof e === 'number' && !k.counted?.has(f) && Number.isInteger(actual[f]) && Number.isInteger(before?.[f])) out[f] = actual[f] - before[f];
   }
   return out;
 }
@@ -111,7 +129,7 @@ function own(k, step, expected, actual, before, names) {
 const idsOf = (...steps) => steps.flatMap((s) => namesIn(s.args));
 
 export class Session {
-  constructor(k, link) { this.k = k; this.link = link; this.names = newNames(); this.log = []; this.before = new Map(); this.state = emptyState(k); this.idems = []; this.touched = new Set(); this.now = k.now ?? Date.now(); }
+  constructor(k, link) { this.k = k; this.link = link; this.names = newNames({ counted: k.counted, [Symbol.iterator]: () => [][Symbol.iterator]() }); this.log = []; this.before = new Map(); this.state = emptyState(k); this.idems = []; this.touched = new Set(); this.now = k.now ?? Date.now(); }
   fail(what) { throw new Wrong(`${this.log.map((l, i) => `${i + 1}. ${l}`).join('\n')}\n=> ${what}`); }
 
   // The totals before the story, for the reads that it will ask.
@@ -256,7 +274,7 @@ async function raceOnce(k, link, plan, seed, alone = false) {
   const rc = renew(k, plan);
   {
     const t = new Session(k, link);
-    t.alone = alone;
+    t.alone = t.names.alone = alone;
     const now = t.now;
     const start = play(k, rc.prefix, now).at(-1).state;
     // Any order of the calls ends in a state; the reads that show the difference are asked before too.
@@ -577,7 +595,7 @@ export async function endedInOutage(k, link, x, { patience = link.hurry ? 3000 :
 
 // Many people at once, each with their own things: everybody is attended.
 export async function crowd(k, link, prefix, step, { n = 30 } = {}) {
-  const all = Array.from({ length: n }, () => { const [p, s] = renew(k, [prefix, step]); const t = new Session(k, link); t.alone = true; return Object.assign(t, { prefix: p, last: s }); });
+  const all = Array.from({ length: n }, () => { const [p, s] = renew(k, [prefix, step]); const t = new Session(k, link); t.alone = t.names.alone = true; return Object.assign(t, { prefix: p, last: s }); });
   for (let i = 0; i < n; i += 10) await Promise.all(all.slice(i, i + 10).map(async (t) => { await t.run(t.prefix, { quick: true }); await t.ready(t.last); }));
   const a = exec(k, all[0].state, all[0].last, all[0].now);
   const rs = await Promise.all(all.map((t) => link.send(...link.request(t.last, t.names))));
@@ -585,4 +603,11 @@ export async function crowd(k, link, prefix, step, { n = 30 } = {}) {
   t.log = [`${n} times at the same moment, each with other people and things: ${link.say(step, t.names)}`];
   const bad = rs.filter((r) => !good(r));
   if (a.kind === 'ok' && bad.length) t.fail(`all of them fit, but ${bad.length} did not work, for example ${bad[0].status} ${short(bad[0].text)}`);
+  if (a.kind === 'ok' && !bad.length) for (const [f, v] of Object.entries(a.value || {})) if (k.counted?.has(f) && counter(v)) {
+    const got = rs.map((r) => counter(r.json?.[f])); if (got.some((x) => !x)) continue;
+    for (const kind of new Set(got.map((x) => x.before))) {
+      const ns = got.filter((x) => x.before === kind).map((x) => x.n).sort((p, q) => p - q);
+      if (ns.some((x, i) => i && x !== ns[i - 1] + 1)) t.fail(`"${f}" must go up one by one, without gaps or repeats, got ${ns.map((x) => kind + x).join(', ')}`);
+    }
+  }
 }
