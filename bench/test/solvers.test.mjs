@@ -15,7 +15,7 @@ import { AGENT_ARMS, buildAgentPrompt } from '../src/prompts.mjs';
 import { installContract, installGauge } from '../src/gauge/install.mjs';
 import { startPsp } from '../src/psp.mjs';
 import { installCatalog, loadPieces } from '../src/catalog/install.mjs';
-import { collectChanges } from '../src/solvers/agent.mjs';
+import { collectChanges, contractFiles, handFiles } from '../src/solvers/agent.mjs';
 import { claudeCode } from '../src/solvers/claude-code.mjs';
 import { codex } from '../src/solvers/codex.mjs';
 import { createSolver } from '../src/solvers/index.mjs';
@@ -110,6 +110,17 @@ test('the gauge of a contract runs away from the repository, says what fails and
   const f = await new Promise((resolve) => execFile(path.join(dir, 'gauge'), ['--url', url, '--seconds', '1', '--only', 'story-1'], { env: { PATH: process.env.PATH, ADMIN_KEY: 'k' } }, (e, stdout) => resolve({ code: e?.code ?? 0, stdout })));
   assert.equal(f.code, 1);
   assert.match(f.stdout, /^FAIL story-1: .+/);
+});
+
+test('the gauge of the arm workshop-mixed takes the checks by hand of its run too', (t) => {
+  const dir = tmp(t);
+  for (const f of ['shop-1.mjs', 'shop-1.2.mjs', 'shop-10.mjs', 'checks-shop-1.mjs', 'checks-shop-10.mjs']) fs.writeFileSync(path.join(dir, f), '');
+  const names = (list) => list.map((f) => path.basename(f));
+  assert.deepEqual(names(contractFiles(dir, 'shop', 1)), ['shop-1.mjs', 'shop-1.2.mjs']);
+  assert.deepEqual(names(handFiles(dir, 'shop', 1)), ['checks-shop-1.mjs']);
+  assert.throws(() => handFiles(dir, 'shop', 2), /no checks by hand/);
+  const tools = tmp(t); installContract(tools, contractFiles(dir, 'shop', 1), handFiles(dir, 'shop', 1));
+  assert.match(fs.readFileSync(path.join(tools, 'gauge'), 'utf8'), /contract\.mjs" "[^"]*contract-2\.mjs" "[^"]*checks\.mjs" "\$@"/);
 });
 
 test('the gauge runs away from the repository, says what fails and exits with 1', async (t) => {

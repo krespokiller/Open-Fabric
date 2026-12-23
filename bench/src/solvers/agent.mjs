@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { InfraError, ROOT, copyDir, sh, tail } from '../util.mjs';
-import { buildAgentPrompt, usesCatalog, usesContract, usesGauge } from '../prompts.mjs';
+import { buildAgentPrompt, usesCatalog, usesContract, usesHand, usesGauge } from '../prompts.mjs';
 import { installCatalog } from '../catalog/install.mjs';
 import { installContract, installGauge } from '../gauge/install.mjs';
 import { listFiles } from '../workspace.mjs';
@@ -72,6 +72,13 @@ export const contractFiles = (dir, task, run) => {
   return [`${task}-${run}.mjs`, ...others].map((f) => path.join(dir, f));
 };
 
+// The checks by hand of a run, for the arms that use them: checks-booking-3.mjs, and checks-booking-3.2.mjs for a second author.
+export const handFiles = (dir, task, run) => {
+  const found = fs.readdirSync(dir).filter((f) => f.startsWith(`checks-${task}-${run}.`) && f.endsWith('.mjs')).sort((a, b) => a.length - b.length || a.localeCompare(b));
+  if (!found.length) throw new Error(`there are no checks by hand for run ${run} of ${task}`);
+  return found.map((f) => path.join(dir, f));
+};
+
 export function agentSolver(cli, { modelConfig, maxCostUsd, timeoutMs, catalog, contracts, pgAdminUrl, localPsp }) {
   return {
     name: cli.name,
@@ -92,7 +99,7 @@ export function agentSolver(cli, { modelConfig, maxCostUsd, timeoutMs, catalog, 
         fs.mkdirSync(tools);
         if (usesCatalog(arm)) await installCatalog(tools, stack, catalog);
         if (usesGauge(arm)) installGauge(tools, task);
-        if (usesContract(arm)) installContract(tools, contractFiles(contracts, task.name, runIndex));
+        if (usesContract(arm)) installContract(tools, contractFiles(contracts, task.name, runIndex), usesHand(arm) ? handFiles(contracts, task.name, runIndex) : []);
         const prompt = buildAgentPrompt({ stack, arm, task, feedback });
         const run = await withDevDatabase(pgAdminUrl, (db) => runSandboxed(cli.command({ model: modelConfig.model, maxCostUsd }), {
           cwd: project,

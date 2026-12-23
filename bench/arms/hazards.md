@@ -1,0 +1,12 @@
+- A text with a zero byte (`\u0000`), which PostgreSQL refuses. An empty text, a very long one, one with quotes, accents or emoji.
+- A number that is too big for its column, negative, with decimals, or sent as text.
+- A day or a time that does not exist, such as `2031-02-30` or `2031-13-01`, or in another format.
+- A field that is missing, is `null` or has another type. A body that is not JSON. An id that does not exist or has another shape.
+- Bad data is refused with a 4xx and never ends in a 500, in the body, in the path and in the query, and a refused call changes nothing.
+- The same call many times at once, or two people who want the last one at the same moment: no limit may be passed.
+- The same request sent again with the same `Idempotency-Key`, one after the other and at the same moment. The same key with other data, or from another person.
+- A person who asks for or changes what belongs to somebody else, a wrong key, no key.
+- An event of a provider that is forged, old, repeated, out of order or for another amount.
+- A provider that fails, does not answer or answers late: nothing is charged twice and nothing is left halfway.
+- Long lists: they are complete and in the order that was asked for, also when two rows are equal.
+- Limits of the business exactly at the limit, one below and one above.

@@ -25,10 +25,13 @@ export const KIT_ARMS = ['kit-bare', 'kit-tests'];
 // agent can run as often as it wants. The gauge is never the judge: another author wrote that one.
 // The arms that end in -contract have the same command, but nobody wrote its checks: an agent like the one under test wrote the
 // rules from the same brief, before the run, and the kit of gauge-lab/ makes the checks from them. Each run has its own contract.
-export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge', 'workshop-contract', 'line-contract'];
+// `workshop-mixed` adds checks that another agent like it wrote by hand from the same brief; the contracts throw out the wrong ones.
+// `workshop-list` is the cheap rival of all of them: one page of what usually breaks, for any service, and no command.
+export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge', 'workshop-contract', 'line-contract', 'workshop-list', 'workshop-mixed'];
 export const usesCatalog = (arm) => arm.startsWith('line');
 export const usesGauge = (arm) => arm.endsWith('-gauge');
-export const usesContract = (arm) => arm.endsWith('-contract');
+export const usesContract = (arm) => arm.endsWith('-contract') || arm.endsWith('-mixed');
+export const usesHand = (arm) => arm.endsWith('-mixed');
 const CATALOG_TEXT = 'This machine has a local catalog of verified pieces of code, reached with the command `pieces` (`pieces list`, `pieces show NAME`, `pieces add NAME`). Look there before writing. When a piece covers part of the task, install it instead of writing that part again, and then change or add only what the task asks for and the piece does not do.';
 const GAUGE_TEXT = 'This machine has an independent gauge for this service, reached with the command `gauge`. It sends real requests to your running service (by default at http://127.0.0.1:8080; `gauge --url URL` for another address) and says what fails. Run it when the service works, fix what it finds and run it again until everything passes. It does not cover everything the task asks for.';
 const CONTRACT_TEXT = `${GAUGE_TEXT} Its checks come from the business rules that somebody else wrote from this same task, so the rules can hold a mistake: when a failure contradicts the task, the task is right.`;
@@ -38,6 +41,8 @@ const EXTRA = {
   'line-gauge': `${CATALOG_TEXT}\n\n${GAUGE_TEXT}`,
   'workshop-contract': CONTRACT_TEXT,
   'line-contract': `${CATALOG_TEXT}\n\n${CONTRACT_TEXT}`,
+  'workshop-mixed': CONTRACT_TEXT.replace('Its checks come from the business rules that somebody else wrote from this same task, so the rules can hold a mistake', 'Its checks come from this same task: some from the business rules that somebody else wrote, some written by hand. They can hold a mistake'),
+  'workshop-list': () => `Services like this one fail in production in known ways. Whatever the task says or leaves out, try each of these on your running service before you finish, and correct what fails:\n\n${read('arms/hazards.md').trim()}`,
   checklist: () => `Services like this one fail in production in known ways. Whatever the task says or leaves out, the result must hold against these risks:\n\n${read('arms/checklist.md').trim()}`,
 };
 
