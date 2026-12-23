@@ -9,7 +9,8 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { differences } from '../gauge-lab/kit/cross.mjs';
 import { serve } from '../gauge-lab/kit/serve.mjs';
-import { exec, emptyState, badValues, many, rows, text } from '../gauge-lab/kit/model.mjs';
+import { exec, emptyState, renew, badValues, many, rows, text } from '../gauge-lab/kit/model.mjs';
+import { play } from '../gauge-lab/kit/plan.mjs';
 import { copyKit } from '../src/gauge/install.mjs';
 import { load, loadAll, plan, planOnce, advice, assumptions, checksOf, runChecks, connect } from '../gauge-lab/kit/check.mjs';
 
@@ -404,6 +405,19 @@ export default { state: () => ({ dishes: [] }), calls: {
   const front = http.createServer(async (req, res) => { let raw = ''; for await (const x of req) raw += x; try { const b = JSON.parse(raw); if (b && typeof b === 'object' && !Array.isArray(b)) raw = JSON.stringify({ ...b, extras: b.extras ?? [], tags: b.tags ?? [] }); } catch { /* it goes on as it is */ } const r = await fetch(`http://127.0.0.1:${app.port}${req.url}`, { method: req.method, headers: { authorization: req.headers.authorization || '', 'content-type': 'application/json' }, body: raw || undefined }); res.writeHead(r.status, { 'content-type': 'application/json' }); res.end(await r.text()); });
   await new Promise((r) => front.listen(0, '127.0.0.1', r));
   try { assert.deepEqual((await runChecks(checksOf(c, q, connect(c, { base: `http://127.0.0.1:${front.address().port}`, adminKey: 'adm', webhookSecret: 's', psp: null })))).filter((r) => !r.pass).map((r) => `${r.id} ${r.error}`), []); } finally { front.close(); front.closeAllConnections(); await app.close(); }
+});
+
+test('a code that the contract writes in capitals is renewed with the rest', async () => {
+  const { k: c } = await load(write('codes.mjs', `import { text, ref } from './kit/model.mjs';
+export default { state: () => ({ codes: [] }), calls: {
+  add: { who: 'admin', call: 'POST /codes', status: 201, body: { code: text() }, run: (s, a, x) => { const code = a.code.toUpperCase(); if (s.codes.some((y) => y.code === code)) x.refuse('it is there'); const d = { id: x.fresh('code'), code, used: false }; s.codes.push(d); return d; } },
+  use: { who: 'admin', call: 'POST /uses', status: 201, body: { code: ref((s) => s.codes.flatMap((y) => [y.code, y.code.toLowerCase()])) }, run: (s, a, x) => { const d = s.codes.find((y) => y.code === a.code.toUpperCase()) || x.refuse('no such code'); if (d.used) x.refuse('it was used'); d.used = true; return { id: x.fresh('use'), code: d.code }; } },
+} };`));
+  const q = plan(c, { ms: 1000 });
+  // A story with new names has to go as it went in the plan: if only some of the names are new, the code is not there.
+  const goes = (steps) => play(c, steps, c.planned).map((x) => x.a.kind).join();
+  assert.ok(q.stories.some((st) => st.steps.some((x) => x.step.call === 'use')));
+  for (const st of q.stories) assert.equal(goes(renew(c, st.steps)), goes(st.steps));
 });
 
 test('the tool runs in the folder of an author, with nothing else of the repository', async () => {

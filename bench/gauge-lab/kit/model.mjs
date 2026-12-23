@@ -133,7 +133,7 @@ const list = (v, state, now, made = {}) => { globalThis.$laps = 0; const l = typ
 let serial = 0;
 let tags = 0;
 export const newTag = () => ++tags;
-let RUN = randomUUID().slice(0, 6);
+let RUN = String(100_000 + randomUUID().replace(/\D/g, '').slice(0, 5) % 900_000); // only digits: a contract may write a name in capitals, and it has to be renewed too
 let copies = Math.floor(Math.random() * 1e9); // the same plan may run many times on one service, and its names never repeat
 // The names of a plan that another process made (planOnce in check.mjs).
 export const adopt = (names) => { if (!names) return { run: RUN, tags }; RUN = names.run; tags = Math.max(tags, names.tags); return names; };
