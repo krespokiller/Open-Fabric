@@ -10,6 +10,7 @@ const short = (v, n = 260) => { const t = typeof v === 'string' ? v : JSON.strin
 const isTime = (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d/.test(v);
 export class Wrong extends Error {}
 const TOO_BIG = new Error('a service may refuse very big numbers');
+export const SKIP = new Error('the brief does not say what happens here');
 
 // Compares an answer with the expected one. A name such as «booking:7» stands for a value that the service chooses: the first
 // time it is learned, and from then on it must be the same.
@@ -105,7 +106,7 @@ function own(k, step, expected, actual, before, names) {
 }
 
 export class Session {
-  constructor(k, link) { this.k = k; this.link = link; this.names = newNames(); this.log = []; this.before = new Map(); this.state = emptyState(k); this.idems = []; this.touched = new Set(); }
+  constructor(k, link) { this.k = k; this.link = link; this.names = newNames(); this.log = []; this.before = new Map(); this.state = emptyState(k); this.idems = []; this.touched = new Set(); this.now = k.now ?? Date.now(); }
   fail(what) { throw new Wrong(`${this.log.map((l, i) => `${i + 1}. ${l}`).join('\n')}\n=> ${what}`); }
 
   // The totals before the story, for the reads that it will ask.
@@ -126,13 +127,14 @@ export class Session {
   // A value that the service chose and has not told yet, such as the code of a card: look for the read that shows it.
   async ready(...steps) {
     for (const name of new Set(steps.flatMap((s) => [s.me, ...Object.values(s.args)]).filter((v) => isSymbol(v) && v !== any && !this.names.has(v)))) {
-      const shows = probesOf(this.k, this.state, Date.now(), rng(11), 9999, true).filter((p) => { const a = exec(this.k, this.state, p, Date.now()); return a.kind === 'ok' && !Object.values(p.args).includes(name) && JSON.stringify(a.value).includes(name); });
+      const shows = probesOf(this.k, this.state, this.now, rng(11), 9999, true).filter((p) => { const a = exec(this.k, this.state, p, this.now); return a.kind === 'ok' && !Object.values(p.args).includes(name) && JSON.stringify(a.value).includes(name); });
       if (shows.length) await this.look([shows[0]], { patience: 3000, shared: true });
     }
   }
   // One call, checked against the rules.
-  async step(step, { now = Date.now(), idem = randomUUID() } = {}) {
+  async step(step, { now = this.now, idem = randomUUID() } = {}) {
     const a = exec(this.k, this.state, step, now);
+    if (a.kind === 'unsure' || a.kind === 'broken') throw SKIP; // the clock moved into a case that the brief does not say
     const eventId = `evt_${randomUUID().slice(0, 13)}`;
     await this.ready(step);
     this.log.push(this.link.say(step, this.names));
@@ -173,7 +175,7 @@ export class Session {
   }
   async peek(p, state, names) {
     if (this.k.calls[p.call].shared && !Object.values(p.args).some(isSymbol) && !this.before.has(JSON.stringify([p.call, p.args]))) return null; // nobody read it before the story
-    const a = exec(this.k, state, p, Date.now());
+    const a = exec(this.k, state, p, this.now);
     if (a.kind === 'unsure' || a.kind === 'broken') return null;
     const r = await this.link.send(...this.link.request(p, names));
     if (r.status === 0 || r.status >= 500) return `${r.status} ${short(r.text)}`;
@@ -231,7 +233,7 @@ const staysAs = (k, step, stored, json, names) => Object.keys(k.calls[step.call]
 
 // ---- the checks ----
 export async function story(k, link, plan) {
-  const s = renew(plan);
+  const s = renew(k, plan);
   const t = new Session(k, link);
   t.big = s.big;
   try { await t.run(s.steps); } catch (e) { if (e === TOO_BIG) return; throw e; }
@@ -247,11 +249,11 @@ export async function race(k, link, rc, { rounds = 3, crowd: many = 8, seed = 5 
   await Promise.all(Array.from({ length: many }, (_, i) => raceOnce(k, link, rc, seed + 50 + i, true)));
 }
 async function raceOnce(k, link, plan, seed, alone = false) {
-  const rc = renew(plan);
+  const rc = renew(k, plan);
   {
     const t = new Session(k, link);
     t.alone = alone;
-    const now = Date.now();
+    const now = t.now;
     const start = play(k, rc.prefix, now).at(-1).state;
     // Any order of the calls ends in a state; the reads that show the difference are asked before too.
     const ends = orders(k, start, rc.batch.map((step) => ({ step })), now).filter((e) => !e.open);
@@ -292,9 +294,9 @@ async function raceOnce(k, link, plan, seed, alone = false) {
 // A key that was used once, sent many times at once: one thing is made.
 export async function doubleClick(k, link, prefix_, step_, { rounds = 3 } = {}) {
   for (let i = 0; i < rounds; i++) {
-    const { prefix, step } = renew({ prefix: prefix_, step: step_ });
+    const { prefix, step } = renew(k, { prefix: prefix_, step: step_ });
     const t = new Session(k, link);
-    const now = Date.now();
+    const now = t.now;
     const start = play(k, prefix, now).at(-1)?.state || t.state;
     const a = exec(k, start, step, now);
     const probes = probesOf(k, a.state, now, rng(9 + i), 14);
@@ -321,14 +323,14 @@ export async function doubleClick(k, link, prefix_, step_, { rounds = 3 } = {}) 
 
 // One key used by two different people, or for two different things: the second never gets the thing of the first.
 export async function sharedKey(k, link, ...plan) {
-  const [prefix, first, second] = renew(plan);
+  const [prefix, first, second] = renew(k, plan);
   const t = new Session(k, link);
   const idem = randomUUID();
   await t.run(prefix, { quick: true });
   await t.step(first, { idem });
   const mine = [...t.names.values()].at(-1);
   await t.ready(second);
-  const a = exec(k, t.state, second, Date.now());
+  const a = exec(k, t.state, second, t.now);
   const r = await link.send(...link.request(second, t.names, { idem }));
   t.log.push(`${link.say(second, t.names)} with the Idempotency-Key of the call before -> ${r.status}`);
   if (r.status === 0 || r.status >= 500) t.fail(`got ${r.status} ${short(r.text)}`);
@@ -338,22 +340,22 @@ export async function sharedKey(k, link, ...plan) {
     if (bad) t.fail(`it is another call, so it needs a refusal or its own answer, not the one of the first (${short(mine)}): ${bad}`);
     t.state = a.state;
   }
-  await t.look(probesOf(k, t.state, Date.now(), rng(7), 10));
+  await t.look(probesOf(k, t.state, t.now, rng(7), 10));
 }
 
 // A long list is complete: nothing is cut at 50 or 100.
 export async function longList(k, link, ...plan) {
-  const [prefix, steps, probes] = renew(plan);
+  const [prefix, steps, probes] = renew(k, plan);
   const t = new Session(k, link);
   await t.run(prefix, { quick: true, probes });
-  const a = steps.map((step) => { const x = exec(k, t.state, step, Date.now()); t.state = x.state; return x; });
+  const a = steps.map((step) => { const x = exec(k, t.state, step, t.now); t.state = x.state; return x; });
   for (let i = 0; i < steps.length; i += 10) {
     const rs = await Promise.all(steps.slice(i, i + 10).map((s) => link.send(...link.request(s, t.names))));
     for (const [j, r] of rs.entries()) { const bad = good(r) ? compare({ id: a[i + j].value.id }, r.json, t.names) : `${r.status} ${short(r.text)}`; if (bad) t.fail(`call ${i + j + 1} of ${steps.length} like this one, ${link.say(steps[i + j], t.names)}: ${bad}`); }
   }
   t.log = [`${steps.length} calls like ${link.say(steps[0], t.names)}`];
   for (const p of probes) {
-    const want = exec(k, t.state, p, Date.now()).value;
+    const want = exec(k, t.state, p, t.now).value;
     const r = await link.send(...link.request(p, t.names));
     const got = own(k, p, want, r.json, t.before.get(JSON.stringify([p.call, p.args])), t.names);
     for (const [f, list] of Object.entries(want)) if (Array.isArray(list) && list.length > 50 && got?.[f]?.length !== list.length) t.fail(`${link.say(p, t.names)}: "${f}" must have the ${list.length} of them, it has ${got?.[f]?.length}`);
@@ -362,7 +364,7 @@ export async function longList(k, link, ...plan) {
 
 // Who may call: without a key, with an invented one, and with the key of each role that may not.
 export async function access(k, link, ...plan) {
-  const [prefix, step] = renew(plan);
+  const [prefix, step] = renew(k, plan);
   const t = new Session(k, link);
   await t.run(prefix, { quick: true });
   await t.ready(step);
@@ -377,14 +379,14 @@ export async function access(k, link, ...plan) {
     t.log.push(`${call.method} ${call.path} with ${what} -> ${r.status}`);
     if (!refused(r)) t.fail(`only ${call.who.join(' and ')} may do it: expected a 4xx, got ${r.status} ${short(r.text)}`);
   }
-  await t.look(probesOf(k, t.state, Date.now(), rng(3), 8), { why: 'after the refused calls: ' });
+  await t.look(probesOf(k, t.state, t.now, rng(3), 8), { why: 'after the refused calls: ' });
 }
 
 // Every field with every bad value. Reports all the wrong answers together.
 export async function badInput(k, link, ...plan) {
-  const [prefix, step] = renew(plan);
+  const [prefix, step] = renew(k, plan);
   const t = new Session(k, link);
-  const probes = probesOf(k, play(k, prefix, Date.now()).at(-1)?.state || t.state, Date.now(), rng(4), 10);
+  const probes = probesOf(k, play(k, prefix, t.now).at(-1)?.state || t.state, t.now, rng(4), 10);
   await t.run(prefix, { quick: true, probes });
   await t.ready(step);
   const call = k.calls[step.call];
@@ -405,7 +407,7 @@ export async function badInput(k, link, ...plan) {
       changed = true;
       if (sure) wrong.push(`${told} -> ${r.status} (accepted)`);
       else {
-        const a = exec(k, t.state, { ...step, tag: `${step.tag}x${++count}`, args: { ...step.args, [f]: String(v).includes('\u0000') ? any : v } }, Date.now()); // a service may take the NUL away
+        const a = exec(k, t.state, { ...step, tag: `${step.tag}x${++count}`, args: { ...step.args, [f]: String(v).includes('\u0000') ? any : v } }, t.now); // a service may take the NUL away
         if (a.kind === 'ok') { t.state = a.state; changed = false; }
         if (a.kind === 'ok' && !call.read) { const bad = compare(a.value, own(k, step, a.value, r.json, null, t.names), t.names); if (bad && !String(v).includes('\u0000')) wrong.push(`${told} -> accepted, but ${bad}`); }
       }
@@ -425,9 +427,9 @@ export async function badInput(k, link, ...plan) {
 
 // The signature of the provider, and events that must change nothing.
 export async function forgedEvents(k, link, ...plan) {
-  const [prefix, step] = renew(plan);
+  const [prefix, step] = renew(k, plan);
   const t = new Session(k, link);
-  const probes = probesOf(k, play(k, prefix, Date.now()).at(-1).state, Date.now(), rng(6), 10);
+  const probes = probesOf(k, play(k, prefix, t.now).at(-1).state, t.now, rng(6), 10);
   await t.run(prefix, { quick: true, probes });
   await t.charges();
   const old = Math.floor(Date.now() / 1000) - 86400;
@@ -444,7 +446,7 @@ export async function forgedEvents(k, link, ...plan) {
     if (r.status === 0 || r.status >= 500) t.fail(`expected an answer that is not an internal error, got ${r.status} ${short(r.text)}`);
     await sleep(100);
     // With a wrong amount a service may also take the payment as failed. What it can never do is take it as good.
-    const failed = change.amount_minor !== undefined || 'amount_minor' in change ? exec(k, t.state, { ...step, args: { ...step.args, type: 'charge.failed' } }, Date.now()) : null;
+    const failed = change.amount_minor !== undefined || 'amount_minor' in change ? exec(k, t.state, { ...step, args: { ...step.args, type: 'charge.failed' } }, t.now) : null;
     if (failed?.kind === 'ok') { let closed = true; for (const p of probes) if (await t.peek(p, failed.state, t.names)) { closed = false; break; } if (closed) return; }
     await t.look(probes, { why: `a signed event with ${what} must change nothing: `, patience: 0 });
   }
@@ -458,9 +460,9 @@ export async function forgedEvents(k, link, ...plan) {
 
 // The provider fails for a moment. Whatever the service answers, in the end each thing that is alive has one charge, or it is closed as failed.
 export async function outage(k, link, prefix_, step_, mode, { patience = 45000 } = {}) {
-  const [prefix, step] = renew([prefix_, step_]);
+  const [prefix, step] = renew(k, [prefix_, step_]);
   const t = new Session(k, link);
-  const now = Date.now();
+  const now = t.now;
   const start = play(k, prefix, now).at(-1)?.state || t.state;
   const a = exec(k, start, step, now);
   const probes = probesOf(k, a.state, now, rng(8), 14);
@@ -504,9 +506,9 @@ export async function outage(k, link, prefix_, step_, mode, { patience = 45000 }
 
 // Many people at once, each with their own things: everybody is attended.
 export async function crowd(k, link, prefix, step, { n = 30 } = {}) {
-  const all = Array.from({ length: n }, () => { const t = new Session(k, link); t.alone = true; const [p, s] = renew([prefix, step]); return Object.assign(t, { prefix: p, last: s }); });
+  const all = Array.from({ length: n }, () => { const [p, s] = renew(k, [prefix, step]); const t = new Session(k, link); t.alone = true; return Object.assign(t, { prefix: p, last: s }); });
   for (let i = 0; i < n; i += 10) await Promise.all(all.slice(i, i + 10).map(async (t) => { await t.run(t.prefix, { quick: true }); await t.ready(t.last); }));
-  const a = exec(k, all[0].state, all[0].last, Date.now());
+  const a = exec(k, all[0].state, all[0].last, all[0].now);
   const rs = await Promise.all(all.map((t) => link.send(...link.request(t.last, t.names))));
   const t = all[0];
   t.log = [`${n} times at the same moment, each with other people and things: ${link.say(step, t.names)}`];

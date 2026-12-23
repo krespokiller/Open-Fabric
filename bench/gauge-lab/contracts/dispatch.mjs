@@ -30,7 +30,7 @@ export default {
       run: (s, a, x) => { const d = { id: x.fresh('delivery'), status: 'open', address: a.address, distance_m: a.distance_m, cash_minor: a.cash_minor, deliver_by: a.deliver_by, courier_id: null, finished_at: null, fee_minor: null }; s.deliveries.push(d); return d; },
     },
     open: {
-      who: ['admin', 'courier'], call: 'GET /deliveries/open', shared: true,
+      who: ['admin', 'courier'], call: 'GET /deliveries/open',
       run: (s) => ({ deliveries: s.deliveries.filter((d) => d.status === 'open').sort((a, b) => Date.parse(a.deliver_by) - Date.parse(b.deliver_by)) }),
     },
     read: { who: ['courier', 'admin'], call: 'GET /deliveries/{id}', path: { id: deliveries }, run: (s, a, x) => { const d = find(s, a.id, x); if (x.me.role === 'courier' && d.courier_id !== x.me.id) x.unsure('may a courier read a delivery of another?'); return d; } },
@@ -93,7 +93,7 @@ export default {
       },
     },
     report: {
-      who: 'admin', call: 'GET /reports/day', shared: true, query: { date: day((s) => s.deliveries.filter((d) => d.finished_at).map((d) => d.finished_at.slice(0, 10))) },
+      who: 'admin', call: 'GET /reports/day', query: { date: day((s) => s.deliveries.filter((d) => d.finished_at).map((d) => d.finished_at.slice(0, 10))) },
       run: (s, a) => {
         const ds = s.deliveries.filter((d) => d.finished_at && d.finished_at.slice(0, 10) === a.date);
         const ok = ds.filter((d) => d.status === 'delivered');

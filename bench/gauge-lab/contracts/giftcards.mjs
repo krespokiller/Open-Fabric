@@ -81,7 +81,7 @@ export default {
       },
     },
     report: {
-      who: 'admin', call: 'GET /reports/money', shared: true,
+      who: 'admin', call: 'GET /reports/money',
       run: (s, a, x) => {
         const paid = s.cards.filter((c) => c.status === 'active');
         const sum = (list, f) => list.reduce((n, c) => n + f(c), 0);

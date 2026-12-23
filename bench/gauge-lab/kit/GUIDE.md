@@ -68,7 +68,6 @@ export default {
     },
     report: {
       who: 'admin', call: 'GET /report',
-      shared: true,                        // its numbers and lists hold the data of everybody, not of one person or thing
       run: (s) => ({ open_loans: s.loans.filter((l) => l.open).length }),
     },
   },

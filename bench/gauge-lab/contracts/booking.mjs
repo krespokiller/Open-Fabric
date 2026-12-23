@@ -33,7 +33,7 @@ export default {
       who: 'admin', call: 'POST /rooms', status: 201, body: { name: text(), hourly_price_minor: int(0, null, { skip: [0], try: [1003, 1777, 2351, 2000, 1] }) },
       run: (s, a, x) => { const r = { id: x.fresh('room'), ...a }; s.rooms.push(r); return r; },
     },
-    rooms: { who: ['admin', 'customer'], call: 'GET /rooms', shared: true, run: (s) => ({ rooms: s.rooms }) },
+    rooms: { who: ['admin', 'customer'], call: 'GET /rooms', run: (s) => ({ rooms: s.rooms }) },
     free: {
       who: ['admin', 'customer'], call: 'GET /rooms/{id}/availability', path: { id: rooms }, query: { date: days },
       run: (s, a, x) => {
@@ -87,7 +87,7 @@ export default {
       },
     },
     report: {
-      who: 'admin', call: 'GET /reports/bookings', shared: true, query: { from: days, to: days },
+      who: 'admin', call: 'GET /reports/bookings', query: { from: days, to: days },
       run: (s, a, x) => {
         if (a.from > a.to) x.unsure('days in the wrong order');
         const bs = s.bookings.filter((b) => dayOf(b.start) >= a.from && dayOf(b.start) <= a.to);

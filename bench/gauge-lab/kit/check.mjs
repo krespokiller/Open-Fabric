@@ -2,10 +2,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { any, prepare, exec, rng } from './model.mjs';
+import { any, prepare, exec, rng, planTime } from './model.mjs';
 import { loadMutants } from './mutants.mjs';
 import { planStories, planRaces, planPairs, play, renamed } from './plan.mjs';
-import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, outage, crowd, Wrong } from './service.mjs';
+import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, outage, crowd, Wrong, SKIP } from './service.mjs';
 
 export async function load(file, { copies = true } = {}) {
   const full = path.resolve(file);
@@ -19,8 +19,10 @@ export async function load(file, { copies = true } = {}) {
   return { k, problems: k.problems };
 }
 
-export function plan(k, { now = Date.now(), seed = 1, ms = 8000 } = {}) {
+export function plan(k, { now = planTime(), seed = 1, ms = 8000 } = {}) {
+  k.planned = now;
   const p = planStories(k, k.copies || [], { now, seed, ms });
+  findShared(k, p.stories, now, seed + 7);
   const races = p.stories.length ? planRaces(k, p.stories, { now, seed: seed + 1, ms: ms * 0.6 }) : [];
   // For each call, the shortest story that makes it work: from there the machine tries wrong people and wrong data.
   const ways = new Map();
@@ -37,6 +39,29 @@ export function plan(k, { now = Date.now(), seed = 1, ms = 8000 } = {}) {
   return { ...p, races, ways, ...planPairs(k, ways, p.stories, now, seed + 2) };
 }
 
+// Which reads hold the data of everybody? Those whose answer changes when other people live another story next to this one. The
+// service keeps the data of all the checks before, so these reads can only be compared with what they said at the start.
+function findShared(k, stories, now, seed) {
+  const r = rng(seed);
+  const some = stories.filter((s) => !s.big && s.steps.length);
+  const twins = some.slice(0, 12).map((s) => renamed(k, s.steps, r).steps);
+  for (const s of some) {
+    const open = s.steps.flatMap((st, i) => st.probes.filter((pr) => k.calls[pr.call] && !k.calls[pr.call].shared).map((pr) => ({ pr, i })));
+    if (!open.length) continue;
+    const alone = play(k, s.steps, now);
+    for (const twin of twins) {
+      const beside = play(k, [...twin, ...s.steps], now).slice(twin.length);
+      for (const { pr, i } of open) {
+        if (k.calls[pr.call].shared) continue;
+        // A step that the twin made fail (the same email, for example) would change the answer for another reason.
+        if (alone.slice(0, i + 1).some((x, j) => x.a.kind !== beside[j].a.kind)) continue;
+        const [a, b] = [exec(k, alone[i].state, pr, now), exec(k, beside[i].state, pr, now)];
+        if (a.kind === 'ok' && b.kind === 'ok' && JSON.stringify(a.value) !== JSON.stringify(b.value)) k.calls[pr.call].shared = true;
+      }
+    }
+  }
+}
+
 // Problems of the contract that can be seen without a service.
 export function advice(k, p) {
   const out = p.broken.map((b) => `the rules break: ${b}`);
@@ -47,7 +72,7 @@ export function advice(k, p) {
 }
 
 // What the contract takes for granted in points that briefs often leave open. Each one is a question: which sentence says so?
-export function assumptions(k, p, now = Date.now()) {
+export function assumptions(k, p, now = k.planned) {
   const out = new Set();
   const label = (c) => `${c.name} (${c.call})`;
   for (const s of p.stories.filter((x) => !x.big)) {
@@ -81,7 +106,7 @@ export function assumptions(k, p, now = Date.now()) {
 
 export function checksOf(k, p, link) {
   const out = [];
-  const add = (id, name, fn) => out.push({ id, name, fn });
+  const add = (id, name, fn) => out.push({ id, name, fn: async () => { try { await fn(); } catch (e) { if (e !== SKIP) throw e; } } });
   p.stories.forEach((s, i) => add(`story-${i + 1}`, `Rules: ${[...new Set(s.steps.map((x) => x.step.call))].join(', ')}`, () => story(k, link, s)));
   p.races.forEach((r, i) => add(`race-${i + 1}`, `At the same moment: ${r.kind}`, () => race(k, link, r)));
   for (const [name, w] of p.ways) {
