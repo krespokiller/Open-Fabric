@@ -1,12 +1,14 @@
 # E18: The piece, the gauge, or both
 
-**It is running, and nobody has compared the arms.** [E16](../E16-agent-pilot/README.md) and [E17](../E17-brief-pilot/README.md) said that a piece halves the cost of a service and hands its defects to every copy, and that an independent judge finds what the author does not. This experiment separates the two: each service is built with and without the catalog, and with and without a gauge that the agent can run while it works.
+**The gauge does the work, and the pieces do not earn their cost.** With a gauge that the agent can run, 62 of 66 services pass every test of an independent judge. Without it, 13 of 66 do, and none of the 33 written from scratch. The gauge alone costs 16% less than working from scratch. The catalog helps when there is no gauge (13 of 33 against 0 of 33), but it costs more, not less, and next to a gauge it adds nothing that this size can see. The gauges of this experiment were made by hand by an author with a larger model, and that is what the next experiment tries to remove. The line did not have more serious defects than the workshop (0 against 5).
+
+[E16](../E16-agent-pilot/README.md) and [E17](../E17-brief-pilot/README.md) said that a piece halves the cost of a service and hands its defects to every copy, and that an independent judge finds what the author does not. This experiment separates the two: each service is built with and without the catalog, and with and without a gauge that the agent can run while it works.
 
 | Field | Value |
 | --- | --- |
-| Status | `preregistered` |
+| Status | `reported` |
 | Kind | confirmatory |
-| Dates | Designed and preregistered 2026-12-22 |
+| Dates | Designed and preregistered 2026-12-22. Runs from 2026-12-22 to 2026-12-23. Reported 2026-12-23 |
 | Theses | T15, T16, T29, T30, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Scope | Next.js; Claude Code with Haiku; three briefs of services that no earlier experiment used |
 | Tag and hash | `prereg/E18`, experiment hash `c44c7358047540e2` |
@@ -15,7 +17,16 @@
 
 ## 1. Verdict per thesis
 
-None yet.
+For Claude Code with Haiku, Next.js, and the three briefs `booking`, `giftcards` and `dispatch`. 132 runs, 11 per cell.
+
+| Thesis | Verdict | Numbers |
+| --- | --- | --- |
+| **T15.** Assembling adds something beyond the gauge | `refuted` | `line` 13 of 33 correct, `workshop-gauge` 30 of 33: 52 points fewer (95% interval 29 to 67). Dollars per correct run, 4.58 times (3.23 to 6.79) |
+| **T29.** Where the catalog has a piece, assembling costs at least 20% less | `refuted` | It costs 1.84 times (1.50 to 2.28). `booking` 2.21, `giftcards` 1.54 |
+| **T16.** The line does not cost more per correct run | `undecidable` | The workshop has no correct run, so the rule does not read the ratio |
+| **T30.** The gauge reduces serious defects | `undecidable` | 5 of 66 without it, 3 of 66 with it: 3 points (-6 to 12), p = 0.36. Serious defects were rarer than the design assumed |
+
+T14 gets no verdict here, as announced. The line has 39 points more correct runs than the workshop (21 to 56).
 
 ## 2. Design as preregistered
 
@@ -157,11 +168,83 @@ The shakedown was not judged again with the new tests. Its numbers above are tho
 
 ## 4. Results per stack, then pooled
 
-None.
+One stack, so the strata are the briefs. Data in [`data/`](data/), made by [`analysis/e18.mjs`](../../analysis/e18.mjs). The 132 runs cost 8.22 dollars.
+
+| Brief | Arm | Correct | 95% Wilson | Serious defect | Dollars per run (least to most) | Minutes |
+| --- | --- | --- | --- | --- | --- | --- |
+| booking | `workshop` | 0 of 11 | 0% to 26% | 2 | 0.055 (0.045 to 0.069) | 4.6 |
+| booking | `line` | 9 of 11 | 52% to 95% | 0 | 0.135 (0.054 to 0.264) | 4.9 |
+| booking | `workshop-gauge` | 8 of 11 | 43% to 90% | 2 | 0.042 (0.036 to 0.050) | 4.1 |
+| booking | `line-gauge` | 11 of 11 | 74% to 100% | 0 | 0.068 (0.048 to 0.107) | 5.0 |
+| giftcards | `workshop` | 0 of 11 | 0% to 26% | 2 | 0.054 (0.047 to 0.064) | 4.4 |
+| giftcards | `line` | 4 of 11 | 15% to 65% | 0 | 0.094 (0.051 to 0.221) | 4.6 |
+| giftcards | `workshop-gauge` | 11 of 11 | 74% to 100% | 0 | 0.059 (0.034 to 0.206) | 5.6 |
+| giftcards | `line-gauge` | 10 of 11 | 62% to 98% | 1 | 0.064 (0.041 to 0.134) | 4.2 |
+| dispatch | `workshop` | 0 of 11 | 0% to 26% | 1 | 0.046 (0.037 to 0.062) | 3.8 |
+| dispatch | `line` | 0 of 11 | 0% to 26% | 0 | 0.048 (0.040 to 0.063) | 3.8 |
+| dispatch | `workshop-gauge` | 11 of 11 | 74% to 100% | 0 | 0.038 (0.033 to 0.046) | 3.9 |
+| dispatch | `line-gauge` | 11 of 11 | 74% to 100% | 0 | 0.044 (0.036 to 0.050) | 4.2 |
+| **Pooled** | `workshop` | 0 of 33 | 0% to 10% | 5 | 0.052 | 4.3 |
+| **Pooled** | `line` | 13 of 33 | 25% to 56% | 0 | 0.092 | 4.5 |
+| **Pooled** | `workshop-gauge` | 30 of 33 | 76% to 97% | 2 | 0.046 | 4.5 |
+| **Pooled** | `line-gauge` | 32 of 33 | 85% to 99% | 1 | 0.059 | 4.5 |
+
+**The expectation written before the runs was wrong in most points.** The line was expected at 50 to 65% of the cost in `booking`, and it was 221%. The gauge was expected to cost 130 to 180%, and it was 84% (77 to 95%). T30 was expected `supported`.
+
+### Do they add up?
+
+`line-gauge` has 32 of 33 correct and `workshop-gauge` 30 of 33: 6 points (-8 to 21), so nothing can be said. It costs 1.28 times per run (1.11 to 1.46). Against `line` it costs 0.71 times (0.60 to 0.84) and gets 32 correct runs in place of 13.
+
+### After the fact: where the correct runs are lost
+
+This part was not preregistered. **A "wrong" service here is usually nearly right.** The median service from scratch fails 3 tests of its judge, and one with pieces fails 1. Few tests decide the count: in `booking` all 11 services from scratch fail the same test, in `giftcards` the same three, and in `dispatch` the same one.
+
+| Left out of the count | `workshop` | `line` | `workshop-gauge` | `line-gauge` |
+| --- | --- | --- | --- | --- |
+| Nothing (the preregistered count) | 0 | 13 | 30 | 32 |
+| The test that most services fail, in each brief | 10 | 22 | 31 | 32 |
+| Those five tests | 19 | 24 | 31 | 32 |
+| Seven tests, the ones that more than 10 services fail | 24 | 31 | 31 | 32 |
+
+So the size of the advantage of the gauge depends on a few hazards that Haiku always misses. Its sign does not. The advantage of the gauge over the pieces does depend on them.
+
+### After the fact: why the pieces cost more
+
+- **They fill the context.** The model costs more for each request over 100,000 tokens. Under that size the cost of the 111 other runs follows from their tokens with an error of two millionths of a dollar. 14 of the 33 runs of `line` pass it, 6 of `line-gauge`, 1 of `workshop-gauge` and none of `workshop`.
+- **Without that surcharge they still cost more:** 1.27 times in `booking`, 1.20 in `giftcards` and 1.04 in `dispatch`.
+- **They are filed until they fit.** In `booking` the agents changed 264 of the 420 files that they installed.
+- **The agent often does not take the piece that matters.** In `giftcards` the piece `wallet` was installed in 5 of the 11 runs of `line`: 4 of those 5 are correct, and 0 of the other 6. In `dispatch` all runs installed `api-keys` and `idempotency`, and there was no piece for the rest.
+- E16 and E17 measured a line at about half the cost. There the catalog had a piece for almost the whole service.
+
+| Brief | Pieces installed by `line` (runs of 11) | By `line-gauge` |
+| --- | --- | --- |
+| booking | booking 11, api-keys 1, idempotency 1, webhook-signature 1 | booking 11 |
+| giftcards | api-keys, idempotency, outbox and webhook-signature 6, wallet 5, audit-log 1 | api-keys, idempotency and webhook-signature 5, wallet 4, outbox 1 |
+| dispatch | api-keys 11, idempotency 11 | api-keys 11, idempotency 11 |
+
+### What making things cost
+
+Tokens of the agents that made them, with a larger model than the one under test. None of this is in the dollars above.
+
+| Thing | Tokens |
+| --- | --- |
+| The gauge of each brief | booking 142,000, giftcards 168,000, dispatch 137,000 |
+| The piece `booking`, and its review | 150,000 and 123,000 |
+| The piece `wallet`, and its review | 138,000 and 118,000 |
+| The small pieces, and their review | 166,000 and 138,000 |
+| The judge of each brief | booking 163,000, giftcards 201,000, dispatch 138,000 |
+| The briefs; the references; the references on pieces | 82,000; 160,000; 175,000 |
+
+A gauge is used for one service. A piece can be used for many, and here it did not pay even with that cost left out.
 
 ## 5. Deviations from the preregistration
 
-None.
+None in the design, the rules or the code: the hash at the end is the one of the preregistration, and the frozen folders have no change. What happened around it:
+
+- The tag `prereg/E18` exists only in the working copy. The remote refused it (403). The preregistration is the commit that holds this record with its hash.
+- The container restarted once, at 03:28 UTC on 2026-12-23. The campaign went on where it was, and the run that was cut started again from zero. No finished run was repeated.
+- From about 01:50 UTC the machine also ran the work of [E19](../E19-who-writes-the-gauge/README.md), at low priority. It can have made the later runs slower. Dollars and correct runs do not depend on the speed, and every block has the four arms.
+- The assistant saw the results of two single runs before the end, by mistake. It compared nothing and changed nothing in the frozen folders.
 
 ## 6. Limits
 
@@ -169,7 +252,17 @@ None.
 - The runs of one piece share its defects, and those of one gauge share what it does not look for. The test counts runs, so its precision is about these pieces and gauges, not about any piece.
 - The authors of briefs, pieces, gauges, judges and references are agents of one family of models, the same as the agent under test. What none of them imagines, nobody sees.
 - The assistant, which wants the line to work as the owner does, designed the experiment.
+- **The gauge is made for each brief, by hand and with a larger model.** The comparison gives it for free. A user of the product does not have one.
+- The authors of a gauge and of its judge did not see each other's work, but both looked for the same kinds of hazards, and the workshop was told of none. Part of the advantage of the gauge is that somebody told the agent, through a failing check, that the hazard exists.
+- The agent can read the files of the gauge. In 17 of the 66 runs with one, a command names them; at least one agent read its checks in full. That is how a gauge would be used, and it means that the gauge also works as documentation.
+- The judge has the blind spots listed in section 3.
+- The dollars are those that Claude Code reports, with the prices of the day.
 
 ## 7. What changes
 
-Waits for the results.
+Proposed by the assistant on 2026-12-23. The owner has not confirmed it.
+
+- **Verification moves to the centre.** The rule of 2026-11-16 said: if T15 is not met, build the verification layer on top of existing frameworks. T15 is refuted for this scope.
+- **The question becomes who writes the gauge.** If it needs an expert for each service, there is no product. [E19](../E19-who-writes-the-gauge/README.md) asks if a cheap agent can write it from the brief alone, before the service exists.
+- **The catalog waits.** Before it comes back it needs pieces that enter without being read, so they do not fill the context, and a way to choose them that does not depend on the agent.
+- No gate of the [decision map](../../docs/decisions.md#decision-map) is met by this experiment alone: G2 asks for T14 and T15.

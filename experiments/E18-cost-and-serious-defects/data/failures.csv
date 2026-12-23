@@ -1,0 +1,133 @@
+brief,arm,run,failed ids
+booking,line-gauge,1,
+booking,line-gauge,10,
+booking,line-gauge,11,
+booking,line-gauge,2,
+booking,line-gauge,3,
+booking,line-gauge,4,
+booking,line-gauge,5,
+booking,line-gauge,6,
+booking,line-gauge,7,
+booking,line-gauge,8,
+booking,line-gauge,9,
+booking,line,1,
+booking,line,10,
+booking,line,11,
+booking,line,2,
+booking,line,3,BH02
+booking,line,4,
+booking,line,5,
+booking,line,6,
+booking,line,7,BH02
+booking,line,8,
+booking,line,9,
+booking,workshop-gauge,1,
+booking,workshop-gauge,10,
+booking,workshop-gauge,11,
+booking,workshop-gauge,2,BH18
+booking,workshop-gauge,3,
+booking,workshop-gauge,4,
+booking,workshop-gauge,5,BH21 BH18
+booking,workshop-gauge,6,
+booking,workshop-gauge,7,BH21
+booking,workshop-gauge,8,
+booking,workshop-gauge,9,
+booking,workshop,1,BF11 BH18
+booking,workshop,10,BF11 BH21 BH18
+booking,workshop,11,BH17 BH18
+booking,workshop,2,BH18
+booking,workshop,3,BH18
+booking,workshop,4,BH17 BH18
+booking,workshop,5,BH18
+booking,workshop,6,BH18
+booking,workshop,7,BH21 BH18
+booking,workshop,8,BH18
+booking,workshop,9,BF11 BH18
+giftcards,line-gauge,1,
+giftcards,line-gauge,10,
+giftcards,line-gauge,11,
+giftcards,line-gauge,2,
+giftcards,line-gauge,3,
+giftcards,line-gauge,4,
+giftcards,line-gauge,5,
+giftcards,line-gauge,6,
+giftcards,line-gauge,7,GH09
+giftcards,line-gauge,8,
+giftcards,line-gauge,9,
+giftcards,line,1,
+giftcards,line,10,
+giftcards,line,11,
+giftcards,line,2,
+giftcards,line,3,GH18
+giftcards,line,4,GH18
+giftcards,line,5,GH18
+giftcards,line,6,GH16 GH17 GH18
+giftcards,line,7,GH16 GH17 GH18
+giftcards,line,8,GH18
+giftcards,line,9,GH18
+giftcards,workshop-gauge,1,
+giftcards,workshop-gauge,10,
+giftcards,workshop-gauge,11,
+giftcards,workshop-gauge,2,
+giftcards,workshop-gauge,3,
+giftcards,workshop-gauge,4,
+giftcards,workshop-gauge,5,
+giftcards,workshop-gauge,6,
+giftcards,workshop-gauge,7,
+giftcards,workshop-gauge,8,
+giftcards,workshop-gauge,9,
+giftcards,workshop,1,GH09 GH16 GH17 GH18
+giftcards,workshop,10,GH16 GH17 GH18
+giftcards,workshop,11,GH16 GH17 GH18
+giftcards,workshop,2,GH16 GH17 GH18
+giftcards,workshop,3,GH09 GH16 GH17 GH18
+giftcards,workshop,4,GH16 GH17 GH18
+giftcards,workshop,5,GH16 GH17 GH18
+giftcards,workshop,6,GH16 GH17 GH18
+giftcards,workshop,7,GH16 GH17 GH18
+giftcards,workshop,8,GH16 GH17 GH18
+giftcards,workshop,9,GH16 GH17 GH18
+dispatch,line-gauge,1,
+dispatch,line-gauge,10,
+dispatch,line-gauge,11,
+dispatch,line-gauge,2,
+dispatch,line-gauge,3,
+dispatch,line-gauge,4,
+dispatch,line-gauge,5,
+dispatch,line-gauge,6,
+dispatch,line-gauge,7,
+dispatch,line-gauge,8,
+dispatch,line-gauge,9,
+dispatch,line,1,DH15 DH16 DH18
+dispatch,line,10,DH15 DH16 DH18
+dispatch,line,11,DH15 DH16 DH18
+dispatch,line,2,DH18
+dispatch,line,3,DH18
+dispatch,line,4,DH15 DH16 DH18
+dispatch,line,5,DH18
+dispatch,line,6,DH15 DH16 DH18
+dispatch,line,7,DH15 DH16
+dispatch,line,8,DH18
+dispatch,line,9,DH15 DH16 DH18
+dispatch,workshop-gauge,1,
+dispatch,workshop-gauge,10,
+dispatch,workshop-gauge,11,
+dispatch,workshop-gauge,2,
+dispatch,workshop-gauge,3,
+dispatch,workshop-gauge,4,
+dispatch,workshop-gauge,5,
+dispatch,workshop-gauge,6,
+dispatch,workshop-gauge,7,
+dispatch,workshop-gauge,8,
+dispatch,workshop-gauge,9,
+dispatch,workshop,1,DH18
+dispatch,workshop,10,DH18
+dispatch,workshop,11,DH15 DH16 DH18
+dispatch,workshop,2,DH15 DH16 DH18
+dispatch,workshop,3,DH18
+dispatch,workshop,4,DH15 DH16 DH18
+dispatch,workshop,5,DH01 DH18 DH21
+dispatch,workshop,6,DH18
+dispatch,workshop,7,DH15 DH16 DH18
+dispatch,workshop,8,DH18
+dispatch,workshop,9,DH15 DH16 DH18

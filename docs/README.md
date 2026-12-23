@@ -58,6 +58,8 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E12 the freedom ladder](../experiments/E12-piece-knowledge/README.md) | Not run | T27 | Proposed, designed on 2026-11-29. Four arms, from the whole file of one function to only the values of its parameters, 200 runs on the 7B |
 | [E13 the full line](../experiments/E13-full-line/README.md) | Not run | T28 | Proposed, an outline. Parked on 2026-11-29 |
 | [E14 the engine](../experiments/E14-engine/README.md) | 2026-11-29 and 30 | T25 | Ran, 100 runs. T25 refuted for Qwen3.5 9B: 37 of 50 correct runs with the tests in view and 37 of 50 without. The loop repaired 5 of 15 runs that tried again. Correct runs went from 40 of 100 in E04 to 74 of 100, described and not tested |
+| [E18 the piece, the gauge, or both](../experiments/E18-cost-and-serious-defects/README.md) | 2026-12-22 and 23 | T15, T16, T29, T30 | Ran, 132 runs with Claude Code and Haiku. T15 and T29 refuted, T16 and T30 undecidable. With a gauge 62 of 66 correct, without it 13 of 66 |
+| [E19 who writes the gauge](../experiments/E19-who-writes-the-gauge/README.md) | Running since 2026-12-23 | T31 | Exploratory. An agent writes only the rules, and a program makes the checks from them |
 
 E05 to E10 and E13 are parked since 2026-11-29, by the owner's decision, until E12, E14 and E11 report. The order of work is in [`roadmap.md`](roadmap.md#now).
 
