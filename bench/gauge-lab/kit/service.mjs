@@ -46,7 +46,7 @@ function reveal(v, names) {
   return v;
 }
 
-export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 20000 }) {
+export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 20000, hurry = false }) {
   let events = 0;
   const RUN = randomUUID().slice(0, 6);
 
@@ -88,7 +88,7 @@ export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 200
     const who = step.me === 'admin' ? 'admin' : step.me === 'provider' ? 'the provider' : `${step.me.slice(1).split(':')[0]} ${short(names.get(step.me) ?? '?', 12)}`;
     return `${who}: ${m} ${p}${o.raw ? ` ${o.raw}` : o.body ? ` ${short(o.body)}` : ''}`;
   };
-  return { send, request, say, psp, adminKey, webhookSecret };
+  return { send, request, say, psp, adminKey, webhookSecret, hurry }; // hurry: this service does everything before it answers
 }
 const newNames = (from) => { const n = new Map(from); n.keysOf = new Map(from?.keysOf); n.lenient = from?.lenient; return n; };
 
@@ -162,6 +162,7 @@ export class Session {
   }
   // Reads what the service shows and compares it with the state. Waits a little: some services do part of the work after the answer.
   async look(probes, { state = this.state, why = '', patience = 1500 } = {}) {
+    if (this.link.hurry) patience = 0;
     for (const p of probes) {
       if (Object.values(p.args).some((v) => isSymbol(v) && !this.names.has(v))) { const st = this.state; this.state = state; await this.ready(p); this.state = st; }
       const until = Date.now() + patience;
@@ -274,7 +275,7 @@ async function raceOnce(k, link, plan, seed, alone = false) {
     if (!ways.length) t.fail(`${won.length} of them worked, and no order of those calls, one after another, gives these answers: ${won.map((w) => short(w.answer.text, 160)).join('  ||  ')}. The service checks the rule and writes in two steps, so calls at the same time pass the check together`);
     // The state must be the one that some order leaves.
     let last;
-    const until = Date.now() + 2500;
+    const until = Date.now() + (link.hurry ? 0 : 2500);
     for (;;) {
       last = null;
       let ok = false;
@@ -459,7 +460,7 @@ export async function forgedEvents(k, link, ...plan) {
 }
 
 // The provider fails for a moment. Whatever the service answers, in the end each thing that is alive has one charge, or it is closed as failed.
-export async function outage(k, link, prefix_, step_, mode, { patience = 45000 } = {}) {
+export async function outage(k, link, prefix_, step_, mode, { patience = link.hurry ? 3000 : 45000 } = {}) {
   const [prefix, step] = renew(k, [prefix_, step_]);
   const t = new Session(k, link);
   const now = t.now;

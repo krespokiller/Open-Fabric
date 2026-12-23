@@ -10,12 +10,32 @@ import { claudeCode } from '../../src/solvers/claude-code.mjs';
 import { runSandboxed } from '../../src/solvers/sandbox.mjs';
 import { ROOT } from '../../src/util.mjs';
 
-const { values: v } = parseArgs({ options: { arms: { type: 'string', default: 'free,contract' }, briefs: { type: 'string', default: 'booking,giftcards,dispatch' }, runs: { type: 'string', default: '1' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, cost: { type: 'string', default: '1' } } });
+const { values: v } = parseArgs({ options: { arms: { type: 'string', default: 'free,contract' }, briefs: { type: 'string', default: 'booking,giftcards,dispatch' }, runs: { type: 'string', default: '1' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, cost: { type: 'string', default: '1' }, from: { type: 'string' } } });
 const LAB = path.join(ROOT, 'gauge-lab');
-const FILE = { free: 'checks.mjs', contract: 'contract.mjs' };
-const KIT = ['model', 'mutants', 'plan', 'service', 'check', 'cli'];
+const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs' };
+// Arm `pair` starts from two contracts that arm `contract` wrote apart (runs 2n-1 and 2n of --from) and settles their differences.
+const pairOf = (brief, run) => [2 * run - 1, 2 * run].map((n) => path.join(path.resolve(v.from), `${brief}__contract__${n}`, 'contract.mjs'));
+const KIT = ['model', 'mutants', 'plan', 'service', 'check', 'cli', 'serve', 'cross'];
 
+const brief_ = (brief) => `<brief>\n${fs.readFileSync(path.join(ROOT, 'task', `${brief}.md`), 'utf8')}\n</brief>\n`;
+const PAIR = (brief) => `A team is about to build the service of the brief below. Before they start, two people wrote its business rules as a contract, each one alone and from the brief only: contract.mjs and other.mjs, in this folder. The checks of the finished service will come from contract.mjs. The service does not exist yet. Nobody can answer questions.
+
+Run \`./contract compare contract.mjs other.mjs\`. It runs each contract as a service and shows where they answer differently. Each difference is a sentence that one of the two read wrong, or something that the brief does not say. Neither author is more reliable than the other. For each difference find the sentence of the brief that decides it, and then:
+
+- if contract.mjs is wrong, correct it;
+- if other.mjs is wrong, correct that one too, so that the difference goes away and does not hide others;
+- if no sentence decides it and two careful builders could do it differently, both must mark it: \`x.unsure('the question')\`, or \`any\` in a field;
+- if a contract marks as open something that the brief does say, write the rule.
+
+Repeat until there are no differences, or only ones that do not matter. Then read the brief once more, sentence by sentence, against contract.mjs: both authors may have missed the same thing. Finish with \`./contract check contract.mjs\`, correct what it shows, and stop.
+
+<guide>
+${fs.readFileSync(path.join(LAB, 'kit', 'GUIDE.md'), 'utf8')}
+</guide>
+
+${brief_(brief)}`;
 function prompt(arm, brief) {
+  if (arm === 'pair') return PAIR(brief);
   const guide = fs.readFileSync(arm === 'contract' ? path.join(LAB, 'kit', 'GUIDE.md') : path.join(LAB, 'author', 'free-guide.md'), 'utf8');
   return `A team is about to build the service of the brief below. Before they start, write ${FILE[arm]}, from which the finished service will be checked. The service does not exist yet, so there is nothing to run it against: work from the brief. Nobody can answer questions. The guide says how to write it, and its files are in this folder.
 
@@ -31,10 +51,12 @@ ${fs.readFileSync(path.join(ROOT, 'task', `${brief}.md`), 'utf8')}
 `;
 }
 
-function install(dir, arm) {
+function install(dir, arm, brief, run) {
   fs.mkdirSync(path.join(dir, 'kit'));
   const command = (name, line) => fs.writeFileSync(path.join(dir, name), `#!/bin/sh\ncd "$(dirname "$0")" && exec node --no-warnings ${line} "$@"\n`, { mode: 0o755 });
-  if (arm === 'contract') {
+  if (arm !== 'free') {
+    if (arm === 'pair') pairOf(brief, run).forEach((f, i) => fs.copyFileSync(f, path.join(dir, ['contract.mjs', 'other.mjs'][i])));
+    fs.copyFileSync(path.join(ROOT, 'src', 'psp.mjs'), path.join(dir, 'kit', 'psp.mjs'));
     for (const f of KIT) fs.copyFileSync(path.join(LAB, 'kit', `${f}.mjs`), path.join(dir, 'kit', `${f}.mjs`));
     command('contract', 'kit/cli.mjs');
   } else {
@@ -50,7 +72,7 @@ for (let run = 1; run <= Number(v.runs); run++) for (const brief of v.briefs.spl
   fs.mkdirSync(out, { recursive: true });
   const dir = fs.mkdtempSync('/var/tmp/author-');
   try {
-    install(dir, arm);
+    install(dir, arm, brief, run);
     const text = prompt(arm, brief);
     const env = Object.fromEntries([...claudeCode.hostEnv, 'HOME', 'LANG', 'PATH', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE'].filter((n) => process.env[n]).map((n) => [n, process.env[n]]));
     const r = await runSandboxed(claudeCode.command({ model: v.model, maxCostUsd: Number(v.cost) }), { cwd: dir, env, input: text, timeoutMs: 30 * 60_000, hide: [path.dirname(ROOT), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions')] });

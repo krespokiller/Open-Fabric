@@ -79,6 +79,7 @@ export default {
       who: ['courier', 'admin'], call: 'GET /couriers/{id}/account', path: { id: couriers },
       run: (s, a, x) => {
         if (x.me.role === 'courier' && x.me.id !== a.id) x.refuse('not your account');
+        if (!s.couriers.some((c) => c.id === a.id)) x.refuse('no such courier');
         const ds = unsettled(s, a.id);
         return { in_hand: inHand(s, a.id), cash_held_minor: cash(ds), fees_due_minor: fees(ds) };
       },

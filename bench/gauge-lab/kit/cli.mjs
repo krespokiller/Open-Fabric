@@ -1,16 +1,17 @@
-// contract check FILE | gauge [--contract FILE] [--url URL] [--only ID,ID] : the two commands that a developer or an agent uses.
+// contract check FILE | contract compare FILE OTHER | gauge [--contract FILE] [--url URL] [--only ID,ID] : the two commands that a developer or an agent uses.
 import { parseArgs } from 'node:util';
 import { load, plan, advice, assumptions, checksOf, runChecks, connect } from './check.mjs';
 import { emptyState } from './model.mjs';
 
-const { values: v, positionals: [cmd, file] } = parseArgs({ allowPositionals: true, options: { url: { type: 'string', default: 'http://127.0.0.1:8080' }, only: { type: 'string' }, seconds: { type: 'string', default: '8' }, all: { type: 'boolean' } } });
-if (!['check', 'gauge'].includes(cmd) || !file) { console.log('contract check FILE\ngauge FILE [--url http://127.0.0.1:8080] [--only ID,ID]'); process.exit(2); }
+const { values: v, positionals: [cmd, file, other] } = parseArgs({ allowPositionals: true, options: { url: { type: 'string', default: 'http://127.0.0.1:8080' }, only: { type: 'string' }, seconds: { type: 'string', default: '8' }, all: { type: 'boolean' } } });
+if (!['check', 'compare', 'gauge'].includes(cmd) || !file) { console.log('contract check FILE\ncontract compare FILE OTHER\ngauge FILE [--url http://127.0.0.1:8080] [--only ID,ID]'); process.exit(2); }
 
 let loaded;
 try { loaded = await load(file); } catch (e) { console.log(`${file} does not load: ${e.name}: ${e.message}\n${String(e.stack).split('\n').filter((l) => l.includes(file.split('/').at(-1))).slice(0, 3).join('\n')}`); process.exit(1); }
 const { k, problems } = loaded;
 if (problems.length) { console.log(`${problems.length} problem(s) in the contract:\n${problems.map((p) => `- ${p}`).join('\n')}`); process.exit(1); }
 try { emptyState(k); } catch (e) { console.log(`"state" breaks: ${e.message}`); process.exit(1); }
+if (cmd === 'compare') { const { compareWith } = await import('./cross.mjs'); process.exit(await compareWith(file, other, Number(v.seconds) * 500)); }
 const p = plan(k, { ms: Number(v.seconds) * 1000 });
 const notes = advice(k, p);
 

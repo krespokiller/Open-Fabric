@@ -28,13 +28,13 @@ The author writes a **contract**: the rules of the business, once, as a small pr
 
 | Step | How | Where the idea comes from |
 | --- | --- | --- |
-| Which series of calls to send | It invents thousands on the rules alone, and keeps those that tell the contract from slightly wrong copies of it (`<` in place of `<=`, a rule left out) | Tests chosen by mutation (Fraser and Zeller, 2010); swarm testing (Groce and others, 2012) |
-| Is the answer right | It compares the service with the rules after each call | Model-based testing (QuickCheck; Claessen and Hughes, 2000); Amazon checks S3 storage nodes against small executable models (Bornholt and others, SOSP 2021) |
-| Calls at the same moment | It finds the calls that are fine alone and not together, sends them at once, and accepts any result that some order of them explains | Linearizability (Herlihy and Wing, 1990), as in Jepsen |
+| Which series of calls to send | It invents thousands on the rules alone, and keeps those that tell the contract from slightly wrong copies of it (`<` in place of `<=`, a rule left out) | Tests chosen by mutation ([Fraser and Zeller, ISSTA 2010](https://www.st.cs.uni-saarland.de/publications/details/fraser-issta-2010)); swarm testing ([Groce and others, ISSTA 2012](https://www.cefns.nau.edu/~adg326/issta12.pdf)) |
+| Is the answer right | It compares the service with the rules after each call | Model-based testing (QuickCheck; Claessen and Hughes, 2000); Amazon checks S3 storage nodes against small executable models, and reports 16 problems stopped before production ([Bornholt and others, SOSP 2021](https://www.cs.utexas.edu/~bornholt/papers/shardstore-sosp21.pdf)) |
+| Calls at the same moment | It finds the calls that are fine alone and not together, sends them at once, and accepts any result that some order of them explains | Linearizability ([Herlihy and Wing, 1990](https://www.cs.columbia.edu/~wing/publications/HerlihyWing90.pdf)) |
 | Repeated calls, wrong keys, bad data, forged events, provider failures, long lists | Made from the shape of each call | Fuzzing of interfaces (Schemathesis, RESTler) |
 | What the brief does not say | The author marks it. The kit also lists what the contract takes for granted, as questions | Promise 2 of OpenFabric |
 
-The references above are from memory and have to be checked before this record is closed.
+The references with a link were found by search on 2026-12-23; their papers were not read again in full. QuickCheck and the tools of the fourth row are cited from memory. The closest recent work that the search found is RESTestBench (arXiv 2604.25862), a benchmark of REST tests that models write from requirements in plain language. It could not be opened from this environment, so nothing is claimed about how this kit differs from it.
 
 ### The arms
 
