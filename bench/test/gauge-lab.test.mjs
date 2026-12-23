@@ -165,3 +165,14 @@ test('a refusal that the client does not ask for is a question again', async () 
   assert.equal(await lend({}, line), 'refused');
   assert.equal(await lend({ 'a day that has passed': 'open' }, line), 'unsure');
 });
+
+test('a loop that never ends is a broken rule, and the plan goes on', async () => {
+  const { countLoops } = await import('../gauge-lab/kit/mutants.mjs');
+  const run = (code) => { globalThis.$lap = (() => { const was = globalThis.$lap; let n = 0; return () => { if (++n > 50) throw new Error('stop'); return Boolean(was) || true; }; })(); return new Function(countLoops(code))(); };
+  const real = globalThis.$lap;
+  try {
+    assert.equal(run('let n = 0; for (let i = 0; i < 9; i++) { let j = 0; while (j < 2) j++; n += j; } for (const x of [1, 2]) n += x; return n; // for (;;)'), 21);
+    assert.throws(() => run("for (let d = '2031'; d <= 'tomorrow'; d = '2032');"), /stop/);
+    assert.throws(() => run('for (;;) {}'), /stop/);
+  } finally { globalThis.$lap = real; }
+});

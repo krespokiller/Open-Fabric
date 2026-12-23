@@ -1,16 +1,19 @@
 // The gauge that comes out of a contract: plans the checks, then sends them to the service. Also a dry run of the contract alone.
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { any, prepare, exec, rng, planTime } from './model.mjs';
-import { loadMutants } from './mutants.mjs';
+import { loadMutants, loadText } from './mutants.mjs';
 import { planStories, planRaces, planPairs, planClosed, play, renamed } from './plan.mjs';
 import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, oldEvent, outage, endedInOutage, openCase, crowd, Wrong, SKIP } from './service.mjs';
 
 export async function load(file, { copies = true } = {}) {
   const full = path.resolve(file);
   const source = fs.readFileSync(full, 'utf8');
-  const raw = (await import(`${pathToFileURL(full).href}?v=${fs.statSync(full).mtimeMs}`)).default;
+  await import(`${pathToFileURL(full).href}?v=${fs.statSync(full).mtimeMs}`); // first as it is, so an error names the file of the author
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-'));
+  let raw; try { raw = await loadText(full, source, path.join(dir, 'contract.mjs')); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   if (!raw) return { problems: ['the file has no "export default"'] };
   const k = prepare(raw, source);
   k.reasons = [...source.matchAll(/refuse\(\s*(['"`])(.*?)\1/g)].map((m) => m[2]);
