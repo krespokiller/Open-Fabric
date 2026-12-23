@@ -39,7 +39,7 @@ None. The pilot gives no verdict.
 | Control | Result |
 | --- | --- |
 | Unit tests of the harness | 216 of 216, with one that runs the gauge of a contract away from the repository |
-| Selftest | Pending |
+| Selftest of the harness (Next.js, fake model) | Passed on 2026-12-23. It covers the loop, not the new arm |
 
 ## 4. Results
 
