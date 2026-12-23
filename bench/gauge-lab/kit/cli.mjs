@@ -25,7 +25,9 @@ if (cmd === 'questions') {
   const doubts = [...(k.doubts?.keys() || [])].filter((d) => !d.includes('too big'));
   const open = new Set(doubts.map((d) => { const [call, what] = [d.slice(0, d.indexOf(': ')), /the brief does not say \((.*?)\)(?:, for another|$)/.exec(d)?.[1]]; return what ? `${call}: ${what}` : d; }));
   for (const q of p.questions || []) if (!q.includes('author') && !q.includes('too big') && ![...open].some((o) => o.endsWith(`: ${q}`))) open.add(q);
-  console.log(open.size ? [...open].map((q, i) => `${i + 1}. ${q}`).join('\n') : 'No questions.');
+  const { merge, readAll } = await import('./questions.mjs');
+  const all = [file, ...others]; const list = merge(open, readAll(all));
+  console.log(list.length ? list.map((q, i) => `${i + 1}. ${q.ask}${q.authors && all.length > 1 ? ` [${q.authors} of ${all.length}]` : ''}`).join('\n') : 'No questions.');
   process.exit(0);
 }
 

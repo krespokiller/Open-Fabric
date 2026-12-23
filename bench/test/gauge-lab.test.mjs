@@ -440,6 +440,21 @@ export default { state: () => ({ tables: [] }), calls: {
   } finally { await app.close(); }
 });
 
+test('a doubt that no series of calls meets is still asked, once, and first when every author has it', async () => {
+  const { merge } = await import('../gauge-lab/kit/questions.mjs');
+  const got = merge(new Set(['POST /people: an empty name']), [
+    "x.unsure('a shift that has not ended yet'); x.unsure('an empty name');",
+    'if (late) x.unsure("a shift that has not ended"); x.unsure(`a month that has not ended`);',
+    "x.unsure('the shift\\'s end has not ended'); y.refuse('a wrong day');",
+  ]);
+  assert.deepEqual(got.map((q) => q.authors), [3, 1, 1]); // three authors say it in their own words
+  assert.equal(got[0].ask, 'a shift that has not ended yet');
+  assert.ok(got.some((q) => q.ask === 'POST /people: an empty name' && q.authors === 1));
+  assert.equal(merge(new Set(['GET /orders: orders with the same slot: their order is not said']), ["x.unsure('orders with the same slot: their order is not said')"]).length, 1);
+  assert.ok(got.some((q) => q.ask === 'a month that has not ended'));
+  assert.ok(!got.some((q) => q.ask.includes('wrong day')));
+});
+
 test('the tool runs in the folder of an author, with nothing else of the repository', async () => {
   const { spawnSync } = await import('node:child_process');
   const at = path.join(dir, 'author'); copyKit(path.join(at, 'kit'));
