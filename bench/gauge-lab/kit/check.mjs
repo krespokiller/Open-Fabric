@@ -99,13 +99,16 @@ function findShared(k, stories, now, seed) {
   const r = rng(seed);
   const some = stories.filter((s) => !s.big && s.steps.length);
   // When each check has its own dates, the others live on other dates.
-  const twins = some.slice(0, 12).map((s) => renamed(k, s.steps, r).steps).map((steps, i) => (k.crowd && slide(steps, k.crowd, i % 2 ? -1 : 1, now)) || steps);
+  const near = some.slice(0, 12).map((s) => renamed(k, s.steps, r).steps);
+  const twins = near.map((steps, i) => (k.crowd && slide(steps, k.crowd, i % 2 ? -1 : 1, now)) || steps);
+  // But a story about today cannot move, so what shows the data of everybody for one day is looked for beside the others as they are.
+  const both = [...twins.map((twin) => ({ twin, count: true })), ...(k.crowd ? near.map((twin) => ({ twin, count: false })) : [])];
   for (const s of some) {
     const open = s.steps.flatMap((st, i) => st.probes.filter((pr) => k.calls[pr.call] && !known(pr)).map((pr) => ({ pr, i })));
     const alone = play(k, s.steps, now);
-    for (const twin of twins) {
+    for (const { twin, count } of both) {
       const beside = play(k, [...twin, ...s.steps], now).slice(twin.length);
-      alone.every((x, j) => { if (x.a.kind !== beside[j].a.kind) return false; if (x.a.kind === 'ok') counts(x.a.value, beside[j].a.value, '', seen); return true; });
+      if (count) alone.every((x, j) => { if (x.a.kind !== beside[j].a.kind) return false; if (x.a.kind === 'ok') counts(x.a.value, beside[j].a.value, '', seen); return true; });
       for (const { pr, i } of open) {
         if (known(pr, alone[i].state)) continue;
         // A step that the twin made fail (the same email, for example) would change the answer for another reason.

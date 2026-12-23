@@ -77,7 +77,9 @@ export function movable(k, stories, now) {
       told.add(why);
       let short = s.steps.slice(0, i + 1);
       for (let j = i - 1; j >= 0; j--) { const less = short.filter((_, x) => x !== j); const end = kindsOf(bare(less)).at(-1); const names = JSON.stringify(play(k, bare(less.slice(0, -1)), now).at(-1)?.state ?? {}); if (end.kind === 'refused' && end.why === seen[i].why && namesIn([less.at(-1).step.me, less.at(-1).step.args]).every((n) => names.includes(n))) short = less; }
-      out.push({ steps: short.map((x, j) => (j === short.length - 1 ? x : { ...x, probes: [] })), tells: 0 });
+      // The reads of that call may name people and things that the short story does not have.
+      const there = JSON.stringify(play(k, bare(short), now).at(-1)?.state ?? {});
+      out.push({ steps: short.map((x, j) => ({ ...x, probes: j < short.length - 1 ? [] : x.probes.filter((q) => namesIn([q.me, q.args]).every((n) => there.includes(n))) })), tells: 0 });
     }
   }
   return out;
