@@ -389,9 +389,21 @@ export default {
   }
 });
 
-test('a list that may be empty and does not come is not demanded to be refused', () => {
+test('a list that may be empty and does not come is not demanded to be refused', async () => {
   const missing = (f) => badValues(f).filter((b) => b.v === undefined || b.v === null).map((b) => b.sure);
   assert.deepEqual([missing(many(text(), 0)), missing(many(text(), 1)), missing(rows({ a: text() }, 0)), missing(rows({ a: text() }))], [[false, false], [true, true], [false, false], [true, true]]);
+  const { serve: serveIt } = await import('../gauge-lab/kit/serve.mjs');
+  const { k: c } = await load(write('menu.mjs', `import { text, rows, many } from './kit/model.mjs';
+export default { state: () => ({ dishes: [] }), calls: {
+  add: { who: 'admin', call: 'POST /dishes', status: 201, body: { name: text(), extras: rows({ name: text() }, 0, 3), tags: many(text(), 0, 3) }, run: (s, a, x) => { const d = { id: x.fresh('dish'), name: a.name, extras: a.extras, tags: a.tags }; s.dishes.push(d); return d; } },
+  list: { who: 'admin', call: 'GET /dishes', run: (s) => ({ dishes: s.dishes }) },
+} };`));
+  const q = plan(c, { ms: 1000 });
+  const app = await serveIt(c, { port: 0, adminKey: 'adm', webhookSecret: 's' });
+  // A sound service that takes a list that did not come as empty.
+  const front = http.createServer(async (req, res) => { let raw = ''; for await (const x of req) raw += x; try { const b = JSON.parse(raw); if (b && typeof b === 'object' && !Array.isArray(b)) raw = JSON.stringify({ ...b, extras: b.extras ?? [], tags: b.tags ?? [] }); } catch { /* it goes on as it is */ } const r = await fetch(`http://127.0.0.1:${app.port}${req.url}`, { method: req.method, headers: { authorization: req.headers.authorization || '', 'content-type': 'application/json' }, body: raw || undefined }); res.writeHead(r.status, { 'content-type': 'application/json' }); res.end(await r.text()); });
+  await new Promise((r) => front.listen(0, '127.0.0.1', r));
+  try { assert.deepEqual((await runChecks(checksOf(c, q, connect(c, { base: `http://127.0.0.1:${front.address().port}`, adminKey: 'adm', webhookSecret: 's', psp: null })))).filter((r) => !r.pass).map((r) => `${r.id} ${r.error}`), []); } finally { front.close(); front.closeAllConnections(); await app.close(); }
 });
 
 test('the tool runs in the folder of an author, with nothing else of the repository', async () => {

@@ -555,6 +555,8 @@ export async function access(k, link, ...plan) {
 }
 
 // Every field with every bad value. Reports all the wrong answers together.
+// A list that may be empty and did not come: a service that took it, took it as empty.
+const asEmpty = (t, v) => ((t.type === 'many' || t.type === 'rows') && t.min === 0 && (v === undefined || v === null) ? [] : t.type === 'rows' && Array.isArray(v) ? v.map((row) => (row && typeof row === 'object' && !Array.isArray(row) ? { ...row, ...Object.fromEntries(Object.entries(t.fields).filter(([, x]) => x.type === 'many' && !x.optional).map(([g, x]) => [g, asEmpty(x, row[g])])) } : row)) : v);
 export async function badInput(k, link, ...plan) {
   const [prefix, step] = renew(k, plan);
   const t = new Session(k, link);
@@ -584,7 +586,7 @@ export async function badInput(k, link, ...plan) {
       changed = true;
       if (sure && !othersAccept(k, t.state, { ...step, args: { ...step.args, [f]: v } }, t.now)) wrong.push(`${told} -> ${r.status} (accepted)`);
       else {
-        const a = exec(k, t.state, { ...step, tag: `${step.tag}x${++count}`, args: { ...step.args, [f]: String(v).includes('\u0000') ? any : v } }, t.now); // a service may take the NUL away
+        const a = exec(k, t.state, { ...step, tag: `${step.tag}x${++count}`, args: { ...step.args, [f]: String(v).includes('\u0000') ? any : asEmpty(call.fields[f], v) } }, t.now); // a service may take the NUL away
         if (a.kind === 'ok') { t.state = a.state; changed = false; }
         if (a.kind === 'ok' && !call.read) { const bad = compare(a.value, own(k, step, a.value, r.json, null, t.names), t.names); if (bad && !String(v).includes('\u0000')) wrong.push(`${told} -> accepted, but ${bad}`); }
       }
