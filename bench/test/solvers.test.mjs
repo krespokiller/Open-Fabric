@@ -10,7 +10,7 @@ import { ROOT, copyDir } from '../src/util.mjs';
 import { loadStack, listFiles } from '../src/workspace.mjs';
 import { TASK_NAMES, loadTask } from '../src/tasks.mjs';
 import { AGENT_ARMS, buildAgentPrompt } from '../src/prompts.mjs';
-import { installGauge } from '../src/gauge/install.mjs';
+import { installContract, installGauge } from '../src/gauge/install.mjs';
 import { startPsp } from '../src/psp.mjs';
 import { installCatalog, loadPieces } from '../src/catalog/install.mjs';
 import { collectChanges } from '../src/solvers/agent.mjs';
@@ -84,6 +84,21 @@ test('every piece of the catalog lists exactly the files it has, and they live a
   }
   const lib = pieces.flatMap((p) => p.files.map((f) => f.path)).filter((f) => f.startsWith('lib/'));
   assert.equal(new Set(lib).size, lib.length, 'two pieces share a file of lib/');
+});
+
+test('the gauge of a contract runs away from the repository, says what fails and exits with 1', async (t) => {
+  const dir = tmp(t);
+  const guide = fs.readFileSync(path.join(ROOT, 'gauge-lab', 'kit', 'GUIDE.md'), 'utf8');
+  const contract = path.join(tmp(t), 'dispatch-1.mjs');
+  fs.writeFileSync(contract, guide.match(/```js\n(import[\s\S]*?)```/)[1]);
+  installContract(dir, contract);
+  const server = http.createServer((req, res) => { res.writeHead(404, { 'Content-Type': 'application/json' }); res.end('{}'); });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  t.after(() => server.close());
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const f = await new Promise((resolve) => execFile(path.join(dir, 'gauge'), ['--url', url, '--seconds', '1', '--only', 'story-1'], { env: { PATH: process.env.PATH, ADMIN_KEY: 'k' } }, (e, stdout) => resolve({ code: e?.code ?? 0, stdout })));
+  assert.equal(f.code, 1);
+  assert.match(f.stdout, /^FAIL story-1: .+/);
 });
 
 test('the gauge runs away from the repository, says what fails and exits with 1', async (t) => {

@@ -7,10 +7,12 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { InfraError, ROOT, readJson, sh, tail, writeJson } from './util.mjs';
 import { loadStack, createWorkspace, listFiles } from './workspace.mjs';
-import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm, usesGauge } from './prompts.mjs';
+import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm, usesContract, usesGauge } from './prompts.mjs';
 import { createSolver } from './solvers/index.mjs';
+import { contractFile } from './solvers/agent.mjs';
 import { loadTask } from './tasks.mjs';
 import { startApp } from './runner.mjs';
 import { NOT_JUDGED, judge, judgeAttempt, runLevelJudgement, suiteHashes, experimentHash } from './judge.mjs';
@@ -83,7 +85,7 @@ async function runOne({ stack, arm, runIndex, opts, solver, task, localPsp, runD
   const history = [];
   let lastContent = null;
   for (let attempt = 1; attempt <= opts.budget; attempt++) {
-    const turn = await solver.attempt({ stack, arm, task, workspace, runDir, feedback, attempt, budget: opts.budget, history, seed: runIndex * 1000 + attempt, readOnly, slotFile }); // throws InfraError
+    const turn = await solver.attempt({ stack, arm, runIndex, task, workspace, runDir, feedback, attempt, budget: opts.budget, history, seed: runIndex * 1000 + attempt, readOnly, slotFile }); // throws InfraError
     const { usage, applied, parsed } = turn;
     metrics.calls++;
     metrics.promptTokens += usage.promptTokens;
@@ -164,7 +166,7 @@ async function runOne({ stack, arm, runIndex, opts, solver, task, localPsp, runD
 
 // Settings a resume must repeat. `slots` is the --slots list (sorted), or null for every slot of the stack;
 // `kitArms` is every kit arm with its slot that the selected stacks will run (for example kit-bare.cart).
-const COMPARED = ['solver', 'solverVersion', 'task', 'maxCostUsd', 'timeoutMs', 'catalog', 'model', 'baseUrl', 'temperature', 'maxTokens', 'budget', 'runtime', 'slots', 'kitArms', 'experimentHash'];
+const COMPARED = ['solver', 'solverVersion', 'task', 'maxCostUsd', 'timeoutMs', 'catalog', 'contracts', 'model', 'baseUrl', 'temperature', 'maxTokens', 'budget', 'runtime', 'slots', 'kitArms', 'experimentHash'];
 
 export async function runMatrix({ cmd, values, stacks, stamp }) {
   const selftest = cmd === 'selftest';
@@ -191,6 +193,12 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
   }
   if (solverName === 'chat' && task.name !== 'checkout') throw new Error('--solver chat runs only --task checkout');
   if (arms.some(usesGauge) && !task.gauge) throw new Error(`the task ${task.name} has no gauge`);
+  let contracts = null;
+  if (arms.some(usesContract)) {
+    if (!values.contracts) throw new Error('the arms that end in -contract need --contracts DIR, with one file per run');
+    contracts = {};
+    for (let n = 1; n <= Number(values.runs); n++) contracts[n] = createHash('sha256').update(fs.readFileSync(contractFile(values.contracts, task.name, n))).digest('hex').slice(0, 16);
+  }
   if (solverName !== 'chat' && values.runtime !== 'native') throw new Error('coding agents need --runtime native: they use the same PostgreSQL as the judge');
   const slots = values.slots === undefined ? null : values.slots.split(',').map((s) => s.trim());
   if (slots || arms.some((a) => parseArm(a).kit)) {
@@ -223,10 +231,10 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
   const localPsp = opts.runtime === 'native' ? await startPsp() : null;
   const solver = createSolver(solverName, {
     modelConfig: opts.modelConfig, pgAdminUrl: opts.pgAdminUrl, localPsp,
-    maxCostUsd: Number(values['max-cost-usd']), timeoutMs: Number(values['timeout-min']) * 60000, catalog: values.catalog,
+    maxCostUsd: Number(values['max-cost-usd']), timeoutMs: Number(values['timeout-min']) * 60000, catalog: values.catalog, contracts: values.contracts,
   });
   const params = {
-    ...(await solver.describe()), task: task.name,
+    ...(await solver.describe()), task: task.name, contracts,
     model, baseUrl: selftest ? 'fake' : opts.modelConfig.baseUrl, temperature: opts.modelConfig.temperature,
     maxTokens: opts.modelConfig.maxTokens, budget: opts.budget, runtime: opts.runtime,
     slots: slots && [...slots].sort(), kitArms, experimentHash: experimentHash(),

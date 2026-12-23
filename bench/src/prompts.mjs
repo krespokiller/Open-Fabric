@@ -23,15 +23,21 @@ export const KIT_ARMS = ['kit-bare', 'kit-tests'];
 // what the piece knows and not its code: the list of risks it covers. It is the cheap rival of the catalog.
 // The arms that end in -gauge also have the `gauge` command: checks of this service written by somebody else, which the
 // agent can run as often as it wants. The gauge is never the judge: another author wrote that one.
-export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge'];
+// The arms that end in -contract have the same command, but nobody wrote its checks: an agent like the one under test wrote the
+// rules from the same brief, before the run, and the kit of gauge-lab/ makes the checks from them. Each run has its own contract.
+export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge', 'workshop-contract', 'line-contract'];
 export const usesCatalog = (arm) => arm.startsWith('line');
 export const usesGauge = (arm) => arm.endsWith('-gauge');
+export const usesContract = (arm) => arm.endsWith('-contract');
 const CATALOG_TEXT = 'This machine has a local catalog of verified pieces of code, reached with the command `pieces` (`pieces list`, `pieces show NAME`, `pieces add NAME`). Look there before writing. When a piece covers part of the task, install it instead of writing that part again, and then change or add only what the task asks for and the piece does not do.';
 const GAUGE_TEXT = 'This machine has an independent gauge for this service, reached with the command `gauge`. It sends real requests to your running service (by default at http://127.0.0.1:8080; `gauge --url URL` for another address) and says what fails. Run it when the service works, fix what it finds and run it again until everything passes. It does not cover everything the task asks for.';
+const CONTRACT_TEXT = `${GAUGE_TEXT} Its checks come from the business rules that somebody else wrote from this same task, so the rules can hold a mistake: when a failure contradicts the task, the task is right.`;
 const EXTRA = {
   line: CATALOG_TEXT,
   'workshop-gauge': GAUGE_TEXT,
   'line-gauge': `${CATALOG_TEXT}\n\n${GAUGE_TEXT}`,
+  'workshop-contract': CONTRACT_TEXT,
+  'line-contract': `${CATALOG_TEXT}\n\n${CONTRACT_TEXT}`,
   checklist: () => `Services like this one fail in production in known ways. Whatever the task says or leaves out, the result must hold against these risks:\n\n${read('arms/checklist.md').trim()}`,
 };
 

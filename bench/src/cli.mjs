@@ -41,6 +41,7 @@ const { positionals, values } = parseArgs({
     solver: { type: 'string', default: 'chat' },
     task: { type: 'string', default: 'checkout' },
     catalog: { type: 'string', default: 'sqlite' },
+    contracts: { type: 'string' },
     'max-cost-usd': { type: 'string', default: '3' },
     'timeout-min': { type: 'string', default: '45' },
     runs: { type: 'string', default: '5' },
