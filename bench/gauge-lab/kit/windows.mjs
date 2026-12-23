@@ -83,8 +83,8 @@ export function movable(k, stories, now) {
   return out;
 }
 
-// Each service starts with all its windows free.
-export const fresh = (crowd) => (crowd ? { ...crowd, used: {}, never: new WeakMap(), next: 1 } : null);
+// Where the windows start is left to chance, because the same service may have taken this gauge before.
+export const fresh = (crowd) => (crowd ? { ...crowd, used: {}, never: new WeakMap(), next: 1, from: Math.floor(Math.random() * 30) } : null);
 // The story with dates that no other check has used, or as it is when the rules leave no other dates for it.
 export function apart(k, source, what, now) {
   const w = k.window;
@@ -96,7 +96,7 @@ export function apart(k, source, what, now) {
   for (const mode of new Set([w.mode, 'wide', 'week', 'day', 'hour', 'quarter'])) {
     if (never.has(mode)) continue;
     const used = w.used[mode] ||= new Set();
-    for (const sign of [w.next, -w.next]) for (let n = sign, tries = 0; tries < 12; n += sign) {
+    for (const from of new Set([w.from, 0])) for (const sign of [w.next, -w.next]) for (let n = sign * (from + 1), tries = 0; tries < 12; n += sign) {
       if (used.has(n)) continue;
       tries++;
       const there = slide(what, { mode, span: w.span }, n, now);

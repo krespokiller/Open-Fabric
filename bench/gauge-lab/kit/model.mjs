@@ -90,6 +90,8 @@ export const othersAccept = (k, state, step, now) => accepted(k, state, step, no
 // A rule that never ends is broken. Every turn of a loop in a contract asks here (countLoops in mutants.mjs). The count is global:
 // this file is loaded once by the gauge and once by each contract, from its own copy of the kit.
 globalThis.$laps = 0;
+globalThis.$ways = new Set(); // the ways that the `if` of the rules took in the last call
+globalThis.$way = (n, v) => { globalThis.$ways.add(v ? n : -n); return v; };
 globalThis.$lap = () => { if (++globalThis.$laps > 100_000) throw new Error('a loop that does not end'); return true; };
 function solo(k, state, step, now) {
   globalThis.$laps = 0;
@@ -131,8 +133,10 @@ const list = (v, state, now, made = {}) => { globalThis.$laps = 0; const l = typ
 let serial = 0;
 let tags = 0;
 export const newTag = () => ++tags;
-const RUN = randomUUID().slice(0, 6);
-let copies = 0;
+let RUN = randomUUID().slice(0, 6);
+let copies = Math.floor(Math.random() * 1e9); // the same plan may run many times on one service, and its names never repeat
+// The names of a plan that another process made (planOnce in check.mjs).
+export const adopt = (names) => { if (!names) return { run: RUN, tags }; RUN = names.run; tags = Math.max(tags, names.tags); return names; };
 // The clock. A plan is made at one moment and sent later, so the times that hang from "now" move with the real clock. The ones on a
 // whole minute, such as a booking at 18:00, stay. While one check runs, the time of the rules stands still.
 export const planTime = (now = Date.now()) => { const s = Math.floor(now / 1000) * 1000; const at = (s / 1000) % 60; return at < 3 ? s + 3000 : at > 56 ? s - 3000 : s; };
@@ -153,6 +157,7 @@ export function goodValue(k, f, state, now, r, made = {}) {
   switch (f.type) {
     case 'int': {
       if (f.skip) { for (let i = 0; i < 9; i++) { const v = goodValue(k, { ...f, skip: null }, state, now, r, made); if (!f.skip.includes(v)) return v; } return undefined; }
+      if (r.small && r() < 0.7) return f.min + (r() < 0.3 && f.max !== f.min ? 1 : 0);
       // An author also lists the numbers on the wrong side of a limit. Those are for the check of bad data, not for a good call.
       tries = tries.filter((n) => n >= f.min && (f.max === null || n <= f.max));
       if (tries.length && r() < 0.6) return r.pick(tries);

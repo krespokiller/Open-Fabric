@@ -13,9 +13,17 @@ const blank = (source) => source.replace(/'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*
 
 // A rule that walks from day to day never ends when a slightly wrong copy lets a day such as 'tomorrow' in. So each turn of a `for`
 // or a `while` counts, and model.mjs stops the call when there are too many. The lines keep their numbers.
-export function countLoops(source) {
+// With `marks`, each `if` also says which way it went, so the plan can look for the ways that no story has taken yet.
+let decisions = 0;
+export function countLoops(source, marks = false) {
   const bare = blank(source);
   const put = [];
+  for (const m of marks ? bare.matchAll(/(?<![\w.$])if\s*\(/g) : []) {
+    const from = m.index + m[0].length;
+    let depth = 0; let end = from;
+    for (; end < bare.length; end++) { if ('([{'.includes(bare[end])) depth++; else if (')]}'.includes(bare[end]) && --depth < 0) break; }
+    put.push([from, `globalThis.$way(${++decisions}, (`], [end, '))']);
+  }
   for (const m of bare.matchAll(/(?<![\w.$])(for|while)\s*\(/g)) {
     const from = m.index + m[0].length;
     let depth = 0; let end = from; const cuts = [];
@@ -30,8 +38,8 @@ export function countLoops(source) {
 
 // Loads the text of a contract as if it were in its file.
 const absolute = (file, code) => code.replace(/(from\s+|import\s+)(['"])(\.{1,2}\/[^'"]+)\2/g, (_, a, q, p) => `${a}${q}${pathToFileURL(path.resolve(path.dirname(file), p)).href}${q}`);
-export async function loadText(file, source, to) {
-  fs.writeFileSync(to, countLoops(absolute(file, source)));
+export async function loadText(file, source, to, marks = false) {
+  fs.writeFileSync(to, countLoops(absolute(file, source), marks));
   return (await import(pathToFileURL(to).href)).default;
 }
 
@@ -68,7 +76,7 @@ export function mutate(source) {
 }
 
 // The call whose `run` holds each line of the source, or null for what several calls may use.
-function callsByLine(source) {
+export function callsByLine(source) {
   const bare = blank(source); const out = [];
   const at = bare.search(/^ {2}calls\s*:\s*\{/m);
   if (at < 0) return out;

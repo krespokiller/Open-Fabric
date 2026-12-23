@@ -1,13 +1,14 @@
 // The gauge that comes out of a contract: plans the checks, then sends them to the service. Also a dry run of the contract alone.
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
-import { any, prepare, exec, rng, planTime, namesIn } from './model.mjs';
-import { loadMutants, loadText } from './mutants.mjs';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { adopt, any, prepare, exec, rng, planTime, namesIn } from './model.mjs';
+import { callsByLine, loadMutants, loadText } from './mutants.mjs';
 import { planStories, planRaces, planPairs, planClosed, play, renamed } from './plan.mjs';
 import { serve } from './serve.mjs';
-import { crowded, movable } from './windows.mjs';
+import { crowded, movable, slide } from './windows.mjs';
 import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, oldEvent, outage, endedInOutage, openCase, crowd, counter, looseFields, Wrong, SKIP } from './service.mjs';
 
 export async function load(file, { copies = true } = {}) {
@@ -15,10 +16,12 @@ export async function load(file, { copies = true } = {}) {
   const source = fs.readFileSync(full, 'utf8');
   await import(`${pathToFileURL(full).href}?v=${fs.statSync(full).mtimeMs}`); // first as it is, so an error names the file of the author
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-'));
-  let raw; try { raw = await loadText(full, source, path.join(dir, 'contract.mjs')); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  let raw; try { raw = await loadText(full, source, path.join(dir, 'contract.mjs'), true); } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   if (!raw) return { problems: ['the file has no "export default"'] };
   const k = prepare(raw, source);
   k.reasons = [...source.matchAll(/refuse\(\s*(['"`])(.*?)\1/g)].map((m) => m[2]);
+  const owner = callsByLine(source);
+  k.limits = [...source.matchAll(/refuse\(\s*(['"`])(.*?)\1/g)].map((m) => ({ why: m[2], call: owner[source.slice(0, m.index).split('\n').length] })).filter((x) => x.call);
   if (typeof raw.examples === 'function') for (const [i, [got, want]] of raw.examples().entries()) if (JSON.stringify(got) !== JSON.stringify(want)) k.problems.push(`examples, number ${i + 1}: the rules give ${JSON.stringify(got)}, and the example says ${JSON.stringify(want)}`);
   if (copies) k.copies = (await loadMutants(full)).map((m) => ({ ...m, k: { ...prepare(m.contract), only: m.only } }));
   return { k, problems: k.problems };
@@ -37,8 +40,8 @@ export function plan(k, { now = planTime(), seed = 1, ms = 8000 } = {}) {
   k.planned = now;
   if (k.peers) ms *= 1 + 0.7 * k.peers.length; // each step runs once per author
   const p = planStories(k, k.copies || [], { now, seed, ms });
-  findShared(k, p.stories, now, seed + 7);
   k.crowd = crowded(k, p.stories, now, seed + 9);
+  findShared(k, p.stories, now, seed + 7);
   if (k.crowd) p.stories = movable(k, p.stories, now);
   const races = p.stories.length ? planRaces(k, p.stories, { now, seed: seed + 1, ms: ms * 0.6 }) : [];
   // For each call, the shortest story that makes it work: from there the machine tries wrong people and wrong data.
@@ -59,6 +62,27 @@ export function plan(k, { now = planTime(), seed = 1, ms = 8000 } = {}) {
   return { ...p, races, ways, closed: planClosed(k, ways, now, seed + 3), ...planPairs(k, ways, p.stories, now, seed + 2) };
 }
 
+// The plan depends only on the contracts, and it takes longer than the checks. An agent runs its gauge many times, so the plan is kept.
+// After midnight, or after some hours, the days in it are old and it is made again.
+export function planOnce(k, files, { ms = 8000 } = {}) {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const texts = [...files.map((f) => path.resolve(f)), ...fs.readdirSync(here).filter((f) => f.endsWith('.mjs')).sort().map((f) => path.join(here, f))].map((f) => fs.readFileSync(f, 'utf8'));
+  const file = path.join(os.tmpdir(), `contract-plan-${createHash('sha256').update(JSON.stringify([ms, texts])).digest('hex').slice(0, 24)}.json`);
+  try {
+    const old = JSON.parse(fs.readFileSync(file, 'utf8'));
+    if (Date.now() - old.at < 3 * 3600_000 && Date.now() >= old.at && new Date(old.at).getUTCDate() === new Date().getUTCDate()) {
+      adopt(old.names);
+      Object.assign(k, { planned: old.at, crowd: old.crowd, counted: new Set(old.counted) });
+      for (const [name, c] of Object.entries(old.calls)) Object.assign(k.calls[name], { shared: c.shared, loose: c.loose && new Set(c.loose) });
+      return { ...old.plan, survivors: [], ways: new Map(old.plan.ways) };
+    }
+  } catch { /* there is none, or it is of no use */ }
+  const p = plan(k, { ms });
+  const kept = { at: k.planned, names: adopt(), crowd: k.crowd ?? null, counted: [...k.counted], calls: Object.fromEntries(Object.entries(k.calls).map(([name, c]) => [name, { shared: c.shared, loose: c.loose && [...c.loose] }])), plan: { ...p, survivors: undefined, ways: [...p.ways] } };
+  try { fs.writeFileSync(`${file}.${process.pid}`, JSON.stringify(kept)); fs.renameSync(`${file}.${process.pid}`, file); } catch { /* next time it is made again */ }
+  return p;
+}
+
 // Which reads hold the data of everybody? Those whose answer changes when other people live another story next to this one. The
 // service keeps the data of all the checks before, so these reads can only be compared with what they said at the start.
 // The fields that count for everybody, such as the number of an invoice: beside another story, the same one gets a later number.
@@ -72,7 +96,8 @@ function findShared(k, stories, now, seed) {
   const seen = Object.assign(new Set(), { no: new Set() });
   const r = rng(seed);
   const some = stories.filter((s) => !s.big && s.steps.length);
-  const twins = some.slice(0, 12).map((s) => renamed(k, s.steps, r).steps);
+  // When each check has its own dates, the others live on other dates.
+  const twins = some.slice(0, 12).map((s) => renamed(k, s.steps, r).steps).map((steps, i) => (k.crowd && slide(steps, k.crowd, i % 2 ? -1 : 1, now)) || steps);
   for (const s of some) {
     const open = s.steps.flatMap((st, i) => st.probes.filter((pr) => k.calls[pr.call] && !k.calls[pr.call].shared).map((pr) => ({ pr, i })));
     const alone = play(k, s.steps, now);

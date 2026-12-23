@@ -11,7 +11,7 @@ import { differences } from '../gauge-lab/kit/cross.mjs';
 import { serve } from '../gauge-lab/kit/serve.mjs';
 import { exec, emptyState } from '../gauge-lab/kit/model.mjs';
 import { copyKit } from '../src/gauge/install.mjs';
-import { load, loadAll, plan, advice, assumptions, checksOf, runChecks, connect } from '../gauge-lab/kit/check.mjs';
+import { load, loadAll, plan, planOnce, advice, assumptions, checksOf, runChecks, connect } from '../gauge-lab/kit/check.mjs';
 
 const KIT = fileURLToPath(new URL('../gauge-lab/kit/', import.meta.url));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-'));
@@ -286,6 +286,22 @@ export default {
   };
   assert.deepEqual(await bad('cash-2.mjs', {}), []);
   for (const [i, fault] of [{ total: ' + 1' }, { closed: 'false' }].entries()) assert.notEqual((await bad(`cash-${i + 3}.mjs`, fault)).length, 0, JSON.stringify(fault));
+});
+
+test('the plan is made once, and the same service can take it again', async () => {
+  const file = write('once.mjs', `${EXAMPLE}\n// ${Date.now()}`);
+  const app = await library();
+  const times = [];
+  for (let i = 0; i < 3; i++) {
+    const { k } = await load(file);
+    const t = Date.now();
+    const p = planOnce(k, [file], { ms: 2000 });
+    times.push(Date.now() - t);
+    const bad = (await runChecks(checksOf(k, p, connect(k, { base: app.base, adminKey: 'adm', webhookSecret: 's' })))).filter((r) => !r.pass);
+    assert.deepEqual(bad.map((r) => r.error.slice(-300)), []);
+  }
+  assert.ok(times[1] < times[0] / 5 && times[2] < times[0] / 5, times.join());
+  await app.close();
 });
 
 test('a number that goes on for everybody may start anywhere, and then goes up one by one', async () => {

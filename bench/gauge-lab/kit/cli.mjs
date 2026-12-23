@@ -1,7 +1,7 @@
 // contract check FILE | contract compare FILE OTHER | contract questions FILE... | gauge FILE... [--url URL] [--only ID,ID]
 // With several files, each one is the contract of another author, and only what all of them say is asked of the service (agree.mjs).
 import { parseArgs } from 'node:util';
-import { loadAll, plan, advice, assumptions, checksOf, runChecks, connect, mistaken } from './check.mjs';
+import { loadAll, plan, planOnce, advice, assumptions, checksOf, runChecks, connect, mistaken } from './check.mjs';
 import { emptyState } from './model.mjs';
 
 const { values: v, positionals: [cmd, file, ...others] } = parseArgs({ allowPositionals: true, options: { url: { type: 'string', default: 'http://127.0.0.1:8080' }, only: { type: 'string' }, seconds: { type: 'string', default: '8' }, all: { type: 'boolean' } } });
@@ -13,7 +13,7 @@ const { k, problems } = loaded;
 if (problems.length) { console.log(`${problems.length} problem(s) in the contract:\n${problems.map((p) => `- ${p}`).join('\n')}`); process.exit(1); }
 try { emptyState(k); } catch (e) { console.log(`"state" breaks: ${e.message}`); process.exit(1); }
 if (cmd === 'compare') { const { compareWith } = await import('./cross.mjs'); process.exit(await compareWith(file, others[0], Number(v.seconds) * 500)); }
-const p = plan(k, { ms: Number(v.seconds) * 1000 });
+const p = cmd === 'gauge' ? planOnce(k, [file, ...others], { ms: Number(v.seconds) * 1000 }) : plan(k, { ms: Number(v.seconds) * 1000 });
 const notes = advice(k, p);
 
 // What the brief leaves out, or says in a way that the authors read differently: for the person who knows the business.

@@ -4,6 +4,9 @@
 import { any, isSymbol, isoDay, isoTime } from './model.mjs';
 
 const isDate = (v) => typeof v === 'string' && /^\d{4}-\d\d-\d\dT/.test(v);
+// The calls of another contract that answer the same path as this one.
+const known = new WeakMap();
+const routesOf = (other, mine) => { const of = known.get(other) || new Map(); known.set(other, of); if (!of.has(mine)) of.set(mine, Object.values(other.calls).filter((c) => shape(c) === shape(mine))); return of.get(mine); };
 const shape = (c) => `${c.method} ${c.path.replace(/\{\w+\}/g, '{}')}`;
 // Would the author of this field take the value? The same reading of a type as in serve.mjs.
 function takes(f, v) {
@@ -32,7 +35,7 @@ function translate(k, other, peer, step) {
   const name = (v) => (isSymbol(v) ? peer.ab[v] ?? v : Array.isArray(v) ? v.map(name) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([f, x]) => [f, name(x)])) : v);
   if (step.call === '$event') return other.provider ? { step: { ...step, args: Object.fromEntries(Object.entries(step.args).map(([f, v]) => [f, name(v)])) } } : null;
   const mine = k.calls[step.call];
-  const routes = Object.values(other.calls).filter((c) => shape(c) === shape(mine));
+  const routes = routesOf(other, mine);
   if (!routes.length) return null;
   const me = step.me === 'admin' ? 'admin' : peer.ab[step.me];
   if (!me) return null;
