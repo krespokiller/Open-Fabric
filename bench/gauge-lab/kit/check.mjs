@@ -73,12 +73,12 @@ export function planOnce(k, files, { ms = 8000 } = {}) {
     if (Date.now() - old.at < 3 * 3600_000 && Date.now() >= old.at && new Date(old.at).getUTCDate() === new Date().getUTCDate()) {
       adopt(old.names);
       Object.assign(k, { planned: old.at, crowd: old.crowd, counted: new Set(old.counted) });
-      for (const [name, c] of Object.entries(old.calls)) Object.assign(k.calls[name], { shared: c.shared, loose: c.loose && new Set(c.loose) });
+      for (const [name, c] of Object.entries(old.calls)) Object.assign(k.calls[name], { shared: c.shared, sharedBy: c.sharedBy && new Set(c.sharedBy), loose: c.loose && new Set(c.loose) });
       return { ...old.plan, survivors: [], ways: new Map(old.plan.ways) };
     }
   } catch { /* there is none, or it is of no use */ }
   const p = plan(k, { ms });
-  const kept = { at: k.planned, names: adopt(), crowd: k.crowd ?? null, counted: [...k.counted], calls: Object.fromEntries(Object.entries(k.calls).map(([name, c]) => [name, { shared: c.shared, loose: c.loose && [...c.loose] }])), plan: { ...p, survivors: undefined, ways: [...p.ways] } };
+  const kept = { at: k.planned, names: adopt(), crowd: k.crowd ?? null, counted: [...k.counted], calls: Object.fromEntries(Object.entries(k.calls).map(([name, c]) => [name, { shared: c.shared, sharedBy: c.sharedBy && [...c.sharedBy], loose: c.loose && [...c.loose] }])), plan: { ...p, survivors: undefined, ways: [...p.ways] } };
   try { fs.writeFileSync(`${file}.${process.pid}`, JSON.stringify(kept)); fs.renameSync(`${file}.${process.pid}`, file); } catch { /* next time it is made again */ }
   return p;
 }
@@ -93,23 +93,25 @@ const counts = (a, b, f, out) => {
   if (x && y && x.before === y.before && y.n > x.n) out.add(f); else out.no.add(f);
 };
 function findShared(k, stories, now, seed) {
+  // When the admin may ask, one answer is enough. If not, it depends on who asks: the kitchen sees the orders of everybody, a customer does not.
+  const known = (pr, state) => { const c = k.calls[pr.call]; return Boolean(c.shared && (c.who.includes('admin') || (state && c.sharedBy.has(state.$actors.find((x) => x.id === pr.me)?.role)))); };
   const seen = Object.assign(new Set(), { no: new Set() });
   const r = rng(seed);
   const some = stories.filter((s) => !s.big && s.steps.length);
   // When each check has its own dates, the others live on other dates.
   const twins = some.slice(0, 12).map((s) => renamed(k, s.steps, r).steps).map((steps, i) => (k.crowd && slide(steps, k.crowd, i % 2 ? -1 : 1, now)) || steps);
   for (const s of some) {
-    const open = s.steps.flatMap((st, i) => st.probes.filter((pr) => k.calls[pr.call] && !k.calls[pr.call].shared).map((pr) => ({ pr, i })));
+    const open = s.steps.flatMap((st, i) => st.probes.filter((pr) => k.calls[pr.call] && !known(pr)).map((pr) => ({ pr, i })));
     const alone = play(k, s.steps, now);
     for (const twin of twins) {
       const beside = play(k, [...twin, ...s.steps], now).slice(twin.length);
       alone.every((x, j) => { if (x.a.kind !== beside[j].a.kind) return false; if (x.a.kind === 'ok') counts(x.a.value, beside[j].a.value, '', seen); return true; });
       for (const { pr, i } of open) {
-        if (k.calls[pr.call].shared) continue;
+        if (known(pr, alone[i].state)) continue;
         // A step that the twin made fail (the same email, for example) would change the answer for another reason.
         if (alone.slice(0, i + 1).some((x, j) => x.a.kind !== beside[j].a.kind)) continue;
         const [a, b] = [exec(k, alone[i].state, pr, now), exec(k, beside[i].state, pr, now)];
-        if (a.kind === 'ok' && b.kind === 'ok' && JSON.stringify(a.value) !== JSON.stringify(b.value)) k.calls[pr.call].shared = true;
+        if (a.kind === 'ok' && b.kind === 'ok' && JSON.stringify(a.value) !== JSON.stringify(b.value)) { const c = k.calls[pr.call]; c.shared = true; (c.sharedBy ||= new Set()).add(pr.me === 'admin' ? 'admin' : alone[i].state.$actors.find((x) => x.id === pr.me)?.role); }
       }
     }
   }

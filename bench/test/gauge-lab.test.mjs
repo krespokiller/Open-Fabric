@@ -363,6 +363,32 @@ export const tests = [
   }
 });
 
+test('a list of everybody that only the staff may see does not mix the checks', async () => {
+  const { serve: serveIt } = await import('../gauge-lab/kit/serve.mjs');
+  const { k: c, problems: bad } = await load(write('counter.mjs', `import { text, int, oneOf } from './kit/model.mjs';
+export default {
+  state: () => ({ orders: [] }),
+  calls: {
+    addPerson: { who: ['admin'], call: 'POST /people', status: 201, login: (answer) => answer.role, body: { name: text(), role: oneOf('cook', 'client') }, run: (s, a, x) => ({ id: x.fresh('person'), name: a.name, role: a.role, api_key: x.fresh('key') }) },
+    order: { who: ['client'], call: 'POST /orders', status: 201, body: { plates: int(1, 9) }, run: (s, a, x) => { const o = { id: x.fresh('order'), by: x.me.id, plates: a.plates }; s.orders.push(o); return { id: o.id, plates: o.plates }; } },
+    orders: { who: ['client', 'cook'], call: 'GET /orders', run: (s, a, x) => ({ orders: s.orders.filter((o) => x.me.role === 'cook' || o.by === x.me.id).map((o) => ({ id: o.id, plates: o.plates })) }) },
+  },
+};`));
+  assert.deepEqual(bad, []);
+  const q = plan(c, { ms: 1500 });
+  assert.deepEqual([...c.calls.orders.sharedBy], ['cook']);
+  for (const mixed of [false, true]) {
+    const app = await serveIt(c, { port: 0, adminKey: 'adm', webhookSecret: 's' });
+    // The fault: the cook sees one order less than there are.
+    const front = http.createServer(async (req, res) => { let raw = ''; for await (const x of req) raw += x; const r = await fetch(`http://127.0.0.1:${app.port}${req.url}`, { method: req.method, headers: { authorization: req.headers.authorization || '', 'content-type': 'application/json' }, body: raw || undefined }); let t = await r.text(); if (mixed && req.method === 'GET' && r.status === 200 && JSON.parse(t).orders?.length > 1) t = JSON.stringify({ orders: JSON.parse(t).orders.slice(0, -1) }); res.writeHead(r.status, { 'content-type': 'application/json' }); res.end(t); });
+    await new Promise((r) => front.listen(0, '127.0.0.1', r));
+    try {
+      const fails = (await runChecks(checksOf(c, q, connect(c, { base: `http://127.0.0.1:${front.address().port}`, adminKey: 'adm', webhookSecret: 's', psp: null })))).filter((r) => !r.pass);
+      assert.equal(fails.length > 0, mixed, fails[0]?.error);
+    } finally { front.close(); front.closeAllConnections(); await app.close(); }
+  }
+});
+
 test('the tool runs in the folder of an author, with nothing else of the repository', async () => {
   const { spawnSync } = await import('node:child_process');
   const at = path.join(dir, 'author'); copyKit(path.join(at, 'kit'));

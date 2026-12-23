@@ -1,7 +1,7 @@
 // Sends the plan to a running service and compares what it does with what the contract says.
 import { createHmac, randomUUID } from 'node:crypto';
 import { any, exec, othersAccept, emptyState, badValues, isSymbol, namesIn, isoTime, makeStep, makeEvent, probesOf, renew as anew, rng } from './model.mjs';
-import { play, orders } from './plan.mjs';
+import { play, orders, renamed } from './plan.mjs';
 import { apart, elsewhere, fresh, plot } from './windows.mjs';
 
 // The steps with new names and new times. A time on the minute stays where it is, because it may be there for a rule such as "from
@@ -129,8 +129,9 @@ export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 200
     const who = step.me === 'admin' ? 'admin' : step.me === 'provider' ? 'the provider' : `${step.me.slice(1).split(':')[0]} ${short(names.get(step.me) ?? '?', 12)}`;
     return `${who}: ${m} ${p}${o.raw ? ` ${o.raw}` : o.body ? ` ${short(o.body)}` : ''}`;
   };
-  return { send, request, say, psp, adminKey, webhookSecret, hurry }; // hurry: this service does everything before it answers
+  return { send, request, say, psp, adminKey, webhookSecret, hurry, outsiders: new Map() }; // hurry: this service does everything before it answers
 }
+const beforeKey = (p, by) => JSON.stringify([p.call, p.args, by]);
 const newNames = (from) => { const n = new Map(from); n.keysOf = new Map(from?.keysOf); n.lenient = from?.lenient; n.counted = from?.counted; n.alone = from?.alone; n.past = new Map(from?.past); return n; };
 
 // What tells one row of a list from another: its id, or the first name in it (a line of the stock has a product_id and no id).
@@ -193,11 +194,41 @@ export class Session {
   constructor(k, link) { this.k = k; this.link = link; this.names = newNames({ counted: k.counted, [Symbol.iterator]: () => [][Symbol.iterator]() }); this.log = []; this.before = new Map(); this.state = emptyState(k); this.idems = []; this.touched = new Set(); this.now = k.now ?? Date.now(); this.far = Boolean(k.window?.far); }
   fail(what) { throw new Wrong(`${this.log.map((l, i) => `${i + 1}. ${l}`).join('\n')}\n=> ${what}`); }
 
+  // Who shows what was there before the story? The admin, if the admin may ask. Some lists are of everybody only for the staff, such as
+  // the orders in the kitchen, and the admin may not see them: then it is a person with that role from outside the story. For a
+  // role that sees only its own things there is nothing to take away.
+  outsider(p, state) {
+    const c = this.k.calls[p.call];
+    if (!c?.shared) return null;
+    if (c.who.includes('admin')) return 'admin';
+    const role = state.$actors.find((x) => x.id === p.me)?.role;
+    return c.sharedBy?.has(role) ? role : null;
+  }
+  seenBefore(p, state) { const by = this.outsider(p, state); return by ? this.before.get(beforeKey(p, by)) : undefined; }
+  // The first story that needs such a person brings one in, with a call of its own.
+  async outsiders(steps) {
+    const wanted = new Set(this.k.reads.filter((c) => c.shared && !c.who.includes('admin')).flatMap((c) => [...(c.sharedBy || [])]).filter((role) => !this.link.outsiders.has(role)));
+    if (!wanted.size || this.alone) return;
+    let had = 0;
+    for (const [i, x] of play(this.k, steps.map((st) => ({ step: st.step, probes: [] })), this.now).entries()) {
+      const made = (x.a.kind === 'ok' ? x.state.$actors : []).slice(had); had = Math.max(had, x.state?.$actors.length || 0);
+      const role = made[0]?.role;
+      if (made.length !== 1 || !wanted.has(role) || steps[i].step.me !== 'admin') continue;
+      const [{ step }] = renamed(this.k, [{ step: steps[i].step, probes: [] }], rng(this.link.outsiders.size + 1)).steps;
+      const other = new Session(this.k, this.link);
+      const { a } = await other.step(step).catch((e) => { if (e instanceof Wrong || e === SKIP) return {}; throw e; });
+      const who = a?.state?.$actors.at(-1);
+      if (!who) continue;
+      this.link.outsiders.set(role, { me: who.id, names: other.names }); wanted.delete(role); other.end();
+    }
+  }
   // The totals before the story, for the reads that it will ask.
-  async baseline(probes) {
+  async baseline(probes, steps = []) {
     if (this.alone) return;
-    const reads = new Map(probes.filter((p) => this.k.calls[p.call].shared && !namesIn(p.args).length).map((p) => [JSON.stringify([p.call, p.args]), p]).filter(([key]) => !this.before.has(key)));
-    const ask = async () => { for (const [key, p] of reads) { const r = await this.link.send(...this.link.request({ ...p, me: 'admin' }, this.names, { me: 'admin' })); if (r.open) this.before.delete(key); else this.before.set(key, r.json); } return JSON.stringify([...reads.keys()].map((key) => this.before.get(key))); };
+    await this.outsiders(steps);
+    const by = (p) => (this.k.calls[p.call].who.includes('admin') ? ['admin'] : [...(this.k.calls[p.call].sharedBy || [])].filter((role) => this.link.outsiders.has(role)));
+    const reads = new Map(probes.filter((p) => this.k.calls[p.call].shared && !namesIn(p.args).length).flatMap((p) => by(p).map((role) => [beforeKey(p, role), { p, role }])).filter(([key]) => !this.before.has(key)));
+    const ask = async () => { for (const [key, { p, role }] of reads) { const { me, names } = role === 'admin' ? { me: 'admin', names: this.names } : this.link.outsiders.get(role); const r = await this.link.send(...this.link.request({ ...p, me }, names, { me })); if (r.open) this.before.delete(key); else this.before.set(key, r.json); } return JSON.stringify([...reads.keys()].map((key) => this.before.get(key))); };
     if (!reads.size) return;
     // A service may still be at work on the last check, so the totals count only once they stand still.
     let last = await ask();
@@ -206,8 +237,7 @@ export class Session {
   // The part of an answer that belongs to this story. A field that cannot be taken apart is compared whole, with everything that the
   // checks made before; and only if the answer from before the story shows that all of that is known.
   mine(step, a, actual, names, state) {
-    const key = JSON.stringify([step.call, step.args]);
-    const before = this.before.get(key);
+    const before = this.seenBefore(step, state);
     const out = own(this.k, step, a.value, actual, before, names);
     const { loose, shared } = this.k.calls[step.call] || {};
     if (!shared || !loose?.size || !before || this.alone || this.link.lost || !actual || typeof actual !== 'object') return out;
@@ -303,7 +333,7 @@ export class Session {
   }
   async peekAt(p, state, names, now) {
     if (this.far && elsewhere(p, now)) return null;
-    if (this.k.calls[p.call].shared && !namesIn(p.args).length && !this.before.has(JSON.stringify([p.call, p.args]))) return null; // nobody read it before the story
+    if (this.outsider(p, state) && !namesIn(p.args).length && !this.seenBefore(p, state)) return null; // nobody read it before the story
     const a = exec(this.k, state, p, now);
     if (a.kind === 'unsure' || a.kind === 'broken') return null;
     const r = await this.link.send(...this.link.request(p, names));
@@ -346,7 +376,7 @@ export class Session {
     }
   }
   async run(steps, opts = {}) {
-    await this.baseline(steps.flatMap((s) => s.probes).concat(opts.probes || [], this.k.reads.filter((c) => c.shared && !Object.keys(c.fields).length).map((c) => ({ call: c.name, me: 'admin', args: {} }))));
+    await this.baseline(steps.flatMap((s) => s.probes).concat(opts.probes || [], this.k.reads.filter((c) => c.shared && !Object.keys(c.fields).length).map((c) => ({ call: c.name, me: 'admin', args: {} }))), steps);
     for (const st of steps) {
       if (st.step.call === '$event') await this.charges();
       await this.step(st.step);
@@ -498,7 +528,7 @@ export async function longList(k, link, ...plan) {
   for (const p of probes) {
     const want = exec(k, t.state, p, t.now).value;
     const r = await link.send(...link.request(p, t.names));
-    const got = own(k, p, want, r.json, t.before.get(JSON.stringify([p.call, p.args])), t.names);
+    const got = own(k, p, want, r.json, t.seenBefore(p, t.state), t.names);
     for (const [f, list] of Object.entries(want)) if (Array.isArray(list) && list.length > 50 && got?.[f]?.length !== list.length) t.fail(`${link.say(p, t.names)}: "${f}" must have the ${list.length} of them, it has ${got?.[f]?.length}`);
   }
 }
