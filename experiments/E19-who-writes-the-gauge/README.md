@@ -85,11 +85,19 @@ Set A. One author per cell, so nothing here is more than a first look.
 | 1 | dispatch | contract | 200 | 0.023 | 0 | 15/19 | 74/82 |
 | 2 | booking | free | 880 | 0.047 | 1 | 0/17 | 49/74 |
 | 2 | booking | contract | 195 | 0.036 | 0 | 16/17 | 58/74 |
-| 2 | giftcards | free | 624 | 0.034 | 1 | 10/11 | 55/80 |
+| 2 | giftcards | free | 624 | 0.034 | 1 | 0/11 | 54/80 |
 | 2 | giftcards | contract | 169 | 0.022 | 0 | 11/11 | 73/80 |
+| 2 | dispatch | free | 712 | 0.033 | 0 | 17/19 | 55/82 |
+| 2 | dispatch | contract, first kit | 212 | 0.029 | 74 | 0/19 | 30/82 |
+| 2 | dispatch | contract, same file with the kit corrected | 212 | 0.029 | 0 | 17/19 | 66/82 |
 
-- **Every gauge written by hand had one wrong check.** In dispatch it said that a take and a cancellation at the same moment cannot both work. They can: first one, then the other. The kit cannot make that mistake, because it accepts any order that the rules explain.
+- **Three of the four gauges written by hand had a check that fails the reference.** In try 1 the check of dispatch said that a take and a cancellation at the same moment cannot both work. They can: first one, then the other. The kit cannot make that mistake, because it accepts any order that the rules explain.
 - The four sound services that the first contract refused were built on points that the brief leaves open, and the agent had taken them for granted. The command that reads the contract now lists such points as questions.
+- **The second contract of dispatch failed the reference in 74 checks, and the kit was to blame.** The author had to mark by hand which reads mix the data of everybody, and forgot one. The kit now finds it alone: it tells the same story next to another one and looks at which answers change. The kit also planned times at one moment and sent them later, so "now" had become the past. The same file, with no change, went from 0 to 17 of 19 sound services.
+
+### Corrections
+
+- 2026-12-23. The first score of the giftcards gauge written by hand said 10 of 11 sound services. The scorer had a bug: it left out a check that fails the reference while other sound services were still being scored. The right figure is 0 of 11. The bug favoured `free`; no other cell changed.
 
 ## 5. Deviations
 
