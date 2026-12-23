@@ -1,0 +1,9 @@
+stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total,slot,gauge_pass,correct,first_correct,first_correct_attempt,judge_agrees,solver,task,cost_usd,turns,hidden3_passed,hidden3_total
+nextjs,workshop-contract,1,1,2721391,94481,2815872,false,30,30,visible_checks_pass,true,1334466,1281346,20635,,,,1,1,1,1,1,claude-code,classes,0.20012616,50,,
+nextjs,workshop-contract,2,1,4645681,103965,4749646,false,30,30,visible_checks_pass,true,2073431,2022831,19937,,,,1,1,1,1,1,claude-code,classes,0.34495932,49,,
+nextjs,workshop-contract,3,1,6733409,108075,6841484,false,30,30,visible_checks_pass,true,2545658,2502478,16952,,,,1,1,1,1,1,claude-code,classes,0.4535727799999999,1,,
+nextjs,workshop-contract,4,1,0,0,0,true,30,30,visible_checks_pass,true,2756135,2700053,22436,,,,1,1,1,1,1,claude-code,classes,,0,,
+nextjs,workshop,1,1,1315180,75461,1390641,false,28,30,visible_checks_pass,true,393951,339920,20819,,,,1,0,0,,1,claude-code,classes,0.06712843,23,,
+nextjs,workshop,2,1,1047361,93122,1140483,false,28,30,visible_checks_pass,true,422192,378321,15835,,,,1,0,0,,1,claude-code,classes,0.12573544,33,,
+nextjs,workshop,3,1,1918352,107756,2026108,false,28,30,visible_checks_pass,true,557548,477506,27766,,,,1,0,0,,1,claude-code,classes,0.19210930999999998,39,,
+nextjs,workshop,4,1,2726566,95113,2821679,false,28,30,visible_checks_pass,true,472125,429496,15033,,,,1,0,0,,1,claude-code,classes,0.16861346,33,,

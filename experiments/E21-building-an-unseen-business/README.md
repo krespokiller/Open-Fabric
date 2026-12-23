@@ -1,12 +1,13 @@
 # E21: Building a business that nobody tuned for
 
-[E20](../E20-building-with-its-own-gauge/README.md) joined the author of the rules and the builder on three briefs that the kit was tuned on: 7 of 12 correct. This experiment does it on four businesses whose exams nobody who works on the kit has opened, and with three authors of the rules in place of one. **Three of the four businesses have run.**
+[E20](../E20-building-with-its-own-gauge/README.md) joined the author of the rules and the builder on three briefs that the kit was tuned on: 7 of 12 correct. This experiment does it on four businesses whose exams nobody who works on the kit has opened, and with three authors of the rules in place of one. **It ran: 15 of 16 correct with the gauge and 4 of 16 without it, and nearly all of the difference may come from one trap that has nothing to do with the rules.**
 
 | Field | Value |
 | --- | --- |
-| Status | `running`: `invoices`, `classes` and `stock` ended on 2026-12-23, `rental` is being built |
+| Status | `reported` (exploratory) |
 | Kind | exploratory. A confirmatory stage needs more businesses |
-| Dates | Designed 2026-12-23, before any gauge for `invoices` or `classes` was scored |
+| Dates | Designed 2026-12-23, before any gauge for `invoices` or `classes` was scored. Ran 2026-12-23 |
+| Data | [`data/`](data/): the runs, the harness reports without the table of tests, and the ids of the failed tests |
 | Theses | T32 (proposed), defined in [`docs/theses.md`](../../docs/theses.md) |
 | Scope | Next.js; Claude Code with Haiku; the briefs `stock`, `rental`, `invoices` and `classes` |
 | Tag and hash | None: exploratory. The hash of each results folder is in its report |
@@ -44,7 +45,7 @@ None. The stage is exploratory.
 
 ## 4. Results
 
-**Partial, 2026-12-23: 24 of the 32 runs.** The criteria of section 2 are for the four businesses together, so there is no reading of them yet.
+**By the criterion written before, this supports going on:** 11 more correct runs of 16 with the gauge, against the 5 asked for, and not fewer in any business. **The reading below it matters more than the criterion.**
 
 | Business | Arm | Tests passed, run by run | Correct | Dollars per build | Minutes per build |
 | --- | --- | --- | --- | --- | --- |
@@ -54,15 +55,18 @@ None. The stage is exploratory.
 | `classes` | `workshop-contract` | 30, 30, 30, 30 | 4 of 4 | 0.333, without run 4 | 35 |
 | `stock` (22 tests) | `workshop` | 21, 21, 21, 21 | 0 of 4 | 0.067 | 6 |
 | `stock` | `workshop-contract` | 22, 22, 22, 22 | 4 of 4 | 0.065 | 16 |
+| `rental` (25 tests) | `workshop` | 25, 25, 25, 25 | 4 of 4 | 0.081 | 7 |
+| `rental` | `workshop-contract` | 25, 25, 25, 25 | 4 of 4 | 0.080 | 17 |
 
-- **11 of 12 correct with the gauge, 0 of 12 without it.** The assistant expected 5 to 9 of 16 with it.
-- **The 12 failures without the gauge are not 12 independent facts.** In each business the four services fail the same tests: one in `stock`, one in `invoices` and two in `classes`. `invoices` run 4 fails two more, and those two are also the ones that the run 4 with the gauge fails. So the result rests on three businesses with one or two traps each, which Haiku falls into every time. An exact test over the 24 runs would claim more than the data can hold. This was looked at with the names of the tests hidden, by a hash.
+- **15 of 16 correct with the gauge, 4 of 16 without it.** The assistant expected 5 to 9 with it and 0 to 2 without it.
+- **In `rental` the gauge adds nothing but time.** All eight services are correct.
+- **The 12 failures without the gauge are not 12 independent facts.** In each business the four services fail the same tests: one in `stock`, one in `invoices` and two in `classes`. `invoices` run 4 fails two more, and those two are also the ones that the run 4 with the gauge fails. So the result rests on three businesses with one or two traps each, which Haiku falls into every time. An exact test over the runs would claim more than the data can hold. This was looked at with the names of the tests hidden, by a hash.
 - **In `stock` the gauge finds no broken rule of the business in the services built without it.** The same frozen gauges ran later over those four services, with 137 and 139 checks. In all four, a name with a zero byte ends in an error 500. Three of the four also answer 500 to other bad data, such as a number too big for its column or a day that does not exist, or accept it. In two of them one story ends in an error 500 as well. No check says that a rule was read or written wrong. So in `stock` the likely value of the gauge is that it tries bad data, which needs no contract: one page of advice might do the same. [E22](../E22-gauge-or-list/README.md) compares them.
 - **In `invoices` it is the same trap.** With 106 and 103 checks, what the four services built without the gauge share is one failed check: a client whose name has a zero byte ends in an error 500, and a client without its days to pay is accepted. Run 4 also lets several payments or credit notes sent at the same moment go over what is owed. No check says that a rule of the business was written wrong.
 - **In `classes` it is there again.** In all four services built without the gauge, a zero byte in the name of a person or in the title of a class ends in an error 500. Three accept a class on 30 February. Run 1 also breaks with a provider call that makes no sense, and run 4 with days that do not exist and with calls at the same moment.
 - **So the 11 to 0 of `invoices`, `classes` and `stock` may be one trap, met three times.** The same fault, a zero byte that PostgreSQL refuses, is in every one of the 12 services built without the gauge. The names of the failed tests of the exams stay hidden, so that this fault is the one they fail on is likely and not proven. What the gauge adds here is that it tries hostile data on every field. No rule of a business was found wrong in a service that Haiku built from scratch. **This result does not show that contracts of the rules are worth their cost.**
-- **The times of `stock` include other work.** Measurements of the kit ran on the same machine during its builds, so its minutes are an upper bound.
-- **The contracts are apart.** Three contracts cost US$0.17 for `invoices` and US$0.25 for `classes`, and two builds share them here.
+- **The times of `stock` and `rental` include other work.** Measurements of the kit ran on the same machine during those builds, so their minutes are an upper bound.
+- **The contracts are apart.** The six contracts cost US$0.35 for `invoices`, 0.50 for `classes`, 0.41 for `stock` and 0.25 for `rental`: US$1.51 for the 16 builds with the gauge.
 - **The gauge of `classes` is a bad one.** On the reference, 28 and 37 of its checks were wrong ([E19](../E19-who-writes-the-gauge/README.md)), and still its four builds passed the exam. The command tells the agent to go to the brief when a check fails, and to correct whichever of the two is wrong. It cost time: 21, 34, 42 and 45 minutes, against 6 to 8 without the gauge.
 - **Run 4 of `classes` with the gauge was stopped by the limit of 45 minutes.** Its service passed the exam as it was. The harness kept no cost for it, so the average leaves it out. By the number of its messages it is between runs 1 and 2, which cost US$0.20 and US$0.34.
 

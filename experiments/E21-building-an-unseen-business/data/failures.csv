@@ -1,0 +1,33 @@
+brief,arm,run,failed ids
+invoices,workshop-contract,1,
+invoices,workshop-contract,2,
+invoices,workshop-contract,3,
+invoices,workshop-contract,4,I17 I19
+invoices,workshop,1,I04
+invoices,workshop,2,I04
+invoices,workshop,3,I04
+invoices,workshop,4,I04 I17 I19
+classes,workshop-contract,1,
+classes,workshop-contract,2,
+classes,workshop-contract,3,
+classes,workshop-contract,4,
+classes,workshop,1,C17 C21
+classes,workshop,2,C17 C21
+classes,workshop,3,C17 C21
+classes,workshop,4,C17 C21
+stock,workshop-contract,1,
+stock,workshop-contract,2,
+stock,workshop-contract,3,
+stock,workshop-contract,4,
+stock,workshop,1,S02
+stock,workshop,2,S02
+stock,workshop,3,S02
+stock,workshop,4,S02
+rental,workshop-contract,1,
+rental,workshop-contract,2,
+rental,workshop-contract,3,
+rental,workshop-contract,4,
+rental,workshop,1,
+rental,workshop,2,
+rental,workshop,3,
+rental,workshop,4,
