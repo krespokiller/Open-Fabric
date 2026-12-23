@@ -215,9 +215,9 @@ Still exploratory: 4 groups give no verdict. A confirmatory stage needs more bri
 | `classes` | three authors, 1 2 3 | 108 | 28 | 0 of 19 | 80 of 80 |
 | `classes` | three authors, 4 5 6 | 106 | 37 | 0 of 19 | 44 of 80 |
 | `classes` | by hand, 1, 2 and 3 | 44, 63, 45 | 0, 3, 1 | 13, 0, 0 of 19 | 55, 51, 51 of 80 |
-| `classes` | one author, 1 to 5 | 103 to 112 | 29 to 40 | 0 of 19, all five | 48 to 80 of 80 |
+| `classes` | one author, 1 to 6 | 103 to 112 | 29 to 40 | 0 of 19, all six | 48 to 80 of 80 |
 
-A gauge that rejects the reference is of no use, whatever it catches: the 80 of 80 of `classes` is not a merit. The sixth contract of `classes` is still being scored.
+A gauge that rejects the reference is of no use, whatever it catches: the 80 of 80 of `classes` is not a merit.
 
 **The gauges by hand did better here.** In 3 of 6 they had no wrong check, and those 3 caught 55 to 68 of 80. In the first exam they had none.
 
@@ -240,6 +240,13 @@ With the kit corrected, the same contracts give no wrong check on either brief. 
 - **What changed in the kit since the second exam.** Lists of rows and numbers with decimals. A number that counts for everybody, such as the number of an invoice, may start anywhere. Fields that cannot be taken apart, such as a percentage, are compared with everything the checks have made. A limit to the second is not judged when nobody can tell on which side the call fell. The rules on the minute that are past by the time a check runs move forward. And one change that is not about any brief: before a check counts, the contract itself, served by the kit, has to pass it. If it does not, the error is of the kit and the check is left out.
 - **Also counted now:** the checks that say nothing, because the kit steps back when the case is open. In `classes` they were 30 of 105 before the last change and 1 of 105 after it. A check that says nothing looks like one that passes, so the count is part of every score from here on.
 - **The assistant expects** 3 of 4 groups with no wrong check, and 70 to 90% of the defects caught. The likeliest cause of failure is again something that the kit cannot express. If that happens, two exams in a row say that each new kind of business needs work on the kit, and that is a finding about the cost of the idea.
+
+**Written on 2026-12-23 at 13:15 UTC, after the authors ended and before any score of this exam.** `contract check` started for the 12 authors of contracts, and the assistant read the last message of each one. The six authors of `takeaway` say that the kit has no list of plain texts (`options`). Five of them also say that it has no field that may be left out (`code`, and `address` when the order is collected), and the sixth, number 5, warns of the consequence: a correct service that takes a missing field would fail the check. Number 6 warns of the same. All twelve say that the check never reaches a limit that needs many calls of the same kind (50 hours in a week, 5 places in a slot, 3 orders in a day). So the assistant now expects the two groups of `takeaway` to have wrong checks, which would be the "counts against" of the plan. The kit stays frozen until the scores are out. These messages also describe parts of both briefs, so the assistant is no longer blind to those parts.
+
+| Cost of an author, average | `contract` (6) | `free` (3) |
+| --- | --- | --- |
+| `timesheets` | US$0.143 | US$0.064 |
+| `takeaway` | US$0.093 | US$0.082 |
 
 ### Corrections
 
