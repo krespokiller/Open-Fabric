@@ -247,7 +247,7 @@ export async function story(k, link, plan) {
   await t.charges();
 }
 
-export async function race(k, link, rc, { rounds = 3, crowd: many = 8, seed = 5 } = {}) {
+export async function race(k, link, rc, { rounds = 6, crowd: many = 12, seed = 5 } = {}) {
   for (let round = 0; round < rounds; round++) await raceOnce(k, link, rc, seed + round);
   // Several of these at once: a busy service shows the gaps that a quiet one hides. Lists and totals of everybody are left out.
   await Promise.all(Array.from({ length: many }, (_, i) => raceOnce(k, link, rc, seed + 50 + i, true)));

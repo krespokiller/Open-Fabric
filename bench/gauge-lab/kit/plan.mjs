@@ -3,6 +3,9 @@
 //  - races: calls that are fine one by one, but not all together. They are sent at the same time.
 import { exec, emptyState, goodValue, makeStep, makeEvent, strange, newTag, probesOf, rng, isSymbol, isoTime } from './model.mjs';
 
+// Time of the processor, not of the clock: on a busy machine the plan is as good as on a quiet one.
+const spent = () => { const c = process.cpuUsage(); return (c.user + c.system) / 1000; };
+
 // Each story likes some calls more than others (swarm testing), so a few stories go deep where an even mix never arrives.
 const taste = (k, r) => { const w = new Map(k.writes.map((c) => [c, (r() < 0.45 ? 0.15 : 1) * (c.login ? 0.35 : 1)])); return () => { let u = r() * [...w.values()].reduce((a, b) => a + b, 0); for (const [c, v] of w) if ((u -= v) <= 0) return c; return k.writes[0]; }; };
 const pickStep = (k, state, now, r, choose = () => r.pick(k.writes), asked = null) => {
@@ -101,11 +104,11 @@ export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 1
   const close = []; // series that end where a total is at a number of the rules
   const stories = [];
   const walks = [];
-  const started = Date.now();
+  const started = spent();
   let tried = 0;
   let quiet = 0;
   let caught = false;
-  while (Date.now() - started < ms && (quiet < 4000 || !caught)) {
+  while (spent() - started < ms && (quiet < 4000 || !caught)) {
     tried++; quiet++;
     // Grow a series that already reached something, or start again.
     const u = r();
@@ -142,7 +145,7 @@ export function planStories(k, copies, { now, seed = 1, ms = 10000, maxSteps = 1
     const fresh = [...shades(steps, seen)].filter((x) => !shadesSeen.has(x));
     if (fresh.length) { news = true; fresh.forEach((x) => shadesSeen.add(x)); }
     // First look around, which is cheap. The wrong copies come later, and then they are tried on what was found.
-    const looking = Date.now() - started < ms * 0.4;
+    const looking = spent() - started < ms * 0.4;
     if (!looking && !caught) { caught = true; for (const s of [...stories]) { const kills = [...alive].filter((c) => differs(c.k, s.steps, withAnswers(play(k, s.steps, now)), now)); if (kills.length) { for (const c of kills) alive.delete(c); stories.push({ steps: shorten(k, s.steps, kills, now), killed: kills }); } } }
     const killed = looking ? [] : [...alive].filter((c) => differs(c.k, steps, seen, now));
     if (killed.length || news) {
@@ -321,9 +324,9 @@ const a_list = (k) => k.reads.some((c) => !Object.keys(c.fields).length);
 export function planRaces(k, stories, { now, seed = 2, ms = 6000, each = 1 } = {}) {
   const r = rng(seed);
   const found = new Map();
-  const started = Date.now();
+  const started = spent();
   const prefixes = stories.filter((s) => !s.big).flatMap((s) => s.steps.map((_, i) => s.steps.slice(0, i + 1)));
-  while (Date.now() - started < ms && prefixes.length) {
+  while (spent() - started < ms && prefixes.length) {
     const prefix = r.pick(prefixes);
     let state = play(k, prefix, now).at(-1).state;
     const extra = [];

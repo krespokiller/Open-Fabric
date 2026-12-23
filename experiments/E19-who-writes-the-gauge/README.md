@@ -141,7 +141,7 @@ The pair of booking was made (228 lines, 0.031 dollars) and is not scored yet.
 Everything above was tuned with set A in view. Two new exams measure it: [`stock`](../../bench/gauge-lab/heldout/stock/brief.md), warehouses, and [`rental`](../../bench/gauge-lab/heldout/rental/brief.md), tools for rent with payments. For each one an agent that knew nothing of the kit wrote the brief, a service with one flag per defect (80 and 79), 18 sound variants, and tests that prove the exam. The assistant asked for counts only and has not opened the services or their tests; the scorer never prints names for them. Those authors read one service of set A for the format.
 
 - **Arms:** `free`, `contract` and `panel` (the same contract, with the answers of the panel). Three authors per brief and arm, Haiku. No file is repaired or left out: a file that does not load counts as 0 sound and 0 caught.
-- **The kit is frozen** at the commit that adds this section. A later version of the kit is reported apart, and no longer as unseen.
+- **The guide and the prompts are frozen** when the authors start. **The kit is frozen** before the first score of a held-out exam, once set A shows no new false alarm. A later version of the kit is reported apart, and no longer as unseen.
 - **The assistant expects:** a contract catches more than `free` in both briefs; the panel passes at least as many sound services as the contract alone; and some contract still rejects every sound service because it misreads a sentence.
 - **It would count against the idea** if `free` caught as many defects, or if most of the contracts with a panel rejected the reference.
 
