@@ -202,13 +202,27 @@ Still exploratory: 4 groups give no verdict. A confirmatory stage needs more bri
 
 **2026-12-23, before any score: the authors were stopped and start again.** Four contracts were finished or on their way when the check of one of them, for `invoices`, had been running for 17 minutes. To test itself, the kit makes slightly wrong copies of the contract. In one of them a walk from day to day never ended, and nothing stopped it. A user would have met the same. The kit now stops a rule that turns 100,000 times. The same commit also tries a time some seconds after a good one, which came from E20. No gauge of this exam had been scored. The stopped contracts are kept and not used, and all the authors start from zero with the new kit, frozen in commit `8f7c274`. To find the cause, the assistant read parts of that contract, so it knows some rules of `invoices` before the scores, and none of the exam.
 
+### The third held-out exam, written before it runs
+
+**2026-12-23.** The second exam went against the idea for its groups (section 4). Its two causes were errors of the kit, not of the authors, and the kit has changed because of them: `invoices` and `classes` are no longer unseen. So two more briefs, `timesheets` (no payment provider) and `takeaway` (with one), each written, with its 80 defects and 18 sound variants, by an agent that knows nothing of the kit. Proposed by the assistant.
+
+- **The same design and the same criteria as the second exam:** three gauges by hand (`free`), six contracts alone (`contract`), the same six as two groups of three (`three`), all by Haiku; nothing is repaired or left out. **Supports** the idea if at least 3 of the 4 groups have no wrong check and pass at least 80% of the sound services, and catch on average at least as many defects as `free`. **Counts against it** if 2 or more groups reject the reference, or if they catch fewer defects than `free`.
+- **Frozen before the authors start:** the guide, the prompts and the kit, in commit `e670c01`.
+- **What changed in the kit since the second exam.** Lists of rows and numbers with decimals. A number that counts for everybody, such as the number of an invoice, may start anywhere. Fields that cannot be taken apart, such as a percentage, are compared with everything the checks have made. A limit to the second is not judged when nobody can tell on which side the call fell. The rules on the minute that are past by the time a check runs move forward. And one change that is not about any brief: before a check counts, the contract itself, served by the kit, has to pass it. If it does not, the error is of the kit and the check is left out.
+- **Also counted now:** the checks that say nothing, because the kit steps back when the case is open. In `classes` they were 30 of 105 before the last change and 1 of 105 after it. A check that says nothing looks like one that passes, so the count is part of every score from here on.
+- **The assistant expects** 3 of 4 groups with no wrong check, and 70 to 90% of the defects caught. The likeliest cause of failure is again something that the kit cannot express. If that happens, two exams in a row say that each new kind of business needs work on the kit, and that is a finding about the cost of the idea.
+
 ### Corrections
 
 - 2026-12-23. The first score of the giftcards gauge written by hand said 10 of 11 sound services. The scorer had a bug: it left out a check that fails the reference while other sound services were still being scored. The right figure is 0 of 11. The bug favoured `free`; no other cell changed.
 
 ## 5. Deviations
 
-None yet.
+**2026-12-23, found after the group scores of the second held-out exam: its authors did not get the whole kit.** The script that prepares the folder of an author copied the files of the kit from a list written by hand, and the list lacked `agree.mjs`, added at 05:45 that day. So `contract check` did not start for any of the 12 authors of `contract` in that exam, nor for the 12 of [E21](../E21-building-an-unseen-business/README.md), nor for the 3 that were stopped. The earlier stages of this experiment and E20 are not affected.
+
+- Of the 24, 20 wrote a stand-in for the missing file and ran the tool; 4 never ran it (`classes` 3, `invoices` 4 and 5, `rental` 1). So the contracts were written in worse conditions than planned, and their cost includes the detour.
+- It does not explain the failure of the groups: both causes were measured in the kit, and the same contracts, untouched, give no wrong check with the kit corrected.
+- The authors said it in their last message, and the assistant had not read those messages. From now on the script runs the tool once before each author starts, and a test runs it in a folder with nothing else.
 
 ## 6. Limits
 

@@ -48,7 +48,7 @@ Not run yet.
 
 ## 5. Deviations
 
-None.
+**2026-12-23, while the campaign runs.** The authors of the contracts got a kit that lacked one file, so `contract check` did not start for them. 20 of the 24 wrote a stand-in for the file and ran the tool; 4 never ran it, among them `rental` 1, which is used here. The details are in [E19](../E19-who-writes-the-gauge/README.md), section 5. The builders of this experiment get the whole kit. The contracts are used as they are, and the campaign goes on as designed with the frozen kit, although the kit has been corrected since then in a work copy.
 
 ## 6. Limits
 
