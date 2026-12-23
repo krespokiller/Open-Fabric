@@ -218,6 +218,8 @@ export function badValues(f, now_ = null) {
   const sure = (list_) => list_.map((v) => ({ v, sure: true }));
   const maybe = (list_) => list_.map((v) => ({ v, sure: false }));
   const shapes = [undefined, null, {}, [], true];
+  // A list that may be empty and does not come: a sound service may take it as empty.
+  const none = () => (f.min > 0 ? sure : maybe)([undefined, null]);
   // A field that may be left out: nothing to say when it is missing, and a null is taken by some and refused by others.
   if (f.optional) return badValues({ ...f, optional: false }, now_).filter((b) => b.v !== undefined).map((b) => (b.v === null ? { ...b, sure: false } : b));
   switch (f.type) {
@@ -225,7 +227,7 @@ export function badValues(f, now_ = null) {
     case 'dec': return [...sure([...shapes, 'abc', '', f.min - 1, ...(f.max === null ? [] : [f.max + 1]), f.min + 1 + 1 / 10 ** (f.decimals + 1), String(Math.max(f.min, 1))]), ...(f.max === null ? maybe([1e30]) : [])];
     case 'rows': {
       const row = Array.isArray(now_) && now_[0];
-      const wrong = [...sure([undefined, null, {}, 'abc', 7, [null], ['abc'], [[]]]), ...(f.min > 0 ? sure([[]]) : [])];
+      const wrong = [...none(), ...sure([{}, 'abc', 7, [null], ['abc'], [[]]]), ...(f.min > 0 ? sure([[]]) : [])];
       if (!row) return wrong;
       if (f.max !== null) wrong.push({ v: Array.from({ length: f.max + 1 }, () => ({ ...row })), sure: true });
       // One field of the first row is bad: a missing one is a row without it.
@@ -235,7 +237,7 @@ export function badValues(f, now_ = null) {
     case 'many': {
       const one = Array.isArray(now_) ? now_.slice(0, f.max === null ? undefined : f.max - 1) : [];
       const inside = badValues(f.of).filter((b) => b.v !== undefined && !(Array.isArray(b.v) && f.of.type === 'ref')).map((b) => ({ v: [...one, b.v], sure: b.sure }));
-      return [...sure([undefined, null, {}, 'abc', 7]), ...(f.min > 0 ? sure([[]]) : []), ...inside];
+      return [...none(), ...sure([{}, 'abc', 7]), ...(f.min > 0 ? sure([[]]) : []), ...inside];
     }
     case 'text': return [...sure([undefined, null, {}, [], 7]), ...maybe(['', '   ', 'a\u0000b', 'ñ'.repeat(5000), '<b>"\'; --😀'])];
     case 'email': return sure([undefined, null, {}, 7, '']);

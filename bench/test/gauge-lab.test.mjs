@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { differences } from '../gauge-lab/kit/cross.mjs';
 import { serve } from '../gauge-lab/kit/serve.mjs';
-import { exec, emptyState } from '../gauge-lab/kit/model.mjs';
+import { exec, emptyState, badValues, many, rows, text } from '../gauge-lab/kit/model.mjs';
 import { copyKit } from '../src/gauge/install.mjs';
 import { load, loadAll, plan, planOnce, advice, assumptions, checksOf, runChecks, connect } from '../gauge-lab/kit/check.mjs';
 
@@ -387,6 +387,11 @@ export default {
       assert.equal(fails.length > 0, mixed, fails[0]?.error);
     } finally { front.close(); front.closeAllConnections(); await app.close(); }
   }
+});
+
+test('a list that may be empty and does not come is not demanded to be refused', () => {
+  const missing = (f) => badValues(f).filter((b) => b.v === undefined || b.v === null).map((b) => b.sure);
+  assert.deepEqual([missing(many(text(), 0)), missing(many(text(), 1)), missing(rows({ a: text() }, 0)), missing(rows({ a: text() }))], [[false, false], [true, true], [false, false], [true, true]]);
 });
 
 test('the tool runs in the folder of an author, with nothing else of the repository', async () => {
