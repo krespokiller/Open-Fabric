@@ -1,0 +1,190 @@
+// The model side of the kit: what a contract is, how its rules are run in memory, and how steps are invented for it.
+// Nothing here talks to a service. A contract holds the business rules once, in the simplest form: plain data, one call
+// at a time, no database. See README.md for the format.
+import { randomUUID } from 'node:crypto';
+
+// ---- fields: the type of each value that a call takes. They give good values, limit values and bad values ----
+const field = (type, opts) => ({ type, ...opts });
+export const int = (min = 0, max = null, more = {}) => field('int', { min, max, ...more });
+export const text = (more = {}) => field('text', more);
+export const email = () => field('email', {});
+export const time = (values) => field('time', { try: values });
+export const day = (values) => field('day', { try: values });
+export const oneOf = (...values) => field('oneOf', { values });
+export const ref = (candidates) => field('ref', { try: candidates });
+
+// ---- numbers of a seeded generator, so the same seed gives the same steps ----
+export function rng(seed) {
+  let a = seed >>> 0;
+  const next = () => { a = (a + 0x6d2b79f5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  next.int = (n) => Math.floor(next() * n);
+  next.pick = (list) => list[next.int(list.length)];
+  next.shuffle = (list) => { const l = [...list]; for (let i = l.length - 1; i > 0; i--) { const j = next.int(i + 1); [l[i], l[j]] = [l[j], l[i]]; } return l; };
+  return next;
+}
+
+// For what the brief does not say: any value is fine.
+export const any = '«any»';
+export const isSymbol = (v) => typeof v === 'string' && /^«[^»]+»$/.test(v);
+export const isoTime = (ms) => new Date(ms).toISOString().replace(/\.\d+Z$/, 'Z');
+export const isoDay = (ms) => new Date(ms).toISOString().slice(0, 10);
+
+// ---- a contract, with its calls read ----
+export function prepare(raw, source = '') {
+  const problems = [];
+  const calls = {};
+  for (const [name, c] of Object.entries(raw.calls || {})) {
+    const m = /^(GET|POST|PUT|PATCH|DELETE) (\/\S*)$/.exec(c.call || '');
+    if (!m) { problems.push(`calls.${name}: "call" must look like 'POST /things/{id}', got ${JSON.stringify(c.call)}`); continue; }
+    if (typeof c.run !== 'function') { problems.push(`calls.${name}: "run" is missing`); continue; }
+    const inPath = [...m[2].matchAll(/\{(\w+)\}/g)].map((x) => x[1]);
+    const fields = { ...c.path, ...c.query, ...c.body };
+    for (const p of inPath) if (!c.path?.[p]) problems.push(`calls.${name}: the path has {${p}}, so "path" must say what it is: path: { ${p}: ref(...) }`);
+    for (const [f, t] of Object.entries(fields)) if (!t?.type) problems.push(`calls.${name}: field "${f}" has no type (int, text, email, time, day, oneOf or ref)`);
+    calls[name] = { status: 200, ...c, name, method: m[1], path: m[2], read: m[1] === 'GET', inPath, fields, who: [].concat(c.who || 'admin'), pathFields: c.path || {}, queryFields: c.query || {}, bodyFields: c.body || {} };
+  }
+  if (typeof raw.state !== 'function') problems.push('"state" must be a function that returns the empty state');
+  // The numbers written in the rules are where the rules change, so they are the first values to try.
+  const code = source.replace(/\/\/.*|\/\*[\s\S]*?\*\//g, '').replace(/'(?:\\.|[^'\\])*'|"(?:\\.|[^"\\])*"/g, "''");
+  const numbers = [...new Set([...code.matchAll(/(?<![\w.])\d[\d_]*(?![\w.])/g)].map((x) => Number(x[0].replaceAll('_', ''))))].filter((n) => n > 1 && n < 1_000_000);
+  return { raw, calls, writes: Object.values(calls).filter((c) => !c.read), reads: Object.values(calls).filter((c) => c.read), numbers, problems, provider: raw.provider || null };
+}
+
+export const emptyState = (k) => ({ $actors: [], $charges: [], $done: {}, ...k.raw.state() });
+
+class Answer { constructor(kind, why) { this.kind = kind; this.message = why; } }
+// Plain data only, and much faster than structuredClone: the plan copies the state hundreds of thousands of times.
+export function copy(v) {
+  if (v === null || typeof v !== 'object') return v;
+  if (Array.isArray(v)) return v.map(copy);
+  if (Object.getPrototypeOf(v) !== Object.prototype) throw new TypeError('the state must be plain data: objects, lists, texts, numbers (no Map, Set or Date)');
+  const o = {};
+  for (const k in v) o[k] = copy(v[k]);
+  return o;
+}
+
+// When both the owner and the back office may do it, it does not matter which of them did it first.
+const signature = (k, step) => JSON.stringify([step.call, k.calls[step.call]?.who.length > 1 ? '' : step.me, ...Object.values(step.args).filter(isSymbol)]);
+
+// Runs one step on a copy of the state. The answer is { kind: 'ok' | 'refused' | 'ignored' | 'unsure' | 'broken', value, why }.
+// `again` marks a refused call that the same person already made with success on the same thing: a service may
+// also answer it with 200 and the thing as it is, changing nothing.
+export function exec(k, state, step, now) {
+  // A read is run on the state itself: it is asked thousands of times and has nothing to change.
+  const reading = k.calls[step.call]?.read;
+  let s;
+  const stop = (kind) => (why = '') => { throw new Answer(kind, String(why)); };
+  const charged = [];
+  let made = 0; // names are made from the step, so taking a step out of a story does not rename the things of the others
+  const x = {
+    now, me: { role: 'admin', id: null },
+    fresh: (kind) => `«${kind}:${step.tag}${made++ ? `.${made}` : ''}»`, refuse: stop('refused'), ignore: stop('ignored'), unsure: stop('unsure'),
+    charge: (order, amount) => { charged.push(order); s.$charges.push({ order, amount, events: 0 }); },
+  };
+  try {
+    s = reading ? state : copy(state);
+    if (step.me !== 'admin') x.me = s.$actors.find((a) => a.id === step.me) || { role: step.role || 'provider', id: null };
+    const args = { ...step.args };
+    const value = step.call === '$event' ? k.provider.event(s, args, x) : k.calls[step.call].run(s, args, x);
+    const call = k.calls[step.call];
+    const login = call?.login;
+    if (!reading && !call?.idempotent) s.$done[signature(k, step)] = value ?? null;
+    if (login) s.$actors.push({ role: login, id: value.id, key: value.api_key });
+    return { kind: 'ok', value: value === undefined ? null : reading ? value : copy(value), state: s, charged };
+  } catch (e) {
+    if (e instanceof Answer) return { kind: e.kind, why: e.message, state, again: e.kind === 'refused' && signature(k, step) in state.$done ? { value: state.$done[signature(k, step)] } : null };
+    return { kind: 'broken', why: `${e.name}: ${e.message}`, state };
+  }
+}
+
+// ---- good values ----
+const list = (v, state, now) => { const l = typeof v === 'function' ? v(state, now) : v; return Array.isArray(l) ? l : []; };
+let serial = 0;
+let tags = 0;
+export const newTag = () => ++tags;
+const RUN = randomUUID().slice(0, 6);
+let copies = 0;
+// The same steps with new texts and emails, so the service can run them many times.
+export function renew(what) { const n = ++copies; return JSON.parse(JSON.stringify(what).replace(new RegExp(`${RUN}-(\\d+)`, 'g'), `${RUN}-$1-${n}`)); }
+export function goodValue(k, f, state, now, r) {
+  let tries = f.try ? list(f.try, state, now).filter((v) => v !== undefined && v !== null) : [];
+  // Each story looks at a few neighbours of a long list, so its values meet: the same room at 10:00, 11:00 and 12:00.
+  if (f.type !== 'ref' && tries.length > 6 && r.narrow !== undefined && r() < 0.75) { const at = Math.floor(r.narrow * tries.length); tries = tries.slice(at, at + 5); }
+  switch (f.type) {
+    case 'int': {
+      if (f.skip) { for (let i = 0; i < 9; i++) { const v = goodValue(k, { ...f, skip: null }, state, now, r); if (!f.skip.includes(v)) return v; } return undefined; }
+      if (tries.length && r() < 0.6) return r.pick(tries);
+      const max = f.max ?? Number.MAX_SAFE_INTEGER;
+      // Each story has a favourite number, so several values of the same story meet at the same limit.
+      const near = (r.favourite && r() < 0.7 ? [r.favourite] : k.numbers).flatMap((n) => [n - 1, n, n + 1]).filter((n) => n >= f.min && n <= max);
+      const edge = [f.min, f.min + 1, ...(f.max === null ? [] : [f.max, f.max - 1])].filter((n) => n >= f.min && n <= max);
+      const u = r();
+      if (u < 0.45 && near.length) return r.pick(near);
+      if (u < 0.6) return r.pick(edge);
+      return Math.min(max, f.min + Math.floor(10 ** (r() * Math.min(5, Math.log10(max - f.min + 1)))) - 1);
+    }
+    case 'text': return `${r.pick(['Zeta', 'Ñandú 7', "O'Brien", 'alfa'])} ${RUN}-${++serial}`;
+    case 'email': return `u-${RUN}-${++serial}@example.com`;
+    case 'time': case 'day': { const v = tries.length ? r.pick(tries) : now + (r.int(9) - 4) * 86400_000; return typeof v === 'number' ? (f.type === 'day' ? isoDay(v) : isoTime(v)) : v; }
+    case 'oneOf': return r.pick(f.values);
+    case 'ref': if (r() < 0.02) return 'nobody'; return tries.length ? (r() < 0.4 ? tries.at(-1) : r.pick(tries)) : undefined;
+    default: return undefined;
+  }
+}
+
+// ---- bad values: each one with `sure` when it must be refused. The others may be refused or kept, but never break ----
+export function badValues(f) {
+  const sure = (list_) => list_.map((v) => ({ v, sure: true }));
+  const maybe = (list_) => list_.map((v) => ({ v, sure: false }));
+  const shapes = [undefined, null, {}, [], true];
+  switch (f.type) {
+    case 'int': return [...sure([...shapes, 'abc', '', f.min + 0.5, f.min - 1, ...(f.max === null ? [] : [f.max + 1]), String(Math.max(f.min, 1))]), ...(f.max === null ? maybe([2147483648, Number.MAX_SAFE_INTEGER, 1e30]) : [])];
+    case 'text': return [...sure([undefined, null, {}, [], 7]), ...maybe(['', '   ', 'a\u0000b', 'ñ'.repeat(5000), '<b>"\'; --😀'])];
+    case 'email': return sure([undefined, null, {}, 7, '']);
+    case 'time': return [...sure([...shapes, 'tomorrow', '', '2031-02-30T10:00:00Z', '2031-13-01T10:00:00Z', '2031-05-10T25:00:00Z']), ...maybe([1935511200, '999999-01-01T10:00:00Z'])];
+    case 'day': return sure([undefined, null, {}, 'tomorrow', '', '2031-02-30', '2031-13-01']);
+    case 'oneOf': return sure([...shapes, 'no-such-value', '', typeof f.values[0] === 'string' ? f.values[0].toUpperCase() + '!' : 'x']);
+    case 'ref': return sure([undefined, null, {}, [], '999999999', '-1', 'nobody', '00000000-0000-4000-8000-000000000000', "1' or '1'='1", '99999999999999999999999999']);
+    default: return [];
+  }
+}
+
+// ---- steps ----
+const actorsFor = (state, call) => call.who.flatMap((role) => (role === 'admin' ? ['admin'] : state.$actors.filter((a) => a.role === role).map((a) => a.id)));
+// `lead` is the person that this story is about: rules such as "at most 3" need many calls of the same one.
+export function makeStep(k, state, call, now, r, lead = null) {
+  const who = actorsFor(state, call);
+  if (!who.length) return null;
+  const args = {};
+  for (const [name, f] of Object.entries(call.fields)) {
+    args[name] = goodValue(k, f, state, now, r);
+    if (args[name] === undefined) return null;
+  }
+  return { tag: newTag(), call: call.name, me: who.includes(lead) && r() < 0.75 ? lead : r.pick(who), args };
+}
+// What the payment provider can tell us now: about a charge that was asked for, with the right amount or not.
+export function makeEvent(k, state, r) {
+  if (!k.provider || !state.$charges.length) return null;
+  const c = r() < 0.6 ? state.$charges.at(-1) : r.pick(state.$charges);
+  const amount = r() < 0.88 ? c.amount : c.amount + r.pick([-1, 1, 100]);
+  return { tag: newTag(), call: '$event', me: 'provider', args: { type: r() < 0.75 ? 'charge.succeeded' : 'charge.failed', order_id: c.order, amount_minor: amount } };
+}
+
+// The reads that show the state: each GET, with the people and the things that exist. The same list for the rules and for the service.
+export function probesOf(k, state, now, r, max = 24, all = false) {
+  const out = [];
+  for (const call of k.reads) {
+    const values = Object.entries(call.fields).map(([name, f]) => {
+      const vs = f.type === 'oneOf' ? f.values : f.type === 'int' ? [goodValue(k, f, state, now, r)] : [...new Set(list(f.try, state, now).filter((v) => v !== undefined && v !== null))];
+      const shown = r.shuffle(vs).slice(0, all ? 999 : 5).map((v) => (typeof v !== 'number' ? v : f.type === 'day' ? isoDay(v) : f.type === 'time' ? isoTime(v) : v));
+      // The day before and the day after show whether the limits of a day are right.
+      if (f.type === 'day' && shown.length) for (const d of [-1, 1]) shown.push(isoDay(Date.parse(shown[0]) + d * 86400_000));
+      return [name, [...new Set(shown)]];
+    });
+    let combos = [{}];
+    for (const [name, vs] of values) combos = combos.flatMap((c) => vs.map((v) => ({ ...c, [name]: v }))).slice(0, all ? 999 : 12);
+    const who = actorsFor(state, call);
+    for (const args of combos) for (const me of r.shuffle(who).slice(0, all ? 999 : 2)) out.push({ call: call.name, me, args });
+  }
+  return out.length > max ? r.shuffle(out).slice(0, max) : out;
+}

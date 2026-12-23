@@ -1,0 +1,122 @@
+// The gauge that comes out of a contract: plans the checks, then sends them to the service. Also a dry run of the contract alone.
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { any, prepare, exec, rng } from './model.mjs';
+import { loadMutants } from './mutants.mjs';
+import { planStories, planRaces, planPairs, play, renamed } from './plan.mjs';
+import { connect, story, race, doubleClick, access, badInput, sharedKey, longList, forgedEvents, outage, crowd, Wrong } from './service.mjs';
+
+export async function load(file, { copies = true } = {}) {
+  const full = path.resolve(file);
+  const source = fs.readFileSync(full, 'utf8');
+  const raw = (await import(`${pathToFileURL(full).href}?v=${fs.statSync(full).mtimeMs}`)).default;
+  if (!raw) return { problems: ['the file has no "export default"'] };
+  const k = prepare(raw, source);
+  k.reasons = [...source.matchAll(/refuse\(\s*(['"`])(.*?)\1/g)].map((m) => m[2]);
+  if (typeof raw.examples === 'function') for (const [i, [got, want]] of raw.examples().entries()) if (JSON.stringify(got) !== JSON.stringify(want)) k.problems.push(`examples, number ${i + 1}: the rules give ${JSON.stringify(got)}, and the example says ${JSON.stringify(want)}`);
+  if (copies) k.copies = (await loadMutants(full)).map((m) => ({ ...m, k: prepare(m.contract) }));
+  return { k, problems: k.problems };
+}
+
+export function plan(k, { now = Date.now(), seed = 1, ms = 8000 } = {}) {
+  const p = planStories(k, k.copies || [], { now, seed, ms });
+  const races = p.stories.length ? planRaces(k, p.stories, { now, seed: seed + 1, ms: ms * 0.6 }) : [];
+  // For each call, the shortest story that makes it work: from there the machine tries wrong people and wrong data.
+  const ways = new Map();
+  for (const s of p.stories.filter((x) => !x.big)) for (const [i, st] of s.steps.entries()) {
+    const seen = play(k, s.steps.slice(0, i + 1), now);
+    if (seen[i].a.kind === 'ok') { const old = ways.get(st.step.call); if (!old || i < old.prefix.length) ways.set(st.step.call, { prefix: s.steps.slice(0, i), step: st.step, charged: seen[i].a.charged.length > 0 }); }
+    for (const pr of st.probes) if (exec(k, seen[i].state, pr, now).kind === 'ok') { const old = ways.get(pr.call); if (!old || i + 1 < old.prefix.length) ways.set(pr.call, { prefix: s.steps.slice(0, i + 1), step: pr }); }
+  }
+  // To try the key of somebody who may not call, that somebody has to exist.
+  for (const [name, w] of ways) if (k.calls[name]) {
+    const here = w.prefix.length ? play(k, w.prefix, now).at(-1).state.$actors.map((a) => a.role) : [];
+    w.people = k.writes.filter((c) => c.login && !here.includes(c.login) && ways.has(c.name)).flatMap((c) => { const o = ways.get(c.name); return renamed(k, [...o.prefix, { step: o.step, probes: [] }], rng(seed + 5)).steps; });
+  }
+  return { ...p, races, ways, ...planPairs(k, ways, p.stories, now, seed + 2) };
+}
+
+// Problems of the contract that can be seen without a service.
+export function advice(k, p) {
+  const out = p.broken.map((b) => `the rules break: ${b}`);
+  for (const name of Object.keys(k.calls)) if (!p.ways.has(name)) out.push(`calls.${name} never works in ${p.tried} tries: look at its rules and at the values it tries`);
+  if (k.provider && !p.ways.has('$event')) out.push('no payment event ever works: does some call use x.charge(id, amount)?');
+  for (const why of k.reasons) if (!p.features.some((f) => f.endsWith(why))) out.push(`the rule "${why}" was never reached in ${p.tried} tries: give values that lead to it (int(min, max, { try: ... }), time(...), ref(...))`);
+  return out;
+}
+
+// What the contract takes for granted in points that briefs often leave open. Each one is a question: which sentence says so?
+export function assumptions(k, p, now = Date.now()) {
+  const out = new Set();
+  const label = (c) => `${c.name} (${c.call})`;
+  for (const s of p.stories.filter((x) => !x.big)) {
+    const seen = play(k, s.steps, now);
+    const maker = new Map(); // which person made each thing
+    s.steps.forEach((st, i) => {
+      const { a, state } = seen[i];
+      const before = i ? seen[i - 1].state : null;
+      const c = k.calls[st.step.call];
+      for (const pr of st.probes) {
+        const read = k.calls[pr.call]; const thing = Object.values(pr.args).find((v) => maker.has(v) && v !== pr.me);
+        if (thing && pr.me !== 'admin' && maker.get(thing) !== pr.me && exec(k, state, pr, now).kind === 'ok') out.add(`${label(read)}: a ${state.$actors.find((x) => x.id === pr.me)?.role} may read what belongs to another person`);
+      }
+      if (!c || a.kind !== 'ok') return;
+      if (st.step.me !== 'admin') for (const v of [a.value?.id, ...Object.values(st.step.args)]) if (typeof v === 'string' && v.startsWith('«')) { if (!maker.has(v)) maker.set(v, st.step.me); }
+      if (st.step.me === 'admin' && a.value?.id && !maker.has(a.value.id)) maker.set(a.value.id, 'admin');
+      for (const [f, t] of Object.entries(c.bodyFields)) {
+        if (t.type !== 'time' && t.type !== 'day') continue;
+        const v = Date.parse(st.step.args[f]);
+        out.add(`${label(c)}: "${f}" may be ${v > now ? 'in the future' : 'in the past'}`);
+      }
+      // Fields that stay as they were when a thing ends.
+      if (!c.read && before && a.value && 'status' in a.value && !Object.keys(c.bodyFields).length) {
+        const kept = Object.entries(a.value).filter(([f, v]) => !['id', 'status'].includes(f) && v !== null && v !== any && typeof v === 'string' && v.startsWith('«'));
+        for (const [f] of kept) out.add(`${label(c)}: afterwards "${f}" still has its value`);
+      }
+    });
+  }
+  return [...out].sort();
+}
+
+export function checksOf(k, p, link) {
+  const out = [];
+  const add = (id, name, fn) => out.push({ id, name, fn });
+  p.stories.forEach((s, i) => add(`story-${i + 1}`, `Rules: ${[...new Set(s.steps.map((x) => x.step.call))].join(', ')}`, () => story(k, link, s)));
+  p.races.forEach((r, i) => add(`race-${i + 1}`, `At the same moment: ${r.kind}`, () => race(k, link, r)));
+  for (const [name, w] of p.ways) {
+    if (name === '$event') continue;
+    add(`access-${name}`, `Only ${k.calls[name].who.join(', ')} can: ${k.calls[name].call}`, () => access(k, link, [...w.people, ...w.prefix], w.step));
+    if (Object.keys(k.calls[name].fields).length) add(`bad-${name}`, `Bad data is refused: ${k.calls[name].call}`, () => badInput(k, link, w.prefix, w.step));
+    if (k.calls[name].idempotent) add(`twice-${name}`, `The same key many times at once: ${k.calls[name].call}`, () => doubleClick(k, link, w.prefix, w.step));
+    if (w.charged && link?.psp) for (const mode of ['503', 'drop', 'lost']) add(`outage-${mode}-${name}`, `The payment provider fails (${mode}): ${k.calls[name].call}`, () => outage(k, link, w.prefix, w.step, mode));
+    if (!k.calls[name].read) add(`crowd-${name}`, `30 people at once: ${k.calls[name].call}`, () => crowd(k, link, w.prefix, w.step));
+  }
+  for (const [i, x] of p.pairs.entries()) add(`samekey-${x.name}-${i + 1}`, `One key used for ${x.by}: ${k.calls[x.name].call}`, () => sharedKey(k, link, x.prefix, x.first, x.second));
+  for (const x of p.long) add(`long-${x.name}`, `A long list is complete: ${x.probes.map((q) => k.calls[q.call].call).join(', ')}`, () => longList(k, link, x.prefix, x.steps, x.probes));
+  const ev = p.ways.get('$event');
+  if (ev && link?.psp) {
+    add('event-forged', 'Provider calls that are not signed, or make no sense, change nothing', () => forgedEvents(k, link, ev.prefix, ev.step));
+    add('event-twice', 'The same provider event many times at once counts once', () => doubleClick(k, link, ev.prefix, ev.step));
+  }
+  return out;
+}
+
+export async function runChecks(checks, { stopAtFirst = false, limitMs = 90000, onResult = () => {} } = {}) {
+  const results = [];
+  for (const c of checks) {
+    const t0 = Date.now();
+    const once = async () => {
+      let timer;
+      try { await Promise.race([c.fn(), new Promise((_, no) => { timer = setTimeout(() => no(new Wrong(`not finished after ${limitMs / 1000} s`)), limitMs); })]); return null; } catch (e) { return e instanceof Wrong ? e.message : `the kit broke: ${e.stack}`; } finally { clearTimeout(timer); }
+    };
+    let error = await once();
+    // A rule fails every time. If the second try is fine, the clock changed the hour or the day in the middle.
+    if (error && c.id.startsWith('story')) error = await once();
+    const res = { id: c.id, name: c.name, pass: !error, error, ms: Date.now() - t0 };
+    results.push(res); onResult(res);
+    if (error && stopAtFirst) break;
+  }
+  return results;
+}
+export { connect };

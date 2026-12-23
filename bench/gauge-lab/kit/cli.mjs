@@ -1,0 +1,45 @@
+// contract check FILE | gauge [--contract FILE] [--url URL] [--only ID,ID] : the two commands that a developer or an agent uses.
+import { parseArgs } from 'node:util';
+import { load, plan, advice, assumptions, checksOf, runChecks, connect } from './check.mjs';
+import { emptyState } from './model.mjs';
+
+const { values: v, positionals: [cmd, file] } = parseArgs({ allowPositionals: true, options: { url: { type: 'string', default: 'http://127.0.0.1:8080' }, only: { type: 'string' }, seconds: { type: 'string', default: '8' }, all: { type: 'boolean' } } });
+if (!['check', 'gauge'].includes(cmd) || !file) { console.log('contract check FILE\ngauge FILE [--url http://127.0.0.1:8080] [--only ID,ID]'); process.exit(2); }
+
+let loaded;
+try { loaded = await load(file); } catch (e) { console.log(`${file} does not load: ${e.name}: ${e.message}\n${String(e.stack).split('\n').filter((l) => l.includes(file.split('/').at(-1))).slice(0, 3).join('\n')}`); process.exit(1); }
+const { k, problems } = loaded;
+if (problems.length) { console.log(`${problems.length} problem(s) in the contract:\n${problems.map((p) => `- ${p}`).join('\n')}`); process.exit(1); }
+try { emptyState(k); } catch (e) { console.log(`"state" breaks: ${e.message}`); process.exit(1); }
+const p = plan(k, { ms: Number(v.seconds) * 1000 });
+const notes = advice(k, p);
+
+if (cmd === 'check') {
+  const asked = p.questions || [];
+  console.log(`${Object.keys(k.calls).length} calls. ${p.tried} series of calls tried on the rules alone.`);
+  console.log(`From this contract come ${checksOf(k, p, { psp: Boolean(k.provider) }).length} checks for the service. They tell the rules from ${k.copies.length - p.survivors.length} of ${k.copies.length} slightly wrong copies of them.`);
+  if (asked.length) console.log(`The brief does not say (never sent to the service):\n${asked.map((q) => `- ${q}`).join('\n')}`);
+  const taken = assumptions(k, p);
+  if (taken.length) console.log(`\nThe contract takes this for granted. For each one, find the sentence of the brief that says it. If there is none, that case is x.unsure('...') or the field is any:\n${taken.map((q) => `- ${q}`).join('\n')}`);
+  // Changes of the rules that no series of calls would show. A few cannot be shown at all; most ask for a value at a limit.
+  const quiet = new Map();
+  for (const c of p.survivors) if (!/^\s*\S.*-> \(removed\)$/.test(c.what) || c.code.includes('refuse')) { const list = quiet.get(c.line) || { code: c.code, what: [] }; list.what.push(c.what.includes('(removed)') ? 'the line left out' : c.what); quiet.set(c.line, list); }
+  if (quiet.size) console.log(`\nNo series of calls showed the difference if these lines were a little different. Give values that do: one just before, one at and one just after each limit (for a limit of time, values around x.now plus that time). If the line cannot make a difference, leave it:\n${[...quiet].slice(0, 12).map(([line, q]) => `- line ${line}: ${q.code.slice(0, 160)}\n    ${q.what.slice(0, 5).join(', ')}`).join('\n')}`);
+  console.log(notes.length ? `\nTo look at:\n${notes.map((n) => `- ${n}`).join('\n')}` : '\nNo complaints.');
+  process.exit(notes.some((n) => n.startsWith('the rules break') || n.includes('never works')) ? 1 : 0);
+}
+
+try { await fetch(`${v.url}/health`, { signal: AbortSignal.timeout(10000) }); } catch { console.log(`Nothing answers at ${v.url}. Start the service first.`); process.exit(2); }
+let psp = null;
+if (k.provider && process.env.PSP_URL) { const { pspClient } = await import('./psp.mjs').catch(() => import('../../src/psp.mjs')); psp = pspClient(process.env.PSP_URL); await psp.reset(); }
+const link = connect(k, { base: v.url, adminKey: process.env.ADMIN_KEY, webhookSecret: process.env.WEBHOOK_SECRET, psp });
+const checks = checksOf(k, p, link).filter((c) => !v.only || v.only.split(',').includes(c.id));
+const results = await runChecks(checks);
+const failed = results.filter((r) => !r.pass);
+// The same fault breaks many checks. The shortest stories say it best.
+const shown = v.all ? failed : failed.sort((a, b) => a.error.length - b.error.length).slice(0, 6);
+for (const r of shown) console.log(`FAIL ${r.id}: ${r.name}\n${r.error}\n`);
+if (failed.length > shown.length) console.log(`... and ${failed.length - shown.length} more that fail: ${failed.slice(shown.length).map((r) => r.id).join(', ')}\n`);
+console.log(`${results.length - failed.length}/${results.length} passed`);
+if (failed.length) console.log('Each failure is a difference between the service and the contract. Read the brief to see which of the two is wrong, and correct that one.');
+process.exit(failed.length ? 1 : 0);

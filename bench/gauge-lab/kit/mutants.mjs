@@ -1,0 +1,58 @@
+// Slightly wrong copies of a contract: `<` in place of `<=`, 3001 in place of 3000, a rule left out. They are the mistakes that
+// a developer makes, so the steps worth sending to the service are the ones that tell the contract from its copies.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+const SWAP = { '<': ['<='], '<=': ['<'], '>': ['>='], '>=': ['>'], '===': ['!=='], '!==': ['==='], '&&': ['||'], '||': ['&&'], '+': ['-'], '-': ['+'], '*': ['/'], '/': ['*'], 'Math.ceil': ['Math.floor', 'Math.round'], 'Math.floor': ['Math.ceil', 'Math.round'], 'Math.round': ['Math.floor', 'Math.ceil'], 'Math.max': ['Math.min'], 'Math.min': ['Math.max'] };
+const TOKEN = /\/\/[^\n]*|\/\*[\s\S]*?\*\/|'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`|Math\.\w+|=>|===|!==|<=|>=|&&|\|\||\+\+|--|\+=|-=|\*\*|[<>+\-*/]|(?<![\w.$])\d[\d_]*(?:\.\d+)?(?![\w.])/g;
+
+export function mutate(source) {
+  const from = Math.max(0, source.search(/export default|const \w+ = \(|function /));
+  const out = [];
+  // Not a rule: how a call is written and which values to try.
+  const wiring = (at) => { const start = source.lastIndexOf('\n', at - 1) + 1; const line = source.slice(start, source.indexOf('\n', at)); const run = line.indexOf('run:'); return /^\s*(who|call|path|query|body|examples|login|state):|^\s+[\w$]+: \{ who:|^const [A-Z_, =\d*]+;|= (ref|int|time|day|oneOf|text)\(|\b\w+: (ref|int|time|day|oneOf|text|email)\(|x\.(unsure|ignore)\(/.test(line) && (run < 0 || at < start + run); };
+  // The same when the fields take several lines: from `body: {` to its closing bracket.
+  const blocks = [];
+  const bare = source.replace(/'(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`|\/\/[^\n]*/g, (t) => ' '.repeat(t.length));
+  for (const m of bare.matchAll(/^\s*(?:body|query|path|examples)\s*:/gm)) {
+    let depth = 0; let i = m.index + m[0].length;
+    for (; i < bare.length; i++) { if ('([{'.includes(bare[i])) depth++; else if (')]}'.includes(bare[i])) { if (--depth < 0) break; } else if (bare[i] === ',' && depth === 0) break; }
+    blocks.push([m.index, i]);
+  }
+  const add = (at, was, now) => { if (at >= from && !wiring(at) && !blocks.some(([a, b]) => at >= a && at < b)) out.push({ line: source.slice(0, at).split('\n').length, what: `${was} -> ${now || '(removed)'}`, source: source.slice(0, at) + now + source.slice(at + was.length) }); };
+  for (const m of source.matchAll(TOKEN)) {
+    const t = m[0];
+    if (SWAP[t]) for (const n of SWAP[t]) add(m.index, t, n);
+    else if (/^\d/.test(t)) { const n = Number(t.replaceAll('_', '')); for (const v of [n + 1, ...(n > 0 ? [n - 1] : [])]) add(m.index, t, String(v)); }
+    // One case less: `status === 'pending' || status === 'confirmed'` without one of the two.
+    else if (/^['"]/.test(t) && /[!=]==\s*$/.test(source.slice(Math.max(0, m.index - 5), m.index)) && t.length > 2) add(m.index, t, "'\\u0001'");
+    // One name less in a list of names, such as ['pending', 'confirmed'].
+    else if (/^['"]/.test(t) && /[[,]\s*$/.test(source.slice(Math.max(0, m.index - 6), m.index)) && /^\s*[\],]/.test(source.slice(m.index + t.length, m.index + t.length + 4))) add(m.index, t, "'\\u0001'");
+  }
+  // A rule or a write forgotten: each line that is a whole statement.
+  let at = 0;
+  for (const line of source.split('\n')) {
+    if (/^\s+(if \(.*\) .*;|[\w.$[\]]+ (=|\+=|-=) .*;|[\w.]+\.push\(.*\);|(x\.)?charge\(.*\);)\s*(\/\/.*)?$/.test(line) && !/^\s+(const|let) /.test(line)) add(at, line, '');
+    at += line.length + 1;
+  }
+  return out;
+}
+
+export async function loadMutants(file, max = 400) {
+  const source = fs.readFileSync(file, 'utf8');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-'));
+  const absolute = (code) => code.replace(/(from\s+|import\s+)(['"])(\.{1,2}\/[^'"]+)\2/g, (_, a, q, p) => `${a}${q}${pathToFileURL(path.resolve(path.dirname(file), p)).href}${q}`);
+  let all = mutate(source);
+  if (all.length > max) all = all.filter((_, i) => (i * max) % all.length < max);
+  const out = [];
+  try {
+    for (const [i, m] of all.entries()) {
+      const f = path.join(dir, `m${i}.mjs`);
+      fs.writeFileSync(f, absolute(m.source));
+      try { out.push({ line: m.line, what: m.what, code: source.split('\n')[m.line - 1].trim(), contract: (await import(pathToFileURL(f).href)).default }); } catch { /* not a program: nobody would ship it */ }
+    }
+  } finally { fs.rmSync(dir, { recursive: true, force: true }); }
+  return out;
+}
