@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const LAB = path.dirname(fileURLToPath(import.meta.url));
-export const HELD_OUT = ['stock', 'rental'];
+export const HELD_OUT = ['stock', 'rental', 'invoices', 'classes'];
 export const briefText = (name) => fs.readFileSync(HELD_OUT.includes(name) ? path.join(LAB, 'heldout', name, 'brief.md') : path.join(LAB, '..', 'task', `${name}.md`), 'utf8');
 // Briefs without a payment provider.
-export const hasProvider = (name) => !['dispatch', 'stock'].includes(name);
+export const hasProvider = (name) => !['dispatch', 'stock', 'invoices'].includes(name);
