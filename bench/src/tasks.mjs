@@ -3,6 +3,8 @@
 //   extended   checkout plus rules that no piece carries, so installing a piece is never enough
 //   brief      what a client would really write: what the service does, without the hazards of running it in production
 //   booking, giftcards, dispatch   three more briefs of that kind, each for another business (E18)
+//   stock, rental, invoices, classes   the held-out exams of gauge-lab/heldout/ (E19). Nobody who works on the kit opens their judge.
+//              They have no reference service here, so validate-gold does not take them, and no gauge made by hand
 // `suites` maps the columns of the results (hidden, hidden2, hidden3) to the suites that judge the task (judge.mjs). A run
 // is correct when it passes all of them. `overlay` is the reference solution (workspace.mjs).
 // `visible` are the checks an arm sees after an attempt: `smoke` calls the checkout, so the other services have `health`.
@@ -17,6 +19,8 @@ const business = (name, more = {}) => ({
   visible: ['health'], gauge: true, ...more,
 });
 
+const heldOut = (name, more = {}) => ({ files: [`../gauge-lab/heldout/${name}/brief.md`], overlay: null, suites: { hidden: `${name}-exam` }, labels: ['The exam'], visible: ['health'], ...more });
+
 const TASKS = {
   checkout: { files: ['task.md'], overlay: 'gold', suites: { hidden: 'hidden', hidden2: 'hidden2' }, labels: ['Rules', 'Rules, independent suite'] },
   extended: { files: ['task.md', 'extension.md'], overlay: 'gold-extended', suites: { hidden: 'hidden', hidden2: 'hidden2', hidden3: 'hidden3' }, labels: ['Base rules', 'Base rules, independent suite', 'Rules of the extension'] },
@@ -24,8 +28,13 @@ const TASKS = {
   booking: business('booking'),
   giftcards: business('giftcards'),
   dispatch: business('dispatch', { psp: false }),
+  stock: heldOut('stock', { psp: false }),
+  rental: heldOut('rental'),
+  invoices: heldOut('invoices', { psp: false }),
+  classes: heldOut('classes'),
 };
 export const TASK_NAMES = Object.keys(TASKS);
+export const TASK_SUITES = Object.fromEntries(Object.entries(TASKS).map(([name, t]) => [name, t.suites]));
 
 export function loadTask(name) {
   if (!Object.hasOwn(TASKS, name)) throw new Error(`unknown task "${name}" (known: ${TASK_NAMES.join(', ')})`);

@@ -39,7 +39,8 @@ None. The stage is exploratory.
 | Control | Result |
 | --- | --- |
 | Each exam passes its own reference and its sound variants, and fails its planted defects | Done by its author, see [E19](../E19-who-writes-the-gauge/README.md) |
-| Unit tests and selftest of the harness with the four tasks | Pending |
+| Unit tests of the harness | 224 of 224, with one for the four exams as tasks |
+| Selftest of the harness (Next.js, fake model) | Passed on 2026-12-23. It covers the loop, not the four tasks |
 
 ## 4. Results
 

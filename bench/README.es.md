@@ -42,6 +42,7 @@ Desde el 2026-12-22 el modelo también puede ser un agente de código que ejecut
 | `line` | el comando `pieces`: un catálogo local con 11 piezas revisadas ([arms/catalog](arms/catalog)) |
 | `workshop-gauge` | el comando `gauge`: pruebas contra su propio servicio en marcha, escritas por un autor que no vio las piezas ni el juez ([arms/gauge](arms/gauge)) |
 | `line-gauge` | los dos comandos |
+| `workshop-contract`, `line-contract` | lo mismo que `workshop` y `line`, con un `gauge` hecho con contratos que otros agentes escribieron a partir del encargo. `--contracts DIR` guarda `<tarea>-<corrida>.mjs`, y `<tarea>-<corrida>.2.mjs`, `.3.mjs` si hay más autores |
 
 | Tarea (`--task`) | Qué es | Juez |
 | --- | --- | --- |
@@ -49,6 +50,7 @@ Desde el 2026-12-22 el modelo también puede ser un agente de código que ejecut
 | `extended` | la misma más [extension.md](task/extension.md): reglas que ninguna pieza trae | los mismos y `hidden3` |
 | `brief` | [brief.md](task/brief.md): lo que escribiría un cliente, sin los riesgos | `functional` y `hazards` de `suites/brief.mjs` |
 | `booking`, `giftcards`, `dispatch` | tres encargos de otros negocios, en [task](task): citas con depósito, tarjetas de regalo, mensajeros con efectivo. Las únicas tareas con `gauge` | `functional` y `hazards` de `suites/<tarea>.mjs` |
+| `stock`, `rental`, `invoices`, `classes` | los exámenes reservados de [gauge-lab](gauge-lab/heldout). Quien trabaja en el kit abre solo `brief.md`. No tienen referencia aquí, así que `validate-gold` no los acepta; cada examen se prueba con su propia referencia | `judge.mjs` de su carpeta, una suite |
 
 ```bash
 node src/cli.mjs run --solver claude-code --model haiku --task brief --stacks nextjs --arms workshop,checklist,line \

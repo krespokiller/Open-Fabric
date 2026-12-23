@@ -9,6 +9,7 @@ import { writeJson } from './util.mjs';
 import { loadTask } from './tasks.mjs';
 
 export async function validateGold({ stacks, runtime, pgAdminUrl, outDir, task = loadTask('checkout') }) {
+  if (!task.overlay) throw new Error(`the task ${task.name} is a held-out exam: its reference and its proof are in gauge-lab/heldout/${task.name}/`);
   const localPsp = runtime === 'native' ? await startPsp() : null;
   const summary = [];
   try {

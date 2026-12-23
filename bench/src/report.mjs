@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { mean, readJson, sd } from './util.mjs';
-import { loadTask } from './tasks.mjs';
+import { TASK_SUITES, loadTask } from './tasks.mjs';
 
 const ARM_LABEL = {
   bare: 'bare (task only)',
@@ -20,8 +20,9 @@ const armsInOrder = (present) => [
 ];
 const armRank = (a) => (ARM_ORDER.includes(a) ? String(ARM_ORDER.indexOf(a)).padStart(2, '0') : `99${slotKey(a)}`);
 // A run is correct only when it passes every test of both hidden suites. A run without the second suite is not correct.
-// The extended task has a third suite, and then all three count.
-export const bothSuitesPerfect = (r) => r.hiddenTotal > 0 && r.hiddenPassed === r.hiddenTotal && r.hidden2Total > 0 && r.hidden2Passed === r.hidden2Total
+// The extended task has a third suite, and then all three count. A held-out exam is one suite, and then it is the only one that counts.
+const isExam = (r) => /-exam$/.test(TASK_SUITES[r.params?.task]?.hidden || '');
+export const bothSuitesPerfect = (r) => r.hiddenTotal > 0 && r.hiddenPassed === r.hiddenTotal && (isExam(r) || (r.hidden2Total > 0 && r.hidden2Passed === r.hidden2Total))
   && (r.hidden3Total === undefined || (r.hidden3Total > 0 && r.hidden3Passed === r.hidden3Total));
 // Every check the arm could see passed at the end of the run (the stop rule ends a run exactly then).
 const gaugePassed = (r) => r.stopReason === 'visible_checks_pass';
@@ -197,7 +198,7 @@ export function writeReport(dir) {
         const xs = rs.map((r) => [...r.hidden, ...(r.hidden2 || []), ...(r.hidden3 || [])].find((h) => h.id === id)).filter(Boolean);
         return xs.length ? `${Math.round((100 * xs.filter((h) => h.pass).length) / xs.length)}%` : '—';
       });
-      lines.push(`| ${id} ${name} | ${row.join(' | ')} |`);
+      lines.push(`| ${id}${runs.some(isExam) ? '' : ` ${name}`} | ${row.join(' | ')} |`);
     }
     lines.push('');
   }

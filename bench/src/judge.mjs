@@ -11,6 +11,10 @@ import { functional, hazards } from '../suites/brief.mjs';
 import * as booking from '../suites/booking.mjs';
 import * as giftcards from '../suites/giftcards.mjs';
 import * as dispatch from '../suites/dispatch.mjs';
+import { tests as stock } from '../gauge-lab/heldout/stock/judge.mjs';
+import { tests as rental } from '../gauge-lab/heldout/rental/judge.mjs';
+import { tests as invoices } from '../gauge-lab/heldout/invoices/judge.mjs';
+import { tests as classes } from '../gauge-lab/heldout/classes/judge.mjs';
 import { ROOT, sha256File } from './util.mjs';
 import { SECRETS } from './runner.mjs';
 
@@ -25,6 +29,7 @@ export const SUITES = {
   'booking-functional': booking.functional, 'booking-hazards': booking.hazards,
   'giftcards-functional': giftcards.functional, 'giftcards-hazards': giftcards.hazards,
   'dispatch-functional': dispatch.functional, 'dispatch-hazards': dispatch.hazards,
+  'stock-exam': stock, 'rental-exam': rental, 'invoices-exam': invoices, 'classes-exam': classes,
 };
 
 export function suiteHashes() {
@@ -54,7 +59,7 @@ export function experimentHash(root = ROOT) {
       }
     } else files.push(rel);
   };
-  for (const d of ['task', 'arms', 'suites', 'src', 'stacks', 'gauge-lab/kit']) walk(d);
+  for (const d of ['task', 'arms', 'suites', 'src', 'stacks', 'gauge-lab/kit', 'gauge-lab/heldout']) walk(d);
   for (const f of files) {
     h.update(f.split(path.sep).join('/'));
     h.update(hashableBytes(fs.readFileSync(path.join(root, f))));

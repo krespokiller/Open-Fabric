@@ -9,6 +9,8 @@ import path from 'node:path';
 import { ROOT, copyDir } from '../src/util.mjs';
 import { loadStack, listFiles } from '../src/workspace.mjs';
 import { TASK_NAMES, loadTask } from '../src/tasks.mjs';
+import { SUITES } from '../src/judge.mjs';
+import { bothSuitesPerfect } from '../src/report.mjs';
 import { AGENT_ARMS, buildAgentPrompt } from '../src/prompts.mjs';
 import { installContract, installGauge } from '../src/gauge/install.mjs';
 import { startPsp } from '../src/psp.mjs';
@@ -70,9 +72,18 @@ test('the prompts of the arms differ only in one part, and the brief says nothin
       assert.equal(other.length, workshop.length + 1);
       assert.equal(other.filter((p) => !workshop.includes(p)).length, 1);
     }
-    assert.doesNotMatch(workshop.join('\n'), /pieces|catalog/);
+    assert.doesNotMatch(workshop.filter((p) => !p.includes(task.texts[0].slice(0, 200))).join('\n'), /pieces|catalog/); // a client may speak of pieces
   }
   for (const name of ['brief', 'booking', 'giftcards', 'dispatch']) assert.doesNotMatch(loadTask(name).texts.join('\n'), /concurren|simultaneous|twice|duplicate|replay|forge|\brace/i, name);
+});
+
+test('a held-out exam is one suite: a run is correct when it passes it, and the other briefs still need both', () => {
+  for (const name of ['stock', 'rental', 'invoices', 'classes']) assert.ok(SUITES[loadTask(name).suites.hidden].length > 20, name);
+  const run = (task, more) => ({ params: { task }, hiddenPassed: 22, hiddenTotal: 22, ...more });
+  assert.equal(bothSuitesPerfect(run('stock')), true);
+  assert.equal(bothSuitesPerfect(run('stock', { hiddenPassed: 21 })), false);
+  assert.equal(bothSuitesPerfect(run('booking')), false);
+  assert.equal(bothSuitesPerfect(run('booking', { hidden2Passed: 3, hidden2Total: 3 })), true);
 });
 
 test('every piece of the catalog lists exactly the files it has, and they live apart from the others', () => {
