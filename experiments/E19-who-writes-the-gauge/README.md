@@ -261,7 +261,7 @@ With the kit corrected, the same contracts give no wrong check on either brief. 
 | `takeaway` | three authors, 4 5 6 | 47 | 1 | 0 of 19 | 7 of 80 |
 | `takeaway` | by hand, 1, 2 and 3 | 65, 69, 56 | 5, 2, 0 | 0, 0, 16 of 19 | 51, 64, 59 of 80 |
 
-The six contracts alone are still being scored.
+Of the 12 contracts alone, four of `timesheets` have a score: 1, 0, 2 and 7 wrong checks, 0, 18, 0 and 0 sound services passed, and 40, 44, 53 and 48 defects caught. The other eight are on hold since 2026-12-23, to leave the machine to [E22](../E22-gauge-or-list/README.md). They do not change the verdict, which is about the groups.
 
 **Two exams in a row say the same: on a kind of business that the kit has not met, the checks made from the rules are worse than the checks that the same model writes by hand.** The kit then gets better at that business, and that work is part of the cost of the idea.
 
@@ -286,7 +286,30 @@ The third exam says that neither way is enough alone: the checks by hand catch m
 - All out of 80 defects. Each number joins one group of three contracts with one author of checks. "By hand alone" counts only the authors with no wrong check. The third author of checks of `classes` is missing: the run did not end in its time.
 - **No wrong check is left.** The 11 authors measured wrote 11 wrong checks, and the contracts removed all of them.
 - **More sound services are rejected.** The checks by hand reject services that do in another way what the brief leaves open, and the contracts do not remove those: `classes` passes 19 of 19 with the contracts alone.
-- **`takeaway` shows the risk.** Its contracts had no way to write the options of an order, so they contradicted good checks too, and most were lost. New contracts are being written with the corrected guide.
+- **`takeaway` shows the risk.** Its contracts had no way to write the options of an order, so they contradicted good checks too, and most were lost. Contracts written with the corrected guide do not have this problem: see below.
+
+### The corrected kit on businesses it already knows (2026-12-23)
+
+None of these numbers is a test on an unseen business. They say if a correction works and breaks nothing.
+
+| Version | Brief | Authors | Wrong checks | Sound services passed | Defects caught |
+| --- | --- | --- | --- | --- | --- |
+| v13 | `classes` | 1 2 3, and 4 5 6 | 0 and 0 | 19 and 19 of 19 | 54 and 53 of 80 |
+| v13 | `invoices` | 1 2 3, and 4 5 6 | 0 and 0 | 17 and 17 of 19 | 70 and 68 of 80 |
+| v13 | `rental` | 1 2 3 | 0 | 18 of 19 | 59 of 79 |
+| v11 | `stock` | three | 0 | 17 of 19 | 63 of 80 |
+| v11 | `booking`, `dispatch`, `giftcards` | three | 0 | 17 of 17, 17 of 19, 11 of 11 | 62 of 74, 73 of 82, 76 of 80 |
+
+The score of v13 on `rental` 4 5 6 and on `stock` was stopped to leave the machine to the third exam.
+
+**After the third exam, six new contracts for `takeaway` were written with the corrected guide**, at US$0.05 each against 0.09 before. They brought out errors of the kit, and each one was corrected with a test that fails without the correction:
+
+1. A list that shows everybody's data only to the staff, such as the orders in the kitchen, was compared with an answer that the back office may not even ask for. More than half of the checks failed on the contract itself and were left out.
+2. A name that a contract writes in capitals was not renewed for each check, so some checks asked for a code that did not exist and proved nothing.
+3. A plan made some time ago asked for bookings that were too late by then. This is why the detection scores of `takeaway` taken on that day are not given: the longer the score ran, the more sound services failed.
+4. A list that may be empty and does not come may be taken as empty, and the kit demanded that it was refused.
+
+With all of that, no check of the two groups of `takeaway` (137 and 124 checks) or of `timesheets` (114 and 123) is wrong on the reference. The filter of the checks by hand drops the 8 wrong ones and none of the 316 good ones, with either group. How many defects this kit catches is still to be measured.
 
 ### Corrections
 
