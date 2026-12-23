@@ -6,6 +6,7 @@
 // Linux only (util-linux `unshare`). There is no fallback on purpose: a run without the sandbox would not be evidence.
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import path from 'node:path';
 import { InfraError } from '../util.mjs';
 
 const COVER = 'mount -t tmpfs -o size=2g,mode=1777 none /tmp || exit 97; n="$1"; shift; while [ "$n" -gt 0 ]; do mount -t tmpfs -o size=1m none "$1" || exit 97; shift; n=$((n-1)); done; cd "$1" || exit 97; shift; exec "$@"';
@@ -22,7 +23,8 @@ export function sandboxProblem() {
 export function runSandboxed(argv, { cwd, env, hide = [], input = '', timeoutMs }) {
   const problem = sandboxProblem();
   if (problem) throw new InfraError('config', problem);
-  const covered = hide.filter((d) => fs.existsSync(d));
+  // A folder inside /tmp is already out of sight: the agent gets an empty /tmp.
+  const covered = hide.filter((d) => fs.existsSync(d) && !path.resolve(d).startsWith('/tmp/'));
   return new Promise((resolve, reject) => {
     const started = Date.now();
     const child = spawn('unshare', [...isolation(), 'sh', '-c', COVER, 'sandbox', String(covered.length), ...covered, cwd, ...argv], { env, detached: true });

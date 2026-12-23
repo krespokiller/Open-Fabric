@@ -15,6 +15,9 @@ import { briefText } from '../briefs.mjs';
 
 const { values: v } = parseArgs({ options: { arms: { type: 'string', default: 'free,contract' }, briefs: { type: 'string', default: 'booking,giftcards,dispatch' }, runs: { type: 'string', default: '1' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, cost: { type: 'string', default: '1' }, from: { type: 'string' } } });
 const LAB = path.join(ROOT, 'gauge-lab');
+// In a work copy of the repository the main one is out of sight too: its history holds the exams.
+const TOP = path.dirname(ROOT); const dotGit = path.join(TOP, '.git');
+const HIDE = [TOP, ...(fs.existsSync(dotGit) && fs.statSync(dotGit).isFile() ? [fs.readFileSync(dotGit, 'utf8').replace(/^gitdir: /, '').split('/.git/')[0].trim()] : [])];
 const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs' };
 // Arm `pair` starts from two contracts that arm `contract` wrote apart (runs 2n-1 and 2n of --from) and settles their differences.
 const pairOf = (brief, run) => [2 * run - 1, 2 * run].map((n) => path.join(path.resolve(v.from), `${brief}__contract__${n}`, 'contract.mjs'));
@@ -78,7 +81,7 @@ for (let run = 1; run <= Number(v.runs); run++) for (const brief of v.briefs.spl
     install(dir, arm, brief, run);
     const text = prompt(arm, brief);
     const env = Object.fromEntries([...claudeCode.hostEnv, 'HOME', 'LANG', 'PATH', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE'].filter((n) => process.env[n]).map((n) => [n, process.env[n]]));
-    const r = await runSandboxed(claudeCode.command({ model: v.model, maxCostUsd: Number(v.cost) }), { cwd: dir, env, input: text, timeoutMs: 30 * 60_000, hide: [path.dirname(ROOT), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions')] });
+    const r = await runSandboxed(claudeCode.command({ model: v.model, maxCostUsd: Number(v.cost) }), { cwd: dir, env, input: text, timeoutMs: 30 * 60_000, hide: [...HIDE, path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions')] });
     const events = r.stdout.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
     const res = claudeCode.readResult(events);
     fs.writeFileSync(path.join(out, 'transcript.json'), JSON.stringify({ prompt: text, events }));
