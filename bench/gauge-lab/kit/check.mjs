@@ -19,22 +19,35 @@ export async function load(file, { copies = true } = {}) {
   return { k, problems: k.problems };
 }
 
+// Several contracts of the same brief: the first one leads (agree.mjs). A contract that does not load is left out.
+export async function loadAll(files, opts) {
+  const loaded = [];
+  for (const f of files) { try { const l = await load(f, loaded.length ? { copies: false } : opts); if (!l.problems.length) loaded.push(l); else if (files.length === 1) return l; } catch (e) { if (files.length === 1) throw e; } }
+  if (!loaded.length) return { problems: ['none of the contracts loads'] };
+  if (loaded.length > 1) loaded[0].k.peers = loaded.slice(1).map((l) => l.k);
+  return loaded[0];
+}
+
 export function plan(k, { now = planTime(), seed = 1, ms = 8000 } = {}) {
   k.planned = now;
+  if (k.peers) ms *= 1 + 0.7 * k.peers.length; // each step runs once per author
   const p = planStories(k, k.copies || [], { now, seed, ms });
   findShared(k, p.stories, now, seed + 7);
   const races = p.stories.length ? planRaces(k, p.stories, { now, seed: seed + 1, ms: ms * 0.6 }) : [];
   // For each call, the shortest story that makes it work: from there the machine tries wrong people and wrong data.
   const ways = new Map();
+  const makers = new Map(); // for each role, the shortest story that creates such a person
   for (const s of p.stories.filter((x) => !x.big)) for (const [i, st] of s.steps.entries()) {
     const seen = play(k, s.steps.slice(0, i + 1), now);
+    const born = seen[i].a.kind === 'ok' && st.step.call !== '$event' ? seen[i].state.$actors.slice((i ? seen[i - 1].state : { $actors: [] }).$actors.length).at(-1) : null;
+    if (born && !(makers.get(born.role)?.prefix.length <= i)) makers.set(born.role, { prefix: s.steps.slice(0, i), step: st.step });
     if (seen[i].a.kind === 'ok') { const old = ways.get(st.step.call); if (!old || i < old.prefix.length) ways.set(st.step.call, { prefix: s.steps.slice(0, i), step: st.step, charged: seen[i].a.charged.length > 0 }); }
     for (const pr of st.probes) if (exec(k, seen[i].state, pr, now).kind === 'ok') { const old = ways.get(pr.call); if (!old || i + 1 < old.prefix.length) ways.set(pr.call, { prefix: s.steps.slice(0, i + 1), step: pr }); }
   }
   // To try the key of somebody who may not call, that somebody has to exist.
   for (const [name, w] of ways) if (k.calls[name]) {
     const here = w.prefix.length ? play(k, w.prefix, now).at(-1).state.$actors.map((a) => a.role) : [];
-    w.people = k.writes.filter((c) => c.login && !here.includes(c.login) && ways.has(c.name)).flatMap((c) => { const o = ways.get(c.name); return renamed(k, [...o.prefix, { step: o.step, probes: [] }], rng(seed + 5)).steps; });
+    w.people = [...makers].filter(([role]) => !here.includes(role)).flatMap(([, o]) => { return renamed(k, [...o.prefix, { step: o.step, probes: [] }], rng(seed + 5)).steps; });
   }
   return { ...p, races, ways, closed: planClosed(k, ways, now, seed + 3), ...planPairs(k, ways, p.stories, now, seed + 2) };
 }

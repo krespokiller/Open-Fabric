@@ -7,7 +7,7 @@ import { exec, emptyState, goodValue, makeStep, makeEvent, strange, newTag, prob
 const spent = () => { const c = process.cpuUsage(); return (c.user + c.system) / 1000; };
 
 // Each story likes some calls more than others (swarm testing), so a few stories go deep where an even mix never arrives.
-const taste = (k, r) => { const w = new Map(k.writes.map((c) => [c, (r() < 0.45 ? 0.15 : 1) * (c.login ? 0.35 : 1)])); return () => { let u = r() * [...w.values()].reduce((a, b) => a + b, 0); for (const [c, v] of w) if ((u -= v) <= 0) return c; return k.writes[0]; }; };
+const taste = (k, r) => { const w = new Map(k.writes.map((c) => [c, (r() < 0.45 ? 0.15 : 1) * (c.login || c.byHand ? 0.35 : 1)])); return () => { let u = r() * [...w.values()].reduce((a, b) => a + b, 0); for (const [c, v] of w) if ((u -= v) <= 0) return c; return k.writes[0]; }; };
 const pickStep = (k, state, now, r, choose = () => r.pick(k.writes), asked = null) => {
   let refused = null;
   const lead = state.$actors.at(0)?.id;
@@ -49,7 +49,7 @@ function shades(steps, seen) {
   });
   return out;
 }
-const answer = (a) => JSON.stringify([a.kind, a.kind === 'ok' ? a.value : null, a.charged]);
+const answer = (a) => JSON.stringify([a.kind, a.kind === 'ok' ? ('own' in a ? a.own : a.value) : null, a.charged]);
 
 // Runs a series of steps on the rules, with the reads that follow each step.
 export function play(k, steps, now) {

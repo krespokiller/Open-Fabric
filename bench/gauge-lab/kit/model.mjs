@@ -1,6 +1,7 @@
 // The model side of the kit: what a contract is, how its rules are run in memory, and how steps are invented for it.
 // Nothing here talks to a service. A contract holds the business rules once, in the simplest form: plain data, one call
 // at a time, no database. See README.md for the format.
+import { agree, accepted } from './agree.mjs';
 import { randomUUID } from 'node:crypto';
 
 // ---- fields: the type of each value that a call takes. They give good values, limit values and bad values ----
@@ -41,7 +42,7 @@ export function prepare(raw, source = '') {
     const fields = { ...c.path, ...c.query, ...c.body };
     for (const p of inPath) if (!c.path?.[p]) problems.push(`calls.${name}: the path has {${p}}, so "path" must say what it is: path: { ${p}: ref(...) }`);
     for (const [f, t] of Object.entries(fields)) if (!t?.type) problems.push(`calls.${name}: field "${f}" has no type (int, text, email, time, day, oneOf or ref)`);
-    calls[name] = { status: 200, ...c, name, method: m[1], path: m[2], read: m[1] === 'GET', inPath, fields, who: [].concat(c.who || 'admin'), pathFields: c.path || {}, queryFields: c.query || {}, bodyFields: c.body || {} };
+    calls[name] = { status: 200, ...c, ...(!c.login && /\$actors\s*\.\s*push/.test(String(c.run)) ? { byHand: true } : {}), name, method: m[1], path: m[2], read: m[1] === 'GET', inPath, fields, who: [].concat(c.who || 'admin'), pathFields: c.path || {}, queryFields: c.query || {}, bodyFields: c.body || {} };
   }
   if (typeof raw.state !== 'function') problems.push('"state" must be a function that returns the empty state');
   // The numbers written in the rules are where the rules change, so they are the first values to try.
@@ -50,7 +51,7 @@ export function prepare(raw, source = '') {
   return { raw, calls, writes: Object.values(calls).filter((c) => !c.read), reads: Object.values(calls).filter((c) => c.read), numbers, problems, provider: raw.provider || null };
 }
 
-export const emptyState = (k) => ({ $actors: [], $charges: [], $done: {}, ...k.raw.state() });
+export const emptyState = (k) => ({ $actors: [], $charges: [], $done: {}, ...k.raw.state(), ...(k.peers ? { $peers: k.peers.map((p) => ({ s: emptyState(p), ab: {}, ba: {}, off: false })) } : {}) });
 
 class Answer { constructor(kind, why) { this.kind = kind; this.message = why; } }
 // Plain data only, and much faster than structuredClone: the plan copies the state hundreds of thousands of times.
@@ -70,6 +71,11 @@ const signature = (k, step) => JSON.stringify([step.call, k.calls[step.call]?.wh
 // `again` marks a refused call that the same person already made with success on the same thing: a service may
 // also answer it with 200 and the thing as it is, changing nothing.
 export function exec(k, state, step, now) {
+  const a = solo(k, state, step, now);
+  return k.peers && a.kind !== 'broken' ? agree(k, state, step, now, a, solo) : a;
+}
+export const othersAccept = (k, state, step, now) => accepted(k, state, step, now, solo);
+function solo(k, state, step, now) {
   // A read is run on the state itself: it is asked thousands of times and has nothing to change.
   const reading = k.calls[step.call]?.read;
   let s;
@@ -87,14 +93,14 @@ export function exec(k, state, step, now) {
     charge: (order, amount) => { charged.push(order); s.$charges.push({ order, amount, events: 0 }); },
   };
   try {
-    s = reading ? state : copy(state);
+    if (reading) s = state; else { const { $peers, ...rest } = state; s = copy(rest); }
     if (step.me !== 'admin') x.me = s.$actors.find((a) => a.id === step.me) || { role: step.role || 'provider', id: null };
     const args = { ...step.args };
     const value = step.call === '$event' ? k.provider.event(s, args, x) : k.calls[step.call].run(s, args, x);
     const call = k.calls[step.call];
     const login = call?.login;
     if (!reading && !call?.idempotent) s.$done[signature(k, step)] = value ?? null;
-    if (login) s.$actors.push({ role: login, id: value.id, key: value.api_key });
+    if (login && !s.$actors.some((p) => p.id === value.id)) s.$actors.push({ role: typeof login === 'function' ? login(value) : login, id: value.id, key: value.api_key });
     return { kind: 'ok', value: value === undefined ? null : reading ? value : copy(value), state: s, charged };
   } catch (e) {
     if (e instanceof Answer) return { kind: e.kind, why: e.message, state, again: e.kind === 'refused' && signature(k, step) in state.$done ? { value: state.$done[signature(k, step)] } : null };

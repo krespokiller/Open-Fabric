@@ -1,6 +1,6 @@
 // Sends the plan to a running service and compares what it does with what the contract says.
 import { createHmac, randomUUID } from 'node:crypto';
-import { any, exec, emptyState, badValues, isSymbol, makeStep, makeEvent, probesOf, renew, rng } from './model.mjs';
+import { any, exec, othersAccept, emptyState, badValues, isSymbol, makeStep, makeEvent, probesOf, renew, rng } from './model.mjs';
 import { play, orders } from './plan.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -78,7 +78,7 @@ export function connect(k, { base, adminKey, webhookSecret, psp, timeoutMs = 200
     const q = Object.keys(call.queryFields).filter((f) => args[f] !== undefined).map((f) => `${f}=${enc(args[f])}`);
     if (q.length) path += `?${q.join('&')}`;
     const fields = Object.keys(call.bodyFields);
-    const body = fields.length ? Object.fromEntries(fields.map((f) => [f, args[f]])) : undefined;
+    const body = fields.length ? Object.fromEntries(fields.map((f) => [f, args[f]]).filter(([f, v]) => v !== null || f in (change || {}))) : undefined; // "comes without it": null in the rules is a field left out
     const headers = call.idempotent && idem !== null ? { 'Idempotency-Key': idem || randomUUID() } : {};
     return [call.method, path, { key: key !== undefined ? key : me === 'admin' ? adminKey : names.get(keyOf(me, names)), body, headers }];
   }
@@ -123,8 +123,7 @@ export class Session {
     for (const until = Date.now() + 3000; !this.link.hurry && Date.now() < until;) { await sleep(120); const now = await ask(); if (now === last) break; last = now; }
   }
   learn(step, a) {
-    const login = this.k.calls[step.call]?.login;
-    if (login && a.kind === 'ok') this.names.keysOf.set(a.value.id, a.value.api_key);
+    if (a.kind === 'ok') for (const p of a.state?.$actors || []) if (p.key) this.names.keysOf.set(p.id, p.key);
   }
   // A value that the service chose and has not told yet, such as the code of a card: look for the read that shows it.
   async ready(...steps) {
@@ -375,6 +374,7 @@ export async function access(k, link, ...plan) {
   const cases = [['no key', null], ['an invented key', 'not-a-key-0000']];
   for (const role of new Set(['admin', ...t.state.$actors.map((a) => a.role)])) {
     if (call.who.includes(role)) continue;
+    if (role !== 'admin' ? othersAccept(k, t.state, { ...step, me: t.state.$actors.find((a) => a.role === role).id }, t.now) : othersAccept(k, t.state, { ...step, me: 'admin' }, t.now)) continue;
     cases.push([`the key of ${role === 'admin' ? 'the admin' : `a ${role}`}`, role === 'admin' ? link.adminKey : t.names.get(t.names.keysOf.get(t.state.$actors.find((a) => a.role === role).id))]);
   }
   for (const [what, key] of cases) {
@@ -408,7 +408,7 @@ export async function badInput(k, link, ...plan) {
     if (r.status >= 500 || r.status === 0) wrong.push(`${told} -> ${r.status}`);
     else if (good(r)) {
       changed = true;
-      if (sure) wrong.push(`${told} -> ${r.status} (accepted)`);
+      if (sure && !othersAccept(k, t.state, { ...step, args: { ...step.args, [f]: v } }, t.now)) wrong.push(`${told} -> ${r.status} (accepted)`);
       else {
         const a = exec(k, t.state, { ...step, tag: `${step.tag}x${++count}`, args: { ...step.args, [f]: String(v).includes('\u0000') ? any : v } }, t.now); // a service may take the NUL away
         if (a.kind === 'ok') { t.state = a.state; changed = false; }

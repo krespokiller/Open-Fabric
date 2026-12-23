@@ -9,7 +9,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { differences } from '../gauge-lab/kit/cross.mjs';
 import { exec, emptyState } from '../gauge-lab/kit/model.mjs';
-import { load, plan, advice, assumptions, checksOf, runChecks, connect } from '../gauge-lab/kit/check.mjs';
+import { load, loadAll, plan, advice, assumptions, checksOf, runChecks, connect } from '../gauge-lab/kit/check.mjs';
 
 const KIT = fileURLToPath(new URL('../gauge-lab/kit/', import.meta.url));
 const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'contract-'));
@@ -99,6 +99,34 @@ test('a contract agrees with itself, and shows where another one reads the brief
   const { k: other } = await load(write('other.mjs', EXAMPLE.replace('.length >= 3)', '.length >= 4)')), { copies: true });
   const found = await differences(other, k, { ms: 1500 });
   assert.ok(found.kinds.length > 0);
+});
+
+// Several contracts together (agree.mjs): only what all the authors say is asked of the service.
+test('a rule that only one author reads in the brief is a question, not a demand', async () => {
+  const strict = write('strict.mjs', EXAMPLE.replace('.length >= 3)', '.length >= 2)'));
+  const run = async (files) => {
+    const { k: q } = await loadAll(files);
+    const app = await library();
+    try { return { q, bad: (await runChecks(checksOf(q, plan(q, { ms: 2000 }), connect(q, { base: app.base, adminKey: 'adm', webhookSecret: 's', psp: null })))).filter((r) => !r.pass) }; } finally { await app.close(); }
+  };
+  assert.ok((await run([strict])).bad.length > 0, 'alone, the wrong rule rejects a sound library');
+  const both = await run([strict, write('plain.mjs', EXAMPLE)]);
+  assert.deepEqual(both.bad.map((f) => f.error), []);
+  assert.ok([...both.q.doubts.keys()].some((d) => d.includes('POST /loans')));
+});
+test('several authors who agree still find the faults', async () => {
+  const { k: q } = await loadAll([write('one.mjs', EXAMPLE), write('two.mjs', EXAMPLE.replaceAll("'member'", "'reader'").replaceAll('addMember', 'newReader').replaceAll('book_id: books,', 'book_id: books,'))]);
+  const plans = plan(q, { ms: 2000 });
+  assert.equal(q.doubts, undefined);
+  for (const fault of ['limit', 'access', 'count']) {
+    const app = await library(fault);
+    try { assert.ok((await runChecks(checksOf(q, plans, connect(q, { base: app.base, adminKey: 'adm', webhookSecret: 's', psp: null })), { stopAtFirst: true })).some((r) => !r.pass), fault); } finally { await app.close(); }
+  }
+});
+test('a contract that writes down the people by hand gives them their keys too', async () => {
+  const { k: q } = await load(write('hand.mjs', EXAMPLE.replace(/login: 'member',.*\n/, '\n').replace("run: (s, a, x) => ({ id: x.fresh('member'), email: a.email, name: a.name, api_key: x.fresh('key') }),", "run: (s, a, x) => { const p = { id: x.fresh('member'), email: a.email, name: a.name, api_key: x.fresh('key') }; s.$actors.push({ role: 'member', id: p.id, key: p.api_key }); return p; },")), { copies: false });
+  assert.ok(q.calls.addMember.byHand);
+  assert.deepEqual((await differences(q, q, { ms: 1500 })).kinds, []);
 });
 
 // Questions and their answers.

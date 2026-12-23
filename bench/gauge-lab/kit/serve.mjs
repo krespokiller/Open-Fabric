@@ -18,7 +18,7 @@ function read(f, name, v, symbol) {
     case 'email': return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(str()) ? v : no();
     case 'time': { const t = /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$/.test(str()) ? Date.parse(v) : NaN; return !Number.isNaN(t) && isoTime(t) === v ? v : no(); }
     case 'day': { const t = /^\d{4}-\d\d-\d\d$/.test(str()) ? Date.parse(`${v}T00:00:00Z`) : NaN; return !Number.isNaN(t) && isoDay(t) === v ? v : no(); }
-    case 'oneOf': return f.values.includes(v) ? v : no();
+    case 'oneOf': return f.values.includes(v ?? null) ? v ?? null : f.values.includes(v) ? v : no();
     case 'ref': return typeof v === 'string' || Number.isInteger(v) ? symbol(String(v)) : no();
     default: return v;
   }
@@ -89,7 +89,7 @@ export async function serve(k, { port = 0, adminKey, webhookSecret, pspUrl } = {
     if (a.kind === 'unsure') throw new No(409, `${OPEN}: ${a.why}`);
     if (a.kind !== 'ok') throw new No(a.kind === 'broken' ? 404 : 409, a.why);
     const out = show(a.value);
-    if (c.login) keys.set(show(a.value.api_key), { id: a.value.id, role: c.login });
+    for (const p of a.state.$actors) if (p.key) keys.set(show(p.key), { id: p.id, role: p.role });
     if (idem) used.set(idem, { args: JSON.stringify(args), body: out });
     return [c.status, out];
   }

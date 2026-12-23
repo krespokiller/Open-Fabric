@@ -41,7 +41,7 @@ export default {
     addMember: {
       who: 'admin',                        // the role that may call it, or a list of roles
       call: 'POST /members', status: 201,  // status is 200 when it is left out
-      login: 'member',                     // this call creates a person with that role; the answer must have id and api_key
+      login: 'member',                     // this call creates a person with that role; the answer must have id and api_key. When the role comes in the call: login: (answer) => answer.role
       body: { email: email(), name: text() },
       run: (s, a, x) => ({ id: x.fresh('member'), email: a.email, name: a.name, api_key: x.fresh('key') }),
     },
