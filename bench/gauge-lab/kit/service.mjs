@@ -1,6 +1,6 @@
 // Sends the plan to a running service and compares what it does with what the contract says.
 import { createHmac, randomUUID } from 'node:crypto';
-import { any, exec, othersAccept, emptyState, badValues, isSymbol, makeStep, makeEvent, probesOf, renew, rng } from './model.mjs';
+import { any, exec, othersAccept, emptyState, badValues, isSymbol, isoTime, makeStep, makeEvent, probesOf, renew, rng } from './model.mjs';
 import { play, orders } from './plan.mjs';
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -405,6 +405,11 @@ export async function badInput(k, link, ...plan) {
   let changed = false;
   let count = 0;
   const jobs = Object.entries(call.fields).flatMap(([f, type]) => badValues(type).filter(({ v }) => !((call.inPath.includes(f)) && (v === undefined || v === null || v === '' || typeof v === 'object'))).map((b) => ({ f, ...b })));
+  // A time a little later than the good one: a rule such as "on the hour" also counts the seconds. The contract says if it is refused.
+  for (const [f, type] of Object.entries(call.bodyFields)) if (type.type === 'time' && !Number.isNaN(Date.parse(step.args[f]))) for (const ms of [1000, 30_000, 60_000]) {
+    const v = isoTime(Date.parse(step.args[f]) + ms);
+    if (exec(k, t.state, { ...step, args: { ...step.args, [f]: v } }, t.now).kind === 'refused') jobs.push({ f, v, sure: true });
+  }
   const queries = Object.keys(call.queryFields);
   for (const { f, v, sure } of jobs) {
     const text = queries.includes(f) || call.inPath.includes(f);
