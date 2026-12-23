@@ -192,7 +192,7 @@ Two new briefs, `invoices` (no payment provider) and `classes` (with one), each 
 
 - **Arms.** `free`, three gauges per brief written by hand. `contract`, six contracts per brief, each one alone. `three`, the same six contracts as two groups in the order in which they were made: 1, 2, 3 and 4, 5, 6. The first of each group leads. All the authors are Haiku. No panel: it did not help in the first exam.
 - **Nothing is repaired or left out.** A gauge that does not load counts as 0 and 0. In a group, a contract that does not load is left out by the kit, as it would be for a user, and it is said.
-- **Frozen before the authors start:** the guide, the prompts and the kit, in the commit that this record names below. If the kit is corrected after the first score, the new figures are reported apart.
+- **Frozen before the authors start:** the guide, the prompts and the kit, in commit `cd1a42e`. If the kit is corrected after the first score, the new figures are reported apart.
 - **What is counted:** checks that fail the reference, sound services passed, defects caught, dollars.
 - **It would support the idea** if at least 3 of the 4 groups have no wrong check and pass at least 80% of the sound services, and catch on average at least as many defects as `free`.
 - **It would count against it** if 2 or more groups reject the reference, or if they catch fewer defects than `free`.
