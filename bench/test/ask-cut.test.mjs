@@ -21,3 +21,8 @@ test('a rule that is not in the brief, is there twice or shares its text with an
   assert.equal(problems(full, [r('a', 'A sale')]).length, 1);
   assert.equal(problems(full, [r('a', 'A sale is of one day.'), r('b', 'of one day.')]).length, 1);
 });
+test('the questions of three authors are taken in turns, up to the limit', async () => {
+  const { inTurns, lines } = await import('../gauge-lab/ask/lists.mjs');
+  assert.deepEqual(inTurns([['a1', 'a2', 'a3'], ['b1'], ['c1', 'c2']], 5), ['a1', 'b1', 'c1', 'a2', 'c2']);
+  assert.deepEqual(lines('# Questions\n1. One?\n 2) Two?\n\nnot one\n'), ['One?', 'Two?']);
+});

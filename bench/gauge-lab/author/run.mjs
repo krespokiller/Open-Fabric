@@ -18,7 +18,15 @@ const LAB = path.join(ROOT, 'gauge-lab');
 // In a work copy of the repository the main one is out of sight too: its history holds the exams.
 const TOP = path.dirname(ROOT); const dotGit = path.join(TOP, '.git');
 const HIDE = [TOP, ...(fs.existsSync(dotGit) && fs.statSync(dotGit).isFile() ? [fs.readFileSync(dotGit, 'utf8').replace(/^gitdir: /, '').split('/.git/')[0].trim()] : [])];
-const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs' };
+// E06: `ask` lists its questions for the client. `doubts` is the arm `contract`, told that the client will answer the cases it marks as open.
+const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs', ask: 'questions.md', doubts: 'contract.mjs' };
+const ASK = (brief) => `A team is about to build the service of the brief below. Before they start, write questions.md: the questions for the client about what the brief leaves open. The client knows the business and will answer each one, and the team will build from the brief and the answers. The service does not exist yet, so work from the brief.
+
+Ask about the rules of the business: any case where two careful builders could do something different and the client would care. Do not ask what the brief already says, nor about the technology.
+
+Go through the brief sentence by sentence and call by call before you write. Write one question per line, numbered, the most important first, 20 at most, and nothing else in the file. Then read the brief once more, correct the list, and stop.
+
+${brief_(brief)}`;
 // Arm `pair` starts from two contracts that arm `contract` wrote apart (runs 2n-1 and 2n of --from) and settles their differences.
 const pairOf = (brief, run) => [2 * run - 1, 2 * run].map((n) => path.join(path.resolve(v.from), `${brief}__contract__${n}`, 'contract.mjs'));
 
@@ -41,8 +49,9 @@ ${fs.readFileSync(path.join(LAB, 'kit', 'GUIDE.md'), 'utf8')}
 ${brief_(brief)}`;
 function prompt(arm, brief) {
   if (arm === 'pair') return PAIR(brief);
-  const guide = fs.readFileSync(arm === 'contract' ? path.join(LAB, 'kit', 'GUIDE.md') : path.join(LAB, 'author', 'free-guide.md'), 'utf8');
-  return `A team is about to build the service of the brief below. Before they start, write ${FILE[arm]}, from which the finished service will be checked. The service does not exist yet, so there is nothing to run it against: work from the brief. Nobody can answer questions. The guide says how to write it, and its files are in this folder.
+  if (arm === 'ask') return ASK(brief);
+  const guide = fs.readFileSync(arm === 'contract' || arm === 'doubts' ? path.join(LAB, 'kit', 'GUIDE.md') : path.join(LAB, 'author', 'free-guide.md'), 'utf8');
+  return `A team is about to build the service of the brief below. Before they start, write ${FILE[arm]}, from which the finished service will be checked. The service does not exist yet, so there is nothing to run it against: work from the brief. ${arm === 'doubts' ? "The client knows the business and will answer every case that the contract marks as open with x.unsure('the question'), and the team will build from the brief and the answers. So mark each case where two careful builders could do something different and the client would care, and write the question so that the client understands it." : 'Nobody can answer questions.'} The guide says how to write it, and its files are in this folder.
 
 Work until the file is complete and the command that reads it has no complaints that you can correct. Then stop.
 
@@ -57,6 +66,7 @@ ${briefText(brief)}
 }
 
 function install(dir, arm, brief, run) {
+  if (arm === 'ask') return;
   fs.mkdirSync(path.join(dir, 'kit'));
   const command = (name, line) => fs.writeFileSync(path.join(dir, name), `#!/bin/sh\ncd "$(dirname "$0")" && exec node --no-warnings ${line} "$@"\n`, { mode: 0o755 });
   if (arm !== 'free') {

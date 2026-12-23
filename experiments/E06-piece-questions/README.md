@@ -110,6 +110,7 @@ Does an agent that has to write the rules as a contract find what the client lef
 | Arm `silent` | Builds from the brief. No questions |
 | Arm `ask` | Three Haiku read the brief and list their questions. The client answers. Another Haiku builds from the brief and the answers |
 | Arm `contract` | Three Haiku write a contract each. The kit turns their doubts and their disagreements into questions. The client answers. Another Haiku builds from the brief and the answers, **without the gauge**, so only the questions differ from `ask` |
+| Told to both | The client will answer. `ask` writes up to 20 questions about the rules, from the brief and nothing else. `contract` has the guide of the kit, and is told to mark as open each case that the client would care about ([`run.mjs`](../../bench/gauge-lab/author/run.mjs), arms `ask` and `doubts`) |
 | Same limit for both | 20 questions per group of three authors. In `contract` they come in the order of the kit, the most shared first. In `ask` each author puts its own in order of importance, and they are taken in turns: the first of each, then the second of each. A repeated question uses up its place in both arms |
 | Judge | An independent exam per brief, with one or more tests for each omitted rule. The arms never see it |
 | Groups | Two groups of three authors per arm and brief, so 12 lists in all |
