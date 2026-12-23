@@ -28,6 +28,7 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E18](E18-cost-and-serious-defects/README.md) | 2026-12-22 to 2026-12-23 | T15, T16, T29, T30 | `reported` | T15 and T29 `refuted`, T16 and T30 `undecidable` | Does the line cost less, and does it leave fewer serious defects? The confirmatory experiment that follows from E16 and E17. Proposed by the assistant on 2026-12-22 |
 | [E19](E19-who-writes-the-gauge/README.md) | Running since 2026-12-23 | T31 | `designed` | None: exploratory | Can the agent write the gauge from the brief, and does it do it better when it writes only the rules? Proposed by the assistant on 2026-12-23 |
 | [E20](E20-building-with-its-own-gauge/README.md) | 2026-12-23 | T32 | `reported` (pilot) | None: exploratory | One Haiku writes the rules, a program makes the gauge, another Haiku builds with it: 7 of 12 services correct, against 0 of 33 from scratch and 30 of 33 with a gauge made by hand. The gauge had passed the 5 wrong ones. Proposed by the assistant on 2026-12-23 |
+| [E21](E21-building-an-unseen-business/README.md) | Not run | T32 | `designed` | None: exploratory | The same as E20 on four businesses that the kit was not tuned on, with three authors of the rules, against building from scratch. Proposed by the assistant on 2026-12-23 |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 
