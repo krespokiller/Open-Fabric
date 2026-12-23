@@ -147,6 +147,45 @@ Everything above was tuned with set A in view. Two new exams measure it: [`stock
 
 This is still exploratory: 6 authors per arm give no verdict.
 
+### The held-out exam, first score (2026-12-23)
+
+Frozen kit (`fb0deb6`), 18 gauges, 1.04 dollars in authors. "Wrong" are the checks that fail the reference. Sound counts the reference and 18 variants.
+
+| Brief | Arm | Wrong checks (author 1, 2, 3) | Sound passed, of 19 | Defects caught |
+| --- | --- | --- | --- | --- |
+| stock | `free` | 1, 1, 1 of 42 to 47 | 0, 0, 0 | 61, 65, 63 of 80 |
+| stock | `contract` | 148, 139, 119 of 146 to 165 | 0, 0, 0 | 5, 28, 25 of 80 |
+| stock | `panel` | 151, 130, 124 of 150 to 158 | 0, 0, 0 | 5, 30, 29 of 80 |
+| rental | `free` | 1, 0, 1 of 37 to 55 | 0, 17, 0 | 50, 53, 53 of 79 |
+| rental | `contract` | 2, 77, 4 of 102 to 122 | 0, 0, 0 | 61, 26, 63 of 79 |
+| rental | `panel` | 2, 78, 7 of 103 to 121 | 0, 0, 0 | 60, 25, 63 of 79 |
+
+**The idea failed this exam.** No gauge made from a contract passed one sound service, with a panel or without it. In `stock` the gauges written by hand also caught more. Both are things that the plan above counts against the idea. A gauge written by hand is not good enough either: 5 of 6 reject the reference.
+
+### Why it failed, and what came out of it
+
+The causes were found without opening the exams: a contract was served as a service and tested with its own checks, and the contracts of the three authors were compared with each other.
+
+| Cause | Whose | Cases |
+| --- | --- | --- |
+| The kit did not learn the keys of people whom the author registered by hand | Kit | stock 1 |
+| In a list of everybody's data, the kit told old rows from new ones by `id`. The rows of the stock have `product_id` | Kit | stock 1, 2 and 3 |
+| The author decided in silence what the brief does not say: a report whose last day comes before its first one is empty | Author | rental 2 |
+
+**Several authors at once.** The third cause led to a new part of the kit, [`agree.mjs`](../../bench/gauge-lab/kit/agree.mjs). Several contracts of the same brief, written apart, run side by side. Each step is given to all of them, and only what all answer is asked of the service. Where they differ, the case is open and becomes a question for the client. No agent decides who is right, which is what failed with the arm `pair`.
+
+| Three authors together, no panel | Wrong checks | Sound passed | Caught | Best single contract before |
+| --- | --- | --- | --- | --- |
+| booking, set A | 0 | 17/17 | 64/74 | 17/17, 67/74 |
+| giftcards, set A | 0 | 11/11 | 76/80 | 11/11, 77/80 |
+| dispatch, set A | 0 | 17/19 | 75/82 | 17/19, 75/82 |
+| stock, held-out | 1 of 128 | 4/19 | 69/80 | 0/19, 28/80 |
+| rental, held-out | 2 of 116 | 0/19 | 58/79 | 0/19, 63/79 |
+
+In `dispatch`, one of the three contracts holds the mistake that rejected every sound service in try 3. Together they do not. The last two rows are not a clean exam: the kit was corrected after the first score.
+
+**After that score the assistant opened a part of the two exams:** the answers of the reference to its own wrong checks. The defects and their names stay closed. The contracts were right in all three cases. The kit asked for too much: 149,999 units of a tool, a refusal of a call signed a day ago (now it is a note, not a failure), and a receipt of 0 cases that one author had left open. With those corrected, the reference passes the 109 checks of rental and the 131 of stock. `stock` and `rental` no longer count as unseen. Two new exams, `invoices` and `classes`, are being written by agents that do not know the kit.
+
 ### Corrections
 
 - 2026-12-23. The first score of the giftcards gauge written by hand said 10 of 11 sound services. The scorer had a bug: it left out a check that fails the reference while other sound services were still being scored. The right figure is 0 of 11. The bug favoured `free`; no other cell changed.
