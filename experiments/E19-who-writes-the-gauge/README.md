@@ -186,6 +186,20 @@ In `dispatch`, one of the three contracts holds the mistake that rejected every 
 
 **After that score the assistant opened a part of the two exams:** the answers of the reference to its own wrong checks. The defects and their names stay closed. The contracts were right in all three cases. The kit asked for too much: 149,999 units of a tool, a refusal of a call signed a day ago (now it is a note, not a failure), and a receipt of 0 cases that one author had left open. With those corrected, the reference passes the 109 checks of rental and the 131 of stock. `stock` and `rental` no longer count as unseen. Two new exams, `invoices` and `classes`, are being written by agents that do not know the kit.
 
+### The second held-out exam, written before it runs
+
+Two new briefs, `invoices` (no payment provider) and `classes` (with one), each by an agent that knows nothing of the kit. The assistant sees counts only, and reads only the brief, after the scores. Proposed by the assistant.
+
+- **Arms.** `free`, three gauges per brief written by hand. `contract`, six contracts per brief, each one alone. `three`, the same six contracts as two groups in the order in which they were made: 1, 2, 3 and 4, 5, 6. The first of each group leads. All the authors are Haiku. No panel: it did not help in the first exam.
+- **Nothing is repaired or left out.** A gauge that does not load counts as 0 and 0. In a group, a contract that does not load is left out by the kit, as it would be for a user, and it is said.
+- **Frozen before the authors start:** the guide, the prompts and the kit, in the commit that this record names below. If the kit is corrected after the first score, the new figures are reported apart.
+- **What is counted:** checks that fail the reference, sound services passed, defects caught, dollars.
+- **It would support the idea** if at least 3 of the 4 groups have no wrong check and pass at least 80% of the sound services, and catch on average at least as many defects as `free`.
+- **It would count against it** if 2 or more groups reject the reference, or if they catch fewer defects than `free`.
+- **The assistant expects** 3 of 4 groups with no wrong check, 65 to 85% of the defects caught, and at least half of the single contracts and of the gauges written by hand rejecting the reference.
+
+Still exploratory: 4 groups give no verdict. A confirmatory stage needs more briefs.
+
 ### Corrections
 
 - 2026-12-23. The first score of the giftcards gauge written by hand said 10 of 11 sound services. The scorer had a bug: it left out a check that fails the reference while other sound services were still being scored. The right figure is 0 of 11. The bug favoured `free`; no other cell changed.
