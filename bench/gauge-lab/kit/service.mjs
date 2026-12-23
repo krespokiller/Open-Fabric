@@ -16,8 +16,8 @@ function today(k, what) {
   if (!k.planned || k.now - k.planned < 1000) return same;
   const want = plot(k, what, k.planned);
   if (plot(k, same, k.now) === want) return same;
-  const moved = anew(k, what, true);
-  return plot(k, moved, k.now) === want ? moved : same;
+  for (const grid of [1, 5, 15, 30, 60, 1440]) { const moved = anew(k, what, grid); if (plot(k, moved, k.now) === want) return moved; }
+  return same;
 }
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -417,6 +417,7 @@ async function raceOnce(k, link, plan, seed, alone = false) {
     t.alone = t.names.alone = alone;
     const now = t.now;
     const start = play(k, rc.prefix, now).at(-1).state;
+    if (k.planned && plot(k, rc, now) !== plot(k, plan, k.planned)) throw SKIP; // it is too late for this one, and no other time does
     if (rc.batch.some((step) => exec(k, start, step, now).kind === 'unsure' || !steady(k, start, step, now))) throw SKIP; // the clock moved into a case that the brief does not say
     // Any order of the calls ends in a state; the reads that show the difference are asked before too.
     const ends = orders(k, start, rc.batch.map((step) => ({ step })), now).filter((e) => !e.open);

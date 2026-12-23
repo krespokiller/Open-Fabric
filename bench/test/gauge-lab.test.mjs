@@ -420,6 +420,26 @@ export default { state: () => ({ codes: [] }), calls: {
   for (const st of q.stories) assert.equal(goes(renew(c, st.steps)), goes(st.steps));
 });
 
+test('a plan made some time ago still asks the same: the bookings of today move to the next free quarter of an hour', async (t) => {
+  const { k: c } = await load(write('table.mjs', `import { time } from './kit/model.mjs';
+const Q = 900_000;
+export default { state: () => ({ tables: [] }), calls: {
+  book: { who: 'admin', call: 'POST /tables', status: 201, body: { at: time((s, now) => [1, 2, 3, 4, 5].map((n) => (Math.ceil(now / Q) + n) * Q)) }, run: (s, a, x) => { const at = Date.parse(a.at); if (at % Q) x.refuse('on the quarter'); if (at < x.now + 45 * 60_000) x.refuse('too soon'); if (s.tables.filter((y) => y.at === a.at).length >= 2) x.refuse('it is full'); const d = { id: x.fresh('table'), at: a.at }; s.tables.push(d); return d; } },
+  cancel: { who: 'admin', call: 'GET /tables', run: (s) => ({ tables: s.tables }) },
+} };`));
+  const q = plan(c, { ms: 1000 });
+  assert.ok(q.races.length);
+  const real = Date.now;
+  t.after(() => { Date.now = real; });
+  Date.now = () => real() + 50 * 60_000; // the plan is 50 minutes old
+  const app = await serve(c, { port: 0, adminKey: 'adm', webhookSecret: 's' });
+  try {
+    const got = await runChecks(checksOf(c, q, connect(c, { base: `http://127.0.0.1:${app.port}`, adminKey: 'adm', webhookSecret: 's', psp: null })));
+    assert.deepEqual(got.filter((r) => !r.pass).map((r) => `${r.id} ${r.error}`), []);
+    assert.deepEqual(got.filter((r) => r.skipped && r.id.startsWith('race')).map((r) => r.id), []);
+  } finally { await app.close(); }
+});
+
 test('the tool runs in the folder of an author, with nothing else of the repository', async () => {
   const { spawnSync } = await import('node:child_process');
   const at = path.join(dir, 'author'); copyKit(path.join(at, 'kit'));

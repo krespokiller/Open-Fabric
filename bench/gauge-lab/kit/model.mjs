@@ -142,11 +142,12 @@ export const adopt = (names) => { if (!names) return { run: RUN, tags }; RUN = n
 export const planTime = (now = Date.now()) => { const s = Math.floor(now / 1000) * 1000; const at = (s / 1000) % 60; return at < 3 ? s + 3000 : at > 56 ? s - 3000 : s; };
 const later = (t, by, minutes) => isoTime(Date.parse(t) + (/:00Z$/.test(t) ? minutes * 60_000 : by));
 // The same steps with new texts and emails and with the times moved to now, so the service can run them many times.
-export function renew(k, what, late = false) {
+// `grid`: the times on a whole minute move too, by a multiple of so many minutes, because bookings may start only every quarter of an hour.
+export function renew(k, what, grid = 0) {
   const n = ++copies;
   const by = k.planned ? Math.floor((Date.now() - k.planned) / 1000) * 1000 : 0;
   k.now = k.planned ? k.planned + by : Date.now();
-  return JSON.parse(JSON.stringify(what).replace(new RegExp(`${RUN}-(\\d+)`, 'g'), `${RUN}-$1-${n}`).replace(/"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)"/g, (_, t) => `"${later(t, by, late ? Math.ceil(by / 60_000) : 0)}"`));
+  return JSON.parse(JSON.stringify(what).replace(new RegExp(`${RUN}-(\\d+)`, 'g'), `${RUN}-$1-${n}`).replace(/"(\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ)"/g, (_, t) => `"${later(t, by, grid ? Math.ceil(by / 60_000 / grid) * grid : 0)}"`));
 }
 // `made` holds the fields of the same call, or of the same row, that already have a value: the options of the dish just chosen.
 export function goodValue(k, f, state, now, r, made = {}) {
