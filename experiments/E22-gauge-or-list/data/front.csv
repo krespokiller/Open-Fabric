@@ -1,0 +1,25 @@
+brief,arm,run,front,passed,total,failed ids
+timesheets,workshop-list,1,pass,26,27,when
+timesheets,workshop-list,1,ended,27,27,
+timesheets,workshop-list,2,pass,25,27,when repeat
+timesheets,workshop-list,2,ended,26,27,repeat
+timesheets,workshop-list,3,pass,26,27,when
+timesheets,workshop-list,3,ended,27,27,
+timesheets,workshop-list,4,pass,26,27,when
+timesheets,workshop-list,4,ended,27,27,
+timesheets,workshop-mixed,1,pass,26,27,when
+timesheets,workshop-mixed,1,ended,27,27,
+timesheets,workshop-mixed,2,pass,26,27,when
+timesheets,workshop-mixed,2,ended,27,27,
+timesheets,workshop-mixed,3,pass,26,27,when
+timesheets,workshop-mixed,3,ended,27,27,
+timesheets,workshop-mixed,4,pass,26,27,when
+timesheets,workshop-mixed,4,ended,27,27,
+timesheets,workshop,1,pass,26,27,when
+timesheets,workshop,1,ended,27,27,
+timesheets,workshop,2,pass,26,27,when
+timesheets,workshop,2,ended,27,27,
+timesheets,workshop,3,pass,26,27,when
+timesheets,workshop,3,ended,27,27,
+timesheets,workshop,4,pass,26,27,when
+timesheets,workshop,4,ended,27,27,

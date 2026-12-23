@@ -1,0 +1,13 @@
+stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total,slot,gauge_pass,correct,first_correct,first_correct_attempt,judge_agrees,solver,task,cost_usd,turns,hidden3_passed,hidden3_total
+nextjs,workshop-list,1,1,1681010,92531,1773541,false,41,44,visible_checks_pass,true,501564,395841,13272,,,,1,0,0,,1,claude-code,takeaway,0.15797205,24,,
+nextjs,workshop-list,2,1,2914535,114391,3028926,false,44,44,visible_checks_pass,true,593960,511364,15024,,,,1,1,1,1,1,claude-code,takeaway,0.28236064000000005,57,,
+nextjs,workshop-list,3,1,4133115,123298,4256413,false,43,44,visible_checks_pass,true,619401,578813,14409,,,,1,0,0,,1,claude-code,takeaway,0.3309132,43,,
+nextjs,workshop-list,4,1,2184785,102034,2286819,false,43,44,visible_checks_pass,true,497825,455106,13323,,,,1,0,0,,1,claude-code,takeaway,0.19368829,30,,
+nextjs,workshop-mixed,1,1,2122922,91459,2214381,false,44,44,visible_checks_pass,true,1601340,1552839,12814,,,,1,1,1,1,1,claude-code,takeaway,0.17366362000000002,38,,
+nextjs,workshop-mixed,2,1,3033216,82934,3116150,false,44,44,visible_checks_pass,true,1653911,1610937,13097,,,,1,1,1,1,1,claude-code,takeaway,0.14282786999999997,38,,
+nextjs,workshop-mixed,3,1,1836849,74183,1911032,false,44,44,visible_checks_pass,true,1301321,1256812,13797,,,,1,1,1,1,1,claude-code,takeaway,0.07220403,30,,
+nextjs,workshop-mixed,4,1,2464104,71918,2536022,false,44,44,visible_checks_pass,true,2014373,1926537,14074,,,,1,1,1,1,1,claude-code,takeaway,0.07643088,34,,
+nextjs,workshop,1,1,1277730,80939,1358669,false,44,44,visible_checks_pass,true,413324,358865,14931,,,,1,1,1,1,1,claude-code,takeaway,0.07069241999999999,35,,
+nextjs,workshop,2,1,2325334,82849,2408183,false,44,44,visible_checks_pass,true,430912,386704,13951,,,,1,1,1,1,1,claude-code,takeaway,0.12368602,30,,
+nextjs,workshop,3,1,3650976,115427,3766403,false,43,44,visible_checks_pass,true,556815,512923,13680,,,,1,0,0,,1,claude-code,takeaway,0.29402169,41,,
+nextjs,workshop,4,1,2942549,110325,3052874,false,44,44,visible_checks_pass,true,550328,506723,13633,,,,1,1,1,1,1,claude-code,takeaway,0.25020182,33,,

@@ -91,13 +91,16 @@ Nothing yet. What each verdict would justify is in [`docs/decisions.md`](../../d
 
 ### What was seen, and what it does not prove
 
-In [E22](../E22-gauge-or-list/README.md), still running, the first six services of `timesheets` fail the same test of their exam. A separate reader, who was not told this idea, found the test a fair reading of the brief, with about 75% confidence, and the fault the same in the six.
+In [E22](../E22-gauge-or-list/README.md), the 12 services of `timesheets` fail the same test of their exam. A separate reader, who was not told this idea, found the test a fair reading of the brief, with about 75% confidence, and the fault the same in the first six.
 
 - The brief says that people type in a shift after it has ended. It does not say what happens with one that has not ended.
 - **The six contracts, written one by one, all mark that case as not said.** The kit then leaves it out of the checks, in silence.
-- A search of the code of the six services found no rule that looks at the clock.
+- A search of the code of the first six services found no rule that looks at the clock.
+- A front that refuses a shift that has not ended repairs that test in the 12 services, and a front that lets everything through does not.
 
-This was seen after the results. That the failed test is this case is a guess of the assistant, who does not read the exam. When E22 ends, a front that refuses such a shift will tell, as the one of [E21](../E21-building-an-unseen-business/README.md) did. **One case in one brief supports no claim: it is the reason for this experiment.**
+This was seen after the results. **One case in one brief supports no claim: it is the reason for this experiment.**
+
+**The kit did not ask it either.** The command that lists the questions of a contract only gave the doubts that it met while trying calls, and this one was in neither of the two lists of `timesheets`. It now reads them from the text of the contracts too, and puts first the ones that more authors share. That was corrected knowing the question that was missing, so `timesheets` proves nothing about it.
 
 ### The question
 

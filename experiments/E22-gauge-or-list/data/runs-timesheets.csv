@@ -1,0 +1,13 @@
+stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total,slot,gauge_pass,correct,first_correct,first_correct_attempt,judge_agrees,solver,task,cost_usd,turns,hidden3_passed,hidden3_total
+nextjs,workshop-list,1,1,1802523,96411,1898934,false,26,27,visible_checks_pass,true,444226,416562,12807,,,,1,0,0,,1,claude-code,timesheets,0.16595472,26,,
+nextjs,workshop-list,2,1,1813836,122081,1935917,false,25,27,visible_checks_pass,true,617548,588199,14611,,,,1,0,0,,1,claude-code,timesheets,0.23450094,36,,
+nextjs,workshop-list,3,1,1204755,115793,1320548,false,26,27,visible_checks_pass,true,522518,492976,14032,,,,1,0,0,,1,claude-code,timesheets,0.16027549000000002,14,,
+nextjs,workshop-list,4,1,3814687,136460,3951147,false,26,27,visible_checks_pass,true,599596,571820,12990,,,,1,0,0,,1,claude-code,timesheets,0.31675772999999996,38,,
+nextjs,workshop-mixed,1,1,1940869,81109,2021978,false,26,27,visible_checks_pass,true,1916251,1888757,13240,,,,1,0,0,,1,claude-code,timesheets,0.11464611000000001,39,,
+nextjs,workshop-mixed,2,1,0,0,0,true,26,27,visible_checks_pass,true,2727194,2700021,13059,,,,1,0,0,,1,claude-code,timesheets,,0,,
+nextjs,workshop-mixed,3,1,2421010,86754,2507764,false,26,27,visible_checks_pass,true,1748289,1715052,17454,,,,1,0,0,,1,claude-code,timesheets,0.18580555999999998,49,,
+nextjs,workshop-mixed,4,1,2114706,80364,2195070,false,26,27,visible_checks_pass,true,871765,844951,12692,,,,1,0,0,,1,claude-code,timesheets,0.09076989,1,,
+nextjs,workshop,1,1,2025690,100948,2126638,false,26,27,visible_checks_pass,true,435943,407671,12879,,,,1,0,0,,1,claude-code,timesheets,0.16072580000000003,35,,
+nextjs,workshop,2,1,2926443,120770,3047213,false,26,27,visible_checks_pass,true,549220,519695,14312,,,,1,0,0,,1,claude-code,timesheets,0.31657695999999996,31,,
+nextjs,workshop,3,1,2030372,99362,2129734,false,26,27,visible_checks_pass,true,467210,432938,16436,,,,1,0,0,,1,claude-code,timesheets,0.18114740999999998,38,,
+nextjs,workshop,4,1,1765994,102065,1868059,false,26,27,visible_checks_pass,true,469297,441529,13258,,,,1,0,0,,1,claude-code,timesheets,0.16881714,38,,
