@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r21",
+    "text": "The cost of a repair inside a flat becomes one more fee of that flat, for the month in which we mark it `done` and after the monthly one, while a `shared` repair charges nobody.",
+    "question": "Who pays the cost of a repair when it is done?",
+    "answer": "For a repair inside a flat, the cost becomes one more fee of that flat, for the month in which we mark it as done and after the monthly fee. A `shared` repair charges nothing to anybody."
+  },
+  {
+    "id": "r01",
+    "text": "The shares of the flats of a building add up to exactly 1000.",
+    "question": "What must the shares of the flats of a building add up to, and what happens if they do not?",
+    "answer": "Exactly 1000. A building whose flats add up to more or less is refused."
+  },
+  {
+    "id": "r12",
+    "text": "The payments of a flat always cover its oldest fees first.",
+    "question": "When a flat owes several fees, which ones does a payment cover first?",
+    "answer": "The oldest ones first. A fee can be covered in part."
+  },
+  {
+    "id": "r05",
+    "text": "When a tenant leaves a flat, the repairs they asked for there that are still `asked` become `cancelled`.",
+    "question": "What happens to the repairs a tenant asked for when they leave the flat?",
+    "answer": "Those of that flat that are still `asked` become `cancelled` by themselves. The others stay as they are."
+  },
+  {
+    "id": "r18",
+    "text": "Cancelling a payment that is already `cancelled` changes nothing and returns it as it is.",
+    "question": "What happens if we cancel a payment that is already cancelled?",
+    "answer": "Nothing changes, and the call works and returns the payment as it is."
+  },
+  {
+    "id": "r02",
+    "text": "Nobody is the tenant of two flats at the same time.",
+    "question": "Can the same person be the tenant of more than one flat at the same time?",
+    "answer": "No. A tenant is in one flat at a time, and putting them in a second one is refused."
+  },
+  {
+    "id": "r11",
+    "text": "Those `fees` go from the oldest month to the newest.",
+    "question": "In what order are the fees of an account listed?",
+    "answer": "From the oldest month to the newest."
+  },
+  {
+    "id": "r24",
+    "text": "A flat with three or more due fees not fully paid cannot ask for repairs inside it.",
+    "question": "Can a flat with unpaid fees ask for repairs?",
+    "answer": "With three or more due fees not fully paid, repairs inside that flat are refused. `shared` repairs are still accepted."
+  },
+  {
+    "id": "r30",
+    "text": "An owner can vote again while the vote is `open`, and the new choice replaces the old one.",
+    "question": "Can an owner change their choice after voting?",
+    "answer": "Yes, while the vote is `open`. The new choice replaces the old one, so only the last one counts."
+  },
+  {
+    "id": "r29",
+    "text": "The ballot of an owner weighs the sum of the `share` of all their flats in the building.",
+    "question": "How much does the ballot of each owner count?",
+    "answer": "It weighs the sum of the `share` of all the flats they own in the building, so `yes` and `no` are sums of shares."
+  },
+  {
+    "id": "r15",
+    "text": "Our bank program sends each payment with an `Idempotency-Key` header, sometimes twice: a repeated key records nothing and gets the first answer again, or is refused if the data is different.",
+    "question": "Can the same payment be sent twice, and how do we avoid recording it twice?",
+    "answer": "Yes, our bank program sometimes repeats one. It sends an `Idempotency-Key` header with each payment: a repeated key records nothing and gets the first answer again, or is refused if the data is different."
+  },
+  {
+    "id": "r34",
+    "text": "The result is also `failed` when fewer than half of the people who own a flat in the building have voted.",
+    "question": "Does a vote need a minimum number of owners taking part to be valid?",
+    "answer": "Yes. If fewer than half of the people who own a flat in the building have voted, the result is `failed`. Each person counts once, and exactly half is enough."
+  }
+]

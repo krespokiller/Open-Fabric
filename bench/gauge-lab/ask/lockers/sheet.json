@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r13",
+    "text": "From the tenth parcel a courier announces in a calendar month on, cancelled ones included, each costs 15% less.",
+    "question": "Is there a discount for couriers who send many parcels?",
+    "answer": "Yes: the tenth parcel a courier announces in a calendar month, by its `at`, and all the later ones of that month cost 15% less. Cancelled parcels count too to get to ten."
+  },
+  {
+    "id": "r22",
+    "text": "`free_until` is 72 hours after the parcel was left.",
+    "question": "How long is storage free?",
+    "answer": "72 hours from the moment the parcel was left, so `free_until` is `left_at` plus 72 hours."
+  },
+  {
+    "id": "r29",
+    "text": "While a parcel is `waiting`, its `late_fee_minor` is 0, however late it already is.",
+    "question": "What does `late_fee_minor` show for a parcel that is late but still in the locker?",
+    "answer": "It shows 0 while the parcel is `waiting`, however late it is. We charge the fee, and take it from the balance, at the moment of the pickup."
+  },
+  {
+    "id": "r03",
+    "text": "A new courier starts with 500 cents of welcome credit, and a new neighbour with nothing.",
+    "question": "What balance does a new person start with?",
+    "answer": "A new courier starts with 500 cents of welcome credit. A new neighbour starts at 0."
+  },
+  {
+    "id": "r33",
+    "text": "The courier gets no money back for a returned parcel.",
+    "question": "Does the courier get the price back when a parcel is returned to them?",
+    "answer": "No, they get nothing back. The parcel used the door, so we keep the whole price."
+  },
+  {
+    "id": "r05",
+    "text": "A payment sent twice with the same `Idempotency-Key` header counts once.",
+    "question": "What happens if the back office sends the same payment twice?",
+    "answer": "The office sends an `Idempotency-Key` header with the payment. The same key again is the same payment, so it counts only once."
+  },
+  {
+    "id": "r28",
+    "text": "The late fee of a parcel never goes over 500 cents.",
+    "question": "Is there a maximum late fee?",
+    "answer": "Yes, 500 cents for each parcel, however late it is."
+  },
+  {
+    "id": "r15",
+    "text": "The courier has 24 hours from `announced_at` to leave the parcel, and after that can only cancel it.",
+    "question": "How long does an announced parcel keep its door if the courier does not come?",
+    "answer": "The courier has 24 hours from `announced_at` to leave it, 24 hours exactly included. After that leaving it is refused and they can only cancel it; the door stays taken until they do."
+  },
+  {
+    "id": "r36",
+    "text": "A neighbour does not see a parcel until it has been left, neither in the list nor by its id.",
+    "question": "Can a neighbour see a parcel that has been announced but is not in the locker yet?",
+    "answer": "No. Until the parcel has been left, the neighbour does not get it in the list, and asking for it by its id is answered as if it did not exist. A parcel cancelled before it was left is never shown to them."
+  },
+  {
+    "id": "r37",
+    "text": "A parcel counts in the month of its `announced_at`, also when it is picked up in another one.",
+    "question": "In which month of the report does a parcel count when it is announced in one month and picked up in the next?",
+    "answer": "In the month of its `announced_at`, for all the fields of the report, the late fee included."
+  },
+  {
+    "id": "r01",
+    "text": "A step with an `at` earlier than the previous step of that parcel is refused.",
+    "question": "What happens when a step arrives with an `at` earlier than the previous step of the same parcel?",
+    "answer": "We refuse it. The steps of one parcel always go forward in time; the same `at` as the previous step is fine."
+  },
+  {
+    "id": "r12",
+    "text": "With a bad signal our app repeats an announcement with the same `Idempotency-Key` header, and that returns the first parcel and charges nothing more.",
+    "question": "What happens if the app of a courier sends the same announcement twice?",
+    "answer": "The app sends an `Idempotency-Key` header with the announcement. The same key again from the same courier returns the first parcel, takes no other door and charges nothing."
+  }
+]

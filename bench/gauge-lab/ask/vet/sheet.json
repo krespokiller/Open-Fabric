@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r21",
+    "text": "A `done`, `missed` or `cancelled` appointment can be neither finished nor cancelled.",
+    "question": "Can an appointment that is already done, missed or cancelled be finished or cancelled again?",
+    "answer": "No, those three states are final. The call is refused and nothing changes."
+  },
+  {
+    "id": "r04",
+    "text": "The `note` is for the clinic, so an owner always gets `null` there.",
+    "question": "Can the owner read the note the vet writes about the visit?",
+    "answer": "No, the note is only for the clinic. An owner always gets `null` in `note`."
+  },
+  {
+    "id": "r24",
+    "text": "A `done` visit has a fee of 0 when it starts at most 10 days after the start of another `done` visit of the same pet, with any vet, that did have a fee.",
+    "question": "Is a second visit soon after the first charged like any other?",
+    "answer": "No. If it starts at most 10 days after the start of another `done` visit of the same pet, with any vet, its fee is 0, unless that earlier visit had no fee itself. Medicines are charged as usual."
+  },
+  {
+    "id": "r20",
+    "text": "No appointment is finished before its `start`.",
+    "question": "Can a vet finish an appointment before its time?",
+    "answer": "No, only from its `start` on, both for `done` and for `missed`."
+  },
+  {
+    "id": "r18",
+    "text": "When there are not enough units for everything in a call, the whole call is refused and nothing changes.",
+    "question": "What happens when there is not enough stock for what is asked?",
+    "answer": "The whole call is refused and nothing changes. We never use part of it and the stock never goes below zero."
+  },
+  {
+    "id": "r26",
+    "text": "Medicines are charged at their price when the appointment is finished, not when it was made, and later prices never change a bill.",
+    "question": "Which price counts if the price of a medicine changes between making the appointment, finishing it and later?",
+    "answer": "The price when the appointment is finished. A bill that already exists never changes."
+  },
+  {
+    "id": "r29",
+    "text": "Appointments go from the earliest `start` to the latest, and those that start together in the order they were made.",
+    "question": "In what order do the appointments of a day come?",
+    "answer": "Earliest `start` first, and those that start together in the order they were made."
+  },
+  {
+    "id": "r15",
+    "text": "An appointment for a vaccine is at most 14 days before the `due_on` of the pet's latest dose of it.",
+    "question": "Can a pet get a vaccine again before it is due?",
+    "answer": "Only a little: the day of the appointment is at most 14 days before the `due_on` of the pet's latest dose of that vaccine. Earlier than that is refused."
+  },
+  {
+    "id": "r06",
+    "text": "An owner's appointment starts on the hour or at half past.",
+    "question": "At which minutes can an owner's appointment start?",
+    "answer": "Only on the hour or at half past. Emergencies written in by a vet can start at any time."
+  },
+  {
+    "id": "r28",
+    "text": "A bill with a total of 0 is `paid` from the start.",
+    "question": "What status has a bill with a total of 0?",
+    "answer": "It is `paid` from the moment it is created."
+  },
+  {
+    "id": "r05",
+    "text": "Every appointment lasts 30 minutes.",
+    "question": "How long does an appointment last?",
+    "answer": "Always 30 minutes, emergencies too, so `end` is `start` plus 30 minutes."
+  },
+  {
+    "id": "r31",
+    "text": "Bills go from the newest to the oldest.",
+    "question": "In what order do the bills come?",
+    "answer": "Newest first."
+  }
+]

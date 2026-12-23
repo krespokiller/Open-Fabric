@@ -1,0 +1,206 @@
+[
+  {
+    "id": "r01",
+    "text": "The shares of the flats of a building add up to exactly 1000.",
+    "question": "What must the shares of the flats of a building add up to, and what happens if they do not?",
+    "answer": "Exactly 1000. A building whose flats add up to more or less is refused."
+  },
+  {
+    "id": "r02",
+    "text": "Nobody is the tenant of two flats at the same time.",
+    "question": "Can the same person be the tenant of more than one flat at the same time?",
+    "answer": "No. A tenant is in one flat at a time, and putting them in a second one is refused."
+  },
+  {
+    "id": "r03",
+    "text": "The owner of a flat cannot change while the flat owes money.",
+    "question": "Can a flat change owner while it owes money?",
+    "answer": "No. The change of owner is refused until the flat owes nothing."
+  },
+  {
+    "id": "r04",
+    "text": "The owner of a flat cannot change while a vote is open in its building.",
+    "question": "Can a flat change owner while a vote is open in its building?",
+    "answer": "No. The change of owner is refused until the vote has closed."
+  },
+  {
+    "id": "r05",
+    "text": "When a tenant leaves a flat, the repairs they asked for there that are still `asked` become `cancelled`.",
+    "question": "What happens to the repairs a tenant asked for when they leave the flat?",
+    "answer": "Those of that flat that are still `asked` become `cancelled` by themselves. The others stay as they are."
+  },
+  {
+    "id": "r06",
+    "text": "The part of a flat for the whole year is rounded to the nearest cent, with half a cent up.",
+    "question": "How do we round the part of the yearly budget that belongs to a flat?",
+    "answer": "The part of the flat for the whole year is rounded to the nearest cent, and half a cent goes up."
+  },
+  {
+    "id": "r07",
+    "text": "The twelve fees of a year are equal, in whole cents, and the cents left over are added to December.",
+    "question": "What happens when the yearly amount of a flat does not divide exactly into twelve monthly fees?",
+    "answer": "The twelve fees are the same number of whole cents, rounded down, and the cents left over are added to the fee of December."
+  },
+  {
+    "id": "r08",
+    "text": "A fee is due from day 1 of its month.",
+    "question": "From what day is a monthly fee due?",
+    "answer": "From day 1 of its month, at 00:00 UTC. Before that day it does not count as owed."
+  },
+  {
+    "id": "r09",
+    "text": "A budget that we enter late still charges its twelve months, also those that have passed.",
+    "question": "If we enter a budget when its year has already started or ended, are the past months charged?",
+    "answer": "Yes. It always charges the twelve months of its year, also those that have already passed."
+  },
+  {
+    "id": "r10",
+    "text": "A second budget for the same building and year is refused.",
+    "question": "Can we enter a second budget for the same building and year, to replace or add to the first?",
+    "answer": "No. There is one budget for each building and year, and a second one is refused."
+  },
+  {
+    "id": "r11",
+    "text": "Those `fees` go from the oldest month to the newest.",
+    "question": "In what order are the fees of an account listed?",
+    "answer": "From the oldest month to the newest."
+  },
+  {
+    "id": "r12",
+    "text": "The payments of a flat always cover its oldest fees first.",
+    "question": "When a flat owes several fees, which ones does a payment cover first?",
+    "answer": "The oldest ones first. A fee can be covered in part."
+  },
+  {
+    "id": "r13",
+    "text": "Money that is left when nothing is owed waits as credit, and covers each later fee by itself as soon as that fee is due.",
+    "question": "What happens with the money when a flat pays more than it owes?",
+    "answer": "It waits as credit in the account, and it covers each later fee by itself as soon as that fee is due."
+  },
+  {
+    "id": "r14",
+    "text": "The `date` of a payment can be in the past, but never in the future.",
+    "question": "Can the date of a payment be in the past or in the future?",
+    "answer": "It can be in the past, because we type payments in later. A date in the future is refused."
+  },
+  {
+    "id": "r15",
+    "text": "Our bank program sends each payment with an `Idempotency-Key` header, sometimes twice: a repeated key records nothing and gets the first answer again, or is refused if the data is different.",
+    "question": "Can the same payment be sent twice, and how do we avoid recording it twice?",
+    "answer": "Yes, our bank program sometimes repeats one. It sends an `Idempotency-Key` header with each payment: a repeated key records nothing and gets the first answer again, or is refused if the data is different."
+  },
+  {
+    "id": "r16",
+    "text": "A payment can be cancelled until 60 days after its `date`, the last day included.",
+    "question": "Until when can a payment be cancelled?",
+    "answer": "Until 60 days after its `date`, with day 60 included. Later than that it is refused."
+  },
+  {
+    "id": "r17",
+    "text": "After a payment is cancelled, the account is as if that money had never arrived.",
+    "question": "What does cancelling a payment do to the account of the flat?",
+    "answer": "The account is as if that money had never arrived: the fees and the credit are worked out again without it."
+  },
+  {
+    "id": "r18",
+    "text": "Cancelling a payment that is already `cancelled` changes nothing and returns it as it is.",
+    "question": "What happens if we cancel a payment that is already cancelled?",
+    "answer": "Nothing changes, and the call works and returns the payment as it is."
+  },
+  {
+    "id": "r19",
+    "text": "A repair can only be cancelled while it is still `asked`.",
+    "question": "Until what moment can a person cancel the repair they asked for?",
+    "answer": "Only while it is still `asked`. After we have accepted or rejected it, or it is done, cancelling is refused."
+  },
+  {
+    "id": "r20",
+    "text": "We never reject a repair without a `note` that says why.",
+    "question": "Do we have to give a reason when we reject a repair?",
+    "answer": "Yes. Rejecting needs a `note` that says why, and without it the change is refused."
+  },
+  {
+    "id": "r21",
+    "text": "The cost of a repair inside a flat becomes one more fee of that flat, for the month in which we mark it `done` and after the monthly one, while a `shared` repair charges nobody.",
+    "question": "Who pays the cost of a repair when it is done?",
+    "answer": "For a repair inside a flat, the cost becomes one more fee of that flat, for the month in which we mark it as done and after the monthly fee. A `shared` repair charges nothing to anybody."
+  },
+  {
+    "id": "r22",
+    "text": "Only owners can ask for a `shared` repair, a tenant cannot.",
+    "question": "Can tenants ask for repairs in the shared parts, or only owners?",
+    "answer": "Only owners. A tenant can only ask for repairs inside their flat."
+  },
+  {
+    "id": "r23",
+    "text": "One person can have at most 3 repairs in `asked`, and the next one is refused.",
+    "question": "Is there a limit to how many repairs one person can have waiting for an answer?",
+    "answer": "Yes, at most 3 in `asked` for each person, in all their flats together. The next one is refused."
+  },
+  {
+    "id": "r24",
+    "text": "A flat with three or more due fees not fully paid cannot ask for repairs inside it.",
+    "question": "Can a flat with unpaid fees ask for repairs?",
+    "answer": "With three or more due fees not fully paid, repairs inside that flat are refused. `shared` repairs are still accepted."
+  },
+  {
+    "id": "r25",
+    "text": "A `shared` repair is also seen by every owner and tenant of its building.",
+    "question": "Who can see the repairs of the shared parts?",
+    "answer": "Every owner and every tenant of that building, besides the office."
+  },
+  {
+    "id": "r26",
+    "text": "The current owner of a flat also sees the repairs inside it that other people asked for.",
+    "question": "Does the owner of a flat see the repairs inside it that somebody else asked for, such as the tenant?",
+    "answer": "Yes. The current owner sees all the repairs inside their flat, whoever asked for them."
+  },
+  {
+    "id": "r27",
+    "text": "The list starts with the newest request.",
+    "question": "In what order are the repairs listed?",
+    "answer": "The newest request first."
+  },
+  {
+    "id": "r28",
+    "text": "A vote lasts at most 30 days, that limit included.",
+    "question": "Is there a limit to how long a vote can stay open?",
+    "answer": "Yes. `closes_at` is at most 30 days after the moment we open the vote. Exactly 30 days is fine, more is refused."
+  },
+  {
+    "id": "r29",
+    "text": "The ballot of an owner weighs the sum of the `share` of all their flats in the building.",
+    "question": "How much does the ballot of each owner count?",
+    "answer": "It weighs the sum of the `share` of all the flats they own in the building, so `yes` and `no` are sums of shares."
+  },
+  {
+    "id": "r30",
+    "text": "An owner can vote again while the vote is `open`, and the new choice replaces the old one.",
+    "question": "Can an owner change their choice after voting?",
+    "answer": "Yes, while the vote is `open`. The new choice replaces the old one, so only the last one counts."
+  },
+  {
+    "id": "r31",
+    "text": "An owner with any flat in the building that owes money at that moment cannot vote.",
+    "question": "Can an owner who owes money vote?",
+    "answer": "No. If any of their flats in the building owes money when they send the ballot, it is refused."
+  },
+  {
+    "id": "r32",
+    "text": "While the vote is `open`, only the office sees `yes` and `no`, and owners get `null` in both.",
+    "question": "Can the owners see how a vote is going before it closes?",
+    "answer": "No. While it is `open` only the office sees `yes` and `no`, and owners get `null` in both. After it closes they see them."
+  },
+  {
+    "id": "r33",
+    "text": "A tie is `failed`.",
+    "question": "What is the result when both sides have the same total?",
+    "answer": "A tie is `failed`."
+  },
+  {
+    "id": "r34",
+    "text": "The result is also `failed` when fewer than half of the people who own a flat in the building have voted.",
+    "question": "Does a vote need a minimum number of owners taking part to be valid?",
+    "answer": "Yes. If fewer than half of the people who own a flat in the building have voted, the result is `failed`. Each person counts once, and exactly half is enough."
+  }
+]
