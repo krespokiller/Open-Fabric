@@ -1,10 +1,10 @@
 # E21: Building a business that nobody tuned for
 
-[E20](../E20-building-with-its-own-gauge/README.md) joined the author of the rules and the builder on three briefs that the kit was tuned on: 7 of 12 correct. This experiment does it on four businesses whose exams nobody who works on the kit has opened, and with three authors of the rules in place of one. **It has not run yet.**
+[E20](../E20-building-with-its-own-gauge/README.md) joined the author of the rules and the builder on three briefs that the kit was tuned on: 7 of 12 correct. This experiment does it on four businesses whose exams nobody who works on the kit has opened, and with three authors of the rules in place of one. **Two of the four businesses have run.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed` |
+| Status | `running`: `invoices` and `classes` ended on 2026-12-23, `stock` and `rental` are being built |
 | Kind | exploratory. A confirmatory stage needs more businesses |
 | Dates | Designed 2026-12-23, before any gauge for `invoices` or `classes` was scored |
 | Theses | T32 (proposed), defined in [`docs/theses.md`](../../docs/theses.md) |
@@ -44,7 +44,19 @@ None. The stage is exploratory.
 
 ## 4. Results
 
-Not run yet.
+**Partial, 2026-12-23: 16 of the 32 runs.** The criteria of section 2 are for the four businesses together, so there is no reading of them yet.
+
+| Business | Arm | Tests passed, run by run | Correct | Dollars per build | Minutes per build |
+| --- | --- | --- | --- | --- | --- |
+| `invoices` (25 tests) | `workshop` | 24, 24, 24, 22 | 0 of 4 | 0.083 | 6 |
+| `invoices` | `workshop-contract` | 25, 25, 25, 23 | 3 of 4 | 0.089 | 9 |
+| `classes` (30 tests) | `workshop` | 28, 28, 28, 28 | 0 of 4 | 0.138 | 7 |
+| `classes` | `workshop-contract` | 30, 30, 30, 30 | 4 of 4 | 0.333, without run 4 | 35 |
+
+- **7 of 8 correct with the gauge, 0 of 8 without it.** The assistant expected 5 to 9 of 16.
+- **The contracts are apart.** Three contracts cost US$0.17 for `invoices` and US$0.25 for `classes`, and two builds share them here.
+- **The gauge of `classes` is a bad one.** On the reference, 28 and 37 of its checks were wrong ([E19](../E19-who-writes-the-gauge/README.md)), and still its four builds passed the exam. The command tells the agent to go to the brief when a check fails, and to correct whichever of the two is wrong. It cost time: 21, 34, 42 and 45 minutes, against 6 to 8 without the gauge.
+- **Run 4 of `classes` with the gauge was stopped by the limit of 45 minutes.** Its service passed the exam as it was. The harness kept no cost for it, so the average leaves it out. By the number of its messages it is between runs 1 and 2, which cost US$0.20 and US$0.34.
 
 ## 5. Deviations
 
