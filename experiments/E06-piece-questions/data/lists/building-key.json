@@ -1,0 +1,24 @@
+{
+ "A": {
+  "arm": "ask",
+  "group": "123",
+  "asked": 20
+ },
+ "B": {
+  "arm": "ask",
+  "group": "456",
+  "asked": 20
+ },
+ "C": {
+  "arm": "doubts",
+  "group": "456",
+  "asked": 20,
+  "all": 28
+ },
+ "D": {
+  "arm": "doubts",
+  "group": "123",
+  "asked": 19,
+  "all": 19
+ }
+}

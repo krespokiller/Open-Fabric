@@ -1,17 +1,19 @@
 # E06: Piece questions
 
-**Proposed, not designed.** It tests the second promise, vague prompts that still work: do the business questions a piece carries recover the rules a client did not state? Nothing is fixed, and the harness cannot run it yet, because the model has no way to ask a question.
+**Asking wins. Three Haiku that are simply asked for questions recover 29 of 72 omitted rules, 40%; three that write the rules as a contract recover 19 or 20 of 72, 26 to 28%, at 12 times the price.** The contracts found no omitted rule that the plain questions missed. By the criterion written before, the idea of using contracts to find what the client left out stops here. This is the first measure only: nothing has been built with the answers yet, so T17 has no verdict.
+
+The record starts with the sketch of 2026-11-16. What ran is under [Redesign of 2026-12-23](#redesign-of-2026-12-23-proposed-by-the-assistant).
 
 | Field | Value |
 | --- | --- |
-| Status | `proposed` |
-| Kind | confirmatory, planned |
-| Dates | Not run |
+| Status | First measure `reported` (exploratory). The builds are not run |
+| Kind | exploratory. The confirmatory experiment of the sketch is not designed |
+| Dates | Lists and count: 2026-12-23 and 24 |
 | Theses | T17, defined in [`docs/theses.md`](../../docs/theses.md). T17 replaces T5 |
 | Research questions | RQ3 Elicitation |
-| Scope | To decide |
+| Scope | Claude Code with Haiku; three briefs with 12 rules taken out of each by lot |
 | Tag and hash | None |
-| Data | None |
+| Data | [`data/`](data/): the 12 mixed lists and their key, the marks of the six clients, the counts, and the cost of each author. The briefs and the sheets are in [`bench/gauge-lab/ask/`](../../bench/gauge-lab/ask/) |
 
 ## 1. Verdict per thesis
 
@@ -147,3 +149,35 @@ Proposed, before any brief exists:
 - The questions of a contract are short phrases, such as "a shift that has not ended", and the ones of `ask` are whole sentences. The client may guess the arm from that.
 - A client that is an agent is more patient and clearer than a person.
 - The kit was corrected with `timesheets` and `takeaway`, so neither can be the test.
+
+### Result of the first measure (2026-12-24)
+
+Rules recovered out of 12, by group of three authors. The two clients agree on 143 of 144 cells; where they differ both numbers are given.
+
+| Brief | `ask` 1 2 3 | `ask` 4 5 6 | `contract` 1 2 3 | `contract` 4 5 6 |
+| --- | --- | --- | --- | --- |
+| Veterinary clinic | 3 | 5 | 3 or 4 | 2 |
+| Parcel lockers | 5 | 6 | 3 | 3 |
+| Building | 5 | 5 | 4 | 4 |
+| **All** | **29 of 72** | | **19 or 20 of 72** | |
+
+| | `ask` | `contract` |
+| --- | --- | --- |
+| Dollars, 18 authors | 0.17 | 1.99 |
+| About a minute, or several | 1 minute per author | 4 to 10 minutes per author |
+
+- **The contracts add nothing here.** With both groups together, `ask` recovers 5, 6 and 7 rules in the three briefs, and `contract` 3, 3 and 4 of the same ones.
+- **The assistant expected a tie, or an advantage of the contracts in rules that need two calls or a moment in time.** Neither happened.
+- **17 of the 36 rules were asked by nobody.** Some of them may be impossible to miss from the rest of the brief. That is the room for improvement of any way of asking.
+- **The case of `timesheets` that started this does not contradict it.** Nobody had tried plain questions there. An interesting coincidence is no evidence that a tool is needed.
+
+**What changed on the way.** The first lists of `contract` were made with a fault of the kit: it did not read the questions that an author keeps in a constant, and one list had 8 questions of 20. It was corrected, and the authors made to take turns, after the assistant had seen that list, and before any list was read against a sheet. The correction could only help `contract`.
+
+**Limits.**
+
+- The two clients of a brief are the same model, so their agreement does not say that both are right.
+- 20 questions was the limit. The contracts had 19 to 47 in all, and what the rest would have recovered was not measured.
+- A question that joins several counts if one part brings out the rule. The clients warned that this may favour long questions.
+- Three businesses, one model, and authors of briefs and clients that are also agents.
+
+**What it changes.** The product that this points to is not a contract. It is a step before building: ask the client 20 questions, which costs less than one cent per author. What is still to be shown is that the answers give more correct services. That is the next stage, with the arms `silent` and `ask`; the arm `contract` is dropped from the builds, which the design had promised, because it recovers less and costs more.

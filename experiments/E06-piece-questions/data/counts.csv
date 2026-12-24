@@ -1,0 +1,25 @@
+brief,arm,group,client,asked,rules,full,near only,questions with a rule
+vet,ask,123,1,20,12,3,0,6
+vet,ask,123,2,20,12,3,0,6
+vet,doubts,123,1,20,12,3,1,4
+vet,doubts,123,2,20,12,4,0,5
+vet,doubts,456,1,20,12,2,2,4
+vet,doubts,456,2,20,12,2,1,4
+vet,ask,456,1,20,12,5,0,7
+vet,ask,456,2,20,12,5,0,7
+lockers,ask,123,1,20,12,5,1,10
+lockers,ask,123,2,20,12,5,1,10
+lockers,doubts,456,1,20,12,3,0,6
+lockers,doubts,456,2,20,12,3,0,6
+lockers,doubts,123,1,20,12,3,0,5
+lockers,doubts,123,2,20,12,3,0,5
+lockers,ask,456,1,20,12,6,0,14
+lockers,ask,456,2,20,12,6,0,14
+building,ask,123,1,20,12,5,1,10
+building,ask,123,2,20,12,5,0,10
+building,ask,456,1,20,12,5,0,13
+building,ask,456,2,20,12,5,0,13
+building,doubts,456,1,20,12,4,0,7
+building,doubts,456,2,20,12,4,0,7
+building,doubts,123,1,19,12,4,0,5
+building,doubts,123,2,19,12,4,0,5
