@@ -31,3 +31,10 @@ test('a rule is met when all the tests that need it alone pass, and is left out 
   const tests = [['t1', 'a'], ['t2', 'a'], ['t3', 'b'], ['t4', 'a', 'b'], ['t5', 'a', 'c'], ['t6']].map(([id, ...rules]) => ({ id, rules }));
   assert.deepEqual(met(tests, new Set(['t2', 't4']), ['a', 'b', 'c']), { yes: 1, of: 2 });
 });
+test('a rule is recovered by a list only within the first questions that count, and only when it is `full`', async () => {
+  const { found } = await import('../gauge-lab/ask/recall.mjs');
+  const marks = { 3: { full: ['a'], near: ['b'] }, 20: { full: ['c'] }, 21: { full: ['d'] } };
+  assert.deepEqual([...found(marks, 20)].sort(), ['a', 'c']);
+  assert.deepEqual([...found(marks, 60)].sort(), ['a', 'c', 'd']);
+  assert.equal(found(undefined, 20).size, 0);
+});
