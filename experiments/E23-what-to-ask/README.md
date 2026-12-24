@@ -146,6 +146,21 @@ The criterion of stage 1 said what to do in this case: study the choice.
 
 **The briefs (2026-12-24, before any list).** 36 or 37 rules that could go in each, 13 endpoints, 1353 to 1445 words, a little longer than those of E06. The author of the library warns that some names of fields hint that a rule exists. That is the same for every arm.
 
+**Controls of the exams, before the builds (2026-12-24).** Made by the assistant with `prove.mjs`, apart from the authors, and counts only. All four references pass their exam, twice on one service and in reverse order.
+
+| Control | Canteen | Library | Car workshop | Campsite |
+| --- | --- | --- | --- | --- |
+| Tests | 57 | 78 | 73 | 58 |
+| Omitted rules with a test of their own | 11 of 12 | 12 of 12 | 12 of 12 | 12 of 12 |
+| Rules that stayed, with a test of their own | 25 of 25 | 25 of 25 | 24 of 24 | 23 of 24 |
+| One rule broken: the exam sees it, and no other test fails | 36 of 37 | 37 of 37 | 36 of 36 | 35 of 36 |
+| The omitted rules broken at once: omitted rules met | 0 | 0 | 0 | 0 |
+| Omitted rules that a developer would meet by habit, says the author of the exam | 3 | 1 | 2 | 2 |
+
+One omitted rule of the canteen cannot be told from outside without moving the clock. It leaves the count, so there are 47 omitted rules and **188 cells per arm, not 192**.
+
+**The lists.** 24 authors, 0.25 dollars, and 8 choices, 0.10. Between 5 and 9 of the 20 chosen questions were also among the first 20. The client of each business wrote down which rule each answer gives. The assistant has not looked at how many each arm got.
+
 ## 5. Deviations
 
 - One author of `code` (lockers, 4) wrote its list inside the folder of the service, and the runner did not find it. The list was taken as it was from the record of its session, before any list was marked.

@@ -23,6 +23,7 @@ for (const b of v.briefs.split(',')) {
   }
   const has = (r, id) => met(tests, r.failed, [id]).yes === 1;
   gone.forEach((id, i) => {
+    if (!met(tests, new Set(), [id]).of) return; // no test of its own: nobody can say if it was met
     const alone = runs.workshop.filter((r) => has(r, id)).length; let any = 0;
     for (const r of runs[v.arm]) {
       const [one, two = one] = asked[r.run <= 2 ? '123' : '456'].map((s) => s.has(id)); const q = one && two ? 'asked' : one || two ? 'clients differ' : 'not asked';

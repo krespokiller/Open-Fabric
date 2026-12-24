@@ -20,6 +20,10 @@ import { tests as takeaway } from '../gauge-lab/heldout/takeaway/judge.mjs';
 import { tests as vet } from '../gauge-lab/ask/vet/judge.mjs';
 import { tests as lockers } from '../gauge-lab/ask/lockers/judge.mjs';
 import { tests as building } from '../gauge-lab/ask/building/judge.mjs';
+import { tests as library } from '../gauge-lab/ask/library/judge.mjs';
+import { tests as garage } from '../gauge-lab/ask/garage/judge.mjs';
+import { tests as canteen } from '../gauge-lab/ask/canteen/judge.mjs';
+import { tests as campsite } from '../gauge-lab/ask/campsite/judge.mjs';
 import { ROOT, sha256File } from './util.mjs';
 import { SECRETS } from './runner.mjs';
 
@@ -36,6 +40,7 @@ export const SUITES = {
   'dispatch-functional': dispatch.functional, 'dispatch-hazards': dispatch.hazards,
   'stock-exam': stock, 'rental-exam': rental, 'invoices-exam': invoices, 'classes-exam': classes, 'timesheets-exam': timesheets, 'takeaway-exam': takeaway,
   'vet-exam': vet, 'lockers-exam': lockers, 'building-exam': building,
+  'library-exam': library, 'garage-exam': garage, 'canteen-exam': canteen, 'campsite-exam': campsite,
 };
 
 export function suiteHashes() {

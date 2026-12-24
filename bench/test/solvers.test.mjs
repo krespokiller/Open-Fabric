@@ -78,7 +78,7 @@ test('the prompts of the arms differ only in one part, and the brief says nothin
 });
 
 test('a held-out exam is one suite: a run is correct when it passes it, and the other briefs still need both', () => {
-  for (const name of ['stock', 'rental', 'invoices', 'classes', 'timesheets', 'takeaway', 'vet', 'lockers', 'building']) assert.ok(SUITES[loadTask(name).suites.hidden].length > 20, name);
+  for (const name of ['stock', 'rental', 'invoices', 'classes', 'timesheets', 'takeaway', 'vet', 'lockers', 'building', 'library', 'garage', 'canteen', 'campsite']) assert.ok(SUITES[loadTask(name).suites.hidden].length > 20, name);
   const run = (task, more) => ({ params: { task }, hiddenPassed: 22, hiddenTotal: 22, ...more });
   assert.equal(bothSuitesPerfect(run('stock')), true);
   assert.equal(bothSuitesPerfect(run('stock', { hiddenPassed: 21 })), false);
