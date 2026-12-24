@@ -1,19 +1,21 @@
 # E23: What to ask
 
-**No way of asking tried so far wins with 20 questions.** Of 46 chances to reach a rule that Haiku never guesses, plain questions reach 12, a table of fixed headings 11, and reading a service already built 16. The criterion asked for 19. But the same three authors do know more: with all their questions, up to 60, they reach 24, 23 and 26. What is lost is lost when the list is cut to 20. The next step is to choose better among them.
+**Haiku writes the good questions, but puts them in the wrong order. A second Haiku that chooses 20 of the 60 almost doubles what they find.** Of 46 chances to reach a rule that the builder never guesses, the first 20 plain questions reach 12, and 20 chosen from the same list reach 21.7, close to the 24 of the whole list. It costs 1.5 cents. The criterion asked for 19. Other ways of writing the questions did not reach it: a table of fixed headings 11, and reading a service already built 16.
+
+**This is development, on three businesses already used: it is no evidence yet.** Stage 2 tries it on four new businesses, with services built from the answers.
 
 This experiment looks for a way of asking the client that finds the rules a builder would not guess. In [E06](../E06-piece-questions/README.md) every rule that was asked got built, 58 of 58, and Haiku's questions reached only 24 of 92 of the ones it never guesses, 26%. The rest were lost, 68 of 68.
 
 | Field | Value |
 | --- | --- |
-| Status | Stage 1 `reported`, stage 1b `designed`. The assistant proposed all of it on 2026-12-24, stage 1 before writing any list and stage 1b before any choice |
+| Status | Stages 1 and 1b `reported` (exploratory), stage 2 `designed`. The assistant proposed all of it on 2026-12-24, each stage before its first run |
 | Kind | exploratory, in two stages: choose a way of asking, then try it on businesses that nobody has used |
-| Dates | Stage 1: 2026-12-24 |
+| Dates | Stages 1 and 1b: 2026-12-24 |
 | Theses | T17, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ3 Elicitation |
 | Scope | Claude Code with Haiku, Next.js |
 | Tag and hash | None |
-| Data | [`data/`](data/): the mixed lists and their key, the marks of the six clients, `recall.csv` and the cost of each author. The lists of `ask` come from E06 |
+| Data | [`data/`](data/): the mixed lists and their key, the marks of the six clients, `recall.csv`, the pools, the 54 choices, `chosen.csv` and the cost of each author. The lists of `ask` come from E06 |
 
 ## 1. Verdict per thesis
 
@@ -43,7 +45,7 @@ The clinic, the lockers and the building have already given their result, so her
 
 ### Stage 2: try it, on new businesses
 
-Not designed in detail. New briefs from authors who know nothing of this, a new draw of 12 rules each, services built with the answers of `ask`, with those of the chosen way and with none, and the criterion written before.
+See [below](#stage-2-four-new-businesses-designed-on-2026-12-24-before-any-brief), after the results that led to it.
 
 ## 3. Controls and the exploratory run
 
@@ -98,6 +100,49 @@ The criterion of stage 1 said what to do in this case: study the choice.
 | What would stop it | No pool above its first 20 by 3 or more: then Haiku does not know which of its questions matter, and the way out is to ask more questions and not to choose |
 
 **The assistant expects** `pick-ask` 17, `pick-code` 20 and `pick-both` 21.
+
+### Result of stage 1b (2026-12-24)
+
+54 choices, all with 20 different numbers, 0.82 dollars. Out of 46, as the mean of three choices per group.
+
+| Pool | First 20 | A blind choice | **Chosen** | The whole pool |
+| --- | --- | --- | --- | --- |
+| `ask`, 53 to 60 questions | 12 | 14.4 | **21.7** | 24 |
+| `code`, 41 to 60 | 16 | 17.2 | **22.3** | 26 |
+| `both`, 97 to 116 | 14 | 15.4 | **21.7** | 31 |
+
+- **The three pass the criterion of 19.** With `ask` it is 5 of 12 in the clinic, 6 of 16 in the lockers and 10.7 of 18 in the building, against 3, 3 and 6 of the first 20.
+- **The order in which the authors put their questions is worse than chance** for the rules that matter: they were told to put the most important first, and those are the ones that a builder already does well.
+- **It is steady.** In the pool `ask`, the three choices of a group differ by one rule at most.
+- **More questions to choose from did not help.** `both` has 7 more rules in the pool, and the chooser finds no more of them.
+- **What this cannot find:** what nobody wrote. In the pool `ask` that is 22 of 46.
+- **The assistant expected** 17, 20 and 21.
+- Checked because the jump is large: no session opened a file outside its own folder.
+
+**Which one goes on.** By the letter of the criterion it is `code`, by 0.7 of a rule. **The assistant proposes `ask`** and says so as a departure: that difference is noise, `code` needs a service built and thrown away, and "is that right?" invites a person to say yes. `both` costs more and gives no more.
+
+### Stage 2: four new businesses (designed on 2026-12-24, before any brief)
+
+| Item | Value |
+| --- | --- |
+| Briefs | A public library, a car workshop, a school canteen and a campsite. Independent authors, with the same assignment as in E06, who are not told how the questions are made. A draw takes out 12 rules of each (`cut.mjs`, seed `E23`) |
+| Arms | `workshop`: the brief alone. `workshop-answers`: with the answers to the first 20 questions of three authors, as in E06. `workshop-chosen`: with the answers to the 20 that another Haiku chooses among all those of the same three authors. `workshop-told`: with the 12 rules, as a control of the exam and of the builder |
+| Runs | 4 per business of the first three arms, two with each group of authors. 1 per business of `workshop-told`. 52 builds, one attempt, Claude Code with Haiku, Next.js |
+| Choice | One per group, the first one that comes out. None is repeated |
+| Client | One agent per business answers the four lists, mixed and without the name of the arm. It gives a rule only when a question asks for it |
+| Exam | One per business, as in E06, by an author who does not know which rules went. Proved with `prove.mjs` before any build |
+| Primary measure | Omitted rules that the service meets, of 192 per arm |
+| Other measures | The rules that stayed, the ordinary use, whole exams, dollars, and `chain.mjs`: guessed, asked, built |
+
+**What would support asking with a choice.** `workshop-chosen` meets at least 20 points more of the omitted rules than `workshop`, more in each of the four businesses, and no fewer of the rules that stayed.
+
+**What would count against it.** Less than 10 points. Between 10 and 20 it is said as it is.
+
+**What would support the choice itself.** `workshop-chosen` meets at least 5 points more than `workshop-answers`, and is not behind in more than one business.
+
+**What the assistant expects.** `workshop` 35%, `workshop-answers` 53%, `workshop-chosen` 63%, `workshop-told` 100%.
+
+**Why few services will pass the whole exam in any arm but the last:** about half of the rules that a builder never guesses were not in the questions of any author of `ask`.
 
 ## 5. Deviations
 
