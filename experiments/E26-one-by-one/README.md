@@ -1,10 +1,14 @@
 # E26: Rules one by one
 
-**Designed, not run.** When the client says everything that is missing in one message, the change is cheap and breaks almost nothing ([E25](../E25-late-rules/README.md)). A real client says it in pieces, on different days, to an agent that no longer remembers the earlier ones. This experiment asks whether the service then loses what it had.
+**Told one by one, to an agent that does not remember, the rules break things in 3 of 8 services.** The criterion said that 3 was enough, so by the rule there is a problem, at its edge: 11 of 529 tests lost, 2.1%, all in three services. What breaks does not come back by itself. Every rule that was in the brief is still met at the end, 194 of 194.
+
+**It costs three times as much** as saying everything in one message: 12 cents per service against 4. The result is similar: 4 whole exams of 8 against 5.
+
+When the client says everything at once the change is cheap and breaks almost nothing ([E25](../E25-late-rules/README.md)). A real client says it in pieces, on different days.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`. Proposed by the assistant on 2026-12-24, before any run |
+| Status | Stage 1 `reported` (2026-12-24). Designed by the assistant and published before any run |
 | Kind | exploratory |
 | Theses | None of the registry. It serves the decision of whether OpenFabric needs a check that stays for each rule already said |
 | Research questions | RQ3 Elicitation |
@@ -54,7 +58,34 @@ None: exploratory.
 
 ## 4. Results
 
-None yet.
+### Stage 1 (2026-12-24)
+
+78 sessions, 0.93 dollars, all ended by themselves.
+
+| Service | Sessions | Tests failing: start, end | Lost at the end, of those that ever passed | Failing in E25, all at once |
+| --- | --- | --- | --- | --- |
+| Canteen 1 | 9 | 9, 0 | 0 of 57 | 0 |
+| Canteen 2 | 8 | 9, 2 | **1 of 56** | 2 |
+| Library 1 | 11 | 20, 0 | 0 of 78 | 0 |
+| Library 2 | 11 | 18, 0 | 0 of 78 | 0 |
+| Car workshop 1 | 10 | 23, 1 | 0 of 72 | 7 |
+| Car workshop 2 | 9 | 20, 7 | **6 of 72** | 1 |
+| Campsite 1 | 10 | 12, 0 | 0 of 58 | 0 |
+| Campsite 2 | 10 | 12, 4 | **4 of 58** | 0 |
+| **All** | **78** | | **11 of 529, 2.1%, in 3 services** | |
+
+| | One by one | All at once (E25) |
+| --- | --- | --- |
+| Omitted rules met | 86 of 94 | 89 of 94 |
+| Rules that were in the brief | 194 of 194 | 191 of 194 |
+| Whole exams | 4 of 8 | 5 of 8 |
+| Dollars of the changes, per service | 0.116 | 0.038 |
+| Minutes of the changes, per service | 13.9 | 3.4 |
+
+- **One by one breaks things:** 3 services, and 3 were needed. The other condition, 3% of the tests, is not met. One service less and it would have been in between.
+- **A test that broke never passed again:** 11 breaks, 11 lost at the end. It is not chance of the exam.
+- **Of the rules that a test can tell, 74 were met right after they were said and 69 at the end.**
+- **The assistant expected** 3 services, 2%, 4 whole exams and 25 cents. It was right except in the dollars, which were half.
 
 ## 5. Deviations
 
@@ -71,4 +102,5 @@ None yet.
 
 ## 7. What changes
 
-Nothing yet.
+- **Stage 2 goes ahead,** as the design said. With 3 of 8 it needs more services than this stage to tell two arms apart.
+- For whoever uses an agent today: saying ten things in one message is cheaper than in ten, and here not worse.
