@@ -63,14 +63,18 @@ export function movable(k, stories, now) {
   const way = k.crowd; const told = new Set(); const out = [];
   const kindsOf = (steps) => play(k, steps, now).map((x) => x.a);
   const bare = (steps) => steps.map((x) => ({ ...x, probes: [] }));
-  for (const s of stories) {
+  // Without those calls another one may show up: the third booking of a table was refused there because it was full, and now it is not.
+  // So what is left of a story is looked at again, until nothing in it hangs from today.
+  const queue = [...stories];
+  while (queue.length) {
+    const s = queue.shift();
     if (!slide(s.steps, { mode: 'week' }, 1, now)) { out.push(s); continue; }
     const seen = kindsOf(bare(s.steps));
-    // For each way to go, the calls that would end differently there.
-    const odd = [1, -1, 2, -2].map((n) => { const there = kindsOf(bare(slide(s.steps, way, n, now))); return seen.flatMap((a, i) => (a.kind === there[i].kind ? [] : [i])); }).sort((a, b) => a.length - b.length)[0];
-    if (!odd.length || odd.some((i) => seen[i].kind !== 'refused')) { out.push(s); continue; }
+    // For each way to go, the calls that would end differently there. Only a refused one can leave the story.
+    const odd = [1, -1, 2, -2].map((n) => { const there = kindsOf(bare(slide(s.steps, way, n, now))); return seen.flatMap((a, i) => (a.kind === there[i].kind ? [] : [i])); }).filter((x) => x.every((i) => seen[i].kind === 'refused')).sort((a, b) => a.length - b.length)[0];
+    if (!odd?.length) { out.push(s); continue; }
     const rest = s.steps.filter((_, i) => !odd.includes(i));
-    if (rest.length) out.push({ ...s, steps: rest });
+    if (rest.length) queue.unshift({ ...s, steps: rest });
     for (const i of odd) {
       const why = `${s.steps[i].step.call} ${seen[i].why}`;
       if (told.has(why)) continue;

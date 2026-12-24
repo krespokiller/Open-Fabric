@@ -9,7 +9,7 @@ import { parseArgs } from 'node:util';
 import { inTurns, lines } from './lists.mjs';
 
 const { values: v } = parseArgs({ options: { from: { type: 'string' }, arms: { type: 'string' }, brief: { type: 'string' }, out: { type: 'string' }, seed: { type: 'string' }, most: { type: 'string', default: '60' } } });
-const file = (arm, n) => v.from.split(',').map((d) => path.resolve(d, `${v.brief}__${arm}__${n}`, 'questions.md')).find((f) => fs.existsSync(f)) ?? (() => { throw new Error(`no ${arm} ${n}`); })();
+const file = (arm, n) => v.from.split(',').map((d) => path.resolve(d, `${v.brief}__${arm}__${n}`, arm === 'silent' ? 'statements.md' : 'questions.md')).find((f) => fs.existsSync(f)) ?? (() => { throw new Error(`no ${arm} ${n}`); })();
 const rank = (x) => createHash('sha256').update(`${v.seed}|${v.brief}|${x.arm}|${x.group}`).digest('hex');
 const got = v.arms.split(',').flatMap((arm) => [['123', [1, 2, 3]], ['456', [4, 5, 6]]].map(([group, trio]) => {
   const each = trio.map((n) => lines(fs.readFileSync(file(arm, n), 'utf8')));

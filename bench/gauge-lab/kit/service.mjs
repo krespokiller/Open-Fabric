@@ -416,7 +416,7 @@ async function raceOnce(k, link, plan, seed, alone = false) {
     const t = new Session(k, link);
     t.alone = t.names.alone = alone;
     const now = t.now;
-    const start = play(k, rc.prefix, now).at(-1).state;
+    const start = play(k, rc.prefix, now).at(-1)?.state || emptyState(k);
     if (k.planned && plot(k, rc, now) !== plot(k, plan, k.planned)) throw SKIP; // it is too late for this one, and no other time does
     if (rc.batch.some((step) => exec(k, start, step, now).kind === 'unsure' || !steady(k, start, step, now))) throw SKIP; // the clock moved into a case that the brief does not say
     // Any order of the calls ends in a state; the reads that show the difference are asked before too.

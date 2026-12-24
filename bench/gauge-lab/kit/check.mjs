@@ -44,6 +44,8 @@ export function plan(k, { now = planTime(), seed = 1, ms = 8000 } = {}) {
   findShared(k, p.stories, now, seed + 7);
   if (k.crowd) p.stories = movable(k, p.stories, now);
   const races = p.stories.length ? planRaces(k, p.stories, { now, seed: seed + 1, ms: ms * 0.6 }) : [];
+  // The same for a race: a call that is refused before it changes nothing, and if the reason is the date of today the race cannot move.
+  if (k.crowd) for (const x of races) { const seen = play(k, x.prefix, now); x.prefix = x.prefix.filter((_, i) => seen[i].a.kind !== 'refused'); }
   // For each call, the shortest story that makes it work: from there the machine tries wrong people and wrong data.
   const ways = new Map();
   const makers = new Map(); // for each role, the shortest story that creates such a person

@@ -420,6 +420,21 @@ export default { state: () => ({ codes: [] }), calls: {
   for (const st of q.stories) assert.equal(goes(renew(c, st.steps)), goes(st.steps));
 });
 
+test('what hangs from today leaves every story, also what only shows up when the rest has left', async () => {
+  const { movable, plot, slide } = await import('../gauge-lab/kit/windows.mjs');
+  const { k: c } = await load(write('seats.mjs', `import { time } from './kit/model.mjs';
+export default { state: () => ({ seats: [] }), calls: {
+  book: { who: 'admin', call: 'POST /seats', status: 201, body: { at: time((s, now) => [now + 3600_000]) }, run: (s, a, x) => { const at = Date.parse(a.at); if (at < x.now + 45 * 60_000) x.refuse('too soon'); if (s.seats.filter((y) => y.at === a.at).length >= 2) x.refuse('it is full'); const d = { id: x.fresh('seat'), at: a.at }; s.seats.push(d); return d; } },
+} };`));
+  const now = Date.parse('2026-03-04T10:00:00Z'); c.crowd = { mode: 'wide', span: 0 };
+  const book = (at) => ({ step: { call: 'book', me: 'admin', args: { at: `2026-03-04T${at}:00Z` } }, probes: [] });
+  // Some weeks away the first two at 10:15 work and the third finds it full, so at first sight only two of the three hang from today.
+  const got = movable(c, [{ steps: [book('12:00'), book('10:15'), book('10:15'), book('10:15')], tells: 0 }], now);
+  assert.deepEqual(got.map((s) => s.steps.map((x) => x.step.args.at.slice(11, 16)).join()).sort(), ['10:15', '12:00']);
+  const kept = got.find((s) => s.steps[0].step.args.at.includes('12:00'));
+  assert.equal(plot(c, slide(kept.steps, c.crowd, 1, now), now), plot(c, kept.steps, now));
+});
+
 test('a plan made some time ago still asks the same: the bookings of today move to the next free quarter of an hour', async (t) => {
   const { k: c } = await load(write('table.mjs', `import { time } from './kit/model.mjs';
 const Q = 900_000;
