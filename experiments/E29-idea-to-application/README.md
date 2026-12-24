@@ -122,6 +122,29 @@ Idea, conversation, order, look, screens, box and handover, as in the stations o
 
 **The list is frozen: 24 mechanisms,** in [`data/machines.md`](data/machines.md). Its author says that all the 178 rules of its five businesses fit in it with parameters only. **That number proves nothing**: the list was made from those rules, and by the one who judges. What counts is the six businesses that its author did not see. One mechanism (a waiting list) is used by none of the five, and one (a table of prices) by a single rule. The author expects the trouble elsewhere in the three that lean most on the small language for expressions: 44 of the 178 rules use them.
 
+### Stage 0b (2026-12-24): how much is the same for everybody
+
+**Of every 100 lines that Haiku wrote from scratch, 8 are of the client.** Seven services, 6,694 lines that are not empty. Where the two agents differ, the worse class counts.
+
+| Service | `common` | `shape` | `own` |
+| --- | --- | --- | --- |
+| Clinic | 40% | 54% | 6% |
+| Lockers | 42% | 54% | 5% |
+| Building | 40% | 47% | 13% |
+| Campsite | 46% | 47% | 8% |
+| Canteen | 43% | 53% | 5% |
+| Garage | 41% | 48% | 11% |
+| Library | 42% | 46% | 11% |
+| **All** | **42%** | **50%** | **8%** |
+
+- **By the rule written before, most of it is not of the client:** 92% against the 70% asked for. The owner's remark holds in the code of these servers. The assistant expected 70% and was wrong by a lot.
+- **What is `own` is always of the same kind,** say the two: charges and refunds with several conditions, sharing out money, choosing who comes next, checks between two records, effects of one state on another, and who sees what by their relation to it. Some of it could be a mechanism with parameters, so 8% is nearer to a ceiling.
+- **The two agree in 97% of the lines, and that is less than it seems.** They are the same model with the same instructions. Take them as one judge.
+- **It is not a share of the work or of the errors.** The 8% can hold the hardest part.
+- **These services have no screens,** so nothing is said of the interface.
+
+The marks are in [`data/lines-1.csv`](data/lines-1.csv) and [`data/lines-2.csv`](data/lines-2.csv).
+
 ## 5. Deviations
 
 **2026-12-24, before anything ran.** A first outline of this record had an agent writing the server and the screens from scratch at two stations. The owner reminded the assistant of the philosophy and it was replaced before it was published.

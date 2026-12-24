@@ -36,7 +36,7 @@ Three things follow:
 - **What is common is not asked, and what is asked is the order.** Questions to the client are few and dear. None goes to something that the platform decides.
 - **Up to date and the latest trend are not the same thing.** An update of security goes to everyone at once. A change of fashion is a new look that the client chooses, because a sealed part that changes every month stops being a verified part.
 
-How much of an application is platform is not known. [E29](../experiments/E29-idea-to-application/README.md) counts it on services that are already built.
+**How much is it?** In seven servers that Haiku wrote from scratch, 42% of the lines would be the same in any business, 50% are a common mechanism with the names and figures of this one, and 8% are really of the client ([E29, stage 0b](../experiments/E29-idea-to-application/README.md#4-results)). It is a share of lines, not of difficulty, and it has no screens.
 
 ## The machines
 
