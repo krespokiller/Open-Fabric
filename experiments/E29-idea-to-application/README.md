@@ -1,10 +1,10 @@
 # E29: Do real businesses fit in the machines?
 
-**A design in progress, nothing has run.** The factory of [`docs/factory.md`](../../docs/factory.md) stands on one bet: that the rules of ordinary businesses can be filled in as an order for a few sealed machines, with almost no code written for each one. If that is false there is nothing to build. This experiment tests the bet first on paper, then with an engine, and last with the whole line, from the idea to the application.
+**In progress.** The factory of [`docs/factory.md`](../../docs/factory.md) stands on one bet: that the rules of ordinary businesses can be filled in as an order for a few sealed machines, with almost no code written for each one. If that is false there is nothing to build. This experiment tests the bet first on paper, then with an engine, and last with the whole line, from the idea to the application.
 
 | Field | Value |
 | --- | --- |
-| Status | Stage 0 `designed`, the others `proposed` |
+| Status | Stage 0 running since 2026-12-24, the others `proposed` |
 | Kind | exploratory, in stages |
 | Dates | Designed 2026-12-24. Not run |
 | Theses | T33 (proposed), and T28, defined in [`docs/theses.md`](../../docs/theses.md) |
@@ -118,7 +118,9 @@ Idea, conversation, order, look, screens, box and handover, as in the stations o
 
 ## 4. Results
 
-None yet.
+### Stage 0, step 1 (2026-12-24)
+
+**The list is frozen: 24 mechanisms,** in [`data/machines.md`](data/machines.md). Its author says that all the 178 rules of its five businesses fit in it with parameters only. **That number proves nothing**: the list was made from those rules, and by the one who judges. What counts is the six businesses that its author did not see. One mechanism (a waiting list) is used by none of the five, and one (a table of prices) by a single rule. The author expects the trouble elsewhere in the three that lean most on the small language for expressions: 44 of the 178 rules use them.
 
 ## 5. Deviations
 
