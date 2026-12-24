@@ -57,6 +57,25 @@ Added on 2026-12-24, before its run, from a remark of the owner: behind it, ever
 
 **What the assistant expects:** 30% `common`, 40% `shape`, 30% `own`. It counts lines of a server without screens, so it says nothing of accessibility, gestures or encryption. And few lines can hold most of the errors: a share of lines is not a share of the difficulty.
 
+### Stage 0c: four very different lines
+
+Added on 2026-12-24, before any brief was written. The owner asked for several lines of business (translated from Spanish and shortened): a fintech where everything is done by AI agents, a marketplace like Mercado Libre, a simple landing page and a site that explains things, and a video game. The eleven businesses above are too alike to show where the factory ends.
+
+| Item | Value |
+| --- | --- |
+| Briefs | One for each line, by four authors who work alone and are not told about machines. A first version that a small team would really order, with its screens: 40 requirements each, of the server, the screens and the use |
+| Fitting | The same two agents of stage 0, with the frozen list, after the six businesses |
+| Classes | `platform`: it would be the same in any application, so nobody should be asked. `order`: a mechanism of the list with written parameters. `new machine`: a general mechanism that is not in the list and that other businesses would need; it is named. `slot`: one small pure function. `out`: made to measure |
+| Measure | For each line, the share of `platform` and `order`, and the new machines that it asks for |
+
+| Reading, for each line, fixed before the run | Rule |
+| --- | --- |
+| It comes out of this factory | At least 70% `platform` and `order` |
+| It comes out if some machines are added | At least 70% once its `new machine` count in, with at most 8 of them |
+| It needs another factory | Anything else |
+
+**What the assistant expects:** the marketplace comes out with some machines more; the fintech too, with one large new machine, the one that lets an agent act only within limits and leaves a record; the site needs few rules and a good paint shop; the game needs another factory, except its accounts, purchases and scores.
+
 ### Stage 1: the engine
 
 Only if stage 0 holds. The smallest engine that runs the order of one business of the first five, and passes its exam whole. Two versions of the same small core, in Go and in Rust, before one is chosen: the numbers are correct services, time to answer, memory, and lines and dependencies that somebody has to inspect.
