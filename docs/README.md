@@ -51,6 +51,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E05 line against workshop](../experiments/E05-line-vs-workshop/README.md) | Not run | T14, T15, T16, T20 | Proposed. Parked on 2026-11-29 |
 | [E06 piece questions](../experiments/E06-piece-questions/README.md) | Exploratory, 2026-12-24 | T17 | Reported, inconclusive: 19.4 points more omitted rules met, 20 asked for |
 | [E23 what to ask](../experiments/E23-what-to-ask/README.md) | Exploratory, 2026-12-24 | T17 | Reported: 61% of the omitted rules met with 20 chosen questions, 46% with the first 20, 21% without asking. No whole exam passed |
+| [E24 what nobody asks](../experiments/E24-what-nobody-asks/README.md) | Not run | T17 | Stage 1 designed: say aloud the defaults that nobody notices, against as many plain questions |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |
