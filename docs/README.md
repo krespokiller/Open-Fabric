@@ -54,6 +54,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E24 what nobody asks](../experiments/E24-what-nobody-asks/README.md) | Exploratory, 2026-12-24 | T17 | Reported, in between: on new businesses 60 lines reach 60% of the omitted rules and 20 questions 41%; 65% was asked for |
 | [E25 late rules](../experiments/E25-late-rules/README.md) | Exploratory | None | Reported: rules told after the build cost 3 to 4 cents and break almost nothing. How the client finds them is not measured |
 | [E26 one by one](../experiments/E26-one-by-one/README.md) | Exploratory, stage 1 | None | The same rules in many small changes, each by an agent that does not remember: 3 of 8 services lose something |
+| [E27 the text that got old](../experiments/E27-old-text/README.md) | Not run | None | Designed: does an agent take out what the first text does not say, and what prevents it |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |

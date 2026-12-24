@@ -1,5 +1,7 @@
 # E26: Rules one by one
 
+> **Correction of the same day, after looking for the causes.** The loss of the canteen is probably not a real one, and then the services are 2 of 8: "in between" by the rule. The other two are real and have one cause: the agent compared the service with the brief, found rules that the brief does not have, and took them out on purpose. See "Why it broke".
+
 **Told one by one, to an agent that does not remember, the rules break things in 3 of 8 services.** The criterion said that 3 was enough, so by the rule there is a problem, at its edge: 11 of 529 tests lost, 2.1%, all in three services. What breaks does not come back by itself. Every rule that was in the brief is still met at the end, 194 of 194.
 
 **It costs three times as much** as saying everything in one message: 12 cents per service against 4. The result is similar: 4 whole exams of 8 against 5.
@@ -87,9 +89,24 @@ None: exploratory.
 - **Of the rules that a test can tell, 74 were met right after they were said and 69 at the end.**
 - **The assistant expected** 3 services, 2%, 4 whole exams and 25 cents. It was right except in the dollars, which were half.
 
+### Why it broke (2026-12-24)
+
+Another agent read the changes, the logs and the exam, so that the assistant stays blind to it. The 11 lost tests come from 3 sessions, one per service.
+
+| Service | Step | Tests | What happened | A list of what was said would avoid it | A check of the earlier rule would catch it |
+| --- | --- | --- | --- | --- | --- |
+| Car workshop 2 | 7 | 6 | The session did its change well. Then it compared the code with the brief and took out four rules said in earlier steps, because the brief does not have them. It says so in its last message | Probably | Yes, the 6 |
+| Campsite 2 | 5 | 4 | The same, with two rules | Probably | Yes, the 4 |
+| Canteen 2 | 5 | 1 | The new rule allows two readings, and the session took the strict one and said so. What would settle it had been left out of the brief, and nobody said it to this service | No | No |
+
+- **The cause is a text that got old.** The rules that the client says later are in the code and not in the brief. An agent that trusts the brief sees them as mistakes.
+- **"Keep everything else working as it does now" was in the message and did not prevent it.** One of the rules was even in the README of the project, and the session took it out of there too.
+- **They are 2 decisions in 78 sessions,** and not 10 separate events. The tests lost say how large each one is, and not how often it happens.
+- **It was caused in part by the instrument:** each session gets the first brief again. Who keeps an old specification in the project, or pastes it, is in that case. Who only asks for the change is not.
+
 ## 5. Deviations
 
-None yet.
+- Stage 2 changes before being designed in detail. Chains give 2 events in 78 sessions, too few to compare remedies. [E27](../E27-old-text/README.md) takes its place.
 
 ## 6. Limits
 
@@ -102,5 +119,5 @@ None yet.
 
 ## 7. What changes
 
-- **Stage 2 goes ahead,** as the design said. With 3 of 8 it needs more services than this stage to tell two arms apart.
+- **Stage 2 is now [E27](../E27-old-text/README.md):** the same danger, looked for where it is most exposed.
 - For whoever uses an agent today: saying ten things in one message is cheaper than in ten, and here not worse.

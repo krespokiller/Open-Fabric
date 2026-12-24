@@ -11,7 +11,7 @@ import { loadStack, listFiles } from '../src/workspace.mjs';
 import { TASK_NAMES, loadTask } from '../src/tasks.mjs';
 import { SUITES } from '../src/judge.mjs';
 import { bothSuitesPerfect } from '../src/report.mjs';
-import { AGENT_ARMS, buildAgentPrompt, usesClient, usesStart } from '../src/prompts.mjs';
+import { AGENT_ARMS, buildAgentPrompt, usesClient, usesBrief, usesStart } from '../src/prompts.mjs';
 import { installContract, installGauge } from '../src/gauge/install.mjs';
 import { startPsp } from '../src/psp.mjs';
 import { installCatalog, loadPieces } from '../src/catalog/install.mjs';
@@ -67,13 +67,20 @@ test('the checkout piece on its own carries nothing of the extension', () => {
 test('the prompts of the arms differ only in one part, and the brief says nothing about the risks', () => {
   for (const name of TASK_NAMES) {
     const task = loadTask(name);
-    const [workshop, ...others] = AGENT_ARMS.map((arm) => buildAgentPrompt({ stack, arm, task, feedback: '', client: usesClient(arm) ? 'Answer: until ten.' : null }).split('\n\n---\n\n'));
+    // The arm without the brief takes a part out instead of adding one: it is looked at below.
+    const ARMS = AGENT_ARMS.filter(usesBrief);
+    const [workshop, ...others] = ARMS.map((arm) => buildAgentPrompt({ stack, arm, task, feedback: '', client: usesClient(arm) ? 'Answer: until ten.' : null }).split('\n\n---\n\n'));
     for (const other of others) {
       assert.equal(other.length, workshop.length + 1);
       // The arm that changes a service that exists says so in its first line too.
       assert.equal(other.filter((p) => !workshop.includes(p)).length, other[0] === workshop[0] ? 1 : 2);
-      assert.equal(other[0] === workshop[0], !usesStart(AGENT_ARMS[others.indexOf(other) + 1]));
+      assert.equal(other[0] === workshop[0], !usesStart(ARMS[others.indexOf(other) + 1]));
     }
+    const [late, bare] = ['workshop-late', 'workshop-nobrief-late'].map((arm) => buildAgentPrompt({ stack, arm, task, feedback: '', client: 'Not after ten.' }).split('\n\n---\n\n'));
+    assert.equal(bare.length, late.length - 1); assert.deepEqual(AGENT_ARMS.filter((a) => !usesBrief(a)), ['workshop-nobrief-late']);
+    // The rest is the same, without the phrases that speak of the task.
+    const plain = (s) => s.replace('was built for the task below', 'is in use').replace('What follows is part of the task, and it wins where the task says something else.\n\n', '').replace('the whole task works', 'everything works');
+    assert.deepEqual(late.filter((p) => !p.includes(task.texts[0].slice(0, 200))).map(plain), bare);
     assert.doesNotMatch(workshop.filter((p) => !p.includes(task.texts[0].slice(0, 200))).join('\n'), /pieces|catalog/); // a client may speak of pieces
   }
   for (const name of ['brief', 'booking', 'giftcards', 'dispatch']) assert.doesNotMatch(loadTask(name).texts.join('\n'), /concurren|simultaneous|twice|duplicate|replay|forge|\brace/i, name);
@@ -135,6 +142,9 @@ test('a run that changes a service takes the one of its number, and another serv
   assert.notEqual(folderHash(startFolder(dir, 'shop', 1)), before);
   const prompt = buildAgentPrompt({ stack: loadStack('nextjs'), task: loadTask('dispatch'), feedback: null, arm: 'workshop-late', client: 'Not after ten.' });
   assert.match(prompt, /holds a service that was built/); assert.match(prompt, /Not after ten/); assert.doesNotMatch(prompt, /Implement the task below/);
+  // Without the brief, the only words about the service are those of the client.
+  const bare = buildAgentPrompt({ stack: loadStack('nextjs'), task: loadTask('dispatch'), feedback: null, arm: 'workshop-nobrief-late', client: 'Not after ten.' });
+  assert.ok(prompt.includes(loadTask('dispatch').texts[0])); assert.ok(!bare.includes(loadTask('dispatch').texts[0])); assert.match(bare, /Not after ten/); assert.doesNotMatch(bare, /the task (below|says)|whole task/);
 });
 
 test('the words of the client reach only the arms that have them, each run its own', (t) => {
