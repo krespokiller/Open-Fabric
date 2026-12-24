@@ -49,7 +49,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E03 exploratory run with loop fixes](../experiments/E03-exploratory-loop-fixes/README.md) | 2026-11-11 (UTC) | None, exploratory | Ran. Floor again |
 | [E04 slot gauge](../experiments/E04-slot-gauge/README.md) | 2026-11-21 and 22 | T11 to T13, T22 | Ran, 100 runs. T11 refuted, T22 supported, T12 and T13 undecidable. The T22 difference is 20 points, below the 30 named as d*, and all of it comes from one slot |
 | [E05 line against workshop](../experiments/E05-line-vs-workshop/README.md) | Not run | T14, T15, T16, T20 | Proposed. Parked on 2026-11-29 |
-| [E06 piece questions](../experiments/E06-piece-questions/README.md) | Not run | T17 | Proposed. Parked on 2026-11-29 |
+| [E06 piece questions](../experiments/E06-piece-questions/README.md) | Exploratory, 2026-12-24 | T17 | Reported, inconclusive: 19.4 points more omitted rules met, 20 asked for |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |

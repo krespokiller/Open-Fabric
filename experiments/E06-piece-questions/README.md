@@ -1,19 +1,21 @@
 # E06: Piece questions
 
-**Asking wins. Three Haiku that are simply asked for questions recover 29 of 72 omitted rules, 40%; three that write the rules as a contract recover 19 or 20 of 72, 26 to 28%, at 12 times the price.** The contracts found no omitted rule that the plain questions missed. By the criterion written before, the idea of using contracts to find what the client left out stops here. This is the first measure only: nothing has been built with the answers yet, so T17 has no verdict.
+**Asking wins. Three Haiku that are simply asked for questions recover 29 of 72 omitted rules, 40%; three that write the rules as a contract recover 19 or 20 of 72, 26 to 28%, at 12 times the price.** The contracts found no omitted rule that the plain questions missed. By the criterion written before, the idea of using contracts to find what the client left out stops here.
+
+**What is asked gets built, and what is not asked is lost.** With the answers, Haiku meets 76 of 144 omitted rules, 53%, against 48 of 144, 33%, without them. That is 19.4 points, and the criterion written before asked for 20: **the second measure is inconclusive**. A rule that was asked was met 58 times of 58. A rule that was neither asked nor ever guessed was met 0 times of 68. Told the 12 rules, Haiku meets 72 of 72, and 4 of 6 services pass the whole exam, against 0 of 24 in the other two arms. So the builder is not the limit here: the questions are. T17 has no verdict, because all this is exploratory.
 
 The record starts with the sketch of 2026-11-16. What ran is under [Redesign of 2026-12-23](#redesign-of-2026-12-23-proposed-by-the-assistant).
 
 | Field | Value |
 | --- | --- |
-| Status | First measure `reported` (exploratory). The builds are not run |
+| Status | Both measures `reported` (exploratory) |
 | Kind | exploratory. The confirmatory experiment of the sketch is not designed |
-| Dates | Lists and count: 2026-12-23 and 24 |
+| Dates | Lists and count: 2026-12-23 and 24. Builds: 2026-12-24 |
 | Theses | T17, defined in [`docs/theses.md`](../../docs/theses.md). T17 replaces T5 |
 | Research questions | RQ3 Elicitation |
 | Scope | Claude Code with Haiku; three briefs with 12 rules taken out of each by lot |
 | Tag and hash | None |
-| Data | [`data/`](data/): the 12 mixed lists and their key, the marks of the six clients, the counts, and the cost of each author. The briefs and the sheets are in [`bench/gauge-lab/ask/`](../../bench/gauge-lab/ask/) |
+| Data | [`data/`](data/): the 12 mixed lists and their key, the marks of the six clients, the counts, and the cost of each author. Of the builds: the six sets of answers, `runs.csv`, `met.csv` (rules met by each service), `chain.csv` (each omitted rule: guessed, asked, built) and the reports of the harness without the table of hidden tests. The briefs and the sheets are in [`bench/gauge-lab/ask/`](../../bench/gauge-lab/ask/) |
 
 ## 1. Verdict per thesis
 
@@ -209,8 +211,59 @@ Proposed by the assistant, who has read neither the omitted rules nor the answer
 | Omitted rules with a test of their own | 12 of 12 | 12 of 12 | 12 of 12 |
 | Rules that stayed, with a test of their own | 21 of 21 | 24 of 26 | 22 of 22 |
 | The reference passes all, twice on one service and in reverse order | yes | yes | yes |
-| One rule broken: the exam sees it, and no other test fails | 32 of 33 | 38 of 38 | 34 of 34, by its author; being repeated |
+| One rule broken: the exam sees it, and no other test fails | 32 of 33 | 38 of 38 | 34 of 34 |
 | The 12 omitted rules broken at once: omitted rules met, and rules that stayed | 0 and 21 of 21 | 0 and 24 of 24 | 0 and 22 of 22 |
 | Omitted rules that a developer would meet by habit, says the author of the exam | 5 | 2 | 2 |
 
 The rule of the clinic that is not seen can only be told at some hours of the day. It stayed in the brief, so the primary measure does not use it. By habit alone a service would meet 9 of the 36 omitted rules: that is about the floor.
+
+### Result of the second measure (2026-12-24)
+
+30 builds, all of them start, one attempt each, 3.76 dollars.
+
+| Omitted rules met | `workshop` | `workshop-answers` | Difference | `workshop-told` |
+| --- | --- | --- | --- | --- |
+| Lockers | 15 of 48 | 22 of 48 | 15 points | 24 of 24 |
+| Clinic | 24 of 48 | 30 of 48 | 13 points | 24 of 24 |
+| Building | 9 of 48 | 24 of 48 | 31 points | 24 of 24 |
+| **All** | **48 of 144, 33%** | **76 of 144, 53%** | **19.4 points** | **72 of 72** |
+
+| Other measures | `workshop` | `workshop-answers` | `workshop-told` |
+| --- | --- | --- | --- |
+| Services | 12 | 12 | 6 |
+| Rules that stayed in the brief | 263 of 268 | 268 of 268 | 132 of 134 |
+| Ordinary use | 180 of 180 | 180 of 180 | 90 of 90 |
+| Services that pass the whole exam | 0 | 0 | 4 |
+| Dollars per service | 0.12 | 0.13 | 0.12 |
+| Minutes per service | 6.7 | 7.0 | 7.6 |
+
+**By the criterion, inconclusive.** Two of its three conditions are met: more in each brief, and no fewer of the rules that stayed. The third is not: 19.4 points, and 20 were asked for. One more rule in 144 would have reached it. No build is added to cross the line. The proposed criterion of T17, twice as many rules and more correct runs, is not met either: 1.6 times as many, and no correct service in either arm.
+
+**Expected by the assistant, and seen:** 4, 7 and 11 of 12; the means are 4.0, 6.3 and 12.
+
+#### Where the rules are lost (looked at after the result)
+
+With [`chain.mjs`](../../bench/gauge-lab/ask/chain.mjs). One cell is one omitted rule in one of the 12 services of `workshop-answers`. "Guessed" is what the four services without help did with that rule.
+
+| | Asked by its group | Not asked |
+| --- | --- | --- |
+| Always guessed | 26 of 26 met | 18 of 18 met |
+| Sometimes guessed | 8 of 8 met | none |
+| Never guessed | **24 of 24 met** | **0 of 68 met** |
+
+- **All the gain comes from the rules that nobody guesses:** 24 of the 28 rules of difference, and the other 4 from the ones that are guessed sometimes.
+- **The questions go more to what Haiku would do well anyway.** They reach 34 of 52 cells that can be guessed, 65%, and 24 of 92 of the others, 26%.
+- **By rules:** of 36, 11 are always guessed, 2 sometimes and 23 never. Of those 23, 9 were asked by at least one group, 6 of them by one group only, and **14 by nobody**. Those 14 are the room for improvement.
+- **So the first measure counted the wrong thing.** A recovered rule that the builder would have met anyway is worth nothing. The next measure has to count only the rules that are never guessed.
+
+#### Limits of this result
+
+- **The services are not 12 independent trials.** They come from three businesses and six sets of answers, and the difference goes from 13 to 31 points between businesses. No interval is given for that reason.
+- The table of where the rules are lost was not planned. "Never guessed" rests on four services.
+- 58 of 58 is with short, clear answers from an agent that has the rule written in front of it. A person will answer worse.
+- Both services of the lockers in `workshop-told` fail the same two tests, about one rule that stayed in the brief. The cause was not looked for.
+- One model, one stack, small services of a single business.
+
+#### What it changes
+
+The step "ask before building" stays, and it is cheap. What has to improve is **which questions are asked**: the ones where the builder does not know, instead of the ones that sound important. The next experiment has to show it with businesses that nobody has used, and with its criterion written before. These three are now development material.
