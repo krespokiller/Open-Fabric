@@ -81,7 +81,7 @@ Do the questions a piece carries recover the rules a client did not say?
 | # | Thesis | Primary comparison | Criterion | Status | Experiment |
 | --- | --- | --- | --- | --- | --- |
 | T5 | It works with vague prompts | A new arm with the task written as a client would say it | To be fixed before designing the arm. **Not set** | `superseded` by T17 (2026-11-16) | None |
-| T17 | The piece's questions recover the rules the client did not say | With the piece's questions against without them. The task is written as a client would say it, and a simulated client answers only what it is asked | With questions, at least twice as many omitted rules are recovered and there are more correct runs. **Proposed**. Exploratory (2026-12-24, plain questions, not those of a piece): 76 of 144 omitted rules met against 48, 1.6 times, and no correct service in either arm | `proposed` | [E06](../experiments/E06-piece-questions/README.md) |
+| T17 | The piece's questions recover the rules the client did not say | With the piece's questions against without them. The task is written as a client would say it, and a simulated client answers only what it is asked | With questions, at least twice as many omitted rules are recovered and there are more correct runs. **Proposed**. Exploratory (2026-12-24, plain questions, not those of a piece): 76 of 144 omitted rules met against 48, 1.6 times, and no correct service in either arm. Exploratory (2026-12-24, 20 questions chosen among 60): 114 of 188 against 39, 2.9 times, and again no correct service | `proposed` | [E06](../experiments/E06-piece-questions/README.md), [E23](../experiments/E23-what-to-ask/README.md) |
 
 ## RQ4 Composition
 

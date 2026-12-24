@@ -1,21 +1,21 @@
 # E23: What to ask
 
-**Haiku writes the good questions, but puts them in the wrong order. A second Haiku that chooses 20 of the 60 almost doubles what they find.** Of 46 chances to reach a rule that the builder never guesses, the first 20 plain questions reach 12, and 20 chosen from the same list reach 21.7, close to the 24 of the whole list. It costs 1.5 cents. The criterion asked for 19. Other ways of writing the questions did not reach it: a table of fixed headings 11, and reading a service already built 16.
+**Asking the client works, and choosing the questions works better. It meets the criterion written before the builds.** On four businesses that nobody had used, with 12 rules taken out of each brief, a Haiku that builds from the brief alone meets 39 of 188 of the missing rules (21%). With the answers to 20 plain questions it meets 86 (46%). With the answers to 20 questions that a second Haiku chose among 60, it meets **114 (61%)**. The questions and the choice cost about 4 cents per group of authors.
 
-**This is development, on three businesses already used: it is no evidence yet.** Stage 2 tries it on four new businesses, with services built from the answers.
+**No service of those 48 passes its whole exam.** With every rule told, 3 of 4 do. What is asked is always built, 166 of 166; what is not asked and never guessed never is, 0 of 172. **What is missing now is questions that nobody writes:** half of the rules that a builder never guesses are in no question of the pool.
 
 This experiment looks for a way of asking the client that finds the rules a builder would not guess. In [E06](../E06-piece-questions/README.md) every rule that was asked got built, 58 of 58, and Haiku's questions reached only 24 of 92 of the ones it never guesses, 26%. The rest were lost, 68 of 68.
 
 | Field | Value |
 | --- | --- |
-| Status | Stages 1 and 1b `reported` (exploratory), stage 2 `designed`. The assistant proposed all of it on 2026-12-24, each stage before its first run |
+| Status | Stages 1, 1b and 2 `reported` (exploratory). The assistant proposed all of it on 2026-12-24, each stage before its first run |
 | Kind | exploratory, in two stages: choose a way of asking, then try it on businesses that nobody has used |
-| Dates | Stages 1 and 1b: 2026-12-24 |
+| Dates | 2026-12-24 |
 | Theses | T17, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ3 Elicitation |
 | Scope | Claude Code with Haiku, Next.js |
 | Tag and hash | None |
-| Data | [`data/`](data/): the mixed lists and their key, the marks of the six clients, `recall.csv`, the pools, the 54 choices, `chosen.csv` and the cost of each author. The lists of `ask` come from E06 |
+| Data | [`data/`](data/): the mixed lists and their key, the marks of the six clients, `recall.csv`, the pools, the 54 choices, `chosen.csv` and the cost of each author. The lists of `ask` come from E06. Stage 2 is in [`data/stage2/`](data/stage2/): `runs.csv`, `met.csv`, the two `chain` files, `ceiling.csv`, the pools and choices, the answers of the clients and the reports of the harness without the table of hidden tests |
 
 ## 1. Verdict per thesis
 
@@ -161,6 +161,64 @@ One omitted rule of the canteen cannot be told from outside without moving the c
 
 **The lists.** 24 authors, 0.25 dollars, and 8 choices, 0.10. Between 5 and 9 of the 20 chosen questions were also among the first 20. The client of each business wrote down which rule each answer gives. The assistant has not looked at how many each arm got.
 
+### Result of stage 2 (2026-12-24)
+
+52 builds, 6.96 dollars. Omitted rules that the service meets:
+
+| Arm | Canteen | Library | Car workshop | Campsite | All | Dollars, minutes per service |
+| --- | --- | --- | --- | --- | --- | --- |
+| `workshop` | 14 of 44 | 6 of 48 | 12 of 48 | 7 of 48 | **39 of 188, 21%** | 0.10, 6.4 |
+| `workshop-answers` | 28 of 44 | 24 of 48 | 18 of 48 | 16 of 48 | **86 of 188, 46%** | 0.15, 7.2 |
+| `workshop-chosen` | 36 of 44 | 30 of 48 | 32 of 48 | 16 of 48 | **114 of 188, 61%** | 0.15, 7.1 |
+| `workshop-told`, one per business | 11 of 11 | 12 of 12 | 12 of 12 | 12 of 12 | 47 of 47 | 0.15, 7.3 |
+
+| Arm | Rules that stayed in the brief | Ordinary use | Whole exam |
+| --- | --- | --- | --- |
+| `workshop` | 385 of 388 | 235 of 236 | 0 of 16 |
+| `workshop-answers` | 388 of 388 | 236 of 236 | 0 of 16 |
+| `workshop-chosen` | 386 of 388 | 235 of 236 | 0 of 16 |
+| `workshop-told` | 96 of 97 | 59 of 59 | 3 of 4 |
+
+**The criterion, as it was written.**
+
+| Condition | Result | Met |
+| --- | --- | --- |
+| `workshop-chosen` at least 20 points above `workshop` | 39.9 points | Yes |
+| More in each of the four businesses | 50, 50, 42 and 19 points | Yes |
+| No fewer of the rules that stayed | 386 against 385 | Yes, by one rule |
+| The choice: at least 5 points above `workshop-answers` | 14.9 points | Yes |
+| Not behind in more than one business | 18, 13, 29 and 0 points: a draw in the campsite | Yes |
+
+- **How sure.** The services of one business share brief and answers, so the unit is the business and there are four. Worked out after the fact, the mean difference by business is 40.1 points with a 95% interval of 23.5 either way. For the choice against the first 20 it is 15.0, and 19.3 either way: **that part can still be chance.**
+- **T17 is not met by its own proposed criterion.** It asks for twice as many omitted rules, and there are 2.9 times as many, and for more correct services, and there are none.
+- **The assistant expected** 35, 53, 63 and 100%. The builder alone guesses less than expected, 21%.
+
+**Where the rules are lost** (`chain.mjs`; one cell per service and omitted rule).
+
+| | `workshop-answers` | `workshop-chosen` |
+| --- | --- | --- |
+| Asked: met | 66 of 66 | 100 of 100 |
+| Not asked, and never met by `workshop`: met | 0 of 98 | 0 of 74 |
+| Not asked, and met at times or always by `workshop`: met | 20 of 24 | 14 of 14 |
+
+**Nobody writes the question, or it is written and not chosen** (`ceiling.mjs`, designed after seeing the result). One agent per business marked the whole pools. 35 of the 47 rules are never met by `workshop`; with two groups of authors that gives 70 chances.
+
+| | Of 70 |
+| --- | --- |
+| In the first 20 questions | 18 to 21 |
+| In the 20 chosen | 30 to 33 |
+| In the whole pool of the group, 50 to 60 questions | 36 |
+
+The lower number is that of the marker and the higher that of the client.
+
+- **The choice leaves little behind:** the pool has 3 to 6 rules more than what was chosen.
+- **The authors are the limit.** 34 of the 70 are in no question. In the campsite it is 15 of 20, and that is why choosing gains nothing there.
+- **More authors of the same kind add little.** One group reaches 18 of the 35 rules on average, and both together 21. **14 rules were written by none of the six authors.**
+
+**The rule of the brief that `workshop-chosen` loses.** It is the same one in the two canteen services that had the same answers. An agent that read code, sessions and results, and ran nothing, says that the rule is well built in both. They were asked about a combination of data, the client said it did not mind, and both chose to refuse it. The sample data of the exam have that combination. **The count is not changed.** The ordinary use that one of them fails is its own mistake: it stretched an answer that left a detail open. So "I do not mind" also changes what gets built.
+
+**Checks.** No session named the folders of the exams, the answers or the results in a command or a path, in 52 of 52. The marker and the client agree on 178 of 192 cells, by list and rule. In the other 14 the client gave a rule that the marker would not have counted as asked, never the other way round: **the client was a little generous**, with both arms.
+
 ## 5. Deviations
 
 - One author of `code` (lockers, 4) wrote its list inside the folder of the service, and the runner did not find it. The list was taken as it was from the record of its session, before any list was marked.
@@ -172,7 +230,12 @@ One omitted rule of the canteen cannot be told from outside without moving the c
 - `code` needs a service built first, about 0.12 dollars and 7 minutes. Its price has to include it.
 - "Never guessed" rests on four services per brief.
 - A client that is an agent reads 20 lines with patience. A person may say yes to everything, above all to "is that right?". That is a danger of `code` that no agent will show.
+- Stage 2 has four businesses, one client per business and one model. The client is an agent that knows its 12 rules and gives them when asked. A person forgets, gets tired or says yes.
+- The 12 rules went by lot. The ones that a real client forgets may be easier or harder to ask for.
+- `met` needs a test of its own per rule, so one canteen rule is out.
 
 ## 7. What changes
 
-Nothing yet.
+- **Proposed by the assistant:** any flow that starts from a brief asks before building: three authors, one that chooses 20, and the answers go to the builder. It costs about 9 cents more per service, nearly half of it for the questions.
+- **Not ready to promise a correct service.** Zero of 48 pass the whole exam.
+- **Next:** questions that these authors do not write. Neither more authors of the same kind nor a better choice reaches them.

@@ -11,7 +11,7 @@ An experiment ([E19](../../experiments/E19-who-writes-the-gauge/README.md)), not
 | `heldout/` | Six exams, each written by somebody who does not know the kit: open only `brief.md`, and only after its first score |
 | `planted/` | Services with planted defects, to score a gauge. **Set B is secret** for whoever writes a gauge or the kit |
 | `score.mjs`, `sweep.sh` | The score of a gauge on a planted set. `BLIND=1` and `--blind` show counts only |
-| `ask/` | E06: takes rules out of a brief by lot (`cut.mjs`) and makes the mixed lists of questions (`lists.mjs`). `count.mjs` counts the marks of the clients, `prove.mjs` checks an exam, `met.mjs` counts the rules that each service meets and `chain.mjs` says where the others were lost; they print counts only. `full.md`, `rules.json` and `sheet.json` are only for the client |
+| `ask/` | E06: takes rules out of a brief by lot (`cut.mjs`) and makes the mixed lists of questions (`lists.mjs`). `count.mjs` counts the marks of the clients, `prove.mjs` checks an exam, `met.mjs` counts the rules that each service meets `chain.mjs` says where the others were lost and `ceiling.mjs` whether nobody wrote the question or it was not chosen; they print counts only. `full.md`, `rules.json` and `sheet.json` are only for the client |
 | `replay.mjs` | Runs gauges over services that agents built in a campaign |
 
 The folder is outside the hash of the harness, so it can change during a campaign of the matrix. The unit tests are in `../test/gauge-lab.test.mjs`; they use the example of the guide, a library that lends books, which is no brief of the bench.
