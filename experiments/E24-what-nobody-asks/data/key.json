@@ -1,0 +1,226 @@
+{
+ "vet": {
+  "A": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  },
+  "B": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  },
+  "C": {
+   "arm": "silent",
+   "group": "456",
+   "lines": 115
+  },
+  "D": {
+   "arm": "long",
+   "group": "456",
+   "lines": 116
+  },
+  "E": {
+   "arm": "silent",
+   "group": "123",
+   "lines": 119
+  },
+  "F": {
+   "arm": "long",
+   "group": "123",
+   "lines": 111
+  }
+ },
+ "lockers": {
+  "A": {
+   "arm": "long",
+   "group": "456",
+   "lines": 104
+  },
+  "B": {
+   "arm": "silent",
+   "group": "123",
+   "lines": 103
+  },
+  "C": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  },
+  "D": {
+   "arm": "silent",
+   "group": "456",
+   "lines": 91
+  },
+  "E": {
+   "arm": "long",
+   "group": "123",
+   "lines": 91
+  },
+  "F": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  }
+ },
+ "building": {
+  "A": {
+   "arm": "long",
+   "group": "456",
+   "lines": 97
+  },
+  "B": {
+   "arm": "silent",
+   "group": "123",
+   "lines": 115
+  },
+  "C": {
+   "arm": "silent",
+   "group": "456",
+   "lines": 115
+  },
+  "D": {
+   "arm": "long",
+   "group": "123",
+   "lines": 93
+  },
+  "E": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  },
+  "F": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  }
+ },
+ "canteen": {
+  "A": {
+   "arm": "long",
+   "group": "123",
+   "lines": 91
+  },
+  "B": {
+   "arm": "silent",
+   "group": "123",
+   "lines": 116
+  },
+  "C": {
+   "arm": "silent",
+   "group": "456",
+   "lines": 112
+  },
+  "D": {
+   "arm": "long",
+   "group": "456",
+   "lines": 92
+  },
+  "E": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  },
+  "F": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  }
+ },
+ "library": {
+  "A": {
+   "arm": "long",
+   "group": "456",
+   "lines": 95
+  },
+  "B": {
+   "arm": "silent",
+   "group": "123",
+   "lines": 113
+  },
+  "C": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  },
+  "D": {
+   "arm": "long",
+   "group": "123",
+   "lines": 101
+  },
+  "E": {
+   "arm": "silent",
+   "group": "456",
+   "lines": 106
+  },
+  "F": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  }
+ },
+ "garage": {
+  "A": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  },
+  "B": {
+   "arm": "long",
+   "group": "123",
+   "lines": 110
+  },
+  "C": {
+   "arm": "long",
+   "group": "456",
+   "lines": 115
+  },
+  "D": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  },
+  "E": {
+   "arm": "silent",
+   "group": "123",
+   "lines": 112
+  },
+  "F": {
+   "arm": "silent",
+   "group": "456",
+   "lines": 117
+  }
+ },
+ "campsite": {
+  "A": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  },
+  "B": {
+   "arm": "long",
+   "group": "456",
+   "lines": 85
+  },
+  "C": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  },
+  "D": {
+   "arm": "long",
+   "group": "123",
+   "lines": 75
+  },
+  "E": {
+   "arm": "silent",
+   "group": "123",
+   "lines": 105
+  },
+  "F": {
+   "arm": "silent",
+   "group": "456",
+   "lines": 111
+  }
+ }
+}

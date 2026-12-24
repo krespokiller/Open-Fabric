@@ -1,10 +1,12 @@
 # E24: The rules nobody asks about
 
-**Designed, not run.** In [E23](../E23-what-to-ask/README.md) half of the rules that a builder never guesses were in no question. This experiment tries to bring them out by saying aloud what the service will do when nobody says otherwise, so that the client can correct it.
+**Saying the defaults aloud does no better than asking more questions.** In [E23](../E23-what-to-ask/README.md) half of the rules that a builder never guesses were in no question. The idea was to say what the service will do when nobody says otherwise, so that the client corrects it. With 40 lines for the client it reaches 64 of 116 chances, and the control, plain questions, 62. By the criterion it stops here.
+
+**What did help is to ask each author for more.** With up to 40 questions for each author and not 20, the pool of a group holds 49 of the 70 chances of the four newest businesses, against 36 before. The limit is now the choice: 20 lines out of 100 keep little more than half of what is there.
 
 | Field | Value |
 | --- | --- |
-| Status | Stage 1 `designed`. Proposed by the assistant on 2026-12-24, before any run |
+| Status | Stage 1 `reported` (exploratory). Proposed by the assistant on 2026-12-24, before any run |
 | Kind | exploratory. Stage 1 chooses, on businesses already used; if it goes on, stage 2 builds services on new ones |
 | Theses | T17, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ3 Elicitation |
@@ -64,7 +66,52 @@ An agent read the 35 rules of E23 that a builder never guesses, with the questio
 
 ## 4. Results
 
-None yet.
+### Stage 1 (2026-12-24)
+
+84 authors, 1.08 dollars, and 28 choices, 0.54. An author wrote 38 statements or 34 questions on average, and a pool has 75 to 119 lines. Rules that a builder never guesses and that the client reaches:
+
+| Lines that the client reads | Clinic, of 12 | Lockers, 16 | Building, 18 | Canteen, 14 | Library, 18 | Car workshop, 18 | Campsite, 20 | All, of 116 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| The 20 of E23 | 5 | 6 | 10 | 10 | 8 | 8 | 4 | 51 |
+| Those and 20 of `long` | 5 | 7 | 11 | 11 | 10 | 10 | 8 | **62** |
+| Those and 20 of `silent` | 5 | 9 | 15 | 11 | 10 | 8 | 6 | **64** |
+| 20 of `long` alone | 3 | 6 | 8 | 10 | 8 | 5 | 4 | 44 |
+| 20 of `silent` alone | 2 | 7 | 10 | 6 | 7 | 5 | 2 | 39 |
+| The whole pool of `long` | 7 | 7 | 13 | 13 | 12 | 12 | 12 | 76 |
+| The whole pool of `silent` | 7 | 8 | 13 | 11 | 12 | 9 | 11 | 71 |
+| Everything together | 8 | 10 | 15 | 13 | 14 | 13 | 15 | 88 |
+
+**The criterion, as it was written.**
+
+| Condition | Result | |
+| --- | --- | --- |
+| `silent` goes on: at least 12 more than `long`, and more in 5 of 7 businesses | 2 more, and more in 2 of 7 | No |
+| `silent` stops: fewer than 6 more | 2 more | **It stops** |
+| Asking more is the cheap way out: `long` reaches 12 more than the 20 of E23 | 11 more | No, by one |
+
+- **The cause that was read in the data did not hold as a cure.** In the four businesses it came from, `silent` does worse than `long`, 35 against 39. In the three older ones it does better, 29 against 23, in two of them.
+- **More lines from each author do reach more.** In the four of E23 the pool of 50 to 60 questions held 36 of 70, and the one of `long`, with 75 to 116, holds 49. The marker is another agent, but on the lists that both marked they agree.
+- **A longer pool is harder to choose from.** 20 out of the pool of `long` reach 44, and 20 out of the shorter one of E23 reach 51. A blind choice would reach 31, and 27 among the statements, so the chooser does add something.
+- **28 of 116 are in no line of any arm,** after some 210 new lines per group.
+- **The assistant expected** 52, 60 and 70. The third was wrong.
+
+### Stage 1b: how many lines are worth it (designed on 2026-12-24, before any choice)
+
+Stage 1 leaves 88 of 116 chances written down and 62 to 64 within 40 lines. No new marks are needed: the choice is by number.
+
+| Item | Value |
+| --- | --- |
+| Pools | `long`, about 100 questions. `mixed`, those and the ones of `silent`, in turns, about 210 lines |
+| Who chooses | One Haiku, two steps. First it groups the lines that are about the same thing and keeps the best one of each. Then it puts the 60 best in order |
+| Runs | One per pool, group and business: 28 |
+| Measure | Chances reached with the first 20, 40 and 60 lines, of 116. That is the curve of what each line that the client reads is worth |
+| Controls | A blind choice of the same size, worked out exactly. The 62 of stage 1 with 40 lines |
+| What would send it to new businesses | 60 lines reach at least 75 (65%), with either pool. If both do, the one with more, and with a difference under 4, `long`, which costs half |
+| What would stop it | Fewer than 68 with both. Then a list before building has a ceiling near 60%, and the way out is to find the missing rules after the first service is built |
+
+**The assistant expects** 60 lines to reach 70 with `long` and 72 with `mixed`: neither passes.
+
+**Controls of stage 1.** The new marks of the 20 questions of E23 agree with the old ones in 165 of 168 cells, by list and rule.
 
 ## 5. Deviations
 
@@ -75,6 +122,10 @@ None yet.
 - **A client that is an agent corrects every wrong line.** A person who reads 20 statements may nod at all of them. Only a person can show that.
 - The sample is of rules taken out by lot from briefs that agents wrote.
 
+- The markers read a rule with several parts strictly: a line that touches one part does not count. The arms may differ in how often they split a rule.
+
 ## 7. What changes
 
-Nothing yet.
+- `silent` does not go on.
+- Authors are asked for up to 40 questions, not 20: 1.3 cents per author against 1.1.
+- **Next:** what to do with 100 lines. A client cannot answer them all, and 20 are too few.

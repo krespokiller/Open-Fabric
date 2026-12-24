@@ -19,7 +19,7 @@ const LAB = path.join(ROOT, 'gauge-lab');
 const TOP = path.dirname(ROOT); const dotGit = path.join(TOP, '.git');
 const HIDE = [TOP, ...(fs.existsSync(dotGit) && fs.statSync(dotGit).isFile() ? [fs.readFileSync(dotGit, 'utf8').replace(/^gitdir: /, '').split('/.git/')[0].trim()] : [])];
 // E06: `ask` lists its questions for the client. `doubts` is the arm `contract`, told that the client will answer the cases it marks as open.
-const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs', ask: 'questions.md', grid: 'questions.md', code: 'questions.md', 'pick-ask': 'chosen.md', 'pick-code': 'chosen.md', 'pick-both': 'chosen.md', silent: 'statements.md', long: 'questions.md', 'pick-silent': 'chosen.md', 'pick-long': 'chosen.md', doubts: 'contract.mjs' };
+const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs', ask: 'questions.md', grid: 'questions.md', code: 'questions.md', 'pick-ask': 'chosen.md', 'pick-code': 'chosen.md', 'pick-both': 'chosen.md', silent: 'statements.md', long: 'questions.md', 'pick-silent': 'chosen.md', 'pick-long': 'chosen.md', 'sift-long': 'chosen.md', 'sift-mixed': 'chosen.md', doubts: 'contract.mjs' };
 const ASK = (brief, most = 20) => `A team is about to build the service of the brief below. Before they start, write questions.md: the questions for the client about what the brief leaves open. The client knows the business and will answer each one, and the team will build from the brief and the answers. The service does not exist yet, so work from the brief.
 
 Ask about the rules of the business: any case where two careful builders could do something different and the client would care. Do not ask what the brief already says, nor about the technology.
@@ -69,6 +69,16 @@ First write notes.md, a table for yourself with every statement of the pool: its
 Then write chosen.md: the numbers of the 20 statements, one per line, the most useful first, and nothing else. Do not rewrite the statements. Check that there are 20 different numbers and that no two are about the same thing, and stop.
 
 ${brief_(brief)}`;
+// E24, stage 1b: groups the lines of a long pool, keeps one of each group and puts the best 60 in order.
+const SIFT = (brief) => `A team is about to build the service of the brief below. pool.md, in this folder, has lines that several people wrote for the client, numbered. Some are questions. Others are statements of what the service will do because the brief says nothing, and the client corrects the ones that are wrong. There are too many, and many are about the same thing. The client will read 60 of them, from the top, and may stop before the end. Choose which, and in which order.
+
+If the client says nothing about a point, the builder decides alone, quickly, and does the simple and usual thing. A line is worth something only when what the client says changes what the builder would have done. So a line that sounds important is worth nothing if the client will almost surely say "yes, the usual".
+
+First write notes.md, for yourself, in two steps. Step one: go through the pool from the first line to the last and put every number in a group with the others about the same thing. Two lines are about the same thing only when one answer would settle both: a limit on how many and a limit on how long are two things. Say which line of each group would make the client tell the most. Step two: for each group, what the builder would do without asking, what else the client of a real business of this kind could want, and how likely that is, from 0 to 100.
+
+Then write chosen.md: the numbers of 60 lines, one per line, one from each group, the most useful first, and nothing else. If there are fewer than 60 groups, add the lines that say something more about a group already chosen. Do not rewrite the lines. Check that there are 60 different numbers, and stop.
+
+${brief_(brief)}`;
 const PICK = (brief) => `A team is about to build the service of the brief below. pool.md, in this folder, has the questions that several people wrote for the client, numbered. The client will answer only 20 of them. Choose which.
 
 If nobody asks, the builder decides alone, quickly, and does the simple and usual thing. An answer is worth something only when it changes what the builder would have done. So a question that sounds important is worth nothing if the client will almost surely say "yes, the usual".
@@ -108,6 +118,7 @@ function prompt(arm, brief) {
   if (arm === 'silent') return SILENT(brief);
   if (arm === 'pick-silent') return PICK_SILENT(brief);
   if (arm.startsWith('pick-')) return PICK(brief);
+  if (arm.startsWith('sift-')) return SIFT(brief);
   const guide = fs.readFileSync(arm === 'contract' || arm === 'doubts' ? path.join(LAB, 'kit', 'GUIDE.md') : path.join(LAB, 'author', 'free-guide.md'), 'utf8');
   return `A team is about to build the service of the brief below. Before they start, write ${FILE[arm]}, from which the finished service will be checked. The service does not exist yet, so there is nothing to run it against: work from the brief. ${arm === 'doubts' ? "The client knows the business and will answer every case that the contract marks as open with x.unsure('the question'), and the team will build from the brief and the answers. So mark each case where two careful builders could do something different and the client would care, and write the question so that the client understands it." : 'Nobody can answer questions.'} The guide says how to write it, and its files are in this folder.
 
@@ -125,7 +136,7 @@ ${briefText(brief)}
 
 function install(dir, arm, brief, run) {
   if (['ask', 'grid', 'silent', 'long'].includes(arm)) return;
-  if (arm.startsWith('pick-')) { fs.copyFileSync(path.join(path.resolve(v.pools), `${brief}-${arm.slice(5)}-${run <= 3 ? '123' : '456'}.md`), path.join(dir, 'pool.md')); return; }
+  if (/^(pick|sift)-/.test(arm)) { fs.copyFileSync(path.join(path.resolve(v.pools), `${brief}-${arm.slice(5)}-${run <= 3 ? '123' : '456'}.md`), path.join(dir, 'pool.md')); return; }
   if (arm === 'code') { fs.cpSync(serviceOf(brief, run), path.join(dir, 'service'), { recursive: true, filter: (f) => !/\/(node_modules|\.next|\.git|\.claude)$/.test(f) }); return; }
   fs.mkdirSync(path.join(dir, 'kit'));
   const command = (name, line) => fs.writeFileSync(path.join(dir, name), `#!/bin/sh\ncd "$(dirname "$0")" && exec node --no-warnings ${line} "$@"\n`, { mode: 0o755 });
