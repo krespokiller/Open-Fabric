@@ -1,0 +1,1000 @@
+[
+ {
+  "name": "Document output",
+  "born": "01-01",
+  "does": "Makes a document (PDF or print) for one record from a template with named blanks and lists, and keeps the copy issued.",
+  "parameters": {
+   "on": "action, move or timed move",
+   "template": "text with named blanks, one per language, with version",
+   "values": "blank to expression or list of the record",
+   "number": "{per: [fields], start: int}",
+   "reissue": "refuse | copy | new version"
+  },
+  "guarantee": "The issued copy is frozen with the template version and the values of that moment; numbers have no gaps; an unknown blank stops the sheet from loading.",
+  "not": "Write free text, collect a signature, send it, or make files of many rows for machines (File output)."
+ },
+ {
+  "name": "Signed acceptance",
+  "born": "01-01",
+  "does": "Records that named persons accepted one exact text or document.",
+  "parameters": {
+   "on": "action",
+   "object": "document, attachment or text version",
+   "signers[]": "{who: ref or expr, role, order: int}",
+   "proof": "choice: click | code | drawn signature | certificate",
+   "valid_for": "duration, optional",
+   "complete": "move made when all have signed"
+  },
+  "guarantee": "Each signature is stored with the hash of what was shown, signer, time and proof; if the object changes, earlier signatures do not count for the new version; the order is enforced.",
+  "not": "Check the identity of the signer beyond the proof chosen, judge capacity, or write the text."
+ },
+ {
+  "name": "File attachment",
+  "born": "01-01",
+  "does": "Keeps files (photo, PDF, audio, scan) tied to one record, each under a declared kind, and never changes them.",
+  "parameters": {
+   "type": "record type",
+   "kinds[]": "{name, formats: list, max_size: int, min_files: int, max_files: int, required_for: [actions or moves]}",
+   "taken": "day or time field typed or read from the file, optional",
+   "keep": "duration or forever",
+   "replace": "bool: a new file of the kind leaves the old one as past version"
+  },
+  "guarantee": "The file is stored with its hash, sender and time before the action commits; an action in required_for is refused while its files are missing; who may read it is what Visibility says of the record.",
+  "not": "Read what the file says, judge whether it is true, edit it or make it (Document output)."
+ },
+ {
+  "name": "Notice",
+  "born": "01-02",
+  "does": "Sends one message from a template to a person of the record by a named channel, now or at a moment worked out from the record.",
+  "parameters": {
+   "on": "action, move, timed move or at: list of time expressions over the record",
+   "to": "expression giving a person or address",
+   "channels": "ordered list: push | mail | sms | chat | voice | screen",
+   "template": "text with blanks, per language",
+   "when": "expression, asked again at the moment of sending",
+   "quiet": "calendar outside which it waits",
+   "group": "expression and duration to join several in one"
+  },
+  "guarantee": "It is queued in the transaction of the action and leaves after commit; once per event and person; cancelled if `when` is no longer true; delivery states (sent, delivered, failed) are kept and can drive a move.",
+  "not": "Understand an answer, guarantee that the person read it, or choose what to say."
+ },
+ {
+  "name": "Ratio",
+  "born": "01-09",
+  "does": "Divides one number by another of the engine: a rate, an average, a share, a percentage reached.",
+  "parameters": {
+   "over": "number expression, Tally or Calculation",
+   "under": "number expression, Tally or Calculation",
+   "times": "literal (100, 1000, 1000000)",
+   "round": "{mode, decimals: int}",
+   "if_zero": "null, 0 or refuse"
+  },
+  "guarantee": "Exact division and one rounding at the end; both numbers belong to the same moment; it never fails on zero.",
+  "not": "Say whether the figure is good, split an amount so that the parts add up, or group into rows."
+ },
+ {
+  "name": "Zone and distance",
+  "born": "02-01",
+  "does": "Places records on the map and answers which zone a point is in and how far it is from another.",
+  "parameters": {
+   "point": "field of latitude and longitude, or address to be located",
+   "zones": "record type with a polygon or centre and radius",
+   "measure": "straight | road distance | road time",
+   "gives": "zone, distance, or list of records of a type within a limit, nearest first",
+   "limit": "number expression"
+  },
+  "guarantee": "The same point gives the same zone; a point in no zone gives null; the distance used in an action can be stored and does not change later.",
+  "not": "Follow something that moves (Live position), order several stops (Stop ordering), or draw limits."
+ },
+ {
+  "name": "Payment collection",
+  "born": "02-01",
+  "does": "Asks a payment provider to charge or hold an amount from a payer and follows it to its end.",
+  "parameters": {
+   "on": "action, move or timed move",
+   "amount": "calc",
+   "payer": "expression, with a stored method or a link",
+   "mode": "charge | hold then capture | link with expiry",
+   "refund": "{on, amount: calc, up_to: what was captured}",
+   "result": "provider state to move of the record",
+   "unknown": "{ask_every: duration, give_up: duration}"
+  },
+  "guarantee": "One charge per event even if sent again or confirmed twice; the record moves only on a confirmation signed by the provider; never captured or refunded above what was held or charged; an unknown result stays pending and is asked for.",
+  "not": "Say what is owed, store card numbers, pay somebody (Payout), or win a dispute of the charge."
+ },
+ {
+  "name": "Outside request",
+  "born": "02-02",
+  "does": "Sends one typed message about a record to a named connector and keeps its typed answer.",
+  "parameters": {
+   "on": "action, move or timed move",
+   "connector": "name; address and key come from the environment",
+   "send": "fields to expressions",
+   "answer": "typed fields and allowed values",
+   "result": "answer to move or set of the record",
+   "unknown": "{retry: list of durations, give_up: move}",
+   "receive": "typed messages that the connector may start by itself, each an Action"
+  },
+  "guarantee": "It leaves after commit with the same identifier in every retry; an answer counts once; an answer of another shape is refused; nothing is taken as yes by silence.",
+  "not": "Translate the protocol of the other system (that is the connector, outside the engine), or undo what the other did."
+ },
+ {
+  "name": "Live position",
+  "born": "02-03",
+  "does": "Receives the stream of positions of a device or vehicle and gives the last one, the path and the crossing of a zone.",
+  "parameters": {
+   "of": "record type",
+   "while": "filter: when positions are accepted",
+   "every": "duration",
+   "stale_after": "duration",
+   "crossing[]": "{zone or point with radius, enter | leave, move or action}",
+   "keep": "duration"
+  },
+  "guarantee": "Positions are ordered by the time of the device; an old one never replaces a newer one; a stale one is marked; each crossing fires once; nothing is stored outside `while`.",
+  "not": "Prove that the device was not tampered with, give the arrival time, or draw the map."
+ },
+ {
+  "name": "Offer round",
+  "born": "02-03",
+  "does": "Offers one job to candidates, one after another or in groups, until somebody accepts.",
+  "parameters": {
+   "for": "record type and state that opens the round",
+   "candidates": "{type, where: filter}",
+   "order": "list of expressions over the candidate",
+   "at_a_time": "int",
+   "answer_in": "duration",
+   "rounds[]": "{after: int refusals or duration, change: filter or amount}",
+   "nobody": "move"
+  },
+  "guarantee": "Only one can accept, the first; who refused is not asked again in the round unless the terms change; an offer out of time cannot be accepted; every offer and answer is kept.",
+  "not": "Force anybody, work out the best match of many jobs and many candidates, or set the price by itself beyond the declared rounds."
+ },
+ {
+  "name": "Stop ordering",
+  "born": "02-03",
+  "does": "Puts the stops of one or several vehicles or persons in an order that respects windows and capacity and shortens the trip.",
+  "parameters": {
+   "stops": "filter over a record type with point, window, service time and load",
+   "carriers": "filter with start, end, capacity and hours",
+   "before": "pairs that must go in order (pick up, deliver)",
+   "minimise": "time | distance | lateness",
+   "fixed": "stops already started or locked",
+   "out_of_plan": "move for the stops that do not fit"
+  },
+  "guarantee": "The plan never breaks a window, a capacity, a pair or a locked stop; what does not fit is listed; the plan is a stored proposal until an action accepts it.",
+  "not": "Promise the best plan that exists, know the traffic that the map does not give, or change the plan by itself after acceptance."
+ },
+ {
+  "name": "Forecast",
+  "born": "02-03",
+  "does": "Gives the expected value of a quantity for a coming period or case from the past records of the same kind.",
+  "parameters": {
+   "over": "record type and filter",
+   "measure": "count, sum or a number field",
+   "by": "fields that make the group",
+   "season": "hour | weekday | month | none",
+   "window": "how far back",
+   "gives": "typical value, low and high",
+   "least": "int: cases below which it gives null"
+  },
+  "guarantee": "The same past gives the same number; it says how many cases it rests on; the figure used is stored with the decision.",
+  "not": "Know of things that never happened before, order, buy or decide with the figure."
+ },
+ {
+  "name": "Masked contact",
+  "born": "02-05",
+  "does": "Lets two persons of a record call or write to each other without seeing the number or address of the other.",
+  "parameters": {
+   "between": "two person expressions of the record",
+   "while": "filter: states in which it is open",
+   "channels": "voice | text",
+   "after": "duration of grace",
+   "record": "bool, with the warning"
+  },
+  "guarantee": "Neither side ever gets the real address; it stops working when the state ends; every contact is logged with time and length.",
+  "not": "Stop somebody from dictating their number, or judge what is said."
+ },
+ {
+  "name": "Scheduled run",
+  "born": "02-09",
+  "does": "Runs one Action by itself at fixed moments, for each record of a filter.",
+  "parameters": {
+   "action": "name",
+   "for_each": "{type, where: filter}, optional",
+   "at": "{unit: hour | day | week | month | year, n: int, on: day or weekday, time}",
+   "calendar": "optional: moves to the next or previous open day",
+   "missed": "run once | run each | skip",
+   "if_refused": "list and go on | stop"
+  },
+  "guarantee": "Once per moment and record, also after a stop of the system; each record in its own transaction; the list of done and refused is kept.",
+  "not": "Run at an instant with other than declared inputs, or decide which cases are right."
+ },
+ {
+  "name": "Payout",
+  "born": "02-09",
+  "does": "Sends money of the business to the account of a third party through a bank or provider and follows it to its end.",
+  "parameters": {
+   "on": "action, move or scheduled run",
+   "to": "account of the holder, usable only when verified",
+   "amount": "calc or balance",
+   "batch": "by day and currency, optional",
+   "approve": "number of persons and amount from which",
+   "result": "provider state to move or Balance entry",
+   "returned": "move and Balance entry"
+  },
+  "guarantee": "One transfer per event; never above the balance it pays; a returned one gives the amount back to the balance; a change of account stops payouts until it is verified again.",
+  "not": "Work out what is due, collect money, or withhold taxes by itself."
+ },
+ {
+  "name": "File import",
+  "born": "03-01",
+  "does": "Takes in a file or batch of rows and turns each into an Action call.",
+  "parameters": {
+   "layout": "columns to typed fields",
+   "action": "name",
+   "key": "fields that identify a row",
+   "bad_row": "list and go on | refuse all",
+   "absent": "move for the records that the new file no longer brings, optional",
+   "totals": "control count and sum, optional"
+  },
+  "guarantee": "The same file twice changes nothing; every row ends as accepted, repeated or refused with its reason; if a control total fails, nothing enters.",
+  "not": "Guess a column, correct a value, or read a file without layout (Reading)."
+ },
+ {
+  "name": "Assisted conversation",
+  "born": "03-02",
+  "does": "Holds the talk with one person on a channel, by text or voice, with a language model that may read declared facts and call declared Actions, and with a person who can take over.",
+  "parameters": {
+   "channel": "chat | voice | mail",
+   "of": "record type and person",
+   "facts": "Views that it may read, as that person",
+   "actions": "Actions that it may call, as that person",
+   "goal": "text with tone and languages",
+   "confirm": "Actions that need an explicit yes",
+   "hand_over": "expression or topics, and to whom"
+  },
+  "guarantee": "It has no more reach than the person: every Guard and Visibility applies to it; each turn and call is kept; after hand over it is silent; an effect exists only if an Action accepted it.",
+  "not": "Guarantee that a sentence is true, decide an exception, or change a record by saying it."
+ },
+ {
+  "name": "Repayment schedule",
+  "born": "03-06",
+  "does": "Works out the periods of a loan: instalment, interest, principal and what remains.",
+  "parameters": {
+   "principal": "money expression",
+   "rate": "{value: decimal, per: year | month, base: 360 | 365 | actual}",
+   "periods": "{n: int, unit}",
+   "method": "equal instalment | equal principal | interest only with final payment",
+   "extras": "charges per period or at the start",
+   "first": "day",
+   "early": "on early payment: shorten | lower | settle"
+  },
+  "guarantee": "The principals add up to exactly what was lent; the last period takes the cents; gives total cost and yearly rate; a schedule accepted is never rewritten, a new one replaces it from a day.",
+  "not": "Decide who may borrow, charge arrears (Interest accrual) or collect."
+ },
+ {
+  "name": "Statement matching",
+  "born": "03-07",
+  "does": "Pairs the entries of two lists that should tell the same thing and leaves what does not pair as open differences.",
+  "parameters": {
+   "left, right": "record types and filters",
+   "keys": "fields that must be equal",
+   "tolerance": "{amount, days}",
+   "groups": "one to one | one to many",
+   "on_match": "move or Follow-on",
+   "difference": "record type with reason and age"
+  },
+  "guarantee": "An entry pairs at most once; an automatic pair needs exactly one candidate; the sum of pairs and differences equals both lists; a pair undone stays in the history.",
+  "not": "Say which of the two is right, or pair by likeness of text (Likeness)."
+ },
+ {
+  "name": "Reading",
+  "born": "03-08",
+  "does": "Reads a file, picture, audio or free text and proposes typed fields with a certainty for each.",
+  "parameters": {
+   "source": "attachment or text field",
+   "fields": "typed fields and allowed values",
+   "accept_from": "certainty by field",
+   "below": "left to a person: move",
+   "check": "expressions that must hold between fields (sum, date)"
+  },
+  "guarantee": "It only proposes: the source stays, who confirmed each field is kept, a value below the certainty or outside the type never enters as good.",
+  "not": "Detect a forged paper, give an opinion, or decide what to do with what it read."
+ },
+ {
+  "name": "Case assignment",
+  "born": "03-10",
+  "does": "Gives a case to one of several persons who can hold many, by turn, load and skill.",
+  "parameters": {
+   "type, into": "record type and field of type ref",
+   "people": "{type, where: filter} with calendar",
+   "skills": "set field that must cover that of the case",
+   "order": "least loaded | by turn | same as last time | priority of the case",
+   "max_open": "int expression",
+   "untouched_for": "duration after which it goes to another"
+  },
+  "guarantee": "A case has one holder at a time; nobody passes max_open; without anybody it stays first in the queue and is given when somebody opens a place; every change of hands is kept.",
+  "not": "Judge the case, keep a stretch of time (Interval booking) or make a roster."
+ },
+ {
+  "name": "Likeness",
+  "born": "04-08",
+  "does": "Compares a name, text or set of fields with those of a list and gives the ones that look alike, with a score.",
+  "parameters": {
+   "value": "text or fields",
+   "against": "record type and filter, or a loaded list with date",
+   "rules": "accents, order of words, sound, edit distance, weight by field",
+   "from": "score that counts as candidate",
+   "gives": "candidates with score, the best first",
+   "decision": "record of confirmed or dismissed by a person"
+  },
+  "guarantee": "The same list and rules give the same candidates; the version of the list is stored; a dismissed pair does not come back unless one of the two changes.",
+  "not": "Say that they are the same person, merge records, or compare pictures."
+ },
+ {
+  "name": "Currency conversion",
+  "born": "04-08",
+  "does": "Turns an amount of one currency into another at a rate with source and moment, and can hold the rate for a time.",
+  "parameters": {
+   "from, to": "currency fields",
+   "rate": "record type with source, pair, moment",
+   "margin": "percent expression",
+   "hold": "duration of the quoted rate",
+   "oldest": "duration: older rates are refused",
+   "round": "per currency, with its decimals"
+  },
+  "guarantee": "The rate, margin and moment are stored with the result; within the hold the same quote gives the same amount; amounts of two currencies are never added.",
+  "not": "Buy the currency, foresee the rate, or cover the loss of a change."
+ },
+ {
+  "name": "Interest accrual",
+  "born": "04-10",
+  "does": "Adds day by day the interest of a balance or debt that changes.",
+  "parameters": {
+   "base": "balance, or charge left of a Receivable, or an account",
+   "rate": "rate table with valid_from",
+   "per": "{360 | 365 | actual}",
+   "from, to": "day expressions, with days of grace",
+   "compound": "none | month | year",
+   "post": "every: period, as entry of a Balance or charge"
+  },
+  "guarantee": "Each day counts once with the balance of its close; fractions of cent are kept until posting; a late or cancelled movement recalculates from its day with a correction entry.",
+  "not": "Set the rate, forgive, or make the schedule of a loan (Repayment schedule)."
+ },
+ {
+  "name": "File output",
+  "born": "04-12",
+  "does": "Writes the rows of a View into a file with a fixed layout for a bank, an authority or another system.",
+  "parameters": {
+   "view": "name and params",
+   "layout": "columns, widths, formats, header and control totals",
+   "period": "day or month",
+   "number": "consecutive per kind",
+   "correct": "complete again | only differences",
+   "receipt": "typed answer that is recorded, optional"
+  },
+  "guarantee": "The file is stored as sent, with its hash; the totals are those of the rows; a period is not sent twice unless as a correction.",
+  "not": "Know the rules of the receiver, pretty documents for people (Document output), or send by itself without an action."
+ },
+ {
+  "name": "Media delivery",
+  "born": "06-02",
+  "does": "Turns a video or audio into the formats that devices need and plays it to who has a permit, keeping the point reached.",
+  "parameters": {
+   "source": "attachment, or live signal",
+   "formats": "list of resolutions and codecs",
+   "permit": "expression asked at the start and every n seconds",
+   "offline": "{allowed: expr, expires: time expression}",
+   "position": "field where the point reached and time seen are stored",
+   "mark": "visible or hidden mark of the viewer: bool",
+   "pieces": "marks from and to that give shorter pieces, each tied to a record (added at 23-12)"
+  },
+  "guarantee": "Without a valid permit there is no key for playing; the permit ends at its moment also for downloads when they connect or expire; the quality follows the connection.",
+  "not": "Choose what to show, judge the content, or stop somebody from filming the screen."
+ },
+ {
+  "name": "Place time",
+  "born": "06-04",
+  "does": "Reads and writes the times of a record in the time zone of its own place and not in that of the sheet.",
+  "parameters": {
+   "zone": "field with IANA name, or that of the point of the record",
+   "fields": "time fields it rules",
+   "repeated_hour": "first | second",
+   "missing_hour": "move forward | refuse"
+  },
+  "guarantee": "The instant is one and the same for everybody; days, windows and calendars of the record are counted in its zone; the rule of the zone at that date is used.",
+  "not": "Know the zone of a person that nobody gave, or change the zone of the sheet for the rest."
+ },
+ {
+  "name": "Recommendation",
+  "born": "06-07",
+  "does": "Orders the items of a type for one person by what that person and similar ones chose before.",
+  "parameters": {
+   "items": "record type and filter (what can be shown)",
+   "signals": "actions with weight (seen, bought, left)",
+   "without_past": "most chosen | by declared tastes",
+   "variety": "at most n per group",
+   "forget": "action that resets the person"
+  },
+  "guarantee": "Nothing outside the filter appears; what was shown and what was chosen are kept; the version of the order is stored.",
+  "not": "Explain a taste, guarantee a sale, or use fields not declared as signals."
+ },
+ {
+  "name": "Data erasure",
+  "born": "06-10",
+  "does": "Deletes or makes anonymous the personal fields of a person when the term ends or on request, wherever the engine keeps them.",
+  "parameters": {
+   "person": "record type",
+   "fields": "by type: delete | anonymise | keep because {reason, until}",
+   "on": "action, or term counted from a date field",
+   "copies": "attachments, index, notices and connectors to be told",
+   "proof": "document"
+  },
+  "guarantee": "Totals and references still hold; what is kept is hidden and has a reason and an end date; the proof lists each place done or pending, and is not issued as complete while one is pending.",
+  "not": "Decide whether the request is lawful, or delete in the systems of others that do not answer."
+ },
+ {
+  "name": "Draft writing",
+  "born": "07-01",
+  "does": "Has a language model write a text or fill declared fields from facts of the record and an instruction, as a draft for a person.",
+  "parameters": {
+   "for": "record type and fields or document blanks",
+   "facts": "Views it may read",
+   "instruction": "text, with tone, language and length",
+   "must_not": "list of terms or facts that stop the draft",
+   "approve": "role that accepts or edits"
+  },
+  "guarantee": "It stays a draft until a person accepts it; draft, final version, facts used and who accepted are kept; it cannot read outside its facts.",
+  "not": "Guarantee that it is right, publish or send by itself, or talk with a person (Assisted conversation)."
+ },
+ {
+  "name": "Search",
+  "born": "07-02",
+  "does": "Finds records and passages of documents by words or by meaning, best first.",
+  "parameters": {
+   "over": "record types with text fields, and attachments",
+   "filters": "fields with a filter",
+   "by": "words | meaning | both",
+   "typing_errors": "bool",
+   "refresh": "on change | every duration",
+   "gives": "record or passage, with source and score"
+  },
+  "guarantee": "Nobody finds what Visibility hides; each passage says from which document and version it comes; what is withdrawn stops appearing.",
+  "not": "Answer the question, say that the document is right, or compare to find duplicates (Likeness)."
+ },
+ {
+  "name": "Linked account",
+  "born": "07-02",
+  "does": "Keeps the permission that somebody gave to act in their account of another system, renews it and withdraws it.",
+  "parameters": {
+   "owner": "record type that gives it",
+   "connector": "name",
+   "scopes": "list",
+   "renew": "before: duration",
+   "on_expiry": "move and notice",
+   "used_by": "Outside requests that may use it"
+  },
+  "guarantee": "The secret is encrypted, never leaves in an answer, a log or a model text; it is used only for its owner; without a valid permission the request fails and says so.",
+  "not": "Send the requests (Outside request), widen the permission, or keep passwords of persons."
+ },
+ {
+  "name": "Staged release",
+  "born": "07-06",
+  "does": "Keeps numbered versions of a set of settings and texts and says which one each case gets, with a share for the new one and a way back.",
+  "parameters": {
+   "of": "record types that make a version",
+   "share": "percent, or filter of who gets it",
+   "stick_to": "field: the same person or case keeps its version",
+   "measure": "Tallies or Ratios compared by version",
+   "stop_if": "expression that goes back",
+   "approve": "role"
+  },
+  "guarantee": "A published version never changes; each case stores its version; going back takes effect for the next case; every change has author and time.",
+  "not": "Say which version is better, or undo what a version already did."
+ },
+ {
+  "name": "Access grant",
+  "born": "07-11",
+  "does": "Gives one person a role over one record and what hangs from it, by somebody who has it, until a date or until it is withdrawn.",
+  "parameters": {
+   "over": "record type at the top and types that hang from it",
+   "roles": "list of roles that can be given",
+   "given_by": "roles, never more than their own",
+   "until": "time expression, optional",
+   "accept": "bool: the person has to accept",
+   "at_least": "int holders of a role that must remain"
+  },
+  "guarantee": "Visibility and Action read it in each call, so a withdrawal has effect at once; one person can have different roles over different records; who gave what is kept.",
+  "not": "Prove who the person is, sign in with another company, or reassign work."
+ },
+ {
+  "name": "Content screening",
+  "born": "09-07",
+  "does": "Classifies a text, picture or sound that a person publishes against a list of forbidden or delicate matters.",
+  "parameters": {
+   "of": "field or attachment",
+   "matters[]": "{name, from: certainty, then: refuse | hide until reviewed | label | let pass and queue}",
+   "lists": "terms, hashes of known files",
+   "on": "actions"
+  },
+  "guarantee": "Nothing is published before its result when the matter says so; matter, certainty and version are kept; a decision of a person wins over that of the screen.",
+  "not": "Judge truth, context or law, sanction the author, or find everything."
+ },
+ {
+  "name": "Record merge",
+  "born": "09-09",
+  "does": "Joins two records of a type that turned out to be the same into one, and can take them apart again.",
+  "parameters": {
+   "type": "record type",
+   "survivor": "expression or choice of the person",
+   "fields": "by field: of the survivor | the newest | the one not null | joined list",
+   "clash": "what to do when two children break a unique key: refuse | keep both apart | join",
+   "undo_for": "duration or forever"
+  },
+  "guarantee": "All references of every type pass to the survivor in one transaction; none is lost; the old identifier leads to the survivor; undoing returns what each one had.",
+  "not": "Find the duplicates (Likeness) or decide that they are the same."
+ },
+ {
+  "name": "Streak",
+  "born": "09-11",
+  "does": "Counts how many periods or facts in a row meet a condition, and the longest run.",
+  "parameters": {
+   "over": "record type and filter",
+   "for": "subject",
+   "unit": "fact | day | week | month | open day of a calendar",
+   "meets": "expression",
+   "allowed_gaps": "int",
+   "reaches": "int that fires a move or Follow-on"
+  },
+  "guarantee": "Late or cancelled facts recalculate the run; the current period does not break it until it ends; exact with calls at once.",
+  "not": "Add amounts (Tally) or prove that the fact is true."
+ },
+ {
+  "name": "Component explosion",
+  "born": "10-01",
+  "does": "Opens a product into its components through all the levels, with quantities.",
+  "parameters": {
+   "parent, child, quantity": "fields of the component record",
+   "waste": "percent field",
+   "valid": "from and to fields or version",
+   "for": "product and quantity, or list",
+   "stop_at": "expression (what is bought)",
+   "lead": "duration field to set back dates"
+  },
+  "guarantee": "It refuses a product that contains itself; it uses the version in force or the one frozen in the order; equal components of several branches are added.",
+  "not": "Subtract stock (Replenishment), choose substitutes, or plan machines."
+ },
+ {
+  "name": "Replenishment",
+  "born": "10-01",
+  "does": "Projects the level of each item by day and proposes what to order, how much and when.",
+  "parameters": {
+   "item": "record type with level",
+   "out": "demands with day, and forecast",
+   "in": "orders on the way with day",
+   "rule": "minimum and maximum | cover of days | exact need",
+   "lead": "duration by item and supplier",
+   "lot": "minimum and multiple",
+   "frozen": "duration in which nothing is touched"
+  },
+  "guarantee": "Each proposal says from which day it would run short and why; it changes no firm order; the same data give the same proposal.",
+  "not": "Place the order, choose the supplier, or foresee demand (Forecast)."
+ },
+ {
+  "name": "Schedule proposal",
+  "born": "10-01",
+  "does": "Places jobs or shifts on resources and hours with rules that must hold and preferences with weight.",
+  "parameters": {
+   "jobs": "filter with duration, needs, earliest and latest",
+   "resources": "filter with calendar and skills",
+   "must": "list from: no overlap, capacity, order between jobs, rest, maximum hours, skill",
+   "prefer[]": "{rule, weight}",
+   "fixed": "filter of what is not moved",
+   "time_limit": "seconds"
+  },
+  "guarantee": "The proposal breaks no rule of `must`; what cannot be placed is listed with the rule that prevents it; it is a draft until an action accepts it.",
+  "not": "Promise the best of all plans, keep the hours (Interval booking), or order trips on a map (Stop ordering)."
+ },
+ {
+  "name": "Lot stock",
+  "born": "10-02",
+  "does": "Keeps the level of an item by lot, with expiry and condition, and says from which lot to take.",
+  "parameters": {
+   "item, lot": "record types",
+   "expiry": "day field, optional",
+   "condition": "states of the lot that can be used",
+   "take": "first expired | first in | named",
+   "least_life": "duration that must remain, by use",
+   "place": "record type, optional"
+  },
+  "guarantee": "No lot goes below zero; a blocked or expired lot cannot be taken; every movement names its lot; the sum of lots is the level of the item.",
+  "not": "Say what was made with what (Link tracing), or value it (Stock valuation)."
+ },
+ {
+  "name": "Stock valuation",
+  "born": "10-03",
+  "does": "Gives the cost of what enters, leaves and remains of each item.",
+  "parameters": {
+   "item": "record type",
+   "method": "weighted average | first in first out | by lot | standard",
+   "in": "cost of the entry, with later expenses shared out",
+   "out": "movements that take cost and the record that receives it",
+   "close": "month from which nothing changes"
+  },
+  "guarantee": "Value of entries equals that of exits plus what remains, to the cent; an exit keeps its cost; a late cost after the close goes in as adjustment.",
+  "not": "Keep quantities (Stock), set prices, or write accounting entries."
+ },
+ {
+  "name": "Link tracing",
+  "born": "10-03",
+  "does": "Follows links between records in both directions through any number of steps and gives all that is reached.",
+  "parameters": {
+   "links": "record types with their two references",
+   "from": "record or filter",
+   "direction": "back | forward | both",
+   "while": "expression over the link",
+   "depth": "int or no limit",
+   "gives": "list with path and distance"
+  },
+  "guarantee": "It ends even if there are circles; each record comes once with its shortest path; the list belongs to one moment and can be stored.",
+  "not": "Find links that nobody recorded, or act on what it finds (Follow-on or Scheduled run)."
+ },
+ {
+  "name": "Sensor watch",
+  "born": "10-05",
+  "does": "Receives readings or counters of devices and fires when a condition lasts long enough.",
+  "parameters": {
+   "device": "record type",
+   "measure": "number or state, with unit",
+   "rules[]": "{condition: expression, for: duration, clears: expression, then: move or action}",
+   "silence": "duration without readings that counts as fault",
+   "keep": "raw for a time and summary by hour"
+  },
+  "guarantee": "Readings are ordered by the time of the device and repeated ones count once; a rule fires once until it clears; silence is never taken as normal.",
+  "not": "Command the device (Outside request), calibrate it, or foresee a fault."
+ },
+ {
+  "name": "Random draw",
+  "born": "10-07",
+  "does": "Chooses at random n records of a filter, or puts them in random order, in a way that can be proved.",
+  "parameters": {
+   "from": "type and filter",
+   "n": "int expression or rate table",
+   "weight": "expression, optional",
+   "by_group": "field, to take some of each",
+   "seed": "secure random, or published before"
+  },
+  "guarantee": "Each one has the chance declared; list, seed and result are stored, and repeating with them gives the same; it cannot be drawn twice for the same purpose.",
+  "not": "Judge who may take part, or make up for a filter that leaves somebody out."
+ },
+ {
+  "name": "Outside mirror",
+  "born": "11-02",
+  "does": "Keeps a copy of some records of the engine equal in one or more other systems.",
+  "parameters": {
+   "what": "View and fields",
+   "to[]": "connector and correspondence of identifiers",
+   "send": "on change, joined within a duration",
+   "check": "every duration compares both",
+   "behind": "duration after which it fires a move",
+   "wins": "engine | other | by field"
+  },
+  "guarantee": "Only the last state is sent and never an older one after a newer; each target shows confirmed, pending or behind; a record without correspondence is not sent.",
+  "not": "Avoid by itself that two places sell the same last unit, or translate the protocol."
+ },
+ {
+  "name": "Token vault",
+  "born": "12-01",
+  "does": "Changes a sensitive value for a token that means nothing outside, and gives the value only to a declared use.",
+  "parameters": {
+   "value": "card | account | identity number | secret",
+   "token": "random | keeps last digits",
+   "uses": "connectors and roles that may ask for the value",
+   "keep": "duration or event",
+   "never_kept": "fields used once and thrown away"
+  },
+  "guarantee": "The value is never in a record, a view or a log; each use leaves who, when and what for; the same value can give the same token by declared scope.",
+  "not": "Check that the value is good, or pass an audit of the industry by itself."
+ },
+ {
+  "name": "Accounting journal",
+  "born": "13-01",
+  "does": "Writes balanced entries in accounts for what happens to the records, and closes periods.",
+  "parameters": {
+   "accounts": "record type with kind",
+   "rules[]": "{on: action, move or run, lines: list of {account: expr, debit | credit: calc, dimension fields}}",
+   "day": "day expression",
+   "close": "action that shuts a period",
+   "after_close": "refuse | next open period"
+  },
+  "guarantee": "Every entry adds up to zero; none is changed or deleted, it is reversed by another; one event writes once; nothing enters a closed period.",
+  "not": "Say which account the law wants, value stock, or file taxes."
+ },
+ {
+  "name": "Format check",
+  "born": "13-02",
+  "does": "Checks that a text is a well formed identifier of a known kind, with its check digit.",
+  "parameters": {
+   "field": "text field",
+   "kind": "choice of the library: bank account, card, tax number by country, plate, barcode, email, phone; or fixed positions of digits and letters",
+   "check_digit": "algorithm of the library with its weights",
+   "error": "as in Guard"
+  },
+  "guarantee": "The same text always gives the same answer; it is stored in one normal form.",
+  "not": "Prove that the account or person exists (Outside request) or guess the right one."
+ },
+ {
+  "name": "Hour bands",
+  "born": "13-05",
+  "does": "Splits a stretch of time into the parts that fall in each class of hour.",
+  "parameters": {
+   "from, to": "times",
+   "bands": "{class, calendar or weekdays, from, to}, with order of priority",
+   "minus": "list of pauses",
+   "above": "{hours by day or week, class}",
+   "round": "minutes and mode"
+  },
+  "guarantee": "The parts add up to exactly the stretch, also over midnight, holidays and change of clocks; each minute has one class.",
+  "not": "Pay the hours (Calculation with Rate table) or authorise them."
+ },
+ {
+  "name": "Approval route",
+  "born": "13-06",
+  "does": "Takes a request through the persons who must approve it, worked out from amount, kind and hierarchy.",
+  "parameters": {
+   "for": "record type and state",
+   "steps[]": "{who: role, or superior of n levels, when: expr, up_to: amount}",
+   "together": "all | any | n of them",
+   "deputy": "record of delegation with dates",
+   "no_answer": "{remind: duration, go_up: duration}",
+   "change": "fields that send it back to the start"
+  },
+  "guarantee": "Nobody approves their own request nor twice in the same route; the route is frozen when it starts; each decision keeps who, for whom, when and what they saw.",
+  "not": "Judge the request, or sign a text (Signed acceptance)."
+ },
+ {
+  "name": "Apportionment",
+  "born": "13-09",
+  "does": "Splits an amount or quantity among several lines, by weight or by priority, with limits for each.",
+  "parameters": {
+   "amount": "calc",
+   "among": "type and filter",
+   "by": "weight: expr | priority: fields",
+   "floor, cap": "expression for each line",
+   "protect": "expression: part that is not touched",
+   "round": "unit of split",
+   "leftover": "largest remainder | first | last | to nobody"
+  },
+  "guarantee": "The parts add up to exactly what was split; no line passes its cap; the same data give the same split; every part keeps its weight.",
+  "not": "Set the weights, collect the parts, or repeat by period (Series)."
+ },
+ {
+  "name": "Offline work",
+  "born": "15-03",
+  "does": "Lets a device read a set of records and call actions without connection, and joins them when it returns.",
+  "parameters": {
+   "takes": "Views copied to the device, with age limit",
+   "actions": "those allowed offline",
+   "clash[]": "by action or field: refuse and tell | last by device time | the greatest | add both",
+   "max_age": "duration after which it stops",
+   "order": "by time of the device"
+  },
+  "guarantee": "Each action enters once with the time it was made and passes all its checks on arrival; what is refused stays visible to its author; nothing is overwritten without a rule.",
+  "not": "Promise stock or places while offline, or trust the clock of the device without limit."
+ },
+ {
+  "name": "Distribution measure",
+  "born": "15-05",
+  "does": "Gives the median, a percentile, the spread or the odd values of a set of numbers.",
+  "parameters": {
+   "over": "record type, filter and field",
+   "by": "group fields",
+   "gives": "median | percentile p | deviation | rank of one value | odd when beyond n deviations or p",
+   "least": "int below which it gives null",
+   "trim": "percent left out at the ends"
+  },
+  "guarantee": "Exact over the rows of one moment, with the same rule for ties and gaps; says how many it used.",
+  "not": "Explain why a value is odd, foresee (Forecast), or act on it."
+ },
+ {
+  "name": "Free slot search",
+  "born": "16-01",
+  "does": "Looks for the stretches in which everything that a booking needs is free at once.",
+  "parameters": {
+   "needs[]": "{resource type, filter, part of the duration that it uses}",
+   "length": "duration expression, with preparation",
+   "between": "from and to",
+   "calendars": "of each resource",
+   "step": "duration",
+   "order": "soonest | fewest gaps | preferred person first",
+   "max": "int"
+  },
+  "guarantee": "Each slot offered was free at that moment in all calendars and bookings; the order is always the same.",
+  "not": "Keep the slot (Interval booking), move others, or plan many at once (Schedule proposal)."
+ },
+ {
+  "name": "Basket offers",
+  "born": "22-04",
+  "does": "Applies to a basket the offers in force and finds the combination allowed that costs the buyer least.",
+  "parameters": {
+   "offers[]": "{kind: n for m | set price | percent of the cheapest | gift | by total, items: filter, quantity, valid, funded_by}",
+   "add_up": "groups that exclude each other",
+   "limit": "uses per buyer and in total",
+   "line": "how the discount is shared among lines",
+   "order": "which wins on equal result"
+  },
+  "guarantee": "Each unit counts in one offer of a group at most; no line goes below zero; the discount by line and who pays it are stored; the same basket gives the same result.",
+  "not": "Create the offers, know the margin (Guard), or charge."
+ },
+ {
+  "name": "Picture recognition",
+  "born": "22-12",
+  "does": "Finds and counts in a picture the objects of a declared list and measures where they are.",
+  "parameters": {
+   "source": "attachment",
+   "classes": "record type with example pictures",
+   "gives": "class, count, position, share of the picture, certainty",
+   "accept_from": "certainty",
+   "same_as_before": "bool: warns of a repeated picture",
+   "below": "move to a person"
+  },
+  "guarantee": "The result is a proposal with its certainty and the version of the list; the picture stays; what a person corrects wins and is kept.",
+  "not": "Read texts (Reading), judge forbidden content (Content screening), or recognise who a person is."
+ },
+ {
+  "name": "Global match",
+  "born": "24-04",
+  "does": "Pairs many of one side with many of the other at once so that the sum of preferences is the highest within the limits.",
+  "parameters": {
+   "left, right": "record types and filters",
+   "score": "expression over the pair",
+   "capacity": "int expression of each side",
+   "forbidden": "expression over the pair",
+   "stable": "bool: nobody prefers each other to what they got",
+   "fixed": "pairs not touched",
+   "time_limit": "seconds"
+  },
+  "guarantee": "No forbidden pair and no capacity passed; who stays without pair is listed; ties break by a declared field or draw; it is a proposal until an action accepts it.",
+  "not": "Set the score, place in time (Schedule proposal), or attend one by one as they arrive (Offer round)."
+ },
+ {
+  "name": "Unit combination",
+  "born": "28-01",
+  "does": "Chooses several units of a pool that together serve one record, side by side if asked, and keeps them all.",
+  "parameters": {
+   "type, into": "record type and list field",
+   "pool": "type and filter",
+   "need": "int expression (persons, size)",
+   "joins": "record type that says which units can be put together and what they hold",
+   "prefer": "fewest units | least waste | order of fields",
+   "keep": "states, or from and to",
+   "none": "refuse | leave empty"
+  },
+  "guarantee": "All or none are kept; no unit has two keepers at once; a unit alone is preferred if it serves; the same state gives the same choice.",
+  "not": "Move the records that already have units, or plan the whole day (Schedule proposal)."
+ },
+ {
+  "name": "Live capture",
+  "born": "31-02",
+  "does": "Takes photos or video with the camera at that very moment, following a list of shots, with place and time.",
+  "parameters": {
+   "shots": "ordered list: name, sample picture, required",
+   "from": "camera only | camera or files",
+   "place": "point and radius in which it is valid",
+   "link": "{duration, uses}",
+   "checks": "sharp, bright, not a picture of a screen: certainty",
+   "to": "kind of File attachment"
+  },
+  "guarantee": "Every shot carries time of the server, place and device; it cannot come from the gallery if so declared; what is missing or doubtful is said on the spot.",
+  "not": "Say what is in the picture (Picture recognition), prove by itself that nobody cheats, or store it (File attachment)."
+ },
+ {
+  "name": "Paced entry",
+  "born": "35-02",
+  "does": "Lets people into a sale or procedure at the rate it can bear, in an order that nobody can jump.",
+  "parameters": {
+   "to": "actions that need a turn",
+   "opens": "time expression",
+   "before_opening": "random order at opening | order of arrival",
+   "rate": "admitted per minute, or most inside at once",
+   "stay": "duration inside",
+   "one_per": "person | account | code",
+   "first": "filter with earlier entry"
+  },
+  "guarantee": "Without a turn in force the action is refused also by direct link; the place survives a reload; a turn serves one person and ends; the order can be proved.",
+  "not": "Keep the item (Stock, Unit assignment), tell a person from a robot with certainty, or promise that something will be left."
+ },
+ {
+  "name": "Rotating pass",
+  "born": "35-04",
+  "does": "Gives a record a credential for one holder that changes every few seconds and is checked by a reader, also without network.",
+  "parameters": {
+   "for": "record type and holder",
+   "every": "seconds",
+   "valid": "window and expression",
+   "shown": "QR | barcode | radio",
+   "uses": "int, with exit and return: bool",
+   "reissue_on": "actions (transfer, loss)",
+   "reader": "devices, with list for offline work"
+  },
+  "guarantee": "Only one credential is alive for each record; reissuing kills the one before; a copy of the image is useless after its seconds; each reading keeps reader, time and result.",
+  "not": "Check that the bearer is the holder, open the door (Outside request), or stop two readers without network from admitting the same one until they meet."
+ },
+ {
+  "name": "Demand pricing",
+  "born": "36-07",
+  "does": "Moves a price or multiplier up or down by the demand and the supply left, inside limits.",
+  "parameters": {
+   "of": "record type: zone, date, class",
+   "signals": "Tallies, Ratios or Forecasts with weight",
+   "steps": "table of signal to change",
+   "limits": "floor, cap, largest change each time, legal cap",
+   "every": "duration",
+   "approve": "expression that needs a person"
+  },
+  "guarantee": "Never outside the limits; what was already quoted or confirmed keeps its price; every value has time and signals that caused it; without fresh signals it goes back to the base.",
+  "not": "Know the right price, look at the person who buys, or apply it to records already confirmed."
+ },
+ {
+  "name": "Document seal",
+  "born": "39-01",
+  "does": "Seals a file in the name of the business with its digital certificate and gives it a code by which anybody can check it.",
+  "parameters": {
+   "files": "Document output, File output or attachment",
+   "certificate": "record with holder, validity and place of the key",
+   "format": "PDF | XML | hash only",
+   "time_stamp": "authority, optional",
+   "check_page": "fields shown to who has the code",
+   "expires_soon": "duration of warning"
+  },
+  "guarantee": "A change of one byte is noticed; an expired certificate or one of another holder does not seal; the code leads only to the declared fields and to the state in force.",
+  "not": "Record the acceptance of persons (Signed acceptance), obtain the certificate, or send the file."
+ },
+ {
+  "name": "Anonymous inbox",
+  "born": "42-11",
+  "does": "Receives messages and files from somebody who is not identified and lets both sides go on talking by a code.",
+  "parameters": {
+   "to": "record type and roles that read",
+   "code": "given once to the sender, to return",
+   "keeps": "nothing of the sender: address, device and exact time are not stored",
+   "files": "formats, with hidden data removed: bool",
+   "reveal": "only by action of the sender",
+   "term": "duration of the talk"
+  },
+  "guarantee": "Nobody of the business, the administrator included, can see where it came from; the code is stored only as a hash; who read each message is kept.",
+  "not": "Judge whether it is true, protect the sender from what they tell of themselves, or clean marks inside a picture."
+ },
+ {
+  "name": "Auction clearing",
+  "born": "44-12",
+  "does": "Takes the bids in force for a place, lot or quantity and works out who wins and what each one pays.",
+  "parameters": {
+   "for": "record type, or each request",
+   "bids": "record type with amount, quantity and limit",
+   "order": "expression: amount by quality",
+   "price": "own bid | next bid | single price of cut",
+   "reserve": "money expression",
+   "budget": "Balance that caps the bidder",
+   "secret_until": "time expression, optional",
+   "ties": "first | draw"
+  },
+  "guarantee": "The same bids give the same result; nobody pays above their bid or their budget; nobody sees others' bids before the declared time; bids, order and price are stored.",
+  "not": "Collect, find false bids, or keep an open bidding with a clock (Lifecycle and Guard do that)."
+ },
+ {
+  "name": "Group forming",
+  "born": "47-01",
+  "does": "Takes persons or parties that wait and forms groups of a fixed size that are balanced and compatible.",
+  "parameters": {
+   "waiting": "record type and filter, single or in parties",
+   "size": "members per side and number of sides",
+   "near": "fields with allowed difference (level, region)",
+   "widen": "how the difference grows with the wait",
+   "apart": "expression that prevents two together",
+   "accept": "duration in which all must say yes"
+  },
+  "guarantee": "Nobody is in two groups at once; parties are never split; who does not accept leaves and the rest keep their turn; every group stores the difference it was made with.",
+  "not": "Measure the level of each person, give them a place (Unit assignment), or guarantee an even result."
+ }
+]

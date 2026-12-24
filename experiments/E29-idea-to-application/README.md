@@ -1,10 +1,10 @@
 # E29: Do real businesses fit in the machines?
 
-**On paper the bet holds: 93% of the rules of six unseen businesses are done by 24 mechanisms with parameters only. Whole flows do not run out, so the part is the mechanism. Now the engine is built.** The factory of [`docs/factory.md`](../../docs/factory.md) stands on one bet: that the rules of ordinary businesses can be filled in as an order for a few sealed machines, with almost no code written for each one. If that is false there is nothing to build. This experiment tests the bet first on paper, then with an engine, and last with the whole line, from the idea to the application.
+**On paper the bet holds: 93% of the rules of six unseen businesses are done by 24 mechanisms with parameters only. Whole flows do not run out, so the part is the mechanism. For businesses of every kind about 70 are needed, not 24. Now the engine is built.** The factory of [`docs/factory.md`](../../docs/factory.md) stands on one bet: that the rules of ordinary businesses can be filled in as an order for a few sealed machines, with almost no code written for each one. If that is false there is nothing to build. This experiment tests the bet first on paper, then with an engine, and last with the whole line, from the idea to the application.
 
 | Field | Value |
 | --- | --- |
-| Status | Stages 0, 0b, 0c and 0d `reported` (2026-12-24). 0e running. Stage 1 `designed`, the others `proposed` |
+| Status | Stages 0, 0b, 0c and 0d `reported` (2026-12-24). 0e too. Stage 1 running, the others `proposed` |
 | Kind | exploratory, in stages |
 | Dates | Designed 2026-12-24. Not run |
 | Theses | T33 (proposed), and T28, defined in [`docs/theses.md`](../../docs/theses.md) |
@@ -238,6 +238,40 @@ The marks are in [`data/lines-1.csv`](data/lines-1.csv) and [`data/lines-2.csv`]
 - **What it means.** A catalog of finished flows (a booking, a collection, a refund) would need hundreds of parts and still miss. **The approach P4 of [`product.md`](../../docs/product.md), whole blueprints, gets weaker.** It says nothing yet of smaller parts, which is what stages 0 and 0e look at.
 
 The flows are in [`data/flows/`](data/flows/), and the types in `data/types-1.csv`, `types-1.json`, `types-2.csv` and `types-2.json`.
+
+### Stage 0e (2026-12-24): the mechanisms run low, and they are many more than 24
+
+**By the letter of the rule they do not run out,** because one of the two counts passes 100 in all. The curve says something better than the verdict, and the total something worse than what stage 0 let think.
+
+| New mechanisms, by 12 businesses | Order 1 | Order 2 |
+| --- | --- | --- |
+| Businesses 1 to 12 | 47 | 52 |
+| 13 to 24 | 11 | 19 |
+| 25 to 36 | 5 | 7 |
+| 37 to 48 | **4** | **3** |
+| New per business at the end | 0.33 | 0.25 |
+| In all, with the 24 | 91 | **105** |
+| Flows with something made to measure | 10 of 576 (1.7%) | 7 (1.2%) |
+
+- **The assistant expected** 55 in all, 0.3 at the end and 15% made to measure.
+- **It almost flattens.** The last 12 businesses add 3 or 4 mechanisms, against 73 and 77 types of flow in stage 0d. That is the size of a part.
+- **The 24 alone finish almost no real flow: 1 of 576 in one count and 7 in the other.** Nearly every flow sends a notice, keeps a file, charges, or calls another system. The 93% of stage 0 is of the rules of small and narrow services, whose briefs asked for none of that.
+- **How many are needed.** Adding the most used first to the 24, the flows that have everything:
+
+| Mechanisms added | Order 1 | Order 2 |
+| --- | --- | --- |
+| 12 | 33% | 24% |
+| 20 | 49% | 40% |
+| 30 | 67% | 58% |
+| 40 | 79% | 71% |
+| 50 | 89% | 82% |
+
+- **So a factory for any business has about 70 machines, and there is no short cut in the first ten.** It can be reached family by family: a business that arrives after its relatives brings almost nothing new.
+- **The two agents add almost the same first ones,** with other names: notices, files, documents, charges, signed acceptance, calls to other systems, scheduled work, payouts, conversation with an agent.
+- **What makes these numbers kind to the idea.** The flows are told in few lines. When each agent read 20 flows again, 3 and 2 had something that no mechanism does. "Call to another system" hides one connector for each partner, in 167 and 98 flows. And 7 and 6 of the new ones appear in one business only.
+- **An accident.** The agent of order 1 wrote over a draft of the agent of order 1 of stage 0d, which had already finished, and saw some words of it. Nothing of the results was lost.
+
+The data are in `data/parts-1.csv`, `parts-1.json`, `parts-2.csv` and `parts-2.json`.
 
 ## 5. Deviations
 
