@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r39",
+    "text": "Instructors without lessons that month are in the report too, with zeros.",
+    "question": "Does the report include instructors who gave no lessons that month?",
+    "answer": "Yes, every instructor is in it. Those without lessons have 0 done, 0 missed and 0 pay."
+  },
+  {
+    "id": "r37",
+    "text": "The only rounding is at the end, on the pay of the whole month, to the nearest cent, with half a cent up.",
+    "question": "How is the pay rounded?",
+    "answer": "Only once, on the total of the instructor for the month, to the nearest cent, with half a cent up. Single lessons are not rounded."
+  },
+  {
+    "id": "r20",
+    "text": "Cancelled lessons do not count towards any limit.",
+    "question": "Do cancelled lessons count towards the limits on lessons?",
+    "answer": "No, a cancelled lesson does not count towards any limit, of the student or of the instructor."
+  },
+  {
+    "id": "r25",
+    "text": "The list of lessons goes from the earliest `start` to the latest, and those with the same `start` go in the order in which they were booked.",
+    "question": "In which order does the list of lessons come?",
+    "answer": "Earliest start first. Lessons with the same start go in the order in which they were booked."
+  },
+  {
+    "id": "r16",
+    "text": "Our app sends an `Idempotency-Key` header with every booking and every purchase, and a key repeated by the same caller returns what the first call created and does nothing else.",
+    "question": "What happens when the app sends the same booking or purchase twice, for example after a lost connection?",
+    "answer": "The app sends an `Idempotency-Key` header with each booking of a lesson or exam and each purchase. The same key from the same caller returns `201` with what the first call created, and no credits are spent or added again."
+  },
+  {
+    "id": "r18",
+    "text": "A lesson can be cancelled only until the moment it starts.",
+    "question": "Until when can a lesson be cancelled?",
+    "answer": "Until it starts. From the start on, nobody can cancel it."
+  },
+  {
+    "id": "r28",
+    "text": "We take our students to the exam on Tuesdays and Thursdays only.",
+    "question": "On which days can an exam be?",
+    "answer": "Only on Tuesdays and Thursdays. Any other day is refused."
+  },
+  {
+    "id": "r27",
+    "text": "An instructor can only read students who have, or once had, a lesson with them, whatever its status.",
+    "question": "Can an instructor read any student?",
+    "answer": "No, only students who have or had at least one lesson with that instructor, and a cancelled one is enough. Any other student is refused."
+  },
+  {
+    "id": "r33",
+    "text": "After a `failed` exam, the next one is at least 15 days later.",
+    "question": "How soon after failing can a student take another exam?",
+    "answer": "The day of the next exam has to be at least 15 days after the day of the failed one. Exactly 15 is fine."
+  },
+  {
+    "id": "r21",
+    "text": "Cancelling a lesson that is already `cancelled` returns it as it is and changes nothing.",
+    "question": "What happens if somebody cancels the same lesson twice?",
+    "answer": "The second call answers `200` with the lesson as it is. Nothing changes and no credit comes back again."
+  },
+  {
+    "id": "r23",
+    "text": "A `missed` lesson does not give the credit back.",
+    "question": "Does the student get the credit back for a missed lesson?",
+    "answer": "No, the credit of a missed lesson is lost."
+  },
+  {
+    "id": "r10",
+    "text": "Nobody books a lesson more than 30 days ahead.",
+    "question": "How far ahead can a lesson be booked?",
+    "answer": "At most 30 days before it starts, also for the back office. Anything further away is refused."
+  }
+]

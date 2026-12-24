@@ -11,11 +11,11 @@ import { loadStack, listFiles } from '../src/workspace.mjs';
 import { TASK_NAMES, loadTask } from '../src/tasks.mjs';
 import { SUITES } from '../src/judge.mjs';
 import { bothSuitesPerfect } from '../src/report.mjs';
-import { AGENT_ARMS, buildAgentPrompt, usesClient } from '../src/prompts.mjs';
+import { AGENT_ARMS, buildAgentPrompt, usesClient, usesStart } from '../src/prompts.mjs';
 import { installContract, installGauge } from '../src/gauge/install.mjs';
 import { startPsp } from '../src/psp.mjs';
 import { installCatalog, loadPieces } from '../src/catalog/install.mjs';
-import { collectChanges, clientFile, contractFiles, handFiles } from '../src/solvers/agent.mjs';
+import { collectChanges, clientFile, contractFiles, folderHash, handFiles, startFolder } from '../src/solvers/agent.mjs';
 import { claudeCode } from '../src/solvers/claude-code.mjs';
 import { codex } from '../src/solvers/codex.mjs';
 import { createSolver } from '../src/solvers/index.mjs';
@@ -70,7 +70,9 @@ test('the prompts of the arms differ only in one part, and the brief says nothin
     const [workshop, ...others] = AGENT_ARMS.map((arm) => buildAgentPrompt({ stack, arm, task, feedback: '', client: usesClient(arm) ? 'Answer: until ten.' : null }).split('\n\n---\n\n'));
     for (const other of others) {
       assert.equal(other.length, workshop.length + 1);
-      assert.equal(other.filter((p) => !workshop.includes(p)).length, 1);
+      // The arm that changes a service that exists says so in its first line too.
+      assert.equal(other.filter((p) => !workshop.includes(p)).length, other[0] === workshop[0] ? 1 : 2);
+      assert.equal(other[0] === workshop[0], !usesStart(AGENT_ARMS[others.indexOf(other) + 1]));
     }
     assert.doesNotMatch(workshop.filter((p) => !p.includes(task.texts[0].slice(0, 200))).join('\n'), /pieces|catalog/); // a client may speak of pieces
   }
@@ -121,6 +123,18 @@ test('the gauge of the arm workshop-mixed takes the checks by hand of its run to
   assert.throws(() => handFiles(dir, 'shop', 2), /no checks by hand/);
   const tools = tmp(t); installContract(tools, contractFiles(dir, 'shop', 1), handFiles(dir, 'shop', 1));
   assert.match(fs.readFileSync(path.join(tools, 'gauge'), 'utf8'), /contract\.mjs" "[^"]*contract-2\.mjs" "[^"]*checks\.mjs" "\$@"/);
+});
+
+test('a run that changes a service takes the one of its number, and another service gives another hash', (t) => {
+  const dir = tmp(t); fs.mkdirSync(path.join(dir, 'start-shop-1', 'lib'), { recursive: true });
+  assert.throws(() => startFolder(dir, 'shop', 1), /no service in start-shop-1/);
+  fs.writeFileSync(path.join(dir, 'start-shop-1', 'package.json'), '{}'); fs.writeFileSync(path.join(dir, 'start-shop-1', 'lib', 'a.ts'), '1');
+  assert.throws(() => startFolder(dir, 'shop', 2), /no service in start-shop-2/);
+  const before = folderHash(startFolder(dir, 'shop', 1));
+  fs.writeFileSync(path.join(dir, 'start-shop-1', 'lib', 'a.ts'), '2');
+  assert.notEqual(folderHash(startFolder(dir, 'shop', 1)), before);
+  const prompt = buildAgentPrompt({ stack: loadStack('nextjs'), task: loadTask('dispatch'), feedback: null, arm: 'workshop-late', client: 'Not after ten.' });
+  assert.match(prompt, /holds a service that was built/); assert.match(prompt, /Not after ten/); assert.doesNotMatch(prompt, /Implement the task below/);
 });
 
 test('the words of the client reach only the arms that have them, each run its own', (t) => {

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "A household can only order for sessions up to its `valid_until`, that day included.",
+    "question": "Which sessions can a household order for, given its valid_until?",
+    "answer": "Only sessions whose day is not later than its valid_until. The valid_until day itself is still fine; a later session is refused."
+  },
+  {
+    "id": "r02",
+    "text": "Changing a household never touches the orders it has already booked.",
+    "question": "What happens to orders already booked when the back office changes the household's data?",
+    "answer": "Nothing. They stay booked exactly as they were, even if the new data would not allow them."
+  },
+  {
+    "id": "r03",
+    "text": "It is only for our team, so a household always gets its own `note` as `null`.",
+    "question": "Can a household read the note that we keep about it?",
+    "answer": "No. The note is only for volunteers and the back office; the household always gets note as null."
+  },
+  {
+    "id": "r04",
+    "text": "Points that are not used by the end of the month are lost.",
+    "question": "What happens to the points a household has not used when the month ends?",
+    "answer": "They are lost. Every month starts with just the points of that month."
+  },
+  {
+    "id": "r05",
+    "text": "When the number of members changes, the points change from the next month on.",
+    "question": "When the number of members changes, from when do the points change?",
+    "answer": "From the next month on. The current month keeps the points of the old number of members."
+  },
+  {
+    "id": "r06",
+    "text": "It never shows less than 0.",
+    "question": "What does points_left show if the household has already spent more than its points allow, for example after its number of members went down?",
+    "answer": "It shows 0, never a negative number."
+  },
+  {
+    "id": "r07",
+    "text": "We refuse a batch whose `best_before` is less than 3 days after today.",
+    "question": "Do we accept food that is about to reach its best-before date?",
+    "answer": "We refuse a batch if its best_before is less than 3 days after today. Exactly 3 days after today is accepted."
+  },
+  {
+    "id": "r08",
+    "text": "The `best_before` day itself still counts as good.",
+    "question": "Can food still be handed over on its best_before day?",
+    "answer": "Yes, that day still counts as good. From the next day on it is not good any more."
+  },
+  {
+    "id": "r09",
+    "text": "Products are listed by name, from A to Z.",
+    "question": "In what order are the products listed?",
+    "answer": "By name, from A to Z."
+  },
+  {
+    "id": "r10",
+    "text": "Two sessions never overlap, but one can start at the moment another ends.",
+    "question": "Can two sessions take place at the same time?",
+    "answer": "No, a session that overlaps another is refused. One can start at the very moment another ends."
+  },
+  {
+    "id": "r11",
+    "text": "Sessions are listed with the earliest first.",
+    "question": "In what order are the sessions listed?",
+    "answer": "By start time, the earliest first."
+  },
+  {
+    "id": "r12",
+    "text": "Food with the earliest `best_before` is set aside first.",
+    "question": "When there are several batches of a product, which one is used first for an order?",
+    "answer": "The one with the earliest best_before, among those still good on the day of the session. Then the next one, if more units are needed."
+  },
+  {
+    "id": "r13",
+    "text": "An order belongs to the month in which its session starts, for the points and for the report.",
+    "question": "If an order is booked in one month for a session in the next, to which month does it belong?",
+    "answer": "To the month in which its session starts. It spends the points of that month and counts in the report of that month."
+  },
+  {
+    "id": "r14",
+    "text": "A session opens for orders 14 days before it starts.",
+    "question": "How long in advance can a household order for a session?",
+    "answer": "From 14 days before the session starts. Earlier orders are refused."
+  },
+  {
+    "id": "r15",
+    "text": "The last moment to order is 24 hours before the session starts.",
+    "question": "Until when can a household order for a session?",
+    "answer": "Until 24 hours before the session starts, that exact moment included. After that we refuse the order."
+  },
+  {
+    "id": "r16",
+    "text": "When a session is full we refuse the order, because we keep no waiting list.",
+    "question": "What happens when somebody orders for a session that is full?",
+    "answer": "The order is refused. There is no waiting list."
+  },
+  {
+    "id": "r17",
+    "text": "If there is not enough of one product, we refuse the whole order and never book a part of it.",
+    "question": "What happens if there is not enough stock for one of the products in an order?",
+    "answer": "The whole order is refused and nothing is booked. We never book a part of it."
+  },
+  {
+    "id": "r18",
+    "text": "A household has at most one `booked` order at a time.",
+    "question": "Can a household have several orders booked at the same time?",
+    "answer": "No, only one booked order at a time. A new one is refused until the other is collected, cancelled or missed."
+  },
+  {
+    "id": "r19",
+    "text": "An order has at most 5 units of the same product.",
+    "question": "Is there a limit of units of the same product in an order?",
+    "answer": "Yes, at most 5 units of each product in one order. More than that is refused."
+  },
+  {
+    "id": "r20",
+    "text": "If the same product comes in two lines of an order, we add them up into one line.",
+    "question": "What if the same product appears in two lines of an order?",
+    "answer": "We add the quantities and keep a single line for that product. The order is treated as if it had come that way."
+  },
+  {
+    "id": "r21",
+    "text": "Our app sends an `Idempotency-Key` header with every new order and batch: when the same person sends a key again, nothing new is created and they get the first answer.",
+    "question": "What happens if the app sends the same new order or batch twice?",
+    "answer": "It sends an Idempotency-Key header with each one. If the same person sends the same key again, nothing new is created and they get the first answer again."
+  },
+  {
+    "id": "r22",
+    "text": "Orders are listed as they were booked, the oldest first.",
+    "question": "In what order are the orders listed?",
+    "answer": "In the sequence in which they were booked, the oldest first, for households and for volunteers."
+  },
+  {
+    "id": "r23",
+    "text": "The list that a volunteer gets leaves out the `cancelled` orders.",
+    "question": "Does the volunteer's list of a session include cancelled orders?",
+    "answer": "No, cancelled orders are left out of that list. Households still see their own cancelled orders."
+  },
+  {
+    "id": "r24",
+    "text": "It is rounded down to a multiple of 10 cents, because we do not keep small coins.",
+    "question": "How is the contribution rounded?",
+    "answer": "Down to a multiple of 10 cents, so 187 becomes 180."
+  },
+  {
+    "id": "r25",
+    "text": "No order pays more than 500 cents.",
+    "question": "Is there a maximum contribution for an order?",
+    "answer": "Yes, 500 cents. An order that would pay more pays 500."
+  },
+  {
+    "id": "r26",
+    "text": "A household that has 6 or more members when it books pays nothing.",
+    "question": "Does every household pay the contribution?",
+    "answer": "No. A household with 6 or more members at the moment of booking pays 0 for that order."
+  },
+  {
+    "id": "r27",
+    "text": "A cancelled order frees its food and its place at once.",
+    "question": "What happens to the food and the place of an order that is cancelled?",
+    "answer": "Both are free again at once, so another household can book them."
+  },
+  {
+    "id": "r28",
+    "text": "The points come back if the order is cancelled at least 12 hours before its session starts, and are lost after that, whoever cancels.",
+    "question": "Does a household get its points back when an order is cancelled?",
+    "answer": "Yes, if it is cancelled 12 hours or more before the session starts. Later than that the points are lost, no matter who cancels."
+  },
+  {
+    "id": "r29",
+    "text": "No order can be cancelled once its session has started.",
+    "question": "Until when can an order be cancelled?",
+    "answer": "Until its session starts. From that moment on we refuse to cancel it."
+  },
+  {
+    "id": "r30",
+    "text": "Cancelling twice is not an error: the second call returns the order and changes nothing.",
+    "question": "What happens if somebody cancels an order that is already cancelled?",
+    "answer": "It is not an error: the call returns the cancelled order as it is and nothing changes."
+  },
+  {
+    "id": "r31",
+    "text": "We hand nothing over before the session starts.",
+    "question": "Can an order be collected before its session starts?",
+    "answer": "No, we refuse that. Food is handed over only from the start of the session."
+  },
+  {
+    "id": "r32",
+    "text": "Only a `booked` order can be collected, so a second tap on the same order is refused.",
+    "question": "What happens if an order is recorded as collected twice, or is not booked any more?",
+    "answer": "It is refused. Only a booked order can be collected, so the second try fails and changes nothing."
+  },
+  {
+    "id": "r33",
+    "text": "This status arrives by itself one hour after the end of the session, and until then the order can still be collected.",
+    "question": "When exactly does an order that nobody collected become missed?",
+    "answer": "By itself, one hour after its session ends. Until that moment it can still be collected."
+  },
+  {
+    "id": "r34",
+    "text": "The food of a `missed` order goes back on the shelves, but its points are not given back.",
+    "question": "What happens to the food and the points of a missed order?",
+    "answer": "The food becomes available again. The points are lost."
+  },
+  {
+    "id": "r35",
+    "text": "A household with 2 `missed` orders from sessions of the last 60 days cannot order.",
+    "question": "Is there any consequence for a household that keeps missing its orders?",
+    "answer": "Yes. If it has 2 or more missed orders from sessions that started in the last 60 days, its new orders are refused."
+  },
+  {
+    "id": "r36",
+    "text": "A household that came several times in the month counts once.",
+    "question": "In the report, does a household that collected several times count once or several times?",
+    "answer": "Once. households is the number of different households that collected in the month."
+  }
+]

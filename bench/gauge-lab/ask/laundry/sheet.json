@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r03",
+    "text": "Customers see only the services with `offered` true, while staff and admin see them all.",
+    "question": "Who sees the services that are not offered?",
+    "answer": "Only staff and admin. A customer who asks for the list gets just the services with offered true."
+  },
+  {
+    "id": "r17",
+    "text": "`ready_by` counts from `drop_off`, and from the real day once we receive the order: it is the third day we are open after it, or the very next one for an express order.",
+    "question": "How is ready_by worked out?",
+    "answer": "It is the third day we are open after the drop-off, or the next day we are open if the order is express. When we receive the order, count again from the day we received it."
+  },
+  {
+    "id": "r33",
+    "text": "In what a customer receives, `staff_id` is always `null`.",
+    "question": "Can customers see which member of staff handled their order?",
+    "answer": "No. For a customer staff_id is always null; staff and admin see the real one."
+  },
+  {
+    "id": "r19",
+    "text": "The smallest total is 1500: an order that comes out lower costs 1500 anyway.",
+    "question": "Is there a minimum price for an order?",
+    "answer": "Yes, 1500. An order that comes out lower, with everything applied, is not refused: it costs 1500."
+  },
+  {
+    "id": "r34",
+    "text": "It covers the `collected` orders, each in the month of the day on which it was collected.",
+    "question": "Which orders go into the sales report of a month?",
+    "answer": "Only the collected ones, each in the month of the day on which it was collected. Cancelled orders and those still in progress do not count."
+  },
+  {
+    "id": "r15",
+    "text": "Only 5 orders for each `drop_off` day can be express, cancelled ones aside.",
+    "question": "Is there a limit of express orders?",
+    "answer": "Yes, 5 for each drop-off day, without counting cancelled ones. The sixth is refused."
+  },
+  {
+    "id": "r27",
+    "text": "More than 90 days after an order was `ready` the clothes go to charity and it can no longer be collected.",
+    "question": "What happens with clothes that nobody collects?",
+    "answer": "After 90 days from the day the order was ready we give them to charity, so it can no longer be collected. Day 90 is still fine. The order stays as ready and nothing is given back."
+  },
+  {
+    "id": "r13",
+    "text": "An order has at most 40 pieces, both when it is booked and when it is received.",
+    "question": "Is there a maximum number of pieces in an order?",
+    "answer": "Yes, 40. It applies when the order is booked and again when it is received; above that it is refused."
+  },
+  {
+    "id": "r04",
+    "text": "Nobody can add to an order a service with `offered` false, but the orders that already have it go on as normal.",
+    "question": "What happens with orders when a service is not offered any more?",
+    "answer": "It cannot be added to any order, neither when booking nor at the counter. Orders that already have it carry on as normal, and it can stay in them when we receive them."
+  },
+  {
+    "id": "r21",
+    "text": "An order can be received from its `drop_off` day until 7 days later, both included.",
+    "question": "Can an order be received on a day other than its drop-off day?",
+    "answer": "Yes, from the drop-off day until 7 days later, both included. Before or after that it is refused."
+  },
+  {
+    "id": "r16",
+    "text": "If a service comes in two lines of the same call, we join them into one.",
+    "question": "What if the same service appears in two lines of an order?",
+    "answer": "Join them into one line with the quantities added up. It is not an error."
+  },
+  {
+    "id": "r02",
+    "text": "A customer who asks for something of another one gets a `404`, as if it did not exist.",
+    "question": "What does a customer get when they ask for the profile or an order of another customer?",
+    "answer": "A 404, exactly as if it did not exist. We do not want them to learn that it is there."
+  }
+]

@@ -30,12 +30,15 @@ export const KIT_ARMS = ['kit-bare', 'kit-tests'];
 // `workshop-answers` and `workshop-told` (E06) add what the client said after the brief: the answers to the questions that somebody
 // asked before the build, or everything that the brief left out, asked or not, which is the most that asking could give.
 // `workshop-chosen` (E23) has the answers to the questions that somebody chose among many.
-export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge', 'workshop-contract', 'line-contract', 'workshop-list', 'workshop-mixed', 'workshop-answers', 'workshop-chosen', 'workshop-told'];
+// `workshop-late` (E25) does not start from the empty project but from a service that another run built, and the client, who has used it,
+// says what is missing.
+export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge', 'workshop-contract', 'line-contract', 'workshop-list', 'workshop-mixed', 'workshop-answers', 'workshop-chosen', 'workshop-told', 'workshop-late'];
 export const usesCatalog = (arm) => arm.startsWith('line');
 export const usesGauge = (arm) => arm.endsWith('-gauge');
 export const usesContract = (arm) => arm.endsWith('-contract') || arm.endsWith('-mixed');
 export const usesHand = (arm) => arm.endsWith('-mixed');
-export const usesClient = (arm) => /-(answers|chosen|told)$/.test(arm);
+export const usesClient = (arm) => /-(answers|chosen|told|late)$/.test(arm);
+export const usesStart = (arm) => arm.endsWith('-late');
 const CATALOG_TEXT = 'This machine has a local catalog of verified pieces of code, reached with the command `pieces` (`pieces list`, `pieces show NAME`, `pieces add NAME`). Look there before writing. When a piece covers part of the task, install it instead of writing that part again, and then change or add only what the task asks for and the piece does not do.';
 const GAUGE_TEXT = 'This machine has an independent gauge for this service, reached with the command `gauge`. It sends real requests to your running service (by default at http://127.0.0.1:8080; `gauge --url URL` for another address) and says what fails. Run it when the service works, fix what it finds and run it again until everything passes. It does not cover everything the task asks for.';
 const CONTRACT_TEXT = `${GAUGE_TEXT} Its checks come from the business rules that somebody else wrote from this same task, so the rules can hold a mistake: when a failure contradicts the task, the task is right.`;
@@ -193,10 +196,13 @@ export function buildMessages({ stack, arm, workspace, feedback, attempt, budget
 export function buildAgentPrompt({ stack, arm, task, feedback, client = null }) {
   if (usesClient(arm) !== Boolean(client)) throw new Error(`the arm ${arm} ${client ? 'does not take' : 'needs'} the words of the client`);
   return [
-    `You are working in an existing ${stack.label} project, in the current directory. Implement the task below completely. Nobody can answer questions: decide by yourself, following the text.`,
+    usesStart(arm)
+      ? `You are working in an existing ${stack.label} project, in the current directory. It holds a service that was built for the task below. The client has used it and says what has to change. Make every change that the client asks for, and keep everything else working as it does now. Nobody can answer questions: decide by yourself, following the text.`
+      : `You are working in an existing ${stack.label} project, in the current directory. Implement the task below completely. Nobody can answer questions: decide by yourself, following the text.`,
     typeof EXTRA[arm] === 'function' ? EXTRA[arm]() : EXTRA[arm],
     task.texts.join('\n\n'),
-    client ? `# What the client said after writing the task\n\nBefore you started, the client was asked about the task. These answers are part of it, and they win where the task says something else.\n\n${client.trim()}` : '',
+    client && usesStart(arm) ? `# What the client says\n\nWhat follows is part of the task, and it wins where the task says something else.\n\n${client.trim()}`
+    : client ? `# What the client said after writing the task\n\nBefore you started, the client was asked about the task. These answers are part of it, and they win where the task says something else.\n\n${client.trim()}` : '',
     [
       '# Environment',
       task.psp

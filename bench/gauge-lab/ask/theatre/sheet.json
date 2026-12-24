@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r19",
+    "text": "Each top-up is at least 500 cents.",
+    "question": "Is there a minimum amount for a top-up?",
+    "answer": "Yes, 500 cents. A smaller top-up is refused."
+  },
+  {
+    "id": "r05",
+    "text": "The list of performances has only those that have not started yet.",
+    "question": "Does the list of performances include the ones that have already taken place?",
+    "answer": "No. It has only performances that have not started yet."
+  },
+  {
+    "id": "r34",
+    "text": "A ticket is refused at any performance that is not its own.",
+    "question": "What happens if somebody shows a ticket for a different performance?",
+    "answer": "It is refused, and the ticket stays unused for its own performance."
+  },
+  {
+    "id": "r33",
+    "text": "Each ticket lets somebody in only once, also when two ushers read it at the same moment: the second reading is refused.",
+    "question": "What happens when the same ticket is read at the door a second time?",
+    "answer": "It is refused. Each ticket lets somebody in only once, and if two ushers read it at the same moment only one of the readings works."
+  },
+  {
+    "id": "r23",
+    "text": "Paying an order that is already `paid` returns it as it is and charges nothing more.",
+    "question": "What happens if a customer pays the same order twice?",
+    "answer": "The second call returns the order as it is, with status `paid`, and charges nothing more."
+  },
+  {
+    "id": "r03",
+    "text": "A performance that has already started cannot be cancelled.",
+    "question": "Until when can the back office cancel a performance?",
+    "answer": "Until it starts. Once it has started, cancelling it is refused."
+  },
+  {
+    "id": "r30",
+    "text": "For an order of somebody else, a customer gets the same answer as for an order that does not exist.",
+    "question": "What should a customer get when they try an order that belongs to another customer?",
+    "answer": "Exactly the same answer as for an order that does not exist, so they cannot tell that it is there. This holds for looking, paying and cancelling."
+  },
+  {
+    "id": "r02",
+    "text": "Two performances never start less than 3 hours apart, not counting the cancelled ones.",
+    "question": "How close together can two performances be?",
+    "answer": "Their starts must be at least 3 hours apart; exactly 3 hours is fine. A new performance closer than that to another one is refused, but cancelled performances do not count."
+  },
+  {
+    "id": "r26",
+    "text": "The seats of a cancelled order go back on sale at once.",
+    "question": "What happens to the seats of an order that is cancelled?",
+    "answer": "They are `free` again at once and any customer can order them."
+  },
+  {
+    "id": "r06",
+    "text": "Cancelled performances stay in the list of performances.",
+    "question": "Do cancelled performances appear in the list of performances?",
+    "answer": "Yes, they stay in it, with status `cancelled`."
+  },
+  {
+    "id": "r31",
+    "text": "No ticket is accepted earlier than 45 minutes before the start.",
+    "question": "From what moment are tickets accepted at the door?",
+    "answer": "From 45 minutes before the start of the performance. Earlier than that, the ticket is refused and stays unused."
+  },
+  {
+    "id": "r29",
+    "text": "Ushers do not see money: in the orders they look up, `total_minor` and `refund_minor` are `null`.",
+    "question": "Should ushers see everything in an order, including what the customer paid?",
+    "answer": "No. When an usher looks up an order, `total_minor` and `refund_minor` are `null`. The rest is the same."
+  }
+]

@@ -1,0 +1,230 @@
+[
+  {
+    "id": "r01",
+    "text": "A new performance has to start in the future.",
+    "question": "Can we create a performance whose start time has already passed?",
+    "answer": "No. A new performance has to start in the future; otherwise it is refused."
+  },
+  {
+    "id": "r02",
+    "text": "Two performances never start less than 3 hours apart, not counting the cancelled ones.",
+    "question": "How close together can two performances be?",
+    "answer": "Their starts must be at least 3 hours apart; exactly 3 hours is fine. A new performance closer than that to another one is refused, but cancelled performances do not count."
+  },
+  {
+    "id": "r03",
+    "text": "A performance that has already started cannot be cancelled.",
+    "question": "Until when can the back office cancel a performance?",
+    "answer": "Until it starts. Once it has started, cancelling it is refused."
+  },
+  {
+    "id": "r04",
+    "text": "The list of performances goes from the earliest `starts_at` to the latest.",
+    "question": "In what order does the list of performances come?",
+    "answer": "By `starts_at`, the earliest first."
+  },
+  {
+    "id": "r05",
+    "text": "The list of performances has only those that have not started yet.",
+    "question": "Does the list of performances include the ones that have already taken place?",
+    "answer": "No. It has only performances that have not started yet."
+  },
+  {
+    "id": "r06",
+    "text": "Cancelled performances stay in the list of performances.",
+    "question": "Do cancelled performances appear in the list of performances?",
+    "answer": "Yes, they stay in it, with status `cancelled`."
+  },
+  {
+    "id": "r07",
+    "text": "The seat plan goes row by row, in the order in which we gave the rows, and by seat number inside each row.",
+    "question": "In what order do the seats of a performance come?",
+    "answer": "Row by row, in the order in which the rows were given when the performance was created, and by seat number inside each row, so `A2` comes before `A10`."
+  },
+  {
+    "id": "r08",
+    "text": "Friends of the theatre can already order 48 hours before `on_sale_at`.",
+    "question": "Do friends of the theatre get to order seats earlier than other customers?",
+    "answer": "Yes. Friends can order from 48 hours before `on_sale_at`; other customers wait until `on_sale_at`."
+  },
+  {
+    "id": "r09",
+    "text": "Once the performance has started, nobody can order seats or pay for a `held` order.",
+    "question": "Until when can people order and pay for the seats of a performance?",
+    "answer": "Until it starts. From the start on, new orders and payments of `held` orders are refused."
+  },
+  {
+    "id": "r10",
+    "text": "An order gets all its seats or none: if any of them is not free, the whole order is refused.",
+    "question": "If only some of the seats a customer asks for are free, what happens to the order?",
+    "answer": "The whole order is refused and no seat is held. An order gets all its seats or none."
+  },
+  {
+    "id": "r11",
+    "text": "A customer can have at most 8 seats of the same performance, adding up all their `held` and `paid` orders.",
+    "question": "Is there a limit on how many seats one customer can have?",
+    "answer": "Yes, 8 seats for the same performance, adding up all their `held` and `paid` orders. An order that would go over 8 is refused."
+  },
+  {
+    "id": "r12",
+    "text": "A customer has at most one `held` order at a time, whatever the performance.",
+    "question": "Can a customer have several unpaid orders open at once?",
+    "answer": "No, only one `held` order at a time, whatever the performance. Another order is refused while they have one `held`."
+  },
+  {
+    "id": "r13",
+    "text": "An order cannot leave a free seat alone, with no other free seat right beside it in its row, unless that seat was already alone before.",
+    "question": "Can customers pick any free seats, even if that leaves a single empty seat between others?",
+    "answer": "No. An order is refused if it leaves a free seat with no other free seat right beside it in its row, also at the end of a row. If that seat was already alone before the order, it does not matter."
+  },
+  {
+    "id": "r14",
+    "text": "`held_until` is 10 minutes after the order is made.",
+    "question": "How long do we keep the seats of an order that is not paid yet?",
+    "answer": "10 minutes. `held_until` is 10 minutes after the order is made."
+  },
+  {
+    "id": "r15",
+    "text": "An order still unpaid at `held_until` becomes `expired`: its seats are free again and it can no longer be paid or cancelled.",
+    "question": "What happens to an order that is still unpaid when `held_until` arrives?",
+    "answer": "It becomes `expired`. Its seats are free again for anybody, and paying or cancelling it is refused."
+  },
+  {
+    "id": "r16",
+    "text": "Our app sends an `Idempotency-Key` header with every new order, and a second call from the same customer with the same key returns the order already made.",
+    "question": "If the app sends the same new order twice, for example after a lost connection, what should happen?",
+    "answer": "The app sends an `Idempotency-Key` header with every new order. A second call from the same customer with the same key returns the order already made and does not make another."
+  },
+  {
+    "id": "r17",
+    "text": "The reduced price of each seat is rounded to the nearest cent, with half a cent up, before adding up the order.",
+    "question": "How do we round the price when the 10% reduction does not give a whole cent?",
+    "answer": "Seat by seat: the reduced price of each seat is rounded to the nearest cent, with half a cent up, and then the seats are added up."
+  },
+  {
+    "id": "r18",
+    "text": "An order of more than 4 seats pays the full price for all of them, friends too.",
+    "question": "Is there a limit on how many seats a friend can buy at the reduced price?",
+    "answer": "The reduction is only for orders of up to 4 seats. If a friend orders more than 4 seats together, all the seats of that order are at full price."
+  },
+  {
+    "id": "r19",
+    "text": "Each top-up is at least 500 cents.",
+    "question": "Is there a minimum amount for a top-up?",
+    "answer": "Yes, 500 cents. A smaller top-up is refused."
+  },
+  {
+    "id": "r20",
+    "text": "A top-up cannot take the balance over 100000 cents, although money we give back can.",
+    "question": "Is there a maximum balance a customer can have?",
+    "answer": "A top-up that would take the balance over 100000 cents is refused; exactly 100000 is fine. Money we give back is always added, even if the balance goes over that."
+  },
+  {
+    "id": "r21",
+    "text": "The counter sends an `Idempotency-Key` header with every top-up, and a second call for the same customer with the same key returns the first top-up and adds nothing.",
+    "question": "If the same top-up is sent twice by mistake, is the money added twice?",
+    "answer": "No. The counter sends an `Idempotency-Key` header with every top-up. A second call for the same customer with the same key returns the first top-up and adds nothing."
+  },
+  {
+    "id": "r22",
+    "text": "If the balance does not cover the whole total, the payment is refused and the order stays `held` as it was.",
+    "question": "What happens when a customer pays and their balance is not enough?",
+    "answer": "The payment is refused, nothing is taken from the balance, and the order stays `held` with the same `held_until`."
+  },
+  {
+    "id": "r23",
+    "text": "Paying an order that is already `paid` returns it as it is and charges nothing more.",
+    "question": "What happens if a customer pays the same order twice?",
+    "answer": "The second call returns the order as it is, with status `paid`, and charges nothing more."
+  },
+  {
+    "id": "r24",
+    "text": "A customer who cancels a `paid` order gets the whole total back if there are 72 hours or more left until the start, and half of it, rounded down to a whole cent, if there are less.",
+    "question": "How much does a customer get back when they cancel a paid order?",
+    "answer": "The whole total if there are 72 hours or more left until the start of the performance. With less than 72 hours left, half of the total, rounded down to a whole cent."
+  },
+  {
+    "id": "r25",
+    "text": "A customer cannot cancel a `paid` order when less than 24 hours are left until the start.",
+    "question": "Until when can a customer cancel a paid order?",
+    "answer": "Until 24 hours before the start of the performance. With less than 24 hours left, cancelling a `paid` order is refused; a `held` order can still be cancelled."
+  },
+  {
+    "id": "r26",
+    "text": "The seats of a cancelled order go back on sale at once.",
+    "question": "What happens to the seats of an order that is cancelled?",
+    "answer": "They are `free` again at once and any customer can order them."
+  },
+  {
+    "id": "r27",
+    "text": "When we cancel a performance, each of its `paid` orders gets its whole total back.",
+    "question": "What do customers get back when the theatre cancels the performance?",
+    "answer": "The whole total of each `paid` order, however little time is left until the start. It goes to their balance."
+  },
+  {
+    "id": "r28",
+    "text": "Cancelling an order or a performance that is already `cancelled` returns it as it is and gives back nothing more.",
+    "question": "What happens if somebody cancels an order or a performance that is already cancelled?",
+    "answer": "The call works and returns it as it is. Nothing changes and no money is given back again."
+  },
+  {
+    "id": "r29",
+    "text": "Ushers do not see money: in the orders they look up, `total_minor` and `refund_minor` are `null`.",
+    "question": "Should ushers see everything in an order, including what the customer paid?",
+    "answer": "No. When an usher looks up an order, `total_minor` and `refund_minor` are `null`. The rest is the same."
+  },
+  {
+    "id": "r30",
+    "text": "For an order of somebody else, a customer gets the same answer as for an order that does not exist.",
+    "question": "What should a customer get when they try an order that belongs to another customer?",
+    "answer": "Exactly the same answer as for an order that does not exist, so they cannot tell that it is there. This holds for looking, paying and cancelling."
+  },
+  {
+    "id": "r31",
+    "text": "No ticket is accepted earlier than 45 minutes before the start.",
+    "question": "From what moment are tickets accepted at the door?",
+    "answer": "From 45 minutes before the start of the performance. Earlier than that, the ticket is refused and stays unused."
+  },
+  {
+    "id": "r32",
+    "text": "From 20 minutes after the start, no ticket is accepted.",
+    "question": "Can people still get in after the performance has started?",
+    "answer": "Yes, during the first 20 minutes. From 20 minutes after the start, every ticket is refused."
+  },
+  {
+    "id": "r33",
+    "text": "Each ticket lets somebody in only once, also when two ushers read it at the same moment: the second reading is refused.",
+    "question": "What happens when the same ticket is read at the door a second time?",
+    "answer": "It is refused. Each ticket lets somebody in only once, and if two ushers read it at the same moment only one of the readings works."
+  },
+  {
+    "id": "r34",
+    "text": "A ticket is refused at any performance that is not its own.",
+    "question": "What happens if somebody shows a ticket for a different performance?",
+    "answer": "It is refused, and the ticket stays unused for its own performance."
+  },
+  {
+    "id": "r35",
+    "text": "The tickets of a cancelled order are refused at the door.",
+    "question": "Do the tickets of an order still work after it has been cancelled?",
+    "answer": "No. The tickets of a cancelled order are refused at the door, also when it was cancelled because we cancelled the performance."
+  },
+  {
+    "id": "r36",
+    "text": "Tickets and money count in the month in which the performance starts, not in the month of the payment.",
+    "question": "In which month of the report does a sale count if it is paid in one month and the performance is in another?",
+    "answer": "In the month in which the performance starts, in UTC. That goes for the tickets, the money paid and the money given back."
+  },
+  {
+    "id": "r37",
+    "text": "`income_minor` is what customers paid minus what we gave back.",
+    "question": "What exactly is `income_minor` in the report?",
+    "answer": "What customers paid for their orders minus what we gave back for them. Money we keep from a cancelled order is part of it, and top-ups are not."
+  },
+  {
+    "id": "r38",
+    "text": "Performances that have not started yet count in the report too.",
+    "question": "Does the report cover only performances that have already taken place?",
+    "answer": "No. Performances of that month that have not started yet count too, with what has been sold up to now."
+  }
+]

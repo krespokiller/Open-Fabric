@@ -1,7 +1,7 @@
 // Solver for coding agents that work on their own: they edit files and run commands until they say they are done.
 // What is common to all of them lives here (sandbox, development database, reading back the files, audit). What is
 // particular to one CLI lives in its adapter: { name, versionCommand, hostEnv, command(), readResult(), toolInputs() }.
-import { randomBytes } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -79,12 +79,20 @@ export const handFiles = (dir, task, run) => {
   return found.map((f) => path.join(dir, f));
 };
 
-// What the client said, for the arms that have it: answers-vet-3.md, chosen-vet-3.md or told-vet-3.md.
+// What the client said, for the arms that have it: answers-vet-3.md, chosen-vet-3.md, told-vet-3.md or late-vet-3.md.
 export const clientFile = (dir, arm, task, run) => {
   const f = path.join(dir, `${arm.slice(arm.lastIndexOf('-') + 1)}-${task}-${run}.md`);
   if (!fs.existsSync(f)) throw new Error(`there is no ${path.basename(f)}`);
   return f;
 };
+
+// The service that a run starts from, for the arms that change one that exists: the folder start-vet-3 of --contracts.
+export const startFolder = (dir, task, run) => {
+  const d = path.join(dir, `start-${task}-${run}`);
+  if (!fs.existsSync(path.join(d, 'package.json'))) throw new Error(`there is no service in ${path.basename(d)}`);
+  return d;
+};
+export const folderHash = (dir) => { const h = createHash('sha256'); for (const f of listFiles(dir).sort()) h.update(`${f}\0`).update(fs.readFileSync(path.join(dir, f))); return h.digest('hex').slice(0, 16); };
 
 export function agentSolver(cli, { modelConfig, maxCostUsd, timeoutMs, catalog, contracts, pgAdminUrl, localPsp }) {
   return {

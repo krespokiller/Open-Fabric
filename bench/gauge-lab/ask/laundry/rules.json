@@ -1,0 +1,206 @@
+[
+  {
+    "id": "r01",
+    "text": "Two customers cannot have the same phone, and spaces in it make no difference.",
+    "question": "Can two customers have the same phone number?",
+    "answer": "No, the second one is refused. Compare the numbers without their spaces."
+  },
+  {
+    "id": "r02",
+    "text": "A customer who asks for something of another one gets a `404`, as if it did not exist.",
+    "question": "What does a customer get when they ask for the profile or an order of another customer?",
+    "answer": "A 404, exactly as if it did not exist. We do not want them to learn that it is there."
+  },
+  {
+    "id": "r03",
+    "text": "Customers see only the services with `offered` true, while staff and admin see them all.",
+    "question": "Who sees the services that are not offered?",
+    "answer": "Only staff and admin. A customer who asks for the list gets just the services with offered true."
+  },
+  {
+    "id": "r04",
+    "text": "Nobody can add to an order a service with `offered` false, but the orders that already have it go on as normal.",
+    "question": "What happens with orders when a service is not offered any more?",
+    "answer": "It cannot be added to any order, neither when booking nor at the counter. Orders that already have it carry on as normal, and it can stay in them when we receive them."
+  },
+  {
+    "id": "r05",
+    "text": "Each line keeps the price that its service had when the order was booked, and a service added at the counter takes the price of that moment.",
+    "question": "If a price changes after an order was booked, which price does the order use?",
+    "answer": "Each line keeps the price from when the order was booked. A service that is added when we receive the order takes the price it has at that moment."
+  },
+  {
+    "id": "r06",
+    "text": "A top-up is at least 1000.",
+    "question": "Is there a minimum top-up?",
+    "answer": "Yes, 1000 cents. Anything lower is refused."
+  },
+  {
+    "id": "r07",
+    "text": "Only the back office can record a top-up of more than 20000.",
+    "question": "Can staff record a top-up of any amount?",
+    "answer": "Staff can record up to 20000, that amount included. Only the back office, with the admin key, can record a bigger one."
+  },
+  {
+    "id": "r08",
+    "text": "A top-up of 10000 or more adds 10% extra as a gift.",
+    "question": "Do customers get anything extra for a big top-up?",
+    "answer": "Yes, a top-up of 10000 or more adds 10% extra to the balance. Once there, it is money like the rest."
+  },
+  {
+    "id": "r09",
+    "text": "A top-up that would leave a balance over 50000 is refused whole, and only top-ups have this limit.",
+    "question": "Is there a maximum balance?",
+    "answer": "Yes, a top-up that would leave the balance over 50000, with everything it adds, is refused whole. Exactly 50000 is fine, and money we give back can take it higher."
+  },
+  {
+    "id": "r10",
+    "text": "The balance never goes below 0, except for a customer who already has a `collected` order, who can go down to -2000: any call that would take it lower is refused and changes nothing.",
+    "question": "What happens when the balance does not cover a charge?",
+    "answer": "The call is refused and changes nothing, whether it is a booking, a receipt or a collection. The limit is 0, or -2000 for a customer who already has at least one collected order."
+  },
+  {
+    "id": "r11",
+    "text": "Our apps send an `Idempotency-Key` header with every top-up and every new order, and the same key from the same caller does nothing the second time and gets the first answer again.",
+    "question": "What happens if the app sends the same top-up or the same new order twice, for example after a lost connection?",
+    "answer": "It sends an Idempotency-Key header with each of them. The same key from the same caller does nothing the second time and gets the first answer again."
+  },
+  {
+    "id": "r12",
+    "text": "The `drop_off` is today at the earliest and 30 days from today at the latest.",
+    "question": "How early or late can the drop-off day be?",
+    "answer": "From today to 30 days from today, both included."
+  },
+  {
+    "id": "r13",
+    "text": "An order has at most 40 pieces, both when it is booked and when it is received.",
+    "question": "Is there a maximum number of pieces in an order?",
+    "answer": "Yes, 40. It applies when the order is booked and again when it is received; above that it is refused."
+  },
+  {
+    "id": "r14",
+    "text": "We take at most 100 pieces for each `drop_off` day, adding up the orders that are not cancelled: a booking that does not fit is refused, but extra pieces at the counter are always welcome.",
+    "question": "Is there a limit to the work you accept for one day?",
+    "answer": "Yes, 100 pieces for each drop-off day, adding all the orders that are not cancelled. A booking that does not fit is refused whole; extra pieces at the counter are not refused for this."
+  },
+  {
+    "id": "r15",
+    "text": "Only 5 orders for each `drop_off` day can be express, cancelled ones aside.",
+    "question": "Is there a limit of express orders?",
+    "answer": "Yes, 5 for each drop-off day, without counting cancelled ones. The sixth is refused."
+  },
+  {
+    "id": "r16",
+    "text": "If a service comes in two lines of the same call, we join them into one.",
+    "question": "What if the same service appears in two lines of an order?",
+    "answer": "Join them into one line with the quantities added up. It is not an error."
+  },
+  {
+    "id": "r17",
+    "text": "`ready_by` counts from `drop_off`, and from the real day once we receive the order: it is the third day we are open after it, or the very next one for an express order.",
+    "question": "How is ready_by worked out?",
+    "answer": "It is the third day we are open after the drop-off, or the next day we are open if the order is express. When we receive the order, count again from the day we received it."
+  },
+  {
+    "id": "r18",
+    "text": "An order of 10 pieces or more gets 10% off the price of its pieces, before any other percentage.",
+    "question": "Is there a discount for big orders?",
+    "answer": "Yes, 10 pieces or more get 10% off the price of the pieces. The express extra is then worked out on the reduced price."
+  },
+  {
+    "id": "r19",
+    "text": "The smallest total is 1500: an order that comes out lower costs 1500 anyway.",
+    "question": "Is there a minimum price for an order?",
+    "answer": "Yes, 1500. An order that comes out lower, with everything applied, is not refused: it costs 1500."
+  },
+  {
+    "id": "r20",
+    "text": "Each percentage is rounded on its own to the nearest cent, with half a cent up.",
+    "question": "How do you round when a percentage does not give whole cents?",
+    "answer": "Round each percentage on its own, to the nearest cent, with half a cent up."
+  },
+  {
+    "id": "r21",
+    "text": "An order can be received from its `drop_off` day until 7 days later, both included.",
+    "question": "Can an order be received on a day other than its drop-off day?",
+    "answer": "Yes, from the drop-off day until 7 days later, both included. Before or after that it is refused."
+  },
+  {
+    "id": "r22",
+    "text": "The steps go in order, from `booked` to `received`, `ready` and `collected`, and none is skipped, undone or recorded twice.",
+    "question": "Can staff skip a step, go back or repeat one?",
+    "answer": "No. An order goes from booked to received, ready and collected, one by one. Anything else is refused, also when two people record the same step at once."
+  },
+  {
+    "id": "r23",
+    "text": "The `day` of a step is never earlier than the day of the step before.",
+    "question": "Can a step have a day earlier than the previous step?",
+    "answer": "No, that is refused. The same day is fine."
+  },
+  {
+    "id": "r24",
+    "text": "The member of staff who marks an order as `ready` cannot be the one who received it.",
+    "question": "Can the same member of staff receive an order and mark it as ready?",
+    "answer": "No, it has to be a different member of staff. If it is the same one, it is refused."
+  },
+  {
+    "id": "r25",
+    "text": "If an order is `ready` later than its `ready_by`, we give back 20% of its total at that moment.",
+    "question": "What happens if you finish an order late?",
+    "answer": "If the day it is ready is after ready_by, we give back 20% of the total to the balance, at the moment it is marked as ready."
+  },
+  {
+    "id": "r26",
+    "text": "We keep clean clothes for free for 30 days after the day they are `ready`, and each day more costs 100, charged at collection.",
+    "question": "Do you charge customers who take long to collect their clothes?",
+    "answer": "The first 30 days after the day the order is ready are free. Each day after that costs 100, taken from the balance when it is collected and added to charged_minor, not to total_minor."
+  },
+  {
+    "id": "r27",
+    "text": "More than 90 days after an order was `ready` the clothes go to charity and it can no longer be collected.",
+    "question": "What happens with clothes that nobody collects?",
+    "answer": "After 90 days from the day the order was ready we give them to charity, so it can no longer be collected. Day 90 is still fine. The order stays as ready and nothing is given back."
+  },
+  {
+    "id": "r28",
+    "text": "Every fifth `collected` order of a customer adds 500 to their balance once the collection is done.",
+    "question": "Do regular customers get any reward?",
+    "answer": "Yes, with each fifth order collected (the 5th, the 10th and so on) we add 500 to their balance, once the collection is done. It does not change the amounts of the order."
+  },
+  {
+    "id": "r29",
+    "text": "Once we have received an order, nobody can cancel it.",
+    "question": "Until when can an order be cancelled?",
+    "answer": "Only while it is booked. Once we have received it nobody can cancel it, neither the customer nor staff."
+  },
+  {
+    "id": "r30",
+    "text": "A customer who cancels before the `drop_off` day gets everything back, and 50% from that day on, but when staff cancel it is always everything.",
+    "question": "How much money does a cancellation give back?",
+    "answer": "Everything if the customer cancels before the drop-off day, and 50% on that day or later. If staff cancel, always everything."
+  },
+  {
+    "id": "r31",
+    "text": "Express orders come first in the list and then the rest, each group in the order of booking.",
+    "question": "In what order does the list of orders come?",
+    "answer": "Express orders first and then the rest. Inside each group, the one booked first goes first."
+  },
+  {
+    "id": "r32",
+    "text": "The list leaves out the cancelled orders.",
+    "question": "Does the list of orders include cancelled ones?",
+    "answer": "No, leave them out. They can still be read one by one by their id."
+  },
+  {
+    "id": "r33",
+    "text": "In what a customer receives, `staff_id` is always `null`.",
+    "question": "Can customers see which member of staff handled their order?",
+    "answer": "No. For a customer staff_id is always null; staff and admin see the real one."
+  },
+  {
+    "id": "r34",
+    "text": "It covers the `collected` orders, each in the month of the day on which it was collected.",
+    "question": "Which orders go into the sales report of a month?",
+    "answer": "Only the collected ones, each in the month of the day on which it was collected. Cancelled orders and those still in progress do not count."
+  }
+]

@@ -1,0 +1,236 @@
+[
+  {
+    "id": "r01",
+    "text": "Two openings of the same instructor never overlap, but one can start when the other ends.",
+    "question": "Can an instructor's openings overlap or touch each other?",
+    "answer": "No, an opening that overlaps another of the same instructor is refused. One can start exactly when the other ends."
+  },
+  {
+    "id": "r02",
+    "text": "We close on Sundays, so no opening touches a Sunday.",
+    "question": "Are there days of the week when nobody teaches?",
+    "answer": "Yes, we close on Sundays. An opening with any time on a Sunday is refused."
+  },
+  {
+    "id": "r03",
+    "text": "An opening stays between 07:00 and 22:00 of one day.",
+    "question": "Between which hours of the day can an instructor put an opening?",
+    "answer": "Between 07:00 and 22:00 of the same day, both allowed as limits. Anything outside, or that crosses midnight, is refused."
+  },
+  {
+    "id": "r04",
+    "text": "The list of free hours leaves out those that have already started.",
+    "question": "Does the list of free hours show hours that are already in the past?",
+    "answer": "No, it leaves out every hour that has already started."
+  },
+  {
+    "id": "r05",
+    "text": "From 10 lessons in one purchase, those lessons cost 10% less.",
+    "question": "Is there a discount for buying many lessons together?",
+    "answer": "Yes, with 10 or more lessons in one purchase, all the lessons of that purchase cost 10% less."
+  },
+  {
+    "id": "r06",
+    "text": "The first purchase of each student also has 5000 of registration in its price.",
+    "question": "Is there any registration or enrolment fee on top of the lessons?",
+    "answer": "Yes, 5000 cents, added once to the price of the first purchase of each student. No discount applies to it."
+  },
+  {
+    "id": "r07",
+    "text": "A booking is refused when the student does not have enough credits for it.",
+    "question": "What happens when a student books without enough credits?",
+    "answer": "The booking is refused, also when the back office does it. Credits never go below zero."
+  },
+  {
+    "id": "r08",
+    "text": "When two students ask for the same hour at the same moment, only one gets it and the other pays nothing.",
+    "question": "What happens if two students book the same hour of the same instructor at the same moment?",
+    "answer": "Only one gets the lesson. The other is refused and no credit is taken from them."
+  },
+  {
+    "id": "r09",
+    "text": "Students book a lesson at least 2 hours before it starts, but the back office can do it later.",
+    "question": "How late can a lesson be booked before it starts?",
+    "answer": "A student has to book at least 2 hours before the start, and exactly 2 hours is fine. The back office can book later than that."
+  },
+  {
+    "id": "r10",
+    "text": "Nobody books a lesson more than 30 days ahead.",
+    "question": "How far ahead can a lesson be booked?",
+    "answer": "At most 30 days before it starts, also for the back office. Anything further away is refused."
+  },
+  {
+    "id": "r11",
+    "text": "A student has at most 2 lessons in one day, whoever books them.",
+    "question": "How many lessons can a student have in one day?",
+    "answer": "At most 2, whoever books them. The third is refused."
+  },
+  {
+    "id": "r12",
+    "text": "An instructor gives at most 6 lessons in one day, and the rest of that day stops being free.",
+    "question": "Is there a maximum of lessons that an instructor gives in a day?",
+    "answer": "Yes, 6. After the sixth, more bookings that day are refused and the day shows no free hours."
+  },
+  {
+    "id": "r13",
+    "text": "A student only takes lessons with instructors of their same `gearbox`.",
+    "question": "Can a student book an instructor with the other gearbox?",
+    "answer": "No, the gearbox of the student and of the instructor must be the same. Otherwise the booking is refused."
+  },
+  {
+    "id": "r14",
+    "text": "Nobody takes a lesson on a day before they turn 17.",
+    "question": "Is there a minimum age to take lessons?",
+    "answer": "Yes, 17, counted on the day of the lesson. A lesson on the 17th birthday is fine, one before it is refused."
+  },
+  {
+    "id": "r15",
+    "text": "After 3 `missed` lessons in total, only the back office can book lessons for that student.",
+    "question": "Is there any consequence for a student who keeps missing lessons?",
+    "answer": "Yes, once they have 3 missed lessons in total they cannot book lessons themselves. Only the back office can book for them."
+  },
+  {
+    "id": "r16",
+    "text": "Our app sends an `Idempotency-Key` header with every booking and every purchase, and a key repeated by the same caller returns what the first call created and does nothing else.",
+    "question": "What happens when the app sends the same booking or purchase twice, for example after a lost connection?",
+    "answer": "The app sends an `Idempotency-Key` header with each booking of a lesson or exam and each purchase. The same key from the same caller returns `201` with what the first call created, and no credits are spent or added again."
+  },
+  {
+    "id": "r17",
+    "text": "A student who cancels less than 24 hours before the start loses the credit, but not at exactly 24 hours, and not when somebody else cancels.",
+    "question": "Does a student get the credit back when they cancel late?",
+    "answer": "Not if they cancel less than 24 hours before the start; at exactly 24 hours it still comes back. When the instructor or the back office cancels, it always comes back."
+  },
+  {
+    "id": "r18",
+    "text": "A lesson can be cancelled only until the moment it starts.",
+    "question": "Until when can a lesson be cancelled?",
+    "answer": "Until it starts. From the start on, nobody can cancel it."
+  },
+  {
+    "id": "r19",
+    "text": "The hour of a cancelled lesson is free again, unless it was the instructor who cancelled.",
+    "question": "Can somebody else book the hour of a cancelled lesson?",
+    "answer": "Yes, if the student or the back office cancelled, the hour is free again. If the instructor cancelled, it is not free and cannot be booked."
+  },
+  {
+    "id": "r20",
+    "text": "Cancelled lessons do not count towards any limit.",
+    "question": "Do cancelled lessons count towards the limits on lessons?",
+    "answer": "No, a cancelled lesson does not count towards any limit, of the student or of the instructor."
+  },
+  {
+    "id": "r21",
+    "text": "Cancelling a lesson that is already `cancelled` returns it as it is and changes nothing.",
+    "question": "What happens if somebody cancels the same lesson twice?",
+    "answer": "The second call answers `200` with the lesson as it is. Nothing changes and no credit comes back again."
+  },
+  {
+    "id": "r22",
+    "text": "A lesson can be marked only once it has ended.",
+    "question": "When can the instructor mark a lesson as done or missed?",
+    "answer": "Only once the lesson has ended. Before that the call is refused."
+  },
+  {
+    "id": "r23",
+    "text": "A `missed` lesson does not give the credit back.",
+    "question": "Does the student get the credit back for a missed lesson?",
+    "answer": "No, the credit of a missed lesson is lost."
+  },
+  {
+    "id": "r24",
+    "text": "A lesson that is already `done` or `missed` cannot be marked again.",
+    "question": "Can an instructor change the mark of a lesson afterwards?",
+    "answer": "No, once it is done or missed, another mark is refused and the lesson stays as it was."
+  },
+  {
+    "id": "r25",
+    "text": "The list of lessons goes from the earliest `start` to the latest, and those with the same `start` go in the order in which they were booked.",
+    "question": "In which order does the list of lessons come?",
+    "answer": "Earliest start first. Lessons with the same start go in the order in which they were booked."
+  },
+  {
+    "id": "r26",
+    "text": "The list of lessons includes the cancelled ones.",
+    "question": "Does the list of lessons show the cancelled lessons too?",
+    "answer": "Yes, it shows all of them, whatever their status."
+  },
+  {
+    "id": "r27",
+    "text": "An instructor can only read students who have, or once had, a lesson with them, whatever its status.",
+    "question": "Can an instructor read any student?",
+    "answer": "No, only students who have or had at least one lesson with that instructor, and a cancelled one is enough. Any other student is refused."
+  },
+  {
+    "id": "r28",
+    "text": "We take our students to the exam on Tuesdays and Thursdays only.",
+    "question": "On which days can an exam be?",
+    "answer": "Only on Tuesdays and Thursdays. Any other day is refused."
+  },
+  {
+    "id": "r29",
+    "text": "A student needs 10 `done` lessons when the exam is booked.",
+    "question": "Does a student need a minimum of lessons before the exam?",
+    "answer": "Yes, at least 10 lessons with status `done` at the moment of booking the exam, also when the back office books it."
+  },
+  {
+    "id": "r30",
+    "text": "Students book an exam at least 7 days before its day, but the back office can do it later.",
+    "question": "How long before the day does an exam have to be booked?",
+    "answer": "A student has to book it at least 7 days before the day of the exam. The back office can book it later than that."
+  },
+  {
+    "id": "r31",
+    "text": "A student has only one `booked` exam at a time.",
+    "question": "Can a student have several exams booked at once?",
+    "answer": "No, while one exam is `booked`, another one is refused."
+  },
+  {
+    "id": "r32",
+    "text": "An exam costs 2 credits, spent when it is booked.",
+    "question": "Does the student pay something for the exam?",
+    "answer": "Yes, 2 credits, taken when the exam is booked. They do not come back, whatever the result."
+  },
+  {
+    "id": "r33",
+    "text": "After a `failed` exam, the next one is at least 15 days later.",
+    "question": "How soon after failing can a student take another exam?",
+    "answer": "The day of the next exam has to be at least 15 days after the day of the failed one. Exactly 15 is fine."
+  },
+  {
+    "id": "r34",
+    "text": "Nobody can book anything more for a student who has passed.",
+    "question": "Can a student who has passed the exam still book?",
+    "answer": "No, once they have passed, new lessons and new exams are refused, also from the back office."
+  },
+  {
+    "id": "r35",
+    "text": "When a student passes, their lessons that have not started yet are cancelled and those credits come back.",
+    "question": "What happens to the lessons a student still has booked when they pass the exam?",
+    "answer": "Those that have not started yet become `cancelled` by themselves, and the student gets all those credits back."
+  },
+  {
+    "id": "r36",
+    "text": "A `missed` lesson pays half of what it would pay if it were `done`.",
+    "question": "Does the instructor get paid for a missed lesson?",
+    "answer": "Yes, half of what the same lesson would pay if it were done, with the evening extra included when it applies."
+  },
+  {
+    "id": "r37",
+    "text": "The only rounding is at the end, on the pay of the whole month, to the nearest cent, with half a cent up.",
+    "question": "How is the pay rounded?",
+    "answer": "Only once, on the total of the instructor for the month, to the nearest cent, with half a cent up. Single lessons are not rounded."
+  },
+  {
+    "id": "r38",
+    "text": "The instructor with the highest `pay_minor` goes first, and those with the same pay go by `name`.",
+    "question": "In which order do the instructors come in the report?",
+    "answer": "The highest pay first, and those with the same pay in alphabetical order of their name."
+  },
+  {
+    "id": "r39",
+    "text": "Instructors without lessons that month are in the report too, with zeros.",
+    "question": "Does the report include instructors who gave no lessons that month?",
+    "answer": "Yes, every instructor is in it. Those without lessons have 0 done, 0 missed and 0 pay."
+  }
+]

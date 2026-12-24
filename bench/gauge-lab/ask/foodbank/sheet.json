@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r11",
+    "text": "Sessions are listed with the earliest first.",
+    "question": "In what order are the sessions listed?",
+    "answer": "By start time, the earliest first."
+  },
+  {
+    "id": "r29",
+    "text": "No order can be cancelled once its session has started.",
+    "question": "Until when can an order be cancelled?",
+    "answer": "Until its session starts. From that moment on we refuse to cancel it."
+  },
+  {
+    "id": "r30",
+    "text": "Cancelling twice is not an error: the second call returns the order and changes nothing.",
+    "question": "What happens if somebody cancels an order that is already cancelled?",
+    "answer": "It is not an error: the call returns the cancelled order as it is and nothing changes."
+  },
+  {
+    "id": "r25",
+    "text": "No order pays more than 500 cents.",
+    "question": "Is there a maximum contribution for an order?",
+    "answer": "Yes, 500 cents. An order that would pay more pays 500."
+  },
+  {
+    "id": "r27",
+    "text": "A cancelled order frees its food and its place at once.",
+    "question": "What happens to the food and the place of an order that is cancelled?",
+    "answer": "Both are free again at once, so another household can book them."
+  },
+  {
+    "id": "r26",
+    "text": "A household that has 6 or more members when it books pays nothing.",
+    "question": "Does every household pay the contribution?",
+    "answer": "No. A household with 6 or more members at the moment of booking pays 0 for that order."
+  },
+  {
+    "id": "r19",
+    "text": "An order has at most 5 units of the same product.",
+    "question": "Is there a limit of units of the same product in an order?",
+    "answer": "Yes, at most 5 units of each product in one order. More than that is refused."
+  },
+  {
+    "id": "r09",
+    "text": "Products are listed by name, from A to Z.",
+    "question": "In what order are the products listed?",
+    "answer": "By name, from A to Z."
+  },
+  {
+    "id": "r21",
+    "text": "Our app sends an `Idempotency-Key` header with every new order and batch: when the same person sends a key again, nothing new is created and they get the first answer.",
+    "question": "What happens if the app sends the same new order or batch twice?",
+    "answer": "It sends an Idempotency-Key header with each one. If the same person sends the same key again, nothing new is created and they get the first answer again."
+  },
+  {
+    "id": "r04",
+    "text": "Points that are not used by the end of the month are lost.",
+    "question": "What happens to the points a household has not used when the month ends?",
+    "answer": "They are lost. Every month starts with just the points of that month."
+  },
+  {
+    "id": "r03",
+    "text": "It is only for our team, so a household always gets its own `note` as `null`.",
+    "question": "Can a household read the note that we keep about it?",
+    "answer": "No. The note is only for volunteers and the back office; the household always gets note as null."
+  },
+  {
+    "id": "r05",
+    "text": "When the number of members changes, the points change from the next month on.",
+    "question": "When the number of members changes, from when do the points change?",
+    "answer": "From the next month on. The current month keeps the points of the old number of members."
+  }
+]

@@ -8,11 +8,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
-import { InfraError, ROOT, readJson, sh, tail, writeJson } from './util.mjs';
+import { InfraError, ROOT, copyDir, readJson, sh, tail, writeJson } from './util.mjs';
 import { loadStack, createWorkspace, listFiles } from './workspace.mjs';
-import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm, usesClient, usesContract, usesGauge, usesHand } from './prompts.mjs';
+import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm, usesClient, usesStart, usesContract, usesGauge, usesHand } from './prompts.mjs';
 import { createSolver } from './solvers/index.mjs';
-import { clientFile, contractFiles, handFiles } from './solvers/agent.mjs';
+import { clientFile, contractFiles, folderHash, handFiles, startFolder } from './solvers/agent.mjs';
 import { loadTask } from './tasks.mjs';
 import { startApp } from './runner.mjs';
 import { NOT_JUDGED, judge, judgeAttempt, runLevelJudgement, suiteHashes, experimentHash } from './judge.mjs';
@@ -66,6 +66,8 @@ async function runOne({ stack, arm, runIndex, opts, solver, task, localPsp, runD
   const kit = parseArm(arm);
   const overlay = arm === 'of-code' ? path.join(ROOT, stack.codePiece.dir) : kit.kit ? 'gold' : null;
   createWorkspace(stack, workspace, { overlay });
+  // The service of another run takes the place of the starting project, also where that run took files out.
+  if (usesStart(arm)) { fs.rmSync(workspace, { recursive: true, force: true }); copyDir(startFolder(opts.contracts, task.name, runIndex), workspace); }
   const slotFile = kit.kit ? stack.kit.slots[kit.slot] : null;
   // Kit arms: the reference is installed and the slot file is replaced by its unfilled stub.
   if (slotFile) fs.copyFileSync(path.join(ROOT, 'arms', 'kit', stack.name, slotFile), path.join(workspace, slotFile));
@@ -198,6 +200,7 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
     if (!values.contracts) throw new Error('the arms with a contract or with the words of the client need --contracts DIR, with one file per run');
     contracts = {};
     for (let n = 1; n <= Number(values.runs); n++) contracts[n] = [...(arms.some(usesContract) ? contractFiles(values.contracts, task.name, n) : []), ...arms.filter(usesClient).map((a) => clientFile(values.contracts, a, task.name, n)), ...(arms.some(usesHand) ? handFiles(values.contracts, task.name, n) : [])].map((f) => createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 16)).join(' ');
+    if (arms.some(usesStart)) for (const n of Object.keys(contracts)) contracts[n] += ` start ${folderHash(startFolder(values.contracts, task.name, n))}`;
   }
   if (solverName !== 'chat' && values.runtime !== 'native') throw new Error('coding agents need --runtime native: they use the same PostgreSQL as the judge');
   const slots = values.slots === undefined ? null : values.slots.split(',').map((s) => s.trim());
@@ -208,7 +211,7 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
   const model = selftest ? 'fake-gold' : values.model;
   if (!model) throw new Error('--model is required (for example the name shown by `docker model list`)');
   const opts = {
-    model,
+    model, contracts: values.contracts,
     runtime: values.runtime,
     pgAdminUrl: values['pg-admin-url'],
     budget: Number(values.budget),
