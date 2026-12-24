@@ -1,0 +1,96 @@
+# The factory: machines, parts, operators and stations
+
+**The philosophy is the owner's and it does not move. The design below is the assistant's proposal of 2026-12-24, and it is meant to be corrected by the results.** Nothing of it is built.
+
+## What does not move
+
+The owner, on 2026-12-24 (translated from Spanish and shortened): software is no longer written from scratch. The factory takes code that is already there, very well engineered, on polished stacks, low level, working in the best way and as hard to break into as possible, and assembles it, as a real industry makes cars by the thousand. The industry studied its lines, what to automate, who operates the machines and which machines they are; this has to be thought out and defined in the same way, with Sonnet, Haiku, Opus and perhaps a person at the stations. A person arrives with an idea and leaves with everything: infrastructure, backend, frontend, and an interface made with them in a pleasant way. It can evolve and improve, and the philosophy stays.
+
+From that, one test for every station: **if an agent is writing common code there, the station is wrong.**
+
+## What the experiments say about it so far
+
+| Fact | Where | What it means here |
+| --- | --- | --- |
+| When the part fits the business, assembling works: 9 of 11 correct against 0 of 11 from scratch, and 11 of 11 with a gauge (8 of 11 with the gauge alone) | [E18](../experiments/E18-cost-and-serious-defects/README.md), `booking` | The philosophy has a case where it wins clearly in correct services |
+| Over the three businesses, the pieces cost 1.84 times where they existed and lost to the gauge alone, 13 against 30 of 33 | E18 | The way of assembling was bad. The agent got the source of the part and edited it |
+| An expert who adapted the parts kept 72% and 55% of their lines | E18 | The parts were being filed to fit, which is what interchangeable parts came to end |
+| In published data, a part used without changes costs about 5% to 20% of a new one, and one changed by a quarter costs about 70% | [Reuse study](../research/2026-12-reuse-and-agents/README.md), snippets not read | The gain is lost in the filing |
+| 7 of 10 parts had a serious or medium defect that the tests of their author did not see | E18 | A part needs an inspector who is not its maker. A shared part is also a shared fault |
+| What the client does not say is not built | [E23](../experiments/E23-what-to-ask/README.md) | A perfect line makes the wrong car if the order is incomplete |
+
+**The conclusion that this design rests on, to be tested:** the parts were right and the assembly was wrong. An agent must not receive code to edit. It must fill in an order, and a machine must do the rest.
+
+## The machines
+
+A machine is a program. The same order gives the same result, and it costs no tokens.
+
+| Machine | What it does | Made from |
+| --- | --- | --- |
+| **The engine** | Runs any service from its order: records, states, rules, calendars, money, permissions, repeated calls, events, files, notices. Sealed: nobody edits it in a project | PostgreSQL for what a database guarantees better than any code (constraints, exclusion of overlaps, row security, transactions) and one binary in Go or Rust |
+| **The press** | Turns the order into tables, constraints, calls and permissions, and refuses an order that contradicts itself | Our own. It is a compiler |
+| **The paint shop** | Turns the order and the chosen look into screens, from finished and accessible components | An open-source component set, to be chosen by numbers |
+| **The box** | One command that starts everything from nothing, with certificates, copies and restore | Containers and an open-source web server |
+| **The gauge** | Tries the finished service: every rule of the order, bad data, calls at the same moment, one user after the data of another | It exists in part: `bench/gauge-lab/kit` |
+| **The recall** | Knows which part and version is in each application, and changes it when a fault is found | Versions pinned in the order |
+
+**When the order asks for something that no machine does,** there are two ways out, in this sequence: a *slot*, one small pure function with its own gauge and no access to the network or the database, and if that is not enough, the line stops there and says so. Every slot is counted. A slot that repeats in several businesses is a machine that is missing.
+
+## The operators
+
+The rule: **the more expensive the worker, the farther from the line.** What a toolmaker does is paid once and used in every application. What an operator does is paid in each one.
+
+| Post | Who | Does | Does not |
+| --- | --- | --- | --- |
+| Client | The person with the idea | Says what they want, answers, chooses the look by seeing it, approves the order | Read code |
+| Order taker | Haiku, or Sonnet if [E28](../experiments/E28-larger-model/README.md) shows that it asks or guesses better | Talks with the client and fills in the order | Write code |
+| Fitter | Sonnet | Writes a slot when the order needs one | Touch a machine or a gauge |
+| Toolmaker | Opus and a person | Designs and repairs the machines, outside the line | Work on a client's application |
+| Inspector | Another agent than the maker, and a person for what touches money or access | Admits each version of a machine, tries to break into it | Correct what they inspect |
+| Head of the line | A person | Reads the stops, decides what becomes a machine | |
+
+Which model does each post is a guess until it is measured. The model is an adapter: Claude Code or Codex today, a local one if it passes the same gauge.
+
+## The stations
+
+| # | Station | Goes in | Comes out | Worker | Gauge |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Conversation | An idea | Answers in everyday words | Order taker | None sees what nobody asked. It is the known hole |
+| 2 | Order | Answers | One sheet that a person can read and a machine can run | Order taker, client | The press accepts it, and every answer is in it |
+| 3 | Look | The order | One of three looks, seen on the client's own screens | Client | Contrast, text size, narrow screen |
+| 4 | Press | The order | Database, calls, permissions | Machine | The gauge |
+| 5 | Slots | What no machine does | Small functions, usually none | Fitter | Its own cases |
+| 6 | Paint shop | The order and the look | Screens | Machine | A browser does each task from beginning to end |
+| 7 | Box | All of it | An application that starts with one command | Machine | Started from nothing, restarted, restored |
+| 8 | Handover | The application | A short tour, and the way to ask for a change | Order taker | The tour is walked by a browser |
+
+A change goes back to station 2 and never to the code: the order changes and the machines run again. It is also the answer to the text that gets old ([E27](../experiments/E27-old-text/README.md)): the order cannot get old, because the application is made from it.
+
+## What we take from the industry
+
+| Practice | Here | Source |
+| --- | --- | --- |
+| Interchangeable parts and the go/no-go gauge | The order fits any machine of the same version, with no filing | [Manufacturing, 1](../research/2026-11-abstractions/manufacturing.md#1-gono-go-gauges-and-interchangeable-parts) |
+| Poka-yoke: the mistake does not fit | An order that contradicts itself does not go through the press | [3](../research/2026-11-abstractions/manufacturing.md#3-poka-yoke-mistake-proofing) |
+| Jidoka and andon: stop and call | A station that fails stops, says what is missing, and the rest goes on | [4](../research/2026-11-abstractions/manufacturing.md#4-jidoka-andon-and-removing-a-defective-unit-without-stopping-the-flow) |
+| Rolled yield: the product of the stations | Eight stations at 95% give 66%. Fewer stations with a model, better yield | [5](../research/2026-11-abstractions/manufacturing.md#5-first-pass-yield-and-rolled-throughput-yield) |
+| Stabilize by hand, then automate | GM and Tesla automated too soon. A business is made by hand through the stations before a machine is built | [Industries](../research/2026-12-industries/README.md) |
+| Steady volume before the plant | Katerra built plants without orders. Few machines, chosen by how many businesses need them | [Industries](../research/2026-12-industries/README.md) |
+
+## Security, said exactly
+
+Nothing is impossible to break into, and OpenFabric must not promise it. What can be promised and measured:
+
+- **Few doors.** One engine that is inspected hard, in place of new code in each application.
+- **Rules in the database** where possible, so that a mistake above it does not open them.
+- **An attacker as a gauge.** An agent that did not make the machine tries to get in, and its findings are published with the version.
+- **Recall.** A shared engine is also a shared fault. The time from a fault to every application corrected is a number to publish.
+
+## What would prove this design wrong
+
+| If | Then |
+| --- | --- |
+| The rules of ordinary businesses do not fit in a small number of machines | There is no engine to build. It is the first thing to test: stage 0 of [E29](../experiments/E29-idea-to-application/README.md) |
+| They fit, but an agent fills in the order badly | The order language is wrong, or the post needs a larger model |
+| The application comes out correct, but at more cost than from scratch with a gauge | The factory has to earn its place by security, changes and recall, and those have to be measured |
+| Clients want what always falls outside the machines | It is a workshop with good tools. It is said |

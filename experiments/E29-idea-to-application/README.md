@@ -1,0 +1,80 @@
+# E29: Do real businesses fit in the machines?
+
+**A design in progress, nothing has run.** The factory of [`docs/factory.md`](../../docs/factory.md) stands on one bet: that the rules of ordinary businesses can be filled in as an order for a few sealed machines, with almost no code written for each one. If that is false there is nothing to build. This experiment tests the bet first on paper, then with an engine, and last with the whole line, from the idea to the application.
+
+| Field | Value |
+| --- | --- |
+| Status | Stage 0 `designed`, the others `proposed` |
+| Kind | exploratory, in stages |
+| Dates | Designed 2026-12-24. Not run |
+| Theses | T33 (proposed), and T28, defined in [`docs/theses.md`](../../docs/theses.md) |
+| Research questions | RQ2 Assembly |
+| Scope | Stage 0: eleven businesses written for earlier experiments. No model builds anything |
+| Data | None |
+
+**Who decided what.** The goal and the philosophy are the owner's, restated on 2026-12-24 and quoted in [`docs/factory.md`](../../docs/factory.md). The stages, the numbers and the design are the assistant's proposal.
+
+## 1. Verdict per thesis
+
+None yet.
+
+## 2. Design
+
+### Stage 0: do the rules fit, on paper
+
+| Item | Value |
+| --- | --- |
+| Material | The complete briefs of eleven businesses: clinic, lockers, building, canteen, library, garage, campsite, driving school, laundry, theatre and food bank. Independent authors wrote them, before this idea, and nobody told them about machines |
+| Step 1: the list of machines | One agent reads **five** (clinic, lockers, building, canteen, garage) and writes the smallest list of mechanisms that covers their rules, at most 25. For each one: what it does, its parameters, and what it does not do. The list is then frozen |
+| Step 2: the fitting | Two other agents, each alone, take the **six** others. For every rule: `order` if a mechanism of the list does it with parameters only, and the parameters have to be written down; `slot` if it needs one small pure function; `out` if neither |
+| What counts | A rule counts as `order` only when both say so. If they differ, the worse of the two |
+| Primary measure | Share of the rules of the six businesses that are `order` |
+| Other measures | `slot` and `out`; the same by business; mechanisms used by only one business; how often the two agree |
+
+| Reading, fixed before the run | Rule |
+| --- | --- |
+| **The bet holds on paper** | At least 80% `order`, at most 5% `out`, and no business under 65% `order` |
+| **It does not hold** | Under 60% `order`, or over 15% `out` |
+| Between the two | One more list of machines, made with other five businesses. If it stays between, it is said |
+
+**What the assistant expects:** 78% `order`, 17% `slot`, 5% `out`.
+
+### Stage 1: the engine
+
+Only if stage 0 holds. The smallest engine that runs the order of one business of the first five, and passes its exam whole. Two versions of the same small core, in Go and in Rust, before one is chosen: the numbers are correct services, time to answer, memory, and lines and dependencies that somebody has to inspect.
+
+### Stage 2: an unseen business
+
+Haiku gets the finished order in words, and fills in the sheet of the machine for the six businesses that the engine was not made for. The exams already exist. Against it: Haiku from scratch with the same words and the same gauge. **The criterion is fixed before the first run**, on correct services, dollars, and rules met.
+
+### Stage 3: the whole line
+
+Idea, conversation, order, look, screens, box and handover, as in the stations of [`docs/factory.md`](../../docs/factory.md#the-stations). A person does it at least once: whether it is pleasant is not something that an agent can say.
+
+## 3. Controls
+
+| Control | How |
+| --- | --- |
+| The list is not made for the exam | Its author sees five businesses and is told not to open the others. The list is frozen before the fitting |
+| "Fits" is not a kind opinion | The parameters have to be written. A third agent takes a sample of 40 rules marked `order` by both and says, for each one, a case where the mechanism with those parameters would do something else than the rule. Over 10% of such cases, and the count is not used |
+| A list of anything would fit | The mechanisms are at most 25, each one with what it does not do. "Run custom code" is not a mechanism |
+| The proof is stage 2 | Stage 0 can only kill the idea cheaply. It cannot confirm it |
+
+## 4. Results
+
+None yet.
+
+## 5. Deviations
+
+**2026-12-24, before anything ran.** A first outline of this record had an agent writing the server and the screens from scratch at two stations. The owner reminded the assistant of the philosophy and it was replaced before it was published.
+
+## 6. Limits
+
+- The eleven businesses are bookings, loans, orders and members, with money. A game or a video service is something else.
+- Their authors are agents. Real clients ask for stranger things.
+- The same rules are written as text with a clear end. In a conversation they are not.
+- It is an instrument, not the product: no gate of the [decision map](../../docs/decisions.md#decision-map) has been met for an engine of our own.
+
+## 7. What changes
+
+Nothing yet.

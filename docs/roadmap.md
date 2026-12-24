@@ -14,6 +14,8 @@ The instrument for E04 is landed on `main` and was hardened on 2026-11-18: the f
 
 This roadmap was proposed by the assistant on 2026-11-17, from the owner's statement of the same day: research first, several theses on several stacks, and decide from the results. The instrument state and the order of the "Now" steps were updated on 2026-11-18. The order of those steps is a proposal of the assistant. The owner's standing instruction of 2026-11-17 is to start testing the theses once the path is clear.
 
+**Next, since 2026-12-24.** [E27](../experiments/E27-old-text/README.md) is running. After it, [E28](../experiments/E28-larger-model/README.md) repeats the key tests with Sonnet. Meanwhile stage 0 of [E29](../experiments/E29-idea-to-application/README.md) asks whether the rules of ordinary businesses fit in a few sealed machines. It is the first bet of [the factory](factory.md), the goal that the owner restated that day.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |

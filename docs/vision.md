@@ -42,6 +42,8 @@ The owner's statement of that day adds three details:
 - The stack is written in Go or Rust and has a good-looking frontend.
 - The person who approves the business gauge may be non-technical, for example a CEO.
 
+**Restated by the owner on 2026-12-24** (translated from Spanish): "The idea, remember, is an assembly line: that someone arrives with an idea and this builds everything for them. The code with infrastructure, with everything, backend, frontend, and it helps them make the interface in a didactic and pleasant way. This has to be a factory, an assembly line." The same day the owner added what does not move: software is not written from scratch, it is assembled from code that is already very well engineered, with machines, operators and studied processes, as in a real industry. The design that follows from it is proposed in [`factory.md`](factory.md), and [E29](../experiments/E29-idea-to-application/README.md) tests its first bet.
+
 **Status.** The single stack is the product direction the owner stated on 2026-11-16. Since 2026-11-17 the research treats the stack as an experimental factor, and the product stack is chosen from the results. See [`decisions.md`](decisions.md#single-stack-and-the-three-promises).
 
 ## How the pieces reach the agent

@@ -7,6 +7,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | # | Document | Read it to learn |
 | --- | --- | --- |
 | 1 | [`vision.md`](vision.md) | What OpenFabric claims and why: the workshop-to-factory story, the production line, the catalog and the three promises |
+| | [`factory.md`](factory.md) | The factory in detail, proposed on 2026-12-24: machines, operators, stations, what the industry teaches and what would prove it wrong |
 | 2 | [`method.md`](method.md) | How a claim becomes a verdict: vocabulary, statuses, controls, preregistration and verdict rules |
 | 3 | [`theses.md`](theses.md) | The registry: every thesis, its criterion, its status and its experiment |
 | 4 | [`roadmap.md`](roadmap.md) | What runs now, next and later, and the gates between them |
@@ -55,6 +56,8 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E25 late rules](../experiments/E25-late-rules/README.md) | Exploratory | None | Reported: rules told after the build cost 3 to 4 cents and break almost nothing. How the client finds them is not measured |
 | [E26 one by one](../experiments/E26-one-by-one/README.md) | Exploratory, stage 1 | None | The same rules in many small changes, each by an agent that does not remember: 3 of 8 services lose something |
 | [E27 the text that got old](../experiments/E27-old-text/README.md) | Not run | None | Designed: does an agent take out what the first text does not say, and what prevents it |
+| [E28 the same tests with Sonnet](../experiments/E28-larger-model/README.md) | Not run | None | Designed: do the findings with Haiku hold with a larger model |
+| [E29 idea to application](../experiments/E29-idea-to-application/README.md) | Not run | T33, T28 | Designed, stage 0: do the rules of real businesses fit in a few sealed machines |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |
