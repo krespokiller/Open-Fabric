@@ -1,0 +1,202 @@
+[
+ {
+  "id": "R01",
+  "area": "server",
+  "text": "In a duel both players start with the same 7 by 8 board in five colours and receive the same sequence of new lanterns in each column."
+ },
+ {
+  "id": "R02",
+  "area": "server",
+  "text": "A chain of three or more neighbouring lanterns of the same colour, diagonals included, clears; a shorter one does nothing and costs nothing."
+ },
+ {
+  "id": "R03",
+  "area": "server",
+  "text": "Chains score 30 points for 3 lanterns, 50 for 4, 80 for 5, 120 for 6, and 50 more for each lantern beyond the sixth."
+ },
+ {
+  "id": "R04",
+  "area": "server",
+  "text": "A chain of 6 sends the rival 2 ashes, one of 7 sends 3 and one of 8 or more sends 4; a board never holds more than 10 and the excess is lost."
+ },
+ {
+  "id": "R05",
+  "area": "server",
+  "text": "Ash covers random lanterns that cannot be linked until a chain is cleared right next to them, and it never lands on a lantern in the chain the rival is drawing at that moment."
+ },
+ {
+  "id": "R06",
+  "area": "server",
+  "text": "A duel lasts 90 seconds: a chain released before the end counts and one still being drawn does not; more points wins, then the longest single chain, and otherwise it is a draw."
+ },
+ {
+  "id": "R07",
+  "area": "server",
+  "text": "The score that counts is worked out by the service from the moves, never taken from a player's device, and an impossible move is ignored."
+ },
+ {
+  "id": "R08",
+  "area": "server",
+  "text": "Ranked search starts within 100 rating points and widens by 50 every 5 seconds up to 400, and the same two players cannot meet in ranked more than 3 times in a day."
+ },
+ {
+  "id": "R09",
+  "area": "server",
+  "text": "A ranked duel moves the rating between 8 and 32 points, more for a surprise result, with the winner gaining what the loser loses, except that nobody goes below 800."
+ },
+ {
+  "id": "R10",
+  "area": "server",
+  "text": "A friend duel code has 6 characters, lasts 10 minutes and works once; if two people use it at the same time, the first gets in and the other is told that the duel is full."
+ },
+ {
+  "id": "R11",
+  "area": "server",
+  "text": "The daily board changes at 00:00 UTC, is the same for everyone and gives each player one counting attempt of 25 chains, which can be continued later that day on another device."
+ },
+ {
+  "id": "R12",
+  "area": "server",
+  "text": "A season lasts 28 days; at its end each rating moves halfway towards 1,000, the player keeps a badge of the highest league reached, and a duel begun before the end counts for the old season."
+ },
+ {
+  "id": "R13",
+  "area": "server",
+  "text": "A win gives 100 experience, a draw 60, a loss 40 and a finished daily board 80, while friend duels and duels against the bot give neither experience nor coins."
+ },
+ {
+  "id": "R14",
+  "area": "server",
+  "text": "A guest can play at once, ranked included, and keeps everything on registering with email, Google or Apple; if the email already has an account, the two are never mixed."
+ },
+ {
+  "id": "R15",
+  "area": "server",
+  "text": "A public name has 3 to 16 letters or numbers, is unique regardless of capitals, is checked against forbidden words and can change once every 30 days."
+ },
+ {
+  "id": "R16",
+  "area": "server",
+  "text": "Players under 13 can only play as guests, and players under 16 cannot buy."
+ },
+ {
+  "id": "R17",
+  "area": "server",
+  "text": "Bought coins are delivered only when the payment is confirmed, and a double tap or a repeated payment notice never charges or delivers twice."
+ },
+ {
+  "id": "R18",
+  "area": "server",
+  "text": "Only looks are sold, for 300 to 1,500 coins; coins are bought in packs of 500 for \u20ac1.99, 1,400 for \u20ac4.99 and 3,000 for \u20ac9.99, up to \u20ac100 per account per calendar month."
+ },
+ {
+  "id": "R19",
+  "area": "server",
+  "text": "A coin pack can be refunded within 14 days if none of its coins have been spent, and if two devices spend the same coins at once only one purchase goes through."
+ },
+ {
+  "id": "R20",
+  "area": "server",
+  "text": "Support can suspend a player for 1, 7 or 30 days, only an administrator can ban for good, give coins, refund or change the shop, and each action records who did it, when and why."
+ },
+ {
+  "id": "R21",
+  "area": "screens",
+  "text": "The home screen shows a big Play button, the daily board with the time left, friend duel, level, league, coins and streak."
+ },
+ {
+  "id": "R22",
+  "area": "screens",
+  "text": "The search screen shows the seconds waited, the current range and a cancel button, and after 30 seconds without a rival offers to keep waiting or play a bot that is labelled as a bot."
+ },
+ {
+  "id": "R23",
+  "area": "screens",
+  "text": "The duel screen shows the player's board large, the clock, both scores, the rival's name and league, and a small live view of the rival's board."
+ },
+ {
+  "id": "R24",
+  "area": "screens",
+  "text": "While the player drags, a line joins the chosen lanterns and shows the points the chain will give, and going back over the previous lantern undoes the last step."
+ },
+ {
+  "id": "R25",
+  "area": "screens",
+  "text": "In a duel a player can send one of 6 emotes, at most one every 3 seconds, and can mute the rival's emotes."
+ },
+ {
+  "id": "R26",
+  "area": "screens",
+  "text": "Leaving a duel asks for confirmation, because it counts as a loss."
+ },
+ {
+  "id": "R27",
+  "area": "screens",
+  "text": "The result screen shows win, loss or draw, both scores, the longest chains, the rating before and after, and the experience and coins earned, with rematch, new duel and home."
+ },
+ {
+  "id": "R28",
+  "area": "screens",
+  "text": "The season and daily leaderboards show the top 100 and always the player's own position, with ties going to whoever got there first."
+ },
+ {
+  "id": "R29",
+  "area": "screens",
+  "text": "The profile shows the name, badges, wins and losses, best chain and the last 20 duels."
+ },
+ {
+  "id": "R30",
+  "area": "screens",
+  "text": "The shop shows each item with a preview on a real board, its price and whether it is owned or equipped, and says how many coins are missing when they are short."
+ },
+ {
+  "id": "R31",
+  "area": "screens",
+  "text": "Settings let the player change sound, music, vibration, reduced motion, high contrast, left-handed layout and language (English or Spanish), and delete the account."
+ },
+ {
+  "id": "R32",
+  "area": "screens",
+  "text": "The first time, a 40-second tutorial teaches linking, long chains and ash with real moves, and it can be skipped and repeated."
+ },
+ {
+  "id": "R33",
+  "area": "use",
+  "text": "A lantern lights under the finger at once with a note that rises with each link, and the player's own board never waits for the network."
+ },
+ {
+  "id": "R34",
+  "area": "use",
+  "text": "Ash is announced by a half-second warning at the board's edge, and in the last 10 seconds the clock turns red and ticks."
+ },
+ {
+  "id": "R35",
+  "area": "use",
+  "text": "The game runs at a steady 60 frames per second on a normal four-year-old phone, and the first visit is playable in under 4 seconds on 4G."
+ },
+ {
+  "id": "R36",
+  "area": "use",
+  "text": "The game is played with one hand on an upright phone from 360 pixels wide, and dragging on the board never scrolls or reloads the page."
+ },
+ {
+  "id": "R37",
+  "area": "use",
+  "text": "Each lantern colour also has its own symbol, and no important signal is given by sound alone."
+ },
+ {
+  "id": "R38",
+  "area": "use",
+  "text": "The whole game, the board included, can be played with a keyboard: arrows to move, space to link and enter to release."
+ },
+ {
+  "id": "R39",
+  "area": "use",
+  "text": "A player who drops during a duel sees \"Reconnecting\" while the clock keeps running; back within 15 seconds they continue with board, score and ash as they are, otherwise they lose."
+ },
+ {
+  "id": "R40",
+  "area": "use",
+  "text": "If both players are gone for 15 seconds, or the failure is the service's, the duel is void and nothing changes."
+ }
+]

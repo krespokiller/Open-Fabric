@@ -1,0 +1,202 @@
+[
+  {
+    "id": "R01",
+    "area": "server",
+    "text": "Visitors can search and view products without an account; buying requires registering with email, mobile and password and confirming the mobile with a 6-digit code that expires after 10 minutes."
+  },
+  {
+    "id": "R02",
+    "area": "server",
+    "text": "A seller's products stay invisible to everyone else until staff approve the seller's ID, document photo and bank account; a rejection carries a reason."
+  },
+  {
+    "id": "R03",
+    "area": "server",
+    "text": "A seller can access only their own products, orders and money, and sees a buyer's name, phone and address only for paid orders."
+  },
+  {
+    "id": "R04",
+    "area": "server",
+    "text": "Support staff can handle claims, questions and reports, but only administrators can approve sellers, change commissions, suspend accounts or release payouts; each staff action on money or accounts records who, when and why."
+  },
+  {
+    "id": "R05",
+    "area": "server",
+    "text": "A product requires a title of at most 80 characters, category, description, condition, price of at least $5,000, stock, package weight and size, and 1 to 10 photos; each variant has its own stock and an optional own price."
+  },
+  {
+    "id": "R06",
+    "area": "server",
+    "text": "A product becomes sold out by itself when stock reaches zero and active again when the seller adds stock; only staff can block or unblock it, and the seller sees the reason."
+  },
+  {
+    "id": "R07",
+    "area": "server",
+    "text": "Three reports from different users put a product in the support queue without hiding it."
+  },
+  {
+    "id": "R08",
+    "area": "server",
+    "text": "Search covers title, category and brand, tolerates small spelling mistakes and ignores accents."
+  },
+  {
+    "id": "R09",
+    "area": "server",
+    "text": "Paused, blocked and sold-out products do not appear in search, and a new or changed product appears within one minute."
+  },
+  {
+    "id": "R10",
+    "area": "server",
+    "text": "One payment for a cart with several sellers creates one order per seller, each with its own shipping, status and claim."
+  },
+  {
+    "id": "R11",
+    "area": "server",
+    "text": "Stock is reserved for 15 minutes when the buyer presses \"Pay\", not when the product is put in the cart; when two buyers compete for the last unit only the first to press \"Pay\" gets it, and no unit is ever oversold."
+  },
+  {
+    "id": "R12",
+    "area": "server",
+    "text": "Purchases can be paid by card (1 to 12 instalments), PSE or cash at Efecty; cash is limited to purchases up to $1,000,000 and its code and stock reservation last 48 hours. Card numbers are never stored."
+  },
+  {
+    "id": "R13",
+    "area": "server",
+    "text": "Pressing \"Pay\" twice or retrying after a dropped connection charges the buyer only once."
+  },
+  {
+    "id": "R14",
+    "area": "server",
+    "text": "If the provider confirms a payment after the reservation expired, the stock is taken again if available; otherwise the full amount is refunded automatically and the buyer is told."
+  },
+  {
+    "id": "R15",
+    "area": "server",
+    "text": "Shipping cost is calculated from weight, size and the two cities; for orders of $90,000 or more to one seller it is free for the buyer and split half and half between the house and the seller."
+  },
+  {
+    "id": "R16",
+    "area": "server",
+    "text": "An order the seller has not handed to the courier after four working days is cancelled, fully refunded and counted against the seller."
+  },
+  {
+    "id": "R17",
+    "area": "server",
+    "text": "The buyer can cancel without a reason until the package is handed to the courier; the seller can cancel a paid order only by choosing a reason, and it counts against them."
+  },
+  {
+    "id": "R18",
+    "area": "server",
+    "text": "A claim can be opened up to 30 days after delivery, with up to 6 photos, and for non-arrival from the day after the last estimated date; a new product can also be returned within five working days for a change of mind, with the buyer paying return shipping."
+  },
+  {
+    "id": "R19",
+    "area": "server",
+    "text": "The seller has three working days to accept a return, offer a partial refund or reject a claim; without an answer or agreement either party can ask support to decide, and that decision can be appealed once with new evidence."
+  },
+  {
+    "id": "R20",
+    "area": "server",
+    "text": "Commission is 12% of the product price without shipping, or a category percentage between 5% and 20% set by an administrator; the percentage of the day of the sale applies and amounts round to the nearest peso. Full refunds return the whole commission to the seller and partial refunds the same proportion."
+  },
+  {
+    "id": "R21",
+    "area": "server",
+    "text": "A seller's money becomes available seven days after delivery if there is no claim, stays frozen while a claim is open, and is paid out on Tuesdays when the balance is at least $20,000; a payout the bank rejects returns to the balance."
+  },
+  {
+    "id": "R22",
+    "area": "server",
+    "text": "Changing the seller's bank account requires a mobile code and stops payouts for 72 hours."
+  },
+  {
+    "id": "R23",
+    "area": "server",
+    "text": "Only a person who received the order can rate it, once, from 1 to 5 stars, up to 60 days after delivery, editable for 7 days; the seller can reply once and cannot delete it."
+  },
+  {
+    "id": "R24",
+    "area": "server",
+    "text": "Email and phone notifications are sent when payment is confirmed, the package leaves, it is delivered, a claim moves or a payout is made; offers can be turned off but order notices cannot."
+  },
+  {
+    "id": "R25",
+    "area": "screens",
+    "text": "Home shows the search bar first, then categories, recently viewed products and offers."
+  },
+  {
+    "id": "R26",
+    "area": "screens",
+    "text": "Each search result shows photo, title, price, free shipping mark and average rating."
+  },
+  {
+    "id": "R27",
+    "area": "screens",
+    "text": "Results can be filtered by category, price range, condition, free shipping and seller's city, and sorted by relevance, lowest price or newest; filters in use stay visible and are removed with one tap."
+  },
+  {
+    "id": "R28",
+    "area": "screens",
+    "text": "The product page shows zoomable photos, price, variants, shipping cost and a range of dates to the buyer's city, seller reputation, questions and ratings, and says how many are left when there are 5 or fewer."
+  },
+  {
+    "id": "R29",
+    "area": "screens",
+    "text": "The cart groups products by seller with the shipping of each and the total, and shows a notice with the old and new price before paying if a price changed."
+  },
+  {
+    "id": "R30",
+    "area": "screens",
+    "text": "Checkout takes no more than three steps for address, shipping and payment, and no cost appears for the first time at the end."
+  },
+  {
+    "id": "R31",
+    "area": "screens",
+    "text": "My purchases shows each order with its state, the date and time of each change and tracking, and offers only the actions possible that day among cancel, claim, rate and buy again."
+  },
+  {
+    "id": "R32",
+    "area": "screens",
+    "text": "The seller panel shows orders to ship today first, unanswered questions, open claims with the time left and stock running low; each sale shows price, commission, shipping and what the seller receives."
+  },
+  {
+    "id": "R33",
+    "area": "screens",
+    "text": "The seller money screen separates available, on hold and frozen amounts with the reason and date of each, and can be downloaded per month."
+  },
+  {
+    "id": "R34",
+    "area": "screens",
+    "text": "The staff panel shows queues of sellers to approve, reports and claims ordered by nearest deadline, with the full order history and messages."
+  },
+  {
+    "id": "R35",
+    "area": "use",
+    "text": "Every task, selling included, works on a 360-pixel-wide phone screen with one hand, and also on a computer."
+  },
+  {
+    "id": "R36",
+    "area": "use",
+    "text": "Search results and the product page are usable in under 3 seconds on 4G on a mid-range Android phone."
+  },
+  {
+    "id": "R37",
+    "area": "use",
+    "text": "Everything is reachable by keyboard and named for screen readers, text grows to 200% without breaking, contrast is readable and no state is told by colour alone."
+  },
+  {
+    "id": "R38",
+    "area": "use",
+    "text": "Error messages say in plain Spanish what happened, whether there was a charge and what to do now; while a payment is being confirmed the screen says so and asks the person not to pay again."
+  },
+  {
+    "id": "R39",
+    "area": "use",
+    "text": "A rejected card does not empty the cart or erase the address, and no form loses what was written because of an error or a dropped connection."
+  },
+  {
+    "id": "R40",
+    "area": "use",
+    "text": "Every payment screen and every order tells the buyer that the house holds the money until they receive the product."
+  }
+]

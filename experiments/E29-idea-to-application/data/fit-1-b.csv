@@ -1,0 +1,161 @@
+line,requirement,verdict,mechanisms_or_machine,parameters,why
+fintech,R01,order,Time window + Unique key,"window {actions:[open_account], value: input.birth_date, to: ""today - 18y"", error: conflict}; unique {type: Account, fields:[document_number], while: ""kind = 'personal' and status != 'closed'""}",
+fintech,R02,new machine,identity check; file store,,"Photos and selfie have to be stored and compared with a person by a checking service; the states after it (active, under review) are a Lifecycle."
+fintech,R03,order,Actor + Tally + Action + Visibility,"actor Helper {role: helper, shop}; tally helpers {over: Helper, where: ""row.shop_id = new.shop_id and row.status = 'active'"", fn: count, limit: {max: 3, actions:[invite_helper]}}; roles helper only on create_charge and the view of today's sales; hide {field: balance, roles:[helper]}",
+fintech,R04,order,Guard + Balance,"guard {actions:[send, refund_sale, pay_charge], require: ""rec.account.status = 'active'""}; tally open_loans; guard {actions:[close_account], require: ""balance.money(rec) = 0 and tally.open_loans = 0""}",
+fintech,R05,new machine,payments provider,,"The transfer inside is Balance entries and the prices are a Rate table, but the one to another bank has to go out through the partner bank."
+fintech,R06,order,Rate table + Guard + Tally,"rate per_transfer {personal: 2000000, shop: 5000000}; rate per_day {personal: 5000000, shop: 15000000}; guard input.amount <= rate.per_transfer; tally sent_today {over: Transfer, where: ""row.account_id = new.account_id and day(row.sent_at) = today and row.status != 'returned'"", fn: sum, field: amount, limit: {max: rate.per_day, actions:[send]}}; timezone America/Bogota",
+fintech,R07,order,Derived field,"on [change_limit]: current = ""min(rec.effective, input.limit)"", next = input.limit, next_from = ""if(input.limit <= rec.effective, now, now + 24h)""; effective = ""if(now >= rec.next_from, rec.next, rec.current)"" live",
+fintech,R08,new machine,payments provider; notifications,,The return arrives as a notice from the bank and the customer has to be told; the money back is a Balance entry on the move to returned.
+fintech,R09,order,Balance,"entry {on: send, holder: rec.account, amount: ""0 - input.amount - calc.fee"", floor: 0}",
+fintech,R10,order,Repeat key,"repeat_key {actions:[send], required: true, on_difference: refuse, keep: forever}",
+fintech,R11,order,Lifecycle + View,"timed {from:[open], at: ""row.created_at + 10min"", to: expired}; move pay_charge open>paid, no as_is; view of the charge by id gives its status and the message for paid",
+fintech,R12,order,Calculation + Balance,"calc commission [{start: input.amount}, {times: 8/1000}, {round: half_up}] (to a whole peso); entries on pay_charge: buyer 0 - amount, floor 0; shop amount - calc.commission",
+fintech,R13,slot,Time window + Tally + Balance + slot,,"All is parameters except the share of the commission: commission x refund / amount divides by a field, and several partial refunds must add up to it. Small function."
+fintech,R14,order,Tally + Guard + Unique key,"tally sale_days {over: Sale, where: ""row.shop_id = new.shop_id and row.day >= today - 90d"", fn: count_distinct, field: day}; tally sales_90 (sum); guard {actions:[offer_loan], require: ""day(new.shop.opened_at) <= today - 90d and tally.sale_days >= 40 and input.amount <= tally.sales_90 / 6""}; amount min 200000 max 3000000; unique {type: Loan, fields:[shop_id], while: ""status in ('offered','active')""}",
+fintech,R15,order,Guard + Lifecycle,"guard {actions:[approve_loan], roles:[credit_agent], require: ""rec.amount <= 500000""}; moves: propose_rejection (credit_agent) review>rejection_proposed; reject only roles [credit]",
+fintech,R16,new machine,recurring job,,"Something must run at 8 pm on each due day and again every day with the rest, and take what there is. A timed move happens once at one moment; Receivable does not collect."
+fintech,R17,new machine,ai agent; sign-in,,The agent prepares the operation from the conversation and the customer confirms with PIN or fingerprint. The 5 minutes of the card are a timed move.
+fintech,R18,new machine,ai agent,,"Freeze yes, unfreeze no and 10,000 a month are roles and a Tally limit, but that it never promises a loan is about what it says in the conversation."
+fintech,R19,order,Guard + Lifecycle + Balance,"guard {actions:[release], roles:[review_agent], require: ""rec.amount <= 1000000""}; timed {from:[held], at: ""row.held_at + 2h"", to: cancelled}; entry {on: move held>cancelled, holder: rec.account, amount: ""rec.amount + rec.fee""}",
+fintech,R20,new machine,ai agent,,"The history of Action keeps who, what, when and input; the information that the agent looked at and its reasons have to come from the agent machine."
+fintech,R21,order,Action + Guard + Lifecycle,"roles of each action; guard {actions: the decisions, require: ""rec.account.person_id != actor.person_id""}; money back: proposed>done by a second call, guard ""rec.amount <= 200000 or actor.id != rec.proposed_by""",
+fintech,R22,new machine,payments provider,,"The review step is a finished component, but the name of the person in another bank has to be asked of the partner bank."
+fintech,R23,order,Screen: dashboard of figures + list,"figure balance {hideable: true}; actions [send, charge, pay]; list Movement sort [created desc] page 5; link to the conversation",
+fintech,R24,new machine,text search; document export,,"List by day, filters and detail are finished components; free search and a receipt to share are not in the list."
+fintech,R25,order,Screen: detail page with action,"action report_unknown on every movement: create Case {kind: unrecognised, movement_id, due_at}",
+fintech,R26,new machine,live updates,,"The screen has to change to Paid, with sound, when somebody else pays; reads only answer when asked. Today's sales is a total of a View."
+fintech,R27,order,Screen: dashboard of figures + guided sequence,"rate cost {4: 0.02, 8: 0.04, 12: 0.06}; can_ask = calc min(3000000, tally.sales_90 / 6); instalments by Series {every: week, count: input.weeks, amount: split, leftover_to: last}; figures owed and next date (tally min due); review step shows the charge in pesos",
+fintech,R28,new machine,ai agent,,"Conversation with an agent or a person, with who answers and the notice of being an AI."
+fintech,R29,new machine,sign-in,,Limits and freeze are forms; phones in use and change of PIN belong to sign-in.
+fintech,R30,order,Screen: list,"one record type Case {kind, due_at, subject}, created by Follow-on from each origin; list where ""row.status in ('open','taken')"" sort [due_at asc], filter by kind, field time left from due_at",
+fintech,R31,order,Lifecycle + Guard + Screen: list,"move take_case open>taken, set taken_by = actor.id; guard {actions:[decide_case], require: ""rec.taken_by = actor.id""}; decide only from taken; column taken_by in the list",
+fintech,R32,order,"Screen: detail page + form, Guard","parts: case, history (list by customer), proposal and reasons; guard {actions:[decide_case], require: ""input.decision = rec.proposal or input.reason is not null"", error: invalid}; reason length min 1",
+fintech,R33,order,Actor + Action + Follow-on,actor Agent {blocked_when: row.paused}: every action of a paused agent is refused at step 1 from that moment; pause_agent set paused; pause_all with Follow-on each Agent set paused,
+fintech,R34,platform,speed,,
+fintech,R35,new machine,ai agent,,Text and voice in Spanish and the first sign of an answer in 4 seconds.
+fintech,R36,new machine,ai agent; notifications,,Passing the conversation to a person with a summary and being silent meanwhile.
+fintech,R37,platform,behaviour with a bad connection,,
+fintech,R38,platform,accessibility,,
+fintech,R39,order,Guard + Screen: detail page,"message of each Guard and text for each state of Transfer with fields amount, state and due_at (held: ""We are checking this transfer...before {due_at}""; unknown: no button to repeat)",
+fintech,R40,new machine,sign-in; identity check; notifications,,"PIN with a lock, a new phone with a code by message and a selfie. The 500,000 of the first day is a Tally limit."
+marketplace,R01,new machine,sign-in; notifications,,Registration with password and a code sent to the mobile; Actor has only fixed keys. The code itself is a Secret code with 10 minutes.
+marketplace,R02,new machine,file store,,"Hiding the products until approval is Visibility and the reason a Guard, but the staff approve a photo of a document and nothing stores files."
+marketplace,R03,order,Visibility,"Product rows ""row.seller.owner_id = actor.id""; Order rows ""row.seller.owner_id = actor.id or row.buyer_id = actor.id""; hide buyer_name, buyer_phone, buyer_address when ""row.seller.owner_id = actor.id and row.status in ('cart','waiting_payment','expired')""",
+marketplace,R04,order,Action + Record,"roles by action: [support, admin] claims, questions, reports; [admin] approve_seller, change_commission, suspend, release_payout; input reason {required: true, length min 1}; the history line keeps actor, time and input",
+marketplace,R05,new machine,file store,,"All the fields are parameters of a Record (title length max 80, price min 5000, list of variants with stock and price); the photos need storage."
+marketplace,R06,order,Stock + Derived field + Lifecycle,"tally units {over: Variant, where: ""row.product_id = outer.id"", fn: sum, field: stock}; derived shown_status = ""if(rec.status = 'active' and tally.units = 0, 'sold_out', rec.status)"" live; block and unblock roles [support, admin], input reason required",
+marketplace,R07,order,Tally + View,"tally reporters {over: Report, where: ""row.product_id = outer.id and row.status = 'open'"", fn: count_distinct, field: user_id}; support queue over Product where ""tally.reporters >= 3""; no change of the product status",
+marketplace,R08,new machine,text search,,"Spelling mistakes, accents and several fields; View does not search free text."
+marketplace,R09,new machine,text search,,"The statuses that appear are a filter, but it is a filter of the search and of how fresh it is."
+marketplace,R10,new machine,payments provider,,"One charge for several orders goes through the provider. The orders are parameters: each seller's part of the cart is an Order in state cart, and a Follow-on of the payment moves all of them."
+marketplace,R11,order,Lifecycle + Stock,"claims {type: Order, states:[waiting_payment, paid, ready, on_its_way, delivered, completed], items: rec.lines, quantity: item.quantity}; timed {from:[waiting_payment], at: row.reserved_until, to: expired}; reserved_until = ""now + 15min"" (48h for cash); cart is not in states",
+marketplace,R12,new machine,payments provider,,"Cards with instalments, PSE and cash codes are calls to a provider; the 1,000,000 of cash is a Guard and the 48 hours a timed move."
+marketplace,R13,new machine,payments provider,,The Repeat key protects our side; that the outside charge is made once has to be agreed with the provider.
+marketplace,R14,new machine,payments provider; notifications,,A late notice from the provider and an automatic refund to it; taking the stock again is a move from expired with a Stock claim.
+marketplace,R15,order,Rate table + Calculation,"rate shipping {gives: money, keys:[origin city exact, destination city exact, weight band, size band], rows: record type Tariff, missing: refuse}; weight and size = calc lines over the order; buyer_pays = ""if(calc.products >= 90000, 0, rate.shipping)""; seller half: times 1/2, round half_up, when >= 90000; the house pays the rest",
+marketplace,R16,new machine,payments provider,,"The four working days are a timed move at a Derived date (next_open) and the mark against the seller a Tally, but the full refund goes out to the buyer's card or bank."
+marketplace,R17,order,Lifecycle + Guard + Tally,"cancel_by_buyer from [waiting_payment, paid, ready]; cancel_by_seller from [paid, ready], input reason {type: choice, required: true}; tally seller_cancels {over: Order, where: ""row.seller_id = outer.id and row.cancelled_by = 'seller'"", fn: count}",
+marketplace,R18,new machine,file store,,The dates are Time windows and the return postage a Calculation; the photos of the claim need storage.
+marketplace,R19,order,Lifecycle + Calendar + Derived field,"states open, answered, with_support, decided, appealed, closed; answer_by = next_open nested 3 times on calendar working_days, on [open_claim]; timed {from:[open], at: row.answer_by, to: unanswered}; move ask_support from [unanswered, answered] roles both; move appeal from [decided] {max_times: 1}, input evidence required",
+marketplace,R20,slot,Rate table + Derived field + Calculation + slot,,The percentage of the day is a Rate table kept in a Derived field; the part to give back in a partial refund divides by a field and several must add up to the whole. Small function.
+marketplace,R21,new machine,recurring job; payments provider,,"The three amounts are Balances and timed moves, but the payment of every Tuesday must start by itself and leave to a bank that can reject it."
+marketplace,R22,new machine,notifications,,The code is a Secret code and the 72 hours a Time window; the code has to be sent to the mobile.
+marketplace,R23,order,Guard + Unique key + Time window + Lifecycle,"guard {actions:[rate], require: ""new.order.buyer_id = actor.id and new.order.delivered_at is not null""}; unique {type: Rating, fields:[order_id]}; stars min 1 max 5; window rate to ""new.order.delivered_at + 60d""; window edit to ""rec.created_at + 7d""; move reply {max_times: 1, roles seller}; no delete action",
+marketplace,R24,new machine,notifications,,Email and phone notices with preferences for offers only.
+marketplace,R25,order,Screen: lists,"blocks in order: search box, list Category, list ViewedProduct (upsert on open) sort [seen_at desc], list Offer",
+marketplace,R26,slot,Screen: list + slot,,"Photo, title, price and free shipping mark are fields; an average divides a sum by a count, which the expressions cannot do. Small function."
+marketplace,R27,new machine,text search,,The filters and their marks are a finished component; sorting by relevance belongs to the search.
+marketplace,R28,slot,Screen: detail page + slot,,"Zoom, price, variants, dates, questions and ""5 or fewer"" are a detail page with parameters; averages and percentages of the seller divide by a count. Small function."
+marketplace,R29,order,Screen: grouped list + Record copy,"list Order where ""row.buyer_id = actor.id and row.status = 'cart'"", each with its lines, live shipping and total; line copies product.price as seen_price; notice when ""rec.seen_price != rec.product.price"" with both",
+marketplace,R30,order,Screen: guided sequence of steps,"steps [address, shipping, payment], summary with products, shipping and total visible from the cart and in every step",
+marketplace,R31,new machine,shipping provider,,"States, dates and the actions possible come from the Lifecycle; the tracking comes from the courier company."
+marketplace,R32,order,Screen: lists + dashboard of figures,"lists in order: Order where ""row.status in ('paid','ready')"" sort [ship_by asc]; Question where unanswered; Claim where open sort [answer_by asc] with time left; Variant where ""row.stock <= 5""; sale fields price, commission, shipping, net as Derived fields",
+marketplace,R33,new machine,document export,,The three amounts with reason and date are lists and totals; a file for each month is not in the list.
+marketplace,R34,order,Screen: lists + detail page,"queues Seller, Report, Claim where open sort [due_at asc]; detail of the order with parts state changes (records made by Follow-on) and messages, sort [created asc]",
+marketplace,R35,platform,responsive screens,,
+marketplace,R36,platform,speed,,
+marketplace,R37,platform,accessibility,,
+marketplace,R38,order,Guard + Screen: detail page,"message for each Guard and text for each payment state (rejected: what happened, no charge, what to do; confirming: do not pay again, pay button hidden)",
+marketplace,R39,platform,forms that keep what was written,,
+marketplace,R40,order,Screen: fixed text,"text ""We hold your money until you receive the product"" in the steps of payment and in the detail page of Order",
+site,R01,platform,capacity,,
+site,R02,order,Rate table,"record type EnergyPrice {kind, price, valid_from}, edited by role editor; rate energy {keys:[{read: kind, match: exact}], rows: EnergyPrice, valid_from}; pages read rate.energy live",
+site,R03,order,Record + Guard,"name and postcode {required: true}, length min 1; guard {actions:[ask_survey], require: ""input.email is not null or input.phone is not null"", error: invalid}",
+site,R04,new machine,notifications,,Keeping the request is a Record; the email with new tries when it fails is not in the list.
+site,R05,order,Repeat key,"repeat_key {actions:[ask_survey], required: true, on_difference: first_answer, keep: 1d}; the form makes one key each time it is opened",
+site,R06,platform,protection against junk,,
+site,R07,new machine,notifications,,The link is a Secret code valid seven days and the box a field with default false; the message has to be sent.
+site,R08,order,Action + Lifecycle + Visibility,"sign_up mode upsert, key [email], status 200, as_is ""rec.status = 'confirmed'""; hide status and dates for role visitor, so the answer is equal in both cases",
+site,R09,new machine,external connector,,Confirmed addresses go to another company's service and the unsubscribes come back.
+site,R10,order,Action,"roles: [editor, surveyor] edit_draft, mark_checked, change_enquiry; [editor] publish, delete (a move to deleted), change_price and the view for download",
+site,R11,new machine,sign-in,,Own login with a second step; Actor has no passwords. The removal is blocked_when.
+site,R12,new machine,data erasure,,Records are never deleted by the engine; this asks for real deletion by itself 24 months after the last contact.
+site,R13,new machine,data erasure,,"Find all that is held on a person in every type, export it and delete it for real."
+site,R14,platform,backups,,
+site,R15,new machine,content pages,,Addresses of pages with the old ones kept.
+site,R16,new machine,content pages,,A page made of blocks that the office edits.
+site,R17,order,Screen: form + list,"record type HomeStory {position: 1 to 3, story_id}, upsert key [position]; unique [story_id]; list sort [position asc]",
+site,R18,new machine,content pages,,"Pages with text and reading time; who checked, when and the list after twelve months are fields and a View."
+site,R19,new machine,content pages,,The list of sections comes from the headings of the text.
+site,R20,out,,,"A drawing made for this company, with its parts and movement."
+site,R21,new machine,calculator,,Figures that change with a slider without storing a record; the values are a Rate table of 7 rows.
+site,R22,new machine,calculator,,"Same; limits, three sizes with their figures and a kind message are its parameters."
+site,R23,new machine,calculator,,"Same; low and high Calculation, prices with date from the Rate table and a text that depends on the result."
+site,R24,new machine,file store,,"Fields, list and filter are finished components; up to eight photos need storage."
+site,R25,new machine,file store,,The box is a Guard and the withdrawal a move; the photos themselves have to disappear from the site.
+site,R26,new machine,text search,,"Search in texts, with a fixed list when nothing matches."
+site,R27,slot,Record + Screen: form + slot,,"The list of areas is a record type, but to know the area of a postcode the text has to be cut (S is not SK, DE4 is not DE45). Small function: postcode in, area out."
+site,R28,new machine,notifications,,The page after sending is a fixed text; the copy goes by email.
+site,R29,order,"Screen: list + form, Lifecycle + Follow-on + Derived field","states new, contacted, booked, closed, any move between them, roles [editor, surveyor]; follow_on after change_status create Change {actor.id, now, new.status}; record type Note; late = ""rec.status = 'new' and now > rec.call_by"" live, call_by with next_open on calendar office; list sort [created desc], mark late",
+site,R30,new machine,content pages; file store,,"Editor with pictures, pieces, menu, preview and publishing on a date."
+site,R31,new machine,content pages,,"Check before publishing, with one entry for each picture inside the text."
+site,R32,new machine,content pages,,Versions of a page and notice when two people save.
+site,R33,platform,speed; text without scripts,,
+site,R34,platform,responsive screens,,
+site,R35,platform,accessibility,,
+site,R36,platform,accessibility,,
+site,R37,platform,forms that keep what was written,,
+site,R38,new machine,content pages,,"Title, description and picture for search engines and sharing are fields of each page; drafts are not public."
+site,R39,new machine,usage statistics,,"Counts of pages, use of a piece and steps to a goal, without following people."
+site,R40,out,,,It is the voice of the texts of this company; no mechanism gives or checks it. Without pop-ups or countdowns would be platform.
+game,R01,out,,,Part of the live game: generation of the board and of the lanterns that fall.
+game,R02,out,,,"Part of the live game: the rule of links on the board; the order inside a list of cells, falls and refills."
+game,R03,order,Rate table + Calculation,"rate chain {keys:[{read: ""min(input.length, 6)"", match: exact}], rows: {3: 30, 4: 50, 5: 80, 6: 120}, missing: 0}; calc points [{start: rate.chain}, {add: ""50 * max(0, input.length - 6)""}, {round: down}] (the length comes from the checked move)",
+game,R04,out,,,"Part of the live game: how many is a Rate table, but the pieces live on the cells of the rival's board and the excess depends on it."
+game,R05,out,,,"Part of the live game: random cells, neighbours and the chain that the rival is drawing at that moment."
+game,R06,out,,,"Part of the live game: the winner is an expression, but the end at 90 seconds and which chain was let go in time need the clock of the duel, in seconds and with the delay of the network."
+game,R07,out,,,Part of the live game: replay and check every move on the board.
+game,R08,out,,,"Pairing two people who wait, with a range that widens every 5 seconds: no mechanism looks again by itself, and seconds do not exist in the list. I do not call it a general machine because the other three lines do not need it."
+game,R09,slot,Follow-on + slot,,"How much more for a surprise is a formula of both ratings; with the floor of 800 it is one small function: two ratings and the result in, two new ratings out."
+game,R10,order,Secret code + Unique key + Lifecycle,"code {field: Invite.code, make_on:[create_invite], length: 6, alphabet: letters_digits}; unique [code] while ""status = 'waiting'""; timed {from:[waiting], at: ""row.created_at + 10min"", to: expired}; join: upsert by key [code], move waiting>full, no move from none; error text ""The duel is full""",
+game,R11,out,,,"Part of the live game: one attempt per day, 25 chains and closing at midnight are a Unique key and a timed move, but the board of the day and its chains are the game."
+game,R12,new machine,recurring job,,"Every 28 days something must run by itself for every player; the new rating, the badge and the season of the duel are parameters."
+game,R13,order,Rate table + Balance,"rate xp {win: 100, draw: 60, loss: 40, daily: 80}; balance experience and coins, entries {on: finish_duel, amount: rate.xp, when: ""rec.kind = 'ranked'""} and {on: finish_daily, amount: 80}",
+game,R14,new machine,sign-in,,"Guests who become registered with email, Google or Apple."
+game,R15,slot,Record + Unique key + Time window + slot,,"Length, unique without capitals and 30 days are parameters; only letters and numbers and the forbidden words are text patterns. Small function."
+game,R16,order,Guard,"guard {actions:[register], require: ""year(today) - input.birth_year >= 13""}; guard {actions:[buy_pack, buy_item], require: ""rec.registered and year(today) - rec.birth_year >= 16"", error: forbidden}",
+game,R17,new machine,payments provider,,Confirmation and repeated notices of a payment outside; the coins are a Balance entry on the move to confirmed.
+game,R18,order,Record + Rate table + Tally,"Item {kind: choice [lantern_set, background, emote], price min 300 max 1500}; rate packs {500: 1.99, 1400: 4.99, 3000: 9.99}; tally month_spend {over: PackPurchase, where: ""row.player_id = new.player_id and month(row.created_at) = month(today) and row.status in ('pending','confirmed')"", fn: sum, field: price, limit: {max: 10000, actions:[buy_pack]}}",
+game,R19,new machine,payments provider,,"The money goes back through the provider. Two devices at once is a Balance with floor 0; whether coins of a pack were spent has to be defined, because a Balance does not mark them."
+game,R20,order,Action + Record + Lifecycle,"suspend roles [support, admin], input days {type: choice, options:[1, 7, 30]}, timed end; ban, give_coins, refund, change_item roles [admin]; input reason required; the history line keeps who, when and input",
+game,R21,order,Screen: dashboard of figures,"actions [play, daily, friend]; figures level, league (rate bands of rating), coins, streak; time left to the next 00:00 UTC",
+game,R22,out,,,"Part of the live game: the waiting screen shows the state of the pairing second by second, and the bot has to be made."
+game,R23,out,,,Part of the live game: its main screen.
+game,R24,out,,,Part of the live game: the touch on the board.
+game,R25,new machine,live updates,,"A small signal from one connected person to another; six choices, a pause between two and mute are its parameters."
+game,R26,order,"Screen: action with confirmation, Lifecycle","action leave_duel {confirm: ""It counts as a loss""}; move playing>finished, winner = the other player",
+game,R27,order,Screen: detail page,"parts: result, scores, longest chains, rating before and after, experience and coins as stored Derived fields; actions [rematch, new_duel, home]",
+game,R28,order,View + Tally + Screen: list,"list sort [rating desc, reached_at asc] page 100; tally ahead {over: Player, where: ""row.rating > outer.rating or (row.rating = outer.rating and row.reached_at < outer.reached_at)"", fn: count}; my_position = ""tally.ahead + 1"" live; the same over DailyAttempt with score",
+game,R29,order,Screen: detail page + list,"figures wins, losses (count), best chain (max); list Badge; list Duel sort [ended_at desc] page 20",
+game,R30,out,,,"Price, owned, equipped and missing coins are a list with parameters, but the preview on a real board is a piece of this game."
+game,R31,new machine,data erasure,,The settings are a form; deleting the account ends in a real erasure after 14 days.
+game,R32,out,,,Part of the live game: a lesson with real moves on the board.
+game,R33,out,,,"Part of the live game: light, sound and local answer of the board."
+game,R34,out,,,Part of the live game: warnings on its screen.
+game,R35,out,,,"The first load is platform, but 60 frames per second depends on how the made to measure board is drawn."
+game,R36,out,,,Narrow upright screen is platform; dragging without moving the page belongs to the made to measure board.
+game,R37,platform,accessibility,,
+game,R38,out,,,Part of the live game: how the board is played with keys.
+game,R39,out,,,Part of the live game: both sides of a dropped connection with a clock that runs.
+game,R40,out,,,Part of the live game: when a duel is void.

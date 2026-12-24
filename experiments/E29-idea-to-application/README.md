@@ -1,10 +1,10 @@
 # E29: Do real businesses fit in the machines?
 
-**In progress.** The factory of [`docs/factory.md`](../../docs/factory.md) stands on one bet: that the rules of ordinary businesses can be filled in as an order for a few sealed machines, with almost no code written for each one. If that is false there is nothing to build. This experiment tests the bet first on paper, then with an engine, and last with the whole line, from the idea to the application.
+**On paper the bet holds: 93% of the rules of six unseen businesses are done by 24 mechanisms with parameters only. Whole flows do not run out, so the part is the mechanism. Now the engine is built.** The factory of [`docs/factory.md`](../../docs/factory.md) stands on one bet: that the rules of ordinary businesses can be filled in as an order for a few sealed machines, with almost no code written for each one. If that is false there is nothing to build. This experiment tests the bet first on paper, then with an engine, and last with the whole line, from the idea to the application.
 
 | Field | Value |
 | --- | --- |
-| Status | Stage 0 running since 2026-12-24, the others `proposed` |
+| Status | Stages 0, 0b, 0c and 0d `reported` (2026-12-24). 0e running. Stage 1 `designed`, the others `proposed` |
 | Kind | exploratory, in stages |
 | Dates | Designed 2026-12-24. Not run |
 | Theses | T33 (proposed), and T28, defined in [`docs/theses.md`](../../docs/theses.md) |
@@ -116,7 +116,22 @@ Added on 2026-12-24, **after seeing that stage 0d fails** and before its own run
 
 ### Stage 1: the engine
 
-Only if stage 0 holds. The smallest engine that runs the order of one business of the first five, and passes its exam whole. Two versions of the same small core, in Go and in Rust, before one is chosen: the numbers are correct services, time to answer, memory, and lines and dependencies that somebody has to inspect.
+Stage 0 holds, so it is built. It is a prototype inside the bench, not the product. Written on 2026-12-24, before any of it.
+
+| Step | Who | What comes out |
+| --- | --- | --- |
+| 1. The norm | One agent, from the frozen list | The exact form of an order, of the calls and of every answer. It closes what the list left undefined and **adds no ability**, so that the six businesses of stage 0 are still a fair test. What does not fit there will not fit here |
+| 2. The master gauge | Another agent, from the norm alone | Orders and calls with their expected answers, for each mechanism and for mechanisms together: limits, repeated calls, calls at the same moment, rounding, bad data. Half of it is kept from the builders |
+| 3. Two engines | Two agents, each alone, from the norm and half of the gauge | The same engine in Go and in Rust, on PostgreSQL |
+| 4. The orders | Another agent | The order of each of the five businesses that the list was made from. Each engine runs them, and the exam of each business judges |
+
+| Reading, fixed before the run | Rule |
+| --- | --- |
+| **The engine exists** | One of the two passes at least 95% of the hidden half of the gauge, and at least 4 of the 5 businesses pass their exam whole, with no line of code for any of them |
+| **It does not** | Under 80% of the hidden half, or fewer than 2 businesses whole, after three rounds of repair |
+| Go or Rust | The one with more of the hidden half. If they are within 2 points: the one with fewer dependencies and fewer lines to inspect, if it answers within twice the time of the other |
+
+**What the assistant expects:** both over 95% in the end, 3 of 5 businesses whole at the first try and 5 after repairs, and no difference in speed that matters, because the work is in the database.
 
 ### Stage 2: an unseen business
 
@@ -140,6 +155,45 @@ Idea, conversation, order, look, screens, box and handover, as in the stations o
 ### Stage 0, step 1 (2026-12-24)
 
 **The list is frozen: 24 mechanisms,** in [`data/machines.md`](data/machines.md). Its author says that all the 178 rules of its five businesses fit in it with parameters only. **That number proves nothing**: the list was made from those rules, and by the one who judges. What counts is the six businesses that its author did not see. One mechanism (a waiting list) is used by none of the five, and one (a table of prices) by a single rule. The author expects the trouble elsewhere in the three that lean most on the small language for expressions: 44 of the 178 rules use them.
+
+### Stage 0 (2026-12-24): the rules fit, on paper
+
+**The bet holds on paper.** Of the 220 rules of six businesses that the author of the list had not seen, 205 (93%) are done by the 24 mechanisms with parameters only. It asked for 80%.
+
+| Business | Rules | `order` | `slot` | `out` |
+| --- | --- | --- | --- | --- |
+| Campsite | 36 | 36 | 0 | 0 |
+| Laundry | 34 | 33 | 1 | 0 |
+| Library | 37 | 35 | 0 | 2 |
+| Driving school | 39 | 36 | 3 | 0 |
+| Theatre | 38 | 35 | 1 | 2 |
+| Food bank | 36 | 30 | 1 | 5 |
+| **All** | **220** | **205 (93%)** | **6 (3%)** | **9 (4%)** |
+
+Where the two agents differ, the worse one counts; they agree in 211 of 220. Each one alone gives 208. **The assistant expected** 78%, 17% and 5%.
+
+- **Control: 1 of 80 sheets breaks,** and 10% was the limit. A third agent attacked both sheets of 40 rules drawn at random. 74 hold, 1 breaks and can be repaired with a parameter that exists, and 5 rest on something that the list does not define. In 2 of the 40 rules neither sheet holds, both by the same gap in the text. Read as strictly as possible it would be 5 of 40.
+- **What does not fit:** batches with an expiry date (5 of the 9 `out`), a repeat key that belongs to the thing and not to who calls, several things freed at once for a queue, and lists whose items have to be joined or compared.
+- **Some orders are legal and bad.** A thousand records made in advance for each person to get a report, a run of rules almost the same to make one record per hour, rounding used to see if a number divides another. They count as `order` and nobody should build them so.
+- **It is paper.** Nothing ran. The rules are easier than a whole service, and the three judges are the same model. Stage 1 is where it can fail.
+
+### Stage 0c (2026-12-24): the four lines of the owner
+
+Of 40 requirements each, and the worse of the two agents.
+
+| Line | `platform` or `order` today | With the new machines | `slot` | `out` | New machines, one agent and the other | Reading |
+| --- | --- | --- | --- | --- | --- | --- |
+| Marketplace | 18 | 37 (93%) | 3 | 0 | 8 and 8 | **It comes out with some machines more** |
+| Fintech with agents | 22 | 39 (98%) | 1 | 0 | 10 and 8 | By the letter, another factory: 10 is over the 8 allowed |
+| Site that explains | 14 | 36 (90%) | 2 | 2 | 9 and 9 | By the letter, another factory: 9 |
+| Video game | 9 | 16 (40%) | 2 | 22 | 5 and 6 | **Another factory** |
+
+- **The limit of 8 was the assistant's and had no basis.** It stays as written. The fintech and the site need almost the same machines as the marketplace, plus one large one each.
+- **The machines that repeat are the ones to build first:** payments, messages, files, signing in, search and calls to others. The two agents named them alone and agree.
+- **Two of the names hide a product each:** the AI agent and the editor of pages.
+- **In the game the core is made by hand,** as expected: the board, its feel and the real time. Around it, a friend list, a ranking, a profile.
+
+The briefs are in [`data/lines/`](data/lines/), and the sheets in `data/fit-1-a.csv`, `fit-1-b.csv`, `fit-2-a.csv`, `fit-2-b.csv` and `attack.csv`.
 
 ### Stage 0b (2026-12-24): how much is the same for everybody
 

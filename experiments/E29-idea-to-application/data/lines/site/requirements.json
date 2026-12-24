@@ -1,0 +1,202 @@
+[
+ {
+  "id": "R01",
+  "area": "server",
+  "text": "Three thousand visits in a single day do not make the site slow down badly or stop working."
+ },
+ {
+  "id": "R02",
+  "area": "server",
+  "text": "Changing the gas and electricity prices in one place, with the date they apply from, updates every page that uses them."
+ },
+ {
+  "id": "R03",
+  "area": "server",
+  "text": "A survey request is accepted only with a name, a postcode and at least one of email or phone; every other field is optional."
+ },
+ {
+  "id": "R04",
+  "area": "server",
+  "text": "Every survey request is kept in the back of the site and also emailed to the office within a couple of minutes; if the email fails, the request is still there."
+ },
+ {
+  "id": "R05",
+  "area": "server",
+  "text": "Pressing the send button twice on the survey form produces one enquiry, not two."
+ },
+ {
+  "id": "R06",
+  "area": "server",
+  "text": "Junk submissions are kept out of the survey form without asking people to solve a picture puzzle."
+ },
+ {
+  "id": "R07",
+  "area": "server",
+  "text": "A newsletter address joins the list only after the person presses the confirmation link, which lasts seven days; asking for a survey does not sign anyone up unless they tick a separate box that starts unticked."
+ },
+ {
+  "id": "R08",
+  "area": "server",
+  "text": "Signing up with an address that is already subscribed shows the same message as for anybody else."
+ },
+ {
+  "id": "R09",
+  "area": "server",
+  "text": "Confirmed addresses are passed to the existing mailing service, and a one-press unsubscribe without a password is respected."
+ },
+ {
+  "id": "R10",
+  "area": "server",
+  "text": "Dev and Colin can edit drafts, mark explainers as checked and handle enquiries, but cannot publish, delete, download the enquiry list or change prices."
+ },
+ {
+  "id": "R11",
+  "area": "server",
+  "text": "Each person logs in with their own account and a second step by code on the phone, and a person Marta removes loses access straight away."
+ },
+ {
+  "id": "R12",
+  "area": "server",
+  "text": "Enquiries are deleted automatically 24 months after the last contact."
+ },
+ {
+  "id": "R13",
+  "area": "server",
+  "text": "Marta can find everything held on a person by email or phone number, and tell them or delete it within a few minutes."
+ },
+ {
+  "id": "R14",
+  "area": "server",
+  "text": "A backup is made every night and kept for 30 days, and restoring it has been tried."
+ },
+ {
+  "id": "R15",
+  "area": "server",
+  "text": "When Marta changes a page's address, and for the addresses of the old site, the old address takes people to the right page."
+ },
+ {
+  "id": "R16",
+  "area": "screens",
+  "text": "The home page shows one sentence on what the company does and where, an \"Ask for a survey\" button, a quieter link to how a heat pump works, the explainer cards, the accreditations with registration numbers and the newsletter sign-up."
+ },
+ {
+  "id": "R17",
+  "area": "screens",
+  "text": "Marta chooses which three customer stories appear on the home page and in what order."
+ },
+ {
+  "id": "R18",
+  "area": "screens",
+  "text": "Each explainer page shows a title, a two-sentence summary, the reading time, who checked the facts with their photo, and the date it was last checked; pages unchecked for twelve months stay online and appear in a list for Marta."
+ },
+ {
+  "id": "R19",
+  "area": "screens",
+  "text": "An explainer ends by suggesting two other pages and offering the survey button, and a long one has a list of its sections to jump to."
+ },
+ {
+  "id": "R20",
+  "area": "screens",
+  "text": "The heat pump drawing has five numbered parts that explain themselves when tapped or stepped through with next and back, and the same five steps exist as text."
+ },
+ {
+  "id": "R21",
+  "area": "screens",
+  "text": "The flow temperature slider goes from 35 to 65 degrees in steps of 5 and shows the change in efficiency and how much bigger the radiators must be."
+ },
+ {
+  "id": "R22",
+  "area": "screens",
+  "text": "The calculator takes yearly gas use from 1,000 to 60,000 kWh, or a small, medium or large house (7,500, 11,500 or 17,000 kWh), and explains kindly when a figure is outside the limits."
+ },
+ {
+  "id": "R23",
+  "area": "screens",
+  "text": "The calculator gives the current and heat pump yearly costs as a range, with the assumptions and the date of the prices underneath, says plainly when the heat pump is dearer, and asks for no personal details."
+ },
+ {
+  "id": "R24",
+  "area": "screens",
+  "text": "Each customer story shows the house type and age, the area but never the full address, what was installed, the cost before and after the grant, a quote and up to eight photos, and the list can be filtered by house type."
+ },
+ {
+  "id": "R25",
+  "area": "screens",
+  "text": "A story cannot go live until Marta ticks that the customer gave written permission, and if the customer withdraws it the story and photos are gone the same day."
+ },
+ {
+  "id": "R26",
+  "area": "screens",
+  "text": "Search covers explainers and stories, and shows the six main explainers when nothing matches."
+ },
+ {
+  "id": "R27",
+  "area": "screens",
+  "text": "A postcode outside the covered areas is flagged as soon as it is entered, with a polite explanation and the newsletter offered instead of asking for a phone number; Marta can change the list of areas."
+ },
+ {
+  "id": "R28",
+  "area": "screens",
+  "text": "After sending a survey request the person sees a page promising a call within two working days and, if they gave an email address, receives a copy of what they sent."
+ },
+ {
+  "id": "R29",
+  "area": "screens",
+  "text": "The enquiry list is newest first with the statuses new, contacted, survey booked and closed, allows notes, shows who changed what and when, and highlights anything still new after two working days."
+ },
+ {
+  "id": "R30",
+  "area": "screens",
+  "text": "Without technical help Marta can write a page, add pictures up to 15 MB, place an interactive piece, reorder the menu, preview on phone and computer, and publish now or at a set date and time."
+ },
+ {
+  "id": "R31",
+  "area": "screens",
+  "text": "Publishing is refused without a title, a summary and a description for each picture, and the editor says in ordinary words what is missing."
+ },
+ {
+  "id": "R32",
+  "area": "screens",
+  "text": "Marta can return to any of the last 20 versions of a page, and the second of two people saving the same page is warned instead of silently overwriting the other."
+ },
+ {
+  "id": "R33",
+  "area": "use",
+  "text": "The main text of a page is readable within 2.5 seconds on an ordinary phone on 4G, and is there even if the interactive pieces fail to load."
+ },
+ {
+  "id": "R34",
+  "area": "use",
+  "text": "Everything works on a narrow phone without sideways scrolling, and the slider is easy to move with a thumb."
+ },
+ {
+  "id": "R35",
+  "area": "use",
+  "text": "Everything, including the three interactive pieces, can be used with a keyboard and a screen reader and meets WCAG 2.2 level AA, with text that still works enlarged to 200%."
+ },
+ {
+  "id": "R36",
+  "area": "use",
+  "text": "The drawing does not animate for people who have asked their device for less movement."
+ },
+ {
+  "id": "R37",
+  "area": "use",
+  "text": "A mistake in a form is explained next to the box concerned and what the person already typed is kept."
+ },
+ {
+  "id": "R38",
+  "area": "use",
+  "text": "Each page has its own search title and description that Marta can edit, and shows a decent picture and title when shared on WhatsApp or Facebook; drafts never appear in Google."
+ },
+ {
+  "id": "R39",
+  "area": "use",
+  "text": "The company sees by month which pages are read, how many people use the calculator and how many go on to ask for a survey, without following individuals and without a cookie banner."
+ },
+ {
+  "id": "R40",
+  "area": "use",
+  "text": "The tone is calm and plain, tells the bad parts as well, and uses no pop-ups, countdowns or false scarcity."
+ }
+]

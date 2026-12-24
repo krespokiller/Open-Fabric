@@ -1,0 +1,202 @@
+[
+  {
+    "id": "R01",
+    "area": "server",
+    "text": "Opening a personal account requires an age of 18 or older, and each identity document can have only one personal account."
+  },
+  {
+    "id": "R02",
+    "area": "server",
+    "text": "When the check of the document photos and selfie is clear the account opens at once; when it is doubtful, it stays under review until a person on the team decides."
+  },
+  {
+    "id": "R03",
+    "area": "server",
+    "text": "A shop owner can invite up to three helpers; a helper can charge and see today's sales, but cannot see the balance, move money or ask for a loan."
+  },
+  {
+    "id": "R04",
+    "area": "server",
+    "text": "A frozen account can receive money but nothing can go out, and an account can be closed only with a zero balance and no outstanding loan."
+  },
+  {
+    "id": "R05",
+    "area": "server",
+    "text": "A transfer to another Vecina customer is made by mobile number and is free and immediate; one to another bank costs $1,500; the minimum is $1,000."
+  },
+  {
+    "id": "R06",
+    "area": "server",
+    "text": "Transfers are limited to $2,000,000 each and $5,000,000 per day for a person, and $5,000,000 each and $15,000,000 per day for a shop, with the day counted from midnight to midnight Colombian time."
+  },
+  {
+    "id": "R07",
+    "area": "server",
+    "text": "A customer's reduction of their own limits applies immediately, and raising them back takes effect after 24 hours."
+  },
+  {
+    "id": "R08",
+    "area": "server",
+    "text": "When another bank returns a transfer, its state becomes returned, the amount and the fee go back to the balance, and the customer is told the reason."
+  },
+  {
+    "id": "R09",
+    "area": "server",
+    "text": "If two transfers are sent at the same second and the balance covers only one, exactly one goes out, the other is refused for lack of money, and the balance never goes below zero."
+  },
+  {
+    "id": "R10",
+    "area": "server",
+    "text": "If the customer confirms the same transfer again after losing the signal, the money goes out only once."
+  },
+  {
+    "id": "R11",
+    "area": "server",
+    "text": "A shop's QR charge expires after 10 minutes and can be paid only once; a second person who scans it sees that it was already paid."
+  },
+  {
+    "id": "R12",
+    "area": "server",
+    "text": "The shop pays 0.8% commission per sale, rounded to the nearest peso and taken from what it receives, and the buyer pays nothing."
+  },
+  {
+    "id": "R13",
+    "area": "server",
+    "text": "A shop can refund a sale in whole or in part for 30 days, never above the amount paid and only with enough balance, and the commission is returned in the same proportion."
+  },
+  {
+    "id": "R14",
+    "area": "server",
+    "text": "A loan is offered only to shops with at least 90 days with Vecina and sales in at least 40 of them, from $200,000 to $3,000,000, never above half of average monthly sales, and one at a time."
+  },
+  {
+    "id": "R15",
+    "area": "server",
+    "text": "The credit agent can approve alone only loans up to $500,000; larger loans, and every rejection, are decided or confirmed by a person."
+  },
+  {
+    "id": "R16",
+    "area": "server",
+    "text": "Each loan instalment is collected at 8 pm on its day; if the balance is not enough, what there is gets taken and the rest is tried again each day, with no late charge."
+  },
+  {
+    "id": "R17",
+    "area": "server",
+    "text": "The attending agent never moves money from the chat alone: the customer must confirm the prepared operation with PIN or fingerprint, and the confirmation card expires after 5 minutes."
+  },
+  {
+    "id": "R18",
+    "area": "server",
+    "text": "The attending agent may by itself return transfer fees up to $10,000 per customer per month and freeze an account for a stolen phone, but may not unfreeze, change limits, change the registered number or promise a loan."
+  },
+  {
+    "id": "R19",
+    "area": "server",
+    "text": "The review agent can release held transfers only up to $1,000,000; a held transfer that nobody decides in 2 hours is cancelled and its money returns to the balance."
+  },
+  {
+    "id": "R20",
+    "area": "server",
+    "text": "Every agent action is recorded with what was done, for whom, the information used, the reason and who approved it; the record cannot be edited or deleted and is kept for five years."
+  },
+  {
+    "id": "R21",
+    "area": "server",
+    "text": "Support, Risk, Credit and administrator each have only their own powers, nobody decides a case about their own account, and returning more than $200,000 to a customer needs two different people."
+  },
+  {
+    "id": "R22",
+    "area": "screens",
+    "text": "Before confirming a transfer the customer sees the recipient's name (partly hidden for other banks), the amount, the fee and the total."
+  },
+  {
+    "id": "R23",
+    "area": "screens",
+    "text": "Home shows the balance, which can be hidden, the actions to send, charge or pay, the last five movements, and the conversation with the agent one tap away."
+  },
+  {
+    "id": "R24",
+    "area": "screens",
+    "text": "Movements lists operations by day, with search and filters for in, out and in process, and each detail shows date, reference number, state and a receipt that can be shared."
+  },
+  {
+    "id": "R25",
+    "area": "screens",
+    "text": "From any movement the customer can say that they do not recognise it, which opens a case for the team."
+  },
+  {
+    "id": "R26",
+    "area": "screens",
+    "text": "The shop's charge screen shows the code and then a clear Paid with a sound, visible from across the counter, and today's sales net of commission."
+  },
+  {
+    "id": "R27",
+    "area": "screens",
+    "text": "The loan screen shows how much the shop can ask for, the weekly payment, what it owes and the next date, and the fixed charge is shown in pesos before accepting."
+  },
+  {
+    "id": "R28",
+    "area": "screens",
+    "text": "The conversation screen shows whether an agent or a person is answering, and the agent says that it is an AI from its first message."
+  },
+  {
+    "id": "R29",
+    "area": "screens",
+    "text": "The security screen lets the customer see and change their limits, see their phones, change the PIN and freeze their account."
+  },
+  {
+    "id": "R30",
+    "area": "screens",
+    "text": "The team's inbox gathers held transfers, loans, documents, unrecognised movements and waiting conversations, most urgent first and with the time left."
+  },
+  {
+    "id": "R31",
+    "area": "screens",
+    "text": "When a team member takes a case the others see who has it, and two people cannot decide the same case."
+  },
+  {
+    "id": "R32",
+    "area": "screens",
+    "text": "The case screen shows the customer's history and the agent's proposal with its reasons, and a decision that differs from the proposal requires a written reason."
+  },
+  {
+    "id": "R33",
+    "area": "screens",
+    "text": "The administrator can pause one agent or all of them with one button on the agents screen, and within 10 seconds they start no new actions."
+  },
+  {
+    "id": "R34",
+    "area": "use",
+    "text": "On a three or four year old Android phone the home screen appears in under 3 seconds on 3G, and a transfer between Vecina customers finishes in under 5 seconds."
+  },
+  {
+    "id": "R35",
+    "area": "use",
+    "text": "The attending agent accepts text and voice notes in Spanish at any hour, and begins to answer within 4 seconds or shows that it is working."
+  },
+  {
+    "id": "R36",
+    "area": "use",
+    "text": "When the customer asks for a person, or the agent fails twice at the same thing, the conversation passes to a person with a summary and the full history, answered within 10 minutes between 7 am and 9 pm, and the agent stays silent meanwhile."
+  },
+  {
+    "id": "R37",
+    "area": "use",
+    "text": "Without signal the app shows the last known balance with its time and does not let the customer send money."
+  },
+  {
+    "id": "R38",
+    "area": "use",
+    "text": "Every screen works with a screen reader, with letters at double size and with one hand, and colour never carries meaning alone."
+  },
+  {
+    "id": "R39",
+    "area": "use",
+    "text": "When something goes wrong the message says where the money is, what happens now and by when, without accusing the customer; if it is unknown whether a transfer went out, it says so and does not invite them to repeat it."
+  },
+  {
+    "id": "R40",
+    "area": "use",
+    "text": "After five wrong PINs the app locks for 30 minutes, and a new phone needs a code by message and a new selfie and can send only $500,000 in its first 24 hours."
+  }
+]
