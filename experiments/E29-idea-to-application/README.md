@@ -131,7 +131,7 @@ Idea, conversation, order, look, screens, box and handover, as in the stations o
 | Control | How |
 | --- | --- |
 | The list is not made for the exam | Its author sees five businesses and is told not to open the others. The list is frozen before the fitting |
-| "Fits" is not a kind opinion | The parameters have to be written. A third agent takes a sample of 40 rules marked `order` by both and says, for each one, a case where the mechanism with those parameters would do something else than the rule. Over 10% of such cases, and the count is not used |
+| "Fits" is not a kind opinion | The parameters have to be written. A third agent takes a sample of 40 rules marked `order` by both and says, for each one, a case where the mechanism with those parameters would do something else than the rule. Over 10% of such cases, and the count is not used. Made exact on 2026-12-24, after the fitting and before this control: each rule has two sheets of parameters, one by each agent, so there are 80, and over 10% of them that break means that the count is not used. A sheet that rests on something that the list does not define is counted apart |
 | A list of anything would fit | The mechanisms are at most 25, each one with what it does not do. "Run custom code" is not a mechanism |
 | The proof is stage 2 | Stage 0 can only kill the idea cheaply. It cannot confirm it |
 
