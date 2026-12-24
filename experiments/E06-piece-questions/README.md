@@ -200,3 +200,17 @@ Proposed by the assistant, who has read neither the omitted rules nor the answer
 **What would count against it.** Less than 10 points of difference: then the agent already does the usual thing, and the questions waste the client's time. Between 10 and 20 points it is said as it is.
 
 **What the assistant expects.** `workshop` meets 4 of 12, `workshop-answers` 7, `workshop-told` 11. If `workshop-told` is far from 12, the builder does not follow what it is told, and that is another problem.
+
+**Controls, before the builds (2026-12-24).** Checked by the assistant with [`prove.mjs`](../../bench/gauge-lab/ask/prove.mjs), apart from the authors of the exams, and counts only:
+
+| Control | Clinic | Lockers | Building |
+| --- | --- | --- | --- |
+| Tests | 59 | 54 | 53 |
+| Omitted rules with a test of their own | 12 of 12 | 12 of 12 | 12 of 12 |
+| Rules that stayed, with a test of their own | 21 of 21 | 24 of 26 | 22 of 22 |
+| The reference passes all, twice on one service and in reverse order | yes | yes | yes |
+| One rule broken: the exam sees it, and no other test fails | 32 of 33 | 38 of 38 | 34 of 34, by its author; being repeated |
+| The 12 omitted rules broken at once: omitted rules met, and rules that stayed | 0 and 21 of 21 | 0 and 24 of 24 | 0 and 22 of 22 |
+| Omitted rules that a developer would meet by habit, says the author of the exam | 5 | 2 | 2 |
+
+The rule of the clinic that is not seen can only be told at some hours of the day. It stayed in the brief, so the primary measure does not use it. By habit alone a service would meet 9 of the 36 omitted rules: that is about the floor.

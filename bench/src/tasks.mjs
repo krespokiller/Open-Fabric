@@ -4,7 +4,8 @@
 //   brief      what a client would really write: what the service does, without the hazards of running it in production
 //   booking, giftcards, dispatch   three more briefs of that kind, each for another business (E18)
 //   stock, rental, invoices, classes, timesheets, takeaway   the held-out exams of gauge-lab/heldout/ (E19). Nobody who works on the kit opens their judge.
-//              They have no reference service here, so validate-gold does not take them, and no gauge made by hand
+//   vet, lockers, building   three briefs with rules missing, in gauge-lab/ask/ (E06). Nobody who works on the arms opens their judge or their sheet.
+//              Neither these nor the held-out ones have a reference service here, so validate-gold does not take them, and no gauge made by hand
 // `suites` maps the columns of the results (hidden, hidden2, hidden3) to the suites that judge the task (judge.mjs). A run
 // is correct when it passes all of them. `overlay` is the reference solution (workspace.mjs).
 // `visible` are the checks an arm sees after an attempt: `smoke` calls the checkout, so the other services have `health`.
@@ -21,6 +22,9 @@ const business = (name, more = {}) => ({
 
 const heldOut = (name, more = {}) => ({ files: [`../gauge-lab/heldout/${name}/brief.md`], overlay: null, suites: { hidden: `${name}-exam` }, labels: ['The exam'], visible: ['health'], ...more });
 
+// Briefs with 12 rules taken out by lot (E06). Their exam asks for every rule, also the ones that the brief does not say.
+const withGaps = (name) => ({ files: [`../gauge-lab/ask/${name}/brief.md`], overlay: null, suites: { hidden: `${name}-exam` }, labels: ['The exam'], visible: ['health'], psp: false });
+
 const TASKS = {
   checkout: { files: ['task.md'], overlay: 'gold', suites: { hidden: 'hidden', hidden2: 'hidden2' }, labels: ['Rules', 'Rules, independent suite'] },
   extended: { files: ['task.md', 'extension.md'], overlay: 'gold-extended', suites: { hidden: 'hidden', hidden2: 'hidden2', hidden3: 'hidden3' }, labels: ['Base rules', 'Base rules, independent suite', 'Rules of the extension'] },
@@ -34,6 +38,9 @@ const TASKS = {
   classes: heldOut('classes'),
   timesheets: heldOut('timesheets', { psp: false }),
   takeaway: heldOut('takeaway'),
+  vet: withGaps('vet'),
+  lockers: withGaps('lockers'),
+  building: withGaps('building'),
 };
 export const TASK_NAMES = Object.keys(TASKS);
 export const TASK_SUITES = Object.fromEntries(Object.entries(TASKS).map(([name, t]) => [name, t.suites]));

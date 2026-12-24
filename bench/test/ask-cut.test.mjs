@@ -26,3 +26,8 @@ test('the questions of three authors are taken in turns, up to the limit', async
   assert.deepEqual(inTurns([['a1', 'a2', 'a3'], ['b1'], ['c1', 'c2']], 5), ['a1', 'b1', 'c1', 'a2', 'c2']);
   assert.deepEqual(lines('# Questions\n1. One?\n 2) Two?\n\nnot one\n'), ['One?', 'Two?']);
 });
+test('a rule is met when all the tests that need it alone pass, and is left out when it has none', async () => {
+  const { met } = await import('../gauge-lab/ask/met.mjs');
+  const tests = [['t1', 'a'], ['t2', 'a'], ['t3', 'b'], ['t4', 'a', 'b'], ['t5', 'a', 'c'], ['t6']].map(([id, ...rules]) => ({ id, rules }));
+  assert.deepEqual(met(tests, new Set(['t2', 't4']), ['a', 'b', 'c']), { yes: 1, of: 2 });
+});
