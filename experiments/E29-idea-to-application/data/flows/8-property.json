@@ -1,0 +1,1890 @@
+[
+ {
+  "business": "management of apartment buildings",
+  "n": 1,
+  "name": "Monthly issue of the common charges",
+  "started_by": "The system, on the first day of the month, under the approved budget",
+  "steps": [
+   "Take the annual budget approved by the assembly and its monthly twelfth",
+   "Split it by each unit's participation coefficient (for example 1.2735%), using separate coefficients for blocks or premises that do not use the lift or garage",
+   "Add individual items: water by meter, parking rent, fines, late interest, extraordinary quota instalment",
+   "Add the reserve fund share",
+   "Administrator reviews the total against the budget and releases it",
+   "Send each owner the statement with due date and early payment discount"
+  ],
+  "states": [
+   "draft",
+   "reviewed",
+   "issued",
+   "partly paid",
+   "paid",
+   "overdue"
+  ],
+  "changes": "Each unit owes a new dated charge and the building has a receivable equal to the month's budget",
+  "goes_wrong": "Coefficients do not add up to 100% after two units were merged; the old budget is used because the new one was not loaded after the assembly; a unit that was sold is still billed to the previous owner",
+  "never": "Charge a unit twice for the same month, or bill a quota the assembly did not approve"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 2,
+  "name": "Matching bank payments to units",
+  "started_by": "The bank, with the daily statement or a payment notice",
+  "steps": [
+   "Import the movements of the building's own account",
+   "Identify the unit by reference, payer or exact amount",
+   "Leave unidentified deposits in a pending list and ask residents for the slip",
+   "Apply the money in legal order: interest, oldest debt, current month",
+   "Issue the receipt and update the unit's balance"
+  ],
+  "states": [
+   "received",
+   "identified",
+   "unidentified",
+   "applied",
+   "returned by the bank"
+  ],
+  "changes": "The unit's balance goes down and the bank balance of the building matches its books",
+  "goes_wrong": "A tenant pays from an account nobody knows and with no reference; one transfer covers two flats and a garage; a direct debit is returned days after it was marked paid",
+  "never": "Mix the money of one building with that of another or with the administrator's own"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 3,
+  "name": "Collection of an owner in arrears",
+  "started_by": "The administrator, when a unit passes the agreed number of unpaid months (commonly two or three)",
+  "steps": [
+   "Send a friendly reminder and then a formal notice with the itemised debt",
+   "Offer a payment agreement with instalments if the owner answers",
+   "Have the debt certified by the administrator, or approved in assembly where the law demands it",
+   "Hand the file to the lawyer for the payment claim",
+   "Follow the claim, record costs and apply what is recovered"
+  ],
+  "states": [
+   "current",
+   "reminded",
+   "formally notified",
+   "in payment agreement",
+   "debt certified",
+   "in court",
+   "recovered",
+   "uncollectable"
+  ],
+  "changes": "The debt is agreed, collected or has an enforceable title against the unit",
+  "goes_wrong": "The notice went to the flat and the owner lives abroad; the certificate includes interest above the legal cap and the judge rejects it; the agreement is broken at the second instalment and nobody notices",
+  "never": "Publish the names of debtors where outsiders can see them, or cut an essential service such as water to force payment"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 4,
+  "name": "Annual ordinary assembly of owners",
+  "started_by": "The administrator, by legal duty, usually within the first three months of the year",
+  "steps": [
+   "Send the call with agenda, accounts and debtors without vote, respecting the notice period (for example 15 calendar days)",
+   "Register attendees and written proxies and add up their coefficients",
+   "Verify quorum, or go to second call with whoever is present",
+   "Present accounts, budget and proposals and vote each by coefficient or by heads",
+   "Elect president and council",
+   "Write the minutes, have president and secretary sign them, and notify absent owners"
+  ],
+  "states": [
+   "called",
+   "first call without quorum",
+   "in session",
+   "adjourned",
+   "minutes drafted",
+   "minutes signed",
+   "challenged",
+   "final"
+  ],
+  "changes": "There is a new budget, a new council and resolutions that bind every owner, including those who voted against",
+  "goes_wrong": "An item not on the agenda is voted and later annulled; one person holds more proxies than the bylaws allow; a change that needs 70% or unanimity is recorded as passed by simple majority",
+  "never": "Count the vote of somebody without a valid proxy or alter the minutes after they are signed"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 5,
+  "name": "Repair of a fault in the common areas",
+  "started_by": "A resident or the doorman, reporting for example a leak in a riser pipe or a jammed garage door",
+  "steps": [
+   "Log the fault with place, photo and urgency",
+   "Decide whether it is common or private to a flat",
+   "Send the contracted plumber or electrician, at once if water or electricity is a danger",
+   "Ask council approval if the quote passes the administrator's spending limit",
+   "Check the finished work and close with the reporter",
+   "Pay the invoice from the ordinary budget or reserve fund"
+  ],
+  "states": [
+   "reported",
+   "assessed",
+   "private, returned to the owner",
+   "quote requested",
+   "awaiting council",
+   "in repair",
+   "done",
+   "reopened"
+  ],
+  "changes": "The fault is fixed and the cost is charged to the right budget line",
+  "goes_wrong": "Weeks are lost arguing whether the pipe is common or private; five neighbours report the same leak and five plumbers are called; the repair is paid and the leak returns",
+  "never": "Leave a danger such as a live cable or a falling facade tile waiting for a quote"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 6,
+  "name": "Lift out of service with periodic inspection",
+  "started_by": "The lift maintenance company, a trapped passenger's alarm, or the date of the mandatory inspection",
+  "steps": [
+   "Receive the alarm or the inspector's visit",
+   "Technician frees passengers and takes the lift out of service if unsafe",
+   "Inspector issues a report with minor, serious or critical defects",
+   "Maintenance company quotes parts outside the contract cover",
+   "Council approves and defects are corrected in the given term, often months for serious ones",
+   "Second inspection clears the lift and the certificate is displayed"
+  ],
+  "states": [
+   "in service",
+   "stopped by fault",
+   "stopped by inspection",
+   "defects pending",
+   "waiting for parts",
+   "cleared"
+  ],
+  "changes": "The lift has a valid certificate and a dated record of faults and repairs",
+  "goes_wrong": "The door operator is obsolete and the part takes six weeks while an eighth floor resident uses a wheelchair; the inspection date passes without anyone booking it; the company bills a part the full-cover contract includes",
+  "never": "Put a lift with a critical defect back in service"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 7,
+  "name": "Extraordinary works with a special levy",
+  "started_by": "The council or a technical report, for example a facade inspection that finds loose cladding",
+  "steps": [
+   "Obtain the technical report and at least three comparable quotes",
+   "Call an extraordinary assembly with the quotes attached",
+   "Vote work, contractor and levy with the required majority",
+   "Split the levy by coefficient in instalments, for example 12",
+   "Sign the contract, get the municipal licence and pay against certified progress",
+   "Receive the work, hold a retention such as 5% and release it after the warranty term"
+  ],
+  "states": [
+   "proposed",
+   "quoted",
+   "approved",
+   "rejected",
+   "levy being collected",
+   "in progress",
+   "provisional acceptance",
+   "final acceptance"
+  ],
+  "changes": "The building is repaired, the levy is collected and a warranty is running",
+  "goes_wrong": "Work starts with 60% of the levy collected and stops; hidden damage raises the price 20% and there is no approval for it; a flat is sold midway and nobody knows who owes the remaining instalments",
+  "never": "Pay the contractor the full price before the work is certified"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 8,
+  "name": "Booking of the party room, barbecue area or court",
+  "started_by": "A resident, through the app or the doorman",
+  "steps": [
+   "Pick area, date and time slot",
+   "Check that the unit is up to date if the rules require it and has not used its monthly quota",
+   "Pay the fee and leave the deposit, for example 50 fee and 100 deposit",
+   "Doorman hands over keys with an inventory and guest list",
+   "Inspect after use",
+   "Return the deposit or deduct damage"
+  ],
+  "states": [
+   "requested",
+   "confirmed",
+   "cancelled",
+   "in use",
+   "under inspection",
+   "deposit returned",
+   "deposit withheld"
+  ],
+  "changes": "The slot is taken, used and settled with the unit",
+  "goes_wrong": "The doorman's paper book and the app give the same Saturday to two families; damage is found the next day after another party; the deposit is never returned",
+  "never": "Confirm the same space and hour to two units"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 9,
+  "name": "Admission of a visitor, parcel or contractor at the front desk",
+  "started_by": "The visitor at the entrance, or a resident who announces them beforehand",
+  "steps": [
+   "Identify the person and the unit visited",
+   "Call the flat or check the pre-authorisation or one-time code",
+   "Record name, document, vehicle plate and entry time",
+   "Assign a visitor parking bay with its time limit",
+   "For parcels, store it, notify the flat and take a signature on collection",
+   "Record the exit"
+  ],
+  "states": [
+   "announced",
+   "waiting for authorisation",
+   "admitted",
+   "refused",
+   "inside",
+   "left",
+   "parcel stored",
+   "parcel collected"
+  ],
+  "changes": "There is a record of who was inside and when, and who has each parcel",
+  "goes_wrong": "Nobody answers in the flat and the doorman lets the person in anyway; a parcel is given to the wrong flat; a visitor's car stays five days in the bay",
+  "never": "Let somebody up to a flat without the authorisation of its occupant"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 10,
+  "name": "Neighbour complaint and fine for breaking the house rules",
+  "started_by": "A resident who reports noise, a dog, short-term rentals or dumped rubbish",
+  "steps": [
+   "Record the complaint with date, time and evidence",
+   "Send a first warning citing the article of the house rules",
+   "Give the unit a term to answer, for example five working days",
+   "Coexistence committee tries to mediate",
+   "Council or assembly decides the fine within the maximum in the bylaws",
+   "Add the fine to the next statement and hear the appeal"
+  ],
+  "states": [
+   "reported",
+   "warned",
+   "in defence period",
+   "in mediation",
+   "fined",
+   "dismissed",
+   "appealed"
+  ],
+  "changes": "The conduct stops or the unit has a reasoned sanction on its account",
+  "goes_wrong": "The fine is annulled because the unit was never heard; complaints are anonymous and nobody will sustain them; the tenant makes the noise and the owner gets the fine without knowing",
+  "never": "Fine a unit without giving it the chance to answer, or reveal who complained if they asked for reserve"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 11,
+  "name": "Clearance certificate for the sale of a flat",
+  "started_by": "The selling owner or the notary, some days before the deed is signed",
+  "steps": [
+   "Receive the request with unit and signing date",
+   "Bring the account up to date, including levies approved and not yet billed",
+   "Collect the debt or have it withheld from the price",
+   "Issue the signed certificate with its validity, for example 30 days",
+   "Receive the new deed",
+   "Change the owner, notice address and bank mandate in the register"
+  ],
+  "states": [
+   "requested",
+   "debt pending",
+   "issued",
+   "expired",
+   "ownership transferred"
+  ],
+  "changes": "The buyer knows what the unit owes and the building has a new debtor and voter",
+  "goes_wrong": "The certificate omits a levy approved the week before; it expires because the signing is postponed; the buyer never presents the deed and charges keep going to the seller",
+  "never": "Certify as clear a unit that has a debt"
+ },
+ {
+  "business": "management of apartment buildings",
+  "n": 12,
+  "name": "Handover from one administrator to another",
+  "started_by": "The assembly or council, when it dismisses or does not renew the administrator",
+  "steps": [
+   "Record the appointment in the minutes and its start date",
+   "Change signatories at the bank",
+   "Hand over books, minutes, contracts, plans, keys, payroll of the doormen and debt list under a signed inventory",
+   "Close accounts at the cut-off date and reconcile the bank balance",
+   "Review claims, insurance and inspections about to expire",
+   "Register the new administrator with the authority where required"
+  ],
+  "states": [
+   "dismissal voted",
+   "in transition",
+   "documents incomplete",
+   "accounts closed",
+   "accepted with observations",
+   "accepted"
+  ],
+  "changes": "The new administrator holds the documents, the money and the legal representation",
+  "goes_wrong": "The outgoing one keeps the minute book until paid; the bank takes three weeks to change signatures and salaries fall due; supplier invoices unpaid for months appear",
+  "never": "Leave the old administrator with power to move the building's account after the change"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 1,
+  "name": "Taking on a property for rental",
+  "started_by": "The owner, who wants to let the home through the agency",
+  "steps": [
+   "Verify ownership with the registry extract and the owner's identity",
+   "Visit, measure, photograph and note defects",
+   "Propose a rent from comparable lettings and the legal cap where there is one",
+   "Obtain energy certificate and occupancy licence",
+   "Sign the mandate with commission, for example 8% to 10% monthly or one month's rent, and whether it is exclusive",
+   "Publish the listing"
+  ],
+  "states": [
+   "lead",
+   "visited",
+   "documents missing",
+   "mandate signed",
+   "published",
+   "withdrawn"
+  ],
+  "changes": "The agency may offer the home at an agreed rent and on agreed terms",
+  "goes_wrong": "Only one of two co-owners signs; the owner insists on a rent 25% above the area and it stays empty; the building's bylaws forbid the intended use",
+  "never": "Publish a home without the authorisation of whoever may dispose of it"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 2,
+  "name": "Visit by an interested tenant",
+  "started_by": "The interested person, from the listing",
+  "steps": [
+   "Ask move-in date, occupants, pets and income before booking",
+   "Agree a slot with the current occupant and whoever holds the keys",
+   "Send the reminder and confirm the day before",
+   "Show the home and log the visit",
+   "Collect feedback",
+   "Invite them to apply or drop them"
+  ],
+  "states": [
+   "enquiry",
+   "prefiltered",
+   "booked",
+   "confirmed",
+   "done",
+   "no-show",
+   "wants to apply",
+   "not interested"
+  ],
+  "changes": "There is a candidate or a reason why the home does not convince",
+  "goes_wrong": "The home was let yesterday and the listing is still up; the agent arrives without keys; the outgoing tenant refuses entry",
+  "never": "Reject somebody for origin, family or disability, or ask for money just to see the home"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 3,
+  "name": "Tenant screening and approval by the rent insurer",
+  "started_by": "The candidate, by submitting the application",
+  "steps": [
+   "Receive identity, payslips or tax return and employment letter",
+   "Check that rent does not pass about 30% to 40% of household income",
+   "Consult the credit bureau with consent",
+   "Send the file to the rent insurer or assess the guarantor",
+   "Receive approved, conditional or declined",
+   "Owner chooses among the approved ones and the rest are told"
+  ],
+  "states": [
+   "application incomplete",
+   "under study",
+   "conditional on guarantor",
+   "approved",
+   "declined",
+   "withdrawn",
+   "expired"
+  ],
+  "changes": "The candidate is cleared to sign with a stated guarantee, or not",
+  "goes_wrong": "Payslips are forged; the insurer takes four days and the candidate rents another home; a self-employed person with good income is declined for lack of papers",
+  "never": "Consult a person's credit record without consent or keep the papers of the declined without limit"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 4,
+  "name": "Reservation with a holding deposit",
+  "started_by": "The approved candidate, to take the home off the market",
+  "steps": [
+   "Agree the amount, for example one week or one month of rent, and the term to sign",
+   "Sign the reservation document saying when it is returned",
+   "Receive the money",
+   "Suspend the listing and other visits",
+   "Convert it into the first rent or deposit when signing, or return or forfeit it"
+  ],
+  "states": [
+   "offered",
+   "paid",
+   "home reserved",
+   "converted",
+   "returned",
+   "forfeited",
+   "expired"
+  ],
+  "changes": "The home is held for one person until a date",
+  "goes_wrong": "Two agents take a reservation on the same home; the owner backs out and refuses to pay back; it is not written what happens if the insurer declines",
+  "never": "Hold money from two candidates for the same home"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 5,
+  "name": "Drafting and signature of the lease",
+  "started_by": "The agency, when the candidate is approved and terms are agreed",
+  "steps": [
+   "Fill in the parties, address, registry reference, term, rent, payment day, index and who pays utilities and building charges",
+   "Add special clauses: pets, furniture, early termination",
+   "Review by both sides",
+   "Sign electronically or before a notary, tenants, owner and guarantors",
+   "Receive deposit and first month",
+   "Register the lease and lodge the deposit with the public body where required"
+  ],
+  "states": [
+   "draft",
+   "in review",
+   "partly signed",
+   "signed",
+   "in force",
+   "void for lack of payment"
+  ],
+  "changes": "There is a lease in force with dates, rent and obligations, and the home is let",
+  "goes_wrong": "The guarantor never signs and keys are given anyway; the annex carries another home's address; a clause forbids what the law grants, and is null",
+  "never": "Hand over keys without all signatures and the initial payment"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 6,
+  "name": "Check-in with inventory and meter readings",
+  "started_by": "The agent, on the agreed start date",
+  "steps": [
+   "Walk room by room with the tenant and photograph the state",
+   "List furniture, appliances and existing damage",
+   "Read electricity, water and gas meters",
+   "Hand over and count keys and remotes",
+   "Both sign the report",
+   "Give the tenant some days, for example seven, to report hidden defects",
+   "Change the utilities to the tenant's name"
+  ],
+  "states": [
+   "scheduled",
+   "in progress",
+   "signed",
+   "objections open",
+   "closed"
+  ],
+  "changes": "The tenant has possession and there is evidence of the state of the home on day one",
+  "goes_wrong": "No photo of the scratched worktop and it is disputed three years later; the gas is cut off by the previous tenant's debt; the boiler does not work on the first night",
+  "never": "Give possession while the previous occupant is still inside"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 7,
+  "name": "Collection of the monthly rent and payment to the owner",
+  "started_by": "The system, on the payment day of each lease, usually between the 1st and the 5th",
+  "steps": [
+   "Issue the charge with rent, building charges and agreed utilities",
+   "Collect by debit or transfer into the clients' account",
+   "Deduct commission, tax withholding and authorised repairs",
+   "Transfer the net to the owner around the 10th",
+   "Send the owner statement and the tenant's receipt"
+  ],
+  "states": [
+   "due",
+   "collected",
+   "returned",
+   "overdue",
+   "settled to owner",
+   "held"
+  ],
+  "changes": "The tenant is up to date and the owner has the net amount with its breakdown",
+  "goes_wrong": "The debit is returned after the owner was paid; a repair is deducted without authorisation; the home has two owners with 60% and 40% and only one is paid",
+  "never": "Use one owner's rent to pay another owner or the agency's expenses"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 8,
+  "name": "Late rent and claim to the insurer",
+  "started_by": "The system, when the rent has not arrived some days after the due date",
+  "steps": [
+   "Call or write to the tenant on about day 5",
+   "Send a formal demand on about day 15, copying the guarantor",
+   "Report the loss to the insurer within the policy term, for example 30 days after the default",
+   "Insurer pays the owner after the excess, for example one month",
+   "Pass to the lawyer for the eviction claim if it continues",
+   "Reverse the claim if the tenant pays"
+  ],
+  "states": [
+   "days late",
+   "reminded",
+   "formally demanded",
+   "agreement",
+   "claim reported",
+   "insurer paying",
+   "in court",
+   "regularised"
+  ],
+  "changes": "The owner is paid by tenant, guarantor or insurer, and the debt is documented",
+  "goes_wrong": "The claim is reported one day late and cover is lost; the tenant pays half and it is taken as cured; the demand is not proven as received",
+  "never": "Change the lock or cut off utilities to force the tenant out without a judge"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 9,
+  "name": "Repair requested by the tenant",
+  "started_by": "The tenant, for example with a boiler without hot water",
+  "steps": [
+   "Receive the report with photo or video and urgency",
+   "Decide who pays: owner for habitability, tenant for small wear or misuse",
+   "Ask the owner to approve the quote above the authorised amount, for example 150",
+   "Send the tradesperson and agree access with the tenant",
+   "Tenant confirms it works",
+   "Deduct from the owner's statement or charge the tenant"
+  ],
+  "states": [
+   "reported",
+   "responsibility under review",
+   "awaiting owner",
+   "scheduled",
+   "fixed",
+   "disputed",
+   "closed"
+  ],
+  "changes": "The home is habitable again and the cost has a payer",
+  "goes_wrong": "The owner does not answer for ten days in winter; the tenant is not at home for the visit twice; both refuse to pay a blocked drain",
+  "never": "Leave a tenant with a gas leak or no water waiting for the owner's approval"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 10,
+  "name": "Annual rent update",
+  "started_by": "The system, some weeks before the lease anniversary",
+  "steps": [
+   "Find leases that reach their anniversary",
+   "Take the index in the lease (CPI or other) for the agreed month",
+   "Apply the legal cap in force, for example 3%",
+   "Calculate the new rent, for example 900 to 927",
+   "Notify the tenant in writing with the notice period, for example 30 days",
+   "Change the charge from the following month"
+  ],
+  "states": [
+   "upcoming",
+   "calculated",
+   "notified",
+   "objected",
+   "applied",
+   "waived by the owner"
+  ],
+  "changes": "The rent changes from a date and with a proof of the calculation",
+  "goes_wrong": "The notice goes out late and one month's rise is lost; the wrong month's index is used; the deposit insurance is left on the old rent",
+  "never": "Apply a rise above the legal cap or backdated"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 11,
+  "name": "Renewal or notice of non-renewal",
+  "started_by": "The system, on the notice date before the lease ends (for example four months for the owner and two for the tenant)",
+  "steps": [
+   "Alert the owner and the tenant to the expiry",
+   "Ask what each wants",
+   "Negotiate rent and term",
+   "Sign the extension, or send reliable notice of non-renewal with the legal ground",
+   "If nobody speaks, record the automatic extension",
+   "Renew guarantees and rent insurance"
+  ],
+  "states": [
+   "expiring",
+   "in negotiation",
+   "renewed",
+   "automatically extended",
+   "notice given",
+   "leaving"
+  ],
+  "changes": "The lease has a new end date or a leaving date",
+  "goes_wrong": "The owner wanted the home back but the notice went out after the deadline and it extended a year; the guarantor was only bound for the first term; the rent insurance is not renewed",
+  "never": "Take a lease as ended without notice given in form and in time"
+ },
+ {
+  "business": "home rentals with contracts",
+  "n": 12,
+  "name": "Move-out and return of the deposit",
+  "started_by": "The tenant, with notice of leaving, or the end of the term",
+  "steps": [
+   "Receive the notice and calculate any penalty for early leaving",
+   "Agree the check-out date",
+   "Compare the home against the check-in inventory",
+   "Read meters and wait for the last bills",
+   "Itemise deductions with quotes, separating normal wear",
+   "Recover the deposit from the public body where lodged",
+   "Return the balance within the legal term, for example 30 days, and publish the home again"
+  ],
+  "states": [
+   "notice received",
+   "inspection booked",
+   "keys returned",
+   "settlement under discussion",
+   "returned in full",
+   "returned in part",
+   "in dispute"
+  ],
+  "changes": "The owner has the home back, the tenant has the balance and the lease is closed",
+  "goes_wrong": "Repainting after five years is charged as damage; the final water bill comes two months later; keys are left with the doorman and nobody dates the return",
+  "never": "Keep the deposit without an itemised justification"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 1,
+  "name": "Minor works licence with responsible declaration",
+  "started_by": "A resident or their contractor, for example to renovate a kitchen",
+  "steps": [
+   "Submit the declaration with description, budget and location",
+   "Pay the fee and the construction tax, for example 4% of the budget",
+   "Registry gives a number and date",
+   "Officer checks that the work is really minor and the building is not listed",
+   "Accept, ask for corrections or redirect to major works",
+   "Later inspection by sampling"
+  ],
+  "states": [
+   "submitted",
+   "effective",
+   "correction required",
+   "redirected to major works",
+   "ineffective",
+   "inspected"
+  ],
+  "changes": "The resident may start at once or within days, under their own responsibility",
+  "goes_wrong": "A load-bearing wall is removed under a minor declaration; the building is in a historic area and heritage had to report; the declared budget is a third of the real one",
+  "never": "Let a declaration cover work on structure or a listed facade"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 2,
+  "name": "Major building licence",
+  "started_by": "A developer or owner, through an architect who signs the project",
+  "steps": [
+   "File the stamped project, land title and proof of fees",
+   "Check completeness and give 10 days to complete",
+   "Request sector reports: fire, heritage, roads, environment",
+   "Municipal architect checks height, setback and buildable area against the plan",
+   "Lawyer reports and the council board or mayor decides",
+   "Notify with conditions and validity, for example six months to start and three years to finish"
+  ],
+  "states": [
+   "filed",
+   "incomplete",
+   "awaiting sector reports",
+   "technical report favourable",
+   "technical report unfavourable",
+   "granted with conditions",
+   "refused",
+   "expired",
+   "under appeal"
+  ],
+  "changes": "There is a right to build exactly the approved project within a term",
+  "goes_wrong": "The fire report takes five months and the legal term runs out; plans change after the favourable report and nobody notices; the plot is smaller in the land register than in the project",
+  "never": "Grant a licence against the plan, or have it decided by an officer with an interest in the plot"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 3,
+  "name": "Opening licence for a business",
+  "started_by": "The shopkeeper, before opening, for example, a bar",
+  "steps": [
+   "Check that the use is allowed at that address and the distance to schools or other bars",
+   "File activity project, capacity, noise and smoke extraction measures",
+   "Neighbours are notified and can object, for example within 20 days",
+   "Health and fire inspectors visit",
+   "Correct defects and repeat the visit",
+   "Issue the licence with hours and capacity to display"
+  ],
+  "states": [
+   "compatibility query",
+   "filed",
+   "public notice period",
+   "inspection pending",
+   "defects",
+   "granted",
+   "refused",
+   "transferred",
+   "closed"
+  ],
+  "changes": "The premises may open with a set activity, capacity and hours",
+  "goes_wrong": "The owner signs the lease and then learns the street is saturated for bars; it opens before the inspection; the licence is for a cafe and it operates as a nightclub",
+  "never": "Authorise a premises that did not pass fire safety"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 4,
+  "name": "Registration of residence in the municipal roll",
+  "started_by": "The resident, on moving into the town",
+  "steps": [
+   "Present identity and proof of address: deed, lease or authorisation of the holder",
+   "Officer checks whether other people are registered at the address",
+   "Add the family members, with consent of both parents for minors",
+   "Remove from the previous town by communication between administrations",
+   "Issue the residence certificate"
+  ],
+  "states": [
+   "requested",
+   "documents missing",
+   "under residence check",
+   "registered",
+   "struck off",
+   "expired for lack of renewal"
+  ],
+  "changes": "The person counts as a resident from a date, with access to school, health and aid",
+  "goes_wrong": "The landlord refuses to authorise; fourteen people appear in a 50 m2 flat; the previous registration was not closed and the person is counted twice",
+  "never": "Refuse registration to somebody who really lives there for having no lease or immigration papers"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 5,
+  "name": "Annual property tax",
+  "started_by": "The tax office, once a year from the land register file",
+  "steps": [
+   "Load the cadastral values and owners",
+   "Apply the rate approved by the council, for example 0.6%, and the discounts for large families or solar panels",
+   "Publish the roll for claims",
+   "Send the bills and debits in the voluntary period, for example two months",
+   "Collect at banks and online",
+   "Pass the unpaid to enforcement with a surcharge, for example 5%, 10% or 20%"
+  ],
+  "states": [
+   "roll in preparation",
+   "published",
+   "in voluntary period",
+   "paid",
+   "paid in instalments",
+   "in enforcement",
+   "attached",
+   "written off by limitation"
+  ],
+  "changes": "The town has collected its main income and unpaid receipts are in enforcement",
+  "goes_wrong": "The bill goes to an owner who died four years ago; a house sold in January is disputed between seller and buyer; the discount had to be requested before a date and is lost",
+  "never": "Attach a bank account without having notified the debt"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 6,
+  "name": "Traffic fine",
+  "started_by": "A traffic officer or a camera, with the plate and place",
+  "steps": [
+   "Record the offence with plate, article, place, time and photo",
+   "Identify the holder in the vehicle register",
+   "Notify, asking who was driving",
+   "Offer the reduction for early payment, for example 50% in 20 days, which waives defence",
+   "Study the allegations if there are any and resolve",
+   "Collect or enforce and deduct licence points"
+  ],
+  "states": [
+   "reported",
+   "notified",
+   "driver identified",
+   "reduced payment",
+   "allegations filed",
+   "confirmed",
+   "annulled",
+   "time-barred",
+   "in enforcement"
+  ],
+  "changes": "The driver pays and loses points, or the file is closed",
+  "goes_wrong": "The notice is returned and published late, so it lapses; the camera's calibration certificate has expired; the car had been sold and the change was not registered",
+  "never": "Collect a fine that lapsed or continue one already paid with reduction"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 7,
+  "name": "Street stall, terrace or event on public space",
+  "started_by": "A bar, a vendor or a neighbourhood association",
+  "steps": [
+   "Request space in m2, dates, furniture and plan",
+   "Check the pedestrian passage, for example 1.80 m, and emergency access",
+   "Request reports from police, mobility and cleaning",
+   "Check liability insurance",
+   "Calculate the fee per m2 and day",
+   "Issue the authorisation and mark the limits on the ground",
+   "Inspect and withdraw it if exceeded"
+  ],
+  "states": [
+   "requested",
+   "under report",
+   "authorised",
+   "refused",
+   "in use",
+   "exceeding the limits",
+   "revoked",
+   "finished"
+  ],
+  "changes": "Someone may occupy a set piece of the street for a time, paying for it",
+  "goes_wrong": "Two associations ask for the same square on the same Saturday; the terrace has eight tables authorised and puts out fourteen; the authorisation arrives after the event",
+  "never": "Authorise an occupation that blocks the way of an ambulance or a wheelchair"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 8,
+  "name": "Emergency social aid",
+  "started_by": "A family in need or the social worker who detects it",
+  "steps": [
+   "First interview with the social worker",
+   "Gather household members, income, rent and residence",
+   "Check against tax and social security data",
+   "Social report with proposal, for example 450 for the electricity debt",
+   "Commission or councillor decides, and at once in extreme urgency",
+   "Pay the family or directly the supplier",
+   "Justify the expense and follow up"
+  ],
+  "states": [
+   "appointment pending",
+   "assessed",
+   "documents missing",
+   "proposed",
+   "granted",
+   "refused",
+   "paid",
+   "justified",
+   "to be repaid"
+  ],
+  "changes": "The household has the aid paid and a follow-up plan",
+  "goes_wrong": "The appointment is given for three weeks later and the power is cut on Friday; the budget line runs out in October; invoices are never provided and repayment is claimed from someone who has nothing",
+  "never": "Expose the family's situation to people who do not handle the case"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 9,
+  "name": "Public tender for a contract",
+  "started_by": "A town hall department, for example for waste collection or resurfacing of streets",
+  "steps": [
+   "Justify the need and reserve the budget",
+   "Write the specifications with base price, criteria and weights",
+   "Publish the notice and answer questions to everybody",
+   "Receive sealed electronic bids until the exact hour",
+   "The board opens first the technical envelope and then the price",
+   "Score, check abnormally low bids and propose",
+   "Award, wait the standstill period and sign with the guarantee, for example 5%"
+  ],
+  "states": [
+   "in preparation",
+   "published",
+   "bids closed",
+   "under evaluation",
+   "awarded",
+   "deserted",
+   "suspended by appeal",
+   "signed",
+   "cancelled"
+  ],
+  "changes": "The town has a contractor bound by a price, term and conditions",
+  "goes_wrong": "The specification is tailored to one firm and is appealed; the price is seen before the technical scoring; nobody bids because the base price is out of market",
+  "never": "Open a bid before the deadline or accept one that arrived late"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 10,
+  "name": "Incident on the public road",
+  "started_by": "A resident, through the app, by phone or to the local police: pothole, streetlight, fallen tree",
+  "steps": [
+   "Receive with location and photo",
+   "Join it to other notices of the same point",
+   "Assign to roads, lighting, parks or the concession company",
+   "Set the priority: danger today, the rest within for example 15 days",
+   "The crew acts and uploads a photo",
+   "Tell the resident it is closed"
+  ],
+  "states": [
+   "received",
+   "duplicate",
+   "not municipal",
+   "assigned",
+   "cordoned off",
+   "repaired",
+   "reopened"
+  ],
+  "changes": "The defect is repaired or passed to the competent body and there is proof",
+  "goes_wrong": "The road belongs to the province and it bounces between administrations; it is closed without going because the crew did not find the point; somebody falls in a pothole reported two months before",
+  "never": "Leave a reported hole or loose cable without at least cordoning it off"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 11,
+  "name": "Civil wedding at the town hall",
+  "started_by": "The couple, once the marriage file is approved by the civil registry or notary",
+  "steps": [
+   "Present the approved file and identities",
+   "Choose the date and hall among the officiants' free hours",
+   "Pay the fee, different for residents and non-residents",
+   "Confirm two witnesses and an interpreter if needed",
+   "Mayor or delegated councillor officiates and everybody signs",
+   "Send the certificate to the civil registry"
+  ],
+  "states": [
+   "file pending",
+   "date reserved",
+   "confirmed",
+   "held",
+   "certificate sent",
+   "registered",
+   "cancelled"
+  ],
+  "changes": "Two people are legally married and it is entered in the registry",
+  "goes_wrong": "The file expires before the date, for example at one year; the councillor who officiates does not come; an error in a surname blocks the registration",
+  "never": "Hold the wedding without the approved file or without two witnesses"
+ },
+ {
+  "business": "permits and procedures of a town hall",
+  "n": 12,
+  "name": "Appeal against a municipal decision",
+  "started_by": "The affected resident, within the term counted from notification, usually one month",
+  "steps": [
+   "File the appeal identifying the decision and grounds",
+   "Check the term and standing of the person",
+   "Decide whether to suspend execution, with a guarantee if it is money",
+   "Ask the original department for the file and a report",
+   "Legal services propose",
+   "A body with authority decides to uphold, uphold in part or dismiss",
+   "Notify and state that the court is open"
+  ],
+  "states": [
+   "filed",
+   "inadmissible",
+   "admitted",
+   "execution suspended",
+   "upheld",
+   "partly upheld",
+   "dismissed",
+   "no answer in time",
+   "in court"
+  ],
+  "changes": "The decision is annulled, corrected or final in the administrative route",
+  "goes_wrong": "No one answers in the legal term and silence takes effect; the notification was defective and the term never started; collection goes on although it was suspended",
+  "never": "Worsen the situation of the one who appeals because of their own appeal"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 1,
+  "name": "Request for a repair and matching with a tradesperson",
+  "started_by": "The customer, describing for example a dripping tap or a socket that sparks",
+  "steps": [
+   "Describe the problem, add photos, address and time wanted",
+   "Classify the trade and level: plumber, electrician, locksmith, gas fitter",
+   "Offer it to nearby tradespeople with the trade verified and free hours",
+   "The first to accept takes it, or several send a price",
+   "Customer chooses and sees name, rating and visit fee"
+  ],
+  "states": [
+   "open",
+   "offered",
+   "taken",
+   "several quotes",
+   "assigned",
+   "without a professional",
+   "cancelled"
+  ],
+  "changes": "A named tradesperson has committed to a visit with a date and address",
+  "goes_wrong": "The customer calls plumbing a problem that is electrical; nobody accepts on a Sunday or in a far suburb; three professionals turn up because nobody closed the request",
+  "never": "Send somebody without a gas or electrical licence to work on gas or the panel"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 2,
+  "name": "Registration and vetting of a tradesperson",
+  "started_by": "The tradesperson, who wants to receive jobs",
+  "steps": [
+   "Give identity, trades, area of work and rates",
+   "Upload trade card, criminal record certificate and liability insurance",
+   "Check references with two past customers",
+   "Do a trial job or skills test",
+   "Sign the terms with the commission, for example 15% to 20%",
+   "Activate, and watch document expiry dates"
+  ],
+  "states": [
+   "applied",
+   "documents missing",
+   "under check",
+   "on trial",
+   "active",
+   "suspended for expired insurance",
+   "expelled"
+  ],
+  "changes": "The platform can send this person to a home for certain trades only",
+  "goes_wrong": "The licence belongs to a cousin; insurance expires in March and the person works until June; an expelled one signs up again with another phone",
+  "never": "Send to a home somebody whose identity has not been checked"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 3,
+  "name": "Diagnosis visit and quote on site",
+  "started_by": "The tradesperson, on arriving at the home",
+  "steps": [
+   "Announce arrival and identify at the door",
+   "Look for the cause, for example open the wall to see the pipe",
+   "Explain options: patch, repair or replace",
+   "Itemise labour, materials and travel",
+   "Customer approves on the phone or refuses and pays only the visit, for example 25",
+   "Agree to start now or on another day"
+  ],
+  "states": [
+   "on the way",
+   "on site",
+   "diagnosed",
+   "quote sent",
+   "approved",
+   "refused",
+   "expired"
+  ],
+  "changes": "There is an agreed price and scope before touching anything",
+  "goes_wrong": "The leak comes from the neighbour above; the quote is given by word of mouth and then disputed; the customer is a tenant and the owner does not authorise",
+  "never": "Start charged work without the customer having accepted the price"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 4,
+  "name": "Urgent call-out",
+  "started_by": "The customer, with a burst pipe, a lock-out or no electricity at 2 a.m.",
+  "steps": [
+   "Ask what is happening and give safety instructions: shut the stopcock, switch off the breaker",
+   "Tell the night or holiday rate before sending, for example 90 for the first hour",
+   "Look for whoever is on call and give an arrival time",
+   "Make it safe with a provisional repair",
+   "Collect and schedule the definitive repair"
+  ],
+  "states": [
+   "received",
+   "safety advice given",
+   "professional on the way",
+   "made safe",
+   "definitive repair pending",
+   "closed"
+  ],
+  "changes": "The damage has stopped, though the full repair may be left for another day",
+  "goes_wrong": "The one on call does not answer; the locksmith arrives and asks for triple; the provisional clamp stays for months and bursts",
+  "never": "Open a door without checking that the person lives there"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 5,
+  "name": "Purchase of materials for the job",
+  "started_by": "The tradesperson, when the quote is approved",
+  "steps": [
+   "List parts with measures and model, for example a 35 mm cartridge",
+   "Ask the customer for an advance, for example 50% of the materials",
+   "Buy at the trade counter or let the customer bring them",
+   "Keep the invoice",
+   "Return leftovers and settle the difference",
+   "Reschedule if the part is not in stock"
+  ],
+  "states": [
+   "to buy",
+   "advance received",
+   "ordered",
+   "bought",
+   "wrong part",
+   "settled"
+  ],
+  "changes": "The parts are on site and it is known who paid for each",
+  "goes_wrong": "The cartridge is of another diameter and half a day is lost; the advance is paid and the person does not return; a tap costs 40 and is billed at 75 without saying so",
+  "never": "Pass off a used part as new"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 6,
+  "name": "Carrying out the job with changes in scope",
+  "started_by": "The tradesperson, on the agreed day",
+  "steps": [
+   "Photograph the before and protect floor and furniture",
+   "Do the approved work",
+   "On finding something hidden, such as rotten pipe behind the tile, stop and send an extra quote",
+   "Customer approves or rejects the extra",
+   "Test: water under pressure, voltage, watertightness",
+   "Clean up and photograph the after"
+  ],
+  "states": [
+   "started",
+   "paused by an extra",
+   "extra approved",
+   "extra rejected",
+   "tested",
+   "finished",
+   "abandoned"
+  ],
+  "changes": "The home has the repair done and tested, with evidence of before and after",
+  "goes_wrong": "The drill goes through a pipe; the extra doubles the price with the wall already open; the work takes three days and the person had another job on the second",
+  "never": "Leave the home without water or with live wires exposed overnight without warning"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 7,
+  "name": "Closing, payment and settlement to the tradesperson",
+  "started_by": "The customer, on accepting the finished job",
+  "steps": [
+   "Customer checks and gives the finishing code or signature",
+   "Close the final amount: visit, labour, materials, extras",
+   "Charge the card held since the booking or register cash",
+   "Deduct the commission, for example 18% of labour and not of materials",
+   "Pay the tradesperson weekly",
+   "Issue the invoices"
+  ],
+  "states": [
+   "finished",
+   "accepted",
+   "charged",
+   "charge failed",
+   "cash declared",
+   "commission owed",
+   "paid out"
+  ],
+  "changes": "The customer has paid, the professional has collected and the platform has its commission",
+  "goes_wrong": "The customer pays in cash and the commission is not declared; the hold on the card expired because the work took ten days; the commission is taken on materials and the professional loses money",
+  "never": "Charge more than the approved quote plus approved extras"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 8,
+  "name": "Warranty claim",
+  "started_by": "The customer, when the fault comes back within the term, for example 30 or 90 days",
+  "steps": [
+   "Open the claim against the original job with a photo",
+   "Check the term and that it is the same fault",
+   "Send the same professional to look at no charge",
+   "Decide: bad work, faulty part or misuse",
+   "Redo free, claim the part from the manufacturer or quote anew",
+   "If the professional does not go, send another and charge it to them"
+  ],
+  "states": [
+   "claimed",
+   "in term",
+   "out of term",
+   "revisit booked",
+   "covered",
+   "not covered",
+   "redone"
+  ],
+  "changes": "The fault is resolved without extra cost, or it is explained why it is not covered",
+  "goes_wrong": "The professional no longer works with the platform; the customer bought the faulty part; somebody else touched the installation in between",
+  "never": "Charge for the revisit when the cause was the work itself"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 9,
+  "name": "Damage or theft claim in the home",
+  "started_by": "The customer, who finds a flooded parquet or a missing ring",
+  "steps": [
+   "Receive the complaint with evidence and an estimated value",
+   "Suspend new jobs of the professional if it is serious",
+   "Hear their version and review photos of before and after",
+   "Notify the liability insurer within the term, for example 7 days",
+   "Adjuster values it",
+   "Pay, less the excess, or refuse with reasons",
+   "Advise a police report if there is theft"
+  ],
+  "states": [
+   "opened",
+   "professional heard",
+   "sent to the insurer",
+   "valued",
+   "compensated",
+   "refused",
+   "reported to the police"
+  ],
+  "changes": "The customer is compensated or has a reasoned refusal, and the professional's record is updated",
+  "goes_wrong": "There are no photos of before; the damage is to the flat below, a third party who is not a customer; the policy does not cover work above a certain height",
+  "never": "Accuse the tradesperson publicly before hearing them"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 10,
+  "name": "Change, cancellation or no-show",
+  "started_by": "Either side, or the clock when the window passes with nobody there",
+  "steps": [
+   "Notify the change with the reason",
+   "Apply the notice rule: free until 24 hours before, then a fee, for example 15",
+   "Offer other slots or another professional",
+   "On a no-show, wait 15 minutes, call twice and prove presence by location",
+   "Charge or compensate the affected side",
+   "Lower the reliability score"
+  ],
+  "states": [
+   "confirmed",
+   "change proposed",
+   "rescheduled",
+   "cancelled in time",
+   "cancelled late",
+   "customer absent",
+   "professional absent"
+  ],
+  "changes": "The agenda is free again and whoever failed bears the cost",
+  "goes_wrong": "The previous job overran and everything that day slips; the customer says they were home and the bell does not work; professionals cancel in the app to do the job privately",
+  "never": "Charge a no-show to a customer whom the professional never went to see"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 11,
+  "name": "Rating and dispute of the review",
+  "started_by": "The customer, after the closed job; the tradesperson rates too",
+  "steps": [
+   "Ask for a rating of punctuality, cleanliness, price and result within, for example, 14 days",
+   "Publish both at the same time so there is no retaliation",
+   "Recalculate average and position in the search",
+   "The professional replies or disputes",
+   "A moderator checks that the job existed",
+   "Keep, edit or withdraw; warn below 4.0"
+  ],
+  "states": [
+   "requested",
+   "written",
+   "published",
+   "disputed",
+   "kept",
+   "withdrawn",
+   "expired"
+  ],
+  "changes": "The professional's reputation, and with it how many jobs they get, changes",
+  "goes_wrong": "A customer threatens one star to get a discount; friends rate jobs that never existed; one early bad review leaves a newcomer without work",
+  "never": "Publish the home address or phone in a review, or delete a true bad review for money"
+ },
+ {
+  "business": "home repairs by independent tradespeople",
+  "n": 12,
+  "name": "Annual maintenance plan for the home",
+  "started_by": "The customer who subscribes, or the date of the boiler or air conditioner service",
+  "steps": [
+   "Register the appliances with brand, model and installation date",
+   "Schedule the visits, for example boiler in September and air conditioner in May",
+   "Assign a fitter authorised for that brand",
+   "Do the checklist: combustion, pressure, filters",
+   "Issue the certificate the law or warranty asks for",
+   "Quote anything found outside the plan and renew yearly"
+  ],
+  "states": [
+   "subscribed",
+   "visit due",
+   "booked",
+   "serviced",
+   "serviced with defects",
+   "overdue",
+   "renewed",
+   "cancelled"
+  ],
+  "changes": "The appliances have an up-to-date certificate and the next visit has a date",
+  "goes_wrong": "All customers want October and there are no fitters; the customer moves and the plan stays on the old home; the visit is marked done without measuring combustion",
+  "never": "Leave in operation a boiler with carbon monoxide readings out of range"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 1,
+  "name": "Risk assessment of a workplace",
+  "started_by": "The safety officer, on opening a site, changing a process or after a serious accident",
+  "steps": [
+   "List posts, tasks, machines and substances",
+   "Visit and talk with workers and their delegates",
+   "Identify hazards and measure where needed: noise in dB(A), light in lux, dust",
+   "Rate probability by severity: trivial, tolerable, moderate, substantial, intolerable",
+   "Propose measures by hierarchy: eliminate, substitute, engineering, organisation, protective equipment",
+   "Issue the signed report and review date"
+  ],
+  "states": [
+   "planned",
+   "in the field",
+   "measurements pending",
+   "draft",
+   "consulted with delegates",
+   "approved",
+   "out of date"
+  ],
+  "changes": "Each post has its risks rated and measures that must be carried out",
+  "goes_wrong": "The report is copied from another plant and speaks of a press that does not exist; the night shift is not assessed; a new solvent comes in and nobody revises it",
+  "never": "Keep a task running that is rated as intolerable"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 2,
+  "name": "Reporting and investigating a work accident",
+  "started_by": "The injured worker or their supervisor, at the moment of the accident",
+  "steps": [
+   "Give first aid and take to the mutual or clinic",
+   "Preserve the scene and stop the machine",
+   "Notify the authority or insurer in the term, for example 24 hours if serious or fatal and 5 working days with sick leave",
+   "Interview witnesses and take photos",
+   "Look for root causes, for example with five whys or a cause tree",
+   "Set corrective actions with owner and date",
+   "Close when their effect is checked"
+  ],
+  "states": [
+   "reported",
+   "attended",
+   "notified to the authority",
+   "under investigation",
+   "causes determined",
+   "actions open",
+   "closed"
+  ],
+  "changes": "The accident is declared, the worker is covered and the cause has measures",
+  "goes_wrong": "The supervisor asks to say it was at home; the notice goes out on the third day and there is a fine; the investigation concludes worker carelessness and nothing changes",
+  "never": "Hide an accident or press the injured not to report it"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 3,
+  "name": "Medical fitness examination",
+  "started_by": "The company, on hiring, periodically or on return after a long leave",
+  "steps": [
+   "Send the worker with the risk profile of the post",
+   "Book with the occupational health service",
+   "Doctor applies the protocol: audiometry for noise, spirometry for dust, vision for drivers",
+   "Issue the result: fit, fit with restrictions, unfit",
+   "Tell the company only the fitness and give the worker the full results",
+   "Adapt the post if there are restrictions",
+   "Set the next date"
+  ],
+  "states": [
+   "due",
+   "booked",
+   "did not attend",
+   "examined",
+   "fit",
+   "fit with restrictions",
+   "temporarily unfit",
+   "unfit",
+   "expired"
+  ],
+  "changes": "It is known whether the person can do that post and with what limits",
+  "goes_wrong": "The worker starts at height before the result; the restriction, no loads over 10 kg, never reaches the foreman; the wrong protocol is applied because the post changed",
+  "never": "Give the employer the diagnosis or medical data"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 4,
+  "name": "Safety training with a certificate",
+  "started_by": "The system or the safety officer, when a person joins, changes post or a certificate expires",
+  "steps": [
+   "Compare the post with its required courses: heights, forklift, confined space, first aid",
+   "Enrol those missing",
+   "Give the theory and practice, for example 8 hours",
+   "Take the test with a minimum mark, for example 80%",
+   "Issue the certificate with number and expiry",
+   "Block the assignment of whoever does not have it"
+  ],
+  "states": [
+   "required",
+   "enrolled",
+   "attended",
+   "failed",
+   "certified",
+   "about to expire",
+   "expired"
+  ],
+  "changes": "The person is accredited for a dangerous task until a date",
+  "goes_wrong": "A colleague signs the attendance sheet; the certificate expired in the middle of a shutdown; the course is given in a language the crew does not speak",
+  "never": "Let somebody work at height or drive a forklift with an expired certificate"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 5,
+  "name": "Work permit for a high-risk task",
+  "started_by": "The supervisor of the job, before welding, entering a tank or working at height",
+  "steps": [
+   "Describe task, place, crew and hours",
+   "Check the certificates of each person",
+   "Isolate energy with lockout and tagout, each with their own padlock",
+   "Measure atmosphere: oxygen 19.5% to 23.5%, LEL below 10%",
+   "Issuer and executor sign on site for one shift",
+   "Post the watcher and stop if conditions change",
+   "Close, remove locks and return the area"
+  ],
+  "states": [
+   "requested",
+   "conditions unmet",
+   "issued",
+   "active",
+   "suspended",
+   "expired at shift end",
+   "closed"
+  ],
+  "changes": "A crew is authorised for a specific task, in one place, for some hours",
+  "goes_wrong": "The permit is signed in the office without going to see; the shift changes and they go on with yesterday's; a padlock is cut because its owner went home",
+  "never": "Enter a confined space without measuring the air or without a person watching outside"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 6,
+  "name": "Issue of personal protective equipment",
+  "started_by": "The storekeeper, on hiring, on wear or on expiry",
+  "steps": [
+   "Consult the equipment matrix of the post: S3 boots, class 0 gloves, P3 filter",
+   "Check size and certification",
+   "Hand over and have it signed with date, model and serial",
+   "Explain its use and fit, with a fit test for respirators",
+   "Record the replacement date, for example harness at 5 years",
+   "Withdraw and destroy the damaged one"
+  ],
+  "states": [
+   "required",
+   "out of stock",
+   "delivered",
+   "in use",
+   "to replace",
+   "withdrawn"
+  ],
+  "changes": "The worker has the right equipment and there is proof of the delivery",
+  "goes_wrong": "Only size L gloves remain; a harness that already stopped a fall goes back to the shelf; signatures are collected months later for an audit",
+  "never": "Charge the worker for the protective equipment or reuse a harness after a fall"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 7,
+  "name": "Safety inspection with corrective actions",
+  "started_by": "The safety officer or joint committee, on the monthly programme",
+  "steps": [
+   "Go through the area with the checklist: guards, extinguishers, exits, order",
+   "Photograph each deviation and grade it",
+   "Stop at once what is of imminent danger",
+   "Assign the correction with an owner and date, for example 48 hours for critical and 30 days for minor",
+   "Owner uploads the evidence",
+   "Inspector verifies on site and closes"
+  ],
+  "states": [
+   "scheduled",
+   "done",
+   "actions open",
+   "overdue",
+   "evidence submitted",
+   "verified",
+   "rejected"
+  ],
+  "changes": "The deviations have been corrected and checked, or escalated to management",
+  "goes_wrong": "The same blocked exit appears in six monthly inspections; it is closed with an old photo; maintenance has no budget and the date moves forward every month",
+  "never": "Close a critical action without anybody going to see it"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 8,
+  "name": "Accreditation of contractors before entering the site",
+  "started_by": "The contractor firm, before the start of the job",
+  "steps": [
+   "Upload firm papers: accident insurance, liability, social security payment certificate",
+   "Upload those of each worker: identity, fitness, courses, contract",
+   "Validate dates and match names",
+   "Reject with the reason and correct",
+   "Give the site induction, for example 1 hour",
+   "Activate the turnstile badge until the first expiry",
+   "Recheck monthly"
+  ],
+  "states": [
+   "invited",
+   "documents pending",
+   "rejected",
+   "firm approved",
+   "worker approved",
+   "badge active",
+   "blocked by expiry"
+  ],
+  "changes": "Only people with papers in order can pass the turnstile",
+  "goes_wrong": "40 workers arrive on Monday at 6 and 12 have a document rejected; a certificate is edited in an image program; the subcontractor of the subcontractor does not appear in any list",
+  "never": "Let in somebody without accident cover because the job is urgent"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 9,
+  "name": "Emergency drill and evacuation",
+  "started_by": "The safety officer, at least once a year, or the alarm in a real case",
+  "steps": [
+   "Plan the scenario: fire in the paint store, wounded person",
+   "Warn the fire brigade and monitoring centre",
+   "Set off the alarm and time it",
+   "Wardens sweep their zones and report",
+   "Count people at the meeting point against the turnstile list",
+   "Report time, for example 4 min 30 s against a target of 3, and failures",
+   "Correct and update the plan"
+  ],
+  "states": [
+   "planned",
+   "alarm active",
+   "evacuating",
+   "headcount incomplete",
+   "all accounted for",
+   "evaluated"
+  ],
+  "changes": "The time and failures of the plan are known and the wardens have practised",
+  "goes_wrong": "The visitors are not on any list; the siren is not heard in the compressor room; everybody was warned and the time is false",
+  "never": "Declare the building empty without having counted everyone"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 10,
+  "name": "Joint safety committee meeting",
+  "started_by": "The committee, by law monthly or quarterly, with equal numbers from company and workers",
+  "steps": [
+   "Send the call and agenda",
+   "Review pending agreements",
+   "Study accidents and rates since the last one",
+   "Hear the workers' proposals",
+   "Vote and assign who does what and when",
+   "Sign the minutes and post them",
+   "Company answers in writing what it refuses"
+  ],
+  "states": [
+   "called",
+   "without quorum",
+   "held",
+   "minutes signed",
+   "agreements open",
+   "agreements fulfilled"
+  ],
+  "changes": "There are signed minutes with agreements that bind the company",
+  "goes_wrong": "The company side never comes and there is no quorum; the same request on ventilation is on eleven minutes; the representatives' mandate has expired and the minutes are not valid",
+  "never": "Take reprisals against a delegate for what they reported"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 11,
+  "name": "Work-related sick leave and return to the post",
+  "started_by": "The doctor of the mutual or insurer, with the sick note",
+  "steps": [
+   "Register the leave and whether it is accident, occupational disease or common illness",
+   "Calculate the benefit, for example 75% of the base from the day after",
+   "Follow up with periodic confirmations",
+   "Prepare the return: assessment of the post and restrictions",
+   "Adapt duties or hours for some weeks",
+   "Doctor signs the discharge",
+   "Count the days lost"
+  ],
+  "states": [
+   "on leave",
+   "extended",
+   "origin disputed",
+   "discharged with restrictions",
+   "discharged",
+   "relapse",
+   "permanent disability"
+  ],
+  "changes": "The person returns to a job they can do, or their disability is declared",
+  "goes_wrong": "The insurer says it is common illness and the employee collects less for months; they return and are put on the same post that injured them; the discharge arrives and nobody tells the shift boss",
+  "never": "Make a person on leave work or dismiss them for the injury"
+ },
+ {
+  "business": "occupational health and safety of companies",
+  "n": 12,
+  "name": "Labour inspection",
+  "started_by": "The labour inspector, by programme, complaint or accident, often without notice",
+  "steps": [
+   "Receive and accompany the inspector",
+   "Hand over risk assessment, training, fitness and accident records",
+   "Interview with workers in private",
+   "Receive the requirement with a term, the stoppage or the penalty notice",
+   "Correct and prove within the term, for example 15 days",
+   "File allegations or pay with a reduction, for example 40%"
+  ],
+  "states": [
+   "visit received",
+   "documents requested",
+   "requirement issued",
+   "work stopped",
+   "corrected",
+   "penalty proposed",
+   "appealed",
+   "closed"
+  ],
+  "changes": "The company is in order, has a term to correct, or has a sanction or a stopped area",
+  "goes_wrong": "The records exist but nobody finds them that day; the requirement reaches a general mailbox and the term lapses; a paper made the previous night contradicts a worker",
+  "never": "Backdate a document or restart a stopped job without the inspector's lifting it"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 1,
+  "name": "Admission of a new member",
+  "started_by": "The farmer, with an application endorsed by one or two members",
+  "steps": [
+   "Submit identity, title or lease of the land and crops",
+   "A technician visits and measures hectares and plants, for example 3.2 ha of coffee",
+   "Check distance, water and forbidden practices",
+   "The board votes on admission",
+   "Member pays the entry fee and subscribes shares, for example in 12 instalments deducted from deliveries",
+   "Enter in the members' book and give the code"
+  ],
+  "states": [
+   "applied",
+   "farm visited",
+   "with the board",
+   "admitted on trial",
+   "full member",
+   "rejected",
+   "withdrawn",
+   "expelled"
+  ],
+  "changes": "The farmer can deliver, vote and share in the surplus, and has share capital",
+  "goes_wrong": "The declared area includes the brother's plot; the board meets every two months and the harvest passes; the member already sells to a rival cooperative under exclusivity",
+  "never": "Give more than one vote to a member for having more land or capital"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 2,
+  "name": "Harvest estimate and delivery commitment",
+  "started_by": "The cooperative's technician, one to three months before harvest",
+  "steps": [
+   "Visit the plots and count fruit or plants",
+   "Estimate kilos per plot, for example 1,850 kg per hectare",
+   "Member confirms how much will be delivered and by which weeks",
+   "Add up by variety and quality",
+   "Compare against sales contracts and storage or drying capacity",
+   "Correct with a second count"
+  ],
+  "states": [
+   "to visit",
+   "estimated",
+   "committed",
+   "revised",
+   "fulfilled",
+   "below commitment",
+   "above commitment"
+  ],
+  "changes": "The cooperative knows how much it can sell and when it will arrive",
+  "goes_wrong": "Hail in May takes 40%; the member commits 5 tonnes and sells 2 to a middleman who pays cash; everybody ripens in the same week and the yard does not cope",
+  "never": "Sell a buyer more certified product than the certified members can harvest"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 3,
+  "name": "Reception and weighing of a delivery",
+  "started_by": "The member, on arriving at the collection centre with the load",
+  "steps": [
+   "Identify the member by code and the plot of origin",
+   "Weigh gross, unload and weigh tare",
+   "Take the sample",
+   "Measure on the spot: moisture, impurities, temperature or ripeness",
+   "Apply discounts, for example moisture 14.5% against a base of 12%",
+   "Print the ticket with net kilos and both sign",
+   "Send it to its silo, tank or yard by quality"
+  ],
+  "states": [
+   "in queue",
+   "weighed gross",
+   "sampled",
+   "accepted",
+   "accepted with discount",
+   "rejected",
+   "ticket signed",
+   "annulled"
+  ],
+  "changes": "The cooperative has the product and owes the member for some net kilos of a known quality",
+  "goes_wrong": "The tare of another truck is used; a son delivers with a cousin's code to pay less debt; the scale has not been calibrated since last season",
+  "never": "Change the weight of a ticket after the member has signed it"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 4,
+  "name": "Quality analysis and grading",
+  "started_by": "The laboratory, with the sample taken in the reception",
+  "steps": [
+   "Code the sample so the analyst does not know whose it is",
+   "Analyse: coffee cup score, fat and cells in milk, acidity in oil, grain protein",
+   "Assign the grade, for example cup 84 points, grade A",
+   "Keep a counter-sample for some weeks",
+   "Tell the member the result and the effect on price",
+   "If they object, repeat with the counter-sample in their presence"
+  ],
+  "states": [
+   "coded",
+   "under analysis",
+   "graded",
+   "notified",
+   "disputed",
+   "re-analysed",
+   "final"
+  ],
+  "changes": "The lot has a grade that fixes its price and destination",
+  "goes_wrong": "The samples of two members are swapped; antibiotic in one member's milk contaminates a tank of 8,000 litres; results come when the lot is already mixed",
+  "never": "Mix a contaminated lot with the rest or grade a relative of the board differently"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 5,
+  "name": "Setting the purchase price of the day or season",
+  "started_by": "The board or manager, in view of the market and the contracts already closed",
+  "steps": [
+   "Look at the reference: New York coffee exchange, wheat market, local wholesale price",
+   "Add the differential and quality or certification premiums",
+   "Subtract costs of processing, freight and the cooperative's margin",
+   "Convert at the exchange rate",
+   "Approve and publish the table with its hour and validity at each centre",
+   "Replace it on the next change"
+  ],
+  "states": [
+   "calculated",
+   "approved",
+   "published",
+   "in force",
+   "replaced"
+  ],
+  "changes": "All members know at what price their delivery is bought from an hour",
+  "goes_wrong": "The exchange falls 8% at midday and the board keeps the morning's; one centre pays with yesterday's table; the middleman offers a little more and deliveries stop",
+  "never": "Pay two members different prices for the same quality, day and conditions without a published rule"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 6,
+  "name": "Settlement and payment to the member",
+  "started_by": "The system, weekly or fortnightly, or at the cashier for the day's delivery",
+  "steps": [
+   "Add up the tickets with their grade and price",
+   "Add premiums: organic, fair trade, volume",
+   "Subtract advances, input credit, share instalment, tax or levy",
+   "Show the member the breakdown",
+   "Pay by transfer, mobile money or cash in the village",
+   "Mark the tickets as settled"
+  ],
+  "states": [
+   "tickets pending",
+   "calculated",
+   "reviewed by the member",
+   "paid",
+   "held",
+   "corrected"
+  ],
+  "changes": "The member has collected, their debts have gone down and the tickets are closed",
+  "goes_wrong": "The deductions eat the whole payment and the family has nothing for the month; cash does not arrive at the village on market day; a ticket is left unsettled and appears in December",
+  "never": "Settle the same ticket twice, or deduct a debt the member did not accept"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 7,
+  "name": "Advance against the harvest and input credit",
+  "started_by": "The member, before sowing or picking, to buy fertiliser or pay pickers",
+  "steps": [
+   "Request the amount or the inputs, for example 20 bags of fertiliser",
+   "Check the harvest estimate, history and live debt",
+   "Credit committee approves up to a limit, for example 40% of the expected harvest",
+   "Sign the note with interest and guarantee, sometimes of other members",
+   "Deliver money or goods from the store",
+   "Recover from each delivery, for example 30% of its value"
+  ],
+  "states": [
+   "requested",
+   "approved",
+   "refused",
+   "disbursed",
+   "being repaid",
+   "in arrears",
+   "refinanced after a loss",
+   "settled"
+  ],
+  "changes": "The member can work the season and owes the cooperative with the crop as backing",
+  "goes_wrong": "Frost ruins the crop and the debt goes on to the next season; the member delivers under the wife's code to avoid the deduction; the fertiliser arrives after the rains",
+  "never": "Approve one's own credit as a member of the committee"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 8,
+  "name": "Sale of a lot to an exporter or industry",
+  "started_by": "The sales manager or the buyer, who asks for a sample and price",
+  "steps": [
+   "Send an identified sample, for example 300 g",
+   "Negotiate price fixed or against the exchange, volume, quality and Incoterm",
+   "Sign the contract, for example 275 bags of 69 kg, one container",
+   "Assemble the lot from stocks that meet the grade",
+   "Prepare documents: phytosanitary, origin, bill of lading",
+   "Ship and collect against documents or letter of credit"
+  ],
+  "states": [
+   "sample sent",
+   "sample approved",
+   "contract signed",
+   "price to fix",
+   "lot assembled",
+   "shipped",
+   "accepted",
+   "claimed",
+   "collected"
+  ],
+  "changes": "The product leaves the warehouse and the cooperative has the money to pay its members",
+  "goes_wrong": "The arrival sample does not match the approved one and the buyer demands a rebate; the price was not fixed and the market falls; the container goes out late and the letter of credit expires",
+  "never": "Ship a lot other than the one approved in the sample"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 9,
+  "name": "Traceability and stock from the plot to the lot",
+  "started_by": "The warehouse keeper, each time product is mixed, processed or moved",
+  "steps": [
+   "Join tickets into a lot recording members and kilos",
+   "Note processing and its yield, for example 100 kg parchment to 80 kg green",
+   "Weigh inputs, outputs and losses",
+   "Label the sacks or tank",
+   "Count physically each month and explain the difference",
+   "On an alert, trace from the lot to the members and the clients"
+  ],
+  "states": [
+   "received",
+   "in process",
+   "stored",
+   "reserved",
+   "dispatched",
+   "blocked",
+   "withdrawn"
+  ],
+  "changes": "For each lot sold it is known which farms it came from and what was lost",
+  "goes_wrong": "A mixture is made at night and not recorded; the loss of 6% passes for normal and it is theft; organic and conventional use the same mill without cleaning",
+  "never": "Label as certified or of one origin what does not come from there"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 10,
+  "name": "Organic or fair trade certification of the group",
+  "started_by": "The internal control system, every year before the external audit",
+  "steps": [
+   "Update the members' list with plots and maps",
+   "Internal inspector visits 100% of the farms with a checklist",
+   "Record non-conformities, for example herbicide on a boundary, and sanction",
+   "An internal committee decides who stays",
+   "The certifier audits a sample of farms and the books",
+   "Correct in the term and receive the certificate with volume by member"
+  ],
+  "states": [
+   "in conversion",
+   "inspected",
+   "non-conformity",
+   "suspended",
+   "approved internally",
+   "audited",
+   "certified",
+   "certificate lost"
+  ],
+  "changes": "The group can sell with the seal and collect a premium up to a certain volume",
+  "goes_wrong": "One member uses glyphosate and endangers the certificate of 300; sheets are filled in without visiting; the member with three years of conversion delivers as organic in the second",
+  "never": "Buy as certified from a member suspended or in conversion"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 11,
+  "name": "Technical visit to the farm",
+  "started_by": "The agronomist, by programme, or the member who sees a pest",
+  "steps": [
+   "Agree the visit or receive a photo of the leaf",
+   "Walk the plot and measure the incidence, for example rust on 12% of leaves",
+   "Take a soil or tissue sample if needed",
+   "Recommend dose, product allowed by the certification and days before harvest",
+   "Hand over the inputs from the store on credit if requested",
+   "Return to check and warn the neighbours if it spreads"
+  ],
+  "states": [
+   "requested",
+   "scheduled",
+   "visited",
+   "recommendation given",
+   "applied",
+   "followed up",
+   "outbreak declared"
+  ],
+  "changes": "The farm has a diagnosis and a treatment, and its record is up to date",
+  "goes_wrong": "One technician has 180 farms and arrives when the crop is lost; the member applies double the dose; the product recommended is not permitted by the seal",
+  "never": "Accept product harvested before the safety interval of the pesticide applied"
+ },
+ {
+  "business": "farm cooperative that buys from its members",
+  "n": 12,
+  "name": "Annual general meeting and distribution of the surplus",
+  "started_by": "The board, by its bylaws, on closing the financial year",
+  "steps": [
+   "Close and audit accounts",
+   "Set the legal reserves apart, for example 20% to reserve and 10% to education",
+   "Calculate each member's return by kilos delivered, not by capital",
+   "Call the meeting by zone or with delegates",
+   "One member, one vote: approve accounts, surplus, fair trade premium use and new board",
+   "Pay in money or credit in shares"
+  ],
+  "states": [
+   "accounts closed",
+   "audited",
+   "called",
+   "without quorum",
+   "approved",
+   "rejected",
+   "being paid",
+   "capitalised"
+  ],
+  "changes": "The surplus is distributed, the board is renewed and the reserves grow",
+  "goes_wrong": "The year closes with a loss and nobody had said so; the member who left in August claims their part; the quorum depends on the bus hired from the far villages",
+  "never": "Distribute surplus that was not earned or according to closeness to the board"
+ }
+]

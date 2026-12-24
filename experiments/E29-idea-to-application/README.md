@@ -95,6 +95,25 @@ Added on 2026-12-24, before its run. The owner asked to think of every model of 
 
 **What the assistant expects:** about 70 types in all, 35 for the 80%, and 0.8 new ones per business at the end. The agents write from what they know of these businesses, not from inside them, and may forget what makes each one different. That favours the idea.
 
+### Stage 0e: do the mechanisms run out, if the flows do not
+
+Added on 2026-12-24, **after seeing that stage 0d fails** and before its own run. It is a second question and does not repair the first: whole flows do not run out, so a part, if there is one, has to be smaller than a flow.
+
+| Item | Value |
+| --- | --- |
+| Material | The same 576 flows, in the same two orders |
+| Who | Two other agents, each alone, one per order. They start with the 24 frozen mechanisms |
+| Task | For each flow, the mechanisms that make it. If something in the flow is done by none, a new mechanism, defined with the same precision as the 24: what it does, parameters, guarantee, and what it does not do. If it is so particular that no other kind of business would use it, `made to measure` and not a mechanism |
+| Measure | New mechanisms that each business adds; share of flows with something made to measure |
+
+| Reading, fixed before the run | Rule |
+| --- | --- |
+| **They run out** | In both orders, the last 12 businesses add at most 0.25 each on average, there are at most 60 in all, and at most 10% of the flows have something made to measure |
+| **They do not** | In either order, 1 or more each at the end, or over 100 in all, or over 25% of the flows with something made to measure |
+| Between the two | It is said as it is |
+
+**What the assistant expects:** 55 in all, 0.3 per business at the end, 15% of the flows with something made to measure: in between. The flows are told in a few lines, which hides details, and that favours the idea.
+
 ### Stage 1: the engine
 
 Only if stage 0 holds. The smallest engine that runs the order of one business of the first five, and passes its exam whole. Two versions of the same small core, in Go and in Rust, before one is chosen: the numbers are correct services, time to answer, memory, and lines and dependencies that somebody has to inspect.
@@ -144,6 +163,27 @@ Idea, conversation, order, look, screens, box and handover, as in the stations o
 - **These services have no screens,** so nothing is said of the interface.
 
 The marks are in [`data/lines-1.csv`](data/lines-1.csv) and [`data/lines-2.csv`](data/lines-2.csv).
+
+### Stage 0d (2026-12-24): the flows do not run out
+
+**By the rule written before, they do not.** The last 12 businesses still add 6 new types each, and 3 were enough to say so.
+
+| New types per business, of 12 flows | Order 1 | Order 2 |
+| --- | --- | --- |
+| Businesses 1 to 12 | 10.1 | 10.9 |
+| 13 to 24 | 8.7 | 9.8 |
+| 25 to 36 | 6.9 | 7.8 |
+| 37 to 48 | **6.1** | **6.4** |
+| Types in all | 381 | 420 |
+| Types needed for 80% of the flows | 266 | 305 |
+| Flows that the 40 largest types cover | 175 of 576 (30%) | 157 (27%) |
+
+- **The assistant expected** 70 types, 35 for the 80%, and 0.8 new ones at the end. It was wrong by five to eight times.
+- **It goes down and does not flatten.** A business that arrives after a close relative adds few (2 to 4 of 12). Those with a physical process or a regulation of their own keep adding 8 to 11: laboratory, farm cooperative, events, factory, insurance.
+- **The count can be wrong in both directions.** The two agents would now separate about a third of the flows of their largest types, and neither compared the types of one single flow with each other (286 and 341 of them). The rule of same type was strict: one finished program must run both.
+- **What it means.** A catalog of finished flows (a booking, a collection, a refund) would need hundreds of parts and still miss. **The approach P4 of [`product.md`](../../docs/product.md), whole blueprints, gets weaker.** It says nothing yet of smaller parts, which is what stages 0 and 0e look at.
+
+The flows are in [`data/flows/`](data/flows/), and the types in `data/types-1.csv`, `types-1.json`, `types-2.csv` and `types-2.json`.
 
 ## 5. Deviations
 

@@ -38,6 +38,8 @@ Three things follow:
 
 **How much is it?** In seven servers that Haiku wrote from scratch, 42% of the lines would be the same in any business, 50% are a common mechanism with the names and figures of this one, and 8% are really of the client ([E29, stage 0b](../experiments/E29-idea-to-application/README.md#4-results)). It is a share of lines, not of difficulty, and it has no screens.
 
+**How large is a part?** Smaller than a flow. In 576 flows of 48 kinds of business, whole flows do not run out: 381 and 420 types, and the last businesses still add 6 each ([E29, stage 0d](../experiments/E29-idea-to-application/README.md#4-results)). A catalog of finished bookings, collections and refunds is not the way. A factory does not keep finished cars for each customer: it keeps engines, brakes and screws. Whether the mechanisms run out is being measured.
+
 ## The machines
 
 A machine is a program. The same order gives the same result, and it costs no tokens.

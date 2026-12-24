@@ -1,0 +1,7456 @@
+[
+ {
+  "type": "Field assessment of a site with rated risks, measures and review date",
+  "born": "01-01",
+  "states": [
+   "planned",
+   "in the field",
+   "draft",
+   "consulted",
+   "approved",
+   "out of date"
+  ],
+  "parties": [
+   "assessor",
+   "people of the site",
+   "responsible of the site"
+  ],
+  "guarantee": "nothing rated intolerable goes on; an assessment past its date does not count as valid",
+  "options": [
+   "measurements",
+   "consultation of delegates"
+  ]
+ },
+ {
+  "type": "Incident report with legal notice, root cause and corrective actions",
+  "born": "01-02",
+  "states": [
+   "reported",
+   "attended",
+   "notified",
+   "under investigation",
+   "causes determined",
+   "actions open",
+   "closed"
+  ],
+  "parties": [
+   "reporter",
+   "investigator",
+   "authority or insurer",
+   "action owners"
+  ],
+  "guarantee": "no incident is hidden or closed with actions unchecked; the legal notice goes out in term",
+  "options": [
+   "notice to authority"
+  ]
+ },
+ {
+  "type": "Periodic examination of a person with expiring fitness result",
+  "born": "01-03",
+  "states": [
+   "due",
+   "booked",
+   "did not attend",
+   "examined",
+   "fit",
+   "fit with restrictions",
+   "unfit",
+   "expired"
+  ],
+  "parties": [
+   "person examined",
+   "examiner",
+   "requester"
+  ],
+  "guarantee": "the requester gets only the verdict, never the detail",
+  "options": [
+   "restrictions"
+  ]
+ },
+ {
+  "type": "Required course with attendance, test and expiring certificate that blocks assignment",
+  "born": "01-04",
+  "states": [
+   "required",
+   "enrolled",
+   "attended",
+   "failed",
+   "certified",
+   "about to expire",
+   "expired"
+  ],
+  "parties": [
+   "learner",
+   "instructor",
+   "responsible officer"
+  ],
+  "guarantee": "nobody does the restricted work without a certificate in force",
+  "options": [
+   "practical part"
+  ]
+ },
+ {
+  "type": "Short permit for a dangerous task with checks on site",
+  "born": "01-05",
+  "states": [
+   "requested",
+   "conditions unmet",
+   "issued",
+   "active",
+   "suspended",
+   "expired",
+   "closed"
+  ],
+  "parties": [
+   "requester",
+   "issuer",
+   "executing crew"
+  ],
+  "guarantee": "the task never starts with a condition unmeasured nor goes on after the permit ends",
+  "options": [
+   "energy isolation",
+   "watcher"
+  ]
+ },
+ {
+  "type": "Personal issue of equipment with signature, replacement and return",
+  "born": "01-06",
+  "states": [
+   "required",
+   "out of stock",
+   "delivered",
+   "in use",
+   "to replace",
+   "withdrawn"
+  ],
+  "parties": [
+   "storekeeper",
+   "holder"
+  ],
+  "guarantee": "every unit has one holder with proof of delivery; a withdrawn unit is not issued again",
+  "options": [
+   "fit test"
+  ]
+ },
+ {
+  "type": "Checklist inspection with graded deviations corrected and verified",
+  "born": "01-07",
+  "states": [
+   "scheduled",
+   "done",
+   "actions open",
+   "overdue",
+   "evidence submitted",
+   "verified",
+   "rejected"
+  ],
+  "parties": [
+   "inspector",
+   "action owner",
+   "management"
+  ],
+  "guarantee": "a critical deviation is not closed without a check on site",
+  "options": [
+   "immediate stop",
+   "score"
+  ]
+ },
+ {
+  "type": "Accreditation by documents with expiry that enables access or operation",
+  "born": "01-08",
+  "states": [
+   "invited",
+   "documents pending",
+   "rejected",
+   "approved",
+   "active",
+   "blocked by expiry"
+  ],
+  "parties": [
+   "applicant",
+   "reviewer"
+  ],
+  "guarantee": "nobody operates with a required document missing or expired",
+  "options": [
+   "two levels (firm and person)",
+   "induction",
+   "trial job or skills test"
+  ]
+ },
+ {
+  "type": "Evacuation or drill with headcount",
+  "born": "01-09",
+  "states": [
+   "planned",
+   "alarm active",
+   "evacuating",
+   "headcount incomplete",
+   "all accounted for",
+   "evaluated"
+  ],
+  "parties": [
+   "coordinator",
+   "wardens",
+   "people present",
+   "emergency services"
+  ],
+  "guarantee": "the place is not declared empty until everybody is counted",
+  "options": [
+   "real or drill"
+  ]
+ },
+ {
+  "type": "Formal meeting with call, quorum, vote, signed minutes and followed agreements",
+  "born": "01-10",
+  "states": [
+   "called",
+   "without quorum",
+   "held",
+   "minutes signed",
+   "agreements open",
+   "agreements fulfilled"
+  ],
+  "parties": [
+   "convener",
+   "members",
+   "secretary"
+  ],
+  "guarantee": "no agreement is valid without quorum and signed minutes",
+  "options": [
+   "second call",
+   "weighted vote and proxies"
+  ]
+ },
+ {
+  "type": "Sick leave with benefit, extensions and adapted return",
+  "born": "01-11",
+  "states": [
+   "on leave",
+   "extended",
+   "origin disputed",
+   "discharged with restrictions",
+   "discharged",
+   "relapse",
+   "permanent disability"
+  ],
+  "parties": [
+   "worker",
+   "doctor",
+   "insurer",
+   "employer"
+  ],
+  "guarantee": "nobody works or is dismissed while on leave",
+  "options": [
+   "adapted duties"
+  ]
+ },
+ {
+  "type": "Inspection by an authority with requirement, term, correction and appeal",
+  "born": "01-12",
+  "states": [
+   "visit received",
+   "documents requested",
+   "requirement issued",
+   "stopped",
+   "corrected",
+   "penalty proposed",
+   "appealed",
+   "closed"
+  ],
+  "parties": [
+   "inspector",
+   "inspected organisation"
+  ],
+  "guarantee": "no record is backdated; what was stopped does not restart without the inspector lifting it",
+  "options": [
+   "stoppage",
+   "reduction for early payment"
+  ]
+ },
+ {
+  "type": "Basket and checkout into a paid order",
+  "born": "02-01",
+  "states": [
+   "basket",
+   "payment pending",
+   "placed",
+   "payment failed",
+   "rejected"
+  ],
+  "parties": [
+   "buyer",
+   "seller",
+   "payment provider"
+  ],
+  "guarantee": "no payment is taken for an order that does not reach the seller",
+  "options": [
+   "modifiers",
+   "split among several sellers"
+  ]
+ },
+ {
+  "type": "Seller accepts an order within a time and prepares it",
+  "born": "02-02",
+  "states": [
+   "sent",
+   "accepted",
+   "rejected by timeout",
+   "preparing",
+   "item unavailable",
+   "ready"
+  ],
+  "parties": [
+   "seller",
+   "system",
+   "buyer"
+  ],
+  "guarantee": "nothing is prepared for a cancelled order, nor twice",
+  "options": [
+   "replacement of missing items"
+  ]
+ },
+ {
+  "type": "Dispatch of a job by timed offers to ranked workers",
+  "born": "02-03",
+  "states": [
+   "unassigned",
+   "offered",
+   "declined",
+   "assigned",
+   "reassigning"
+  ],
+  "parties": [
+   "dispatcher system",
+   "independent workers"
+  ],
+  "guarantee": "a job has one worker at most and never stays unassigned without an alert",
+  "options": [
+   "stacking of jobs",
+   "raise of pay or radius"
+  ]
+ },
+ {
+  "type": "Custody handover checked by code and count",
+  "born": "02-04",
+  "states": [
+   "arrived",
+   "waiting",
+   "handed over",
+   "refused"
+  ],
+  "parties": [
+   "deliverer",
+   "receiver"
+  ],
+  "guarantee": "goods are handed only to the assigned party and custody has one owner at each moment",
+  "options": [
+   "seal check",
+   "differences noted on the document",
+   "appointment with check-in"
+  ]
+ },
+ {
+  "type": "Delivery at an address with proof or failed attempt",
+  "born": "02-05",
+  "states": [
+   "arriving",
+   "at the door",
+   "delivered",
+   "left at place",
+   "customer unreachable",
+   "undeliverable"
+  ],
+  "parties": [
+   "courier",
+   "recipient"
+  ],
+  "guarantee": "nothing is marked delivered without proof",
+  "options": [
+   "identity or age check",
+   "cash on delivery",
+   "partial delivery adjusted at the door"
+  ]
+ },
+ {
+  "type": "Cancellation of an order in course with cost by stage and fault",
+  "born": "02-06",
+  "states": [
+   "requested",
+   "cancelled before work",
+   "cancelled during work",
+   "cancelled after dispatch",
+   "refunded"
+  ],
+  "parties": [
+   "requester",
+   "provider",
+   "platform"
+  ],
+  "guarantee": "the cost falls on who caused it; a party in good faith is not charged",
+  "options": [
+   "change of the order instead of cancelling"
+  ]
+ },
+ {
+  "type": "After-sale claim with evidence, compensation and charge to the responsible party",
+  "born": "02-07",
+  "states": [
+   "claimed",
+   "automatically approved",
+   "in review",
+   "refunded",
+   "credited",
+   "denied",
+   "contested"
+  ],
+  "parties": [
+   "customer",
+   "seller",
+   "platform or handler"
+  ],
+  "guarantee": "a serious case is never closed automatically; one compensation per item",
+  "options": [
+   "automatic approval",
+   "contest by the charged party",
+   "replacement unit",
+   "check of the whole batch"
+  ]
+ },
+ {
+  "type": "Onboarding of a seller or partner until live",
+  "born": "02-08",
+  "states": [
+   "lead",
+   "contract signed",
+   "verification pending",
+   "catalogue in build",
+   "test passed",
+   "live",
+   "paused"
+  ],
+  "parties": [
+   "partner",
+   "commercial team",
+   "verifier"
+  ],
+  "guarantee": "no partner is live without agreement and valid licence",
+  "options": [
+   "test order",
+   "risk level and limits",
+   "catalogue load"
+  ]
+ },
+ {
+  "type": "Periodic settlement with a partner over accrued items and commission",
+  "born": "02-09",
+  "states": [
+   "open period",
+   "closed",
+   "under review",
+   "invoiced",
+   "paid",
+   "payment returned",
+   "disputed"
+  ],
+  "parties": [
+   "platform",
+   "partner"
+  ],
+  "guarantee": "each item is settled once and only deductions agreed are applied",
+  "options": [
+   "review by counterparty",
+   "direction: transfer the net or invoice the commission",
+   "retention or hold for a period",
+   "offset of advances and debts"
+  ]
+ },
+ {
+  "type": "On-line shift of an independent worker with earnings per job and cash owed",
+  "born": "02-10",
+  "states": [
+   "offline",
+   "online",
+   "on job",
+   "on break",
+   "blocked by cash limit",
+   "paid out"
+  ],
+  "parties": [
+   "worker",
+   "platform"
+  ],
+  "guarantee": "every job done and tip is paid and shown",
+  "options": [
+   "booked slots",
+   "cash debt"
+  ]
+ },
+ {
+  "type": "Control of load by levels with return to normal",
+  "born": "02-11",
+  "states": [
+   "normal",
+   "busy",
+   "reduced",
+   "paused",
+   "closed",
+   "recovering"
+  ],
+  "parties": [
+   "operator",
+   "providers",
+   "customers"
+  ],
+  "guarantee": "promises already made are kept when capacity is reduced",
+  "options": [
+   "incentives to capacity"
+  ]
+ },
+ {
+  "type": "Promotion campaign with eligibility, funder and budget",
+  "born": "02-12",
+  "states": [
+   "draft",
+   "active",
+   "redeemed",
+   "budget exhausted",
+   "expired",
+   "abuse blocked"
+  ],
+  "parties": [
+   "marketing",
+   "customer",
+   "funder"
+  ],
+  "guarantee": "budget and use per person are never exceeded",
+  "options": [
+   "codes",
+   "split funding"
+  ]
+ },
+ {
+  "type": "Load of an external batch with validation, exclusions and work strategy",
+  "born": "03-01",
+  "states": [
+   "received",
+   "rejected",
+   "assigned",
+   "excluded",
+   "in work",
+   "withdrawn"
+  ],
+  "parties": [
+   "owner of the data",
+   "processor"
+  ],
+  "guarantee": "no withdrawn or finished row is worked",
+  "options": []
+ },
+ {
+  "type": "Outbound contact with check of who answers",
+  "born": "03-02",
+  "states": [
+   "queued",
+   "sent",
+   "delivered",
+   "read",
+   "no answer",
+   "third party answered",
+   "wrong number",
+   "holder confirmed"
+  ],
+  "parties": [
+   "agent",
+   "person contacted"
+  ],
+  "guarantee": "nothing private is told before the holder is confirmed, nor outside the permitted hours",
+  "options": [
+   "channel"
+  ]
+ },
+ {
+  "type": "Scheduled reminders before a date that stop when the thing is done",
+  "born": "03-03",
+  "states": [
+   "scheduled",
+   "sent",
+   "answered",
+   "done before the date",
+   "overdue"
+  ],
+  "parties": [
+   "system",
+   "person reminded"
+  ],
+  "guarantee": "no reminder goes out once the thing is done",
+  "options": [
+   "also after the date, with tone by age",
+   "reply to confirm or cancel"
+  ]
+ },
+ {
+  "type": "Promise with amount and date that pauses the pressure",
+  "born": "03-04",
+  "states": [
+   "offered",
+   "agreed",
+   "due today",
+   "kept",
+   "partly kept",
+   "broken",
+   "renegotiated"
+  ],
+  "parties": [
+   "debtor",
+   "collector"
+  ],
+  "guarantee": "no promise is recorded without an explicit yes; no pressure before the date",
+  "options": []
+ },
+ {
+  "type": "Negotiation of a price or discount within an authorised ceiling",
+  "born": "03-05",
+  "states": [
+   "exploring",
+   "offer made",
+   "counteroffer",
+   "awaiting approval",
+   "accepted",
+   "letter issued",
+   "fulfilled",
+   "expired"
+  ],
+  "parties": [
+   "negotiator",
+   "counterparty",
+   "supervisor"
+  ],
+  "guarantee": "nothing beyond the ceiling is offered without authority",
+  "options": []
+ },
+ {
+  "type": "Payment plan that replaces a debt with instalments",
+  "born": "03-06",
+  "states": [
+   "simulated",
+   "proposed",
+   "awaiting acceptance",
+   "awaiting down payment",
+   "active",
+   "one instalment late",
+   "broken",
+   "completed"
+  ],
+  "parties": [
+   "debtor",
+   "creditor"
+  ],
+  "guarantee": "terms do not change without provable acceptance",
+  "options": [
+   "down payment"
+  ]
+ },
+ {
+  "type": "Payment in through an external provider, matched and applied to a balance",
+  "born": "03-07",
+  "states": [
+   "issued",
+   "pending",
+   "approved",
+   "rejected",
+   "applied",
+   "unidentified",
+   "reversed"
+  ],
+  "parties": [
+   "payer",
+   "payment provider",
+   "beneficiary"
+  ],
+  "guarantee": "credited once and only after firm confirmation",
+  "options": [
+   "order of application",
+   "amount different from the one due",
+   "reference or voucher with expiry"
+  ]
+ },
+ {
+  "type": "Claim of a payment already made, verified with the matter on hold",
+  "born": "03-08",
+  "states": [
+   "claimed",
+   "receipt received",
+   "under verification",
+   "confirmed",
+   "not found",
+   "suspected fake"
+  ],
+  "parties": [
+   "payer",
+   "collector",
+   "treasury"
+  ],
+  "guarantee": "a receipt alone never closes the debt; no pressure while it is checked",
+  "options": []
+ },
+ {
+  "type": "Dispute of a charge or debt with suspension and evidence",
+  "born": "03-09",
+  "states": [
+   "disputed",
+   "suspended",
+   "evidence requested",
+   "confirmed valid",
+   "corrected",
+   "cancelled"
+  ],
+  "parties": [
+   "disputing person",
+   "creditor",
+   "agent"
+  ],
+  "guarantee": "collection stops while the dispute is open",
+  "options": [
+   "identity theft"
+  ]
+ },
+ {
+  "type": "Automatic conversation that detects a delicate signal and hands over to a person",
+  "born": "03-10",
+  "states": [
+   "normal",
+   "signal detected",
+   "paused",
+   "with a person",
+   "special treatment",
+   "back to work"
+  ],
+  "parties": [
+   "automatic agent",
+   "person attended",
+   "human adviser"
+  ],
+  "guarantee": "the automatic part stays silent until the human returns the case",
+  "options": [
+   "crisis line",
+   "taken by a person's own initiative",
+   "assignment by zone or queue"
+  ]
+ },
+ {
+  "type": "Contact preferences and block of channels applied everywhere",
+  "born": "03-11",
+  "states": [
+   "authorised",
+   "restricted by hour",
+   "channel blocked",
+   "blocked entirely"
+  ],
+  "parties": [
+   "person",
+   "organisation",
+   "external senders"
+  ],
+  "guarantee": "no contact by a blocked route",
+  "options": []
+ },
+ {
+  "type": "Remote opening of an account with identity check and limits",
+  "born": "04-01",
+  "states": [
+   "registered",
+   "phone verified",
+   "identity in review",
+   "active with limits",
+   "active full",
+   "rejected",
+   "duplicate"
+  ],
+  "parties": [
+   "applicant",
+   "verifier",
+   "registries and lists"
+  ],
+  "guarantee": "one account per identity; no use before verification",
+  "options": [
+   "levels",
+   "revocation or ban"
+  ]
+ },
+ {
+  "type": "Instant transfer between two internal accounts",
+  "born": "04-02",
+  "states": [
+   "draft",
+   "confirmed",
+   "completed",
+   "rejected",
+   "held for review",
+   "reversed"
+  ],
+  "parties": [
+   "payer",
+   "receiver"
+  ],
+  "guarantee": "debit and credit happen together or not at all, once",
+  "options": [
+   "QR or key",
+   "cash leg with commission",
+   "refund by the receiver"
+  ]
+ },
+ {
+  "type": "Reserve of value withdrawn with a one-time code",
+  "born": "04-04",
+  "states": [
+   "code active",
+   "reserved",
+   "dispensed",
+   "expired",
+   "disputed",
+   "reversed"
+  ],
+  "parties": [
+   "holder",
+   "dispensing point"
+  ],
+  "guarantee": "a code works once and an expired reserve returns",
+  "options": []
+ },
+ {
+  "type": "Payment or purchase executed at a third party with automatic refund if it fails",
+  "born": "04-07",
+  "states": [
+   "consulted",
+   "debited",
+   "confirmed by third party",
+   "pending",
+   "failed and refunded"
+  ],
+  "parties": [
+   "user",
+   "third party",
+   "aggregator"
+  ],
+  "guarantee": "the money is not kept if the third party did not take it",
+  "options": [
+   "scheduling"
+  ]
+ },
+ {
+  "type": "Incoming transfer announced by a partner and screened before credit",
+  "born": "04-08",
+  "states": [
+   "announced",
+   "in review",
+   "available",
+   "credited",
+   "rejected",
+   "returned"
+  ],
+  "parties": [
+   "sender",
+   "partner",
+   "receiver",
+   "compliance"
+  ],
+  "guarantee": "nothing that matches a list is credited before review",
+  "options": [
+   "currency conversion"
+  ]
+ },
+ {
+  "type": "Recovery of an account taken by another person",
+  "born": "04-09",
+  "states": [
+   "suspicion",
+   "blocked",
+   "owner verified",
+   "recovered",
+   "money recovered",
+   "money not recovered"
+  ],
+  "parties": [
+   "owner",
+   "support",
+   "fraud team"
+  ],
+  "guarantee": "access is not returned by a compromised factor",
+  "options": []
+ },
+ {
+  "type": "Money set aside towards a goal with rules",
+  "born": "04-10",
+  "states": [
+   "open",
+   "saving",
+   "goal reached",
+   "withdrawn",
+   "closed"
+  ],
+  "parties": [
+   "saver",
+   "institution"
+  ],
+  "guarantee": "the saver can always take out money with no agreed term",
+  "options": [
+   "automatic rules",
+   "yield"
+  ]
+ },
+ {
+  "type": "Preapproved small loan collected from the balance",
+  "born": "04-11",
+  "states": [
+   "offered",
+   "accepted",
+   "disbursed",
+   "paid",
+   "partially collected",
+   "late"
+  ],
+  "parties": [
+   "lender",
+   "borrower"
+  ],
+  "guarantee": "cost is shown before acceptance; protected funds are not taken",
+  "options": []
+ },
+ {
+  "type": "Periodic reconciliation of two records with differences investigated",
+  "born": "04-12",
+  "states": [
+   "cut",
+   "matched",
+   "difference in transit",
+   "unexplained difference",
+   "resolved",
+   "reported"
+  ],
+  "parties": [
+   "finance team",
+   "external holder of the other record"
+  ],
+  "guarantee": "no difference is closed without explanation",
+  "options": [
+   "funding of shortfall",
+   "report to regulator"
+  ]
+ },
+ {
+  "type": "Sign-up to a recurring membership",
+  "born": "05-01",
+  "states": [
+   "lead",
+   "trial",
+   "contract signed",
+   "payment pending",
+   "active",
+   "rejected"
+  ],
+  "parties": [
+   "person",
+   "provider",
+   "payment provider"
+  ],
+  "guarantee": "no charge or commitment that was not shown and accepted",
+  "options": [
+   "trial",
+   "prior questionnaire"
+  ]
+ },
+ {
+  "type": "Booking of a place in a session with capacity",
+  "born": "05-02",
+  "states": [
+   "open",
+   "reserved",
+   "waitlisted",
+   "cancelled in time",
+   "late cancelled",
+   "attended",
+   "no-show"
+  ],
+  "parties": [
+   "attendee",
+   "provider"
+  ],
+  "guarantee": "never more bookings than places",
+  "options": [
+   "numbered place",
+   "penalty for late cancellation"
+  ]
+ },
+ {
+  "type": "Waiting list with offers in order and time to accept",
+  "born": "05-03",
+  "states": [
+   "waiting",
+   "offered",
+   "promoted",
+   "declined",
+   "expired"
+  ],
+  "parties": [
+   "person waiting",
+   "provider"
+  ],
+  "guarantee": "nobody is skipped outside the rule",
+  "options": [
+   "automatic promotion"
+  ]
+ },
+ {
+  "type": "Recurring charge with retries, grace and suspension",
+  "born": "05-04",
+  "states": [
+   "due",
+   "sent",
+   "paid",
+   "returned",
+   "retrying",
+   "in arrears",
+   "suspended",
+   "written off"
+  ],
+  "parties": [
+   "payer",
+   "provider",
+   "payment provider"
+  ],
+  "guarantee": "the same period is never charged twice",
+  "options": [
+   "grace with access",
+   "suspension",
+   "charge in batch",
+   "reinstatement"
+  ]
+ },
+ {
+  "type": "Access check at a door or entry",
+  "born": "05-05",
+  "states": [
+   "granted",
+   "refused",
+   "manual entry"
+  ],
+  "parties": [
+   "person",
+   "controller"
+  ],
+  "guarantee": "only who has a right in force enters; the exit is never blocked",
+  "options": [
+   "occupancy count",
+   "single-use code",
+   "work without network"
+  ]
+ },
+ {
+  "type": "Attendance list with count of absences and penalty",
+  "born": "05-06",
+  "states": [
+   "expected",
+   "present",
+   "no-show",
+   "place released",
+   "penalised",
+   "pardoned"
+  ],
+  "parties": [
+   "instructor",
+   "attendee"
+  ],
+  "guarantee": "no penalty for what the provider cancelled",
+  "options": []
+ },
+ {
+  "type": "Search of a substitute or cancellation of the session",
+  "born": "05-07",
+  "states": [
+   "scheduled",
+   "cover sought",
+   "covered",
+   "cancelled"
+  ],
+  "parties": [
+   "coordinator",
+   "substitutes",
+   "attendees"
+  ],
+  "guarantee": "no session is left without a qualified person and without notice",
+  "options": [
+   "return of credit"
+  ]
+ },
+ {
+  "type": "Temporary freeze of a contract that extends its end",
+  "born": "05-08",
+  "states": [
+   "active",
+   "freeze requested",
+   "frozen",
+   "reactivated",
+   "rejected"
+  ],
+  "parties": [
+   "customer",
+   "provider"
+  ],
+  "guarantee": "the full fee is not charged while frozen",
+  "options": [
+   "proof required",
+   "skip a cycle or change plan"
+  ]
+ },
+ {
+  "type": "Cancellation of a recurring contract with notice and retention",
+  "born": "05-09",
+  "states": [
+   "requested",
+   "retention offered",
+   "in notice",
+   "ended",
+   "withdrawn"
+  ],
+  "parties": [
+   "customer",
+   "provider"
+  ],
+  "guarantee": "no charge after the confirmed end",
+  "options": [
+   "final penalty",
+   "win-back",
+   "pause as alternative",
+   "refund of the unused part"
+  ]
+ },
+ {
+  "type": "Prepaid pack of sessions discounted by delivery",
+  "born": "05-10",
+  "states": [
+   "pack bought",
+   "scheduled",
+   "delivered",
+   "cancelled late",
+   "exhausted",
+   "expired"
+  ],
+  "parties": [
+   "customer",
+   "professional",
+   "provider"
+  ],
+  "guarantee": "no session is deducted that was not given",
+  "options": [
+   "pay per session to the professional",
+   "transfer or extension",
+   "whole calendar booked at once"
+  ]
+ },
+ {
+  "type": "Fault in own equipment kept out of use until tested",
+  "born": "05-11",
+  "states": [
+   "in service",
+   "reported",
+   "out of service",
+   "awaiting part",
+   "tested",
+   "returned",
+   "retired"
+  ],
+  "parties": [
+   "reporter",
+   "technician",
+   "owner of the equipment"
+  ],
+  "guarantee": "an unsafe unit is not used until it is tested",
+  "options": [
+   "external contractor",
+   "substitute unit",
+   "affected use moved elsewhere"
+  ]
+ },
+ {
+  "type": "Emergency care of a person on the premises with report",
+  "born": "05-12",
+  "states": [
+   "alert",
+   "attended",
+   "ambulance called",
+   "transferred",
+   "reported",
+   "closed"
+  ],
+  "parties": [
+   "staff",
+   "injured person",
+   "emergency services"
+  ],
+  "guarantee": "the emergency call is never delayed",
+  "options": []
+ },
+ {
+  "type": "Authorised playback of protected content with saved position",
+  "born": "06-02",
+  "states": [
+   "requested",
+   "authorised",
+   "playing",
+   "paused",
+   "finished",
+   "denied"
+  ],
+  "parties": [
+   "viewer",
+   "platform"
+  ],
+  "guarantee": "nothing plays without right, territory and level",
+  "options": []
+ },
+ {
+  "type": "Limit of simultaneous sessions with release",
+  "born": "06-03",
+  "states": [
+   "within limit",
+   "limit reached",
+   "session released",
+   "plan upgraded"
+  ],
+  "parties": [
+   "holder",
+   "users of the account"
+  ],
+  "guarantee": "a dead session never takes a place",
+  "options": []
+ },
+ {
+  "type": "Licence of content with territory and window of availability",
+  "born": "06-04",
+  "states": [
+   "negotiating",
+   "signed",
+   "awaiting assets",
+   "scheduled",
+   "available",
+   "expiring",
+   "expired",
+   "renewed"
+  ],
+  "parties": [
+   "rights holder",
+   "publisher"
+  ],
+  "guarantee": "nothing is available outside its window or territory",
+  "options": [
+   "exclusivity",
+   "access key with limits and usage report"
+  ]
+ },
+ {
+  "type": "Intake of a media master with quality control and packaging",
+  "born": "06-05",
+  "states": [
+   "received",
+   "quality control",
+   "rejected",
+   "encoding",
+   "packaged",
+   "ready"
+  ],
+  "parties": [
+   "supplier",
+   "technical team"
+  ],
+  "guarantee": "nothing unapproved or unprotected leaves the pipeline",
+  "options": []
+ },
+ {
+  "type": "Coordinated release at a fixed hour with control room",
+  "born": "06-06",
+  "states": [
+   "announced",
+   "preloaded",
+   "locked",
+   "live",
+   "degraded",
+   "normalised"
+  ],
+  "parties": [
+   "release team",
+   "audience"
+  ],
+  "guarantee": "it never opens early in any place",
+  "options": []
+ },
+ {
+  "type": "Personalised selection that learns from reaction",
+  "born": "06-07",
+  "states": [
+   "cold start",
+   "personalised",
+   "refreshed",
+   "reset"
+  ],
+  "parties": [
+   "user",
+   "platform"
+  ],
+  "guarantee": "nothing outside the user's permitted level is shown",
+  "options": []
+ },
+ {
+  "type": "Download with expiring licence for offline use",
+  "born": "06-08",
+  "states": [
+   "downloading",
+   "ready",
+   "in offline use",
+   "expired",
+   "renewed",
+   "removed"
+  ],
+  "parties": [
+   "user",
+   "platform"
+  ],
+  "guarantee": "the copy never works outside the app or after its licence",
+  "options": []
+ },
+ {
+  "type": "Detection of shared use outside the household",
+  "born": "06-11",
+  "states": [
+   "in household",
+   "unrecognised",
+   "temporarily verified",
+   "extra member",
+   "transferred",
+   "blocked"
+  ],
+  "parties": [
+   "holder",
+   "outside user",
+   "platform"
+  ],
+  "guarantee": "the holder is never blocked without a way to verify at once",
+  "options": []
+ },
+ {
+  "type": "Controls of a guardian over a minor's account",
+  "born": "06-12",
+  "states": [
+   "no controls",
+   "active",
+   "PIN set",
+   "locked",
+   "graduated"
+  ],
+  "parties": [
+   "guardian",
+   "minor",
+   "platform"
+  ],
+  "guarantee": "the minor never gets past the limits nor sees behavioural advertising",
+  "options": [
+   "time limits"
+  ]
+ },
+ {
+  "type": "Creation of a configured item from a description, corrected in dialogue, as a draft",
+  "born": "07-01",
+  "states": [
+   "draft",
+   "incomplete",
+   "ready to test",
+   "archived"
+  ],
+  "parties": [
+   "owner",
+   "platform assistant"
+  ],
+  "guarantee": "the draft never acts on real customers",
+  "options": [
+   "templates"
+  ]
+ },
+ {
+  "type": "Knowledge sources indexed, permissioned and synchronised",
+  "born": "07-02",
+  "states": [
+   "uploading",
+   "processing",
+   "indexed",
+   "failed",
+   "out of date",
+   "withdrawn"
+  ],
+  "parties": [
+   "owner of the sources",
+   "readers"
+  ],
+  "guarantee": "no content reaches somebody without right to it",
+  "options": []
+ },
+ {
+  "type": "Connection of an external system with credential, test and minimum permission",
+  "born": "07-03",
+  "states": [
+   "not connected",
+   "authorising",
+   "connected",
+   "test failed",
+   "expired",
+   "revoked"
+  ],
+  "parties": [
+   "administrator",
+   "external system"
+  ],
+  "guarantee": "the credential is never exposed; a failed call is never told as done",
+  "options": [
+   "confirmation of actions"
+  ]
+ },
+ {
+  "type": "Enabling a channel verified by its provider",
+  "born": "07-04",
+  "states": [
+   "unverified",
+   "verification in review",
+   "connected",
+   "template pending",
+   "template rejected",
+   "live",
+   "restricted"
+  ],
+  "parties": [
+   "administrator",
+   "provider of the channel"
+  ],
+  "guarantee": "messages of one owner never reach another",
+  "options": []
+ },
+ {
+  "type": "Test suite over a candidate version with simulated cases",
+  "born": "07-05",
+  "states": [
+   "no tests",
+   "running",
+   "passed",
+   "failed",
+   "approved with exceptions"
+  ],
+  "parties": [
+   "owner",
+   "evaluator"
+  ],
+  "guarantee": "no test touches real systems",
+  "options": []
+ },
+ {
+  "type": "Numbered version published gradually with return to the previous one",
+  "born": "07-06",
+  "states": [
+   "draft",
+   "awaiting approval",
+   "partial rollout",
+   "live",
+   "rolled back",
+   "superseded"
+  ],
+  "parties": [
+   "publisher",
+   "approver"
+  ],
+  "guarantee": "no change in production without trace and way back",
+  "options": [
+   "approval"
+  ]
+ },
+ {
+  "type": "Live conversation of an automatic agent that uses tools",
+  "born": "07-07",
+  "states": [
+   "received",
+   "thinking",
+   "using tool",
+   "waiting for customer",
+   "waiting for approval",
+   "with human",
+   "closed",
+   "failed"
+  ],
+  "parties": [
+   "customer",
+   "automatic agent",
+   "systems"
+  ],
+  "guarantee": "it does nothing outside its permissions nor claims what was not done",
+  "options": [
+   "voice or text"
+  ]
+ },
+ {
+  "type": "Correction of a system from a bad case that ends as a permanent test",
+  "born": "07-09",
+  "states": [
+   "flagged",
+   "diagnosed",
+   "change proposed",
+   "tested",
+   "published",
+   "dismissed"
+  ],
+  "parties": [
+   "reviewer",
+   "owner"
+  ],
+  "guarantee": "no change goes live without review",
+  "options": []
+ },
+ {
+  "type": "Metered use with plan, alerts, limit and overage",
+  "born": "07-10",
+  "states": [
+   "within plan",
+   "near the limit",
+   "over the limit",
+   "overage",
+   "paused",
+   "payment overdue"
+  ],
+  "parties": [
+   "provider",
+   "client"
+  ],
+  "guarantee": "use of one is never charged to another; a fixed limit is not passed without permission",
+  "options": [
+   "pause or overage"
+  ]
+ },
+ {
+  "type": "Members, roles and separation of workspaces",
+  "born": "07-11",
+  "states": [
+   "invited",
+   "active",
+   "role changed",
+   "suspended",
+   "removed"
+  ],
+  "parties": [
+   "administrator",
+   "members"
+  ],
+  "guarantee": "nobody sees or does what is not of their role or organisation",
+  "options": [
+   "expiry of access"
+  ]
+ },
+ {
+  "type": "Personal data request to export or erase, with legal retention",
+  "born": "07-12",
+  "states": [
+   "requested",
+   "identity verified",
+   "in progress",
+   "partly retained by law",
+   "completed",
+   "rejected"
+  ],
+  "parties": [
+   "person",
+   "data owner",
+   "processors"
+  ],
+  "guarantee": "completion is not declared while a copy remains",
+  "options": [
+   "regret period"
+  ]
+ },
+ {
+  "type": "Credit application with scoring and decision",
+  "born": "08-01",
+  "states": [
+   "started",
+   "identity pending",
+   "scoring",
+   "approved",
+   "approved with conditions",
+   "declined",
+   "abandoned",
+   "expired"
+  ],
+  "parties": [
+   "applicant",
+   "lender",
+   "bureau"
+  ],
+  "guarantee": "no query without consent; the reason is not told to third parties",
+  "options": [
+   "final choice by a third party"
+  ]
+ },
+ {
+  "type": "Signature and booking of an approved loan",
+  "born": "08-02",
+  "states": [
+   "offered",
+   "plan chosen",
+   "signed",
+   "down payment pending",
+   "active",
+   "lapsed"
+  ],
+  "parties": [
+   "borrower",
+   "lender",
+   "recipient of the money"
+  ],
+  "guarantee": "one loan per application and inside the legal rate",
+  "options": [
+   "payment to a third party",
+   "pledge registered"
+  ]
+ },
+ {
+  "type": "Return of a financed purchase that reduces or cancels the credit",
+  "born": "08-05",
+  "states": [
+   "requested",
+   "validated",
+   "loan reduced",
+   "loan cancelled",
+   "refund pending",
+   "closed"
+  ],
+  "parties": [
+   "buyer",
+   "shop",
+   "lender"
+  ],
+  "guarantee": "nothing is collected on what was returned",
+  "options": []
+ },
+ {
+  "type": "Write-off and sale of a portfolio of credits",
+  "born": "08-08",
+  "states": [
+   "late",
+   "charged off",
+   "in sale package",
+   "assigned",
+   "excluded",
+   "recovered"
+  ],
+  "parties": [
+   "creditor",
+   "buyer",
+   "debtors"
+  ],
+  "guarantee": "nothing disputed or paid is sold nor collected after the sale",
+  "options": []
+ },
+ {
+  "type": "Risk alert on a counterparty with hold, review and exit",
+  "born": "08-11",
+  "states": [
+   "normal",
+   "alert",
+   "held",
+   "under review",
+   "cleared",
+   "terminated",
+   "in recovery"
+  ],
+  "parties": [
+   "risk team",
+   "counterparty"
+  ],
+  "guarantee": "nothing held is released before the review closes; the rule is not told",
+  "options": [
+   "report to police or insurer"
+  ]
+ },
+ {
+  "type": "Periodic file to an outside body with rejected records corrected and resent",
+  "born": "08-12",
+  "states": [
+   "cut",
+   "notice sent",
+   "file sent",
+   "accepted",
+   "rejected records",
+   "corrected"
+  ],
+  "parties": [
+   "sender",
+   "outside body"
+  ],
+  "guarantee": "each record goes once and is correct",
+  "options": [
+   "prior notice to the person"
+  ]
+ },
+ {
+  "type": "Free registration with interests and first action",
+  "born": "09-01",
+  "states": [
+   "registered",
+   "email confirmed",
+   "onboarded",
+   "first contribution",
+   "dormant"
+  ],
+  "parties": [
+   "new user",
+   "platform"
+  ],
+  "guarantee": "sensitive data is not public by default",
+  "options": [
+   "import of history"
+  ]
+ },
+ {
+  "type": "Publication of a user's entry with audience and links",
+  "born": "09-02",
+  "states": [
+   "draft",
+   "in progress",
+   "finished",
+   "published",
+   "private",
+   "abandoned"
+  ],
+  "parties": [
+   "author",
+   "audience"
+  ],
+  "guarantee": "nothing restricted appears outside its audience",
+  "options": []
+ },
+ {
+  "type": "Feed of items with reactions, saving and hiding",
+  "born": "09-03",
+  "states": [
+   "unseen",
+   "seen",
+   "reacted",
+   "saved",
+   "hidden"
+  ],
+  "parties": [
+   "reader",
+   "authors"
+  ],
+  "guarantee": "nothing from a blocked person is shown",
+  "options": []
+ },
+ {
+  "type": "Question to a community with answers, vote and accepted answer",
+  "born": "09-04",
+  "states": [
+   "open",
+   "answered",
+   "disputed",
+   "resolved",
+   "closed as duplicate"
+  ],
+  "parties": [
+   "asker",
+   "answerers"
+  ],
+  "guarantee": "a vote is never presented as a safety guarantee",
+  "options": [
+   "automatic first answer",
+   "specialist staff answers"
+  ]
+ },
+ {
+  "type": "Group with rules, admission and moderators",
+  "born": "09-05",
+  "states": [
+   "proposed",
+   "active",
+   "request pending",
+   "member",
+   "archived",
+   "without owner"
+  ],
+  "parties": [
+   "founder",
+   "members",
+   "moderators"
+  ],
+  "guarantee": "private content is not readable by outsiders",
+  "options": []
+ },
+ {
+  "type": "Event proposed with attendance replies and confirmation of its holding",
+  "born": "09-06",
+  "states": [
+   "proposed",
+   "open",
+   "full",
+   "confirmed",
+   "cancelled",
+   "held"
+  ],
+  "parties": [
+   "organiser",
+   "attendees"
+  ],
+  "guarantee": "restricted details only to confirmed people",
+  "options": []
+ },
+ {
+  "type": "Report and moderation of content with sanction and appeal",
+  "born": "09-07",
+  "states": [
+   "reported",
+   "hidden",
+   "kept",
+   "removed",
+   "appealed",
+   "reinstated",
+   "upheld"
+  ],
+  "parties": [
+   "reporter",
+   "author",
+   "moderator",
+   "second moderator"
+  ],
+  "guarantee": "the reporter is never revealed; the appeal is not decided by the same person",
+  "options": [
+   "automatic filter",
+   "review before publishing"
+  ]
+ },
+ {
+  "type": "Sale or swap of a single item between individuals",
+  "born": "09-08",
+  "states": [
+   "listed",
+   "reserved",
+   "sold",
+   "swapped",
+   "expired",
+   "in dispute"
+  ],
+  "parties": [
+   "seller",
+   "buyer"
+  ],
+  "guarantee": "private data are not in the listing; one item goes to one buyer",
+  "options": [
+   "protected payment"
+  ]
+ },
+ {
+  "type": "Edit of a shared record with review, versions and merging of duplicates",
+  "born": "09-09",
+  "states": [
+   "proposed",
+   "under review",
+   "accepted",
+   "rejected",
+   "merged",
+   "reverted",
+   "locked"
+  ],
+  "parties": [
+   "proposer",
+   "editor"
+  ],
+  "guarantee": "a merge or edit never loses what hangs from the record",
+  "options": []
+ },
+ {
+  "type": "Message requests between persons and block",
+  "born": "09-10",
+  "states": [
+   "request",
+   "accepted",
+   "ignored",
+   "blocked",
+   "reported",
+   "restricted"
+  ],
+  "parties": [
+   "sender",
+   "recipient",
+   "staff"
+  ],
+  "guarantee": "a blocked person cannot reach nor learn of it",
+  "options": []
+ },
+ {
+  "type": "Challenge with goals, evidence, ranking and prize",
+  "born": "09-11",
+  "states": [
+   "announced",
+   "open",
+   "running",
+   "under verification",
+   "closed",
+   "awarded"
+  ],
+  "parties": [
+   "organiser",
+   "participants"
+  ],
+  "guarantee": "nothing unverified is awarded",
+  "options": []
+ },
+ {
+  "type": "Planning of orders from demand, stock and capacity",
+  "born": "10-01",
+  "states": [
+   "planned",
+   "overloaded",
+   "firmed",
+   "rescheduled",
+   "cancelled"
+  ],
+  "parties": [
+   "planner",
+   "purchasing",
+   "production"
+  ],
+  "guarantee": "firm orders are not changed by a new run",
+  "options": []
+ },
+ {
+  "type": "Release of a work order with everything available and version frozen",
+  "born": "10-02",
+  "states": [
+   "firmed",
+   "short of material",
+   "released",
+   "on the floor",
+   "held"
+  ],
+  "parties": [
+   "planner",
+   "workshop"
+  ],
+  "guarantee": "no work starts with an old version",
+  "options": []
+ },
+ {
+  "type": "Issue of materials to an order by lot with extras and returns",
+  "born": "10-03",
+  "states": [
+   "requested",
+   "picked",
+   "delivered",
+   "extra issued",
+   "returned",
+   "consumed"
+  ],
+  "parties": [
+   "warehouse",
+   "line or work team"
+  ],
+  "guarantee": "a blocked or unrecorded lot is not used",
+  "options": []
+ },
+ {
+  "type": "Set-up of a machine with approval of the first piece",
+  "born": "10-04",
+  "states": [
+   "changeover",
+   "adjusting",
+   "first piece under inspection",
+   "approved",
+   "rejected",
+   "running"
+  ],
+  "parties": [
+   "setter",
+   "quality"
+  ],
+  "guarantee": "no series runs without approved first piece",
+  "options": []
+ },
+ {
+  "type": "Progress reporting of an order by operation and shift",
+  "born": "10-05",
+  "states": [
+   "pending",
+   "running",
+   "paused",
+   "partly complete",
+   "complete"
+  ],
+  "parties": [
+   "operator",
+   "supervisor"
+  ],
+  "guarantee": "no more leaves an operation than entered it",
+  "options": []
+ },
+ {
+  "type": "Inspection of a lot with block and disposition",
+  "born": "10-07",
+  "states": [
+   "pending inspection",
+   "conforming",
+   "blocked",
+   "in review",
+   "rework",
+   "accepted by concession",
+   "scrapped",
+   "released"
+  ],
+  "parties": [
+   "inspector",
+   "quality authority"
+  ],
+  "guarantee": "a blocked lot does not move without signed disposition",
+  "options": []
+ },
+ {
+  "type": "Work sent to a subcontractor with pieces out and back",
+  "born": "10-08",
+  "states": [
+   "to send",
+   "at subcontractor",
+   "late",
+   "partially returned",
+   "returned",
+   "inspected"
+  ],
+  "parties": [
+   "principal",
+   "subcontractor"
+  ],
+  "guarantee": "the pieces outside never vanish from the records",
+  "options": [
+   "the subcontractor returns a result and not pieces"
+  ]
+ },
+ {
+  "type": "Close of an order with receipt, count and cost variance",
+  "born": "10-09",
+  "states": [
+   "complete",
+   "received",
+   "under review",
+   "closed",
+   "closed short"
+  ],
+  "parties": [
+   "supervisor",
+   "warehouse",
+   "cost control"
+  ],
+  "guarantee": "nothing is charged to a closed order",
+  "options": []
+ },
+ {
+  "type": "Lot traceability and recall",
+  "born": "10-10",
+  "states": [
+   "complaint received",
+   "tracing",
+   "scope defined",
+   "blocked",
+   "notified",
+   "recovered",
+   "closed"
+  ],
+  "parties": [
+   "producer",
+   "customers",
+   "authority"
+  ],
+  "guarantee": "no affected lot or customer is left without notice",
+  "options": [
+   "block by near expiry"
+  ]
+ },
+ {
+  "type": "Controlled change of a specification with approvals of several areas and point of effect",
+  "born": "10-11",
+  "states": [
+   "proposed",
+   "in evaluation",
+   "approved",
+   "rejected",
+   "effective",
+   "superseded"
+  ],
+  "parties": [
+   "proposer",
+   "approving areas",
+   "users"
+  ],
+  "guarantee": "two versions are never mixed; no use of the old one after the point of effect",
+  "options": []
+ },
+ {
+  "type": "Preventive maintenance by meter or date",
+  "born": "10-12",
+  "states": [
+   "upcoming",
+   "scheduled",
+   "postponed",
+   "overdue",
+   "in progress",
+   "done"
+  ],
+  "parties": [
+   "maintenance",
+   "operator of the asset"
+  ],
+  "guarantee": "a safety check never passes its limit with the asset in use",
+  "options": []
+ },
+ {
+  "type": "Reservation of a unit type for a range of dates with guarantee",
+  "born": "11-01",
+  "states": [
+   "quoted",
+   "tentative",
+   "guaranteed",
+   "cancelled",
+   "no-show",
+   "in use"
+  ],
+  "parties": [
+   "guest or customer",
+   "provider"
+  ],
+  "guarantee": "no confirmation if any of the dates lacks a unit",
+  "options": [
+   "deposit"
+  ]
+ },
+ {
+  "type": "Synchronisation of stock and prices with outside channels",
+  "born": "11-02",
+  "states": [
+   "in sync",
+   "update sent",
+   "acknowledged",
+   "rejected",
+   "out of sync"
+  ],
+  "parties": [
+   "owner of the stock",
+   "channels"
+  ],
+  "guarantee": "the same unit is not sold twice; a silent channel is closed",
+  "options": [
+   "manual counter of units"
+  ]
+ },
+ {
+  "type": "Check-in of a customer with reservation: identity, assignment of unit and hold",
+  "born": "11-03",
+  "states": [
+   "due in",
+   "unit assigned",
+   "checked in",
+   "waiting for unit",
+   "walked"
+  ],
+  "parties": [
+   "customer",
+   "reception"
+  ],
+  "guarantee": "a unit in use is never handed to another",
+  "options": [
+   "legal registration"
+  ]
+ },
+ {
+  "type": "Units cleaned, inspected and released for the next use",
+  "born": "11-04",
+  "states": [
+   "dirty",
+   "in cleaning",
+   "clean",
+   "inspected",
+   "out of order"
+  ],
+  "parties": [
+   "cleaning staff",
+   "supervisor"
+  ],
+  "guarantee": "no unit is assigned without release",
+  "options": [
+   "treatment cycle with record"
+  ]
+ },
+ {
+  "type": "Charge posted to a customer's running account",
+  "born": "11-05",
+  "states": [
+   "posted",
+   "routed",
+   "disputed",
+   "voided",
+   "settled"
+  ],
+  "parties": [
+   "outlet",
+   "customer",
+   "account keeper"
+  ],
+  "guarantee": "no charge to a closed or foreign account",
+  "options": []
+ },
+ {
+  "type": "Departure with review and settlement of the running account",
+  "born": "11-06",
+  "states": [
+   "due out",
+   "reviewed",
+   "paid",
+   "invoiced to company",
+   "left",
+   "late departure"
+  ],
+  "parties": [
+   "customer",
+   "reception"
+  ],
+  "guarantee": "no account closes with a balance nobody owes",
+  "options": []
+ },
+ {
+  "type": "Close of the day with posting, balance and change of date",
+  "born": "11-07",
+  "states": [
+   "open",
+   "outlets closed",
+   "posted",
+   "balanced",
+   "date rolled"
+  ],
+  "parties": [
+   "auditor",
+   "outlets"
+  ],
+  "guarantee": "a day is posted once and a closed day is not changed",
+  "options": [
+   "share of tips",
+   "period of a month"
+  ]
+ },
+ {
+  "type": "Relocation of a customer for overselling",
+  "born": "11-08",
+  "states": [
+   "oversold",
+   "candidate chosen",
+   "relocated",
+   "returned",
+   "refused"
+  ],
+  "parties": [
+   "provider",
+   "customer",
+   "alternative provider"
+  ],
+  "guarantee": "nobody with a guarantee is left without alternative",
+  "options": []
+ },
+ {
+  "type": "Block of capacity for a group with option, contract and list",
+  "born": "11-09",
+  "states": [
+   "enquiry",
+   "tentative block",
+   "definite",
+   "list received",
+   "in progress",
+   "invoiced",
+   "lost"
+  ],
+  "parties": [
+   "group organiser",
+   "provider"
+  ],
+  "guarantee": "a definite block is not sold before its cut-off",
+  "options": []
+ },
+ {
+  "type": "Cancellation of a booking by deadline, with penalty or no-show",
+  "born": "11-10",
+  "states": [
+   "guaranteed",
+   "cancelled free",
+   "cancelled with penalty",
+   "no-show charged",
+   "waived"
+  ],
+  "parties": [
+   "customer",
+   "provider"
+  ],
+  "guarantee": "no penalty inside the free period; the place returns to sale",
+  "options": [
+   "no-show by the provider with compensation",
+   "rescheduling"
+  ]
+ },
+ {
+  "type": "Revision and publication of prices",
+  "born": "11-12",
+  "states": [
+   "forecast",
+   "proposed",
+   "approved",
+   "published",
+   "overridden"
+  ],
+  "parties": [
+   "pricing manager",
+   "approver",
+   "channels"
+  ],
+  "guarantee": "a confirmed sale keeps its price",
+  "options": [
+   "by segment",
+   "claim of funding to the supplier",
+   "steps by calendar",
+   "public consultation"
+  ]
+ },
+ {
+  "type": "Card authorisation through network and issuer",
+  "born": "12-01",
+  "states": [
+   "tokenised",
+   "initiated",
+   "approved",
+   "declined",
+   "error",
+   "uncertain"
+  ],
+  "parties": [
+   "cardholder",
+   "merchant",
+   "gateway",
+   "issuer"
+  ],
+  "guarantee": "no approval without answer stays unreversed; no double charge",
+  "options": [
+   "instalments"
+  ]
+ },
+ {
+  "type": "Capture or release of a hold",
+  "born": "12-02",
+  "states": [
+   "authorised",
+   "partially captured",
+   "captured",
+   "voided",
+   "expired"
+  ],
+  "parties": [
+   "merchant",
+   "cardholder",
+   "issuer"
+  ],
+  "guarantee": "never more than the hold",
+  "options": []
+ },
+ {
+  "type": "Extra authentication by an outside party inside an operation",
+  "born": "12-03",
+  "states": [
+   "not enrolled",
+   "attempted",
+   "frictionless",
+   "challenge pending",
+   "authenticated",
+   "failed",
+   "timed out"
+  ],
+  "parties": [
+   "user",
+   "requester",
+   "authenticator"
+  ],
+  "guarantee": "a failed authentication never counts as passed",
+  "options": []
+ },
+ {
+  "type": "Refund against an original payment",
+  "born": "12-04",
+  "states": [
+   "requested",
+   "voided",
+   "processing",
+   "refunded",
+   "partially refunded",
+   "rejected",
+   "waiting for balance"
+  ],
+  "parties": [
+   "merchant",
+   "payer",
+   "provider"
+  ],
+  "guarantee": "never more than was paid, and to the same instrument",
+  "options": []
+ },
+ {
+  "type": "Dispute before a third party with evidence, deadline and instances",
+  "born": "12-05",
+  "states": [
+   "received",
+   "evidence requested",
+   "represented",
+   "won",
+   "lost",
+   "second instance",
+   "arbitration",
+   "expired"
+  ],
+  "parties": [
+   "claimant",
+   "respondent",
+   "arbiter"
+  ],
+  "guarantee": "no deadline is missed; no double debit",
+  "options": []
+ },
+ {
+  "type": "Automated attack detected, mitigated and followed up",
+  "born": "12-12",
+  "states": [
+   "normal",
+   "anomaly",
+   "mitigating",
+   "contained",
+   "in follow-up"
+  ],
+  "parties": [
+   "defence team",
+   "attacker",
+   "affected client"
+  ],
+  "guarantee": "the attacker gets no useful detail; real users are not shut out",
+  "options": []
+ },
+ {
+  "type": "Periodic calculation run for many people with review, approval and close",
+  "born": "13-01",
+  "states": [
+   "open",
+   "cut off",
+   "calculated",
+   "under review",
+   "approved",
+   "paid",
+   "closed"
+  ],
+  "parties": [
+   "analyst",
+   "approvers",
+   "people paid"
+  ],
+  "guarantee": "a closed run is not recalculated; corrections go in a later run",
+  "options": []
+ },
+ {
+  "type": "Entry of an employee with documents and mandatory registrations",
+  "born": "13-02",
+  "states": [
+   "signed",
+   "documents pending",
+   "registered",
+   "active",
+   "first pay done"
+  ],
+  "parties": [
+   "employer",
+   "employee",
+   "public bodies"
+  ],
+  "guarantee": "nobody starts without the mandatory registration",
+  "options": []
+ },
+ {
+  "type": "Leave request against a balance with approval",
+  "born": "13-03",
+  "states": [
+   "requested",
+   "approved",
+   "refused",
+   "scheduled",
+   "being taken",
+   "taken",
+   "cancelled"
+  ],
+  "parties": [
+   "employee",
+   "manager"
+  ],
+  "guarantee": "never more days than the balance; no silent cancellation",
+  "options": []
+ },
+ {
+  "type": "Certified absence paid and recovered from an insurer",
+  "born": "13-04",
+  "states": [
+   "reported",
+   "certificate pending",
+   "validated",
+   "paid",
+   "claimed",
+   "reimbursed",
+   "refused by insurer",
+   "extended"
+  ],
+  "parties": [
+   "employee",
+   "employer",
+   "insurer"
+  ],
+  "guarantee": "the diagnosis is not shown to the manager",
+  "options": []
+ },
+ {
+  "type": "Worked hours from marks, classified and approved to pay",
+  "born": "13-05",
+  "states": [
+   "marked",
+   "incomplete",
+   "classified",
+   "approved",
+   "rejected",
+   "sent"
+  ],
+  "parties": [
+   "worker",
+   "supervisor",
+   "payer"
+  ],
+  "guarantee": "worked hours are never deleted",
+  "options": [
+   "legal cap"
+  ]
+ },
+ {
+  "type": "Change of a person's agreed terms with effective date and approval",
+  "born": "13-06",
+  "states": [
+   "proposed",
+   "approved",
+   "refused",
+   "communicated",
+   "in force"
+  ],
+  "parties": [
+   "proposer",
+   "approver",
+   "person affected"
+  ],
+  "guarantee": "nobody approves their own; past periods are not rewritten",
+  "options": [
+   "retroactive difference"
+  ]
+ },
+ {
+  "type": "Batch of payments with double release and returned items",
+  "born": "13-07",
+  "states": [
+   "file generated",
+   "validated",
+   "awaiting release",
+   "sent",
+   "partially completed",
+   "paid",
+   "rejected",
+   "repaid"
+  ],
+  "parties": [
+   "preparer",
+   "approvers",
+   "bank",
+   "payees"
+  ],
+  "guarantee": "no payment leaves twice nor without release",
+  "options": []
+ },
+ {
+  "type": "Registration or change of payment details verified by another channel",
+  "born": "13-08",
+  "states": [
+   "requested",
+   "verifying",
+   "confirmed",
+   "in force",
+   "rejected"
+  ],
+  "parties": [
+   "account owner",
+   "verifier"
+  ],
+  "guarantee": "no change on the strength of a message alone",
+  "options": [
+   "second approver",
+   "cooling period",
+   "screening against lists"
+  ]
+ },
+ {
+  "type": "Order of deduction to a third party with cap and priority",
+  "born": "13-09",
+  "states": [
+   "received",
+   "active",
+   "limited by cap",
+   "suspended",
+   "completed",
+   "lifted"
+  ],
+  "parties": [
+   "authority or creditor",
+   "payer",
+   "person deducted"
+  ],
+  "guarantee": "the protected minimum is always left",
+  "options": []
+ },
+ {
+  "type": "End of a working relation with final settlement",
+  "born": "13-10",
+  "states": [
+   "notice given",
+   "calculated",
+   "in review",
+   "signed",
+   "paid",
+   "disputed"
+  ],
+  "parties": [
+   "employer",
+   "employee"
+  ],
+  "guarantee": "nobody leaves with the settlement unpaid and without owner",
+  "options": []
+ },
+ {
+  "type": "Periodic declaration and payment to an authority",
+  "born": "13-11",
+  "states": [
+   "prepared",
+   "with errors",
+   "validated",
+   "paid",
+   "corrected",
+   "overdue"
+  ],
+  "parties": [
+   "obliged party",
+   "authority"
+  ],
+  "guarantee": "what was withheld is always handed over, in term",
+  "options": []
+ },
+ {
+  "type": "Query on a calculated figure with explanation and adjustment",
+  "born": "13-12",
+  "states": [
+   "raised",
+   "under review",
+   "explained",
+   "accepted",
+   "refused",
+   "adjusted"
+  ],
+  "parties": [
+   "person affected",
+   "analyst"
+  ],
+  "guarantee": "the original is kept; no data of others is revealed",
+  "options": []
+ },
+ {
+  "type": "Capture of a document by automatic reading with correction and duplicate check",
+  "born": "14-01",
+  "states": [
+   "uploaded",
+   "reading",
+   "to review",
+   "ready",
+   "possible duplicate",
+   "unreadable"
+  ],
+  "parties": [
+   "person who uploads",
+   "reader"
+  ],
+  "guarantee": "no figure is accepted without keeping the image",
+  "options": []
+ },
+ {
+  "type": "Report that groups lines, is submitted, returned and resubmitted",
+  "born": "14-02",
+  "states": [
+   "draft",
+   "with warnings",
+   "submitted",
+   "returned",
+   "approved",
+   "rejected",
+   "paid"
+  ],
+  "parties": [
+   "submitter",
+   "approver"
+  ],
+  "guarantee": "a submitted report is not changed without returning to draft",
+  "options": []
+ },
+ {
+  "type": "Automatic check of an item against the policy in force, with exceptions",
+  "born": "14-03",
+  "states": [
+   "within policy",
+   "over limit",
+   "missing support",
+   "not allowed",
+   "exception requested",
+   "exception granted"
+  ],
+  "parties": [
+   "requester",
+   "system",
+   "who grants exceptions"
+  ],
+  "guarantee": "no refusal without the rule; the rule is the one in force on the date",
+  "options": []
+ },
+ {
+  "type": "Approval by amount and level with delegation and escalation",
+  "born": "14-04",
+  "states": [
+   "awaiting approval",
+   "question asked",
+   "partly approved",
+   "approved",
+   "rejected",
+   "escalated",
+   "delegated"
+  ],
+  "parties": [
+   "requester",
+   "approvers by level"
+  ],
+  "guarantee": "nobody approves their own; a change after approval voids it",
+  "options": [
+   "several signatures"
+  ]
+ },
+ {
+  "type": "Audit of approved items before payment, with adjustment",
+  "born": "14-05",
+  "states": [
+   "in audit",
+   "information requested",
+   "adjusted",
+   "released",
+   "flagged for fraud"
+  ],
+  "parties": [
+   "auditor",
+   "claimant"
+  ],
+  "guarantee": "no amount is lowered without telling why",
+  "options": [
+   "sample by risk"
+  ]
+ },
+ {
+  "type": "Cash advance justified afterwards",
+  "born": "14-07",
+  "states": [
+   "requested",
+   "approved",
+   "delivered",
+   "awaiting settlement",
+   "overdue",
+   "settled",
+   "deducted"
+  ],
+  "parties": [
+   "requester",
+   "approver",
+   "treasury"
+  ],
+  "guarantee": "an advance is not an expense until supported",
+  "options": []
+ },
+ {
+  "type": "Card movements matched with receipts of each holder",
+  "born": "14-08",
+  "states": [
+   "authorised",
+   "posted",
+   "matched",
+   "missing receipt",
+   "personal",
+   "disputed",
+   "closed"
+  ],
+  "parties": [
+   "holder",
+   "accountant",
+   "card issuer"
+  ],
+  "guarantee": "nothing already paid to the issuer is reimbursed",
+  "options": []
+ },
+ {
+  "type": "Prior authorisation of a spend with budget and later purchase",
+  "born": "14-09",
+  "states": [
+   "requested",
+   "approved",
+   "refused",
+   "booked",
+   "under way",
+   "finished",
+   "cancelled"
+  ],
+  "parties": [
+   "requester",
+   "approver",
+   "supplier"
+  ],
+  "guarantee": "nothing is bought without the authorisation required",
+  "options": []
+ },
+ {
+  "type": "Claim of an amount by rate without receipt",
+  "born": "14-10",
+  "states": [
+   "entered",
+   "calculated",
+   "adjusted",
+   "submitted",
+   "approved",
+   "paid"
+  ],
+  "parties": [
+   "claimant",
+   "approver"
+  ],
+  "guarantee": "the same thing is not paid by rate and by receipt",
+  "options": []
+ },
+ {
+  "type": "Charge not recognised by the holder, claimed to the issuer with provisional credit",
+  "born": "14-11",
+  "states": [
+   "flagged",
+   "under investigation",
+   "card blocked",
+   "claimed",
+   "provisional credit",
+   "won",
+   "lost"
+  ],
+  "parties": [
+   "holder",
+   "issuer",
+   "accountant"
+  ],
+  "guarantee": "a disputed charge is not accepted only to close",
+  "options": []
+ },
+ {
+  "type": "Internal investigation of a person with evidence, hearing and decision",
+  "born": "14-12",
+  "states": [
+   "alert",
+   "under investigation",
+   "person heard",
+   "dismissed",
+   "confirmed",
+   "sanctioned or recovered",
+   "closed"
+  ],
+  "parties": [
+   "investigator",
+   "person investigated",
+   "decider"
+  ],
+  "guarantee": "nobody is sanctioned on an alert alone and unheard; the case is confidential",
+  "options": [
+   "anonymous report"
+  ]
+ },
+ {
+  "type": "Creation of content by an author with quality review before publishing",
+  "born": "15-01",
+  "states": [
+   "draft",
+   "in review",
+   "changes requested",
+   "published",
+   "unlisted",
+   "retired"
+  ],
+  "parties": [
+   "author",
+   "reviewer"
+  ],
+  "guarantee": "nothing is published without the required elements and review",
+  "options": [
+   "assignment of the piece",
+   "legal review"
+  ]
+ },
+ {
+  "type": "Enrolment in a course with modes, requirements and dates",
+  "born": "15-02",
+  "states": [
+   "not enrolled",
+   "auditing",
+   "enrolled paid",
+   "upgraded",
+   "unenrolled",
+   "access expired"
+  ],
+  "parties": [
+   "learner",
+   "provider"
+  ],
+  "guarantee": "who paid is not locked out while valid",
+  "options": [
+   "cohort or self-paced"
+  ]
+ },
+ {
+  "type": "Progress through ordered units with synchronisation",
+  "born": "15-03",
+  "states": [
+   "not started",
+   "in progress",
+   "completed",
+   "locked"
+  ],
+  "parties": [
+   "learner",
+   "platform"
+  ],
+  "guarantee": "what was completed is never undone",
+  "options": []
+ },
+ {
+  "type": "Timed test with attempts and automatic marking",
+  "born": "15-04",
+  "states": [
+   "available",
+   "in progress",
+   "submitted",
+   "passed",
+   "failed",
+   "cooldown",
+   "attempts exhausted"
+  ],
+  "parties": [
+   "candidate",
+   "system"
+  ],
+  "guarantee": "answers never reach the candidate before submission",
+  "options": []
+ },
+ {
+  "type": "Anonymous review among peers with rubric",
+  "born": "15-05",
+  "states": [
+   "submitted",
+   "waiting for reviews",
+   "under review",
+   "graded",
+   "regrade requested",
+   "resubmitted"
+  ],
+  "parties": [
+   "author",
+   "reviewers"
+  ],
+  "guarantee": "nobody reviews their own; reviewers stay anonymous",
+  "options": []
+ },
+ {
+  "type": "Supervised exam with identity, flags and human review",
+  "born": "15-06",
+  "states": [
+   "identity pending",
+   "identity verified",
+   "identity rejected",
+   "in session",
+   "flagged",
+   "cleared",
+   "voided",
+   "under appeal"
+  ],
+  "parties": [
+   "candidate",
+   "proctor",
+   "reviewer"
+  ],
+  "guarantee": "no attempt is voided by the automatic flag alone",
+  "options": []
+ },
+ {
+  "type": "Issue of a certificate with verifiable code when requirements are met",
+  "born": "15-07",
+  "states": [
+   "not eligible",
+   "eligible",
+   "confirmation pending",
+   "issued",
+   "reissued",
+   "revoked"
+  ],
+  "parties": [
+   "holder",
+   "issuer"
+  ],
+  "guarantee": "not issued without the requirements",
+  "options": []
+ },
+ {
+  "type": "Public verification of a document by code",
+  "born": "15-08",
+  "states": [
+   "valid",
+   "revoked",
+   "expired",
+   "not found"
+  ],
+  "parties": [
+   "verifier",
+   "issuer",
+   "holder"
+  ],
+  "guarantee": "only the consented minimum is shown",
+  "options": []
+ },
+ {
+  "type": "Refund by policy with loss of the access or good",
+  "born": "15-09",
+  "states": [
+   "requested",
+   "eligible",
+   "denied",
+   "refunded",
+   "access removed"
+  ],
+  "parties": [
+   "buyer",
+   "seller"
+  ],
+  "guarantee": "nobody keeps the benefit of what was refunded",
+  "options": [
+   "review by agent",
+   "negative balance and lock"
+  ]
+ },
+ {
+  "type": "Seats bought by an organisation and assigned to its people with deadline",
+  "born": "15-11",
+  "states": [
+   "seat free",
+   "invited",
+   "active",
+   "overdue",
+   "completed",
+   "seat released"
+  ],
+  "parties": [
+   "manager",
+   "members",
+   "provider"
+  ],
+  "guarantee": "the organisation sees only what it assigned",
+  "options": []
+ },
+ {
+  "type": "Appointment with a professional by duration of the service",
+  "born": "16-01",
+  "states": [
+   "requested",
+   "booked",
+   "confirmed",
+   "rescheduled",
+   "cancelled",
+   "attended"
+  ],
+  "parties": [
+   "customer",
+   "professional",
+   "reception"
+  ],
+  "guarantee": "no overlap in an agenda; no change of professional without telling",
+  "options": [
+   "resource (chair or room)",
+   "crossing of two agendas",
+   "referral or payer validated",
+   "slot held while confirming"
+  ]
+ },
+ {
+  "type": "Assessment and quote accepted by the customer",
+  "born": "16-02",
+  "states": [
+   "consulted",
+   "assessed",
+   "quoted",
+   "accepted",
+   "declined"
+  ],
+  "parties": [
+   "customer",
+   "professional"
+  ],
+  "guarantee": "nothing starts beyond what was quoted and accepted",
+  "options": [
+   "deposit",
+   "visit fee"
+  ]
+ },
+ {
+  "type": "Prior test that clears or bars a person for a product or service",
+  "born": "16-03",
+  "states": [
+   "needed",
+   "applied",
+   "negative",
+   "reaction",
+   "expired"
+  ],
+  "parties": [
+   "customer",
+   "provider"
+  ],
+  "guarantee": "who reacted or has no test in force does not receive it",
+  "options": [
+   "questionnaire"
+  ]
+ },
+ {
+  "type": "Execution of a service by recipe with timed stages and record",
+  "born": "16-04",
+  "states": [
+   "seated",
+   "applied",
+   "processing",
+   "rinsed",
+   "finishing",
+   "finished"
+  ],
+  "parties": [
+   "professional",
+   "assistant",
+   "customer"
+  ],
+  "guarantee": "no stage passes its maximum time; the recipe used is recorded",
+  "options": []
+ },
+ {
+  "type": "Ticket at the till with extras, payment and tip",
+  "born": "16-05",
+  "states": [
+   "open ticket",
+   "extras added",
+   "paid",
+   "partly paid",
+   "corrected"
+  ],
+  "parties": [
+   "customer",
+   "till",
+   "staff"
+  ],
+  "guarantee": "no extra that was not told before",
+  "options": [
+   "tip",
+   "bill split between several payers"
+  ]
+ },
+ {
+  "type": "Correction of an unsatisfactory service under guarantee",
+  "born": "16-07",
+  "states": [
+   "complaint",
+   "assessed",
+   "redo booked",
+   "redone",
+   "refunded",
+   "rejected"
+  ],
+  "parties": [
+   "customer",
+   "provider"
+  ],
+  "guarantee": "the provider's own mistake is not charged",
+  "options": [
+   "claim to the manufacturer of the part"
+  ]
+ },
+ {
+  "type": "Agenda of an absent professional reassigned client by client",
+  "born": "16-09",
+  "states": [
+   "absent",
+   "client to call",
+   "reassigned",
+   "moved",
+   "declined"
+  ],
+  "parties": [
+   "reception",
+   "clients",
+   "other professionals"
+  ],
+  "guarantee": "no client finds out on arrival",
+  "options": []
+ },
+ {
+  "type": "Deposit that secures a booking and is applied, moved or lost",
+  "born": "16-10",
+  "states": [
+   "deposit requested",
+   "paid",
+   "applied to bill",
+   "transferred",
+   "forfeited",
+   "refunded"
+  ],
+  "parties": [
+   "customer",
+   "provider"
+  ],
+  "guarantee": "it is not kept when the provider cancels",
+  "options": []
+ },
+ {
+  "type": "Stock count with minimums and reorder",
+  "born": "16-11",
+  "states": [
+   "in stock",
+   "low",
+   "ordered",
+   "received",
+   "out of stock",
+   "expired"
+  ],
+  "parties": [
+   "storekeeper",
+   "supplier"
+  ],
+  "guarantee": "nothing expired is used or sold",
+  "options": [
+   "lots and expiry",
+   "verification of each lot before use"
+  ]
+ },
+ {
+  "type": "Responsible declaration that takes effect at once and is checked later",
+  "born": "17-01",
+  "states": [
+   "submitted",
+   "effective",
+   "correction required",
+   "redirected",
+   "ineffective",
+   "inspected"
+  ],
+  "parties": [
+   "declarant",
+   "administration"
+  ],
+  "guarantee": "it does not cover what needs a full licence",
+  "options": []
+ },
+ {
+  "type": "Licence application with reports, decision, conditions and validity",
+  "born": "17-02",
+  "states": [
+   "filed",
+   "incomplete",
+   "awaiting reports",
+   "favourable report",
+   "unfavourable report",
+   "granted",
+   "refused",
+   "expired",
+   "under appeal"
+  ],
+  "parties": [
+   "applicant",
+   "administration",
+   "reporting bodies",
+   "deciding body"
+  ],
+  "guarantee": "not granted against the rules or without a mandatory report",
+  "options": [
+   "public notice and objections",
+   "site inspection",
+   "charge by occupation",
+   "withdrawal for exceeding the limits"
+  ]
+ },
+ {
+  "type": "Entry of a person or thing in an official register with proof",
+  "born": "17-04",
+  "states": [
+   "requested",
+   "documents missing",
+   "under check",
+   "registered",
+   "struck off",
+   "expired"
+  ],
+  "parties": [
+   "applicant",
+   "registrar",
+   "other registers"
+  ],
+  "guarantee": "one live entry per subject; no unfounded refusal",
+  "options": []
+ },
+ {
+  "type": "Annual roll of charges with publication, voluntary period and enforcement",
+  "born": "17-05",
+  "states": [
+   "in preparation",
+   "published",
+   "in voluntary period",
+   "paid",
+   "paid in instalments",
+   "in enforcement",
+   "attached",
+   "written off"
+  ],
+  "parties": [
+   "administration",
+   "payers"
+  ],
+  "guarantee": "no enforcement without prior notice",
+  "options": []
+ },
+ {
+  "type": "Fine with notice, reduction for early payment and allegations",
+  "born": "17-06",
+  "states": [
+   "reported",
+   "notified",
+   "responsible identified",
+   "reduced payment",
+   "allegations filed",
+   "confirmed",
+   "annulled",
+   "time-barred",
+   "in enforcement"
+  ],
+  "parties": [
+   "authority",
+   "person fined"
+  ],
+  "guarantee": "nothing lapsed or paid is collected",
+  "options": [
+   "prior warning and mediation"
+  ]
+ },
+ {
+  "type": "Application for aid with means test, decision, payment and justification",
+  "born": "17-08",
+  "states": [
+   "appointment pending",
+   "assessed",
+   "documents missing",
+   "proposed",
+   "granted",
+   "refused",
+   "paid",
+   "justified",
+   "to be repaid"
+  ],
+  "parties": [
+   "applicant",
+   "social worker",
+   "deciding body"
+  ],
+  "guarantee": "the situation is known only to those who handle it",
+  "options": [
+   "urgent path"
+  ]
+ },
+ {
+  "type": "Tender with sealed bids, scoring and award",
+  "born": "17-09",
+  "states": [
+   "in preparation",
+   "published",
+   "bids closed",
+   "under evaluation",
+   "awarded",
+   "deserted",
+   "suspended by appeal",
+   "signed",
+   "cancelled"
+  ],
+  "parties": [
+   "contracting body",
+   "bidders",
+   "board"
+  ],
+  "guarantee": "no bid is opened early or accepted late",
+  "options": []
+ },
+ {
+  "type": "Notice of an incident in a place, joined, routed, repaired and told",
+  "born": "17-10",
+  "states": [
+   "received",
+   "duplicate",
+   "not competent",
+   "assigned",
+   "made safe",
+   "repaired",
+   "reopened"
+  ],
+  "parties": [
+   "citizen",
+   "administration",
+   "crews"
+  ],
+  "guarantee": "a danger is never left without making it safe; not closed without proof",
+  "options": [
+   "response term with record of breach"
+  ]
+ },
+ {
+  "type": "Official act booked on an approved file and entered in a register",
+  "born": "17-11",
+  "states": [
+   "file pending",
+   "date reserved",
+   "confirmed",
+   "held",
+   "certificate sent",
+   "registered",
+   "cancelled"
+  ],
+  "parties": [
+   "parties",
+   "officiant",
+   "witnesses",
+   "registry"
+  ],
+  "guarantee": "not held without file or witnesses",
+  "options": []
+ },
+ {
+  "type": "Appeal against a decision before a body with authority",
+  "born": "17-12",
+  "states": [
+   "filed",
+   "inadmissible",
+   "admitted",
+   "execution suspended",
+   "upheld",
+   "partly upheld",
+   "dismissed",
+   "no answer in time",
+   "in court"
+  ],
+  "parties": [
+   "appellant",
+   "original department",
+   "deciding body"
+  ],
+  "guarantee": "the appellant is not made worse off; terms are kept",
+  "options": []
+ },
+ {
+  "type": "Instant outgoing payment through an outside rail with uncertain result",
+  "born": "18-03",
+  "states": [
+   "key resolved",
+   "funds reserved",
+   "sent",
+   "accepted",
+   "rejected",
+   "uncertain"
+  ],
+  "parties": [
+   "payer",
+   "outside network",
+   "payee"
+  ],
+  "guarantee": "an uncertain payment is not resent before asking",
+  "options": []
+ },
+ {
+  "type": "Return of a payment already sent",
+  "born": "18-06",
+  "states": [
+   "sent",
+   "settled",
+   "returned",
+   "credited back",
+   "reissued"
+  ],
+  "parties": [
+   "payer",
+   "receiving bank",
+   "payee"
+  ],
+  "guarantee": "returned money does not stay without its owner knowing",
+  "options": []
+ },
+ {
+  "type": "Consolidated view of balances from several sources",
+  "born": "18-07",
+  "states": [
+   "updating",
+   "complete",
+   "partial",
+   "disconnected"
+  ],
+  "parties": [
+   "treasurer",
+   "sources"
+  ],
+  "guarantee": "no old figure is shown without its date",
+  "options": []
+ },
+ {
+  "type": "Rule that moves balance between own accounts to a target",
+  "born": "18-08",
+  "states": [
+   "scheduled",
+   "computed",
+   "in transit",
+   "done",
+   "failed",
+   "skipped"
+  ],
+  "parties": [
+   "treasurer",
+   "accounts"
+  ],
+  "guarantee": "no account falls below its minimum; never outside the group",
+  "options": []
+ },
+ {
+  "type": "Cross-border payment at a quoted rate with compliance",
+  "born": "18-10",
+  "states": [
+   "quoted",
+   "accepted",
+   "funded",
+   "in compliance review",
+   "sent",
+   "credited",
+   "returned",
+   "quote expired"
+  ],
+  "parties": [
+   "payer",
+   "exchange provider",
+   "payee"
+  ],
+  "guarantee": "no worse rate than the one accepted",
+  "options": []
+ },
+ {
+  "type": "Alert of a suspicious operation analysed and reported to an authority in secret",
+  "born": "18-12",
+  "states": [
+   "alert",
+   "in analysis",
+   "information requested",
+   "closed",
+   "escalated",
+   "reported"
+  ],
+  "parties": [
+   "analyst",
+   "compliance officer",
+   "client",
+   "authority"
+  ],
+  "guarantee": "the client is never told",
+  "options": []
+ },
+ {
+  "type": "Request sent to several providers with quotes and choice by the customer",
+  "born": "19-01",
+  "states": [
+   "open",
+   "offered",
+   "taken",
+   "several quotes",
+   "assigned",
+   "without a provider",
+   "cancelled"
+  ],
+  "parties": [
+   "customer",
+   "providers",
+   "platform"
+  ],
+  "guarantee": "only qualified providers; one is chosen and the rest are told",
+  "options": [
+   "first to accept takes it"
+  ]
+ },
+ {
+  "type": "Urgent call-out with safety advice, provisional fix and definitive work pending",
+  "born": "19-04",
+  "states": [
+   "received",
+   "safety advice given",
+   "on the way",
+   "made safe",
+   "definitive repair pending",
+   "closed"
+  ],
+  "parties": [
+   "customer",
+   "person on call"
+  ],
+  "guarantee": "the rate is told before going; the provisional fix is never left as final",
+  "options": []
+ },
+ {
+  "type": "Purchase of materials for a job with advance and settlement",
+  "born": "19-05",
+  "states": [
+   "to buy",
+   "advance received",
+   "ordered",
+   "bought",
+   "wrong part",
+   "settled"
+  ],
+  "parties": [
+   "professional",
+   "customer",
+   "supplier"
+  ],
+  "guarantee": "every advance is justified; nothing is passed off as what it is not",
+  "options": []
+ },
+ {
+  "type": "Execution of a job with extras approved, tests and before and after evidence",
+  "born": "19-06",
+  "states": [
+   "started",
+   "paused by an extra",
+   "extra approved",
+   "extra rejected",
+   "tested",
+   "finished",
+   "abandoned"
+  ],
+  "parties": [
+   "professional",
+   "customer"
+  ],
+  "guarantee": "no extra is done without approval; the place is not left unsafe",
+  "options": [
+   "wait for a part"
+  ]
+ },
+ {
+  "type": "Acceptance of a finished job, final charge and share to the professional",
+  "born": "19-07",
+  "states": [
+   "finished",
+   "accepted",
+   "charged",
+   "charge failed",
+   "cash declared",
+   "commission owed",
+   "paid out"
+  ],
+  "parties": [
+   "customer",
+   "professional",
+   "platform"
+  ],
+  "guarantee": "never more than the approved amount",
+  "options": []
+ },
+ {
+  "type": "Damage claim with valuation, insurer and compensation or refusal",
+  "born": "19-09",
+  "states": [
+   "opened",
+   "other party heard",
+   "sent to the insurer",
+   "valued",
+   "compensated",
+   "refused",
+   "in litigation or police"
+  ],
+  "parties": [
+   "claimant",
+   "person held responsible",
+   "insurer",
+   "surveyor"
+  ],
+  "guarantee": "nobody is charged on an unproven claim",
+  "options": []
+ },
+ {
+  "type": "Rating after a job, published, answered and disputed",
+  "born": "19-11",
+  "states": [
+   "requested",
+   "written",
+   "published",
+   "disputed",
+   "kept",
+   "withdrawn",
+   "expired"
+  ],
+  "parties": [
+   "author",
+   "person rated",
+   "moderator"
+  ],
+  "guarantee": "only real jobs are rated; a true bad review is not deleted",
+  "options": [
+   "both at once"
+  ]
+ },
+ {
+  "type": "Service plan by contract with periodic visits and certificate",
+  "born": "19-12",
+  "states": [
+   "subscribed",
+   "visit due",
+   "booked",
+   "serviced",
+   "serviced with defects",
+   "overdue",
+   "renewed",
+   "cancelled"
+  ],
+  "parties": [
+   "customer",
+   "technician",
+   "provider"
+  ],
+  "guarantee": "nothing unsafe is left in operation nor marked done without checks",
+  "options": []
+ },
+ {
+  "type": "Creation of a shipment with address check, tracking number and label",
+  "born": "20-01",
+  "states": [
+   "created",
+   "address invalid",
+   "out of coverage",
+   "label issued",
+   "voided"
+  ],
+  "parties": [
+   "sender",
+   "carrier"
+  ],
+  "guarantee": "one number per parcel",
+  "options": [
+   "cash on delivery amount"
+  ]
+ },
+ {
+  "type": "Passage through hubs with scans, sorting and sealed bags",
+  "born": "20-03",
+  "states": [
+   "received",
+   "sorted",
+   "missorted",
+   "bagged",
+   "in transit",
+   "arrived",
+   "held"
+  ],
+  "parties": [
+   "hubs",
+   "line haul"
+  ],
+  "guarantee": "every unit has a last scan; detected dangerous goods do not go on",
+  "options": []
+ },
+ {
+  "type": "Planning of routes and loading of vehicles",
+  "born": "20-04",
+  "states": [
+   "planned",
+   "assigned",
+   "loading",
+   "out",
+   "rolled over"
+  ],
+  "parties": [
+   "dispatcher",
+   "driver"
+  ],
+  "guarantee": "nothing is marked out that was not loaded",
+  "options": [
+   "prior allocation and picking"
+  ]
+ },
+ {
+  "type": "Failed attempt with new attempts up to a limit and return",
+  "born": "20-06",
+  "states": [
+   "attempted",
+   "refused",
+   "rescheduled",
+   "held at depot",
+   "attempts exhausted",
+   "returned"
+  ],
+  "parties": [
+   "carrier",
+   "recipient",
+   "sender"
+  ],
+  "guarantee": "no redirection by someone not verified",
+  "options": []
+ },
+ {
+  "type": "Money collected for a third party, deposited and remitted",
+  "born": "20-07",
+  "states": [
+   "to collect",
+   "collected",
+   "deposited",
+   "short",
+   "remitted"
+  ],
+  "parties": [
+   "collector",
+   "carrier",
+   "owner of the money"
+  ],
+  "guarantee": "the money of third parties is not used and its owner is always known",
+  "options": []
+ },
+ {
+  "type": "Collection at a point with reserved slot and expiring code",
+  "born": "20-08",
+  "states": [
+   "reserved",
+   "deposited",
+   "ready",
+   "collected",
+   "expired",
+   "removed",
+   "full"
+  ],
+  "parties": [
+   "recipient",
+   "point",
+   "carrier"
+  ],
+  "guarantee": "nobody opens or takes what belongs to another",
+  "options": []
+ },
+ {
+  "type": "Return of goods authorised, transported, checked and credited",
+  "born": "20-09",
+  "states": [
+   "authorised",
+   "label issued",
+   "collected",
+   "in transit back",
+   "received",
+   "rejected",
+   "credited"
+  ],
+  "parties": [
+   "buyer",
+   "seller",
+   "carrier"
+  ],
+  "guarantee": "goods of different owners are not mixed; no credit without receipt or proof",
+  "options": [
+   "destruction and claim to the supplier",
+   "store credit instead of refund"
+  ]
+ },
+ {
+  "type": "Search of a lost or stuck item with declaration of loss and compensation",
+  "born": "20-10",
+  "states": [
+   "no movement",
+   "tracing",
+   "found",
+   "declared lost",
+   "claim accepted",
+   "claim rejected",
+   "compensated"
+  ],
+  "parties": [
+   "claimant",
+   "carrier",
+   "custodian"
+  ],
+  "guarantee": "a trace is not closed as delivered without proof",
+  "options": []
+ },
+ {
+  "type": "Periodic invoice of services rendered with disputed lines and credit notes",
+  "born": "20-12",
+  "states": [
+   "unbilled",
+   "invoiced",
+   "disputed",
+   "credit note issued",
+   "paid",
+   "overdue",
+   "suspended"
+  ],
+  "parties": [
+   "supplier",
+   "client"
+  ],
+  "guarantee": "only what was really rendered is billed",
+  "options": []
+ },
+ {
+  "type": "Published offer or request that stays up until covered or expired",
+  "born": "21-01",
+  "states": [
+   "draft",
+   "posted",
+   "restricted",
+   "updated",
+   "covered",
+   "expired",
+   "withdrawn"
+  ],
+  "parties": [
+   "publisher",
+   "interested parties"
+  ],
+  "guarantee": "something covered does not stay up; sensitive data is not public",
+  "options": [
+   "price lowered by days on show",
+   "review for forbidden items",
+   "units in stock and variants"
+  ]
+ },
+ {
+  "type": "Search of matches for free capacity",
+  "born": "21-02",
+  "states": [
+   "available",
+   "match found",
+   "bid sent",
+   "booked",
+   "repositioning"
+  ],
+  "parties": [
+   "owner of the capacity",
+   "offers"
+  ],
+  "guarantee": "no combination is suggested that breaks a legal limit",
+  "options": []
+ },
+ {
+  "type": "Offers and counteroffers until a signed confirmation",
+  "born": "21-03",
+  "states": [
+   "bid received",
+   "countered",
+   "agreed verbally",
+   "confirmation sent",
+   "signed",
+   "fallen through"
+  ],
+  "parties": [
+   "buyer",
+   "seller"
+  ],
+  "guarantee": "no start without signature; no change without both",
+  "options": []
+ },
+ {
+  "type": "Tracking of a trip with alerts, new arrival time and rescue",
+  "born": "21-07",
+  "states": [
+   "in transit",
+   "on rest",
+   "delayed",
+   "alarm",
+   "broken down",
+   "near destination"
+  ],
+  "parties": [
+   "operator",
+   "driver",
+   "recipient"
+  ],
+  "guarantee": "the driver is not pressed beyond legal hours; no alarm goes unseen",
+  "options": []
+ },
+ {
+  "type": "Charge for waiting beyond the free time",
+  "born": "21-09",
+  "states": [
+   "free time",
+   "running",
+   "claimed",
+   "approved",
+   "denied",
+   "paid"
+  ],
+  "parties": [
+   "waiting party",
+   "party that causes it",
+   "intermediary"
+  ],
+  "guarantee": "only with recorded times; what is collected is passed on",
+  "options": []
+ },
+ {
+  "type": "Supplier invoice matched with its documents and paid",
+  "born": "21-10",
+  "states": [
+   "documents pending",
+   "matched",
+   "short-paid",
+   "scheduled",
+   "paid",
+   "assigned to a third party"
+  ],
+  "parties": [
+   "supplier",
+   "payer",
+   "assignee"
+  ],
+  "guarantee": "the right party is paid, once",
+  "options": [
+   "early payment with discount",
+   "verification with the authority"
+  ]
+ },
+ {
+  "type": "Framework contract with ranked suppliers and cascade of each order",
+  "born": "21-12",
+  "states": [
+   "tender open",
+   "awarded",
+   "tendered",
+   "accepted",
+   "refused",
+   "cascaded",
+   "sent to spot"
+  ],
+  "parties": [
+   "buyer",
+   "ranked suppliers"
+  ],
+  "guarantee": "the order of the ranking is followed; rates of rivals are not shown",
+  "options": []
+ },
+ {
+  "type": "Registration of a customer on the ground with location and duplicate check",
+  "born": "22-01",
+  "states": [
+   "prospect",
+   "visited",
+   "registered",
+   "active",
+   "inactive",
+   "duplicate",
+   "closed"
+  ],
+  "parties": [
+   "field agent",
+   "customer"
+  ],
+  "guarantee": "no benefits to someone nobody verified",
+  "options": []
+ },
+ {
+  "type": "Daily route of visits with a result for each",
+  "born": "22-02",
+  "states": [
+   "planned",
+   "on route",
+   "visited with result",
+   "visited without result",
+   "closed place",
+   "not visited"
+  ],
+  "parties": [
+   "field agent",
+   "customers visited"
+  ],
+  "guarantee": "no visit or result is invented",
+  "options": []
+ },
+ {
+  "type": "Order in free text, interpreted, clarified and confirmed",
+  "born": "22-03",
+  "states": [
+   "draft",
+   "to clarify",
+   "below minimum",
+   "confirmed",
+   "on hold",
+   "assigned",
+   "cancelled"
+  ],
+  "parties": [
+   "customer",
+   "agent that takes the order"
+  ],
+  "guarantee": "nothing is confirmed by assumption",
+  "options": [
+   "cut-off hour"
+  ]
+ },
+ {
+  "type": "Revolving credit line that is used and freed",
+  "born": "22-05",
+  "states": [
+   "not eligible",
+   "offered",
+   "active",
+   "limit used",
+   "frozen",
+   "overdue",
+   "cancelled"
+  ],
+  "parties": [
+   "lender",
+   "customer"
+  ],
+  "guarantee": "the debt is not raised without acceptance",
+  "options": []
+ },
+ {
+  "type": "Settlement of a route: goods and money against what was taken",
+  "born": "22-08",
+  "states": [
+   "returned",
+   "goods counted",
+   "money counted",
+   "squared",
+   "with shortage",
+   "closed"
+  ],
+  "parties": [
+   "driver",
+   "warehouse",
+   "cashier"
+  ],
+  "guarantee": "no difference is hidden",
+  "options": []
+ },
+ {
+  "type": "Purchase order to a supplier with receipt and differences",
+  "born": "22-11",
+  "states": [
+   "suggested",
+   "ordered",
+   "confirmed",
+   "in transit",
+   "received",
+   "received with differences",
+   "invoiced"
+  ],
+  "parties": [
+   "buyer",
+   "supplier",
+   "warehouse"
+  ],
+  "guarantee": "nothing enters without check of lot, quantity and date",
+  "options": []
+ },
+ {
+  "type": "Equipment on loan with evidence of compliance and reward",
+  "born": "22-12",
+  "states": [
+   "proposed",
+   "installed",
+   "complies",
+   "does not comply",
+   "rewarded",
+   "removed",
+   "lost"
+  ],
+  "parties": [
+   "owner of the brand",
+   "shop",
+   "field agent"
+  ],
+  "guarantee": "nothing is withdrawn without saying why",
+  "options": []
+ },
+ {
+  "type": "Preparation of a show or session with running order and announcement",
+  "born": "23-01",
+  "states": [
+   "idea",
+   "scheduled",
+   "announced",
+   "rehearsed",
+   "ready",
+   "cancelled"
+  ],
+  "parties": [
+   "producer",
+   "host",
+   "audience"
+  ],
+  "guarantee": "nothing is announced that will not be available",
+  "options": []
+ },
+ {
+  "type": "Live broadcast with items that open and close",
+  "born": "23-02",
+  "states": [
+   "waiting room",
+   "on air",
+   "item open",
+   "item closed",
+   "paused",
+   "ended",
+   "cut"
+  ],
+  "parties": [
+   "host",
+   "producer",
+   "audience"
+  ],
+  "guarantee": "nothing stays open after it is closed on air",
+  "options": []
+ },
+ {
+  "type": "Claim of limited units in order of arrival",
+  "born": "23-03",
+  "states": [
+   "read",
+   "ambiguous",
+   "claimed",
+   "waiting line",
+   "released",
+   "rejected"
+  ],
+  "parties": [
+   "claimants",
+   "seller"
+  ],
+  "guarantee": "one unit to one person",
+  "options": []
+ },
+ {
+  "type": "Auction with bids, extension and winner",
+  "born": "23-04",
+  "states": [
+   "announced",
+   "open",
+   "extended",
+   "closed with winner",
+   "no bids",
+   "unpaid",
+   "reassigned"
+  ],
+  "parties": [
+   "seller",
+   "bidders"
+  ],
+  "guarantee": "no bid after the close nor false bids",
+  "options": []
+ },
+ {
+  "type": "Reserved basket with payment deadline that is released if it expires",
+  "born": "23-05",
+  "states": [
+   "open basket",
+   "invoiced",
+   "receipt received",
+   "paid",
+   "reminded",
+   "expired"
+  ],
+  "parties": [
+   "buyer",
+   "seller"
+  ],
+  "guarantee": "not paid by a screenshot alone",
+  "options": [
+   "choice of numbered units on a map"
+  ]
+ },
+ {
+  "type": "Growing restrictions for repeated breach",
+  "born": "23-06",
+  "states": [
+   "expired",
+   "offered to next",
+   "warned",
+   "deposit required",
+   "blocked",
+   "rehabilitated"
+  ],
+  "parties": [
+   "provider",
+   "person in breach"
+  ],
+  "guarantee": "no exposure in public; the person is heard",
+  "options": []
+ },
+ {
+  "type": "Incoming messages classified, answered or passed to who decides",
+  "born": "23-08",
+  "states": [
+   "incoming",
+   "answered",
+   "passed on",
+   "taken to private",
+   "hidden",
+   "sender muted"
+  ],
+  "parties": [
+   "senders",
+   "moderator or agent",
+   "decider"
+  ],
+  "guarantee": "no private data is answered in public",
+  "options": []
+ },
+ {
+  "type": "Orders grouped by buyer, checked, packed and dispatched",
+  "born": "23-09",
+  "states": [
+   "to gather",
+   "accumulating",
+   "complete",
+   "item missing",
+   "packed",
+   "dispatched",
+   "delivered"
+  ],
+  "parties": [
+   "seller",
+   "buyer",
+   "carrier"
+  ],
+  "guarantee": "each piece goes to its owner",
+  "options": [
+   "single order or grouped by buyer"
+  ]
+ },
+ {
+  "type": "Collaboration with a creator: contract, material, content, attribution and pay",
+  "born": "23-11",
+  "states": [
+   "negotiating",
+   "signed",
+   "samples sent",
+   "content done",
+   "in reconciliation",
+   "settled",
+   "disputed"
+  ],
+  "parties": [
+   "brand",
+   "creator"
+  ],
+  "guarantee": "the paid relation is declared; no forbidden claims",
+  "options": []
+ },
+ {
+  "type": "Pieces derived from a recording and linked to live stock",
+  "born": "23-12",
+  "states": [
+   "recorded",
+   "segmented",
+   "in review",
+   "published",
+   "outdated",
+   "withdrawn"
+  ],
+  "parties": [
+   "editor",
+   "audience"
+  ],
+  "guarantee": "no expired price or item stays published",
+  "options": []
+ },
+ {
+  "type": "Design of an edition with target cost, approval and lock",
+  "born": "24-02",
+  "states": [
+   "idea",
+   "proposed",
+   "negotiating with suppliers",
+   "approved",
+   "locked",
+   "changed at the last minute"
+  ],
+  "parties": [
+   "curation team",
+   "suppliers"
+  ],
+  "guarantee": "nothing without check of ingredients and permission",
+  "options": []
+ },
+ {
+  "type": "Allocation of limited stock to each person by profile with swap and default",
+  "born": "24-04",
+  "states": [
+   "to assign",
+   "proposed",
+   "customer choosing",
+   "confirmed",
+   "default assigned",
+   "locked"
+  ],
+  "parties": [
+   "subscriber",
+   "provider"
+  ],
+  "guarantee": "nothing vetoed by the person is assigned",
+  "options": []
+ },
+ {
+  "type": "Assembly of kits by variant with weight check and count",
+  "born": "24-08",
+  "states": [
+   "waiting for components",
+   "line set up",
+   "assembling",
+   "weighed",
+   "rejected",
+   "closed",
+   "on pallet"
+  ],
+  "parties": [
+   "line team",
+   "quality"
+  ],
+  "guarantee": "content and label of one do not go to another",
+  "options": []
+ },
+ {
+  "type": "Dispatch of a cycle in waves with tracking and resend",
+  "born": "24-09",
+  "states": [
+   "address to confirm",
+   "labelled",
+   "in transit",
+   "delivered",
+   "returned for address",
+   "lost",
+   "resent"
+  ],
+  "parties": [
+   "sender",
+   "carriers",
+   "recipients"
+  ],
+  "guarantee": "no paid unit is lost without replacement or refund",
+  "options": []
+ },
+ {
+  "type": "Ratings collected after a delivery that update profiles and an aggregate report",
+  "born": "24-12",
+  "states": [
+   "invited",
+   "rated",
+   "profile updated",
+   "follow-up done",
+   "report delivered"
+  ],
+  "parties": [
+   "customer",
+   "provider",
+   "third party of the report"
+  ],
+  "guarantee": "third parties get no personal data",
+  "options": [
+   "incentive"
+  ]
+ },
+ {
+  "type": "Admission of a professional's order with coverage check and labels",
+  "born": "25-01",
+  "states": [
+   "ordered",
+   "registered",
+   "awaiting authorisation",
+   "ready",
+   "rejected"
+  ],
+  "parties": [
+   "patient or client",
+   "reception",
+   "insurer or payer"
+  ],
+  "guarantee": "never registered on another person's record",
+  "options": []
+ },
+ {
+  "type": "Taking of a sample with identity check and label on the spot",
+  "born": "25-02",
+  "states": [
+   "called",
+   "identified",
+   "drawn",
+   "labelled",
+   "failed"
+  ],
+  "parties": [
+   "collector",
+   "person"
+  ],
+  "guarantee": "nothing is labelled away from the person",
+  "options": []
+ },
+ {
+  "type": "Transfer of listed items between sites with manifest and condition control",
+  "born": "25-03",
+  "states": [
+   "packed",
+   "in transit",
+   "received",
+   "missing",
+   "out of condition"
+  ],
+  "parties": [
+   "sender",
+   "courier",
+   "receiver"
+  ],
+  "guarantee": "what lost its conditions is not used as good; what is missing is searched",
+  "options": []
+ },
+ {
+  "type": "Admission check of a received item with rejection and replacement request",
+  "born": "25-04",
+  "states": [
+   "received",
+   "accepted",
+   "accepted with comment",
+   "rejected",
+   "replacement requested",
+   "replaced"
+  ],
+  "parties": [
+   "receiver",
+   "sender"
+  ],
+  "guarantee": "no doubtful identity is guessed",
+  "options": []
+ },
+ {
+  "type": "Daily control of an instrument before releasing its use",
+  "born": "25-05",
+  "states": [
+   "pending",
+   "in control",
+   "warning",
+   "out of control",
+   "recalibrated",
+   "released"
+  ],
+  "parties": [
+   "technician",
+   "responsible"
+  ],
+  "guarantee": "nothing is reported with the control out of range",
+  "options": []
+ },
+ {
+  "type": "Result released automatically or held for a qualified signature",
+  "born": "25-06",
+  "states": [
+   "preliminary",
+   "held for review",
+   "repeated",
+   "validated",
+   "reported"
+  ],
+  "parties": [
+   "analyser",
+   "qualified reviewer"
+  ],
+  "guarantee": "no held result goes out without review",
+  "options": []
+ },
+ {
+  "type": "Urgent notice with confirmation of receipt and escalation",
+  "born": "25-07",
+  "states": [
+   "detected",
+   "confirmed",
+   "calling",
+   "notified with read-back",
+   "escalated"
+  ],
+  "parties": [
+   "detector",
+   "person who can act"
+  ],
+  "guarantee": "not taken as told without confirmation",
+  "options": []
+ },
+ {
+  "type": "Private document delivered by link with identity and view record",
+  "born": "25-08",
+  "states": [
+   "incomplete",
+   "partial",
+   "available",
+   "viewed",
+   "delivered"
+  ],
+  "parties": [
+   "issuer",
+   "holder",
+   "authorised third party"
+  ],
+  "guarantee": "never delivered to another without authorisation",
+  "options": []
+ },
+ {
+  "type": "Analysis over days with preliminary and final reports",
+  "born": "25-09",
+  "states": [
+   "started",
+   "incubating",
+   "negative",
+   "preliminary",
+   "identified",
+   "final"
+  ],
+  "parties": [
+   "laboratory",
+   "requester",
+   "authority"
+  ],
+  "guarantee": "the mandatory notification is not omitted",
+  "options": []
+ },
+ {
+  "type": "Correction of an issued document keeping both versions",
+  "born": "25-11",
+  "states": [
+   "questioned",
+   "re-tested",
+   "confirmed",
+   "corrected",
+   "investigated"
+  ],
+  "parties": [
+   "requester",
+   "issuer",
+   "receivers"
+  ],
+  "guarantee": "the original is not overwritten; whoever used it is told",
+  "options": [
+   "full retraction"
+  ]
+ },
+ {
+  "type": "Product developed by samples approved before production",
+  "born": "26-01",
+  "states": [
+   "sketch",
+   "sample",
+   "sample approved",
+   "ordered",
+   "in production",
+   "in transit",
+   "received",
+   "cancelled"
+  ],
+  "parties": [
+   "designer",
+   "workshop",
+   "buyer"
+  ],
+  "guarantee": "no mass production without approved sample",
+  "options": []
+ },
+ {
+  "type": "Release of limited stock with early access and limit per person",
+  "born": "26-03",
+  "states": [
+   "in preparation",
+   "scheduled",
+   "early access",
+   "live",
+   "sold out",
+   "archived"
+  ],
+  "parties": [
+   "brand",
+   "priority customers",
+   "public"
+  ],
+  "guarantee": "never sold beyond the units that exist",
+  "options": []
+ },
+ {
+  "type": "Recommendation to choose, recorded and compared with the outcome",
+  "born": "26-04",
+  "states": [
+   "asked",
+   "recommended",
+   "accepted",
+   "kept",
+   "returned"
+  ],
+  "parties": [
+   "customer",
+   "adviser"
+  ],
+  "guarantee": "no datum is invented",
+  "options": []
+ },
+ {
+  "type": "Sequence of messages that stops on reply, purchase or opt-out",
+  "born": "26-06",
+  "states": [
+   "enrolled",
+   "first message",
+   "second message",
+   "replied or recovered",
+   "bounced",
+   "expired",
+   "opted out"
+  ],
+  "parties": [
+   "sender",
+   "person contacted"
+  ],
+  "guarantee": "nobody who answered, bought or opted out gets another",
+  "options": []
+ },
+ {
+  "type": "Exchange for another unit with reservation and price difference",
+  "born": "26-08",
+  "states": [
+   "requested",
+   "approved",
+   "new unit reserved",
+   "in transit",
+   "inspected",
+   "completed",
+   "rejected"
+  ],
+  "parties": [
+   "customer",
+   "seller",
+   "carrier"
+  ],
+  "guarantee": "the customer is never left without good and money",
+  "options": []
+ },
+ {
+  "type": "Admission of a member with visit, vote of a board and capital",
+  "born": "27-01",
+  "states": [
+   "applied",
+   "visited",
+   "with the board",
+   "admitted on trial",
+   "full member",
+   "rejected",
+   "withdrawn",
+   "expelled"
+  ],
+  "parties": [
+   "applicant",
+   "endorsers",
+   "board"
+  ],
+  "guarantee": "equal rights whatever the capital; no entry without vote",
+  "options": []
+ },
+ {
+  "type": "Estimate of supply and commitment to deliver",
+  "born": "27-02",
+  "states": [
+   "to visit",
+   "estimated",
+   "committed",
+   "revised",
+   "fulfilled",
+   "below commitment",
+   "above commitment"
+  ],
+  "parties": [
+   "supplier",
+   "technician",
+   "buyer"
+  ],
+  "guarantee": "no more is sold than can be supplied",
+  "options": []
+ },
+ {
+  "type": "Reception by weight with sample, discount and signed ticket",
+  "born": "27-03",
+  "states": [
+   "in queue",
+   "weighed gross",
+   "sampled",
+   "accepted",
+   "accepted with discount",
+   "rejected",
+   "ticket signed",
+   "annulled"
+  ],
+  "parties": [
+   "supplier",
+   "receiver"
+  ],
+  "guarantee": "a signed ticket is not changed",
+  "options": []
+ },
+ {
+  "type": "Blind grading with counter-sample and challenge",
+  "born": "27-04",
+  "states": [
+   "coded",
+   "under analysis",
+   "graded",
+   "notified",
+   "disputed",
+   "re-analysed",
+   "final"
+  ],
+  "parties": [
+   "laboratory",
+   "owner of the lot"
+  ],
+  "guarantee": "the analyst does not know the owner; a contaminated lot is not mixed",
+  "options": []
+ },
+ {
+  "type": "Credit approved by a committee and recovered from future deliveries",
+  "born": "27-07",
+  "states": [
+   "requested",
+   "approved",
+   "refused",
+   "disbursed",
+   "being repaid",
+   "in arrears",
+   "refinanced",
+   "settled"
+  ],
+  "parties": [
+   "member",
+   "committee",
+   "treasury"
+  ],
+  "guarantee": "nobody approves their own credit",
+  "options": [
+   "in kind or money"
+  ]
+ },
+ {
+  "type": "Sale of a lot by approved sample with contract, documents and shipment",
+  "born": "27-08",
+  "states": [
+   "sample sent",
+   "sample approved",
+   "contract signed",
+   "price to fix",
+   "lot assembled",
+   "shipped",
+   "accepted",
+   "claimed",
+   "collected"
+  ],
+  "parties": [
+   "seller",
+   "buyer",
+   "bank or carrier"
+  ],
+  "guarantee": "the lot shipped is the one approved",
+  "options": []
+ },
+ {
+  "type": "Lots joined and transformed with yield, count and trace to the origin",
+  "born": "27-09",
+  "states": [
+   "received",
+   "in process",
+   "stored",
+   "reserved",
+   "dispatched",
+   "blocked",
+   "withdrawn"
+  ],
+  "parties": [
+   "warehouse",
+   "suppliers",
+   "customers"
+  ],
+  "guarantee": "no origin or certification is declared that the records do not show",
+  "options": []
+ },
+ {
+  "type": "Periodic certification with internal control and external audit",
+  "born": "27-10",
+  "states": [
+   "in conversion",
+   "inspected",
+   "non-conformity",
+   "suspended",
+   "approved internally",
+   "audited",
+   "certified",
+   "lost"
+  ],
+  "parties": [
+   "internal control",
+   "members",
+   "external certifier"
+  ],
+  "guarantee": "nothing is sold as certified by someone suspended",
+  "options": []
+ },
+ {
+  "type": "Advisory visit with diagnosis, recommendation and follow-up",
+  "born": "27-11",
+  "states": [
+   "requested",
+   "scheduled",
+   "visited",
+   "recommendation given",
+   "applied",
+   "followed up",
+   "outbreak declared"
+  ],
+  "parties": [
+   "adviser",
+   "client"
+  ],
+  "guarantee": "nothing is recommended that is not permitted; safety terms are kept",
+  "options": []
+ },
+ {
+  "type": "Annual surplus approved by assembly and distributed",
+  "born": "27-12",
+  "states": [
+   "accounts closed",
+   "audited",
+   "called",
+   "without quorum",
+   "approved",
+   "rejected",
+   "being paid",
+   "capitalised"
+  ],
+  "parties": [
+   "board",
+   "members",
+   "auditor"
+  ],
+  "guarantee": "only surplus earned, by the rule and equal for all",
+  "options": []
+ },
+ {
+  "type": "Booking of a resource by size for a time slot",
+  "born": "28-01",
+  "states": [
+   "requested",
+   "confirmed",
+   "reconfirmed",
+   "in use",
+   "cancelled",
+   "no-show"
+  ],
+  "parties": [
+   "customer",
+   "provider"
+  ],
+  "guarantee": "one resource is not promised twice for overlapping times",
+  "options": [
+   "deposit"
+  ]
+ },
+ {
+  "type": "Queue of people on site with notice and time of grace",
+  "born": "28-02",
+  "states": [
+   "waiting",
+   "notified",
+   "attended",
+   "left",
+   "skipped"
+  ],
+  "parties": [
+   "people waiting",
+   "host"
+  ],
+  "guarantee": "a reservation in its grace time is not given away",
+  "options": []
+ },
+ {
+  "type": "Table order by seat sent to stations by courses",
+  "born": "28-03",
+  "states": [
+   "open",
+   "sent",
+   "starters fired",
+   "mains held",
+   "mains fired",
+   "complete"
+  ],
+  "parties": [
+   "waiter",
+   "stations",
+   "diners"
+  ],
+  "guarantee": "a safety note is never treated as an ordinary comment",
+  "options": []
+ },
+ {
+  "type": "Preparation at several stations that ends at the same time",
+  "born": "28-04",
+  "states": [
+   "queued",
+   "in preparation",
+   "at the pass",
+   "served",
+   "remade"
+  ],
+  "parties": [
+   "stations",
+   "coordinator"
+  ],
+  "guarantee": "nothing leaves unchecked against the ticket",
+  "options": []
+ },
+ {
+  "type": "Declared personal risk checked with the producer before serving",
+  "born": "28-05",
+  "states": [
+   "declared",
+   "checked",
+   "approved",
+   "refused",
+   "served marked"
+  ],
+  "parties": [
+   "person at risk",
+   "attendant",
+   "producer"
+  ],
+  "guarantee": "nothing is said to be safe without checking",
+  "options": []
+ },
+ {
+  "type": "Periodic reading against a range with deviation and correction",
+  "born": "28-12",
+  "states": [
+   "in range",
+   "deviation",
+   "corrected",
+   "labelled",
+   "discarded"
+  ],
+  "parties": [
+   "person in charge",
+   "technician",
+   "authority"
+  ],
+  "guarantee": "nothing out of range is used",
+  "options": []
+ },
+ {
+  "type": "Intake of a contact with identity, classification and opening of a case",
+  "born": "29-01",
+  "states": [
+   "new",
+   "identity pending",
+   "understood",
+   "solved at first contact",
+   "case opened",
+   "duplicate joined"
+  ],
+  "parties": [
+   "customer",
+   "agent"
+  ],
+  "guarantee": "no data to someone not verified",
+  "options": []
+ },
+ {
+  "type": "Answer from the knowledge base and the person's own data",
+  "born": "29-02",
+  "states": [
+   "asked",
+   "answered",
+   "follow-up question",
+   "solved",
+   "no answer in the base"
+  ],
+  "parties": [
+   "customer",
+   "agent"
+  ],
+  "guarantee": "nothing is invented; what is not known is said",
+  "options": []
+ },
+ {
+  "type": "Formal claim with number, legal term and responsible area",
+  "born": "29-03",
+  "states": [
+   "being filed",
+   "filed",
+   "assigned",
+   "awaiting customer information",
+   "extended",
+   "answered",
+   "closed"
+  ],
+  "parties": [
+   "customer",
+   "agent",
+   "responsible area",
+   "regulator"
+  ],
+  "guarantee": "no claim is refused filing nor left without number",
+  "options": []
+ },
+ {
+  "type": "Investigation of a case with third parties and reasoned conclusion",
+  "born": "29-04",
+  "states": [
+   "under investigation",
+   "waiting for third party",
+   "waiting for customer",
+   "conclusion drafted",
+   "decided"
+  ],
+  "parties": [
+   "analyst",
+   "customer",
+   "third parties"
+  ],
+  "guarantee": "no conclusion without looking at the evidence received",
+  "options": []
+ },
+ {
+  "type": "Watch of terms over open cases with alerts, reassignment and extension",
+  "born": "29-07",
+  "states": [
+   "on time",
+   "at risk",
+   "extended",
+   "expired",
+   "answered on time"
+  ],
+  "parties": [
+   "system",
+   "responsible person",
+   "head"
+  ],
+  "guarantee": "the clock is not stopped by an empty answer",
+  "options": []
+ },
+ {
+  "type": "Final answer with proof of delivery and second review",
+  "born": "29-08",
+  "states": [
+   "drafted",
+   "reviewed",
+   "sent",
+   "accepted",
+   "appealed",
+   "upheld",
+   "reversed"
+  ],
+  "parties": [
+   "analyst",
+   "customer",
+   "second reviewer"
+  ],
+  "guarantee": "the way to appeal is told; the reviewer is another person",
+  "options": []
+ },
+ {
+  "type": "Official request of an authority answered in term",
+  "born": "29-09",
+  "states": [
+   "notified",
+   "linked",
+   "in preparation",
+   "answered",
+   "settlement offered",
+   "conciliation",
+   "sanction",
+   "closed"
+  ],
+  "parties": [
+   "authority",
+   "organisation",
+   "person concerned"
+  ],
+  "guarantee": "the term is not missed and the record not altered",
+  "options": []
+ },
+ {
+  "type": "General incident that groups cases and informs all",
+  "born": "29-10",
+  "states": [
+   "suspected",
+   "confirmed",
+   "in progress",
+   "fixed",
+   "customers notified",
+   "closed"
+  ],
+  "parties": [
+   "operations",
+   "service",
+   "customers"
+  ],
+  "guarantee": "a known fault is not denied",
+  "options": [
+   "collective compensation"
+  ]
+ },
+ {
+  "type": "Capture and assignment of a lead with clock of first contact",
+  "born": "30-01",
+  "states": [
+   "new",
+   "duplicate",
+   "assigned",
+   "contacted",
+   "unreachable",
+   "returned"
+  ],
+  "parties": [
+   "lead",
+   "representatives",
+   "marketing"
+  ],
+  "guarantee": "no lead without an owner",
+  "options": []
+ },
+ {
+  "type": "Qualification of a lead by criteria and handover",
+  "born": "30-02",
+  "states": [
+   "in conversation",
+   "qualified",
+   "disqualified",
+   "nurture",
+   "accepted"
+  ],
+  "parties": [
+   "development rep",
+   "lead",
+   "executive"
+  ],
+  "guarantee": "no price, feature or date is invented",
+  "options": [
+   "doubtful cases go to a person"
+  ]
+ },
+ {
+  "type": "Opportunity through stages with exit criteria and next step",
+  "born": "30-03",
+  "states": [
+   "discovery",
+   "demo",
+   "proposal",
+   "negotiation",
+   "verbal yes",
+   "won",
+   "lost",
+   "stalled"
+  ],
+  "parties": [
+   "executive",
+   "customer",
+   "manager"
+  ],
+  "guarantee": "not won without a signature; history is not deleted",
+  "options": [
+   "reason of loss and date to return"
+  ]
+ },
+ {
+  "type": "Close of a deal and handover to delivery and billing",
+  "born": "30-05",
+  "states": [
+   "verbal yes",
+   "out for signature",
+   "signed",
+   "won",
+   "handed over",
+   "onboarding"
+  ],
+  "parties": [
+   "sales",
+   "customer",
+   "delivery",
+   "billing"
+  ],
+  "guarantee": "service starts under what was signed",
+  "options": []
+ },
+ {
+  "type": "Periodic forecast by commitment, adjusted and frozen",
+  "born": "30-07",
+  "states": [
+   "open",
+   "submitted",
+   "adjusted",
+   "frozen",
+   "compared with actual"
+  ],
+  "parties": [
+   "contributors",
+   "manager",
+   "direction"
+  ],
+  "guarantee": "a frozen picture is not rewritten",
+  "options": []
+ },
+ {
+  "type": "Renewal of a contract before its notice term",
+  "born": "30-08",
+  "states": [
+   "upcoming",
+   "in conversation",
+   "at risk",
+   "renewed",
+   "expanded",
+   "reduced",
+   "ended"
+  ],
+  "parties": [
+   "provider",
+   "customer"
+  ],
+  "guarantee": "who gave notice in time is not renewed",
+  "options": [
+   "cost financed in instalments",
+   "automatic extension if nobody speaks"
+  ]
+ },
+ {
+  "type": "Merging of duplicate records with trace and undo",
+  "born": "30-09",
+  "states": [
+   "suspected",
+   "under review",
+   "merged",
+   "not a duplicate",
+   "undone"
+  ],
+  "parties": [
+   "analyst",
+   "owners of the records"
+  ],
+  "guarantee": "the merge can be undone and loses no opt-out",
+  "options": []
+ },
+ {
+  "type": "Handover of the portfolio of a person who leaves",
+  "born": "30-11",
+  "states": [
+   "active",
+   "in handover",
+   "reassigned",
+   "accepted"
+  ],
+  "parties": [
+   "manager",
+   "old owner",
+   "new owner",
+   "customers"
+  ],
+  "guarantee": "nothing stays with someone who can no longer enter",
+  "options": []
+ },
+ {
+  "type": "Quote by risk, declaration, payment and issue of a contract",
+  "born": "31-01",
+  "states": [
+   "quote",
+   "quote saved",
+   "pending inspection",
+   "paid",
+   "issued",
+   "expired",
+   "not insurable"
+  ],
+  "parties": [
+   "applicant",
+   "insurer"
+  ],
+  "guarantee": "no premium is taken without a contract or an answer",
+  "options": []
+ },
+ {
+  "type": "Remote inspection by guided photos with verdict",
+  "born": "31-02",
+  "states": [
+   "link sent",
+   "in progress",
+   "in review",
+   "approved",
+   "approved with exclusions",
+   "rejected",
+   "expired"
+  ],
+  "parties": [
+   "person who photographs",
+   "inspector"
+  ],
+  "guarantee": "no cover without inspection; earlier damage is recorded",
+  "options": []
+ },
+ {
+  "type": "Case outside the rules referred to an analyst with counter-offer",
+  "born": "31-03",
+  "states": [
+   "referred",
+   "information requested",
+   "in analysis",
+   "counter-offered",
+   "accepted",
+   "declined"
+  ],
+  "parties": [
+   "system",
+   "analyst",
+   "applicant"
+  ],
+  "guarantee": "nobody accepts above their authority",
+  "options": []
+ },
+ {
+  "type": "First report of a claim with help, cover check and reserve",
+  "born": "31-04",
+  "states": [
+   "reported",
+   "cover checked",
+   "open",
+   "assistance on the way",
+   "documents pending",
+   "not covered"
+  ],
+  "parties": [
+   "insured",
+   "insurer",
+   "assistance"
+  ],
+  "guarantee": "people first; not refused for a paper that may come later",
+  "options": []
+ },
+ {
+  "type": "Repair authorised by an insurer at an outside workshop",
+  "born": "31-05",
+  "states": [
+   "estimate received",
+   "authorised",
+   "waiting for parts",
+   "in repair",
+   "delivered",
+   "total loss",
+   "reopened"
+  ],
+  "parties": [
+   "adjuster",
+   "workshop",
+   "insured"
+  ],
+  "guarantee": "old damage is not paid; nothing starts without the owner",
+  "options": []
+ },
+ {
+  "type": "Compensation for total loss with transfer of the property and salvage",
+  "born": "31-06",
+  "states": [
+   "declared",
+   "offer sent",
+   "accepted",
+   "documents pending",
+   "paid",
+   "salvage sold",
+   "disputed"
+  ],
+  "parties": [
+   "insurer",
+   "insured",
+   "lien holder"
+  ],
+  "guarantee": "the lien holder is paid first and in term",
+  "options": []
+ },
+ {
+  "type": "Change of a contract in force with recalculation pro rata",
+  "born": "31-09",
+  "states": [
+   "requested",
+   "quoted",
+   "pending payment",
+   "endorsed",
+   "rejected"
+  ],
+  "parties": [
+   "customer",
+   "provider"
+  ],
+  "guarantee": "no effect before the known event; versions are kept",
+  "options": []
+ },
+ {
+  "type": "Recovery of a paid amount from the party at fault",
+  "born": "31-12",
+  "states": [
+   "paid with recourse",
+   "demand sent",
+   "in negotiation",
+   "recovered",
+   "in court",
+   "time-barred",
+   "waived"
+  ],
+  "parties": [
+   "payer",
+   "party at fault",
+   "person harmed"
+  ],
+  "guarantee": "never more than was paid; the harmed person's part is returned",
+  "options": []
+ },
+ {
+  "type": "Reorder suggestions reviewed and turned into draft orders",
+  "born": "32-01",
+  "states": [
+   "suggested",
+   "adjusted",
+   "accepted",
+   "dismissed",
+   "converted"
+  ],
+  "parties": [
+   "system",
+   "buyer"
+  ],
+  "guarantee": "no suggestion becomes firm without acceptance",
+  "options": []
+ },
+ {
+  "type": "Blind receipt against an order with quarantine and put-away",
+  "born": "32-03",
+  "states": [
+   "arrived",
+   "counting",
+   "received with differences",
+   "received",
+   "in quarantine",
+   "put away"
+  ],
+  "parties": [
+   "receiver",
+   "carrier",
+   "buyer"
+  ],
+  "guarantee": "nothing uncounted is available for sale",
+  "options": []
+ },
+ {
+  "type": "Reservation of stock for a customer order with credit hold, substitute and backorder",
+  "born": "32-05",
+  "states": [
+   "entered",
+   "held for credit",
+   "reserved",
+   "partially reserved",
+   "backordered",
+   "released",
+   "cancelled"
+  ],
+  "parties": [
+   "customer",
+   "sales",
+   "warehouse"
+  ],
+  "guarantee": "a unit is not reserved for two orders",
+  "options": []
+ },
+ {
+  "type": "Blind count with recount and approved adjustment",
+  "born": "32-08",
+  "states": [
+   "planned",
+   "counting",
+   "recount",
+   "difference under review",
+   "approved",
+   "posted"
+  ],
+  "parties": [
+   "counter",
+   "approver"
+  ],
+  "guarantee": "who counts does not approve",
+  "options": []
+ },
+ {
+  "type": "Automatic conditional valuation of an item offered by a person",
+  "born": "33-01",
+  "states": [
+   "requested",
+   "version to confirm",
+   "quoted",
+   "inspection booked",
+   "expired",
+   "not of interest"
+  ],
+  "parties": [
+   "owner",
+   "buyer"
+  ],
+  "guarantee": "the conditional figure is not shown as firm",
+  "options": []
+ },
+ {
+  "type": "Technical inspection of an item by points with report and verdict",
+  "born": "33-02",
+  "states": [
+   "booked",
+   "in inspection",
+   "approved",
+   "approved with repairs",
+   "rejected",
+   "did not come"
+  ],
+  "parties": [
+   "inspector",
+   "owner",
+   "buyer"
+  ],
+  "guarantee": "no serious defect is left out of the report",
+  "options": []
+ },
+ {
+  "type": "Check of ownership, liens and debts before an operation",
+  "born": "33-03",
+  "states": [
+   "consulted",
+   "clean",
+   "debts to settle",
+   "lien to lift",
+   "blocked",
+   "rejected"
+  ],
+  "parties": [
+   "buyer",
+   "seller",
+   "registries"
+  ],
+  "guarantee": "nothing is paid for what cannot be transferred",
+  "options": []
+ },
+ {
+  "type": "Purchase of an item from its owner with contract, lien and payment",
+  "born": "33-04",
+  "states": [
+   "final offer",
+   "negotiating",
+   "signed",
+   "lien being paid",
+   "paid",
+   "received",
+   "fallen through"
+  ],
+  "parties": [
+   "owner",
+   "buyer",
+   "lien holder"
+  ],
+  "guarantee": "only the registered owner is paid",
+  "options": []
+ },
+ {
+  "type": "Item sold on behalf of its owner with minimum and term",
+  "born": "33-05",
+  "states": [
+   "evaluated",
+   "consigned",
+   "on display",
+   "offer in consultation",
+   "sold",
+   "settled",
+   "withdrawn"
+  ],
+  "parties": [
+   "owner",
+   "seller",
+   "buyer"
+  ],
+  "guarantee": "not below the minimum; the real price is not hidden",
+  "options": []
+ },
+ {
+  "type": "Enquiry with visit or trial and recorded outcome",
+  "born": "33-08",
+  "states": [
+   "new",
+   "contacted",
+   "visit booked",
+   "did not come",
+   "trial done",
+   "negotiating",
+   "lost"
+  ],
+  "parties": [
+   "interested person",
+   "sales"
+  ],
+  "guarantee": "no trial without the conditions verified",
+  "options": []
+ },
+ {
+  "type": "Credit application sent to several lenders with a pledged asset",
+  "born": "33-10",
+  "states": [
+   "incomplete documents",
+   "submitted",
+   "pre-approved",
+   "approved",
+   "approved for less",
+   "refused",
+   "signed",
+   "disbursed"
+  ],
+  "parties": [
+   "buyer",
+   "intermediary",
+   "lenders"
+  ],
+  "guarantee": "rate and total cost are never hidden",
+  "options": []
+ },
+ {
+  "type": "Item received in part payment, netted against the purchase",
+  "born": "33-11",
+  "states": [
+   "appraised",
+   "agreed",
+   "with loan to pay off",
+   "received",
+   "netted",
+   "rejected"
+  ],
+  "parties": [
+   "buyer",
+   "seller",
+   "lien holder"
+  ],
+  "guarantee": "nothing is delivered until the item received can be transferred",
+  "options": []
+ },
+ {
+  "type": "Transfer of ownership before the authority with delivery",
+  "born": "33-12",
+  "states": [
+   "documents pending",
+   "submitted",
+   "returned by the authority",
+   "transferred",
+   "delivered"
+  ],
+  "parties": [
+   "seller",
+   "buyer",
+   "authority"
+  ],
+  "guarantee": "no delivery without contract and transfer under way",
+  "options": []
+ },
+ {
+  "type": "Address resolved into coverage, cost and time",
+  "born": "34-04",
+  "states": [
+   "address missing",
+   "address unclear",
+   "in coverage",
+   "out of coverage",
+   "pickup chosen"
+  ],
+  "parties": [
+   "customer",
+   "seller"
+  ],
+  "guarantee": "no charge before knowing there is coverage",
+  "options": []
+ },
+ {
+  "type": "Repeat order proposed from history and confirmed",
+  "born": "34-11",
+  "states": [
+   "eligible",
+   "proposed",
+   "confirmed",
+   "skipped",
+   "paused"
+  ],
+  "parties": [
+   "customer",
+   "seller"
+  ],
+  "guarantee": "not charged without confirmation; what changed is said",
+  "options": []
+ },
+ {
+  "type": "Set-up of an event with inventory by place, holds, prices and approval",
+  "born": "35-01",
+  "states": [
+   "draft",
+   "holds set",
+   "approved",
+   "announced",
+   "on sale",
+   "sold out",
+   "closed"
+  ],
+  "parties": [
+   "promoter",
+   "venue",
+   "ticketing company"
+  ],
+  "guarantee": "never more than the licensed capacity",
+  "options": []
+ },
+ {
+  "type": "Virtual waiting room for a sale with admission by turns",
+  "born": "35-02",
+  "states": [
+   "waiting room",
+   "in queue",
+   "admitted",
+   "timed out",
+   "sold out",
+   "paused"
+  ],
+  "parties": [
+   "buyers",
+   "seller"
+  ],
+  "guarantee": "nobody skips the queue",
+  "options": []
+ },
+ {
+  "type": "Entry credential with unique code, delivery and reissue",
+  "born": "35-04",
+  "states": [
+   "issued",
+   "delayed delivery",
+   "delivered",
+   "reissued",
+   "voided"
+  ],
+  "parties": [
+   "issuer",
+   "holder"
+  ],
+  "guarantee": "after a reissue the previous code never works",
+  "options": []
+ },
+ {
+  "type": "Transfer of a right to another person with acceptance and new code",
+  "born": "35-05",
+  "states": [
+   "held",
+   "transfer sent",
+   "accepted",
+   "recalled",
+   "expired"
+  ],
+  "parties": [
+   "holder",
+   "recipient"
+  ],
+  "guarantee": "two valid codes never exist",
+  "options": []
+ },
+ {
+  "type": "Resale of a right with lock, new code and deferred payment",
+  "born": "35-06",
+  "states": [
+   "listed",
+   "locked",
+   "resold",
+   "paid out",
+   "unsold returned",
+   "withdrawn"
+  ],
+  "parties": [
+   "seller",
+   "buyer",
+   "platform"
+  ],
+  "guarantee": "what is listed cannot be used by the seller",
+  "options": [
+   "price cap"
+  ]
+ },
+ {
+  "type": "Mass cancellation with notice and refunds in batches",
+  "born": "35-08",
+  "states": [
+   "on sale",
+   "cancelled",
+   "refund in progress",
+   "refunded",
+   "refund failed",
+   "settled"
+  ],
+  "parties": [
+   "organiser",
+   "seller",
+   "holders"
+  ],
+  "guarantee": "nothing more is sold after cancelling",
+  "options": []
+ },
+ {
+  "type": "Change of date or place with window to ask for a refund",
+  "born": "35-09",
+  "states": [
+   "scheduled",
+   "postponed without date",
+   "rescheduled",
+   "refund window open",
+   "window closed"
+  ],
+  "parties": [
+   "organiser",
+   "holders"
+  ],
+  "guarantee": "nobody ends worse without notice and option of refund",
+  "options": []
+ },
+ {
+  "type": "Quota for people with a special need and companion",
+  "born": "35-11",
+  "states": [
+   "reserved",
+   "requested",
+   "confirmed",
+   "companion attached",
+   "released to general sale"
+  ],
+  "parties": [
+   "person",
+   "provider",
+   "venue"
+  ],
+  "guarantee": "never dearer than the equivalent",
+  "options": []
+ },
+ {
+  "type": "Courtesy quota with list, approval and check at the door",
+  "born": "35-12",
+  "states": [
+   "quota assigned",
+   "requested",
+   "approved",
+   "sent",
+   "collected",
+   "no show",
+   "released"
+  ],
+  "parties": [
+   "quota holder",
+   "approver",
+   "guest"
+  ],
+  "guarantee": "never over the quota nor counted as sale",
+  "options": []
+ },
+ {
+  "type": "Upfront price for a service on request, with hold and short validity",
+  "born": "36-01",
+  "states": [
+   "quoted",
+   "quote expired",
+   "hold failed",
+   "requested"
+  ],
+  "parties": [
+   "customer",
+   "platform"
+  ],
+  "guarantee": "no surcharge that was not seen and accepted",
+  "options": []
+ },
+ {
+  "type": "Meeting of two parties with arrival, waiting time and PIN to start",
+  "born": "36-03",
+  "states": [
+   "en route",
+   "arrived",
+   "waiting free",
+   "waiting paid",
+   "verified",
+   "started"
+  ],
+  "parties": [
+   "provider",
+   "customer"
+  ],
+  "guarantee": "not started without the right PIN; real numbers are not shown",
+  "options": []
+ },
+ {
+  "type": "Service in progress on a map with changes, safety check and final fare",
+  "born": "36-04",
+  "states": [
+   "in progress",
+   "stop added",
+   "destination changed",
+   "safety check sent",
+   "completed"
+  ],
+  "parties": [
+   "customer",
+   "provider",
+   "platform"
+  ],
+  "guarantee": "the trace is never edited or lost",
+  "options": []
+ },
+ {
+  "type": "Dynamic price by zone with caps",
+  "born": "36-07",
+  "states": [
+   "base",
+   "rising",
+   "surging",
+   "capped",
+   "decaying"
+  ],
+  "parties": [
+   "platform",
+   "customers",
+   "providers"
+  ],
+  "guarantee": "the cap is not exceeded nor a confirmed one repriced",
+  "options": []
+ },
+ {
+  "type": "Opening of a post with criteria, approval, publication and number of places",
+  "born": "37-01",
+  "states": [
+   "requested",
+   "in definition",
+   "awaiting approval",
+   "published",
+   "paused",
+   "filled",
+   "cancelled"
+  ],
+  "parties": [
+   "requesting manager",
+   "recruiter",
+   "approver"
+  ],
+  "guarantee": "no forbidden criterion is published",
+  "options": []
+ },
+ {
+  "type": "Application collected in conversation with consent and documents",
+  "born": "37-02",
+  "states": [
+   "started",
+   "consent pending",
+   "incomplete",
+   "complete",
+   "duplicate",
+   "withdrawn"
+  ],
+  "parties": [
+   "applicant",
+   "organisation"
+  ],
+  "guarantee": "nothing is kept without consent",
+  "options": []
+ },
+ {
+  "type": "Structured interview recorded and marked with evidence",
+  "born": "37-04",
+  "states": [
+   "invited",
+   "scheduled",
+   "in progress",
+   "interrupted",
+   "finished",
+   "assessed",
+   "did not turn up"
+  ],
+  "parties": [
+   "candidate",
+   "interviewer",
+   "evaluator"
+  ],
+  "guarantee": "only what is relevant is marked",
+  "options": []
+ },
+ {
+  "type": "Ranked shortlist reviewed by a person and sent to who decides",
+  "born": "37-05",
+  "states": [
+   "in pool",
+   "shortlisted",
+   "sent",
+   "accepted",
+   "rejected",
+   "on reserve"
+  ],
+  "parties": [
+   "recruiter",
+   "manager"
+  ],
+  "guarantee": "the score alone does not decide",
+  "options": []
+ },
+ {
+  "type": "Verification of references and records with permission and explanation",
+  "born": "37-07",
+  "states": [
+   "authorised",
+   "requested",
+   "received",
+   "no answer",
+   "discrepancy",
+   "cleared",
+   "not cleared"
+  ],
+  "parties": [
+   "person verified",
+   "verifier",
+   "sources"
+  ],
+  "guarantee": "no source is contacted without permission; the person explains the finding",
+  "options": []
+ },
+ {
+  "type": "Notice of a negative decision with reason and review",
+  "born": "37-09",
+  "states": [
+   "decision taken",
+   "notified",
+   "explanation asked",
+   "under review",
+   "changed",
+   "kept for the future"
+  ],
+  "parties": [
+   "organisation",
+   "person affected"
+  ],
+  "guarantee": "nobody is left without answer nor given a false reason",
+  "options": []
+ },
+ {
+  "type": "Audit of automatic decisions by groups with correction",
+  "born": "37-12",
+  "states": [
+   "in preparation",
+   "under analysis",
+   "no finding",
+   "finding",
+   "corrected",
+   "affected contacted"
+  ],
+  "parties": [
+   "auditor",
+   "organisation",
+   "people affected"
+  ],
+  "guarantee": "a filter known to be biased is not used",
+  "options": []
+ },
+ {
+  "type": "Unlocking of a self-service asset with start of the meter",
+  "born": "38-01",
+  "states": [
+   "available",
+   "reserved",
+   "unlocking",
+   "unlock failed",
+   "in use"
+  ],
+  "parties": [
+   "user",
+   "operator"
+  ],
+  "guarantee": "no charge before the asset confirms",
+  "options": []
+ },
+ {
+  "type": "Use of a vehicle under rules by zone",
+  "born": "38-02",
+  "states": [
+   "in use",
+   "slow zone",
+   "forbidden zone",
+   "paused",
+   "out of area",
+   "low battery"
+  ],
+  "parties": [
+   "user",
+   "operator",
+   "city"
+  ],
+  "guarantee": "the motor is never cut suddenly",
+  "options": []
+ },
+ {
+  "type": "End of self-service use with check of place and photo",
+  "born": "38-03",
+  "states": [
+   "end requested",
+   "refused",
+   "photo pending",
+   "ended",
+   "ended with warning",
+   "ended by inactivity"
+  ],
+  "parties": [
+   "user",
+   "operator"
+  ],
+  "guarantee": "the meter does not run on once it is locked",
+  "options": []
+ },
+ {
+  "type": "Charge at the end of a use with pass, cap and debt that blocks",
+  "born": "38-04",
+  "states": [
+   "preauthorised",
+   "charged",
+   "covered by pass",
+   "failed",
+   "in debt",
+   "refunded"
+  ],
+  "parties": [
+   "user",
+   "operator"
+  ],
+  "guarantee": "never above the published cap",
+  "options": []
+ },
+ {
+  "type": "Round of field tasks by asset with scan and part changed",
+  "born": "38-05",
+  "states": [
+   "pending",
+   "assigned",
+   "done",
+   "not found",
+   "part in recovery",
+   "part retired"
+  ],
+  "parties": [
+   "planner",
+   "field worker"
+  ],
+  "guarantee": "no damaged part goes back into service",
+  "options": []
+ },
+ {
+  "type": "Movement of assets between points by predicted demand",
+  "born": "38-06",
+  "states": [
+   "surplus",
+   "deficit",
+   "in van",
+   "redeployed",
+   "full",
+   "empty"
+  ],
+  "parties": [
+   "planner",
+   "crew"
+  ],
+  "guarantee": "limits per zone are kept",
+  "options": []
+ },
+ {
+  "type": "Alarm, search and recovery or write-off of an asset",
+  "born": "38-08",
+  "states": [
+   "moving without use",
+   "alarm",
+   "missing",
+   "located",
+   "recovered",
+   "written off"
+  ],
+  "parties": [
+   "operator",
+   "recovery crew",
+   "police"
+  ],
+  "guarantee": "nobody is charged who ended correctly",
+  "options": []
+ },
+ {
+  "type": "Operating permit in force with quota, data sharing and compliance",
+  "born": "38-10",
+  "states": [
+   "tendering",
+   "awarded",
+   "in force",
+   "under warning",
+   "quota changed",
+   "suspended",
+   "ended"
+  ],
+  "parties": [
+   "authority",
+   "operator"
+  ],
+  "guarantee": "data shared does not identify persons",
+  "options": []
+ },
+ {
+  "type": "Enablement before an authority with certificate, tests and numbering",
+  "born": "39-01",
+  "states": [
+   "registered",
+   "certificate pending",
+   "in testing",
+   "enabled",
+   "numbering associated",
+   "in production",
+   "suspended"
+  ],
+  "parties": [
+   "company",
+   "authority",
+   "provider"
+  ],
+  "guarantee": "no test document comes out as valid; nobody signs for another",
+  "options": []
+ },
+ {
+  "type": "Issue of a numbered document validated by an authority",
+  "born": "39-02",
+  "states": [
+   "draft",
+   "signed",
+   "sent",
+   "validated",
+   "rejected",
+   "delivered",
+   "delivery failed"
+  ],
+  "parties": [
+   "issuer",
+   "authority",
+   "receiver"
+  ],
+  "guarantee": "a number is never repeated; what is validated is not edited",
+  "options": []
+ },
+ {
+  "type": "Queue of documents while an outside service is down",
+  "born": "39-03",
+  "states": [
+   "waiting",
+   "issued in contingency",
+   "queued",
+   "sent late",
+   "validated",
+   "rejected",
+   "out of time"
+  ],
+  "parties": [
+   "issuer",
+   "outside service"
+  ],
+  "guarantee": "what has no answer is not issued again before asking",
+  "options": []
+ },
+ {
+  "type": "Credit note on an issued document with application of the balance",
+  "born": "39-04",
+  "states": [
+   "draft",
+   "validated",
+   "applied",
+   "balance in favour",
+   "refunded"
+  ],
+  "parties": [
+   "issuer",
+   "customer",
+   "authority"
+  ],
+  "guarantee": "notes never add up to more than the original",
+  "options": []
+ },
+ {
+  "type": "Acceptance of a document expressly or by silence, or claim in term",
+  "born": "39-05",
+  "states": [
+   "delivered",
+   "receipt acknowledged",
+   "goods received",
+   "accepted",
+   "tacitly accepted",
+   "claimed"
+  ],
+  "parties": [
+   "issuer",
+   "receiver"
+  ],
+  "guarantee": "what was claimed in time is not shown as accepted",
+  "options": []
+ },
+ {
+  "type": "Batch issue of recurring documents from active contracts with preview",
+  "born": "39-09",
+  "states": [
+   "scheduled",
+   "previewed",
+   "issuing",
+   "issued",
+   "failed",
+   "skipped"
+  ],
+  "parties": [
+   "issuer",
+   "customers"
+  ],
+  "guarantee": "one per contract and period, even if the batch is repeated",
+  "options": []
+ },
+ {
+  "type": "Assignment of an invoice for an advance",
+  "born": "39-10",
+  "states": [
+   "eligible",
+   "offered",
+   "quoted",
+   "assigned",
+   "advanced",
+   "paid by debtor",
+   "settled",
+   "returned unpaid"
+  ],
+  "parties": [
+   "seller",
+   "factor",
+   "debtor"
+  ],
+  "guarantee": "an invoice is not assigned twice",
+  "options": []
+ },
+ {
+  "type": "Collection by retention at a third party that pays the debtor",
+  "born": "40-05",
+  "states": [
+   "authorised",
+   "ordered",
+   "retained",
+   "partially retained",
+   "applied",
+   "no earnings",
+   "revoked"
+  ],
+  "parties": [
+   "creditor",
+   "third party that pays",
+   "debtor"
+  ],
+  "guarantee": "never more than the authorised share",
+  "options": []
+ },
+ {
+  "type": "Recovery of a pledged asset with notice, surrender or legal route",
+  "born": "40-08",
+  "states": [
+   "in default",
+   "notice sent",
+   "voluntary surrender",
+   "legal order",
+   "recovered",
+   "not found",
+   "redeemed"
+  ],
+  "parties": [
+   "creditor",
+   "debtor",
+   "court"
+  ],
+  "guarantee": "never by force nor with a payment or claim open",
+  "options": []
+ },
+ {
+  "type": "Sale of a recovered asset applied to the debt",
+  "born": "40-09",
+  "states": [
+   "in yard",
+   "appraised",
+   "in repair",
+   "for sale",
+   "sold",
+   "transferred",
+   "settled"
+  ],
+  "parties": [
+   "creditor",
+   "buyer",
+   "debtor"
+  ],
+  "guarantee": "the surplus goes to the debtor",
+  "options": []
+ },
+ {
+  "type": "Insurance claim managed by the beneficiary for its customer",
+  "born": "40-10",
+  "states": [
+   "reported",
+   "searching",
+   "found",
+   "claim filed",
+   "paid",
+   "denied",
+   "debt closed"
+  ],
+  "parties": [
+   "customer",
+   "beneficiary",
+   "insurer"
+  ],
+  "guarantee": "the customer knows the amount received; no interest on the insured part meanwhile",
+  "options": []
+ },
+ {
+  "type": "Payoff of a debt with certificate and release of the guarantee",
+  "born": "40-12",
+  "states": [
+   "payoff quoted",
+   "paid off",
+   "certificate issued",
+   "release in process",
+   "released"
+  ],
+  "parties": [
+   "debtor",
+   "creditor",
+   "registry"
+  ],
+  "guarantee": "the guarantee does not outlive the debt",
+  "options": []
+ },
+ {
+  "type": "Prior authorisation by the payer for a service",
+  "born": "41-02",
+  "states": [
+   "to request",
+   "submitted",
+   "information requested",
+   "approved",
+   "denied",
+   "expired"
+  ],
+  "parties": [
+   "provider",
+   "payer",
+   "beneficiary"
+  ],
+  "guarantee": "not performed as covered if denied",
+  "options": []
+ },
+ {
+  "type": "Arrival at reception with identity, cover, copayment and wait",
+  "born": "41-03",
+  "states": [
+   "expected",
+   "arrived",
+   "in waiting room",
+   "called",
+   "no-show"
+  ],
+  "parties": [
+   "visitor",
+   "reception",
+   "professional"
+  ],
+  "guarantee": "the record of another person is never opened",
+  "options": []
+ },
+ {
+  "type": "Attendance recorded in a signed note with addenda",
+  "born": "41-04",
+  "states": [
+   "open",
+   "in progress",
+   "draft",
+   "signed",
+   "amended"
+  ],
+  "parties": [
+   "professional",
+   "person attended"
+  ],
+  "guarantee": "a signed note is not changed",
+  "options": []
+ },
+ {
+  "type": "Prescription with safety checks, signature, validity and renewal",
+  "born": "41-05",
+  "states": [
+   "draft",
+   "signed",
+   "dispensed",
+   "expired",
+   "cancelled"
+  ],
+  "parties": [
+   "prescriber",
+   "patient",
+   "dispenser"
+  ],
+  "guarantee": "not issued without signature nor against a known allergy",
+  "options": []
+ },
+ {
+  "type": "Order of a test whose result is reviewed and communicated",
+  "born": "41-06",
+  "states": [
+   "ordered",
+   "performed",
+   "result received",
+   "reviewed",
+   "communicated"
+  ],
+  "parties": [
+   "orderer",
+   "performer",
+   "patient"
+  ],
+  "guarantee": "no serious result is left without contact",
+  "options": []
+ },
+ {
+  "type": "Referral to a colleague with question, priority and answer",
+  "born": "41-07",
+  "states": [
+   "issued",
+   "triaged",
+   "scheduled",
+   "seen",
+   "answered",
+   "lapsed"
+  ],
+  "parties": [
+   "referrer",
+   "receiver",
+   "patient"
+  ],
+  "guarantee": "an urgent one is not queued without classification",
+  "options": []
+ },
+ {
+  "type": "Procedure with preparation, consent, checks and recovery",
+  "born": "41-08",
+  "states": [
+   "indicated",
+   "scheduled",
+   "prepared",
+   "in progress",
+   "in recovery",
+   "discharged",
+   "suspended"
+  ],
+  "parties": [
+   "professional",
+   "patient",
+   "team"
+  ],
+  "guarantee": "it does not start without consent and checks",
+  "options": []
+ },
+ {
+  "type": "Batch of services billed to a payer with objections by line",
+  "born": "41-11",
+  "states": [
+   "pending",
+   "submitted",
+   "accepted",
+   "objected",
+   "corrected",
+   "paid",
+   "written off"
+  ],
+  "parties": [
+   "provider",
+   "payer"
+  ],
+  "guarantee": "nothing not provided is billed; terms to answer are kept",
+  "options": []
+ },
+ {
+  "type": "Free quota of access with wall and exceptions",
+  "born": "42-02",
+  "states": [
+   "free",
+   "with quota",
+   "quota used",
+   "registered",
+   "blocked",
+   "subscriber"
+  ],
+  "parties": [
+   "reader",
+   "publisher"
+  ],
+  "guarantee": "a subscriber is not blocked; public safety is always open",
+  "options": []
+ },
+ {
+  "type": "Live page of dated updates that ends as a finished piece",
+  "born": "42-04",
+  "states": [
+   "alert",
+   "developing",
+   "live",
+   "paused",
+   "closed",
+   "turned into article"
+  ],
+  "parties": [
+   "editor",
+   "reporters",
+   "readers"
+  ],
+  "guarantee": "nothing unconfirmed is given as confirmed",
+  "options": []
+ },
+ {
+  "type": "Mass mailing of an edition with test and schedule",
+  "born": "42-06",
+  "states": [
+   "drafting",
+   "tested",
+   "scheduled",
+   "sending",
+   "sent",
+   "correction sent"
+  ],
+  "parties": [
+   "editor",
+   "recipients"
+  ],
+  "guarantee": "nobody unsubscribed receives it",
+  "options": []
+ },
+ {
+  "type": "Gift link with token, views and expiry",
+  "born": "42-07",
+  "states": [
+   "available",
+   "created",
+   "opened",
+   "expired",
+   "revoked"
+  ],
+  "parties": [
+   "giver",
+   "recipient"
+  ],
+  "guarantee": "it gives access to that item only",
+  "options": []
+ },
+ {
+  "type": "Announced price change in a recurring contract",
+  "born": "42-09",
+  "states": [
+   "introductory",
+   "notice sent",
+   "full price",
+   "retention rate",
+   "past due",
+   "lapsed"
+  ],
+  "parties": [
+   "customer",
+   "provider"
+  ],
+  "guarantee": "no rise without notice",
+  "options": []
+ },
+ {
+  "type": "Confidential tip received, verified and protected",
+  "born": "42-11",
+  "states": [
+   "received",
+   "isolated",
+   "verifying",
+   "corroborated",
+   "discarded",
+   "used",
+   "legal demand"
+  ],
+  "parties": [
+   "source",
+   "investigators"
+  ],
+  "guarantee": "the source's identity is never written in ordinary systems",
+  "options": []
+ },
+ {
+  "type": "Right of use by time sold for an identifier and sent to who checks",
+  "born": "43-01",
+  "states": [
+   "not started",
+   "active",
+   "about to expire",
+   "expired",
+   "stopped early",
+   "maximum reached"
+  ],
+  "parties": [
+   "user",
+   "operator",
+   "inspector"
+  ],
+  "guarantee": "no time is sold when use is forbidden or beyond the maximum",
+  "options": [
+   "start and stop",
+   "extension with maximum stay"
+  ]
+ },
+ {
+  "type": "Check on the ground with grace, evidence and issue of a fine",
+  "born": "43-03",
+  "states": [
+   "checked valid",
+   "no right found",
+   "grace period",
+   "evidence taken",
+   "issued",
+   "voided"
+  ],
+  "parties": [
+   "inspector",
+   "person fined",
+   "authority"
+  ],
+  "guarantee": "no fine without evidence nor to who has a right",
+  "options": []
+ },
+ {
+  "type": "Entry, stay by time, payment and exit at a barrier",
+  "born": "43-07",
+  "states": [
+   "entered",
+   "in stay",
+   "paid",
+   "exit time exceeded",
+   "exited",
+   "lost ticket"
+  ],
+  "parties": [
+   "user",
+   "operator"
+  ],
+  "guarantee": "nobody is trapped behind the barrier",
+  "options": []
+ },
+ {
+  "type": "Removal of an item to a deposit and release after payment",
+  "born": "43-09",
+  "states": [
+   "ordered",
+   "on the way",
+   "in deposit",
+   "claimed",
+   "released",
+   "unclaimed",
+   "auctioned"
+  ],
+  "parties": [
+   "authority",
+   "removal crew",
+   "owner"
+  ],
+  "guarantee": "photos before moving; never with somebody inside",
+  "options": []
+ },
+ {
+  "type": "Competition of offers for the highlighted place",
+  "born": "44-03",
+  "states": [
+   "winning",
+   "sharing",
+   "losing",
+   "not eligible"
+  ],
+  "parties": [
+   "sellers",
+   "platform"
+  ],
+  "guarantee": "no price is changed without the owner's rule",
+  "options": [
+   "automatic repricing"
+  ]
+ },
+ {
+  "type": "Stock of a third party in custody with receipt, storage fee and ageing",
+  "born": "44-07",
+  "states": [
+   "planned",
+   "scheduled",
+   "in transit",
+   "received",
+   "received with differences",
+   "available",
+   "aged",
+   "withdrawn"
+  ],
+  "parties": [
+   "owner of the stock",
+   "warehouse"
+  ],
+  "guarantee": "units of one owner are never taken as another's",
+  "options": []
+ },
+ {
+  "type": "Claim between two parties with money on hold, term to answer and mediator",
+  "born": "44-08",
+  "states": [
+   "open",
+   "awaiting other party",
+   "in mediation",
+   "return in progress",
+   "resolved for one",
+   "resolved for the other",
+   "appealed"
+  ],
+  "parties": [
+   "buyer",
+   "seller",
+   "mediator"
+  ],
+  "guarantee": "disputed money is not released while the claim is open",
+  "options": []
+ },
+ {
+  "type": "Level computed from the record of a period with effects",
+  "born": "44-11",
+  "states": [
+   "no level yet",
+   "low",
+   "medium",
+   "high",
+   "top"
+  ],
+  "parties": [
+   "platform",
+   "person rated"
+  ],
+  "guarantee": "no penalty for what was the platform's fault",
+  "options": []
+ },
+ {
+  "type": "Paid promotion by auction with budget and attribution",
+  "born": "44-12",
+  "states": [
+   "draft",
+   "active",
+   "limited by budget",
+   "paused",
+   "ended"
+  ],
+  "parties": [
+   "advertiser",
+   "platform"
+  ],
+  "guarantee": "never more than the budget; invalid clicks are not charged",
+  "options": []
+ },
+ {
+  "type": "Taking on an item of an owner to market it",
+  "born": "45-01",
+  "states": [
+   "lead",
+   "visited",
+   "documents missing",
+   "mandate signed",
+   "published",
+   "withdrawn"
+  ],
+  "parties": [
+   "owner",
+   "agency"
+  ],
+  "guarantee": "nothing is published without who may dispose of it",
+  "options": [
+   "exclusivity"
+  ]
+ },
+ {
+  "type": "Drafting, review and signature of a contract by several parties until in force",
+  "born": "45-05",
+  "states": [
+   "draft",
+   "in review",
+   "partly signed",
+   "signed",
+   "in force",
+   "void"
+  ],
+  "parties": [
+   "parties",
+   "drafter",
+   "registry"
+  ],
+  "guarantee": "nothing is handed over without all signatures and first payment",
+  "options": []
+ },
+ {
+  "type": "Handover of possession with inventory, readings and term for objections",
+  "born": "45-06",
+  "states": [
+   "scheduled",
+   "in progress",
+   "signed",
+   "objections open",
+   "closed"
+  ],
+  "parties": [
+   "who hands over",
+   "who receives"
+  ],
+  "guarantee": "no possession while another is inside; the state is on record",
+  "options": []
+ },
+ {
+  "type": "Escalated claim of arrears up to guarantor, insurer or court",
+  "born": "45-08",
+  "states": [
+   "days late",
+   "reminded",
+   "formally demanded",
+   "agreement",
+   "claim or certificate issued",
+   "in court",
+   "regularised",
+   "uncollectable"
+  ],
+  "parties": [
+   "creditor",
+   "debtor",
+   "guarantor or insurer",
+   "lawyer"
+  ],
+  "guarantee": "no pressure by force or by cutting essential services",
+  "options": [
+   "insurer or guarantor pays",
+   "certified debt"
+  ]
+ },
+ {
+  "type": "Repair with decision on who pays, quote to approve and charge",
+  "born": "45-09",
+  "states": [
+   "reported",
+   "responsibility under review",
+   "awaiting approval",
+   "scheduled",
+   "fixed",
+   "disputed",
+   "reopened",
+   "closed"
+  ],
+  "parties": [
+   "reporter",
+   "manager",
+   "payer",
+   "tradesperson"
+  ],
+  "guarantee": "a danger does not wait for the approval",
+  "options": [
+   "priority path for danger"
+  ]
+ },
+ {
+  "type": "Annual update of a price by index with cap and notice",
+  "born": "45-10",
+  "states": [
+   "upcoming",
+   "calculated",
+   "notified",
+   "objected",
+   "applied",
+   "waived"
+  ],
+  "parties": [
+   "landlord or provider",
+   "customer"
+  ],
+  "guarantee": "never above the cap nor backdated",
+  "options": []
+ },
+ {
+  "type": "End of use with inspection against the inventory and return of the deposit",
+  "born": "45-12",
+  "states": [
+   "notice received",
+   "inspection booked",
+   "keys returned",
+   "settlement under discussion",
+   "returned in full",
+   "returned in part",
+   "in dispute"
+  ],
+  "parties": [
+   "occupant",
+   "owner",
+   "manager"
+  ],
+  "guarantee": "nothing is withheld without itemised justification",
+  "options": []
+ },
+ {
+  "type": "Check of cover and requirements before a service",
+  "born": "46-07",
+  "states": [
+   "not verified",
+   "active",
+   "no agreement",
+   "authorisation missing",
+   "authorisation expired",
+   "ready",
+   "private"
+  ],
+  "parties": [
+   "customer",
+   "agent",
+   "insurer"
+  ],
+  "guarantee": "cover is never assured without verification",
+  "options": []
+ },
+ {
+  "type": "Screening of warning signs before giving a turn",
+  "born": "46-08",
+  "states": [
+   "routine",
+   "priority",
+   "emergency directed",
+   "with professional"
+  ],
+  "parties": [
+   "person",
+   "agent",
+   "professional"
+  ],
+  "guarantee": "no diagnosis; nobody with signs of danger is left waiting",
+  "options": []
+ },
+ {
+  "type": "Availability calendar with view of what a change affects",
+  "born": "46-09",
+  "states": [
+   "open",
+   "blocked",
+   "holiday",
+   "closed with affected appointments"
+  ],
+  "parties": [
+   "professional",
+   "administrator"
+  ],
+  "guarantee": "no hours are offered of who will not be there",
+  "options": []
+ },
+ {
+  "type": "Matching of several parties of similar level with acceptance",
+  "born": "47-01",
+  "states": [
+   "idle",
+   "queued",
+   "match found",
+   "accepting",
+   "cancelled",
+   "assigned"
+  ],
+  "parties": [
+   "participants",
+   "system"
+  ],
+  "guarantee": "nobody is in two matches at once",
+  "options": []
+ },
+ {
+  "type": "Session decided by an authoritative server with signed result",
+  "born": "47-02",
+  "states": [
+   "loading",
+   "warm-up",
+   "in progress",
+   "overtime",
+   "finished",
+   "aborted"
+  ],
+  "parties": [
+   "participants",
+   "server"
+  ],
+  "guarantee": "the client never decides the result",
+  "options": []
+ },
+ {
+  "type": "Disconnection from a shared session with return and growing penalty",
+  "born": "47-03",
+  "states": [
+   "connected",
+   "disconnected",
+   "reconnected",
+   "left",
+   "penalised",
+   "forgiven"
+  ],
+  "parties": [
+   "participant",
+   "team",
+   "server"
+  ],
+  "guarantee": "no penalty for a fault of the server",
+  "options": []
+ },
+ {
+  "type": "Rating and rank by results with seasons",
+  "born": "47-04",
+  "states": [
+   "unranked",
+   "placement",
+   "ranked",
+   "promoted",
+   "demoted",
+   "decay",
+   "season closed"
+  ],
+  "parties": [
+   "participants",
+   "system"
+  ],
+  "guarantee": "a result counts only once",
+  "options": []
+ },
+ {
+  "type": "Purchase with internal balance, with draw and published odds",
+  "born": "47-06",
+  "states": [
+   "offered",
+   "purchased",
+   "drawn",
+   "delivered",
+   "equipped",
+   "returned"
+  ],
+  "parties": [
+   "user",
+   "platform"
+  ],
+  "guarantee": "no balance is taken without delivery",
+  "options": [
+   "draw"
+  ]
+ },
+ {
+  "type": "Progress by levels with rewards in a season",
+  "born": "47-07",
+  "states": [
+   "free track",
+   "premium",
+   "level reached",
+   "claimable",
+   "claimed",
+   "season ended"
+  ],
+  "parties": [
+   "user",
+   "platform"
+  ],
+  "guarantee": "what was unlocked is not withdrawn",
+  "options": []
+ },
+ {
+  "type": "Detection of cheating with ban, restitution to those harmed and appeal",
+  "born": "47-08",
+  "states": [
+   "clean",
+   "suspected",
+   "under review",
+   "suspended",
+   "banned",
+   "appeal open",
+   "overturned"
+  ],
+  "parties": [
+   "platform",
+   "suspect",
+   "those harmed",
+   "reviewer"
+  ],
+  "guarantee": "no permanent ban by number of reports only",
+  "options": []
+ },
+ {
+  "type": "Release with certification, maintenance window and compulsory version",
+  "born": "47-10",
+  "states": [
+   "proposed",
+   "in test",
+   "certification",
+   "scheduled",
+   "maintenance",
+   "live",
+   "hotfixed",
+   "rolled back"
+  ],
+  "parties": [
+   "operations team",
+   "certifier",
+   "users"
+  ],
+  "guarantee": "what is in progress is not cut without protection",
+  "options": []
+ },
+ {
+  "type": "Approved budget shared out by coefficient and issued to each unit",
+  "born": "48-01",
+  "states": [
+   "draft",
+   "reviewed",
+   "issued",
+   "partly paid",
+   "paid",
+   "overdue"
+  ],
+  "parties": [
+   "administrator",
+   "owners"
+  ],
+  "guarantee": "no unit is charged twice nor for what was not approved",
+  "options": []
+ },
+ {
+  "type": "Works approved with special levy, certified progress and retention",
+  "born": "48-07",
+  "states": [
+   "proposed",
+   "quoted",
+   "approved",
+   "rejected",
+   "levy being collected",
+   "in progress",
+   "provisional acceptance",
+   "final acceptance"
+  ],
+  "parties": [
+   "council",
+   "owners",
+   "contractor",
+   "technician"
+  ],
+  "guarantee": "no payment before certified work",
+  "options": []
+ },
+ {
+  "type": "Admission authorised by the host with record of entry and exit",
+  "born": "48-09",
+  "states": [
+   "announced",
+   "waiting for authorisation",
+   "admitted",
+   "refused",
+   "inside",
+   "left"
+  ],
+  "parties": [
+   "visitor",
+   "host",
+   "doorman"
+  ],
+  "guarantee": "nobody enters without the host's authorisation",
+  "options": [
+   "custody of parcels"
+  ]
+ },
+ {
+  "type": "Certificate of no debt with validity and change of holder",
+  "born": "48-11",
+  "states": [
+   "requested",
+   "debt pending",
+   "issued",
+   "expired",
+   "ownership transferred"
+  ],
+  "parties": [
+   "seller",
+   "administrator",
+   "buyer"
+  ],
+  "guarantee": "nobody with a debt is certified as clear",
+  "options": []
+ },
+ {
+  "type": "Handover of a mandate with inventory, signatures and cut-off",
+  "born": "48-12",
+  "states": [
+   "dismissal voted",
+   "in transition",
+   "documents incomplete",
+   "accounts closed",
+   "accepted with observations",
+   "accepted"
+  ],
+  "parties": [
+   "outgoing",
+   "incoming",
+   "assembly",
+   "bank"
+  ],
+  "guarantee": "the outgoing keeps no power after the change",
+  "options": []
+ }
+]

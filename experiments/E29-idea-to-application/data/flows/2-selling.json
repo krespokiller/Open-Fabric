@@ -1,0 +1,1814 @@
+[
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 1,
+  "name": "Seller sign-up and identity verification",
+  "started_by": "A person or company that wants to sell",
+  "steps": [
+   "Seller gives tax id, legal name, bank account and pickup address",
+   "Takes a photo of the ID and a selfie, or uploads company registration and legal representative",
+   "System compares face, document and tax registry, and screens sanctions lists and previously banned accounts",
+   "Doubtful cases go to a risk analyst",
+   "Account opens with a cap on active listings and monthly sales until it has a history"
+  ],
+  "states": [
+   "registered",
+   "documents pending",
+   "in review",
+   "verified with limits",
+   "verified",
+   "rejected",
+   "banned"
+  ],
+  "changes": "The seller can publish and has a balance account where sales money accumulates",
+  "goes_wrong": "A banned seller returns under a relative's ID; the bank account holder does not match the seller; a real small seller is rejected over a blurred photo and gives up",
+  "never": "Pay out money to somebody whose identity was never verified"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 2,
+  "name": "Publish a listing",
+  "started_by": "A seller, by hand, by spreadsheet or through an ERP integration",
+  "steps": [
+   "Seller searches the barcode or title and the system proposes the category and catalogue product",
+   "Fills required attributes, variations, condition, photos, price, stock and warranty",
+   "Chooses listing type (free, classic or premium with interest-free instalments), which sets the commission of roughly 10 to 18 percent",
+   "System checks prohibited items, brand complaints, contact data in photos and duplicated listings",
+   "Listing goes live and is indexed in search"
+  ],
+  "states": [
+   "draft",
+   "under review",
+   "active",
+   "paused",
+   "out of stock",
+   "closed",
+   "removed for infringement"
+  ],
+  "changes": "The product can be found and bought, with a known fee per sale",
+  "goes_wrong": "Wrong category so nobody finds it and the fee is wrong; a counterfeit passes the filter; a misplaced zero publishes a TV at a tenth of its price and hundreds buy it",
+  "never": "Let a prohibited product (weapons, medicines, stolen goods) become buyable"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 3,
+  "name": "Compete for the winning offer on a catalogue page",
+  "started_by": "The system, each time a seller's price, stock or reputation changes",
+  "steps": [
+   "Group all sellers offering the same catalogue product",
+   "Compare final price, instalments, shipping speed, stock location and reputation",
+   "Choose the offer shown under the buy button",
+   "Tell losing sellers the price that would win",
+   "Sellers or their automatic repricing rules react within their minimum price"
+  ],
+  "states": [
+   "winning",
+   "sharing first place",
+   "losing",
+   "not eligible"
+  ],
+  "changes": "Most sales of that product move to a different seller",
+  "goes_wrong": "Two repricing robots push each other below cost; a seller attaches a different product to the page to steal its reviews; the winner has phantom stock",
+  "never": "Change a seller's price without a rule the seller set, or below the minimum the seller set"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 4,
+  "name": "Purchase with a cart of several sellers",
+  "started_by": "A buyer",
+  "steps": [
+   "Buyer adds items from different sellers and picks an address",
+   "System calculates shipping per package, free-shipping threshold and delivery promise for each",
+   "Buyer applies coupon and pays once by card in instalments, wallet balance, bank transfer or cash voucher",
+   "Fraud engine approves, rejects or holds the payment",
+   "Payment is split into one order per seller, stock is discounted and each seller is notified"
+  ],
+  "states": [
+   "cart",
+   "awaiting payment",
+   "payment in review",
+   "paid",
+   "rejected",
+   "cancelled"
+  ],
+  "changes": "One charge to the buyer becomes several orders, each with its own package, fee and held money",
+  "goes_wrong": "Payment is approved but one seller's stock is gone; cash voucher expires after the stock was reserved; a stolen card passes and comes back weeks later as a chargeback",
+  "never": "Charge the buyer twice, or charge for an item without an order that covers it"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 5,
+  "name": "Pre-sale question and answer on the listing",
+  "started_by": "A buyer, or the seller's AI assistant when it answers",
+  "steps": [
+   "Buyer writes a public question, for example whether it fits a 2015 Spark",
+   "Filter blocks phone numbers, links and insults",
+   "Seller or the assistant answers using the listing's attributes, stock and shipping data",
+   "Buyer is notified with a direct link to buy",
+   "Answer stays public for later buyers"
+  ],
+  "states": [
+   "asked",
+   "under moderation",
+   "answered",
+   "unanswered",
+   "deleted"
+  ],
+  "changes": "The buyer has a public answer that also binds the seller in a later claim",
+  "goes_wrong": "Answer arrives hours later and the buyer has already bought elsewhere; the assistant asserts a compatibility that is false; the parties agree to close the deal outside the platform",
+  "never": "Pass personal contact details of one party to the other before there is a paid sale"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 6,
+  "name": "Dispatch through the platform's logistics",
+  "started_by": "A paid order",
+  "steps": [
+   "System assigns the mode: seller drop-off, home pickup, same-day courier or platform warehouse",
+   "Seller prints the label and packs before the cut-off time, for example 13:00",
+   "Seller hands the package over and it is scanned",
+   "Package goes through sorting centre and last-mile route",
+   "Courier delivers with a code word, photo or recipient's ID",
+   "System compares the actual date with the promise"
+  ],
+  "states": [
+   "ready to ship",
+   "label printed",
+   "handed over",
+   "in transit",
+   "out for delivery",
+   "delivered",
+   "failed attempt",
+   "returned to sender",
+   "lost"
+  ],
+  "changes": "The product changes hands and the clock for releasing the seller's money starts",
+  "goes_wrong": "Seller misses the cut-off and the promise breaks; declared weight and size are false and the shipping is undercharged; package is marked delivered but the buyer did not receive it",
+  "never": "Mark as delivered a package with no proof of delivery"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 7,
+  "name": "Send stock to the platform's warehouse",
+  "started_by": "A seller who wants fast shipping",
+  "steps": [
+   "Seller sees the recommended quantities per product based on sales",
+   "Creates an inbound shipment, prints unit labels and books a dock appointment",
+   "Warehouse counts and inspects units",
+   "Units are stored and become available with next-day delivery",
+   "System charges storage and flags slow units after a set number of days"
+  ],
+  "states": [
+   "planned",
+   "scheduled",
+   "in transit",
+   "received",
+   "received with differences",
+   "available",
+   "aged",
+   "withdrawn or discarded"
+  ],
+  "changes": "Physical stock is in the platform's custody and the platform is responsible for it",
+  "goes_wrong": "Seller says 200 units and the warehouse counts 192; labels were swapped between two variations; unsold stock accumulates storage fees higher than its value",
+  "never": "Sell or discard units of one seller as if they belonged to another"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 8,
+  "name": "Buyer claim with purchase protection",
+  "started_by": "A buyer, within about 30 days of delivery",
+  "steps": [
+   "Buyer opens a claim: did not arrive, came damaged, different from the listing, or changed their mind",
+   "Buyer's money is frozen in the seller's balance",
+   "Seller has a few days to respond with refund, replacement or evidence",
+   "If there is no agreement, a mediator reviews chat, photos and tracking",
+   "Decision: full refund, partial refund, return first, or in favour of the seller",
+   "Who absorbs the cost is recorded: seller, carrier or platform"
+  ],
+  "states": [
+   "open",
+   "awaiting seller",
+   "in mediation",
+   "return in progress",
+   "resolved for buyer",
+   "resolved for seller",
+   "appealed"
+  ],
+  "changes": "The money ends with one side and the seller's reputation may be affected",
+  "goes_wrong": "Buyer returns a brick or a used product; seller lets the deadline pass and loses automatically; the mediator decides without reading the evidence",
+  "never": "Release the disputed money to the seller while the claim is still open"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 9,
+  "name": "Return with inspection",
+  "started_by": "An accepted claim or the buyer's right to withdraw",
+  "steps": [
+   "System generates a return label paid by whoever corresponds",
+   "Buyer drops the product within the deadline",
+   "Carrier scans it, which may trigger an instant refund to trusted buyers",
+   "Seller or warehouse inspects condition, serial number and accessories",
+   "Refund is confirmed or disputed",
+   "Unit goes back to stock, to refurbished or to waste, and the commission is reversed"
+  ],
+  "states": [
+   "label issued",
+   "in return transit",
+   "received",
+   "inspected",
+   "refunded",
+   "disputed",
+   "expired"
+  ],
+  "changes": "Buyer has the money back and the unit has a new destination",
+  "goes_wrong": "Refund is issued before inspection and an empty box arrives; the serial number is not the one sold; commission or shipping is not reversed to the seller",
+  "never": "Refund more than the buyer paid for that item"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 10,
+  "name": "Release and withdraw the seller's money",
+  "started_by": "The system when the hold period ends, then the seller",
+  "steps": [
+   "Take the sale amount and subtract commission, instalment cost, shipping, advertising and withheld taxes",
+   "Hold the net amount until some days after delivery, longer for new sellers or poor reputation",
+   "Move it from pending to available",
+   "Seller withdraws to the bank or takes an advance for a fee",
+   "System issues the monthly invoice for fees and a tax withholding certificate"
+  ],
+  "states": [
+   "pending",
+   "held by claim",
+   "available",
+   "advanced",
+   "withdrawal in process",
+   "paid",
+   "bounced"
+  ],
+  "changes": "The seller has the net money and the platform has recognised its commission",
+  "goes_wrong": "Seller does not understand the deductions and complains; the bank account was changed by an account thief; a chargeback arrives when the balance is already zero",
+  "never": "Pay the same sale twice or send money to an account that was changed without strong verification"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 11,
+  "name": "Calculate seller reputation",
+  "started_by": "The system, daily, over the last 60 days or so",
+  "steps": [
+   "Count completed sales, claims, cancellations by the seller and late dispatches",
+   "Exclude cases caused by the carrier or the platform",
+   "Compare the rates with thresholds, for example claims below 1 percent for the top level",
+   "Assign the colour or medal",
+   "Apply the effects: search position, shipping discounts, hold period, limits"
+  ],
+  "states": [
+   "no reputation yet",
+   "red",
+   "orange",
+   "yellow",
+   "light green",
+   "green",
+   "top seller"
+  ],
+  "changes": "The seller's visibility and costs change for the following weeks",
+  "goes_wrong": "A competitor buys and complains on purpose; a postal strike damages thousands of sellers; a seller makes false sales to climb",
+  "never": "Penalise the seller for a delay that the platform's own logistics caused"
+ },
+ {
+  "business": "marketplace of many sellers (like Mercado Libre)",
+  "n": 12,
+  "name": "Sponsored listings campaign",
+  "started_by": "A seller or their advertising agent",
+  "steps": [
+   "Seller chooses products, daily budget and target ratio of ad cost to sales, for example 8 percent",
+   "System runs an auction for each search among relevant ads",
+   "Listing appears labelled as sponsored",
+   "Each valid click is charged and invalid clicks are filtered",
+   "Sales within the attribution window are credited to the ad",
+   "Budget runs out or is adjusted automatically"
+  ],
+  "states": [
+   "draft",
+   "active",
+   "limited by budget",
+   "paused",
+   "ended"
+  ],
+  "changes": "The listing receives paid visits and the seller owes the click cost",
+  "goes_wrong": "The ad spends on a product without stock; own or competitor clicks consume the budget; the ad takes credit for sales that would have happened anyway",
+  "never": "Spend more than the budget authorised by the seller"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 1,
+  "name": "Plan and buy a collection",
+  "started_by": "The brand's designer and buyer, 4 to 8 months before the season",
+  "steps": [
+   "Define styles, fabrics, target price and margin per garment",
+   "Review samples and approve the fit on a model",
+   "Decide quantity per style, colour and size with a size curve such as 1-2-3-2-1",
+   "Place the production order with the workshop, with a deposit of 30 to 50 percent",
+   "Follow cutting, sewing and finishing milestones",
+   "Fix the launch date"
+  ],
+  "states": [
+   "sketch",
+   "sample",
+   "sample approved",
+   "ordered",
+   "in production",
+   "in transit",
+   "received",
+   "cancelled"
+  ],
+  "changes": "There is committed money and a dated quantity of garments per size",
+  "goes_wrong": "The size curve is wrong and only XS and XXL remain; the workshop delivers after the season begins; the production fabric shrinks more than the sample",
+  "never": "Start mass production without an approved sample"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 2,
+  "name": "Receive and inspect a batch from the workshop",
+  "started_by": "The arrival of the workshop's delivery",
+  "steps": [
+   "Count units per style, colour and size against the production order",
+   "Inspect a sample for measurements, seams, stains and shade",
+   "Separate seconds and send repairs back",
+   "Label with barcode, composition and care instructions",
+   "Enter units per size into sellable stock",
+   "Pay the balance less discounts for defects"
+  ],
+  "states": [
+   "expected",
+   "counted",
+   "in inspection",
+   "accepted",
+   "accepted with discount",
+   "rejected",
+   "stored"
+  ],
+  "changes": "Sellable units per size exist and the workshop's debt is settled",
+  "goes_wrong": "Labels say M on garments measured as S; two dye lots of the same colour do not match; units enter the system before inspection and are sold with defects",
+  "never": "Sell garments whose fabric composition label is false or missing"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 3,
+  "name": "Launch a drop",
+  "started_by": "The brand's marketing team, on an announced date and time",
+  "steps": [
+   "Shoot photos and video on models of several sizes and write the product pages with measurements",
+   "Load price, stock per size and hidden publication date",
+   "Announce on Instagram and TikTok and collect a waiting list",
+   "Open early access to the best customers, for example one hour before",
+   "Publish to all with a limit per person",
+   "Close sold-out sizes and open the restock list"
+  ],
+  "states": [
+   "in preparation",
+   "scheduled",
+   "early access",
+   "live",
+   "sold out",
+   "archived"
+  ],
+  "changes": "The collection is on sale and much of it may sell in the first hours",
+  "goes_wrong": "The site falls over at the announced minute; bots buy the limited pieces for resale; the photo colour does not match the garment and returns multiply",
+  "never": "Sell more units of a size than exist"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 4,
+  "name": "Size advice",
+  "started_by": "A shopper who hesitates between two sizes, answered by a size guide, an advisor or an AI agent",
+  "steps": [
+   "Ask height, weight, usual size and preferred fit, or a garment that fits them well",
+   "Compare with the garment's real measurements, stretch and cut",
+   "Look at returns of that style because of size",
+   "Recommend one size and explain why, for example it runs small so take an L",
+   "Shopper adds it to the cart",
+   "Record the advice so it can be compared with the later return"
+  ],
+  "states": [
+   "asked",
+   "recommended",
+   "bought",
+   "kept",
+   "returned because of size"
+  ],
+  "changes": "The shopper buys one size with confidence instead of two or none",
+  "goes_wrong": "The table is of the body but the shopper reads it as garment measurements; the advisor assures it will fit without knowing the cut; the advised size is sold out and another is pushed",
+  "never": "Comment on the shopper's body in a humiliating way or invent a measurement"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 5,
+  "name": "Online checkout",
+  "started_by": "A shopper with a cart",
+  "steps": [
+   "Choose size and colour and see delivery cost and date",
+   "Enter address and pay by card, bank transfer, buy-now-pay-later or cash on delivery",
+   "Apply first-purchase coupon or gift card",
+   "Fraud check and stock reservation per size",
+   "Order confirmation and electronic invoice by email or WhatsApp"
+  ],
+  "states": [
+   "cart",
+   "reserved",
+   "awaiting payment",
+   "paid",
+   "payment failed",
+   "cancelled"
+  ],
+  "changes": "There is a paid order and those sizes are no longer available to others",
+  "goes_wrong": "Shipping cost appears only at the end and the shopper leaves; the bank transfer is confirmed after the reservation was released; the coupon stacks on a sale item and the margin disappears",
+  "never": "Take the payment and leave the shopper without an order or a confirmation"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 6,
+  "name": "Recover an abandoned cart",
+  "started_by": "The system, about one hour after the shopper leaves",
+  "steps": [
+   "Detect a cart with contact details and no payment",
+   "Check consent, that there was no purchase through another channel and that the size is still in stock",
+   "Send a reminder with the photo of the garment",
+   "After a day, resolve doubts about size or offer free shipping",
+   "Stop on purchase, on opt-out or after 2 or 3 messages"
+  ],
+  "states": [
+   "abandoned",
+   "first message",
+   "second message",
+   "recovered",
+   "expired",
+   "opted out"
+  ],
+  "changes": "The sale is recovered or the cart is closed as lost with a reason",
+  "goes_wrong": "The message arrives after the person has bought; customers learn to abandon to get the discount; the reminder shows a size that sold out",
+  "never": "Write to somebody who asked not to be contacted"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 7,
+  "name": "Pick, pack and ship",
+  "started_by": "A paid order",
+  "steps": [
+   "Allocate the garment from the warehouse or a physical shop that has the size",
+   "Print the picking list and scan the garment's barcode",
+   "Check for stains, fold and pack with branded paper and return card",
+   "Generate the courier waybill and hand it over",
+   "Customer follows the tracking and receives the parcel"
+  ],
+  "states": [
+   "to prepare",
+   "picking",
+   "packed",
+   "handed to courier",
+   "in transit",
+   "delivered",
+   "incident",
+   "returned to sender"
+  ],
+  "changes": "The garment left the stock and is with the customer",
+  "goes_wrong": "The last unit in the system is not on the shelf or is in the fitting room; black M goes out instead of black S; cash-on-delivery customer refuses the parcel",
+  "never": "Send another colour or size without asking the customer"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 8,
+  "name": "Exchange for another size",
+  "started_by": "A customer, usually within 30 days",
+  "steps": [
+   "Customer enters the order number and picks the new size",
+   "System checks the deadline, that it is not underwear or a final-sale item, and that the new size exists",
+   "Reserve the new size",
+   "Courier collects one garment and delivers the other, or the customer goes to a shop",
+   "Check tags and wear",
+   "Return the first garment to stock and charge or refund any price difference"
+  ],
+  "states": [
+   "requested",
+   "approved",
+   "new size reserved",
+   "in transit",
+   "inspected",
+   "completed",
+   "rejected"
+  ],
+  "changes": "The sale is kept and the stock moves one unit between two sizes",
+  "goes_wrong": "The desired size sells out while the parcel travels; the garment comes back worn, with perfume or without tag; the price was lowered between purchase and exchange and nobody knows which one applies",
+  "never": "Leave the customer with neither the garment nor the money"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 9,
+  "name": "Return and refund",
+  "started_by": "A customer who does not want the garment",
+  "steps": [
+   "Customer gives the reason: fit, colour, quality, late",
+   "Receives a label or drop-off point, free or with a fee",
+   "Garment arrives and is inspected",
+   "Offer store credit with a bonus or refund to the original payment method",
+   "Issue a credit note and refund within the legal deadline",
+   "Decide: back to rack, wash and press, outlet or donation"
+  ],
+  "states": [
+   "requested",
+   "in transit",
+   "received",
+   "approved",
+   "refunded",
+   "store credit issued",
+   "rejected"
+  ],
+  "changes": "The sale is reversed and the reason feeds the design and size guide",
+  "goes_wrong": "Customer wears it to one event and returns it; the refund takes weeks because the warehouse did not register the arrival; returned garments pile up until the season is over",
+  "never": "Deny the refund that the law grants for distance purchases"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 10,
+  "name": "End-of-season markdown",
+  "started_by": "The commercial team, when sell-through is behind plan",
+  "steps": [
+   "Measure the percentage sold per style and weeks remaining",
+   "Set steps, for example 20, then 40, then 60 percent",
+   "Check the margin and the price that was really charged before",
+   "Change prices at the same time on the site, shops and ads",
+   "Mark conditions for exchange of sale items",
+   "Send what is left to the outlet, bulk buyer or donation"
+  ],
+  "states": [
+   "full price",
+   "first markdown",
+   "second markdown",
+   "final sale",
+   "liquidated"
+  ],
+  "changes": "Money and space are freed for the next collection at a lower margin",
+  "goes_wrong": "Discount is given on styles that were selling well alone; those who bought last week demand the difference; web and shop show different prices",
+  "never": "Raise the price first in order to announce a false discount"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 11,
+  "name": "Collaboration with an influencer",
+  "started_by": "The brand or the creator",
+  "steps": [
+   "Agree on fee, garments, number of posts and commission of perhaps 10 percent with a personal code",
+   "Send garments in their size",
+   "Review the draft without altering the honest opinion",
+   "Creator publishes with the advertising label",
+   "Track sales by code and link",
+   "Pay fee and commission after the return window"
+  ],
+  "states": [
+   "proposed",
+   "agreed",
+   "garments sent",
+   "content in review",
+   "published",
+   "measured",
+   "paid",
+   "breached"
+  ],
+  "changes": "The brand has content and attributable sales, and the creator is paid",
+  "goes_wrong": "Creator takes the garments and does not publish; the code leaks to coupon sites and absorbs organic sales; followers are fake",
+  "never": "Publish paid content as if it were a spontaneous recommendation"
+ },
+ {
+  "business": "own online shop of a clothing brand",
+  "n": 12,
+  "name": "Restock of a bestseller",
+  "started_by": "The system or the buyer, when a size runs out quickly",
+  "steps": [
+   "Detect weekly sales against weeks of cover for each size",
+   "Count the people on the notify-me list",
+   "Check with the workshop fabric in stock and lead time, for example 25 days",
+   "Order the missing sizes only or open a pre-sale with a date",
+   "On arrival, serve pre-sales first and then notify the list in turns"
+  ],
+  "states": [
+   "low",
+   "sold out",
+   "reorder decided",
+   "in production",
+   "pre-sale open",
+   "back in stock",
+   "discontinued"
+  ],
+  "changes": "The style is sold again without waiting for another season",
+  "goes_wrong": "The reorder arrives when the trend is over; the new batch has a different shade; the notice goes to 2,000 people for 40 units",
+  "never": "Promise a restock date that the workshop has not confirmed"
+ },
+ {
+  "business": "live sales by video",
+  "n": 1,
+  "name": "Schedule and prepare the live show",
+  "started_by": "The seller or host, days before",
+  "steps": [
+   "Choose date, time and platform such as TikTok, Instagram, Facebook or own app",
+   "Order the product run-down with opening hook, star items and closing",
+   "Assign each item a short code or number, live price and available units",
+   "Prepare set, lights, samples, second person for the chat and stable internet",
+   "Announce with teaser and reminder button"
+  ],
+  "states": [
+   "idea",
+   "scheduled",
+   "announced",
+   "rehearsed",
+   "ready",
+   "cancelled"
+  ],
+  "changes": "There is a running order with codes, stock and an audience that signed up for the reminder",
+  "goes_wrong": "The codes on the labels do not match those in the system; the star product did not arrive; nobody was told and 12 people connect",
+  "never": "Announce a price or product that will not really be available"
+ },
+ {
+  "business": "live sales by video",
+  "n": 2,
+  "name": "Run the live broadcast",
+  "started_by": "The host at the announced time",
+  "steps": [
+   "Go on air, greet by name and explain how to buy",
+   "Show each item, size, texture and flaws in 2 to 5 minutes",
+   "Producer pins the item and opens its sale",
+   "Host reads questions and reacts to the counter of units",
+   "Close the item, move to the next and repeat for late arrivals",
+   "End with last chances and date of the next show"
+  ],
+  "states": [
+   "waiting room",
+   "on air",
+   "item open",
+   "item closed",
+   "paused",
+   "ended",
+   "cut by the platform"
+  ],
+  "changes": "Items have been sold in minutes and a recording and list of claims remain",
+  "goes_wrong": "Internet drops in the middle of the star item; the pinned item is not the one shown; the platform cuts the show for a rule or music copyright",
+  "never": "Leave an item open for sale after the host said it was sold out"
+ },
+ {
+  "business": "live sales by video",
+  "n": 3,
+  "name": "Claim an item by comment",
+  "started_by": "A viewer who writes the code, for example 'MINE 27 size M'",
+  "steps": [
+   "System reads comments in arrival order and recognises code, size and quantity",
+   "Checks the unit is still free and that the viewer is not blocked",
+   "Assigns it to the first valid comment and puts the next ones in a waiting line",
+   "Host announces the winner by username",
+   "Viewer receives a private message with the basket link"
+  ],
+  "states": [
+   "comment read",
+   "ambiguous",
+   "claimed",
+   "waiting line",
+   "released",
+   "rejected"
+  ],
+  "changes": "A specific unit is reserved in the name of one viewer",
+  "goes_wrong": "Two people write in the same second and the platform shows them in a different order on each phone; the comment says '27' without size; the platform delays or hides comments and the claim is lost",
+  "never": "Assign the same unit to two people"
+ },
+ {
+  "business": "live sales by video",
+  "n": 4,
+  "name": "Live auction of a piece",
+  "started_by": "The host, on a unique item",
+  "steps": [
+   "State the starting price, minimum increase and duration, for example 30 seconds",
+   "Viewers bid by button or comment",
+   "Each valid bid shows the leading user and extends the clock if it comes in the last seconds",
+   "Host counts down and closes",
+   "Winner's saved card is charged or a payment deadline begins",
+   "If the winner does not pay, offer to the second bidder or repeat"
+  ],
+  "states": [
+   "announced",
+   "open",
+   "extended",
+   "closed with winner",
+   "no bids",
+   "unpaid",
+   "reassigned"
+  ],
+  "changes": "The piece has an owner and a price fixed by the public",
+  "goes_wrong": "Bid enters late because of the 5 to 15 second video delay; a friend of the seller inflates the price; the winner disappears",
+  "never": "Accept a bid received after the official close, or use false bids"
+ },
+ {
+  "business": "live sales by video",
+  "n": 5,
+  "name": "Collect payment for claimed baskets",
+  "started_by": "The system at the claim or at the end of the show",
+  "steps": [
+   "Join all claims of the viewer in one basket",
+   "Send the total with combined shipping by private message or WhatsApp",
+   "Give a deadline, for example 24 hours or before midnight",
+   "Receive card, bank transfer or wallet and check the transfer actually entered the account",
+   "Remind once before the expiry",
+   "Confirm or release"
+  ],
+  "states": [
+   "open basket",
+   "invoiced",
+   "receipt received",
+   "paid",
+   "reminded",
+   "expired"
+  ],
+  "changes": "Claims become real sales, or units are free again",
+  "goes_wrong": "Buyer sends an edited transfer receipt; between 20 and 40 percent never pay; the message ends up in the hidden requests folder",
+  "never": "Consider a basket paid by a screenshot alone"
+ },
+ {
+  "business": "live sales by video",
+  "n": 6,
+  "name": "Handle non-payers",
+  "started_by": "The system when the payment deadline expires",
+  "steps": [
+   "Release the item and offer it to the first person in the waiting line",
+   "Record the unpaid claim in the buyer's history",
+   "Warn at the first, require a deposit at the second and block at the third",
+   "Hear the buyer who had a valid reason",
+   "Put what nobody took in the next show or the catalogue"
+  ],
+  "states": [
+   "expired",
+   "offered to next",
+   "warned",
+   "deposit required",
+   "blocked",
+   "rehabilitated"
+  ],
+  "changes": "The unit has another chance and repeat non-payers cannot reserve for free",
+  "goes_wrong": "The original buyer pays just when the item was given to another; a good customer is blocked over a payment that did arrive; the blocked person returns with another account",
+  "never": "Expose on camera the name or debt of the person who did not pay"
+ },
+ {
+  "business": "live sales by video",
+  "n": 7,
+  "name": "Flash offer with countdown during the show",
+  "started_by": "The host or producer, to lift the audience",
+  "steps": [
+   "Define the item, price, units and minutes, for example 50 units at half price for 5 minutes",
+   "Check the minimum price allowed and the stock",
+   "Launch the banner with the counter",
+   "System applies the price only in that window",
+   "Close by time or units, whichever comes first",
+   "Return to normal price"
+  ],
+  "states": [
+   "prepared",
+   "live",
+   "sold out",
+   "time over",
+   "withdrawn"
+  ],
+  "changes": "A burst of sales took place at a special price that no longer exists",
+  "goes_wrong": "The buyer adds in time but pays after and sees the full price; the host says a price different from the one loaded; the offer remains active all night",
+  "never": "Restart a fake countdown to create false urgency"
+ },
+ {
+  "business": "live sales by video",
+  "n": 8,
+  "name": "Moderate and answer the chat",
+  "started_by": "Viewers' comments, attended by a moderator or an AI agent",
+  "steps": [
+   "Classify comments: claim, question, complaint, insult, scam link",
+   "Answer price, sizes, shipping and payment in the chat",
+   "Pass to the host the questions worth showing on camera",
+   "Hide insults and accounts pretending to be the shop",
+   "Take order problems to a private conversation"
+  ],
+  "states": [
+   "incoming",
+   "answered",
+   "passed to host",
+   "taken to private",
+   "hidden",
+   "user muted"
+  ],
+  "changes": "Viewers know what they need to buy and the chat stays readable",
+  "goes_wrong": "An impostor writes to buyers asking for payment to another account; the agent takes a complaint for a claim; 300 comments per minute bury the real questions",
+  "never": "Publish in the chat an address, phone number or payment detail of a buyer"
+ },
+ {
+  "business": "live sales by video",
+  "n": 9,
+  "name": "Pack orders after the show with combined shipping",
+  "started_by": "The end of the show or of the buyer's accumulation week",
+  "steps": [
+   "Take the units from the set and match them with their codes",
+   "Group everything each buyer won, even from several shows if they accumulate",
+   "Check paid and address complete",
+   "Pack, photograph the content and print the waybill",
+   "Dispatch in one batch, sometimes 200 parcels the next day"
+  ],
+  "states": [
+   "to gather",
+   "accumulating",
+   "complete",
+   "item missing",
+   "packed",
+   "dispatched",
+   "delivered"
+  ],
+  "changes": "Each buyer receives one parcel with all their items and pays one shipping",
+  "goes_wrong": "Unique pieces are swapped between two buyers; the item shown on camera was damaged or lost on the set; the buyer accumulates for weeks and forgets",
+  "never": "Send a unique piece to someone who did not win it"
+ },
+ {
+  "business": "live sales by video",
+  "n": 10,
+  "name": "Claim that it was not as shown",
+  "started_by": "A buyer after receiving the parcel",
+  "steps": [
+   "Buyer writes with photos and the item code",
+   "Seller finds the minute of the recording where it was shown",
+   "Compare what was said about size, condition and flaws with what arrived",
+   "Offer refund, partial refund or exchange if there is another unit",
+   "Register the cause: lighting, description, transport"
+  ],
+  "states": [
+   "reported",
+   "recording reviewed",
+   "accepted",
+   "partially accepted",
+   "rejected",
+   "closed"
+  ],
+  "changes": "The dispute is settled with the recording as evidence",
+  "goes_wrong": "The recording was deleted by the platform; ring light changed the colour; it is a unique piece and there is no replacement",
+  "never": "Deny a flaw that the host did not mention on camera"
+ },
+ {
+  "business": "live sales by video",
+  "n": 11,
+  "name": "Contract and settle a guest host or creator",
+  "started_by": "The brand that wants to sell with someone else's audience",
+  "steps": [
+   "Agree fixed fee, commission of perhaps 5 to 20 percent, hours and exclusivity",
+   "Send samples, facts that may be said and forbidden claims",
+   "Creator broadcasts with the brand's product link",
+   "Attribute sales during the show and in the following hours",
+   "Subtract cancellations, non-payment and returns",
+   "Pay and share the results"
+  ],
+  "states": [
+   "negotiating",
+   "signed",
+   "samples sent",
+   "broadcast done",
+   "in reconciliation",
+   "settled",
+   "disputed"
+  ],
+  "changes": "The brand sold to a new audience and the creator has commission on net sales",
+  "goes_wrong": "Creator claims a cream cures acne; the figures of the platform and the brand do not agree; high sales in the show and half are returned",
+  "never": "Hide from the audience that the creator is paid, or allow a health promise without support"
+ },
+ {
+  "business": "live sales by video",
+  "n": 12,
+  "name": "Reuse the recording as replay and clips",
+  "started_by": "The producer or an AI editor, after the show",
+  "steps": [
+   "Mark the minute at which each item appears",
+   "Cut clips of 30 to 60 seconds of the items that still have stock",
+   "Link each clip to its product at the current price",
+   "Publish the replay and clips, with no live-only prices",
+   "Measure sales and withdraw clips when stock ends"
+  ],
+  "states": [
+   "recorded",
+   "segmented",
+   "in review",
+   "published",
+   "outdated",
+   "withdrawn"
+  ],
+  "changes": "The show keeps selling to people who were not connected",
+  "goes_wrong": "Viewer of the replay comments 'mine' on an item sold the day before; the clip repeats a price that expired; music in the background blocks the video",
+  "never": "Take claims from a replay as if they were live"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 1,
+  "name": "Register a neighbourhood shop",
+  "started_by": "A field representative, or the shopkeeper by app or WhatsApp",
+  "steps": [
+   "Take shop name, owner, ID or tax number, phone and photo of the front",
+   "Fix the location by GPS, since many addresses are informal",
+   "Classify type and size: corner shop, bakery, bar, mini-market",
+   "Assign route, visit day, delivery day and price list",
+   "Check it is not already a customer under a relative's name",
+   "Offer a first order with cash payment"
+  ],
+  "states": [
+   "prospect",
+   "visited",
+   "registered",
+   "active",
+   "inactive",
+   "duplicate",
+   "closed"
+  ],
+  "changes": "The shop is on a route and can order at wholesale price",
+  "goes_wrong": "The representative registers false shops to reach the target; the pin is two blocks away and the truck does not find it; the same shop is opened twice to obtain credit again",
+  "never": "Give credit to a shop that nobody has visited or verified"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 2,
+  "name": "Representative's daily visit route",
+  "started_by": "The daily plan of the sales representative, 25 to 50 shops",
+  "steps": [
+   "Load the route with last purchases, debts and promotions of each shop",
+   "Arrive, check in by GPS and greet the shopkeeper",
+   "Look at the shelf and note what is missing and what the competition offers",
+   "Suggest the order based on their rotation",
+   "Take the order on the phone, even without signal",
+   "Record the reason if they do not buy",
+   "Close the day with effectiveness and sales"
+  ],
+  "states": [
+   "planned",
+   "on route",
+   "visited with order",
+   "visited without order",
+   "closed shop",
+   "not visited"
+  ],
+  "changes": "Orders were taken for next-day delivery and there is fresh information of the shelf",
+  "goes_wrong": "The owner is not there and the employee cannot decide; the representative checks in from home; orders taken offline are not synchronised before the cut-off",
+  "never": "Load products the shopkeeper did not ask for"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 3,
+  "name": "Order by app or WhatsApp",
+  "started_by": "The shopkeeper, often at night after closing, or an agent that suggests the replenishment",
+  "steps": [
+   "Shopkeeper writes or speaks, for example 'send me two trays of eggs and the usual soda'",
+   "Agent interprets product, brand, presentation and quantity against the history",
+   "Shows price per case and per unit, promotions and whether the minimum order is met",
+   "Shopkeeper corrects and confirms",
+   "System checks stock, credit and cut-off, for example 18:00 for tomorrow",
+   "Confirms total and delivery day"
+  ],
+  "states": [
+   "draft",
+   "to clarify",
+   "below minimum",
+   "confirmed",
+   "on credit hold",
+   "assigned to route",
+   "cancelled"
+  ],
+  "changes": "A firm order is on tomorrow's delivery",
+  "goes_wrong": "'A soda' is understood as one unit and not one case of 12; the usual brand is out of stock and is replaced without notice; the order comes in five minutes after the cut-off",
+  "never": "Confirm an order by assumption when the quantity is not clear"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 4,
+  "name": "Price list and promotions by segment",
+  "started_by": "The commercial manager, usually weekly or when a manufacturer changes price",
+  "steps": [
+   "Receive the manufacturer's new price and discount agreement",
+   "Calculate prices per segment, city and volume scale, for example 5 percent from 10 cases",
+   "Define combos such as buy 12 and get 1 free, with start, end and funding by the manufacturer",
+   "Check minimum margin and regulated prices",
+   "Publish to app, representatives and invoice at the same time",
+   "Claim the promotion money from the manufacturer"
+  ],
+  "states": [
+   "draft",
+   "approved",
+   "scheduled",
+   "in force",
+   "expired",
+   "claimed from the manufacturer"
+  ],
+  "changes": "Everyone sells with the same new price and part of the discount will be recovered",
+  "goes_wrong": "The representative quotes the old price and the invoice comes with the new; a large buyer splits the combo to resell it; the manufacturer rejects the refund for lack of evidence",
+  "never": "Invoice a price higher than the one confirmed in the order"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 5,
+  "name": "Give and adjust working credit",
+  "started_by": "The shopkeeper who asks to pay later, or the system on seeing good history",
+  "steps": [
+   "Review weeks of purchase, payment punctuality and, with permission, credit bureau",
+   "Set a small limit, for example the value of one weekly order, and a term of 7 to 15 days",
+   "Shopkeeper accepts the conditions on the phone with a code",
+   "Each order on credit uses the limit and each payment frees it",
+   "Raise, freeze or lower according to behaviour"
+  ],
+  "states": [
+   "not eligible",
+   "offered",
+   "active",
+   "limit used",
+   "frozen",
+   "overdue",
+   "cancelled"
+  ],
+  "changes": "The shop can stock up without cash and the distributor carries a debt",
+  "goes_wrong": "The shop pays one supplier with the credit of another and falls in a chain; it is measured by purchases inflated by the representative; the owner dies or sells the shop with debt",
+  "never": "Raise the debt without the shopkeeper's explicit acceptance of the term and cost"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 6,
+  "name": "Prepare the night load and route the trucks",
+  "started_by": "The cut-off of the day's orders",
+  "steps": [
+   "Add up all orders and compare them with the stock",
+   "Distribute what is short according to a rule and notify",
+   "Assign shops to trucks by zone, weight, volume and opening hours",
+   "Pick by wave and stage each order in inverse order of delivery",
+   "Load, count with the driver and deliver invoices and change",
+   "Truck leaves around 5 or 6 in the morning"
+  ],
+  "states": [
+   "closed for orders",
+   "allocated",
+   "picking",
+   "staged",
+   "loaded",
+   "departed"
+  ],
+  "changes": "Each truck has 30 to 60 deliveries, an ordered route and a responsible driver",
+  "goes_wrong": "Heavy boxes over the eggs; the driver signs for a load that he did not count; a restricted street or market day blocks the planned order",
+  "never": "Let a truck leave with goods that are not covered by an invoice or transport document"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 7,
+  "name": "Deliver to the shop and collect cash",
+  "started_by": "The driver on arriving at each shop",
+  "steps": [
+   "Announce the arrival and unload",
+   "Shopkeeper counts the boxes and checks expiry dates",
+   "Adjust the invoice for missing, damaged or rejected items",
+   "Collect in cash, by QR transfer or charge to credit",
+   "Obtain signature or code",
+   "Record returnable crates and bottles left and collected"
+  ],
+  "states": [
+   "on the way",
+   "at the shop",
+   "delivered in full",
+   "delivered in part",
+   "rejected",
+   "shop closed",
+   "rescheduled"
+  ],
+  "changes": "Goods are in the shop, and money or debt and containers are recorded",
+  "goes_wrong": "The shopkeeper has no cash until the afternoon; the transfer does not appear for lack of signal; the driver is robbed with the day's cash",
+  "never": "Leave goods without a record of who received them and how they are paid"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 8,
+  "name": "Settle the truck at the end of the day",
+  "started_by": "The driver on returning to the warehouse",
+  "steps": [
+   "Count returned goods and empty containers",
+   "Count cash, transfers and credit notes",
+   "Compare with load less deliveries",
+   "Explain differences and charge or clear them by policy",
+   "Deposit the cash in the safe or bank",
+   "Close the route and release the driver"
+  ],
+  "states": [
+   "returned",
+   "goods counted",
+   "money counted",
+   "squared",
+   "with shortage",
+   "closed"
+  ],
+  "changes": "Load, sales, returns and money are reconciled per truck",
+  "goes_wrong": "Shortage of a case that nobody can explain; a transfer is entered twice; false notes; the return is not put back to stock and tomorrow there is a phantom shortage",
+  "never": "Close the route with an unexplained difference hidden as a return"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 9,
+  "name": "Collect overdue credit",
+  "started_by": "The system one day after the due date, with an agent, call or representative",
+  "steps": [
+   "Remind before the due date and on the day",
+   "If overdue, write by WhatsApp with the amount, invoice and payment link",
+   "Listen: did not sell, was not delivered in full, already paid",
+   "Agree a date or two or three instalments",
+   "Freeze new credit but allow cash orders",
+   "Representative visits and after about 60 days it goes to legal collection or write-off"
+  ],
+  "states": [
+   "to fall due",
+   "due today",
+   "overdue",
+   "promise to pay",
+   "promise broken",
+   "instalment plan",
+   "paid",
+   "written off"
+  ],
+  "changes": "The debt is paid, reorganised or recognised as lost",
+  "goes_wrong": "Collecting from a shop whose delivery was incomplete; the representative received the cash and did not hand it in; so much pressure that a customer of years moves to the competition",
+  "never": "Threaten, shame before neighbours or collect outside legal hours"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 10,
+  "name": "Change damaged or expired products",
+  "started_by": "The shopkeeper or representative who sees the product on the shelf",
+  "steps": [
+   "Photograph the lot, date and quantity",
+   "Check that the product was sold by the distributor and meets the manufacturer's policy, for example up to 30 days before expiry",
+   "Approve exchange or credit note",
+   "Driver collects it on the next delivery",
+   "Warehouse separates it, destroys it with a certificate and claims it from the manufacturer"
+  ],
+  "states": [
+   "reported",
+   "approved",
+   "rejected",
+   "collected",
+   "credited",
+   "destroyed",
+   "recovered from manufacturer"
+  ],
+  "changes": "The shop recovers its money and the bad product leaves the street",
+  "goes_wrong": "The shopkeeper returns what was bought elsewhere; the driver collects without leaving proof; expired goods return to the good shelf",
+  "never": "Resell or relabel an expired product"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 11,
+  "name": "Replenish the distributor's own warehouse",
+  "started_by": "The buyer or the system when cover falls below the reorder point",
+  "steps": [
+   "Calculate sales by product, seasonal peaks and paydays",
+   "Take into account the manufacturer's minimum, truckload and lead time of 2 to 10 days",
+   "Send the purchase order and book the unloading",
+   "Receive by lot and expiry, check invoice and differences",
+   "Store so that the first to expire is the first out",
+   "Record the volume bonus towards the quarterly target"
+  ],
+  "states": [
+   "suggested",
+   "ordered",
+   "confirmed",
+   "in transit",
+   "received",
+   "received with differences",
+   "invoiced"
+  ],
+  "changes": "There is stock to fulfil the following days and a debt to the manufacturer",
+  "goes_wrong": "The manufacturer sends short dates; they overbuy to win the bonus and it expires; the best-selling beer is missing before a long weekend",
+  "never": "Receive a food product without lot or with an unreadable expiry date"
+ },
+ {
+  "business": "wholesale to small neighbourhood shops",
+  "n": 12,
+  "name": "Shelf execution and manufacturer's display",
+  "started_by": "The manufacturer's trade agreement with the distributor",
+  "steps": [
+   "Choose shops and place a fridge, rack or poster on loan with a signed form",
+   "Agree the reward for keeping the planogram, for example one free case a month",
+   "Representative photographs the shelf at each visit",
+   "Image recognition measures presence, position and competitors in the fridge",
+   "Give the reward or ask for correction",
+   "Collect the equipment if it is not used"
+  ],
+  "states": [
+   "proposed",
+   "installed",
+   "complies",
+   "does not comply",
+   "rewarded",
+   "removed",
+   "lost"
+  ],
+  "changes": "The brand is visible in the shop and there is evidence for the manufacturer to pay",
+  "goes_wrong": "An old photo is reused; the fridge ends up in the owner's house or full of a rival brand; the shopkeeper does not receive the promised reward",
+  "never": "Take the equipment or reward away without telling the shopkeeper why"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 1,
+  "name": "Instant quote for a person's car",
+  "started_by": "An owner who wants to sell",
+  "steps": [
+   "Enter plate, make, model, version, year, mileage and city",
+   "System looks for comparable sales, listings and price guide",
+   "Subtract expected repair, margin and time in stock",
+   "Show a range or conditional offer valid for some days, for example 7",
+   "Book the inspection at home or at the centre"
+  ],
+  "states": [
+   "requested",
+   "version to confirm",
+   "quoted",
+   "inspection booked",
+   "expired",
+   "not of interest"
+  ],
+  "changes": "The owner has a conditional figure and an appointment",
+  "goes_wrong": "Version is wrong and the value moves 15 percent; the owner hides a crash; the price guide lags behind the market after a change in new-car prices",
+  "never": "Present the conditional quote as a firm price"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 2,
+  "name": "Mechanical and body inspection",
+  "started_by": "The appointment of a car to buy or consign",
+  "steps": [
+   "Verify chassis, engine and plate numbers against the ownership card",
+   "Go through 150 to 240 points: engine, gearbox, brakes, tyres, structure, paint thickness, electronics",
+   "Read the fault computer and contrast the mileage with the wear and service history",
+   "Road test",
+   "Photograph defects and estimate reconditioning cost",
+   "Give a verdict"
+  ],
+  "states": [
+   "booked",
+   "in inspection",
+   "approved",
+   "approved with repairs",
+   "rejected",
+   "owner did not come"
+  ],
+  "changes": "There is a dated technical report that supports the final price",
+  "goes_wrong": "Odometer rolled back and not noticed; structural damage hidden under good paint; the inspector copies the previous report under pressure of appointments",
+  "never": "Hide from the report structural damage, flood or altered numbers"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 3,
+  "name": "Check legal history and debts",
+  "started_by": "The buyer, before paying for the car",
+  "steps": [
+   "Consult registry of ownership, transfers and theft reports",
+   "Look for liens, embargoes, fines, unpaid tax and valid insurance and technical review",
+   "Check that the seller is the owner or holds a valid power of attorney",
+   "If there is a pledge, request the settlement letter from the bank",
+   "Decide: clean, fixable with a deduction or do not buy"
+  ],
+  "states": [
+   "consulted",
+   "clean",
+   "debts to settle",
+   "lien to lift",
+   "blocked",
+   "rejected"
+  ],
+  "changes": "It is known whether ownership can be transferred and what must be paid first",
+  "goes_wrong": "An embargo is registered between the check and the transfer; the seller uses a forged power of attorney; fines from another city do not appear in the consultation",
+  "never": "Pay for a car reported stolen or that cannot be transferred"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 4,
+  "name": "Buy the car from its owner",
+  "started_by": "The owner who accepts the final offer after inspection",
+  "steps": [
+   "Adjust the quote with findings and explain the deduction",
+   "Negotiate and sign the purchase contract with date and time of handover",
+   "Pay off the lien to the bank first if there is one",
+   "Pay the owner by traceable transfer, in full or with a part retained until transfer",
+   "Receive the car, keys, manuals and documents, and record mileage",
+   "Take over civil responsibility from that hour"
+  ],
+  "states": [
+   "final offer",
+   "negotiating",
+   "signed",
+   "lien being paid",
+   "paid",
+   "received",
+   "fallen through"
+  ],
+  "changes": "The dealer owns the stock and the owner has the money",
+  "goes_wrong": "The owner feels cheated by the drop from the quote and leaves; the transfer is delayed and they do not hand over the keys; a speed camera fine arrives from the days between handover and transfer",
+  "never": "Pay a third person who is not the registered owner without written authorisation"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 5,
+  "name": "Take a car on consignment",
+  "started_by": "An owner who prefers a better price to a quick sale",
+  "steps": [
+   "Inspect and check documents",
+   "Agree minimum price for the owner, commission of perhaps 3 to 8 percent and term of 30 to 60 days",
+   "Sign the mandate and inventory of the car's condition",
+   "Store, insure and display it",
+   "Report visits and offers and ask to lower the price if it does not move",
+   "Sell and settle, or return the car"
+  ],
+  "states": [
+   "evaluated",
+   "consigned",
+   "on display",
+   "offer in consultation",
+   "sold",
+   "settled",
+   "withdrawn by owner"
+  ],
+  "changes": "The car is offered without the dealer putting in capital",
+  "goes_wrong": "It is damaged in a test drive and nobody knows who pays; the owner sells it on their own at the same time; the dealer delays the settlement after charging the buyer",
+  "never": "Sell below the owner's minimum or hide the real price from them"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 6,
+  "name": "Recondition the car",
+  "started_by": "The entry of a bought car to the workshop",
+  "steps": [
+   "Draw up a work order from the inspection with a budget limit",
+   "Repair mechanics, paint, tyres, upholstery and detailing",
+   "Approve extras if something else appears",
+   "Final quality control and road test",
+   "Set the total cost of the car",
+   "Release to photography"
+  ],
+  "states": [
+   "awaiting workshop",
+   "in repair",
+   "awaiting part",
+   "awaiting approval",
+   "quality control",
+   "ready for sale"
+  ],
+  "changes": "The car is safe and presentable, and its real cost is known",
+  "goes_wrong": "A part takes three weeks while the car loses value; expenses exceed the margin; a cosmetic job covers a failure that comes back in the first month",
+  "never": "Deliver for sale a car with a known safety fault in brakes, steering or airbags"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 7,
+  "name": "Publish and reprice each car",
+  "started_by": "The car released for sale, and then the days it has been in stock",
+  "steps": [
+   "Take 20 to 40 photos, including defects",
+   "Write version, mileage, history, warranty and report",
+   "Set the price against comparables",
+   "Publish on own site and portals",
+   "Review visits, contacts and days in stock, with drops at 30, 45 and 60 days",
+   "Send to auction or dealers if it passes the limit"
+  ],
+  "states": [
+   "in photography",
+   "published",
+   "reserved",
+   "price lowered",
+   "aged",
+   "sent to auction",
+   "sold"
+  ],
+  "changes": "A unique car is visible with a price that moves with time",
+  "goes_wrong": "It is still published after being sold and wastes calls; the version announced has extras the car lacks; it is lowered too late and the whole margin is lost",
+  "never": "Publish a mileage or a number of owners known to be false"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 8,
+  "name": "Attend a lead and book a test drive",
+  "started_by": "An interested person by portal, WhatsApp or call, often answered first by an AI agent",
+  "steps": [
+   "Answer within minutes whether the car is still available and where it is",
+   "Understand use, budget, financing and trade-in",
+   "Suggest that car or similar ones in the yard",
+   "Book a visit and confirm the day before",
+   "Check the driving licence and accompany the test on a set route",
+   "Record the outcome and next step"
+  ],
+  "states": [
+   "new",
+   "contacted",
+   "visit booked",
+   "did not come",
+   "test done",
+   "negotiating",
+   "lost"
+  ],
+  "changes": "The person has tried the car and there is an opinion and a next step",
+  "goes_wrong": "The car was sold an hour before the visit; the agent promises a discount that the dealer does not give; a thief uses the test drive to take the car",
+  "never": "Hand over the keys without a verified licence and insurance in force"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 9,
+  "name": "Reserve a car with a deposit",
+  "started_by": "A buyer who has decided but needs time for the loan or the money",
+  "steps": [
+   "Agree price and amount of deposit, for example 1 to 3 percent",
+   "Sign conditions: term, what happens if credit is refused, if the inspection fails or the buyer backs out",
+   "Receive the deposit by a traceable method",
+   "Withdraw the car from sale and portals",
+   "Follow the deadline",
+   "Apply it to the price, return it or retain it"
+  ],
+  "states": [
+   "offered",
+   "reserved",
+   "extended",
+   "applied to the sale",
+   "refunded",
+   "forfeited"
+  ],
+  "changes": "The only unit is blocked for a person for some days",
+  "goes_wrong": "Two salespeople reserve the same car; the buyer believed the deposit was refundable; the reserve expires on a holiday and it is sold to another",
+  "never": "Accept two deposits for the same car"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 10,
+  "name": "Finance the purchase",
+  "started_by": "The buyer who does not pay in cash",
+  "steps": [
+   "Collect ID, income, down payment, for example 20 percent, and authorisation for credit check",
+   "Send the application to several banks and lenders",
+   "Compare rate, term of up to 60 or 72 months, monthly fee, insurance and total cost",
+   "Bank appraises the car and accepts by age and mileage",
+   "Buyer signs contract and pledge",
+   "Bank pays the dealer after registering the pledge"
+  ],
+  "states": [
+   "incomplete documents",
+   "submitted",
+   "pre-approved",
+   "approved",
+   "approved for less",
+   "refused",
+   "signed",
+   "disbursed"
+  ],
+  "changes": "The buyer owes the bank, the car guarantees the debt and the dealer is paid",
+  "goes_wrong": "Approved for less than requested and the down payment is missing; the bank rejects the car for its age; false payslips; pre-approval lapses before the signing",
+  "never": "Show only the monthly fee and hide the rate, insurance or total cost"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 11,
+  "name": "Trade in the old car as part of payment",
+  "started_by": "A buyer who has a car",
+  "steps": [
+   "Appraise and inspect the car delivered",
+   "Check debts and pending loan, which may be more than its value",
+   "Agree its value separately from the price of the car sold",
+   "Sign both contracts and calculate the difference",
+   "Receive one and deliver the other",
+   "Decide whether to recondition it or send it to auction"
+  ],
+  "states": [
+   "appraised",
+   "agreed",
+   "with loan to pay off",
+   "received",
+   "netted",
+   "rejected"
+  ],
+  "changes": "Two cars change owner and only the difference is paid",
+  "goes_wrong": "It arrives in worse condition than on the day of appraisal; the settlement letter of the loan is higher than expected; a high appraisal hides a price without discount",
+  "never": "Deliver the sold car before verifying that the received one can be transferred"
+ },
+ {
+  "business": "second-hand cars",
+  "n": 12,
+  "name": "Transfer ownership and deliver, with warranty",
+  "started_by": "A sale paid in full or disbursed",
+  "steps": [
+   "Prepare contract, invoice, ID, tax and fine clearance, and insurance",
+   "Submit the transfer to the traffic authority or through an agent",
+   "Receive the ownership card in the name of the buyer",
+   "Go through a delivery checklist with the car clean and both keys",
+   "Activate a warranty of, for example, 3 months or 5,000 km on engine and gearbox, and any return period",
+   "Attend a failure: diagnose, decide whether it is covered, repair or take the car back"
+  ],
+  "states": [
+   "documents pending",
+   "submitted",
+   "returned by the authority",
+   "transferred",
+   "delivered",
+   "under warranty",
+   "claim open",
+   "warranty expired"
+  ],
+  "changes": "The buyer is the legal owner, drives the car and has cover for hidden faults",
+  "goes_wrong": "The authority returns the papers for a fingerprint or signature; the car is delivered and never transferred, and fines reach the former owner; the warranty refuses the gearbox as wear",
+  "never": "Let the car circulate in the hands of the buyer without a dated contract, insurance and a transfer under way"
+ },
+ {
+  "business": "subscription box",
+  "n": 1,
+  "name": "Subscribe with a preferences quiz",
+  "started_by": "A new customer or somebody attracted by the first-box offer",
+  "steps": [
+   "Answer the quiz: tastes, sizes, skin type, allergies, pets or children according to the box",
+   "Choose plan: monthly, quarterly or prepaid for a year, with price per box",
+   "Give address and card, and accept the automatic renewal clearly",
+   "Pay the first box, often at half price",
+   "See the date of the first shipment according to the cut-off"
+  ],
+  "states": [
+   "quiz started",
+   "plan chosen",
+   "payment failed",
+   "active",
+   "awaiting first box"
+  ],
+  "changes": "There is a taste profile, an authorised recurring charge and a place in the next cycle",
+  "goes_wrong": "The person does not notice that it renews and claims at the second charge; joins a day after the cut-off and waits five weeks; subscribes again and again with different emails for the offer",
+  "never": "Start recurring charges without clear consent on amount and frequency"
+ },
+ {
+  "business": "subscription box",
+  "n": 2,
+  "name": "Curate the theme and contents of the month",
+  "started_by": "The curation team, 2 to 4 months before the shipment",
+  "steps": [
+   "Choose theme and hero product",
+   "Look for brands that give products, sell at cost or pay for the sample",
+   "Balance perceived value, for example 60 dollars for a box of 25, against a cost target of about 35 to 40 percent",
+   "Test the products and check weight and size of the box",
+   "Avoid repeating what was sent in recent months",
+   "Approve the final list with a spare product"
+  ],
+  "states": [
+   "idea",
+   "proposed",
+   "negotiating with brands",
+   "approved",
+   "locked",
+   "changed at the last minute"
+  ],
+  "changes": "There is a list of 5 to 8 products with cost, and what to buy is known",
+  "goes_wrong": "The hero product falls through two weeks before; the box looks like last month's filler; one item adds 100 grams and pushes the postage to the next bracket",
+  "never": "Include a product without checking ingredients, expiry and permission for sale"
+ },
+ {
+  "business": "subscription box",
+  "n": 3,
+  "name": "Forecast subscribers and buy the components",
+  "started_by": "The locking of the month's list",
+  "steps": [
+   "Project active subscribers with new ones, cancellations, pauses and failed payments",
+   "Break down by variant, for example size, shade or vegan",
+   "Add a margin of 3 to 5 percent for breakage and replacements",
+   "Order from each brand, plus boxes, inserts and tissue paper",
+   "Receive, count and claim differences",
+   "Decide the destination of the surplus"
+  ],
+  "states": [
+   "forecast",
+   "ordered",
+   "partially received",
+   "complete",
+   "short",
+   "surplus"
+  ],
+  "changes": "There are enough units of each component for all the boxes of the cycle",
+  "goes_wrong": "A campaign brings in 800 subscribers after ordering; a component is late and stops everything; 300 units of a shade that no one chose remain",
+  "never": "Accept more subscribers for the cycle than boxes can be completed without warning them"
+ },
+ {
+  "business": "subscription box",
+  "n": 4,
+  "name": "Personalise the box to the profile",
+  "started_by": "The system or an AI stylist after the choice window opens",
+  "steps": [
+   "Take the profile, past boxes and ratings",
+   "Exclude allergens, vetoed products and repeated items",
+   "Assign variants optimising taste with limited stock",
+   "Let the customer swap one or two items for a few days",
+   "Apply the default choice to those who do not answer",
+   "Close the list per person"
+  ],
+  "states": [
+   "to assign",
+   "proposed",
+   "customer choosing",
+   "confirmed",
+   "default assigned",
+   "locked"
+  ],
+  "changes": "Each subscriber has a defined content and each unit an owner",
+  "goes_wrong": "Stock of the favourite runs out and the late ones get leftovers; quiz answers from two years ago no longer describe the person; the same mascara arrives for the third time",
+  "never": "Send a product containing an allergen declared by the customer"
+ },
+ {
+  "business": "subscription box",
+  "n": 5,
+  "name": "Charge the renewals of the cycle",
+  "started_by": "The billing date, for example the 1st of each month",
+  "steps": [
+   "List active subscriptions, excluding paused, prepaid and cancelled",
+   "Give notice of amount and date, and of the deadline to skip",
+   "Apply credits, referral gifts and taxes",
+   "Charge the saved cards in batches",
+   "Confirm receipts and separate rejections",
+   "Create a box order for each payment received"
+  ],
+  "states": [
+   "scheduled",
+   "announced",
+   "charged",
+   "declined",
+   "in retry",
+   "box created",
+   "refunded"
+  ],
+  "changes": "The month's money came in and the number of boxes to pack is known",
+  "goes_wrong": "The batch is run twice; a customer cancelled at 23:58 and is charged at 00:05; the processor blocks for many rejections in a row",
+  "never": "Charge the same subscription twice for a cycle or charge a cancelled one"
+ },
+ {
+  "business": "subscription box",
+  "n": 6,
+  "name": "Recover a failed payment",
+  "started_by": "The rejection of a card in the renewal",
+  "steps": [
+   "Read the reason: insufficient funds, expired, reported lost",
+   "Retry on well-chosen days, for example 3, 5 and 7 days later or near payday",
+   "Notify by email and message with a link to change the card",
+   "Hold a box until the packing cut-off",
+   "If paid, send it; if not, skip the cycle",
+   "Suspend after about 3 or 4 attempts"
+  ],
+  "states": [
+   "declined",
+   "retrying",
+   "card update requested",
+   "recovered",
+   "cycle skipped",
+   "suspended for non-payment"
+  ],
+  "changes": "The subscriber continues or leaves in an orderly way without a debt for a box that was not sent",
+  "goes_wrong": "The customer did not want to leave and is lost without knowing; the payment recovers after the boxes are packed; insisting with a card reported stolen",
+  "never": "Send debt collection for a box that never left"
+ },
+ {
+  "business": "subscription box",
+  "n": 7,
+  "name": "Skip, pause or change plan",
+  "started_by": "A subscriber who has too many boxes, travels or wants another size",
+  "steps": [
+   "Open the account or write to the assistant before the cut-off",
+   "See the date and content of the next box",
+   "Skip a month, pause 1 to 3 months or move to bimonthly",
+   "System recalculates the next charge, prepaid balance and forecast",
+   "Confirm in writing the date of restart",
+   "Remind some days before restarting"
+  ],
+  "states": [
+   "active",
+   "skipped this cycle",
+   "paused",
+   "change pending",
+   "resumed"
+  ],
+  "changes": "The next charge and shipment move, and the customer does not have to leave",
+  "goes_wrong": "They ask a day after the cut-off when it is already charged; the pause ends without notice and the charge surprises; the change applies to the next box when they wanted it for this one",
+  "never": "Restart charges on a date different from the one confirmed to the customer"
+ },
+ {
+  "business": "subscription box",
+  "n": 8,
+  "name": "Assemble the boxes on the packing line",
+  "started_by": "The arrival of the last component and the closing of the list",
+  "steps": [
+   "Set up stations by component and a sample box as reference",
+   "Group by variant, for example 14 combinations, and print the lists",
+   "Place the products, insert and personal card in the order in which they will be seen on opening",
+   "Weigh each box to detect missing items",
+   "Close, label with name and variant and separate the faulty ones",
+   "Count finished boxes against payments"
+  ],
+  "states": [
+   "waiting for components",
+   "line set up",
+   "assembling",
+   "weighed",
+   "rejected",
+   "closed",
+   "on pallet"
+  ],
+  "changes": "Thousands of equal-looking boxes are ready in 2 to 5 days, each with its recipient",
+  "goes_wrong": "The label of variant B is stuck on variant A for a whole run; a leaking bottle ruins 50 boxes; a component runs out with 200 missing",
+  "never": "Put one subscriber's personal card or data in another's box"
+ },
+ {
+  "business": "subscription box",
+  "n": 9,
+  "name": "Ship the whole cycle",
+  "started_by": "The pallets ready in the shipping window",
+  "steps": [
+   "Validate addresses and ask those that changed",
+   "Choose carrier by zone, weight and price",
+   "Deliver pallets in waves, the farthest first so that all arrive around the same date",
+   "Send tracking and avoid spoiling the surprise",
+   "Follow up lost and returned boxes",
+   "Close the cycle with the percentage delivered in the window"
+  ],
+  "states": [
+   "address to confirm",
+   "labelled",
+   "in transit",
+   "delivered",
+   "returned for address",
+   "lost",
+   "resent"
+  ],
+  "changes": "Everyone has the month's box and the cycle can be opened to photos and reviews",
+  "goes_wrong": "Hundreds of boxes go to old addresses; some reveal the content on social media two weeks before the others receive it; melted chocolate or frozen cream from the weather",
+  "never": "Leave a paid box lost without a replacement or refund"
+ },
+ {
+  "business": "subscription box",
+  "n": 10,
+  "name": "Replace a damaged or missing item",
+  "started_by": "A subscriber on opening the box",
+  "steps": [
+   "Report with a photo which item failed",
+   "Check the content assigned to that person and the weight of the box",
+   "See if there are spares",
+   "Send the item, give credit for the next box or refund the proportional part",
+   "Look for the same failure in the whole batch",
+   "Claim from the brand or carrier"
+  ],
+  "states": [
+   "reported",
+   "verified",
+   "replacement sent",
+   "credited",
+   "refunded",
+   "batch problem"
+  ],
+  "changes": "The subscriber is compensated and it is known if it was one case or the batch",
+  "goes_wrong": "There are no spares because the month is over; a cream causes a rash in several people and is treated as isolated complaints; someone reports missing items every month",
+  "never": "Ignore a report of an adverse reaction to a product"
+ },
+ {
+  "business": "subscription box",
+  "n": 11,
+  "name": "Cancel the subscription",
+  "started_by": "The subscriber, in as few steps as it took to join",
+  "steps": [
+   "Ask to cancel on the site or by message",
+   "Ask the reason: price, too much stuff, did not like it",
+   "Offer once an alternative that corresponds, such as pausing or a discount",
+   "Confirm the cancellation, last box and last charge",
+   "Refund prepaid boxes not sent according to the terms",
+   "Stop charges and keep the profile only for the legal period"
+  ],
+  "states": [
+   "requested",
+   "alternative offered",
+   "saved",
+   "cancelled with box pending",
+   "cancelled",
+   "returned later"
+  ],
+  "changes": "There are no more charges and the reason is counted in the cycle's losses",
+  "goes_wrong": "The button is hidden and the customer disputes the charge with the bank; the cancellation is entered but the scheduled charge goes ahead; they leave without receiving the last box paid for",
+  "never": "Keep charging after confirming the cancellation"
+ },
+ {
+  "business": "subscription box",
+  "n": 12,
+  "name": "Collect ratings and give the brands their report",
+  "started_by": "The delivery of the box plus a few days",
+  "steps": [
+   "Ask for 1 to 5 per item, and photo of the opening for points",
+   "Update each person's profile with likes and dislikes",
+   "Offer the full size of what they liked with a discount",
+   "Group results by age, skin or taste without names",
+   "Deliver to the brand opinions, purchases and reach",
+   "Decide what brand or type of product to repeat"
+  ],
+  "states": [
+   "invited",
+   "rated",
+   "profile updated",
+   "full size bought",
+   "report delivered"
+  ],
+  "changes": "The next box is better targeted and brands have a reason to supply again",
+  "goes_wrong": "Only the very happy and the very angry answer; points cause ratings without trying the product; a low rating is hidden from the brand and it is repeated",
+  "never": "Give the brands the subscribers' personal data without permission"
+ }
+]

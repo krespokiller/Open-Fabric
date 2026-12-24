@@ -1,0 +1,1711 @@
+[
+ {
+  "business": "medical centre with several specialists",
+  "n": 1,
+  "name": "Book a first specialist consultation",
+  "started_by": "Patient, by phone, WhatsApp or web, often with a referral from a general practitioner",
+  "steps": [
+   "Patient names the specialty or the complaint and the insurer",
+   "Reception checks that the specialty needs a referral and that it is in date",
+   "The specialist's agenda is searched for a first-visit slot (30-40 minutes, against 15-20 for a follow-up)",
+   "The slot is taken in that doctor's agenda and a room is assigned",
+   "Patient gets the date, preparation and documents to bring"
+  ],
+  "states": [
+   "requested",
+   "awaiting referral",
+   "booked",
+   "confirmed",
+   "cancelled"
+  ],
+  "changes": "One first-visit slot of one specialist belongs to that patient, with the payer and the referral attached",
+  "goes_wrong": "Patient is booked with the wrong specialty or subspecialty; a first visit is put in a follow-up slot and delays the whole session; the doctor does not work with that insurer",
+  "never": "Two patients in the same slot of the same doctor unless the doctor opened it as an overbooking"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 2,
+  "name": "Obtain the insurer's authorisation for a consultation or procedure",
+  "started_by": "Reception or the authorisations desk, after a doctor orders something that the plan does not cover automatically",
+  "steps": [
+   "Staff collect the order, the diagnosis code and the clinical justification",
+   "The request is sent through the insurer's portal",
+   "The insurer approves, asks for more information or denies",
+   "Staff record the authorisation number, the quantity and the expiry date",
+   "The patient is told and the procedure is scheduled inside the validity"
+  ],
+  "states": [
+   "to request",
+   "submitted",
+   "information requested",
+   "approved",
+   "denied",
+   "expired"
+  ],
+  "changes": "The service has an authorisation number that can later be invoiced, or the patient knows that it must be paid privately",
+  "goes_wrong": "The authorisation expires before the appointment; the approved code differs from the one performed; the insurer takes days and the slot is lost",
+  "never": "Performing an elective procedure as insured when the insurer has denied it, without the patient having accepted the cost"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 3,
+  "name": "Check in the patient on the day",
+  "started_by": "Patient arriving at the front desk or at a kiosk",
+  "steps": [
+   "Reception verifies the identity document and date of birth",
+   "Insurance eligibility is checked in real time",
+   "Copayment or private fee is collected",
+   "Data-processing and care consents are signed if missing",
+   "Patient is marked as arrived and appears in the doctor's waiting list"
+  ],
+  "states": [
+   "expected",
+   "arrived",
+   "in waiting room",
+   "called",
+   "no-show"
+  ],
+  "changes": "The doctor sees that the patient is there, and the visit has a payer and a paid copayment",
+  "goes_wrong": "Two patients with the same name are confused; the insurance turns out inactive; the patient arrives 20 minutes late and the doctor has to decide whether to see them",
+  "never": "Opening the clinical record of another person with a similar name"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 4,
+  "name": "Attend the consultation and write the clinical note",
+  "started_by": "Specialist who calls the patient in",
+  "steps": [
+   "Doctor reviews history, allergies and current medication",
+   "Doctor takes the history and examines the patient",
+   "Diagnosis is recorded with its ICD code",
+   "Plan is written: treatment, tests, referral, follow-up interval",
+   "Doctor signs and closes the note"
+  ],
+  "states": [
+   "open",
+   "in progress",
+   "draft note",
+   "signed",
+   "amended by addendum"
+  ],
+  "changes": "The clinical record has a signed, dated note that supports the treatment and the invoice",
+  "goes_wrong": "The note stays unsigned at the end of the day; text is copied from an earlier visit and is no longer true; an allergy is not updated",
+  "never": "Changing or deleting a signed note: corrections are dated addenda, with the original still readable"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 5,
+  "name": "Prescribe medication and renew chronic prescriptions",
+  "started_by": "Specialist during the visit, or a chronic patient asking for a renewal",
+  "steps": [
+   "Doctor chooses drug, dose, frequency and duration",
+   "Allergies, interactions and pregnancy or kidney function are checked",
+   "Doctor signs the prescription, on the special form if it is a controlled drug",
+   "Patient receives it on paper or electronically",
+   "For a renewal the doctor checks the date of the last visit and the latest tests"
+  ],
+  "states": [
+   "draft",
+   "signed",
+   "dispensed",
+   "expired",
+   "cancelled"
+  ],
+  "changes": "The patient can obtain the drug for a limited time and the medication list is updated",
+  "goes_wrong": "A dose error in a child for not using the weight; a renewal granted for years without a check-up; the pharmacy rejects it for a missing detail",
+  "never": "A prescription issued without a licensed doctor's signature, or a drug to which the patient has a recorded allergy without an explicit justification"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 6,
+  "name": "Order tests and review the results",
+  "started_by": "Specialist who orders blood tests, imaging or a biopsy",
+  "steps": [
+   "Doctor issues the order with the clinical reason",
+   "Patient has the test done, inside the centre or elsewhere",
+   "The result arrives and is attached to the patient's record",
+   "The ordering doctor reviews it and marks it normal or to act on",
+   "Patient is informed and, if needed, called in"
+  ],
+  "states": [
+   "ordered",
+   "performed",
+   "result received",
+   "reviewed",
+   "communicated"
+  ],
+  "changes": "The doctor has acted on the result and the patient knows it",
+  "goes_wrong": "An abnormal result arrives and nobody looks at it; the patient never has the test done; the result is filed under another patient",
+  "never": "A critical or suspicious-of-cancer result left without anyone contacting the patient"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 7,
+  "name": "Refer from one specialist to another inside the centre",
+  "started_by": "Treating specialist who needs a colleague's opinion",
+  "steps": [
+   "Doctor writes the question and the urgency",
+   "The receiving specialty classifies the priority",
+   "Reception offers a slot according to that priority",
+   "The second specialist sees the patient with access to the record",
+   "The answer returns to the first doctor"
+  ],
+  "states": [
+   "issued",
+   "triaged",
+   "scheduled",
+   "seen",
+   "answered",
+   "lapsed"
+  ],
+  "changes": "A second specialist has answered a concrete question and both work with one plan",
+  "goes_wrong": "The patient leaves without booking and the referral is lost; the referral says only 'assessment'; two doctors prescribe incompatible treatments",
+  "never": "An urgent referral put in the ordinary queue of several weeks without a doctor having classified it"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 8,
+  "name": "Perform a minor procedure in the centre",
+  "started_by": "Specialist who indicates it, for example an endoscopy, a mole excision or a joint injection",
+  "steps": [
+   "Preparation is given: fasting, stopping anticoagulants",
+   "Room, equipment and nurse are booked together with the doctor",
+   "Informed consent is explained and signed",
+   "Identity, site and allergies are checked before starting",
+   "The procedure is done and the material and lots are recorded",
+   "Patient is observed and leaves with written instructions"
+  ],
+  "states": [
+   "indicated",
+   "scheduled",
+   "prepared",
+   "in progress",
+   "in recovery",
+   "discharged",
+   "suspended"
+  ],
+  "changes": "The procedure has a report, a consent and, where there is a sample, a specimen sent to pathology",
+  "goes_wrong": "The patient did not fast and it is suspended; the endoscope is still in disinfection; the specimen is badly labelled",
+  "never": "Starting without a signed informed consent or on the wrong side"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 9,
+  "name": "Reschedule a session because the doctor is absent",
+  "started_by": "Doctor who reports illness, a conference or an emergency in theatre",
+  "steps": [
+   "The agenda is blocked for those hours",
+   "The affected patients are listed, 12 to 25 per session",
+   "A doctor or nurse marks which ones cannot wait",
+   "Reception offers a colleague or a new date to each",
+   "Those not reached are called again before they travel"
+  ],
+  "states": [
+   "session blocked",
+   "patient to contact",
+   "contacted",
+   "relocated",
+   "not reached"
+  ],
+  "changes": "No patient is left in a session that will not take place, and each has a new date or has given it up",
+  "goes_wrong": "Patients who were not reached turn up; post-operative reviews are pushed back weeks; the replacement does not take the same insurer",
+  "never": "Cancelling a patient silently, without a new offer or a record of the contact"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 10,
+  "name": "Confirm appointments and refill gaps",
+  "started_by": "The system, 48 to 24 hours before the appointment",
+  "steps": [
+   "A reminder goes out by message with confirm or cancel",
+   "Unanswered ones get a call",
+   "A cancelled slot is offered to the waiting list of that specialist",
+   "The first to accept takes it",
+   "No-shows are recorded and reviewed"
+  ],
+  "states": [
+   "reminder sent",
+   "confirmed",
+   "cancelled",
+   "offered to waiting list",
+   "refilled",
+   "no-show"
+  ],
+  "changes": "The slot is confirmed, given to another patient or known to be empty",
+  "goes_wrong": "The telephone number is old; the same gap is accepted by two people from the list; a cancellation reply is not read by anyone",
+  "never": "Revealing the specialty or the reason for the visit in a message that others can read"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 11,
+  "name": "Invoice the insurers for the month and handle the denials",
+  "started_by": "Billing department at the monthly close",
+  "steps": [
+   "Visits and procedures of the period are grouped by insurer",
+   "Each is checked for code, authorisation, signature and agreed tariff",
+   "The batch is submitted with its supports",
+   "The insurer accepts, objects or denies line by line",
+   "Billing answers the objections within the term",
+   "Payment is reconciled against the lines"
+  ],
+  "states": [
+   "pending",
+   "submitted",
+   "accepted",
+   "objected",
+   "corrected",
+   "paid",
+   "written off"
+  ],
+  "changes": "The centre has collected what was accepted and knows what is lost and why",
+  "goes_wrong": "Missing authorisation numbers; a tariff other than the contracted one; the deadline to answer an objection passes",
+  "never": "Billing a service that was not provided or a code more expensive than the one performed"
+ },
+ {
+  "business": "medical centre with several specialists",
+  "n": 12,
+  "name": "Settle the specialists' fees",
+  "started_by": "Administration, once a month",
+  "steps": [
+   "Each doctor's attended visits and procedures are counted",
+   "The agreed share is applied, commonly 50 to 80 percent, or the fixed session rent",
+   "Amounts denied by insurers and materials are deducted as agreed",
+   "The doctor reviews the statement and disputes lines",
+   "The doctor invoices and is paid"
+  ],
+  "states": [
+   "open",
+   "statement sent",
+   "disputed",
+   "agreed",
+   "paid"
+  ],
+  "changes": "Each specialist is paid for the period with a line-by-line statement",
+  "goes_wrong": "The doctor's count and the centre's differ; a visit is paid before the insurer pays and is later denied; a replacement's visits go to the absent doctor",
+  "never": "Paying the same visit in two months or to two doctors"
+ },
+ {
+  "business": "hotel",
+  "n": 1,
+  "name": "Take a direct reservation",
+  "started_by": "Guest on the hotel's website, by phone or by email",
+  "steps": [
+   "Guest gives dates, number of adults and children",
+   "Availability is shown by room type, not by room number",
+   "Guest chooses a rate: flexible, non-refundable or with breakfast",
+   "The card is taken as guarantee or the prepayment is charged",
+   "A confirmation number and the cancellation deadline are sent"
+  ],
+  "states": [
+   "quoted",
+   "tentative",
+   "guaranteed",
+   "cancelled",
+   "no-show",
+   "in house"
+  ],
+  "changes": "The inventory of that room type falls by one for each night of the stay",
+  "goes_wrong": "The rate shown changes before payment; children's ages do not fit the room's occupancy; the card fails and the booking stays unguaranteed",
+  "never": "Confirming a stay in which one of the nights has no room of that type"
+ },
+ {
+  "business": "hotel",
+  "n": 2,
+  "name": "Synchronise rates and availability with the online agencies",
+  "started_by": "Revenue manager or the channel manager, on each booking or price change",
+  "steps": [
+   "A booking, cancellation or new price changes the inventory",
+   "The channel manager sends it to Booking, Expedia and the others",
+   "Each channel confirms the update",
+   "Bookings from the channels enter the property management system",
+   "Failed updates are retried and reviewed"
+  ],
+  "states": [
+   "in sync",
+   "update sent",
+   "acknowledged",
+   "rejected",
+   "out of sync"
+  ],
+  "changes": "All channels sell the same remaining rooms with the intended prices and restrictions",
+  "goes_wrong": "A mapping error sells a suite at the price of a single; the last room is sold in two channels at once; a closed date remains open in one channel",
+  "never": "Leaving a channel open for sale when it has stopped acknowledging the updates"
+ },
+ {
+  "business": "hotel",
+  "n": 3,
+  "name": "Check in a guest",
+  "started_by": "Guest arriving at the desk, usually from 15:00",
+  "steps": [
+   "Reception finds the reservation and verifies the passport or identity card",
+   "The legally required guest registration is completed",
+   "A clean, inspected room of the booked type is assigned",
+   "A pre-authorisation is placed for the stay and incidentals",
+   "Keys are encoded and handed over"
+  ],
+  "states": [
+   "due in",
+   "room assigned",
+   "checked in",
+   "waiting for room",
+   "walked"
+  ],
+  "changes": "The room is occupied, a folio is open and the guest is registered with the authorities where required",
+  "goes_wrong": "The room is not ready at 15:00; the card rejects the pre-authorisation; the agency's reservation has not come through",
+  "never": "Giving a key to a room that is already occupied, or saying the room number aloud together with the guest's name"
+ },
+ {
+  "business": "hotel",
+  "n": 4,
+  "name": "Clean and release rooms",
+  "started_by": "Housekeeping supervisor each morning with the list of departures and stay-overs",
+  "steps": [
+   "The rooms are divided, about 12 to 16 per attendant",
+   "Departures needed for early arrivals go first",
+   "The attendant cleans, restocks and reports faults or lost property",
+   "The supervisor inspects",
+   "The room is released to reception"
+  ],
+  "states": [
+   "vacant dirty",
+   "occupied dirty",
+   "vacant clean",
+   "inspected",
+   "out of order",
+   "do not disturb"
+  ],
+  "changes": "Reception can sell or assign the room",
+  "goes_wrong": "The status is marked clean before it is; the guest has not left at 12:00; a fault discovered puts the room out of order with the hotel full",
+  "never": "Entering an occupied room without knocking, or assigning a room that has not been released"
+ },
+ {
+  "business": "hotel",
+  "n": 5,
+  "name": "Charge consumption to the guest's folio",
+  "started_by": "Restaurant, bar, spa, minibar or laundry when the guest asks to charge it to the room",
+  "steps": [
+   "The outlet asks for room number and surname",
+   "The system checks that the guest is in house and has credit",
+   "The guest signs the bill",
+   "The charge is posted to the folio with its tax",
+   "Charges covered by a company or package go to their own folio"
+  ],
+  "states": [
+   "posted",
+   "routed",
+   "disputed",
+   "voided",
+   "settled"
+  ],
+  "changes": "The guest owes that amount at departure and the outlet has its sale recorded",
+  "goes_wrong": "The charge goes to another room; the breakfast included in the rate is charged; the minibar is posted after departure",
+  "never": "Accepting a charge to a room already checked out"
+ },
+ {
+  "business": "hotel",
+  "n": 6,
+  "name": "Check out and settle the bill",
+  "started_by": "Guest at departure, usually before 11:00 or 12:00",
+  "steps": [
+   "Reception prints the folio and the guest reviews it",
+   "Late charges are added and errors corrected",
+   "Tourist tax is added where it exists",
+   "Payment is taken against the pre-authorisation or invoiced to the company",
+   "The keys are deactivated and the room passes to dirty"
+  ],
+  "states": [
+   "due out",
+   "folio reviewed",
+   "paid",
+   "invoiced to company",
+   "checked out",
+   "late check-out"
+  ],
+  "changes": "The folio is at zero, the invoice is issued and the room returns to housekeeping",
+  "goes_wrong": "The guest disputes a minibar charge; the agency was to pay and the virtual card is not yet active; the guest leaves without paying the extras",
+  "never": "Closing a folio with a balance without an account that owes it"
+ },
+ {
+  "business": "hotel",
+  "n": 7,
+  "name": "Run the night audit",
+  "started_by": "Night auditor, between 01:00 and 04:00",
+  "steps": [
+   "Arrivals that did not come are reviewed and marked as no-show",
+   "Room and tax are posted to each occupied room",
+   "Outlets and card terminals are balanced",
+   "Reports of occupancy, average rate and revenue are produced",
+   "The business date is rolled to the next day"
+  ],
+  "states": [
+   "day open",
+   "outlets closed",
+   "room and tax posted",
+   "balanced",
+   "date rolled"
+  ],
+  "changes": "The day is closed: the night has been charged and the hotel works on the new date",
+  "goes_wrong": "The bar's till does not balance; a room appears occupied and is empty; the process is interrupted halfway",
+  "never": "Posting the same night twice to a folio, or changing entries of a closed day"
+ },
+ {
+  "business": "hotel",
+  "n": 8,
+  "name": "Relocate a guest because of overbooking",
+  "started_by": "Reception manager, when the arrivals exceed the rooms, usually in the afternoon",
+  "steps": [
+   "The arrivals still due are ranked: one-night stays and non-members first",
+   "A room of the same or higher category is found nearby",
+   "The guest is told, with apology",
+   "The hotel pays the first night, the transfer and often a call or later upgrade",
+   "The return for the following nights is agreed"
+  ],
+  "states": [
+   "oversold",
+   "candidate chosen",
+   "relocated",
+   "returned",
+   "refused"
+  ],
+  "changes": "The guest sleeps in another hotel at this hotel's cost and the agency is informed",
+  "goes_wrong": "All the hotels nearby are full; the guest finds out at 23:30 at the desk; the agency penalises the hotel",
+  "never": "Leaving a guest with a guaranteed reservation in the street with no alternative room"
+ },
+ {
+  "business": "hotel",
+  "n": 9,
+  "name": "Handle a group or event",
+  "started_by": "Travel agency, company or wedding couple asking for 10 rooms or more",
+  "steps": [
+   "Sales quotes rooms, meeting space and menus",
+   "A block is held with an option date",
+   "Contract and deposit are signed",
+   "The rooming list arrives by the cut-off, commonly 21 to 30 days before",
+   "Unused rooms return to sale",
+   "A function sheet goes to kitchen, banqueting and front desk",
+   "The master account is invoiced"
+  ],
+  "states": [
+   "enquiry",
+   "tentative block",
+   "definite",
+   "rooming list received",
+   "in house",
+   "invoiced",
+   "lost"
+  ],
+  "changes": "The block of rooms and the hall belong to the group and the shared charges go to the master account",
+  "goes_wrong": "The rooming list arrives late; the group fills 60 percent of the block and disputes the attrition; two events want the same hall",
+  "never": "Releasing or selling rooms from a definite block before its cut-off"
+ },
+ {
+  "business": "hotel",
+  "n": 10,
+  "name": "Cancel a booking or charge a no-show",
+  "started_by": "Guest who cancels, or the night audit when nobody arrives",
+  "steps": [
+   "The rate conditions and the deadline are looked up, for example 18:00 two days before",
+   "The booking is cancelled free or with penalty",
+   "The nights return to all channels",
+   "The penalty, usually one night, is charged to the card",
+   "The cancellation number is sent"
+  ],
+  "states": [
+   "guaranteed",
+   "cancelled free",
+   "cancelled with penalty",
+   "no-show charged",
+   "waived"
+  ],
+  "changes": "The room is for sale again and the penalty is charged or expressly waived",
+  "goes_wrong": "The guest had cancelled in the agency and it did not arrive; the card is refused; the guest arrives the next day to a room already resold",
+  "never": "Charging a penalty for a cancellation made inside the free period"
+ },
+ {
+  "business": "hotel",
+  "n": 11,
+  "name": "Repair a fault in an occupied room",
+  "started_by": "Guest who calls the desk, or the attendant who reports it",
+  "steps": [
+   "The desk opens a work order with room and fault",
+   "Urgency is set: water, air conditioning, lock, noise",
+   "Maintenance goes up and repairs",
+   "If it takes long, the guest is moved to another room",
+   "The desk calls the guest to check and compensates if appropriate"
+  ],
+  "states": [
+   "reported",
+   "assigned",
+   "in repair",
+   "solved",
+   "room out of order",
+   "guest moved"
+  ],
+  "changes": "The room works, or is withdrawn from sale and the guest is in another",
+  "goes_wrong": "Nobody returns to tell the guest; the part takes days; the change of room leaves charges on the old one",
+  "never": "Selling a room whose lock, water or fire detector does not work"
+ },
+ {
+  "business": "hotel",
+  "n": 12,
+  "name": "Set prices for the coming dates",
+  "started_by": "Revenue manager, every morning, or a pricing agent",
+  "steps": [
+   "Pick-up of the last days is compared with last year",
+   "Competitors' prices and city events are looked at",
+   "The best available rate per date is raised or lowered",
+   "Restrictions are set: minimum stay, closed to arrival",
+   "Changes are loaded into all channels"
+  ],
+  "states": [
+   "forecast",
+   "proposed",
+   "approved",
+   "published",
+   "overridden"
+  ],
+  "changes": "The rooms of each future date sell at a new price; existing bookings keep theirs",
+  "goes_wrong": "A decimal error publishes 15 instead of 150; a congress is discovered when the hotel is already sold cheaply; an agency shows a lower price than the hotel's own website",
+  "never": "Changing the price of an already confirmed reservation"
+ },
+ {
+  "business": "beauty salon",
+  "n": 1,
+  "name": "Book a service with a particular stylist",
+  "started_by": "Client by WhatsApp, Instagram, phone or booking app",
+  "steps": [
+   "Client says what she wants and with whom",
+   "The salon estimates the duration: cut 45 minutes, highlights 3 hours, gel nails 75 minutes",
+   "A gap is found for the stylist and for the chair or basin",
+   "The booking is noted with an indicative price",
+   "Client receives the time and any preparation"
+  ],
+  "states": [
+   "requested",
+   "booked",
+   "confirmed",
+   "rescheduled",
+   "cancelled"
+  ],
+  "changes": "The stylist's hours, processing time included, are reserved for that client",
+  "goes_wrong": "The client asks for 'highlights' and needs a colour correction of 5 hours; the chosen stylist is off that day; a message on Instagram is left unanswered",
+  "never": "Putting a client with another stylist without telling her beforehand"
+ },
+ {
+  "business": "beauty salon",
+  "n": 2,
+  "name": "Assess the hair and quote a colour job",
+  "started_by": "Client who wants a change of colour, in person or with photos",
+  "steps": [
+   "The stylist looks at the hair and asks about previous dyes, henna and straightening",
+   "A strand test is done if there is doubt",
+   "Client and stylist agree a realistic result, perhaps in two or three sessions",
+   "Price is quoted by length and grams of product",
+   "Client accepts and a deposit is taken"
+  ],
+  "states": [
+   "consulted",
+   "strand tested",
+   "quoted",
+   "accepted",
+   "declined"
+  ],
+  "changes": "There is an agreed goal, price range and number of sessions",
+  "goes_wrong": "The client conceals box dye and the bleach reacts badly; the reference photo is not possible on her hair; the final price exceeds the quote",
+  "never": "Bleaching hair that broke in the strand test"
+ },
+ {
+  "business": "beauty salon",
+  "n": 3,
+  "name": "Test for allergy before a tint or lash service",
+  "started_by": "Salon, 48 hours before a first tint, lash lift or extensions",
+  "steps": [
+   "Client answers a questionnaire about reactions, pregnancy and medication",
+   "A small amount is applied behind the ear or on the arm",
+   "Client watches it for 48 hours",
+   "She reports the result",
+   "The result is noted on her card with date and brand"
+  ],
+  "states": [
+   "needed",
+   "applied",
+   "negative",
+   "reaction",
+   "expired"
+  ],
+  "changes": "The client is cleared, or barred, for that product",
+  "goes_wrong": "The client does not come for the test and wants the service anyway; the salon changes brand and the test no longer applies; nobody notes the result",
+  "never": "Applying the product to somebody who had a reaction to it"
+ },
+ {
+  "business": "beauty salon",
+  "n": 4,
+  "name": "Carry out a colour service with overlapped clients",
+  "started_by": "Stylist when the client sits down",
+  "steps": [
+   "The formula of the last visit is read from the client's card",
+   "The colour is weighed, mixed and applied",
+   "During the 30-45 minutes of processing the stylist attends another client",
+   "An assistant rinses at the time marked",
+   "Tone, cut and blow-dry finish it",
+   "The new formula is noted"
+  ],
+  "states": [
+   "seated",
+   "applied",
+   "processing",
+   "rinsed",
+   "finishing",
+   "finished"
+  ],
+  "changes": "The client has her new colour and the card has the exact formula, volumes and times",
+  "goes_wrong": "The other client takes longer and the bleach stays on too long; the tone turns out brassy; the formula is not written down",
+  "never": "Leaving bleach beyond the manufacturer's maximum time"
+ },
+ {
+  "business": "beauty salon",
+  "n": 5,
+  "name": "Charge the client and split tip and products",
+  "started_by": "Client at the till when finished",
+  "steps": [
+   "Reception lists the services actually done",
+   "Extra product or length is added",
+   "A retail product is offered",
+   "Client pays, by card, cash, voucher or transfer",
+   "The tip is recorded for the stylist and the assistant",
+   "The next appointment is offered"
+  ],
+  "states": [
+   "open ticket",
+   "extras added",
+   "paid",
+   "partly paid with voucher",
+   "corrected"
+  ],
+  "changes": "The money is in the till and each service has the name of who did it",
+  "goes_wrong": "A service added in the chair does not reach the ticket; the client did not expect the extra; the tip by card is not passed on",
+  "never": "Charging an extra that the client was not told about before it was applied"
+ },
+ {
+  "business": "beauty salon",
+  "n": 6,
+  "name": "Settle the staff's commissions",
+  "started_by": "Owner, weekly or fortnightly",
+  "steps": [
+   "Services by stylist are added up",
+   "The percentage of each is applied, commonly 40 to 50, and about 10 on retail",
+   "Product cost, advances and chair rent are deducted",
+   "Tips by card are added",
+   "Stylist reviews and signs",
+   "It is paid"
+  ],
+  "states": [
+   "open period",
+   "calculated",
+   "disputed",
+   "signed",
+   "paid"
+  ],
+  "changes": "Each stylist has been paid for her period and the tickets are marked as settled",
+  "goes_wrong": "A discounted service: commission on the full price or on what was charged; a service shared by two; a redo that nobody wants to bear",
+  "never": "Counting the same ticket in two periods"
+ },
+ {
+  "business": "beauty salon",
+  "n": 7,
+  "name": "Redo an unsatisfactory result",
+  "started_by": "Client who complains, usually within 7 days",
+  "steps": [
+   "Client sends a photo or comes in",
+   "The stylist or owner assesses whether it is a fault of the service",
+   "A free correction is offered, with the same or another stylist",
+   "The time is booked with no charge",
+   "It is redone and closed, or part is refunded"
+  ],
+  "states": [
+   "complaint",
+   "assessed",
+   "redo booked",
+   "redone",
+   "refunded",
+   "rejected"
+  ],
+  "changes": "The client has an acceptable result or money back and the cause is noted",
+  "goes_wrong": "The client has washed it at home with an unsuitable shampoo; the hair does not stand another process; the client posts a bad review before being answered",
+  "never": "Charging for the correction of the salon's own mistake"
+ },
+ {
+  "business": "beauty salon",
+  "n": 8,
+  "name": "Sell and redeem a package or gift voucher",
+  "started_by": "Client who buys, for example, 10 laser sessions or a gift voucher",
+  "steps": [
+   "Client pays the package in advance, usually with 10-20 percent off",
+   "A balance of sessions and an expiry date are created",
+   "On each visit one session is deducted and signed",
+   "The balance is told to the client",
+   "On expiry it is extended or closed"
+  ],
+  "states": [
+   "active",
+   "partly used",
+   "used up",
+   "expired",
+   "extended",
+   "refunded"
+  ],
+  "changes": "The salon owes sessions that are discharged one by one",
+  "goes_wrong": "The paper card is lost and nobody knows how many remain; the client wants to give sessions to her sister; the price rises in the middle",
+  "never": "Deducting a session that was not performed"
+ },
+ {
+  "business": "beauty salon",
+  "n": 9,
+  "name": "Replace a stylist who does not come in",
+  "started_by": "Stylist who calls in sick at 08:30",
+  "steps": [
+   "Reception opens her agenda for the day",
+   "Clients with long services are called first",
+   "Another stylist or another day is offered",
+   "The formula card is passed to the replacement",
+   "Agenda and commission are changed to the one who does it"
+  ],
+  "states": [
+   "absent",
+   "client to call",
+   "reassigned",
+   "moved",
+   "declined"
+  ],
+  "changes": "Each client of the day has another stylist, another day or has been released",
+  "goes_wrong": "The client is already on the way; only she knows the formula; the others are full because it is Saturday",
+  "never": "Letting the client arrive and find out in the chair"
+ },
+ {
+  "business": "beauty salon",
+  "n": 10,
+  "name": "Take a deposit and act on a no-show",
+  "started_by": "Salon, on booking a long service or a client who has already failed to come",
+  "steps": [
+   "A deposit is asked for, for example 20-30 percent",
+   "Client pays by link and the booking is confirmed",
+   "A reminder is sent the day before",
+   "If she comes, it is deducted from the bill",
+   "If she fails or cancels with less than 24 hours, it is kept or moved once"
+  ],
+  "states": [
+   "deposit requested",
+   "paid",
+   "applied to bill",
+   "transferred",
+   "forfeited",
+   "refunded"
+  ],
+  "changes": "The deposit is part of the bill, of another booking or of the salon's income",
+  "goes_wrong": "Client says she was not told of the condition; she arrives 25 minutes late and there is no longer time; the transfer cannot be matched to a booking",
+  "never": "Keeping the deposit when it was the salon that cancelled"
+ },
+ {
+  "business": "beauty salon",
+  "n": 11,
+  "name": "Control the stock of colour and retail products",
+  "started_by": "Person in charge of the storeroom, weekly",
+  "steps": [
+   "Tubes, developers and retail are counted",
+   "The count is compared with the use noted in the services",
+   "Shades below the minimum are listed",
+   "An order is placed with the brand's distributor",
+   "Delivery is checked by shade and expiry"
+  ],
+  "states": [
+   "in stock",
+   "low",
+   "ordered",
+   "received",
+   "out of stock",
+   "expired"
+  ],
+  "changes": "The shades that are used are on the shelf again",
+  "goes_wrong": "The tube of the shade needed runs out with the client seated; stylists take product without noting it; the distributor substitutes a similar shade",
+  "never": "Using expired product on a client"
+ },
+ {
+  "business": "beauty salon",
+  "n": 12,
+  "name": "Disinfect tools and prepare the station between clients",
+  "started_by": "Assistant or manicurist on finishing with each client",
+  "steps": [
+   "Hair or filings are removed and single-use items discarded",
+   "Combs, scissors and nippers are washed",
+   "Metal goes to the autoclave or disinfectant for its full time",
+   "Towels are changed",
+   "The station is marked ready"
+  ],
+  "states": [
+   "used",
+   "washed",
+   "in disinfection",
+   "sterile",
+   "ready"
+  ],
+  "changes": "The next client sits at a clean station with treated tools",
+  "goes_wrong": "On Saturday the time is shortened because there are not enough sets; the liquid is not changed; the autoclave's control is not recorded",
+  "never": "Reusing on another client a tool that cut or touched blood without sterilising it"
+ },
+ {
+  "business": "gym with classes",
+  "n": 1,
+  "name": "Join as a member",
+  "started_by": "Person who visits, or signs up on the web",
+  "steps": [
+   "A tour or a trial day is given",
+   "The plan is chosen: off-peak, full, with classes, 12 months or no commitment",
+   "The health questionnaire is filled in and the contract signed",
+   "Enrolment fee and first pro rata month are paid",
+   "Bank mandate or card is saved",
+   "Access is activated with card, fingerprint or QR"
+  ],
+  "states": [
+   "lead",
+   "trial",
+   "contract signed",
+   "active",
+   "rejected"
+  ],
+  "changes": "The person can enter and a recurring charge exists",
+  "goes_wrong": "The questionnaire reveals a heart problem and a medical note is needed; the promotional price is not loaded; a minor signs without a guardian",
+  "never": "Activating a commitment contract that the member has not accepted"
+ },
+ {
+  "business": "gym with classes",
+  "n": 2,
+  "name": "Reserve a place in a class",
+  "started_by": "Member in the app, when booking opens, typically 24 to 72 hours before",
+  "steps": [
+   "Member sees the timetable with free places",
+   "The plan and any booking penalty are checked",
+   "A place is taken, or a numbered bike in spinning",
+   "It appears in the member's list",
+   "A reminder is sent with the cancellation limit"
+  ],
+  "states": [
+   "open",
+   "reserved",
+   "waitlisted",
+   "cancelled in time",
+   "late cancelled",
+   "attended",
+   "no-show"
+  ],
+  "changes": "The class has one place fewer, up to its capacity, for example 20 bikes",
+  "goes_wrong": "The 18:30 class fills in two minutes and the app slows down; the member reserves two classes at the same time; the bike chosen is broken",
+  "never": "More reservations than bikes or places in the room"
+ },
+ {
+  "business": "gym with classes",
+  "n": 3,
+  "name": "Move up the waiting list",
+  "started_by": "System, when somebody cancels a full class",
+  "steps": [
+   "The first on the list is identified",
+   "They are promoted automatically or notified with a time to accept",
+   "The place becomes theirs",
+   "The rest move up",
+   "Promotion stops shortly before the class, commonly 1-2 hours"
+  ],
+  "states": [
+   "waiting",
+   "offered",
+   "promoted",
+   "declined",
+   "expired"
+  ],
+  "changes": "The freed place has an owner and the order of the list is respected",
+  "goes_wrong": "The member is promoted when no longer able to go and is penalised as a no-show; the notice arrives late; the place remains empty",
+  "never": "Skipping somebody on the list to favour another member"
+ },
+ {
+  "business": "gym with classes",
+  "n": 4,
+  "name": "Collect the monthly fee",
+  "started_by": "System, on the 1st or on each member's date",
+  "steps": [
+   "The fees due are calculated with freezes and discounts",
+   "Direct debits are sent to the bank or cards are charged",
+   "The results come back, days later in the case of debits",
+   "Failed ones are retried on set days",
+   "Who has paid is marked up to date"
+  ],
+  "states": [
+   "due",
+   "sent",
+   "paid",
+   "returned",
+   "retrying",
+   "in arrears",
+   "written off"
+  ],
+  "changes": "Each member is up to date or in arrears for that month",
+  "goes_wrong": "Card expired; debit returned a week after being taken as paid; a frozen member is charged",
+  "never": "Charging the same month twice"
+ },
+ {
+  "business": "gym with classes",
+  "n": 5,
+  "name": "Let a member through the turnstile",
+  "started_by": "Member who presents the card, fingerprint or QR",
+  "steps": [
+   "The reader identifies the member",
+   "The system checks active membership, payment, timetable and club",
+   "The turnstile opens or refuses with a reason",
+   "The entry is recorded",
+   "If refused, reception resolves it"
+  ],
+  "states": [
+   "granted",
+   "refused for arrears",
+   "refused for timetable",
+   "manual entry"
+  ],
+  "changes": "The attendance and the number of people inside are recorded",
+  "goes_wrong": "The internet goes down with a queue at 19:00; a member lends the card; the payment made this morning is not yet reflected",
+  "never": "Locking somebody in: the exit must always open in an emergency"
+ },
+ {
+  "business": "gym with classes",
+  "n": 6,
+  "name": "Check attendance and penalise no-shows",
+  "started_by": "Instructor at the start of the class",
+  "steps": [
+   "The instructor opens the list and marks who is there",
+   "Places unclaimed at the start, or 5 minutes before, are given to those waiting at the door",
+   "No-shows and late cancellations are counted",
+   "On reaching the limit, for example 3 in a month, booking is blocked for a week or a fee is charged",
+   "The member can appeal"
+  ],
+  "states": [
+   "expected",
+   "present",
+   "no-show",
+   "place released",
+   "penalised",
+   "pardoned"
+  ],
+  "changes": "Attendance is final and the no-shows count against the member",
+  "goes_wrong": "The instructor forgets the list and all appear as absent; the member was there and did not check in; the class was cancelled and still counts",
+  "never": "Penalising for a class that the gym cancelled"
+ },
+ {
+  "business": "gym with classes",
+  "n": 7,
+  "name": "Substitute an instructor or cancel a class",
+  "started_by": "Instructor who cannot come, or the coordinator who sees 2 people enrolled",
+  "steps": [
+   "The coordinator looks for a substitute certified in that discipline",
+   "The first who accepts is assigned",
+   "The timetable shows the change",
+   "With no substitute, the class is cancelled",
+   "Those enrolled are notified and their credit is returned"
+  ],
+  "states": [
+   "scheduled",
+   "cover sought",
+   "covered",
+   "cancelled"
+  ],
+  "changes": "The class has another instructor, or all those enrolled know that it is off",
+  "goes_wrong": "The notice comes out 20 minutes before; the substitute has no certification for that programme; the pay goes to the original instructor",
+  "never": "Leaving a room full without an instructor and without notice"
+ },
+ {
+  "business": "gym with classes",
+  "n": 8,
+  "name": "Freeze the membership",
+  "started_by": "Member on account of travel, injury or pregnancy",
+  "steps": [
+   "Member requests it with dates",
+   "The limits of the contract are checked, for example 1 to 3 months a year",
+   "A medical certificate is asked for if applicable",
+   "Charging and access are suspended from the next cycle, perhaps with a small maintenance fee",
+   "The end of the commitment is moved back",
+   "It reactivates on the date"
+  ],
+  "states": [
+   "active",
+   "freeze requested",
+   "frozen",
+   "reactivated",
+   "rejected"
+  ],
+  "changes": "The member neither pays the full fee nor enters, and the commitment is extended by that time",
+  "goes_wrong": "The remittance had already been sent; the member comes in during the freeze; it reactivates and the member did not remember",
+  "never": "Charging the full fee during an approved freeze"
+ },
+ {
+  "business": "gym with classes",
+  "n": 9,
+  "name": "Cancel a membership",
+  "started_by": "Member who wants to leave, in person, by email or in the app",
+  "steps": [
+   "The request is recorded with its date",
+   "The end of the commitment and the notice, commonly 15 to 30 days, are checked",
+   "A retention offer is made: lower price or freeze",
+   "The final amount or penalty is calculated",
+   "The end date is confirmed in writing",
+   "Mandate and access are cancelled"
+  ],
+  "states": [
+   "requested",
+   "retention offered",
+   "in notice",
+   "ended",
+   "withdrawn"
+  ],
+  "changes": "From the end date there are no charges, access or reservations",
+  "goes_wrong": "The member told the instructor and nobody recorded it; the member stops paying and believes that cancels it; one more fee is charged",
+  "never": "Continuing to charge after the confirmed end date"
+ },
+ {
+  "business": "gym with classes",
+  "n": 10,
+  "name": "Sell and deliver personal training sessions",
+  "started_by": "Member who buys a pack, for example 10 sessions, or a trainer who proposes it",
+  "steps": [
+   "Trainer assesses goals, injuries and measurements",
+   "A pack is paid for",
+   "Sessions are agreed in the trainer's agenda",
+   "After each one, both confirm that it took place",
+   "The trainer is paid per session given",
+   "Progress is reviewed and renewal offered"
+  ],
+  "states": [
+   "pack bought",
+   "scheduled",
+   "delivered",
+   "cancelled late",
+   "exhausted",
+   "expired"
+  ],
+  "changes": "The balance goes down by one and the trainer accrues their share, commonly 40 to 60 percent",
+  "goes_wrong": "The trainer leaves with half the pack pending; member and trainer do not agree on how many remain; the member cancels an hour before",
+  "never": "Deducting a session that the trainer failed to attend"
+ },
+ {
+  "business": "gym with classes",
+  "n": 11,
+  "name": "Keep a machine out of use until it is repaired",
+  "started_by": "Member or floor trainer who detects the fault",
+  "steps": [
+   "The machine is reported by its number",
+   "An 'out of order' sign is put up or it is unplugged",
+   "The technician checks it, under warranty or contract",
+   "A part is ordered if needed",
+   "It is tested and returned to the floor"
+  ],
+  "states": [
+   "in service",
+   "reported",
+   "out of service",
+   "awaiting part",
+   "tested",
+   "retired"
+  ],
+  "changes": "Nobody uses the machine until somebody has tested it",
+  "goes_wrong": "The sign falls off and somebody uses it; the part takes 6 weeks; the same treadmill is reported ten times and nobody opens an order",
+  "never": "Leaving in use a machine with a frayed cable or a failed safety stop"
+ },
+ {
+  "business": "gym with classes",
+  "n": 12,
+  "name": "Attend to an injury or collapse on the floor",
+  "started_by": "Member or trainer who sees the accident",
+  "steps": [
+   "Staff go and assess the person",
+   "The emergency number is called and the defibrillator is brought if they do not respond",
+   "Resuscitation or first aid is given until the ambulance arrives",
+   "The emergency contact is notified",
+   "An incident report is written with witnesses",
+   "The insurer is informed"
+  ],
+  "states": [
+   "alert",
+   "attended",
+   "ambulance called",
+   "transferred",
+   "reported",
+   "closed"
+  ],
+  "changes": "The person has been cared for and there is a report made at the time",
+  "goes_wrong": "The defibrillator's battery is expired; only one receptionist is on duty at 06:00; the emergency contact is out of date",
+  "never": "Moving a person with a possible spinal injury, or delaying the emergency call to ask for permission"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 1,
+  "name": "Register the patient and the medical order",
+  "started_by": "Patient at the counter with an order, usually between 06:30 and 10:00, or a clinic that sends its request",
+  "steps": [
+   "Reception verifies identity and reads the order",
+   "Each test is coded and the insurer's coverage checked",
+   "Fasting, medication and time of last dose are asked",
+   "Payment or authorisation is taken",
+   "An accession number and barcode labels are printed"
+  ],
+  "states": [
+   "ordered",
+   "registered",
+   "awaiting authorisation",
+   "ready for collection",
+   "rejected"
+  ],
+  "changes": "There is a numbered request with its exact tests, tubes and payer",
+  "goes_wrong": "Illegible handwriting and the wrong test is coded; the patient has had breakfast and glucose and lipids were ordered; an insurer does not cover vitamin D",
+  "never": "Registering the request on another patient's record"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 2,
+  "name": "Draw the blood",
+  "started_by": "Phlebotomist who calls the next number",
+  "steps": [
+   "The patient says full name and date of birth and it is compared with the labels",
+   "The tubes are chosen: citrate, serum, EDTA, fluoride",
+   "They are filled in the correct order of draw",
+   "They are inverted and labelled in front of the patient",
+   "Time and collector are recorded"
+  ],
+  "states": [
+   "called",
+   "identified",
+   "drawn",
+   "labelled",
+   "failed draw"
+  ],
+  "changes": "There are labelled tubes with the time of collection and the person responsible",
+  "goes_wrong": "Difficult vein and haemolysed sample; citrate tube filled halfway; the patient faints",
+  "never": "Labelling the tubes before or away from the patient"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 3,
+  "name": "Transport samples from the collection points",
+  "started_by": "Courier on the route, several times a day",
+  "steps": [
+   "The point spins the tubes that need it and packs by temperature",
+   "A manifest lists each barcode",
+   "The courier takes the box with a temperature logger",
+   "The laboratory scans on receipt",
+   "Missing ones are searched for the same day"
+  ],
+  "states": [
+   "packed",
+   "in transit",
+   "received",
+   "missing",
+   "out of temperature"
+  ],
+  "changes": "The central laboratory has custody of each tube listed",
+  "goes_wrong": "The box is left in the sun and potassium rises; a tube on the manifest is not in the box; the route arrives after the stability time",
+  "never": "Processing a sample whose cold chain was broken as if nothing had happened"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 4,
+  "name": "Accept or reject a sample",
+  "started_by": "Technician at the reception of samples",
+  "steps": [
+   "Label, tube type, volume and time are checked",
+   "Haemolysis, clots or lipaemia are looked for",
+   "It is accepted, accepted with a comment or rejected",
+   "On rejection, the reason is recorded",
+   "A new collection is asked for from the patient or ward"
+  ],
+  "states": [
+   "received",
+   "accepted",
+   "accepted with comment",
+   "rejected",
+   "recollection requested",
+   "recollected"
+  ],
+  "changes": "Only suitable samples pass to the analysers and the rejected ones have a reason",
+  "goes_wrong": "The patient does not return for the second collection; a clotted EDTA gives false low platelets; nobody notifies the doctor of the delay",
+  "never": "Relabelling an unlabelled blood tube by guesswork"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 5,
+  "name": "Run the daily quality control",
+  "started_by": "Technician at the start of the shift, before the first patients",
+  "steps": [
+   "Controls at two or three levels are run on each analyser",
+   "The values are placed on the Levey-Jennings chart",
+   "The Westgard rules are applied",
+   "If one fails, the cause is sought: reagent, calibration, lamp",
+   "It is recalibrated and repeated",
+   "The test is released or stopped"
+  ],
+  "states": [
+   "pending",
+   "in control",
+   "warning",
+   "out of control",
+   "recalibrated",
+   "released"
+  ],
+  "changes": "Each test is authorised, or not, to report patients that day",
+  "goes_wrong": "The control is repeated until it comes out well, without investigating; new reagent lot shifts the mean; the test is stopped with 200 tubes waiting",
+  "never": "Reporting patients' results with the control out of range"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 6,
+  "name": "Analyse the samples and validate the results",
+  "started_by": "Analyser when it reads the barcode, and then the technician",
+  "steps": [
+   "The analyser reads which tests the tube has",
+   "The results pass to the laboratory system",
+   "Autoverification releases the normal ones that agree with the previous ones",
+   "The rest stay for review: repeat, dilute or look at the smear",
+   "The biochemist or pathologist signs"
+  ],
+  "states": [
+   "in analyser",
+   "preliminary",
+   "held for review",
+   "repeated",
+   "validated",
+   "reported"
+  ],
+  "changes": "The result is final, with units, reference interval by age and sex, and signatory",
+  "goes_wrong": "A delta check reveals that the tube is somebody else's; the value exceeds the linear range and was not diluted; the interface does not transmit one test",
+  "never": "Releasing a held result without a qualified person having looked at it"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 7,
+  "name": "Communicate a critical value",
+  "started_by": "Technician who sees, for example, potassium of 7.0 mmol/L or haemoglobin of 5 g/dL",
+  "steps": [
+   "The value is confirmed quickly by checking the sample",
+   "The doctor or ward is called, commonly within 30 to 60 minutes",
+   "The person who receives it reads it back",
+   "Name, time and value are recorded",
+   "If nobody answers, it is escalated, even to the patient"
+  ],
+  "states": [
+   "detected",
+   "confirmed",
+   "calling",
+   "notified with read-back",
+   "escalated"
+  ],
+  "changes": "Somebody who can act on it knows the value and there is a record of it",
+  "goes_wrong": "The outpatient's order has no doctor's telephone number; it is 21:00 and the surgery is closed; it is left as a voicemail",
+  "never": "Taking it as communicated without anybody having confirmed receipt"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 8,
+  "name": "Deliver the results",
+  "started_by": "Laboratory system on completing the request, or the patient who asks for them",
+  "steps": [
+   "The report is put together when all its tests are ready, or a partial one is issued",
+   "The patient gets a message with a link",
+   "They log in with document and code",
+   "The report is downloaded with signature and verification code",
+   "The ordering doctor also receives it"
+  ],
+  "states": [
+   "incomplete",
+   "partial",
+   "available",
+   "viewed",
+   "delivered to doctor"
+  ],
+  "changes": "Patient and doctor have the signed report",
+  "goes_wrong": "The email was wrongly typed at the counter; a culture delays the whole report; an HIV or cancer result is read alone on the phone without support",
+  "never": "Delivering the report to another person without the patient's authorisation"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 9,
+  "name": "Culture a sample and issue the antibiogram",
+  "started_by": "Microbiology on receiving urine, blood or a swab",
+  "steps": [
+   "The sample is plated and incubated 18-24 hours",
+   "Growth is read and a preliminary report issued",
+   "The germ is identified",
+   "Sensitivity to antibiotics is tested",
+   "The final report comes out in 2 to 5 days",
+   "Germs subject to notification are reported"
+  ],
+  "states": [
+   "plated",
+   "incubating",
+   "no growth",
+   "preliminary",
+   "identified",
+   "final"
+  ],
+  "changes": "The doctor knows which germ there is and which antibiotics act on it",
+  "goes_wrong": "Contaminated urine with three germs; patient already on antibiotics; the preliminary is not updated in the clinic's system",
+  "never": "Omitting the notification of a germ of mandatory reporting"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 10,
+  "name": "Send a rare test to a reference laboratory",
+  "started_by": "Technician when the test is not done in house, for example genetics",
+  "steps": [
+   "The sample is prepared with the requirements of the other laboratory",
+   "The shipment is made, on dry ice if necessary",
+   "The reference laboratory confirms receipt",
+   "The expected date is followed up, 7 to 30 days",
+   "Its result is attached naming who performed it"
+  ],
+  "states": [
+   "to send",
+   "shipped",
+   "received by reference",
+   "in process",
+   "result received",
+   "overdue"
+  ],
+  "changes": "The patient has the result with the name of the laboratory that did it, and its cost is recorded",
+  "goes_wrong": "The dry ice runs out at customs; the consent for genetics is missing; the result arrives by email and nobody enters it",
+  "never": "Presenting it as the laboratory's own analysis"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 11,
+  "name": "Correct a report already issued",
+  "started_by": "Doctor who does not believe the result, or the laboratory itself on finding an error",
+  "steps": [
+   "The request is located and the stored tube recovered, kept about 3 to 7 days",
+   "The test is repeated",
+   "If there was an error, a corrected report is issued marked as such with the previous value",
+   "The doctor is called",
+   "The cause and other patients affected are investigated"
+  ],
+  "states": [
+   "questioned",
+   "re-tested",
+   "confirmed",
+   "corrected",
+   "investigated"
+  ],
+  "changes": "There is a corrected version that replaces the previous one, and both are kept",
+  "goes_wrong": "The sample has already been discarded; the doctor had already treated; the patient keeps the old PDF",
+  "never": "Overwriting the original result without leaving a trace"
+ },
+ {
+  "business": "clinical laboratory",
+  "n": 12,
+  "name": "Manage reagents and lots",
+  "started_by": "Person in charge of the area, on each delivery and each week",
+  "steps": [
+   "Lot, expiry and arrival temperature are recorded",
+   "The new lot is compared with the old one using patient samples",
+   "It goes into use, first expired first out",
+   "Tests remaining per kit are counted against daily demand",
+   "The order is placed with the supplier of the analyser"
+  ],
+  "states": [
+   "received",
+   "quarantined",
+   "verified",
+   "in use",
+   "expired",
+   "recalled"
+  ],
+  "changes": "Each result can be linked to the lot with which it was made",
+  "goes_wrong": "The supplier delays and the test is stopped; the fridge fails over the weekend; the new lot gives values 8 percent higher",
+  "never": "Using an expired or recalled lot on patients"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 1,
+  "name": "Reserve a table",
+  "started_by": "Diner by phone, web, Google or an app such as TheFork or OpenTable",
+  "steps": [
+   "Diner gives day, time and number of people",
+   "A table or combination is found that is free for the expected 90-120 minutes",
+   "Allergies, high chair, terrace or birthday are noted",
+   "For large groups a card or deposit is asked for",
+   "The booking is confirmed and remembered on the day"
+  ],
+  "states": [
+   "requested",
+   "confirmed",
+   "reconfirmed",
+   "seated",
+   "cancelled",
+   "no-show"
+  ],
+  "changes": "A table of the right size is held in that shift",
+  "goes_wrong": "All book at 21:00 and the kitchen collapses; a group of 4 turns into 7; the app and the paper book do not agree",
+  "never": "Promising the same table to two parties for overlapping times"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 2,
+  "name": "Seat walk-ins and run the queue",
+  "started_by": "Diner who arrives at the door without a reservation",
+  "steps": [
+   "The host asks how many they are",
+   "The plan of the room is looked at: free, on dessert, reserved soon",
+   "They are seated or given a waiting time",
+   "Name and telephone are noted",
+   "They are called when the table is ready and have about 10 minutes"
+  ],
+  "states": [
+   "waiting",
+   "notified",
+   "seated",
+   "left",
+   "skipped"
+  ],
+  "changes": "The party has a table assigned to a waiter, or a place in the queue",
+  "goes_wrong": "The table estimated at 20 minutes stays an hour over coffee; the party has gone to the bar opposite; a table of 6 is taken by 2",
+  "never": "Giving away the table of a booking that is still within its grace period, usually 15 minutes"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 3,
+  "name": "Take the order and send it to the kitchen",
+  "started_by": "Waiter when the table is ready to order",
+  "steps": [
+   "The waiter says what is off the menu and the specials",
+   "Notes what each seat wants, cooking points and changes",
+   "Asks about allergies",
+   "The order goes to the kitchen, cold station and bar",
+   "Starters are fired and mains held",
+   "The table can add more"
+  ],
+  "states": [
+   "open",
+   "sent",
+   "starters fired",
+   "mains held",
+   "mains fired",
+   "complete"
+  ],
+  "changes": "Each station has its ticket and the table's bill has grown",
+  "goes_wrong": "A dish is ordered that ran out ten minutes ago; 'no onion' is not seen in the ticket; two waiters open the same table",
+  "never": "Sending an allergy as an ordinary comment that the kitchen may overlook"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 4,
+  "name": "Cook and pass the dishes of a table together",
+  "started_by": "Head chef or expediter when the ticket comes in",
+  "steps": [
+   "The expediter calls the ticket out loud",
+   "Each station starts according to its time: the steak 14 minutes, the fish 8",
+   "The dishes meet at the pass",
+   "They are checked against the ticket and wiped",
+   "A runner takes them all together"
+  ],
+  "states": [
+   "queued",
+   "cooking",
+   "at the pass",
+   "served",
+   "remade"
+  ],
+  "changes": "The whole table has its course at the same time and at temperature",
+  "goes_wrong": "One dish comes out late and the rest go cold under the lamp; a ticket falls off the rail; the runner takes it to table 12 instead of 21",
+  "never": "Serving chicken or minced meat raw inside"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 5,
+  "name": "Serve a diner with an allergy",
+  "started_by": "Diner who says so on booking or ordering, for example nuts, gluten or shellfish",
+  "steps": [
+   "The waiter confirms what it is and how serious",
+   "The allergen sheet of each dish is consulted",
+   "The chef confirms what is safe or adapts",
+   "It is prepared with clean surface, utensils and oil",
+   "It is taken separately, marked, and announced to the diner"
+  ],
+  "states": [
+   "declared",
+   "checked with kitchen",
+   "dish approved",
+   "dish refused",
+   "served marked"
+  ],
+  "changes": "The diner eats something that the kitchen has checked for that allergy",
+  "goes_wrong": "The sauce changed its supplier and carries nuts; the same fryer is used for prawns; the waiter says 'I think it has none'",
+  "never": "Telling the diner that a dish is safe without having checked it with the kitchen"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 6,
+  "name": "Charge the bill",
+  "started_by": "Diner who asks for the bill",
+  "steps": [
+   "The waiter prints the pre-bill and checks it",
+   "The table pays together, by seat or by parts",
+   "The tip or service, for example 10 percent, is suggested where voluntary",
+   "It is paid by card, cash or meal voucher",
+   "The receipt or invoice with tax data is issued",
+   "The table is closed and cleaned"
+  ],
+  "states": [
+   "open",
+   "bill requested",
+   "partly paid",
+   "paid",
+   "invoiced",
+   "voided"
+  ],
+  "changes": "The bill is at zero, the table is free and the tip recorded separately",
+  "goes_wrong": "Six cards and 8.40 left over; a bottle that was not served is charged; a table leaves without paying",
+  "never": "Adding the tip without the customer having accepted it, where it is voluntary"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 7,
+  "name": "Take back a dish and compensate",
+  "started_by": "Diner who complains: cold, overcooked, a hair, or not what was ordered",
+  "steps": [
+   "The waiter apologises and withdraws the dish",
+   "The kitchen remakes it with priority or another is offered",
+   "The manager goes to the table if it is serious",
+   "The dish is removed from the bill or dessert is offered",
+   "The reason is noted as waste or courtesy"
+  ],
+  "states": [
+   "complaint",
+   "remaking",
+   "replaced",
+   "removed from bill",
+   "closed"
+  ],
+  "changes": "The diner has a solution, and the bill and the waste reflect it",
+  "goes_wrong": "The remade dish comes out when the others have finished; the removal needs a manager who is not there; discounts are used to cover missing money",
+  "never": "Sending the same dish back out to another table"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 8,
+  "name": "Mark a dish as sold out",
+  "started_by": "Chef when a product runs out in the middle of the service",
+  "steps": [
+   "The kitchen says how many portions remain: '3 sea bass'",
+   "It is discounted on each order",
+   "On reaching zero, it is blocked in the till",
+   "Waiters, QR menu and delivery apps are told",
+   "It is put back after the purchase"
+  ],
+  "states": [
+   "available",
+   "counted",
+   "sold out",
+   "back on"
+  ],
+  "changes": "Nobody can order the dish in any channel",
+  "goes_wrong": "The delivery app continues selling it; two tables order the last portion at once; nobody puts it back the next day",
+  "never": "Accepting an order of a dish already marked as sold out"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 9,
+  "name": "Order from the suppliers and receive the goods",
+  "started_by": "Chef or purchasing manager, on closing the kitchen or before the cut-off, about 23:00",
+  "steps": [
+   "The cold rooms are looked at against the bookings of tomorrow",
+   "Fish, greens, meat and drinks are ordered from each supplier",
+   "On arrival it is weighed and temperature and dates are checked",
+   "What is not right is returned",
+   "The delivery note is signed and compared with the invoice"
+  ],
+  "states": [
+   "to order",
+   "ordered",
+   "received",
+   "partly received",
+   "returned",
+   "invoiced"
+  ],
+  "changes": "The cold room has tomorrow's goods and the restaurant owes the supplier the correct amount",
+  "goes_wrong": "The fish does not arrive on a Friday; 10 kilos are invoiced and 8.6 arrived; the price of oil rises without notice",
+  "never": "Accepting fresh meat or fish out of temperature, above about 5 degrees"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 10,
+  "name": "Attend an order from a delivery app",
+  "started_by": "Customer in Uber Eats, Rappi, Glovo or similar",
+  "steps": [
+   "The order comes in on the tablet and is accepted in a few minutes",
+   "It goes to the kitchen with a preparation time",
+   "It is packed with cutlery and sealed",
+   "The courier shows the code and collects it",
+   "Weeks later the platform pays less its commission, commonly 15 to 30 percent"
+  ],
+  "states": [
+   "received",
+   "accepted",
+   "preparing",
+   "ready",
+   "collected",
+   "delivered",
+   "rejected",
+   "claimed"
+  ],
+  "changes": "The dish leaves the premises and the platform owes the restaurant",
+  "goes_wrong": "The room is full and orders continue to come in; the courier takes 25 minutes and it goes cold; the platform refunds the customer and deducts it from the restaurant",
+  "never": "Handing over the bag to a courier whose order code does not match"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 11,
+  "name": "Close the day's till and share out the tips",
+  "started_by": "Shift manager on closing",
+  "steps": [
+   "It is checked that no table is open",
+   "The cash is counted without seeing the expected amount",
+   "Card terminals and platforms are compared with the till",
+   "Differences are explained",
+   "Tips are shared by points: room, kitchen, bar",
+   "The deposit is put in the safe and the daily report issued"
+  ],
+  "states": [
+   "open",
+   "counted",
+   "with difference",
+   "balanced",
+   "closed"
+  ],
+  "changes": "The day's sales are fixed and each person knows their tip",
+  "goes_wrong": "30 are missing and nobody knows why; voids after the payment; a terminal is closed the next day",
+  "never": "Reopening a closed day to alter sales"
+ },
+ {
+  "business": "restaurant with tables",
+  "n": 12,
+  "name": "Control temperatures and dates in the kitchen",
+  "started_by": "Cook in charge, at opening and closing",
+  "steps": [
+   "Fridges (0-5 degrees) and freezers (-18) are read",
+   "Prepared food is labelled with production and use-by date",
+   "The oldest is put in front",
+   "What is expired is thrown away and noted as waste",
+   "A deviation triggers moving the goods and calling the technician"
+  ],
+  "states": [
+   "in range",
+   "deviation",
+   "corrected",
+   "labelled",
+   "discarded"
+  ],
+  "changes": "There is a signed record that the health inspector can ask for",
+  "goes_wrong": "The sheet is filled in all at once at the end of the week; the cold room fails on a Sunday night; containers without a date",
+  "never": "Serving food past its use-by date or that has broken the cold chain"
+ }
+]

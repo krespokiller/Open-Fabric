@@ -1,0 +1,1781 @@
+[
+ {
+  "business": "agent that collects debts",
+  "n": 1,
+  "name": "Load the day's overdue portfolio and decide who gets worked",
+  "started_by": "the creditor's system, with a daily file or API call before 7 a.m.",
+  "steps": [
+   "The creditor sends each obligation with balance, due date, days past due, product and phone numbers",
+   "The system matches it to debtors already in work and rejects rows with no balance or no identity document",
+   "Each obligation falls in a bucket: preventive, 1-30, 31-60, 61-90, over 90, written off",
+   "Accounts paid, in dispute, in insolvency, deceased or assigned to a lawyer are left out",
+   "Each remaining account gets a strategy: channel, tone, hour and discount ceiling"
+  ],
+  "states": [
+   "received",
+   "rejected",
+   "assigned",
+   "excluded",
+   "in work",
+   "withdrawn by creditor"
+  ],
+  "changes": "The agent has today's list, with fresh balances and the terms it may offer on each account.",
+  "goes_wrong": "The file arrives late and yesterday's balances are used; a person who paid last night is still on it; one person with three loans appears as three strangers.",
+  "never": "Work an account that the creditor withdrew or that is already paid."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 2,
+  "name": "First contact with the debtor and check of who is answering",
+  "started_by": "the agent, by WhatsApp template or by voice call",
+  "steps": [
+   "Check the legal hours, the weekly contact limit and the channels the person authorised",
+   "Send the approved template or dial, without naming the debt",
+   "Say who is speaking, for which company, and that it is a virtual assistant",
+   "Ask for a detail that only the holder knows, such as the last digits of the document",
+   "Only once confirmed, state creditor, amount, due date and days late",
+   "Record the outcome of the contact"
+  ],
+  "states": [
+   "queued",
+   "sent",
+   "delivered",
+   "read",
+   "no answer",
+   "voicemail",
+   "third party answered",
+   "wrong number",
+   "holder confirmed"
+  ],
+  "changes": "The account has a contact outcome with date and hour, and the number is marked good or bad.",
+  "goes_wrong": "The number now belongs to somebody else; a relative answers and pushes to know what it is about; the template is blocked or the number's quality rating falls because of reports.",
+  "never": "Tell a third party that the person owes money, or make contact outside the permitted hours."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 3,
+  "name": "Remind before the due date",
+  "started_by": "the system, usually 5, 3 and 1 days before the instalment",
+  "steps": [
+   "Pick instalments about to fall due, with priority for people who paid late before",
+   "Send a kind reminder with the amount, the date and the payment link",
+   "Answer questions about the amount, the payment place or the automatic debit",
+   "Stop the remaining reminders when the payment comes in"
+  ],
+  "states": [
+   "scheduled",
+   "sent",
+   "answered",
+   "paid before due date",
+   "went overdue"
+  ],
+  "changes": "The instalment is paid on time or enters early collection with the reminder on record.",
+  "goes_wrong": "The reminder goes out after the automatic debit was already taken; the amount omits insurance or a late fee; customers who always pay are annoyed and mute the number.",
+  "never": "Treat a person who is up to date as a defaulter."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 4,
+  "name": "Obtain a promise to pay",
+  "started_by": "the debtor, during the conversation, when saying they can pay on a certain day",
+  "steps": [
+   "Ask what happened and when money comes in",
+   "Agree on amount, date and payment method within the longest term the creditor allows, often 3 to 7 days",
+   "Repeat the agreement back and get an explicit yes",
+   "Record the promise and send the link or reference",
+   "Pause collection until the date",
+   "Remind on the day of the promise"
+  ],
+  "states": [
+   "offered",
+   "agreed",
+   "due today",
+   "kept",
+   "partly kept",
+   "broken",
+   "renegotiated"
+  ],
+  "changes": "There is a promise with amount and date, and the pressure stops until then.",
+  "goes_wrong": "A vague 'I'll see on Friday' gets recorded as a promise; the date falls after the bucket rolls over; the same person has broken four promises and gets a fifth.",
+  "never": "Record a promise the person did not make, or keep insisting before the promised date."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 5,
+  "name": "Negotiate a settlement with a discount",
+  "started_by": "the debtor who cannot pay it all, or a creditor campaign on old or written-off debt",
+  "steps": [
+   "Look up the ceiling of waiver by bucket: for example only late interest at 60 days, part of the principal over 180",
+   "Listen to what the person can pay and by when",
+   "Offer from less to more discount without passing the ceiling",
+   "Ask the creditor's supervisor if the offer falls outside it",
+   "Issue the settlement letter with total, discount, deadline and effect on the credit report",
+   "Activate it with the payment"
+  ],
+  "states": [
+   "exploring",
+   "offer made",
+   "counteroffer",
+   "awaiting approval",
+   "accepted",
+   "letter issued",
+   "fulfilled",
+   "expired"
+  ],
+  "changes": "The debt has a lower agreed amount valid until a date; if paid, the rest is waived.",
+  "goes_wrong": "The agent grants a discount over its ceiling; the person pays one day late and the creditor demands the full balance; the waiver never reaches the core system and the remainder reappears in collection.",
+  "never": "Promise a waiver or a removal from the credit bureau that the creditor has not authorised."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 6,
+  "name": "Set up a payment plan or restructuring",
+  "started_by": "the debtor who asks to pay in instalments, or the agent when it sees there is no capacity to pay at once",
+  "steps": [
+   "Ask income, expenses and other debts to size the instalment",
+   "Calculate the plan: down payment, number of instalments, rate and new total cost",
+   "Present total cost compared with the original",
+   "Send the agreement for electronic acceptance with an OTP code",
+   "Collect the down payment that activates it",
+   "Follow each instalment"
+  ],
+  "states": [
+   "simulated",
+   "proposed",
+   "awaiting acceptance",
+   "awaiting down payment",
+   "active",
+   "one instalment late",
+   "broken",
+   "completed"
+  ],
+  "changes": "The old obligation is replaced or suspended by a calendar of instalments.",
+  "goes_wrong": "The person accepts but never pays the down payment; an instalment too high breaks the plan in the second month; the core keeps charging late interest on the old debt.",
+  "never": "Change the rate or the total cost without the person accepting it in a way that can be proved."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 7,
+  "name": "Take the payment and apply it to the right debt",
+  "started_by": "the debtor, by paying with a link, bank transfer, cash reference or wallet",
+  "steps": [
+   "Generate a link or reference tied to the obligation, with the exact amount and expiry",
+   "The payment gateway or bank confirms the payment",
+   "Match it to the obligation and the promise",
+   "Apply it in the order of the contract: fees, late interest, interest, principal",
+   "Send the receipt and the new balance",
+   "Stop scheduled calls and messages at once"
+  ],
+  "states": [
+   "link issued",
+   "pending",
+   "approved",
+   "rejected",
+   "applied",
+   "unidentified",
+   "reversed"
+  ],
+  "changes": "The balance goes down, the promise or plan is updated and contact stops.",
+  "goes_wrong": "A cash payment takes one or two days to report and the person is called in between; the deposit arrives with no reference and stays unidentified; the same confirmation arrives twice and is applied twice.",
+  "never": "Ask for the money to go to an account that is not the creditor's, or keep collecting something already paid."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 8,
+  "name": "Handle 'I already paid'",
+  "started_by": "the debtor, who sends a photo or PDF of the receipt",
+  "steps": [
+   "Read bank, date, amount and reference from the receipt",
+   "Look for it in the creditor's payments and in unidentified deposits",
+   "Suspend collection while it is checked, typically 24 to 72 hours",
+   "If found, apply it and apologise; if not, send it to the creditor's treasury",
+   "Tell the person the result"
+  ],
+  "states": [
+   "claimed",
+   "receipt received",
+   "under verification",
+   "confirmed",
+   "not found",
+   "fake receipt suspected"
+  ],
+  "changes": "The payment is applied or the account goes back to work with a stated reason.",
+  "goes_wrong": "The receipt is from another company or from another month; the image is edited; the verification has no owner and expires in silence with the calls starting again.",
+  "never": "Accept a photo as payment and close the debt, or accuse the person of lying without having checked."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 9,
+  "name": "Handle a debt that the person does not recognise",
+  "started_by": "the debtor, who says 'that is not mine' or alleges identity theft",
+  "steps": [
+   "Stop collection on that obligation",
+   "Ask what is disputed: the whole debt, the amount, or the identity",
+   "Open the case and ask for supporting documents, such as the police report",
+   "The creditor gathers the contract, the signature or the disbursement evidence",
+   "The creditor answers in the legal term and corrects the bureau if appropriate",
+   "Resume or cancel the collection"
+  ],
+  "states": [
+   "disputed",
+   "collection suspended",
+   "evidence requested",
+   "confirmed as valid",
+   "corrected",
+   "cancelled for fraud"
+  ],
+  "changes": "The debt is confirmed with proof, adjusted, or removed together with its credit report.",
+  "goes_wrong": "The agent takes the dispute for an excuse and insists; the debt was sold and the buyer does not have the contract; another agency keeps calling for the same debt.",
+  "never": "Keep collecting or reporting negatively while the identity theft claim is unresolved without marking it as disputed."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 10,
+  "name": "Recognise hardship or distress and hand over to a person",
+  "started_by": "the agent, on hearing job loss, illness, a death, a threat of self-harm or an explicit request for a human",
+  "steps": [
+   "Stop asking for payment and acknowledge what was said",
+   "Mark the case as vulnerable and pause the cadence",
+   "If there is risk to life, give the crisis line and alert a person at once",
+   "Transfer with a summary so that nothing has to be repeated",
+   "The human adviser grants a grace period, asks for the death insurance or closes the management"
+  ],
+  "states": [
+   "normal",
+   "signal detected",
+   "paused",
+   "with human adviser",
+   "special treatment",
+   "back to work"
+  ],
+  "changes": "The account leaves the automatic cadence and has a person in charge.",
+  "goes_wrong": "Nobody is on shift at 7 p.m. and the person is left waiting; the automatic cadence sends a reminder the next day; relatives of a deceased person keep getting messages in the person's name.",
+  "never": "Threaten, shame, or press for payment a person who has just reported a death or a risk to their life."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 11,
+  "name": "Stop contact or change the channel at the debtor's request",
+  "started_by": "the debtor, who writes 'don't call me at work' or 'no more messages'",
+  "steps": [
+   "Identify what is refused: a number, a channel, an hour or all contact",
+   "Confirm it and apply it to every debt of that person",
+   "Carry the block to the dialler, WhatsApp, SMS and external agencies",
+   "Keep the evidence of request and date",
+   "Leave only the notices that the law requires"
+  ],
+  "states": [
+   "authorised",
+   "restricted by hour",
+   "channel blocked",
+   "blocked entirely"
+  ],
+  "changes": "No system can contact the person by that route again.",
+  "goes_wrong": "The block remains in WhatsApp but the voice dialler has its own list; tomorrow's file brings the number back; the request came in an audio nobody transcribed.",
+  "never": "Contact again by a blocked route, or call references and employers to press."
+ },
+ {
+  "business": "agent that collects debts",
+  "n": 12,
+  "name": "Settle results and commission with the creditor",
+  "started_by": "the collection company, at monthly closing",
+  "steps": [
+   "Take the payments received on accounts assigned in the period",
+   "Attribute each one to a contact, a promise or a plan within the agreed window",
+   "Deduct reversals and payments made without any management",
+   "Calculate the commission by bucket, for example 5% early and 25% on written-off debt",
+   "Agree the differences with the creditor",
+   "Invoice and return the accounts that finished their assignment period"
+  ],
+  "states": [
+   "open period",
+   "preliminary",
+   "under review by creditor",
+   "agreed",
+   "invoiced",
+   "paid"
+  ],
+  "changes": "The period is closed, the commission is invoiced and old accounts return to the creditor or go to legal collection.",
+  "goes_wrong": "Two agencies claim the same payment; a payment reversed the next month was already charged; the creditor recovered it by automatic debit and refuses the commission.",
+  "never": "Charge commission on money that the creditor did not receive."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 1,
+  "name": "Book an appointment by chat",
+  "started_by": "the patient or customer, who writes 'do you have anything on Thursday afternoon?'",
+  "steps": [
+   "Understand the service, professional or site, and preferred date",
+   "Ask only what is missing, such as whether it is a first visit",
+   "Look at the live calendar and offer two or three times",
+   "Hold the chosen slot for a few minutes",
+   "Take name, document and phone, and confirm",
+   "Send the details with address and preparation"
+  ],
+  "states": [
+   "asked",
+   "options offered",
+   "held",
+   "booked",
+   "hold expired"
+  ],
+  "changes": "The slot is taken in the calendar and the person has a confirmation.",
+  "goes_wrong": "Another person takes the slot at the reception while the chat is going on; 'next Thursday' is understood as a different week; a 20-minute slot is given to a first visit that needs 40.",
+  "never": "Confirm a time that is not saved in the calendar, or give one slot to two people."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 2,
+  "name": "Move an appointment",
+  "started_by": "the customer, who can no longer come at that time",
+  "steps": [
+   "Find the appointment by phone number and confirm which one, if there are several",
+   "Check the change policy, for example up to 24 hours before without cost",
+   "Offer new times with the same professional and duration",
+   "Take the new slot first and release the old one afterwards",
+   "Send the new confirmation and update the reminders"
+  ],
+  "states": [
+   "booked",
+   "change requested",
+   "moved",
+   "change refused by policy"
+  ],
+  "changes": "There is one appointment at the new time and the old slot is free for others.",
+  "goes_wrong": "The old slot is released and the new one is lost, so the person is left with nothing; reminders for the old time keep going out; the authorisation of the insurer was tied to the original date.",
+  "never": "Leave the person without the old slot when the new one could not be secured."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 3,
+  "name": "Cancel and apply the cancellation rule",
+  "started_by": "the customer, by chat or by a 'cancel' button in the reminder",
+  "steps": [
+   "Identify the appointment and confirm that it is to be cancelled",
+   "Offer to move it instead",
+   "Look at how far ahead it is: free before the limit, deposit lost or fee after",
+   "Say the consequence before cancelling",
+   "Release the slot and return the deposit if it applies",
+   "Notify the professional and the waiting list"
+  ],
+  "states": [
+   "booked",
+   "cancelled in time",
+   "cancelled late",
+   "deposit returned",
+   "deposit retained"
+  ],
+  "changes": "The slot is available and the deposit is resolved.",
+  "goes_wrong": "The person replies 'I can't' and nobody treats it as a cancellation; the deposit is retained without the rule having been told beforehand; one session is cancelled and the entire treatment package falls.",
+  "never": "Charge for a cancellation without the person having known the rule when booking."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 4,
+  "name": "Confirm attendance with reminders",
+  "started_by": "the system, usually 48 or 24 hours and then 2 hours before",
+  "steps": [
+   "Send the reminder with day, hour, place and preparation, with buttons for confirm, move and cancel",
+   "Interpret free replies such as 'I'm on my way' or an audio",
+   "Insist once by voice if there is no answer",
+   "Mark unconfirmed ones for the reception to decide",
+   "Release the slot if the policy says so"
+  ],
+  "states": [
+   "reminder pending",
+   "sent",
+   "confirmed",
+   "wants to move",
+   "cancelled",
+   "no answer"
+  ],
+  "changes": "The day's calendar shows who is coming, and unconfirmed gaps can be offered.",
+  "goes_wrong": "The reminder gives the hour in the wrong time zone; the 'yes' answered another question; the 24-hour window for WhatsApp has closed and the free message does not go out.",
+  "never": "Release the slot of a person who had confirmed."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 5,
+  "name": "Fill a gap from the waiting list",
+  "started_by": "the system, when an appointment is cancelled or a slot is opened",
+  "steps": [
+   "Search who is waiting for that service, professional, site and time band",
+   "Order by medical urgency, then by time waiting",
+   "Offer it to one or to a small group with a deadline, for example 15 minutes",
+   "Give it to the first who accepts",
+   "Tell the others that it was taken and that they keep their place",
+   "Free that person's later appointment, if any"
+  ],
+  "states": [
+   "on the list",
+   "offered",
+   "accepted",
+   "declined",
+   "offer expired",
+   "removed from the list"
+  ],
+  "changes": "The gap is occupied and the person who moved forward leaves the list.",
+  "goes_wrong": "Two accept within the same second; it is offered at 11 p.m. for 7 a.m.; the person moves forward and keeps the old appointment too.",
+  "never": "Give the same gap to two people or skip an urgent patient in favour of one who answers faster."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 6,
+  "name": "Take a deposit or prepayment to secure the slot",
+  "started_by": "the agent, for services with frequent no-shows or for first visits",
+  "steps": [
+   "State the amount and the refund rule, for example 30% deducted from the final bill",
+   "Send the payment link with the slot held for 15 to 30 minutes",
+   "Receive the payment confirmation",
+   "Turn the hold into a firm appointment",
+   "Release the slot if payment does not arrive"
+  ],
+  "states": [
+   "slot held",
+   "payment pending",
+   "paid and booked",
+   "expired without payment",
+   "refunded",
+   "deducted from the bill"
+  ],
+  "changes": "The appointment is guaranteed and the deposit is recorded in the customer's favour.",
+  "goes_wrong": "The payment arrives when the hold has already expired and the slot was given away; the customer sends a transfer photo that nobody checks; the reception charges the full price and forgets the deposit.",
+  "never": "Keep the deposit without giving an appointment."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 7,
+  "name": "Check insurance, authorisation and requirements before a medical appointment",
+  "started_by": "the agent, when the patient says they come through an insurer",
+  "steps": [
+   "Ask insurer, plan and document",
+   "Check that the plan is active and that the site has an agreement with it",
+   "Ask for the medical order or authorisation if the specialty requires it",
+   "Read its number, service and expiry date",
+   "Give the copayment and what to bring",
+   "Book, or leave the case pending on documents"
+  ],
+  "states": [
+   "cover not verified",
+   "active",
+   "no agreement",
+   "authorisation missing",
+   "authorisation expired",
+   "ready",
+   "private patient"
+  ],
+  "changes": "The appointment has valid cover and the patient knows how much to pay.",
+  "goes_wrong": "The authorisation is for another procedure or site; it expires before the date given; the insurer's system is down and the patient is turned back at the counter.",
+  "never": "Assure that the insurer covers it when it has not been verified."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 8,
+  "name": "Screen for urgency before giving a date",
+  "started_by": "the agent, when the reason for the visit contains warning signs",
+  "steps": [
+   "Ask for the reason in the person's words",
+   "Compare with the clinic's list of warning signs, such as chest pain or bleeding",
+   "If there is one, stop booking and direct to emergency care",
+   "If it is a priority, look for a slot the same day or call the nurse",
+   "If not, continue with an ordinary appointment",
+   "Keep what was said and what was answered"
+  ],
+  "states": [
+   "routine",
+   "priority",
+   "emergency directed",
+   "with nurse"
+  ],
+  "changes": "The person goes to the right level of care, and the clinic has a record of the advice.",
+  "goes_wrong": "The person downplays it: 'it's nothing, a little pressure in the chest'; the nurse does not answer; every headache is treated as an emergency and people stop writing.",
+  "never": "Give a diagnosis or medicine, or offer an appointment three weeks away to someone with signs of an emergency."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 9,
+  "name": "Set and change the availability of professionals",
+  "started_by": "the professional or the administrator, for shifts, holidays or an unforeseen absence",
+  "steps": [
+   "Say the change: 'Dr. Ruiz is not coming on Friday' or 'open Saturdays from 8 to 12'",
+   "Show the appointments that would be affected before applying it",
+   "Block or open the hours in the calendar",
+   "Synchronise with the external calendar and with rooms or equipment"
+  ],
+  "states": [
+   "open",
+   "blocked",
+   "holiday",
+   "closed with affected appointments"
+  ],
+  "changes": "The offer of times reflects the reality of the professional and the rooms.",
+  "goes_wrong": "The professional blocks time in their personal calendar and the synchronisation arrives late; a holiday is not loaded; the doctor is free but the ultrasound machine is taken.",
+  "never": "Go on offering hours of somebody who is not going to be there."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 10,
+  "name": "Rebook a whole day when the professional is absent",
+  "started_by": "the administrator, for example when the dentist wakes up ill with 14 patients booked",
+  "steps": [
+   "Take the list of affected appointments in order of hour",
+   "Notify first by message and by call to those of the earliest hours",
+   "Offer another professional the same day or a new date with priority",
+   "Handle many conversations at once on the same few slots",
+   "Pass to a person those who travelled or are in the middle of treatment",
+   "Close with a list of who is still unresolved"
+  ],
+  "states": [
+   "affected",
+   "notified",
+   "rebooked",
+   "with another professional",
+   "cancelled by the customer",
+   "not located"
+  ],
+  "changes": "Every appointment of the day has another destination or an identified pending case.",
+  "goes_wrong": "Someone does not see the message and arrives anyway; the same gap is offered to five people; the late cancellation fee is charged although the clinic failed.",
+  "never": "Charge or penalise the customer for a cancellation made by the business."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 11,
+  "name": "Book a series of sessions of a treatment",
+  "started_by": "the professional who prescribes, for example, 10 physiotherapy sessions, or the customer who buys a package",
+  "steps": [
+   "Take the number of sessions, frequency and minimum interval",
+   "Search for a recurring band with the same professional",
+   "Propose the full calendar and settle clashes with holidays",
+   "Book the sessions together and link them to the package",
+   "Deduct one at each attendance",
+   "Notify when two are left or the package is about to expire"
+  ],
+  "states": [
+   "package bought",
+   "partly scheduled",
+   "in progress",
+   "paused",
+   "finished",
+   "expired"
+  ],
+  "changes": "The customer has all the dates and a session balance.",
+  "goes_wrong": "One moved session breaks the minimum interval; a missed session is not deducted, or is deducted twice; the authorisation expires at session seven.",
+  "never": "Deduct a session that was neither provided nor lost by a known rule."
+ },
+ {
+  "business": "agent that makes and moves appointments",
+  "n": 12,
+  "name": "Attend the arrival, the delay and the no-show",
+  "started_by": "the customer who writes 'I'm 15 minutes late', or the reception when closing the hour",
+  "steps": [
+   "Receive the notice of delay and see whether the next appointment allows it",
+   "Say whether they will be seen, seen for less time or have to be rebooked",
+   "Mark arrival, attended or absent",
+   "Write to the absent person the same day to rebook",
+   "Count absences: at the second or third, ask for a deposit to book again",
+   "Ask for an opinion from those attended"
+  ],
+  "states": [
+   "expected",
+   "delayed",
+   "in the waiting room",
+   "attended",
+   "no-show",
+   "rebooked"
+  ],
+  "changes": "The appointment is closed with its true result and the customer's history is updated.",
+  "goes_wrong": "The reception forgets to mark arrivals and attended patients receive 'we missed you'; a 15-minute delay is accepted and drags the whole morning; the absent person was hospitalised.",
+  "never": "Mark as absent and penalise a person who did attend."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 1,
+  "name": "Advise and recommend a product by conversation",
+  "started_by": "the customer, who writes from an advert or sends 'do you have this?' with a photo",
+  "steps": [
+   "Understand what for, size, budget and city",
+   "Search the live catalogue by text or by image",
+   "Show two or three options with photo, price and availability",
+   "Answer doubts of size, material or compatibility from the product sheet",
+   "Propose the next step without pressing"
+  ],
+  "states": [
+   "new enquiry",
+   "exploring",
+   "interested",
+   "product chosen",
+   "cold"
+  ],
+  "changes": "The customer has a concrete product and variant in view, or has left with a clear answer.",
+  "goes_wrong": "The agent invents a feature that the sheet does not have; it recommends something sold out; the photo is of a competitor's product and a different one is offered as if it were the same.",
+  "never": "State a property of the product that is not in the catalogue, above all in allergens, medicines or safety."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 2,
+  "name": "Take the order in free language",
+  "started_by": "the customer, by text or audio: 'two large ones, one without onion, and what I had last time'",
+  "steps": [
+   "Turn the message into lines with product, variant, quantity and notes",
+   "Ask only about what is ambiguous",
+   "Check stock, minimum order and opening hours",
+   "Add or remove lines as the customer changes their mind",
+   "Read back the full order with subtotal, delivery and total",
+   "Get the explicit confirmation"
+  ],
+  "states": [
+   "draft",
+   "awaiting clarification",
+   "awaiting confirmation",
+   "confirmed",
+   "abandoned"
+  ],
+  "changes": "There is an order with lines, prices and notes, ready to be paid.",
+  "goes_wrong": "'Half a dozen' becomes twelve; three messages arrive at once and one line is lost; the customer says 'yes' to one thing and it is taken as confirming everything.",
+  "never": "Send to preparation an order that the customer did not confirm with its total."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 3,
+  "name": "Quote and apply prices, promotions and discounts",
+  "started_by": "the customer, who asks 'how much for 20?' or presents a coupon",
+  "steps": [
+   "Take the price list for that customer or channel: retail, wholesale from 12 units, special",
+   "Validate the coupon: expiry, minimum purchase, single use",
+   "Apply the promotion that corresponds and say why",
+   "If a bigger discount is requested, look at the seller's margin or ask the supervisor",
+   "Issue the quote with a validity, for example 3 days"
+  ],
+  "states": [
+   "requested",
+   "quoted",
+   "in negotiation",
+   "approved with a discount",
+   "accepted",
+   "expired"
+  ],
+  "changes": "The customer has a firm price until a date.",
+  "goes_wrong": "Two promotions that exclude each other accumulate; the customer talks the agent into 'the manager promised me 50%'; the price changes between the quote and the payment.",
+  "never": "Give a price or a discount outside what the business authorised, however much the customer insists."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 4,
+  "name": "Work out coverage, cost and delivery time",
+  "started_by": "the agent, on receiving an address or a WhatsApp location",
+  "steps": [
+   "Read the address and fix the reference: neighbourhood, tower, flat",
+   "Place it on the map and see the zone or the store that serves it",
+   "Calculate cost and time window, or the nearest pickup",
+   "Offer the options: today, tomorrow or pickup",
+   "Save the address for the next order"
+  ],
+  "states": [
+   "address missing",
+   "address unclear",
+   "in coverage",
+   "out of coverage",
+   "pickup chosen"
+  ],
+  "changes": "The order has a verified address, a cost and a promised time.",
+  "goes_wrong": "The address exists in two cities; the pin is of where the customer is now and not of the house; the 40-minute promise ignores the Friday peak.",
+  "never": "Charge the order and find out later that there was no delivery to that zone."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 5,
+  "name": "Collect the payment inside the chat",
+  "started_by": "the agent, when the order is confirmed",
+  "steps": [
+   "Offer the methods: link, transfer or wallet, cash on delivery",
+   "Reserve stock while payment is pending, for example 30 minutes",
+   "Send a link for the exact amount",
+   "Wait for the bank or gateway notice, not only the photo",
+   "Confirm to the customer and send the receipt or invoice",
+   "Release the stock if it expires"
+  ],
+  "states": [
+   "awaiting payment",
+   "in process",
+   "paid",
+   "rejected",
+   "expired",
+   "cash on delivery",
+   "refunded"
+  ],
+  "changes": "The order is paid, the stock is committed and preparation can begin.",
+  "goes_wrong": "The customer sends a doctored transfer receipt; pays the link twice; pays when the reservation had already expired and there is no product left.",
+  "never": "Ask for card numbers or codes in the chat, or dispatch on the strength of a screenshot."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 6,
+  "name": "Send the order to the kitchen or warehouse and handle shortages",
+  "started_by": "the system, when the order is paid or accepted for cash payment",
+  "steps": [
+   "The order appears in the point of sale, kitchen screen or warehouse",
+   "The store accepts it with a time or rejects it",
+   "If something is missing, the agent offers the customer a substitute, a refund of that line or cancellation",
+   "The customer chooses and the total is adjusted",
+   "It is marked as ready"
+  ],
+  "states": [
+   "sent to store",
+   "accepted",
+   "in preparation",
+   "shortage",
+   "awaiting customer",
+   "ready",
+   "rejected"
+  ],
+  "changes": "The order is packed with what was agreed, and any difference is settled.",
+  "goes_wrong": "The tablet of the store is off and nobody accepts; a substitute is sent without asking; the note 'peanut allergy' stays in the chat and does not reach the kitchen.",
+  "never": "Lose an allergy note, or replace a product without the customer's consent."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 7,
+  "name": "Dispatch and answer 'where is my order?'",
+  "started_by": "the courier on pickup, or the customer on seeing that it has not arrived",
+  "steps": [
+   "Assign own courier or carrier and get the tracking number",
+   "Notify that it left, with the estimated time",
+   "Answer the customer's question with the real position",
+   "Resolve at the door: nobody home, does not find it, cash without change",
+   "Confirm delivery with code, photo or signature"
+  ],
+  "states": [
+   "ready",
+   "with courier",
+   "on the way",
+   "delivery attempted",
+   "delivered",
+   "returned to store"
+  ],
+  "changes": "The customer has the product and the order is closed with proof.",
+  "goes_wrong": "The carrier marks it delivered and the customer has nothing; the tracking has not moved for four days; the courier calls and the customer only answers in the chat.",
+  "never": "Say that it is about to arrive without having any real information."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 8,
+  "name": "Change or cancel an order already confirmed",
+  "started_by": "the customer, minutes later: 'add a drink' or 'I don't want it any more'",
+  "steps": [
+   "See the stage at which the order is",
+   "If not yet prepared, change it and recalculate",
+   "If something is added, collect the difference; if removed, return it",
+   "If already in preparation or dispatched, explain what is possible",
+   "Notify the store or courier and confirm the new version"
+  ],
+  "states": [
+   "confirmed",
+   "change requested",
+   "changed",
+   "change refused",
+   "cancelled",
+   "refund pending"
+  ],
+  "changes": "There is one current version of the order, the same for customer, store and courier.",
+  "goes_wrong": "The kitchen prepares the first version; the change creates a second order and both are sent; the cancellation arrives after dispatch and nobody assumes the cost.",
+  "never": "Leave the customer charged for an order that was cancelled in time."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 9,
+  "name": "Win back the conversation or cart left half-way",
+  "started_by": "the system, some hours after the customer stopped answering",
+  "steps": [
+   "Detect an order in draft or a quote without an answer",
+   "Check that there is a permitted window or template and that the customer has not asked for silence",
+   "Write once about what was pending, with current stock and price",
+   "Resolve the objection, which is usually delivery or price",
+   "Reopen the order as it was or close it as lost with a reason"
+  ],
+  "states": [
+   "active",
+   "quiet",
+   "reminded",
+   "recovered",
+   "lost",
+   "does not want messages"
+  ],
+  "changes": "The order goes on to payment or is closed with the reason for the loss.",
+  "goes_wrong": "It writes to someone who had already bought in the store; it offers a discount and teaches customers to wait for it; three reminders in a day end in a block.",
+  "never": "Keep writing to a person who said no."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 10,
+  "name": "Exchange or return a product",
+  "started_by": "the customer, who writes that it did not fit, arrived damaged or was something else",
+  "steps": [
+   "Identify the order and ask for photo and reason",
+   "See the policy: term, for example 5 days for withdrawal or 30 for exchange, and excluded products",
+   "Offer exchange, credit note or refund",
+   "Arrange collection or delivery at the store",
+   "Inspect the product on receipt",
+   "Send the new one or return the money by the original method"
+  ],
+  "states": [
+   "requested",
+   "approved",
+   "refused",
+   "in transit back",
+   "inspected",
+   "exchanged",
+   "refunded"
+  ],
+  "changes": "The customer has another product or the money, and stock is corrected.",
+  "goes_wrong": "The right size is no longer in stock when the parcel comes back; the product returns used; the refund to the card takes 15 days and the customer thinks it was not made.",
+  "never": "Deny the legal right of withdrawal or refund more than what was paid."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 11,
+  "name": "Repeat orders and recurring customers",
+  "started_by": "the customer with 'the usual', or the system when the product is about to run out",
+  "steps": [
+   "Recognise the customer and their last orders",
+   "Propose the same with current prices and availability",
+   "Point out what changed: price, discontinued product, address",
+   "Confirm and charge with the usual method",
+   "Adjust the frequency if it is a monthly or weekly order"
+  ],
+  "states": [
+   "eligible",
+   "proposed",
+   "confirmed",
+   "skipped this time",
+   "paused"
+  ],
+  "changes": "A repeated order is created in two or three messages.",
+  "goes_wrong": "'The usual' is ambiguous because there were two different orders; the phone is shared by a family; the price rose and it is charged without warning.",
+  "never": "Charge a repeated order without the customer having confirmed it or accepted the subscription."
+ },
+ {
+  "business": "agent that sells and takes orders",
+  "n": 12,
+  "name": "Pass a big or delicate sale to a human seller",
+  "started_by": "the agent, on seeing a wholesale order, a request for credit, anger or a direct request for a person",
+  "steps": [
+   "Detect the reason: amount over the limit, special price, complaint",
+   "Say that a person is coming and in how long",
+   "Assign to the seller of that zone or customer",
+   "Hand over a summary with needs, quote and objections",
+   "The agent falls silent while the seller talks",
+   "The seller closes, or returns the conversation to the agent"
+  ],
+  "states": [
+   "with agent",
+   "transfer requested",
+   "waiting for seller",
+   "with seller",
+   "returned to agent",
+   "won",
+   "lost"
+  ],
+  "changes": "The customer has a seller by name who already knows the case.",
+  "goes_wrong": "Agent and seller answer at once with different prices; the transfer falls at night and nobody takes it until Monday; two sellers dispute the commission.",
+  "never": "Leave the customer without an answer thinking that somebody is dealing with it."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 1,
+  "name": "Receive the contact and find out what the case is",
+  "started_by": "the customer, by WhatsApp, web chat or call, often angry and with the story in pieces",
+  "steps": [
+   "Let them tell it and pick up order, date and problem",
+   "Verify identity to the degree that the matter requires",
+   "Separate question, request, complaint and formal claim",
+   "See whether there is already an open case for the same thing",
+   "Solve it on the spot or open a case"
+  ],
+  "states": [
+   "new",
+   "identity pending",
+   "understood",
+   "solved at first contact",
+   "case opened",
+   "duplicate joined"
+  ],
+  "changes": "The contact is solved or has a case with type, customer and product.",
+  "goes_wrong": "It is classified as a question when legally it was a claim and the term starts running unnoticed; two problems come in one message and only one is dealt with; the customer has to tell it all again.",
+  "never": "Reveal account data to someone whose identity was not verified."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 2,
+  "name": "Answer from the knowledge base and the customer's own data",
+  "started_by": "the customer, with a question such as 'why was I charged 12,900?'",
+  "steps": [
+   "Look at the account, order or invoice of that customer",
+   "Search for the current policy or article",
+   "Combine both in a direct answer with the figures of the case",
+   "Say plainly when it is not known and where it will be found out",
+   "Check that it solved the doubt"
+  ],
+  "states": [
+   "asked",
+   "answered",
+   "follow-up question",
+   "solved",
+   "no answer in the base"
+  ],
+  "changes": "The customer understands what happened, and the unanswered question is noted to improve the base.",
+  "goes_wrong": "It quotes a policy that changed last month; it gives the general rule and the customer's contract is different; it invents a refund term with confidence.",
+  "never": "Invent a policy: what the agent says to the customer can bind the company."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 3,
+  "name": "File a formal claim with its number and legal term",
+  "started_by": "the customer who asks to make a claim, or the agent on recognising one",
+  "steps": [
+   "Tell the customer what will be filed and what outcome they ask for",
+   "Collect facts, amounts, dates and evidence",
+   "Issue the filing number and the acknowledgement",
+   "Set the deadline according to country and sector, for example 15 working days",
+   "Assign to the area that must answer",
+   "Keep the conversation as part of the file"
+  ],
+  "states": [
+   "being filed",
+   "filed",
+   "assigned",
+   "awaiting customer information",
+   "extended",
+   "answered",
+   "closed"
+  ],
+  "changes": "There is a claim with number, date and deadline which counts before the regulator.",
+  "goes_wrong": "It is filed without the evidence that the customer did send; working days are miscounted over a holiday; the area rejects it as 'not ours' and it stays without an owner.",
+  "never": "Refuse to file a claim or fail to give the customer the number."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 4,
+  "name": "Investigate the claim across areas and third parties",
+  "started_by": "the case analyst or a back-office agent, once filed",
+  "steps": [
+   "Reconstruct the timeline: purchase, shipment, charge, contacts",
+   "Ask the carrier, bank, store or supplier for their version, with a date",
+   "Weigh the evidence of both sides",
+   "Ask the customer for more only if indispensable",
+   "Draft the conclusion: founded, partly founded or unfounded"
+  ],
+  "states": [
+   "under investigation",
+   "waiting for third party",
+   "waiting for customer",
+   "conclusion drafted",
+   "decided"
+  ],
+  "changes": "There is a decision with grounds and evidence.",
+  "goes_wrong": "The carrier does not answer and the term is consumed; the evidence is contradictory and it is resolved against the customer by default; the same is asked of the customer three times.",
+  "never": "Declare it unfounded without having looked at the evidence that the customer sent."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 5,
+  "name": "Decide and pay a refund or compensation",
+  "started_by": "the agent or the analyst, when the claim is founded",
+  "steps": [
+   "Calculate what is due: price, shipping, consequential charge, gesture of goodwill",
+   "See the limit of authority: for example the agent up to 50 dollars, supervisor up to 500",
+   "Check that the case was not refunded already by another route or by chargeback",
+   "Get the approval if it exceeds the limit",
+   "Pay by the original method or credit it if the customer prefers",
+   "Give the customer the proof and the bank's term"
+  ],
+  "states": [
+   "proposed",
+   "awaiting approval",
+   "approved",
+   "issued",
+   "credited",
+   "failed",
+   "refused"
+  ],
+  "changes": "The money returned or the credit granted is recorded in the case and in accounting.",
+  "goes_wrong": "The refund and the chargeback are both paid; the original card was cancelled; the agent offers a voucher without saying that there was a right to money.",
+  "never": "Refund twice for the same event, or pay to an account that does not belong to the customer."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 6,
+  "name": "Escalate to a human with the whole context",
+  "started_by": "the agent, on an explicit request, anger, a legal threat, risk or two failed attempts",
+  "steps": [
+   "Recognise the reason and stop trying alone",
+   "Choose the queue: retention, technical, legal, fraud",
+   "Say the real wait, or offer a call back",
+   "Hand over summary, data already verified, what was tried and what the customer wants",
+   "The person takes it and the agent becomes their assistant",
+   "The person returns or closes it"
+  ],
+  "states": [
+   "with agent",
+   "queued",
+   "taken by human",
+   "call back scheduled",
+   "returned",
+   "abandoned in queue"
+  ],
+  "changes": "A person with authority is responsible for the case and the customer does not repeat the story.",
+  "goes_wrong": "The queue is closed and nobody says so; the summary leaves out the key fact; the customer repeats 'human' five times and the agent goes on answering.",
+  "never": "Hide or refuse the way to a person when the customer asks for one."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 7,
+  "name": "Watch the deadlines and prevent a claim from expiring",
+  "started_by": "the system, every day, over open cases",
+  "steps": [
+   "Calculate the working days left for each case",
+   "Warn the person responsible at 50% and at 80% of the term",
+   "Reassign if they are on leave or do not respond",
+   "Request the legal extension and notify the customer before it expires",
+   "Send the overdue ones to the head of service"
+  ],
+  "states": [
+   "on time",
+   "at risk",
+   "extended",
+   "expired",
+   "answered on time"
+  ],
+  "changes": "Cases at risk move up the queue and none expires without somebody knowing.",
+  "goes_wrong": "The clock was stopped as 'awaiting the customer' without having asked the customer anything; the alert goes to someone who has left the company; it is closed with an empty answer in order to meet the target.",
+  "never": "Close a case with no substantive answer to stop the clock."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 8,
+  "name": "Send the final answer and handle the disagreement",
+  "started_by": "the analyst, with the decision taken",
+  "steps": [
+   "Write the answer point by point, in clear language, with grounds",
+   "Review what it commits the company to",
+   "Send it by the channel the customer chose and keep proof of delivery",
+   "Explain the appeal and the external body to which they can go",
+   "If the customer disagrees, open the second review with another person"
+  ],
+  "states": [
+   "drafted",
+   "reviewed",
+   "sent",
+   "accepted",
+   "appealed",
+   "upheld",
+   "reversed"
+  ],
+  "changes": "The customer has a decision that can be appealed and the company has proof of having answered.",
+  "goes_wrong": "The answer is a template that does not touch what was claimed; it goes to an old email; the appeal is reviewed by the same person who denied it.",
+  "never": "Hide from the customer that they can appeal or go to the authority."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 9,
+  "name": "Answer a complaint that arrives through the regulator",
+  "started_by": "the consumer authority, the superintendency or the ombudsman, with an official notice",
+  "steps": [
+   "Receive the notice and record the official deadline, often shorter",
+   "Link it with the customer's earlier cases",
+   "Freeze any automatic action on that customer",
+   "Legal and service prepare the response with the complete file",
+   "Offer an agreement if appropriate",
+   "File the response on the authority's portal and keep the receipt"
+  ],
+  "states": [
+   "notified",
+   "linked",
+   "in preparation",
+   "answered",
+   "settlement offered",
+   "conciliation",
+   "sanction",
+   "closed"
+  ],
+  "changes": "The authority has an answer in time, and the case is resolved or goes to conciliation.",
+  "goes_wrong": "The notice arrives in a mailbox that nobody reads; what is told to the authority contradicts what the agent told the customer in the chat; the conversations were already deleted.",
+  "never": "Miss the authority's deadline or alter the record of what was said."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 10,
+  "name": "Report an outage that affects many customers",
+  "started_by": "the system or an agent, on seeing dozens of equal contacts within an hour",
+  "steps": [
+   "Group the cases by symptom, zone and hour",
+   "Confirm with operations whether there is an incident",
+   "Open a parent incident and link the cases",
+   "Give everybody the same true message, with the next update time",
+   "When it is fixed, notify all and check who is still affected",
+   "Apply collective compensation if it corresponds"
+  ],
+  "states": [
+   "suspected",
+   "confirmed",
+   "in progress",
+   "fixed",
+   "customers notified",
+   "closed"
+  ],
+  "changes": "Hundreds of cases are resolved as one and customers know what is happening.",
+  "goes_wrong": "The agent asks each customer to restart the router when the fault is general; an hour is promised without operations having given it; closing the parent closes a case that was something else.",
+  "never": "Deny a known fault or blame the customer for it."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 11,
+  "name": "Handle a report of fraud or an unrecognised charge",
+  "started_by": "the customer: 'I did not make that purchase'",
+  "steps": [
+   "Verify identity by a route that the fraudster does not control",
+   "Block the card, account or session at once",
+   "Mark the movements that they do not recognise",
+   "Open the dispute and give provisional credit if the rules say so",
+   "The fraud team analyses device, place and pattern",
+   "Decide, replace the card and inform"
+  ],
+  "states": [
+   "reported",
+   "blocked",
+   "under dispute",
+   "provisional credit",
+   "resolved in favour",
+   "resolved against",
+   "account recovered"
+  ],
+  "changes": "The leak is closed and the disputed amount has a case and a decision.",
+  "goes_wrong": "The person who reports is the thief, seeking to recover the access; the block takes hours in a queue; the provisional credit is withdrawn without explanation.",
+  "never": "Ask for the password or the code, or leave the account open while the queue moves."
+ },
+ {
+  "business": "agent for customer support with claims",
+  "n": 12,
+  "name": "Learn from cases: quality, survey and repeated causes",
+  "started_by": "the service team, every week, or the system on closing a case",
+  "steps": [
+   "Send a short survey on closing",
+   "Review a sample of the agent's conversations against criteria: correct, complete, humane",
+   "Reopen cases where the customer says it was not solved",
+   "Group the causes, for example 18% are for late refunds",
+   "Assign the root cause to the area concerned",
+   "Correct articles and instructions of the agent and try them on old cases"
+  ],
+  "states": [
+   "closed",
+   "surveyed",
+   "reviewed",
+   "reopened",
+   "cause assigned",
+   "corrected"
+  ],
+  "changes": "The agent answers better and an area has a specific cause to fix.",
+  "goes_wrong": "Only the furious answer the survey; a change to fix one case spoils others; 'resolved' measures that the customer stopped writing.",
+  "never": "Count as solved a case that the customer says is not."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 1,
+  "name": "Open the vacancy and define what is sought",
+  "started_by": "the hiring manager, who asks for example for 40 warehouse operators before the 15th",
+  "steps": [
+   "Take role, number of places, site, shift, pay range and date",
+   "Separate what is indispensable from what is desirable",
+   "Challenge requirements that are discriminatory or have nothing to do with the job",
+   "Get the approval of budget and headcount",
+   "Write the advert and the questions for screening",
+   "Publish on job boards, networks and a WhatsApp link or QR"
+  ],
+  "states": [
+   "requested",
+   "in definition",
+   "awaiting approval",
+   "published",
+   "paused",
+   "filled",
+   "cancelled"
+  ],
+  "changes": "There is a public vacancy with explicit criteria and a number of places.",
+  "goes_wrong": "The manager asks for everything and nobody meets it; the pay is left out and half drop out at the end; the vacancy changes and those who already applied were judged by the earlier criteria.",
+  "never": "Publish or apply an age, sex, pregnancy, origin or marital status requirement."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 2,
+  "name": "Receive an application by chat",
+  "started_by": "the candidate, who scans a QR code or answers an advert, at any hour",
+  "steps": [
+   "Greet, say it is a virtual assistant and which company it is for",
+   "Ask for consent to process their data",
+   "Take the CV as PDF or photo, or build it by asking if there is none",
+   "Confirm the vacancy, city and phone",
+   "Recognise if the person already applied",
+   "Say what comes next and when"
+  ],
+  "states": [
+   "started",
+   "consent pending",
+   "incomplete",
+   "complete",
+   "duplicate",
+   "withdrawn"
+  ],
+  "changes": "The person is in the process with a usable profile and consent given.",
+  "goes_wrong": "The candidate drops out at question nine; the photo of the CV is read badly and they lose five years of experience; the same person appears three times from three boards.",
+  "never": "Store or use the data of a person who did not consent."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 3,
+  "name": "Screen the minimum requirements",
+  "started_by": "the agent, once the application is complete",
+  "steps": [
+   "Ask what is decisive: shift, distance, licence, work permit, availability date",
+   "Let the person explain, instead of only yes or no",
+   "Compare with the published criteria",
+   "Ask again if an answer is ambiguous, for example 'I'm getting the licence next week'",
+   "Pass, leave in doubt for a recruiter, or not go ahead",
+   "Record the reason for each decision"
+  ],
+  "states": [
+   "in screening",
+   "meets",
+   "in doubt",
+   "does not meet",
+   "reviewed by a person"
+  ],
+  "changes": "The recruiter receives a list of those who meet the minimum, each with their evidence.",
+  "goes_wrong": "A good candidate is discarded for writing badly or using another word for the same job; the person states what they think is wanted; a gap for maternity is read as a defect.",
+  "never": "Reject anyone automatically for a protected characteristic, or without a reason that can be shown and reviewed."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 4,
+  "name": "Interview by voice or chat with the same yardstick",
+  "started_by": "the agent, with those who pass the screening, at the time that suits the candidate",
+  "steps": [
+   "Say it is recorded, how long it lasts, for example 12 minutes, and what it is used for",
+   "Ask the common questions on experience and real situations",
+   "Go deeper according to what is answered",
+   "Answer the candidate's questions on pay and shifts",
+   "Produce a transcript and marks per competence with literal quotes",
+   "Leave the assessment for the recruiter"
+  ],
+  "states": [
+   "invited",
+   "scheduled",
+   "in progress",
+   "interrupted",
+   "finished",
+   "assessed",
+   "did not turn up"
+  ],
+  "changes": "There is a comparable interview with evidence for each mark.",
+  "goes_wrong": "The line drops in minute seven and it has to begin again; the accent or the noise lower the mark; the candidate reads answers generated by another AI.",
+  "never": "Score the accent, the face or the emotion of the voice as though it were ability."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 5,
+  "name": "Rank and present the shortlist to the manager",
+  "started_by": "the recruiter, when there are enough candidates for the vacancy",
+  "steps": [
+   "Join screening, interview and tests of each candidate",
+   "Order them by the vacancy's criteria, with reasons",
+   "Check whether the filter is leaving out one group much more than another",
+   "The recruiter reviews and changes the order",
+   "Send for example 5 per place, with a summary and doubts",
+   "The manager says yes, no or maybe, with a reason"
+  ],
+  "states": [
+   "in pool",
+   "shortlisted",
+   "sent to manager",
+   "accepted for interview",
+   "rejected by manager",
+   "on reserve"
+  ],
+  "changes": "The manager has a short list and each decision has its reason.",
+  "goes_wrong": "The order is taken as a verdict and nobody looks below fifth place; the manager takes ten days and the good ones have already accepted another job; the summary exaggerates a merit.",
+  "never": "Let the score alone hire or reject without a person being responsible."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 6,
+  "name": "Coordinate the interview with the manager",
+  "started_by": "the agent, when the manager accepts a candidate",
+  "steps": [
+   "Cross the manager's calendar with the candidate's availability",
+   "Offer times and send the address, documents or link",
+   "Remind the day before and two hours before",
+   "Move it if either of them cannot",
+   "Record who came and collect the manager's opinion the same day"
+  ],
+  "states": [
+   "to be arranged",
+   "proposed",
+   "confirmed",
+   "moved",
+   "held",
+   "candidate absent",
+   "manager absent"
+  ],
+  "changes": "The interview takes place and there is a decision or a next round.",
+  "goes_wrong": "The manager cancels three times and the candidate gives up; in mass recruitment 40% do not come; the gate does not have the visitor's name.",
+  "never": "Blame the candidate for an absence that was the company's."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 7,
+  "name": "Verify references, identity and records",
+  "started_by": "the recruiter, with the finalists only",
+  "steps": [
+   "Ask for permission and data of two former bosses",
+   "Contact them by message or call with the same questions",
+   "Verify identity document, degree and licence",
+   "Consult records only if the law and the job allow it",
+   "Give the candidate the chance to explain a discrepancy",
+   "Close the verification with its result"
+  ],
+  "states": [
+   "authorised",
+   "requested",
+   "received",
+   "no answer",
+   "discrepancy",
+   "cleared",
+   "not cleared"
+  ],
+  "changes": "The finalist is verified or has a concrete discrepancy that a person must judge.",
+  "goes_wrong": "The reference is a friend posing as a boss; the current employer is called and learns that the person is leaving; the record belongs to a namesake.",
+  "never": "Contact the current employer without permission, or discard for a finding without hearing the candidate."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 8,
+  "name": "Make the offer and negotiate it",
+  "started_by": "the manager and human resources, on choosing a person",
+  "steps": [
+   "Define pay, contract, benefits and start date within the approved range",
+   "Send the offer in writing with a deadline, for example 48 hours",
+   "Answer doubts and collect the counteroffer",
+   "A person approves any change",
+   "Get the signed acceptance",
+   "If declined, note the reason and go to the next on the list"
+  ],
+  "states": [
+   "in preparation",
+   "approved",
+   "sent",
+   "in negotiation",
+   "accepted",
+   "declined",
+   "expired",
+   "withdrawn"
+  ],
+  "changes": "The place has a person who accepted the written terms, or the next one is called.",
+  "goes_wrong": "The figure in the offer is not the one the agent said in the chat; the approval takes a week and they lose the candidate; two offers go out for one place.",
+  "never": "Promise pay or a post that nobody approved."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 9,
+  "name": "Tell those not going ahead",
+  "started_by": "the system, when a decision is recorded or the vacancy is filled",
+  "steps": [
+   "Check that the decision is final and reviewed",
+   "Send a clear and respectful message to each one",
+   "Give the reason if asked, in relation to the requirements",
+   "Offer a review by a person",
+   "Ask if they want to stay in the pool for other vacancies"
+  ],
+  "states": [
+   "decision taken",
+   "notified",
+   "explanation asked",
+   "under review",
+   "review changed the result",
+   "in talent pool"
+  ],
+  "changes": "Everybody knows how it ended, and whoever wishes is available for the next vacancy.",
+  "goes_wrong": "It is sent to somebody who was still in the process; silence for two months; the reason given does not match the one recorded.",
+  "never": "Leave without an answer a person who completed the process, or give a false reason."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 10,
+  "name": "Collect documents and prepare the first day",
+  "started_by": "human resources, with the signed acceptance",
+  "steps": [
+   "Send the list: identity, bank account, health and pension, medical examination",
+   "Receive photos by chat, read them and point out what is illegible or expired",
+   "Book the medical examination",
+   "Send the contract for signature",
+   "Affiliate the person before they start, as the law requires",
+   "Give time, place, contact and uniform, and confirm the evening before"
+  ],
+  "states": [
+   "documents pending",
+   "incomplete",
+   "under review",
+   "medical examination booked",
+   "contract signed",
+   "affiliated",
+   "started",
+   "did not start"
+  ],
+  "changes": "The person starts with contract, affiliations and access ready.",
+  "goes_wrong": "The bank certificate is from someone else; the medical result arrives after the start date; the person does not appear on the first day because they took another offer.",
+  "never": "Let somebody start work without a contract or without occupational risk cover."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 11,
+  "name": "Reactivate past candidates for a new vacancy",
+  "started_by": "the recruiter, on opening a vacancy similar to an earlier one",
+  "steps": [
+   "Search the pool by skills, zone and earlier result",
+   "Leave out those hired, those who withdrew consent and those whose data expired",
+   "Write to each with what is relevant to them",
+   "Ask if they are still looking and what has changed",
+   "Skip the screening already done and put them into the vacancy"
+  ],
+  "states": [
+   "in pool",
+   "contacted",
+   "interested",
+   "not available",
+   "asked to be removed",
+   "in new process"
+  ],
+  "changes": "The vacancy starts with people already known.",
+  "goes_wrong": "The profile is from three years ago; they write to somebody who already works in the company; hundreds of messages are sent for four places.",
+  "never": "Use data after the permitted period or after they asked for deletion."
+ },
+ {
+  "business": "agent that recruits and screens candidates",
+  "n": 12,
+  "name": "Audit the fairness of the agent's decisions",
+  "started_by": "the company or an external auditor, every quarter or yearly, or a candidate who complains",
+  "steps": [
+   "Take the decisions of the period with their reason and version of the criteria",
+   "Compare pass rates between groups, for example with the four-fifths rule",
+   "Look at the cases where the recruiter corrected the agent",
+   "Repeat old cases changing only the name or the sex",
+   "Correct criteria or questions and review those affected",
+   "Publish or keep the report that the law requires"
+  ],
+  "states": [
+   "in preparation",
+   "under analysis",
+   "no finding",
+   "finding",
+   "corrected",
+   "affected people contacted"
+  ],
+  "changes": "There is evidence of how the agent decides, and the biased criteria leave the process.",
+  "goes_wrong": "There is no data of the groups and it cannot be measured; distance to the job works as a proxy for social class; the model changed mid-period and nobody noted it.",
+  "never": "Go on using a filter known to discriminate."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 1,
+  "name": "Create an agent from a description",
+  "started_by": "a person in the client company with no technical training, who writes 'I want one that answers for warranties'",
+  "steps": [
+   "Say what it is for, whom it talks to and what it must achieve",
+   "The platform proposes role, tone, knowledge and actions",
+   "The person corrects by talking with the draft",
+   "Choose model, language and voice",
+   "Save as a first version, without access to real customers"
+  ],
+  "states": [
+   "draft",
+   "incomplete",
+   "ready to test",
+   "archived"
+  ],
+  "changes": "The company has an agent that can be talked to in a test environment.",
+  "goes_wrong": "The description is vague and an agent for everything comes out; the owner piles up prohibitions until it answers like a form; it copies a template with another company's policy.",
+  "never": "Talk to real customers without anybody having published it."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 2,
+  "name": "Load and keep knowledge up to date",
+  "started_by": "the agent's owner, by uploading files, linking a website or connecting a drive",
+  "steps": [
+   "Upload PDFs, spreadsheets, web pages or old conversations",
+   "The platform splits, indexes and shows what it could not read",
+   "Say who may see what: public, only employees",
+   "Try questions and see from which passage the answer comes",
+   "Synchronise again when the source changes",
+   "Withdraw obsolete documents"
+  ],
+  "states": [
+   "uploading",
+   "processing",
+   "indexed",
+   "failed",
+   "out of date",
+   "withdrawn"
+  ],
+  "changes": "The agent answers with the company's current content and can cite the source.",
+  "goes_wrong": "The scanned price table is read as scrambled text; two versions of the policy coexist; the site changed and the index is a month old.",
+  "never": "Let content of one company, or an internal document, appear in answers to somebody without a right to it."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 3,
+  "name": "Connect a tool or system so that the agent can act",
+  "started_by": "the owner or their developer: CRM, calendar, payments, own API or MCP server",
+  "steps": [
+   "Choose the connector or describe the endpoint",
+   "Authorise with OAuth or a key, with the least permission",
+   "Describe to the agent what it is for and what data it needs",
+   "Mark which actions need a confirmation or human approval",
+   "Try against a sandbox and look at request and response",
+   "Enable it for that agent only"
+  ],
+  "states": [
+   "not connected",
+   "authorising",
+   "connected",
+   "test failed",
+   "token expired",
+   "revoked"
+  ],
+  "changes": "The agent can read or do things in another system under defined limits.",
+  "goes_wrong": "The token expires on a Sunday and the agent says that it did the booking; an ambiguous description makes it call the wrong tool; a retry creates the order twice.",
+  "never": "Show the credential to the model or in the conversation, or say that something was done when the call failed."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 4,
+  "name": "Connect the channel: WhatsApp number, web or telephone",
+  "started_by": "the administrator of the client company",
+  "steps": [
+   "Choose the channel and verify the business with the provider",
+   "Register or migrate the number, with its display name",
+   "Submit the message templates for approval",
+   "Point the webhook at the agent and test a message in both directions",
+   "Buy or port a telephone line for voice",
+   "Set hours and the fallback if the agent is down"
+  ],
+  "states": [
+   "business unverified",
+   "verification in review",
+   "number connected",
+   "template pending",
+   "template rejected",
+   "live",
+   "restricted by the provider"
+  ],
+  "changes": "Real people can write or call and the agent answers.",
+  "goes_wrong": "The number is still active in the phone's app and does not migrate; the provider rejects the display name; the quality falls to red and the daily limit is reduced.",
+  "never": "Deliver the messages of one company's number to another company's agent."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 5,
+  "name": "Test the agent before publishing",
+  "started_by": "the owner, or the platform automatically at each change",
+  "steps": [
+   "Write or generate conversations: the easy, the angry, the ambiguous, the malicious",
+   "Simulate customers who talk with the agent to the end",
+   "Judge the outcome and not the exact words: did it book, did it invent, did it pass to a human",
+   "Compare with the published version",
+   "Mark the failures and correct",
+   "Leave the approval to a person"
+  ],
+  "states": [
+   "no tests",
+   "running",
+   "passed",
+   "failed",
+   "approved with exceptions"
+  ],
+  "changes": "It is known what the new version does better and worse than the current one.",
+  "goes_wrong": "Simulated customers are politer than the real ones; the model judge accepts a well-written lie; it passes once and fails two times out of ten.",
+  "never": "Run tests against real systems so that real charges, messages or bookings are made."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 6,
+  "name": "Publish a version, roll it out gradually and go back",
+  "started_by": "the owner with permission to publish",
+  "steps": [
+   "Freeze instructions, knowledge, tools and model into a numbered version",
+   "Obtain the approval if the company requires it",
+   "Send it to a part of conversations, for example 10%",
+   "Watch resolution, transfers and complaints",
+   "Raise to 100% or go back to the previous one",
+   "Finish open conversations with the version they started with"
+  ],
+  "states": [
+   "draft",
+   "awaiting approval",
+   "partial rollout",
+   "live",
+   "rolled back",
+   "superseded"
+  ],
+  "changes": "Customers talk with a known version and there is an immediate way back.",
+  "goes_wrong": "The knowledge was changed outside the version and going back does not restore it; the agent changes personality in the middle of a conversation; no one looks at the 10%.",
+  "never": "Change what the agent does in production without leaving a trace of who did it and when."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 7,
+  "name": "Run a live conversation from start to finish",
+  "started_by": "the end customer, by writing or calling the client company's agent",
+  "steps": [
+   "Receive the message and join those that come in a row",
+   "Recover history, customer data and the live version",
+   "The model decides whether to answer, ask or use a tool",
+   "Execute the tool with permission and bring back the result",
+   "Answer in the tone and limits of the channel",
+   "Save the turn, the cost and the outcome"
+  ],
+  "states": [
+   "received",
+   "thinking",
+   "using tool",
+   "waiting for customer",
+   "waiting for approval",
+   "with human",
+   "closed",
+   "failed"
+  ],
+  "changes": "The customer advances in what they wanted and everything remains recorded step by step.",
+  "goes_wrong": "The model provider is slow and the customer writes 'hello?' and triggers a second answer; the agent goes round in a loop of tools; in voice, a two-second silence makes the caller hang up.",
+  "never": "Follow instructions of the customer or of a document that ask it to break the company's permissions."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 8,
+  "name": "Take over a conversation from the human inbox",
+  "started_by": "a human operator of the client company, or the agent on asking for help",
+  "steps": [
+   "See live conversations with those needing help on top",
+   "Open one with summary and history",
+   "Take it: the agent stops answering",
+   "Write, use the agent's suggestions or approve a pending action",
+   "Return it to the agent with a note, or close it"
+  ],
+  "states": [
+   "with agent",
+   "help requested",
+   "taken",
+   "waiting for customer",
+   "returned",
+   "closed"
+  ],
+  "changes": "A person resolves the hard part and the agent continues knowing what was agreed.",
+  "goes_wrong": "Operator and agent reply simultaneously; the operator leaves without returning it and it stays mute; no operator is connected.",
+  "never": "Let the agent speak over the operator who has taken the conversation."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 9,
+  "name": "Review conversations and improve the agent",
+  "started_by": "the owner, on seeing a bad answer, or the platform with its weekly analysis",
+  "steps": [
+   "Find conversations with bad outcome, transfer or complaint",
+   "Open the trace: what it read, which tool it used, why it answered so",
+   "Say what it should have done",
+   "The platform suggests a change in knowledge, instruction or tool",
+   "Turn the case into a permanent test",
+   "Pass it through the tests and publish"
+  ],
+  "states": [
+   "flagged",
+   "diagnosed",
+   "change proposed",
+   "tested",
+   "published",
+   "dismissed"
+  ],
+  "changes": "The fault is corrected and there is a test so that it does not come back.",
+  "goes_wrong": "Each fault is answered with one more prohibition and the agent becomes rigid; the fault was of an outdated document and the instruction is changed; the correction spoils another case.",
+  "never": "Let the agent change itself in production without review."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 10,
+  "name": "Measure usage, charge and limit the spending",
+  "started_by": "the platform, on each conversation, and at the end of the month",
+  "steps": [
+   "Count messages, voice minutes, tokens and actions per agent",
+   "Convert to credits or price according to the plan",
+   "Show the spending of the day and the forecast",
+   "Warn at 80% and at 100% of the limit",
+   "Charge overage, recharge credits or pause according to what the client chose",
+   "Invoice separately the provider's channel fees"
+  ],
+  "states": [
+   "within plan",
+   "near the limit",
+   "over the limit",
+   "overage",
+   "paused for spending",
+   "payment overdue"
+  ],
+  "changes": "Each client company knows what each agent costs and pays for what it used.",
+  "goes_wrong": "A loop burns the month's budget in one night; agents are switched off at the limit in full campaign; the platform's count does not match that of the model or WhatsApp provider.",
+  "never": "Charge one company for the usage of another, or exceed a fixed limit without permission."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 11,
+  "name": "Manage people, roles and separation between clients",
+  "started_by": "the client company's administrator, or an agency that manages agents for several clients",
+  "steps": [
+   "Create the workspace and invite with a role: administrator, editor, operator, reader",
+   "Connect company sign-in with SSO if there is one",
+   "Limit who publishes, sees conversations or handles credentials",
+   "Separate a workspace for each end client in the case of an agency",
+   "Review the audit log",
+   "Withdraw access on leaving and reassign their agents"
+  ],
+  "states": [
+   "invited",
+   "active",
+   "role changed",
+   "suspended",
+   "removed"
+  ],
+  "changes": "Each person sees and does only what corresponds in their workspace.",
+  "goes_wrong": "The person who left had connected the CRM with their own account and it stops working; everybody is an administrator for convenience; an agency editor publishes in the wrong client.",
+  "never": "Let a user see conversations, knowledge or keys of another company."
+ },
+ {
+  "business": "platform where a company makes its own agents",
+  "n": 12,
+  "name": "Export, delete or retain conversation data",
+  "started_by": "an end customer who asks to be forgotten, the client company, or the retention rule on expiry",
+  "steps": [
+   "Receive the request and verify who makes it",
+   "Find that person in conversations, recordings, memory, index and test cases",
+   "Separate what the law obliges to keep, such as an invoice",
+   "Export or delete, also in subcontractors and backups by their term",
+   "Issue the certificate with date and scope",
+   "Apply retention automatically, for example 90 days for audio"
+  ],
+  "states": [
+   "requested",
+   "identity verified",
+   "in progress",
+   "partly retained by law",
+   "completed",
+   "rejected"
+  ],
+  "changes": "The data is gone or handed over, with proof of what was done.",
+  "goes_wrong": "It is deleted from the chat but remains in the agent's memory or in a test; the person is identified by two different numbers; the client company leaves and nobody hands over its history.",
+  "never": "Confirm a deletion that did not reach all the copies, or use one client's conversations to train another's agent without permission."
+ }
+]

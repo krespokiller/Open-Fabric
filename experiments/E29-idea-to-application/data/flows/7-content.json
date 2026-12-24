@@ -1,0 +1,1780 @@
+[
+ {
+  "business": "online courses with certificates",
+  "n": 1,
+  "name": "Author and publish a course",
+  "started_by": "An instructor who has signed the teaching agreement",
+  "steps": [
+   "Instructor sets the learning outcomes, level, language and syllabus by week or section",
+   "Uploads videos, readings, quizzes and graded assignments; captions are generated and corrected",
+   "Defines the grading policy: weight of each item, pass mark (for example 80%), attempts allowed",
+   "Quality reviewer checks audio, minimum length, rights to the material and that graded items cover the outcomes",
+   "Instructor fixes the review notes",
+   "Course opens for enrolment with a price tier or inside a subscription"
+  ],
+  "states": [
+   "draft",
+   "in review",
+   "changes requested",
+   "published",
+   "unlisted",
+   "retired"
+  ],
+  "changes": "The course is in the catalogue and learners can enrol against a fixed version of its syllabus and grading policy",
+  "goes_wrong": "Reviewer rejects for poor audio or thin content; copied slides or music bring a rights claim; graded items are published with a wrong answer key",
+  "never": "A course that awards a certificate must never open without a grading policy and pass mark"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 2,
+  "name": "Enrol in a course: audit, paid or subscription",
+  "started_by": "A learner from the course page",
+  "steps": [
+   "Learner chooses to audit for free, buy the course, or use a subscription",
+   "Prerequisites and country restrictions are checked",
+   "Payment is taken with the regional price or coupon, or the subscription is verified",
+   "Enrolment is created in a self-paced run or a cohort with start date and deadlines",
+   "Learner lands on the first lesson with a suggested schedule"
+  ],
+  "states": [
+   "not enrolled",
+   "auditing",
+   "enrolled paid",
+   "upgraded",
+   "unenrolled",
+   "access expired"
+  ],
+  "changes": "The learner has access to lessons and, if paid, to graded items and a possible certificate",
+  "goes_wrong": "Learner thinks audit includes the certificate; charged but enrolment not created; enrols in the wrong session or language of the course",
+  "never": "A learner who paid must never be locked out of graded items while the enrolment is valid"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 3,
+  "name": "Learn through lessons and keep progress",
+  "started_by": "An enrolled learner opening a lesson on web, phone or offline",
+  "steps": [
+   "Player resumes at the last second watched",
+   "Learner watches, reads and answers in-video questions",
+   "Lesson is marked complete at the threshold, for example 90% watched or practice quiz passed",
+   "Progress from offline viewing is merged when the phone reconnects",
+   "Next lesson or module is unlocked and the progress bar recalculated"
+  ],
+  "states": [
+   "not started",
+   "in progress",
+   "completed",
+   "locked"
+  ],
+  "changes": "The completion record and the percentage of the course move forward",
+  "goes_wrong": "Offline progress is lost or overwritten by an older device; a lesson added by the instructor drops a finished learner from 100% to 96%; video does not play on a slow connection",
+  "never": "Completed work must never be un-completed by a sync or by a change to the syllabus"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 4,
+  "name": "Take a graded quiz or timed exam",
+  "started_by": "A learner who reached the graded item",
+  "steps": [
+   "Learner accepts the honour code and sees time limit and attempts left",
+   "Questions are drawn from a bank and shuffled",
+   "Answers are saved as they are given while the clock runs on the server",
+   "Attempt is submitted by the learner or by timeout",
+   "Automatic grading gives score and permitted feedback",
+   "Best or last score goes into the gradebook; if failed, a retry opens after a cooldown such as 8 hours"
+  ],
+  "states": [
+   "available",
+   "in progress",
+   "submitted",
+   "graded passed",
+   "graded failed",
+   "cooldown",
+   "attempts exhausted"
+  ],
+  "changes": "The gradebook has a score for that item and the attempts left are reduced",
+  "goes_wrong": "Connection drops mid-exam and the timer runs out; a faulty question fails many learners and needs regrading; answers circulate on forums",
+  "never": "The correct answers must never reach the learner's browser before the attempt is submitted"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 5,
+  "name": "Peer review of an assignment",
+  "started_by": "A learner who submits an essay, project or code",
+  "steps": [
+   "Learner submits work before the deadline",
+   "System assigns it to several classmates, typically three, without names",
+   "Each reviewer scores against the instructor's rubric and leaves comments",
+   "The author must also review a set number of others to receive a grade",
+   "Median of the scores becomes the grade",
+   "Learner may ask for more reviews or staff regrading"
+  ],
+  "states": [
+   "submitted",
+   "waiting for reviews",
+   "under review",
+   "graded",
+   "regrade requested",
+   "resubmitted"
+  ],
+  "changes": "The assignment has a grade and written feedback, and the reviewer duty is settled",
+  "goes_wrong": "Small cohorts leave work without reviewers for weeks; careless reviewers give full marks or zeros; plagiarised submissions are approved",
+  "never": "Nobody must ever review their own submission or learn who the anonymous reviewers were"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 6,
+  "name": "Verify identity and proctor the final assessment",
+  "started_by": "A learner on a certificate track before the final exam",
+  "steps": [
+   "Learner photographs an identity document and takes a selfie",
+   "The match and the name on the document are checked",
+   "Webcam, screen and room are checked before the start",
+   "Session is recorded and suspicious moments are flagged",
+   "A human reviewer looks at the flags",
+   "Result is released or the attempt is voided, with a right of appeal"
+  ],
+  "states": [
+   "identity pending",
+   "identity verified",
+   "identity rejected",
+   "proctored session running",
+   "flagged",
+   "cleared",
+   "voided",
+   "under appeal"
+  ],
+  "changes": "The score is tied to a verified person, or annulled for misconduct",
+  "goes_wrong": "Webcam or browser incompatible at exam time; false flags for learners with darker skin, disabilities or shared homes; someone else sits the exam",
+  "never": "An attempt must never be voided by the automatic flag alone without human review"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 7,
+  "name": "Issue a certificate",
+  "started_by": "The platform, when the final grade meets the policy",
+  "steps": [
+   "Check that every required item is passed and the enrolment is paid",
+   "Check that the name is confirmed and, if required, identity verified",
+   "Learner confirms the name as it will be printed",
+   "Certificate is generated with course, hours, date, issuer signature and unique code",
+   "Learner downloads the PDF, shares it to a professional profile or claims a digital badge"
+  ],
+  "states": [
+   "not eligible",
+   "eligible",
+   "name confirmation pending",
+   "issued",
+   "reissued",
+   "revoked"
+  ],
+  "changes": "There is a permanent credential with a public verification code",
+  "goes_wrong": "Misspelled or changed legal name; learner completes in audit mode and expects a certificate; a late regrade changes eligibility",
+  "never": "A certificate must never be issued to somebody who has not met the pass mark"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 8,
+  "name": "Employer or university verifies a certificate",
+  "started_by": "A recruiter or admissions officer with a code, link or QR",
+  "steps": [
+   "Verifier opens the public verification page",
+   "System looks up the code",
+   "Page shows holder name, course, issuer, date, effort and whether identity was verified",
+   "Verifier compares it with the document received",
+   "A suspected forgery is reported to the platform"
+  ],
+  "states": [
+   "valid",
+   "revoked",
+   "expired",
+   "not found"
+  ],
+  "changes": "The verifier knows if the credential is genuine; nothing changes in the learner's record",
+  "goes_wrong": "The holder changed name and it does not match; an edited PDF points to a cloned verification site; the link dies when the partner leaves the platform",
+  "never": "The page must never reveal grades, email or identity document without the holder's consent"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 9,
+  "name": "Refund a course purchase",
+  "started_by": "A learner within the refund window, commonly 14 or 30 days",
+  "steps": [
+   "Learner asks for a refund with a reason",
+   "System checks window, share of the course consumed, downloads and earlier refunds",
+   "Certificate issued or most content consumed blocks the refund or sends it to an agent",
+   "Money goes back to the original method or as credit",
+   "Access is removed and the instructor's share reversed"
+  ],
+  "states": [
+   "requested",
+   "eligible",
+   "denied",
+   "refunded",
+   "access removed"
+  ],
+  "changes": "Learner has the money back, loses access and the instructor's earnings are corrected",
+  "goes_wrong": "Purchase made through an app store must be refunded there; serial refunders binge and return; instructor was already paid that month",
+  "never": "A learner must never keep a paid certificate from a refunded purchase"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 10,
+  "name": "Pay the instructor's monthly share",
+  "started_by": "The platform's monthly closing",
+  "steps": [
+   "Add up sales by channel: instructor's own coupon, organic, advertising, subscription minutes",
+   "Subtract taxes, app store fees and refunds",
+   "Apply the contract split, which can go from about 97% on own coupons to 37% or less on organic sales",
+   "Hold earnings until the refund window closes",
+   "Check tax forms and minimum payout",
+   "Pay out and publish the statement"
+  ],
+  "states": [
+   "accruing",
+   "on hold for refunds",
+   "payable",
+   "paid",
+   "payout failed",
+   "withheld for tax form"
+  ],
+  "changes": "The instructor has been paid and has a line-by-line statement of the month",
+  "goes_wrong": "Sale attributed to the wrong channel; missing tax form triggers high withholding; subscription minutes inflated with fake accounts",
+  "never": "Earnings must never be paid twice for the same enrolment"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 11,
+  "name": "Company assigns training to its employees",
+  "started_by": "A training manager at a client company with purchased seats",
+  "steps": [
+   "Manager imports employees or connects the company's single sign-on",
+   "Assigns a course or path with a deadline, for example mandatory safety training",
+   "Employees receive the invitation and take a seat on first entry",
+   "Reminders go to the late ones and their managers",
+   "Completion and scores are exported to the company's learning system",
+   "Seats of people who leave are released"
+  ],
+  "states": [
+   "seat free",
+   "invited",
+   "active",
+   "overdue",
+   "completed",
+   "seat released"
+  ],
+  "changes": "The company can prove who completed the training and when",
+  "goes_wrong": "Employee uses a personal account and progress does not count; more people than seats; completion not received by the company system before an audit",
+  "never": "The employer must never see courses the employee takes on a personal account"
+ },
+ {
+  "business": "online courses with certificates",
+  "n": 12,
+  "name": "Learner asks a question and gets help",
+  "started_by": "A learner stuck in a lesson",
+  "steps": [
+   "Learner writes the question at the exact lesson and minute",
+   "Similar answered questions are offered",
+   "An AI tutor gives a hint based on the course material, without solving graded work",
+   "If unresolved, the question goes to the forum for classmates, teaching assistant or instructor",
+   "An answer is marked as accepted",
+   "Repeated questions tell the instructor what to fix in the lesson"
+  ],
+  "states": [
+   "open",
+   "answered by tutor",
+   "waiting for staff",
+   "resolved",
+   "removed for sharing answers"
+  ],
+  "changes": "The learner can continue and the answer is available to the next ones",
+  "goes_wrong": "The tutor confidently teaches something wrong; old courses have no instructor answering; learners post solutions of graded assignments",
+  "never": "The tutor must never hand over the answer to a graded item"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 1,
+  "name": "Start a subscription with a plan or free trial",
+  "started_by": "A visitor on web, TV or through an app store or telecom partner",
+  "steps": [
+   "Visitor picks a plan: with ads, standard or premium, which sets resolution and simultaneous screens",
+   "Creates the account and gives a payment method",
+   "Eligibility for a trial or promotion is checked by card and device",
+   "First charge or authorisation is made",
+   "Membership is active and first profiles and tastes are set up"
+  ],
+  "states": [
+   "prospect",
+   "trial",
+   "active",
+   "payment pending",
+   "rejected"
+  ],
+  "changes": "There is a member with a billing date, a plan and country catalogue",
+  "goes_wrong": "Abandons typing on a TV remote; serial free trials with new emails; bundled by a telecom and ends up paying twice",
+  "never": "The card must never be charged at the end of a trial with terms that were not shown at sign-up"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 2,
+  "name": "Play a title",
+  "started_by": "A profile pressing play on a device",
+  "steps": [
+   "Check the membership is active and the title is licensed in the viewer's country",
+   "Check maturity rating against the profile and the number of streams in use",
+   "Issue a DRM licence for the resolution the plan and device allow",
+   "Pick the closest delivery server and start, ideally in under two seconds",
+   "Adjust quality to the bandwidth during playback",
+   "Save position every few seconds for other devices"
+  ],
+  "states": [
+   "requested",
+   "authorised",
+   "buffering",
+   "playing",
+   "paused",
+   "finished",
+   "denied"
+  ],
+  "changes": "Viewing position and viewing minutes are recorded and the stream slot is freed at the end",
+  "goes_wrong": "Black screen from an HDMI or DRM mismatch; constant rebuffering at peak hour; slot stays taken after a TV loses power",
+  "never": "A title must never play in a territory where the licence does not cover it"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 3,
+  "name": "Too many screens at the same time",
+  "started_by": "A member who presses play when the plan's streams are all in use",
+  "steps": [
+   "Count active streams of the account, for example 2 of 2",
+   "Show which devices or profiles are watching",
+   "Member stops one of them or upgrades the plan",
+   "The stopped device closes its session and licence",
+   "New stream starts"
+  ],
+  "states": [
+   "within limit",
+   "limit reached",
+   "stream released",
+   "plan upgraded"
+  ],
+  "changes": "The new device is playing and the count stays inside the plan",
+  "goes_wrong": "Ghost sessions block a household watching nothing; somebody unknown is using the account; two devices start in the same second and both get in",
+  "never": "A paying household must never be locked out by streams that ended minutes ago"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 4,
+  "name": "License and window a title",
+  "started_by": "The content acquisition team closing a deal with a studio or distributor",
+  "steps": [
+   "Negotiate territories, languages, exclusivity, window dates and fee",
+   "Load the contract as availability rules by country",
+   "Receive master, subtitles, dubs, artwork and music cue sheets",
+   "Title becomes available at the start of the window",
+   "Warn viewers of the last day, usually about 30 days before",
+   "Withdraw it at the end or renew"
+  ],
+  "states": [
+   "negotiating",
+   "signed",
+   "awaiting assets",
+   "scheduled",
+   "available",
+   "expiring",
+   "expired",
+   "renewed"
+  ],
+  "changes": "The catalogue of each country changes on the agreed dates",
+  "goes_wrong": "Dubbing rights missing for a country; time zone mistake opens the title a day early; renewal signed after the title was taken down",
+  "never": "A title must never remain playable after its window closes, downloads included"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 5,
+  "name": "Ingest and encode a film or episode",
+  "started_by": "A studio delivering a master package",
+  "steps": [
+   "Receive the master, often hundreds of gigabytes, and verify checksums",
+   "Automatic and human quality control: black frames, audio sync, loudness, subtitle timing",
+   "Encode a ladder of resolutions and codecs, per scene",
+   "Package with DRM keys and mark intro, recap and credits",
+   "Copy to delivery servers near the viewers before release",
+   "Approve for release"
+  ],
+  "states": [
+   "received",
+   "quality control",
+   "rejected to partner",
+   "encoding",
+   "packaged",
+   "preloaded",
+   "ready"
+  ],
+  "changes": "The title exists in every format needed by phones, browsers and TVs",
+  "goes_wrong": "Subtitles out of sync after a re-cut; wrong episode under the title; redelivery arrives hours before the premiere",
+  "never": "Unreleased material must never leave the pipeline unencrypted or without watermark"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 6,
+  "name": "Release a new season or live event worldwide",
+  "started_by": "The programming team with a premiere date",
+  "steps": [
+   "Set the release hour, for example midnight Pacific, or the live start",
+   "Preload files and reserve capacity for the expected audience",
+   "Freeze changes to the service and staff the control room",
+   "Open the title in all territories at the same moment",
+   "Watch start failures, rebuffering and social media",
+   "Scale up, degrade quality or correct metadata if needed"
+  ],
+  "states": [
+   "announced",
+   "preloaded",
+   "locked",
+   "live",
+   "degraded",
+   "normalised"
+  ],
+  "changes": "Millions can watch from the same minute and the title goes to the top of the home page",
+  "goes_wrong": "Login collapses before playback does; live signal is a minute behind and phones spoil the goal; episode leaks on a partner's side",
+  "never": "The premiere must never be opened early in one country by mistake"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 7,
+  "name": "Build the home page for a profile",
+  "started_by": "A profile opening the app",
+  "steps": [
+   "Read viewing history, ratings, language, device and hour",
+   "Filter by country catalogue and maturity level",
+   "Rank rows and titles inside each row, including continue watching and top 10",
+   "Choose the artwork for each title",
+   "Record what was shown, played and abandoned",
+   "Feed that into the next ranking"
+  ],
+  "states": [
+   "cold start",
+   "personalised",
+   "refreshed",
+   "reset by member"
+  ],
+  "changes": "The profile sees its own ordered catalogue and the system has learned from the reaction",
+  "goes_wrong": "Children's viewing on an adult profile ruins the suggestions; everything looks the same and the member browses for 20 minutes and leaves; misleading artwork",
+  "never": "Titles above the maturity level must never appear on a child's profile, not even as artwork"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 8,
+  "name": "Download to watch offline",
+  "started_by": "A member on a phone or tablet before a trip",
+  "steps": [
+   "Check plan, number of devices with downloads and whether the title permits it",
+   "Download the file and an offline licence",
+   "Play without connection; many licences expire 48 hours after pressing play",
+   "Upload the viewing position on reconnecting",
+   "Renew or delete the download"
+  ],
+  "states": [
+   "downloading",
+   "ready",
+   "playing offline",
+   "expired",
+   "renewed",
+   "removed"
+  ],
+  "changes": "The device holds an encrypted copy with an expiry date",
+  "goes_wrong": "Licence expires on the plane; title left the catalogue during the trip; storage full or SD card not supported",
+  "never": "The file must never play outside the app or after the licence expires"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 9,
+  "name": "Renew monthly and recover a failed payment",
+  "started_by": "The billing system on the member's billing date",
+  "steps": [
+   "Charge the plan in local currency with taxes",
+   "If declined, classify: insufficient funds, expired card, suspected fraud",
+   "Retry on better days, often near payday, and request updated card data",
+   "Tell the member by email and on the TV with a code to pay",
+   "Keep a grace period of some days with access",
+   "Suspend, and cancel if it is not recovered"
+  ],
+  "states": [
+   "active",
+   "past due",
+   "grace",
+   "on hold",
+   "recovered",
+   "cancelled involuntarily"
+  ],
+  "changes": "The membership has another paid month, or is on hold without losing profiles or history",
+  "goes_wrong": "Bank blocks a recurring foreign charge; the account holder is not the one watching and never sees the email; retry coincides with manual payment and charges twice",
+  "never": "The same month must never be charged twice"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 10,
+  "name": "Cancel, keep until the end and win back",
+  "started_by": "A member who finished the series they came for",
+  "steps": [
+   "Member finds cancel in the account and confirms",
+   "System shows the last day of access",
+   "Offers a pause or cheaper plan with ads once",
+   "Access continues until the end of the paid period",
+   "Profiles and history are kept, commonly 10 months",
+   "New season or offer invites them to come back with one click"
+  ],
+  "states": [
+   "active",
+   "cancellation scheduled",
+   "paused",
+   "ended",
+   "rejoined",
+   "data deleted"
+  ],
+  "changes": "No more charges, access with an end date and a possible return",
+  "goes_wrong": "Subscribed through an app store or telecom and cannot cancel here; cancels but another duplicate account keeps charging; retention steps break consumer law",
+  "never": "A charge must never be made after a confirmed cancellation"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 11,
+  "name": "Control sharing outside the household",
+  "started_by": "The system, on noticing regular use from another home",
+  "steps": [
+   "Household is inferred from IP address, devices and activity on the main TV",
+   "A device outside is asked for a code sent to the holder",
+   "Traveller confirms temporary access",
+   "Holder adds an extra member for a fee, or the user transfers the profile to a new account",
+   "Repeated use without verification is blocked"
+  ],
+  "states": [
+   "in household",
+   "unrecognised",
+   "temporarily verified",
+   "extra member",
+   "profile transferred",
+   "blocked"
+  ],
+  "changes": "The outside viewer becomes a paid extra member, a new subscriber, or loses access",
+  "goes_wrong": "Students, separated parents and second homes blocked unfairly; shared IP makes neighbours one household; mass cancellations in reaction",
+  "never": "The holder's own main television must never be blocked without a way to verify at once"
+ },
+ {
+  "business": "video streaming by subscription",
+  "n": 12,
+  "name": "Set up a child's profile and parental controls",
+  "started_by": "A parent holding the account",
+  "steps": [
+   "Create a profile and mark it as a child's",
+   "Choose the maturity limit by the country's rating system",
+   "Block specific titles and set a PIN on adult profiles",
+   "Turn autoplay off if wanted",
+   "Child sees a reduced interface and catalogue",
+   "Parent reviews what was watched and adjusts"
+  ],
+  "states": [
+   "no controls",
+   "child profile active",
+   "PIN set",
+   "PIN locked",
+   "graduated to teen"
+  ],
+  "changes": "Children have a filtered catalogue and adult profiles are protected",
+  "goes_wrong": "Child simply opens the parent's profile with no PIN; a title rated differently in each country slips through; forgotten PIN on a TV",
+  "never": "Behavioural advertising must never be shown on a child's profile"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 1,
+  "name": "Join and pick the interests of the hobby",
+  "started_by": "A hobbyist arriving from a search result or a friend's link",
+  "steps": [
+   "Creates an account and confirms age and email",
+   "Says what they do: for knitters, needles and yarns; for climbers, grades and crags; for birders, region",
+   "Is offered local clubs, groups and people to follow",
+   "Imports a list or logbook from another site or a spreadsheet",
+   "Is encouraged to introduce themselves with a first post or project"
+  ],
+  "states": [
+   "registered",
+   "email confirmed",
+   "onboarded",
+   "first contribution",
+   "dormant"
+  ],
+  "changes": "There is a member profile with tools, level and place, and a feed that is not empty",
+  "goes_wrong": "Finds an empty feed and does not return; import loses half of the logbook; spam accounts with a stolen profile photo",
+  "never": "Exact home location must never be public by default"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 2,
+  "name": "Publish a project or log entry",
+  "started_by": "A member who finished, or is halfway through, something",
+  "steps": [
+   "Chooses the type: project, catch, hike, sighting, build",
+   "Adds photos and the hobby's own data: pattern and yarn used, route and grade, species and count",
+   "Links to the catalogue entry of the item or place",
+   "Chooses audience: public, club or only me",
+   "Post is published to followers and to the page of the item"
+  ],
+  "states": [
+   "draft",
+   "in progress",
+   "finished",
+   "published",
+   "private",
+   "abandoned"
+  ],
+  "changes": "The member's logbook grows and the item's page has one more real example",
+  "goes_wrong": "Large photos fail to upload from the field; duplicate catalogue entries split the examples; photo metadata reveals the place",
+  "never": "A post marked private or for the club must never appear in public search"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 3,
+  "name": "Read the feed and react",
+  "started_by": "A member opening the app in a spare moment",
+  "steps": [
+   "Collect posts by followed people, groups and topics",
+   "Order by time or by relevance, as the member chose",
+   "Hide muted people and content already seen",
+   "Member likes, comments with advice or saves to a queue for later",
+   "The author is notified, with similar reactions grouped"
+  ],
+  "states": [
+   "unseen",
+   "seen",
+   "reacted",
+   "saved",
+   "hidden"
+  ],
+  "changes": "Authors receive appreciation or advice and the reader has ideas saved",
+  "goes_wrong": "Photogenic posts from experts bury beginners' questions; notification floods; posts from a blocked person show through a reshare",
+  "never": "Posts from someone who has blocked the reader must never be shown"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 4,
+  "name": "Ask for help and identify something",
+  "started_by": "A member with a question: a mistake in a stitch, an unknown mushroom, a strange engine noise",
+  "steps": [
+   "Member posts photos and context in the right category",
+   "Similar solved questions are suggested",
+   "Experienced members answer and discuss",
+   "Community votes or agrees, for example two of three on a species",
+   "Asker marks the answer that worked",
+   "The thread stays as reference for others"
+  ],
+  "states": [
+   "open",
+   "answered",
+   "disputed",
+   "resolved",
+   "closed as duplicate"
+  ],
+  "changes": "The question has a trusted answer that can be searched",
+  "goes_wrong": "Confident wrong advice with a safety risk; beginner is mocked for a basic question; photo too poor to tell",
+  "never": "An identification must never be presented as safe to eat, climb or touch only because it has votes"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 5,
+  "name": "Create and run a club or group",
+  "started_by": "A member who wants to gather people from a city or a speciality",
+  "steps": [
+   "Founder defines name, purpose, rules and whether it is open or by request",
+   "Invites first members and appoints moderators",
+   "Join requests are answered, sometimes with questions",
+   "Group runs challenges, such as one project a month, and pinned threads",
+   "Ownership is handed over if the founder leaves"
+  ],
+  "states": [
+   "proposed",
+   "active",
+   "request pending",
+   "member",
+   "archived",
+   "without owner"
+  ],
+  "changes": "There is a community space with its own rules and leaders",
+  "goes_wrong": "Founder vanishes and no one can moderate; two rival groups for the same town; group becomes a shop window for one seller",
+  "never": "Content of a private group must never be readable by non-members"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 6,
+  "name": "Organise a meet-up",
+  "started_by": "A club leader or member proposing an outing or workshop",
+  "steps": [
+   "Sets date, meeting point, level, places and what to bring",
+   "Members answer yes, maybe or no and a waiting list forms",
+   "Leader confirms or changes it for weather",
+   "Exact place is shown only to confirmed people",
+   "Attendance is marked",
+   "Photos and reports are posted afterwards"
+  ],
+  "states": [
+   "proposed",
+   "open",
+   "full",
+   "confirmed",
+   "cancelled",
+   "held"
+  ],
+  "changes": "People have met in person and it is recorded who attended",
+  "goes_wrong": "Twenty say yes and four appear; late weather cancellation not seen; somebody makes attendees uncomfortable or the level was too hard",
+  "never": "The exact meeting place of a restricted event must never be shown to people who are not confirmed"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 7,
+  "name": "Report and moderate content",
+  "started_by": "A member who reports a post, or an automatic filter",
+  "steps": [
+   "Reporter chooses a reason: harassment, spam, dangerous advice, stolen photo, illegal species trade",
+   "Item is hidden at once if severe, or queued",
+   "Volunteer moderator looks at context and history",
+   "Decides: keep, label, remove, warn, suspend for days or ban",
+   "Author is told the rule broken and may appeal",
+   "A different moderator, or staff, decides the appeal"
+  ],
+  "states": [
+   "reported",
+   "hidden pending review",
+   "kept",
+   "removed",
+   "appealed",
+   "reinstated",
+   "upheld"
+  ],
+  "changes": "The content and the author's standing reflect a reasoned decision that is on file",
+  "goes_wrong": "Volunteers burn out and the queue grows; brigading by a rival group; a moderator judges a friend or an enemy",
+  "never": "The identity of the reporter must never be revealed to the reported person"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 8,
+  "name": "Buy, sell or swap gear between members",
+  "started_by": "A member with spare yarn, a lens or a used surfboard",
+  "steps": [
+   "Seller lists item, state, photos, price or swap wanted, and place",
+   "Interested member asks publicly or by private message",
+   "They agree price, shipping or meeting point",
+   "Payment goes by a protected method or by hand",
+   "Buyer confirms receipt",
+   "Both leave feedback on their hobby profile"
+  ],
+  "states": [
+   "listed",
+   "reserved",
+   "sold",
+   "swapped",
+   "expired",
+   "in dispute"
+  ],
+  "changes": "The gear has a new owner and both have trading reputation",
+  "goes_wrong": "Seller asks for irreversible transfer and disappears; condition was not as described; prohibited things such as wild specimens or ivory are listed",
+  "never": "Members' addresses must never be displayed in the public listing"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 9,
+  "name": "Maintain the shared catalogue",
+  "started_by": "A member who finds a missing or wrong entry: pattern, set, route, species, board game",
+  "steps": [
+   "Member proposes a new entry or an edit with a source",
+   "System looks for likely duplicates",
+   "Trusted editor reviews against the naming rules",
+   "Edit is applied and the previous version kept",
+   "Duplicates are merged and all posts move to the surviving entry",
+   "Contributor earns editing trust"
+  ],
+  "states": [
+   "proposed",
+   "under review",
+   "accepted",
+   "rejected",
+   "merged",
+   "reverted",
+   "locked"
+  ],
+  "changes": "The database the hobby relies on is more complete, and who changed it is known",
+  "goes_wrong": "Edit war over names or grades; a merge joins two things that were different; commercial maker polishes its own page",
+  "never": "Merging entries must never lose the members' logs attached to them"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 10,
+  "name": "Private message and block a harasser",
+  "started_by": "A member contacting another, or being bothered by one",
+  "steps": [
+   "Message from a stranger lands in requests, without images shown",
+   "Recipient accepts, ignores or reports",
+   "If it is unwanted, recipient blocks",
+   "Block cuts messages, comments, mentions, profile and event visibility in both directions",
+   "Repeated reports by different people alert staff",
+   "Staff look for new accounts by the same person"
+  ],
+  "states": [
+   "request",
+   "accepted",
+   "ignored",
+   "blocked",
+   "reported",
+   "sender restricted"
+  ],
+  "changes": "The conversation exists by mutual will, or contact is cut everywhere",
+  "goes_wrong": "Blocked person returns with a second account; both are in the same club and still meet; minors contacted by adults",
+  "never": "A blocked person must never be told, or be able to reach the other through a group"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 11,
+  "name": "Run a challenge and award badges",
+  "started_by": "The community team or a club, for example a photo a day or 52 hikes in a year",
+  "steps": [
+   "Publish rules, dates and what counts as evidence",
+   "Members sign up with a personal goal",
+   "Logs that meet the rules count automatically",
+   "Leaderboard and streaks are updated",
+   "Doubtful entries are checked by volunteers",
+   "Badges are given at the close"
+  ],
+  "states": [
+   "announced",
+   "open",
+   "running",
+   "under verification",
+   "closed",
+   "awarded"
+  ],
+  "changes": "Finishers have a badge on their profile and activity has risen for the period",
+  "goes_wrong": "Backdated or fake logs take the top places; time zone breaks a 200-day streak; competition pushes people to unsafe outings",
+  "never": "A challenge must never reward behaviour that puts people or wildlife at risk"
+ },
+ {
+  "business": "social network for a hobby",
+  "n": 12,
+  "name": "Export data and leave",
+  "started_by": "A member who is moving on or uneasy about privacy",
+  "steps": [
+   "Member requests an archive of posts, photos and logbook",
+   "File is prepared and offered through an expiring link",
+   "Member asks to close and confirms with password",
+   "Account is hidden for a regret period, often 30 days",
+   "Profile, messages and photos are erased",
+   "Answers useful to others remain without name if the terms permit it, and groups pass to another owner"
+  ],
+  "states": [
+   "active",
+   "export preparing",
+   "export ready",
+   "deactivated",
+   "deleted",
+   "restored"
+  ],
+  "changes": "The person holds their logbook and is no longer in the network",
+  "goes_wrong": "Export without dates or in an unusable format; photos survive in reposts or cache; hijacker requests the deletion",
+  "never": "Personal data must never reappear after the erasure date"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 1,
+  "name": "Commission, write and publish a story",
+  "started_by": "A desk editor with a tip or a reporter with a pitch",
+  "steps": [
+   "Editor approves the angle, length and deadline",
+   "Reporter gathers sources, asks those concerned for comment and files the text",
+   "Desk editor and copy editor revise; sensitive pieces go to the lawyer",
+   "Photo, caption, headline and search headline are set",
+   "Editor decides whether it is free, metered or subscribers only",
+   "Published to site, app, newsletters and wires"
+  ],
+  "states": [
+   "pitched",
+   "assigned",
+   "filed",
+   "in edit",
+   "legal review",
+   "scheduled",
+   "published",
+   "killed"
+  ],
+  "changes": "There is a signed and dated article that readers can open according to its access level",
+  "goes_wrong": "Source withdraws at the last moment; published without the comment of the accused; embargo broken by a scheduling mistake",
+  "never": "An article must never be published without an editor other than the author having approved it"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 2,
+  "name": "Hit the meter and the paywall",
+  "started_by": "A reader without subscription opening an article",
+  "steps": [
+   "Identify reader by account or browser and check the articles read this month, for example 3 of 5",
+   "Check exceptions: breaking news of public safety, gift link, search or social referral, library network",
+   "Show the text, or the first paragraphs and an offer",
+   "Reader registers, subscribes, or leaves",
+   "Count the article only once even if reopened"
+  ],
+  "states": [
+   "free",
+   "metered with quota",
+   "quota used",
+   "registered",
+   "blocked by paywall",
+   "subscriber"
+  ],
+  "changes": "The reader has one article less in the month, or has begun to subscribe",
+  "goes_wrong": "Private browsing resets the meter; subscriber is not recognised in the in-app browser of a social network; article flashes in full before the wall falls",
+  "never": "Information marked as emergency service must never be behind the paywall"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 3,
+  "name": "Subscribe to the paper",
+  "started_by": "A reader convinced by an article or an introductory offer",
+  "steps": [
+   "Chooses digital, digital plus weekend print, or student rate",
+   "Sees the introductory price, such as 1 a week for six months, and the later full price",
+   "Creates account and pays",
+   "Returns to the very article that stopped them",
+   "Is offered newsletters and the app in the first week"
+  ],
+  "states": [
+   "visitor",
+   "checkout",
+   "introductory",
+   "full price",
+   "print pending address"
+  ],
+  "changes": "There is a subscriber with the article open and a known price-rise date",
+  "goes_wrong": "Pays and still meets the paywall; print chosen for an address without delivery; student status not proven",
+  "never": "The price after the introductory period must never be hidden at purchase"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 4,
+  "name": "Cover breaking news with a live blog",
+  "started_by": "The duty editor when an event is confirmed by two sources or an agency",
+  "steps": [
+   "Publish a short alert and open the live page",
+   "Send a push notification with approved wording",
+   "Reporters and wires feed updates with time stamp",
+   "Editor separates confirmed from not confirmed",
+   "Homepage is rearranged and the wall lifted if public safety is at stake",
+   "Live page closes and becomes a story with context"
+  ],
+  "states": [
+   "alert",
+   "developing",
+   "live",
+   "paused",
+   "closed",
+   "turned into article"
+  ],
+  "changes": "Readers follow one updated page, and the record of what was known at each minute remains",
+  "goes_wrong": "Push sent with a wrong death or result; user video turns out to be from another year; two desks publish contradictory figures",
+  "never": "The name of a victim must never be published before the family has been told"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 5,
+  "name": "Correct or retract an article",
+  "started_by": "A reader, a person mentioned or the newsroom itself noticing an error",
+  "steps": [
+   "Complaint reaches the standards editor with the exact passage",
+   "Reporter and editor check notes and sources",
+   "Text is changed and a dated correction note says what was wrong",
+   "If the core is false the article is retracted, with an explanation at the same address",
+   "Correction is propagated to newsletter, social posts, print and syndication clients",
+   "Case is recorded to detect repetition"
+  ],
+  "states": [
+   "claimed",
+   "checking",
+   "rejected",
+   "corrected",
+   "clarified",
+   "retracted"
+  ],
+  "changes": "The article is right and shows publicly that it was changed",
+  "goes_wrong": "Silent edit caught by readers; partners keep the wrong version; correction in a place nobody sees",
+  "never": "A factual error must never be altered without a visible note"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 6,
+  "name": "Send the morning newsletter",
+  "started_by": "The newsletter editor, daily before a fixed hour such as 6:30",
+  "steps": [
+   "Editor chooses five to eight stories and writes the introduction",
+   "Links are marked free or subscriber and advertising slot is filled",
+   "Test is sent to colleagues and links are checked",
+   "Goes out by time zone to confirmed readers",
+   "Bounces and unsubscribes are processed",
+   "Opens, clicks and subscriptions gained are reviewed"
+  ],
+  "states": [
+   "drafting",
+   "tested",
+   "scheduled",
+   "sending",
+   "sent",
+   "correction sent"
+  ],
+  "changes": "Hundreds of thousands have the day's selection and some reach the paywall from it",
+  "goes_wrong": "News at 6:25 leaves the first item out of date; wrong segment receives it; mail providers put it in spam",
+  "never": "Someone who has unsubscribed must never receive the next edition"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 7,
+  "name": "Give an article as a gift",
+  "started_by": "A subscriber who wants a friend to read a story",
+  "steps": [
+   "Subscriber uses one of the monthly gifts, for example 10",
+   "A link with a unique token is made",
+   "Friend opens the full text without account",
+   "Views and expiry, for example 14 or 30 days, are controlled",
+   "At the end the friend sees an invitation to subscribe"
+  ],
+  "states": [
+   "available",
+   "created",
+   "opened",
+   "expired",
+   "revoked"
+  ],
+  "changes": "One reader has read outside the wall and one gift is spent",
+  "goes_wrong": "Link goes viral on a forum; messaging app preview consumes the opening; friend sees the wall because the token was cut off",
+  "never": "The link must never give access to the subscriber's account or to other articles"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 8,
+  "name": "Moderate reader comments",
+  "started_by": "A subscriber commenting under an article",
+  "steps": [
+   "Editor decides whether the article has comments, for how many hours, and closes sensitive ones such as those on suicide or minors",
+   "Comment passes the automatic filter",
+   "Doubtful ones wait for a moderator",
+   "Approved ones appear; journalists may answer or pick the best",
+   "Reported ones are re-examined",
+   "Comments close"
+  ],
+  "states": [
+   "submitted",
+   "held",
+   "approved",
+   "editor's pick",
+   "rejected",
+   "closed"
+  ],
+  "changes": "There is a debate attached to the story under house rules",
+  "goes_wrong": "Defamation in a comment makes the publisher liable; organised campaigns; opinion rejected with no reason is called censorship",
+  "never": "Comments identifying a protected minor or victim must never go live"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 9,
+  "name": "Raise the price at the end of the introductory offer",
+  "started_by": "The billing system when the offer is ending",
+  "steps": [
+   "Notify the date and new price in advance, commonly 30 days",
+   "Change to full price and charge",
+   "If the reader starts cancelling, offer a lower rate",
+   "If payment fails, retry and keep access some days",
+   "Record which rate and until when"
+  ],
+  "states": [
+   "introductory",
+   "notice sent",
+   "full price",
+   "retention rate",
+   "past due",
+   "lapsed"
+  ],
+  "changes": "The subscriber is paying the full price, a retention rate, or has left",
+  "goes_wrong": "Notice not seen and chargeback follows; readers learn that threatening to leave always wins a discount; print delivery continues for a lapsed reader",
+  "never": "The price must never go up without the notice the law and the terms require"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 10,
+  "name": "Cancel the subscription",
+  "started_by": "A subscriber who no longer reads enough or disagrees with an editorial line",
+  "steps": [
+   "Subscriber cancels online, without having to telephone",
+   "Sees the end date and what is lost",
+   "Is asked for one reason",
+   "Pause for travel or cheaper plan is offered once",
+   "Confirmation by email; print delivery is stopped",
+   "Falls back to the metered reader at the end"
+  ],
+  "states": [
+   "active",
+   "paused",
+   "cancellation scheduled",
+   "ended",
+   "refunded",
+   "won back"
+  ],
+  "changes": "No renewal is pending and the reader is again a registered visitor",
+  "goes_wrong": "Print and digital are in two systems and only one is cancelled; phone-only cancellation breaks consumer rules; wave of cancellations after a controversial column",
+  "never": "Renewal must never be charged after the cancellation was accepted"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 11,
+  "name": "Receive and protect a confidential tip",
+  "started_by": "A source who sends documents to the investigations desk",
+  "steps": [
+   "Source uses an encrypted channel or a Tor drop box, without identifying themself",
+   "Documents are opened on an isolated computer",
+   "Two journalists assess authenticity and public interest",
+   "Metadata is removed and the source is consulted on risks",
+   "Findings are corroborated elsewhere and those concerned are asked",
+   "Investigation goes to the publication flow or is discarded"
+  ],
+  "states": [
+   "received",
+   "isolated",
+   "verifying",
+   "corroborated",
+   "discarded",
+   "published",
+   "legal demand"
+  ],
+  "changes": "The newsroom has verified material without a trail to its source",
+  "goes_wrong": "Forged document sent to discredit the paper; printer marks or metadata betray the source; court order for the records",
+  "never": "The identity of the source must never be written in the ordinary newsroom systems"
+ },
+ {
+  "business": "news site with paid articles",
+  "n": 12,
+  "name": "License the archive to readers, republishers and AI companies",
+  "started_by": "A media outlet, university or AI firm that wants the content",
+  "steps": [
+   "Request states articles, use, territory and duration",
+   "Rights are checked: agency photos and freelancers are often excluded",
+   "Price by article, by volume or by annual contract",
+   "Feed or access key is given, with limits",
+   "Crawlers without contract are blocked",
+   "Usage is reported and freelancers receive their share if due"
+  ],
+  "states": [
+   "requested",
+   "rights check",
+   "quoted",
+   "licensed",
+   "suspended",
+   "expired"
+  ],
+  "changes": "The third party may use a defined part of the archive for a defined purpose",
+  "goes_wrong": "Agency photograph sublicensed with no right; licensed copy does not receive a later correction; undeclared scraping for model training",
+  "never": "Material whose rights belong to others must never be licensed"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 1,
+  "name": "Find a match",
+  "started_by": "A player or a party of up to four or five pressing play in a mode",
+  "steps": [
+   "Party leader chooses mode; bans, level and downloaded content are checked",
+   "Ticket enters the queue with hidden rating, region, latency and party size",
+   "Search widens as the seconds pass",
+   "Two teams of similar strength are formed",
+   "All accept within some 10 to 30 seconds, or the queue is remade",
+   "Server is assigned near the group"
+  ],
+  "states": [
+   "idle",
+   "queued",
+   "match found",
+   "accepting",
+   "cancelled",
+   "server assigned"
+  ],
+  "changes": "Ten players, or the number of the mode, have a place on the same server",
+  "goes_wrong": "Top or off-peak players wait many minutes; one does not accept and the rest start over; solo players face a coordinated party",
+  "never": "A player must never be in two matches at the same time"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 2,
+  "name": "Play the match on the authoritative server",
+  "started_by": "The match server when players have connected",
+  "steps": [
+   "Clients load the map and confirm",
+   "Server receives inputs at a fixed tick, for example 60 per second, and decides what happened",
+   "Clients predict and are corrected",
+   "Objectives, kills and economy are recorded",
+   "The end condition is met or a team surrenders",
+   "Server signs the result and closes"
+  ],
+  "states": [
+   "loading",
+   "warm-up",
+   "in progress",
+   "overtime",
+   "finished",
+   "aborted"
+  ],
+  "changes": "There is one official result with the statistics of each player",
+  "goes_wrong": "Server crash halfway leaves the match without a result; high latency makes shots miss that looked good; one player never loads",
+  "never": "The client must never decide damage, currency or the result"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 3,
+  "name": "Handle a disconnection or desertion",
+  "started_by": "A player who drops out of a match in progress",
+  "steps": [
+   "Server marks the player as absent and holds the place some minutes",
+   "A bot takes over, or the team plays short",
+   "Player reconnects and receives the current state",
+   "If not back, it is recorded as desertion",
+   "Penalty rises: minutes without queueing, lost rating, then days",
+   "Team-mates may surrender earlier or lose less rating"
+  ],
+  "states": [
+   "connected",
+   "disconnected",
+   "reconnected",
+   "left",
+   "penalised",
+   "forgiven"
+  ],
+  "changes": "The match goes on and the player is either back or penalised",
+  "goes_wrong": "A server fault penalises innocent players; reconnection loop with loading longer than the round; rage quitters pull the cable to look like a failure",
+  "never": "A player must never be penalised for a failure on the servers' side"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 4,
+  "name": "Update rating, rank and season",
+  "started_by": "The result of a ranked match",
+  "steps": [
+   "Confirm the match is valid and not under review",
+   "Calculate the change by result, opponents' rating and uncertainty",
+   "Update hidden rating and visible rank with promotion or demotion",
+   "Show points won or lost",
+   "At the season end, freeze the table, deliver rewards and apply a soft reset"
+  ],
+  "states": [
+   "unranked",
+   "placement matches",
+   "ranked",
+   "promoted",
+   "demoted",
+   "inactive decay",
+   "season closed"
+  ],
+  "changes": "The player has a new rank and the leaderboard is reordered",
+  "goes_wrong": "Boosters play on other people's accounts; the points of a cheater's victims are not returned; reward goes to the wrong rank due to matches after the close",
+  "never": "The same match must never change the rating twice"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 5,
+  "name": "Buy virtual currency with real money",
+  "started_by": "A player in the store on console, phone or PC",
+  "steps": [
+   "Choose a pack, for example 1,000 gems for 9.99, in the local price",
+   "Age and parental spending limit are checked",
+   "The platform (Apple, Google, Sony, Steam) takes the payment and its commission, often up to 30%",
+   "Game server validates the receipt with the platform",
+   "Currency is credited and separated into paid and free",
+   "Receipt is marked as used"
+  ],
+  "states": [
+   "started",
+   "awaiting platform",
+   "validated",
+   "credited",
+   "failed",
+   "refunded"
+  ],
+  "changes": "The wallet has more currency and there is a receipt linked to it",
+  "goes_wrong": "Paid but gems do not arrive because the app closed; forged receipts from a modified phone; a child spends hundreds on the parent's card",
+  "never": "A receipt must never be credited more than once"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 6,
+  "name": "Spend currency on a skin or open a loot box",
+  "started_by": "A player who chooses an item, bundle or box",
+  "steps": [
+   "Show price, ownership and, for boxes, published odds, for example 0.6% for the top tier",
+   "Check balance and, where boxes are banned or for minors, block",
+   "Server deducts and draws the prize",
+   "Guarantee counter, for example top item at 90 draws, is updated",
+   "Item goes into the inventory and can be equipped"
+  ],
+  "states": [
+   "offered",
+   "purchased",
+   "drawn",
+   "delivered",
+   "equipped",
+   "returned with token"
+  ],
+  "changes": "Less currency, one more item, and the guarantee counter moved",
+  "goes_wrong": "Shop rotates during the purchase and charges another price; duplicate with no compensation; real odds differ from those published",
+  "never": "Currency must never be deducted without delivering the item"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 7,
+  "name": "Progress through the battle pass",
+  "started_by": "A player at the start of a season of around 8 to 12 weeks",
+  "steps": [
+   "Free track is open to all; premium is bought with currency",
+   "Daily and weekly missions give experience",
+   "Each level unlocks a reward to be claimed",
+   "Buying premium late gives the levels already reached",
+   "Levels may be bought near the end",
+   "On closing, unclaimed rewards are delivered automatically or lost as announced"
+  ],
+  "states": [
+   "free track",
+   "premium",
+   "level reached",
+   "reward claimable",
+   "claimed",
+   "season ended"
+  ],
+  "changes": "The player has the season's rewards and often enough currency for the next pass",
+  "goes_wrong": "Mission does not count because of an error in the match; player buys on the last day unaware of the end; season extended and the exclusivity is argued",
+  "never": "A reward that was unlocked with a paid pass must never be withdrawn"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 8,
+  "name": "Detect and ban a cheater",
+  "started_by": "The anti-cheat, player reports or a statistical anomaly",
+  "steps": [
+   "Client scans the machine and server checks impossible movements or aim",
+   "Case accumulates signals with replay and reports",
+   "Certain cases are banned at once; others wait for a wave so as not to teach the maker of the cheat",
+   "Match may be cancelled live and points returned",
+   "Account and hardware are banned, for days or for ever",
+   "Appeal is reviewed by a person"
+  ],
+  "states": [
+   "clean",
+   "suspected",
+   "under review",
+   "suspended",
+   "banned permanently",
+   "appeal open",
+   "overturned"
+  ],
+  "changes": "The cheater is out and, where possible, victims recover their rating",
+  "goes_wrong": "False positive from an overlay or accessibility tool; new free account in ten minutes; streamer accused by mass reports",
+  "never": "A permanent ban must never rest only on the number of player reports"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 9,
+  "name": "Report and sanction toxic behaviour",
+  "started_by": "A player after insults, hate speech, griefing or intentional losing",
+  "steps": [
+   "Reporter picks the player and reason at the end screen",
+   "Chat log, voice extract or replay is attached",
+   "Classifier sorts by severity; threats and child safety go to people at once",
+   "Sanction: warning, mute, communication ban, suspension",
+   "The sanctioned player sees the offending message",
+   "Reporter is told that action was taken"
+  ],
+  "states": [
+   "reported",
+   "in triage",
+   "no action",
+   "muted",
+   "suspended",
+   "escalated to authorities"
+  ],
+  "changes": "The offender is limited and has a record that raises the next sanction",
+  "goes_wrong": "Losing team reports its worst player though he did nothing wrong; slang or language misread; voice abuse without evidence",
+  "never": "A credible threat of self-harm or violence must never wait in the automatic queue"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 10,
+  "name": "Release a patch and balance changes",
+  "started_by": "The live operations team, for example every two weeks",
+  "steps": [
+   "Designers choose changes from win and pick rates, for example a hero over 55%",
+   "Tested on a public test server",
+   "Notes are published and console makers certify the build",
+   "Queues are closed, matches finish and servers go into maintenance",
+   "New version is compulsory and is opened by region",
+   "Emergency fix or feature switched off if something breaks"
+  ],
+  "states": [
+   "proposed",
+   "in test",
+   "certification",
+   "scheduled",
+   "maintenance",
+   "live",
+   "hotfixed",
+   "rolled back"
+  ],
+  "changes": "All play the same version with new values and content",
+  "goes_wrong": "Players with different versions cannot meet; new hero is overpowered in ranked; exploit duplicates items and forces a rollback",
+  "never": "A deploy must never cut a ranked match in progress without protecting its rating"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 11,
+  "name": "Refund or chargeback of a purchase",
+  "started_by": "A parent, a repentant buyer or the bank",
+  "steps": [
+   "Request arrives through the platform's store or as a notice",
+   "Purchase, age and use of the currency are looked at",
+   "If accepted, platform returns the money and informs the game",
+   "Currency or items are removed; balance may turn negative",
+   "With a chargeback the account is blocked until settled",
+   "Stolen card gifts are traced to the recipients"
+  ],
+  "states": [
+   "requested",
+   "approved",
+   "denied",
+   "clawed back",
+   "negative balance",
+   "account locked",
+   "settled"
+  ],
+  "changes": "The money is back and the account no longer has what was refunded",
+  "goes_wrong": "Buyer refunds after spending and keeps the skin; the gift was already with an innocent friend; store refunds without informing the game",
+  "never": "The rest of what the player legitimately bought must never be deleted because of one refund"
+ },
+ {
+  "business": "online game with matches and purchases",
+  "n": 12,
+  "name": "Recover a stolen account",
+  "started_by": "A player who cannot get in or sees items missing",
+  "steps": [
+   "Player contacts support from another email",
+   "Account is frozen",
+   "Ownership is proven: first receipts, creation date and place, console linked, old names",
+   "Agent compares with the login history",
+   "Email is restored, sessions closed and two-factor turned on",
+   "Items sold or gifted by the thief are restored where traceable"
+  ],
+  "states": [
+   "reported",
+   "frozen",
+   "evidence requested",
+   "recovered",
+   "denied",
+   "items restored"
+  ],
+  "changes": "The rightful owner controls the account again",
+  "goes_wrong": "Thief supplies better evidence than the owner; the account had been bought and the seller reclaims it; restoring items duplicates them in the economy",
+  "never": "Support must never hand over an account on the strength of public profile data alone"
+ },
+ {
+  "business": "events and tickets",
+  "n": 1,
+  "name": "Create an event and its seat map",
+  "started_by": "A promoter or venue with an agreed date",
+  "steps": [
+   "Load artist, date, doors time, age limit and venue",
+   "Choose the seat map or general admission areas with their legal capacity",
+   "Set price levels, booking fee, and who pays it",
+   "Take out holds: artist, sponsors, press, accessible seats, production sightlines",
+   "Define presale, general sale and maximum per person",
+   "Review and publish"
+  ],
+  "states": [
+   "draft",
+   "holds set",
+   "approved",
+   "announced",
+   "on sale",
+   "sold out",
+   "closed"
+  ],
+  "changes": "There is an inventory of numbered seats or places by area, ready to be sold",
+  "goes_wrong": "Stage design changes and sold seats have no view; capacity is entered above the licence; time zone or date wrong in the announcement",
+  "never": "More tickets than the licensed capacity must never be put on sale"
+ },
+ {
+  "business": "events and tickets",
+  "n": 2,
+  "name": "Run a high-demand on-sale with a queue",
+  "started_by": "The sale opening for a big tour, for example at 10:00",
+  "steps": [
+   "Waiting room opens before and buyers arrive",
+   "At the opening, places are drawn at random",
+   "Bots are filtered by account, card, behaviour and presale code",
+   "Buyers enter at the rate the shop can bear",
+   "Each has some minutes to choose, with up to 4 or 6 tickets",
+   "Sold-out areas are announced to those still waiting"
+  ],
+  "states": [
+   "waiting room",
+   "in queue",
+   "admitted",
+   "timed out",
+   "sold out",
+   "sale paused"
+  ],
+  "changes": "The inventory passes to thousands of buyers in an orderly way",
+  "goes_wrong": "Millions of requests bring down seat selection; people lose their place on refreshing; dynamic price doubles in front of the buyer",
+  "never": "Someone must never be able to skip the queue with a direct link"
+ },
+ {
+  "business": "events and tickets",
+  "n": 3,
+  "name": "Choose seats, hold and pay",
+  "started_by": "A fan with an event chosen",
+  "steps": [
+   "Look at the map with prices including fees",
+   "Select seats or best available",
+   "Seats are held for 8 to 10 minutes with a visible clock",
+   "No single seat is left isolated, if the rule applies",
+   "Buyer pays, perhaps adding insurance or parking",
+   "Order is confirmed and the seats become sold; otherwise they are freed"
+  ],
+  "states": [
+   "available",
+   "held",
+   "payment in progress",
+   "sold",
+   "released"
+  ],
+  "changes": "Particular seats belong to an order and are off the map",
+  "goes_wrong": "Payment confirmed after the hold has expired; the map shows free seats that are gone; bank verification uses up the time",
+  "never": "The same seat must never be sold to two people"
+ },
+ {
+  "business": "events and tickets",
+  "n": 4,
+  "name": "Deliver the ticket",
+  "started_by": "The confirmed order, or the date set for release",
+  "steps": [
+   "Tickets are issued with a unique code per seat",
+   "They remain hidden until some days before if resale is to be curbed",
+   "Holder opens them in the app or phone wallet",
+   "Barcode rotates every few seconds to defeat screenshots",
+   "Change of time or gate is updated on the ticket",
+   "Paper or box office collection for those without a phone"
+  ],
+  "states": [
+   "issued",
+   "delayed delivery",
+   "delivered",
+   "in wallet",
+   "reissued",
+   "voided"
+  ],
+  "changes": "The buyer holds a valid credential for entry",
+  "goes_wrong": "Email mistyped and the ticket goes to somebody else; no coverage at the gate and the app does not load; buyer prints a screenshot that is not valid",
+  "never": "After a reissue the previous code must never open the gate"
+ },
+ {
+  "business": "events and tickets",
+  "n": 5,
+  "name": "Transfer a ticket to a friend",
+  "started_by": "A holder who bought for the group",
+  "steps": [
+   "Holder picks seats and the friend's email or phone",
+   "System checks that the event permits transfer and the name change deadline",
+   "Friend receives it and accepts with their account",
+   "The old code is cancelled and a new one issued",
+   "Holder can call it back while it is not accepted"
+  ],
+  "states": [
+   "held by buyer",
+   "transfer sent",
+   "accepted",
+   "recalled",
+   "expired"
+  ],
+  "changes": "The seat has a new holder with their own code, although the buyer remains the purchaser",
+  "goes_wrong": "Sent to a wrong address; used to be paid outside and then reclaimed; friend cannot accept on the night at the gate",
+  "never": "Two valid codes must never exist for the same seat"
+ },
+ {
+  "business": "events and tickets",
+  "n": 6,
+  "name": "Resell a ticket",
+  "started_by": "A fan who can no longer go",
+  "steps": [
+   "Holder lists the ticket with a price, limited to face value in some countries or by the artist",
+   "Ticket is locked while on sale",
+   "Another fan buys, paying the fees",
+   "Original code is voided and one issued to the buyer",
+   "Seller is paid after the resale or after the event, often 5 to 7 days later",
+   "If unsold it returns to the holder before doors"
+  ],
+  "states": [
+   "listed",
+   "locked",
+   "resold",
+   "paid out",
+   "unsold returned",
+   "withdrawn"
+  ],
+  "changes": "The seat goes to another fan and the seller recovers money",
+  "goes_wrong": "Same ticket also sold on another site; speculative listing by someone with no ticket; event cancelled after the seller was paid",
+  "never": "A listed ticket must never remain usable by the seller"
+ },
+ {
+  "business": "events and tickets",
+  "n": 7,
+  "name": "Scan at the gate",
+  "started_by": "A gate attendant with a scanner or a turnstile when doors open",
+  "steps": [
+   "Device downloads the list of valid codes beforehand",
+   "Attendant scans; it checks code, gate, date and type",
+   "Green admits and marks as used; red states the reason",
+   "Works without network and synchronises between devices",
+   "Doubtful cases go to the resolution desk with identity and order",
+   "Count inside is compared with capacity"
+  ],
+  "states": [
+   "valid",
+   "used",
+   "wrong gate",
+   "voided",
+   "duplicate",
+   "exited with re-entry"
+  ],
+  "changes": "The holder is inside and the ticket can no longer be used",
+  "goes_wrong": "Two offline gates admit the same copy; queue grows and the show begins with people outside; ticket transferred minutes before is not on the device",
+  "never": "Entry must never go on after the area has reached its safe capacity"
+ },
+ {
+  "business": "events and tickets",
+  "n": 8,
+  "name": "Cancel an event and refund all",
+  "started_by": "The promoter or authority: illness, storm, low sales, prohibition",
+  "steps": [
+   "Promoter confirms the cancellation in writing",
+   "Sales, transfers and resale are stopped",
+   "All holders are told by email, app and social networks",
+   "The policy on fees is fixed",
+   "Refunds go in batches to the original cards",
+   "Unreachable cards are solved by hand; resale buyers and sellers are settled",
+   "Promoter's advance is recovered"
+  ],
+  "states": [
+   "on sale",
+   "cancelled",
+   "refund in progress",
+   "refunded",
+   "refund failed",
+   "settled"
+  ],
+  "changes": "No ticket is valid and buyers recover their money",
+  "goes_wrong": "Promoter has spent the advance and there is no money; expired cards; people travel because the notice came late",
+  "never": "A cancelled event must never go on selling tickets"
+ },
+ {
+  "business": "events and tickets",
+  "n": 9,
+  "name": "Postpone or move an event",
+  "started_by": "The promoter who changes date or venue",
+  "steps": [
+   "New date or venue is agreed, or it stays to be confirmed",
+   "Existing tickets are declared valid for the new date",
+   "If the venue is different, seats are mapped to equivalent ones",
+   "Holders have a window, for example 30 days, to ask for refund",
+   "Returned seats go back on sale",
+   "New date appears on tickets and calendars"
+  ],
+  "states": [
+   "scheduled",
+   "postponed without date",
+   "rescheduled",
+   "refund window open",
+   "window closed"
+  ],
+  "changes": "Holders have a seat on the new date or their money",
+  "goes_wrong": "Months without date and no right to refund offered; smaller venue does not have an equivalent for all; window ends before many read the notice",
+  "never": "Holders must never be left with a worse seat without notice and option of refund"
+ },
+ {
+  "business": "events and tickets",
+  "n": 10,
+  "name": "Settle with the promoter after the show",
+  "started_by": "The ticketing company in the days following the event",
+  "steps": [
+   "Close the count: sold by price level, complimentary, scanned, refunded",
+   "Subtract booking fees, card charges, taxes and advances",
+   "Keep a reserve for chargebacks",
+   "Promoter and venue check it against the night's settlement with the artist, for example 85% after costs",
+   "Transfer the net and give the royalties society its report"
+  ],
+  "states": [
+   "event over",
+   "draft settlement",
+   "disputed",
+   "agreed",
+   "paid",
+   "reserve released"
+  ],
+  "changes": "The promoter has the net income and an accepted statement",
+  "goes_wrong": "Complimentary tickets counted as sold; chargebacks come weeks later; advance is higher than the sales",
+  "never": "Money of an event that has not taken place must never be released without a guarantee"
+ },
+ {
+  "business": "events and tickets",
+  "n": 11,
+  "name": "Handle accessible seating and companions",
+  "started_by": "A wheelchair user, or a person with another disability, who wants to attend",
+  "steps": [
+   "Buyer filters accessible seats or calls the dedicated line",
+   "States need: wheelchair space, few steps, sign interpreter, companion seat",
+   "Proof is requested only where the law allows it",
+   "Accessible and companion seats are sold together",
+   "Venue receives the list and prepares access",
+   "Unsold accessible seats are released for general sale only at the end"
+  ],
+  "states": [
+   "reserved for access",
+   "requested",
+   "confirmed",
+   "companion attached",
+   "released to general sale"
+  ],
+  "changes": "The person and the companion have suitable adjacent places and the venue knows it",
+  "goes_wrong": "Accessible places sold out to people without need; only available by phone during a rapid sale; lift out of order on the night",
+  "never": "Accessible seats must never cost more than equivalent seats in the same area"
+ },
+ {
+  "business": "events and tickets",
+  "n": 12,
+  "name": "Issue complimentary tickets and guest list",
+  "started_by": "The promoter, artist or sponsor with an agreed quota",
+  "steps": [
+   "Each party has a quota, for example 40 for the artist",
+   "The person in charge loads names and category: guest, press, backstage",
+   "Promoter approves",
+   "Tickets or accreditations are sent, or left at the guest window",
+   "Identity is checked and wristband given",
+   "Unused holds are released for sale on the day"
+  ],
+  "states": [
+   "quota assigned",
+   "requested",
+   "approved",
+   "sent",
+   "collected",
+   "no show",
+   "released"
+  ],
+  "changes": "Guests enter without paying and are counted apart in the settlement",
+  "goes_wrong": "Name missing from the list at the window; complimentary tickets appear on resale; artist asks for thirty more an hour before",
+  "never": "A complimentary ticket must never be counted as a sale nor exceed capacity"
+ }
+]

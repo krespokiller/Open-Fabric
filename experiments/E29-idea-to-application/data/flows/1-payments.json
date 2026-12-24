@@ -1,0 +1,1741 @@
+[
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 1,
+  "name": "Credit decision at checkout",
+  "started_by": "The shopper, by choosing to pay in instalments in the shop's checkout",
+  "steps": [
+   "The shop sends the cart amount and its own order id",
+   "The shopper gives national id number, phone and consent to a bureau query",
+   "A one-time code proves the phone; fraud signals and sometimes a selfie check the identity",
+   "Bureau data, past behaviour and cart are scored in seconds",
+   "The answer is approved, approved for less with a down payment, or declined"
+  ],
+  "states": [
+   "started",
+   "identity pending",
+   "scoring",
+   "approved",
+   "approved with down payment",
+   "declined",
+   "abandoned",
+   "expired"
+  ],
+  "changes": "There is an offer with an amount, a term and a rate, valid for minutes and for that cart only",
+  "goes_wrong": "The bureau does not answer and the shopper leaves; a thin file is declined though the person is good; a stolen identity passes with a recently swapped SIM",
+  "never": "Query a bureau without recorded consent, or let the shop see why a shopper was declined"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 2,
+  "name": "Acceptance and origination of the loan",
+  "started_by": "The approved shopper, on the offer screen",
+  "steps": [
+   "Show 3, 6 or 12 instalments with total cost, effective annual rate and dates",
+   "The shopper picks a plan and signs the promissory note electronically with a one-time code",
+   "The down payment is charged if there is one",
+   "The loan is booked with its schedule",
+   "The shop is told the order is paid"
+  ],
+  "states": [
+   "offered",
+   "plan chosen",
+   "signed",
+   "down payment pending",
+   "active",
+   "lapsed"
+  ],
+  "changes": "A debt exists with a schedule, and the shop has a guaranteed sale it can ship",
+  "goes_wrong": "The loan is booked but the shop never receives the confirmation; the shopper signs twice from two tabs; the down payment fails after the signature",
+  "never": "Create two loans for one cart, or book a rate above the legal usury ceiling of that month"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 3,
+  "name": "Settlement to the shop",
+  "started_by": "The company, on the payout cycle agreed with the shop",
+  "steps": [
+   "Gather the loans originated or shipped in the period",
+   "Subtract the merchant discount, for example 5% plus VAT, and withholding taxes",
+   "Net refunds and cancelled orders of earlier periods",
+   "Send one bank transfer per shop",
+   "Publish the detail by order so the shop can reconcile"
+  ],
+  "states": [
+   "accrued",
+   "in batch",
+   "sent",
+   "paid",
+   "rejected by bank",
+   "carried over as negative balance"
+  ],
+  "changes": "The shop is paid for the full sale today although the shopper pays over months",
+  "goes_wrong": "The bank account is closed and the transfer bounces; refunds exceed sales and the shop owes money; the discount applied is not the one in the contract",
+  "never": "Pay the shop for an order that was cancelled, or make the shop wait because a shopper did not pay"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 4,
+  "name": "Instalment payment",
+  "started_by": "The shopper, by bank debit, cash at a correspondent, card or payment link",
+  "steps": [
+   "Show what is due and the total to close the loan",
+   "The shopper pays by a chosen method with a reference",
+   "The payment network notifies the amount",
+   "Apply it in order to collection fees, late interest, current interest and principal",
+   "Update the next due date and the available limit"
+  ],
+  "states": [
+   "due",
+   "payment pending",
+   "applied",
+   "partially paid",
+   "paid",
+   "unidentified payment"
+  ],
+  "changes": "The debt goes down and part of the limit becomes available again",
+  "goes_wrong": "Cash paid at a store arrives a day later and late interest is charged meanwhile; the payment has a wrong reference; the same notification arrives twice",
+  "never": "Apply one payment twice, or charge late interest for days the money was already with the payment network"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 5,
+  "name": "Return or cancellation of a financed purchase",
+  "started_by": "The shop, when it accepts a return in full or in part",
+  "steps": [
+   "The shop sends a refund for the order with an amount",
+   "Check it against the original order and earlier refunds",
+   "Reduce the principal or cancel the loan",
+   "Return to the shopper what was paid above the new debt",
+   "Deduct the refund from the shop's next settlement, with the discount treated as agreed"
+  ],
+  "states": [
+   "requested",
+   "validated",
+   "loan reduced",
+   "loan cancelled",
+   "shopper refund pending",
+   "closed"
+  ],
+  "changes": "The shopper owes only for what was kept, and the shop has given the money back",
+  "goes_wrong": "The shop accepts the return and never reports it, so the shopper keeps being charged; the partial refund leaves instalments that do not add up; the shop has no future sales to deduct from",
+  "never": "Keep collecting instalments on a purchase the shop has confirmed as returned"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 6,
+  "name": "Early collection of a late instalment",
+  "started_by": "The company, a few days before and after the due date",
+  "steps": [
+   "Remind by WhatsApp and push before the due date",
+   "Mark the loan late on day 1 and block new purchases",
+   "Contact by message, voice agent or person within legal hours and frequency",
+   "Agree a promise to pay with date and amount",
+   "Check the promise and escalate if it is broken"
+  ],
+  "states": [
+   "current",
+   "1-30 days late",
+   "promise made",
+   "promise kept",
+   "promise broken",
+   "31-60 days late",
+   "61-90 days late"
+  ],
+  "changes": "The shopper catches up, or the loan moves to a later bucket with a history of contacts",
+  "goes_wrong": "The number belongs to someone else now; the shopper paid but the message still goes out; two channels contact the same person the same day",
+  "never": "Tell a third party about the debt, or contact outside the permitted hours and number of times"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 7,
+  "name": "Restructuring of a loan",
+  "started_by": "The shopper in difficulty, or a collections agent who offers it",
+  "steps": [
+   "Confirm identity and hear the reason",
+   "Compute the total debt and the options inside policy: longer term, waived late interest, a pause",
+   "The shopper accepts a new schedule in writing",
+   "Close the old schedule and open the new one linked to it",
+   "Report it to the bureaus as restructured"
+  ],
+  "states": [
+   "requested",
+   "offered",
+   "accepted",
+   "in force",
+   "broken",
+   "completed"
+  ],
+  "changes": "The debt has new dates and a mark of modified credit, with a higher loss provision",
+  "goes_wrong": "The agent offers a waiver above the limit; the old schedule stays active and both are charged; the shopper breaks the new plan in the first month",
+  "never": "Capitalise unpaid interest where the law forbids it, or change the terms without the shopper's acceptance"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 8,
+  "name": "Charge-off and sale of the bad portfolio",
+  "started_by": "The company's risk team, at 120 to 180 days late",
+  "steps": [
+   "Select the loans past the threshold, without disputes or deaths",
+   "Write them off against the provision",
+   "Offer the package to debt buyers with an anonymised tape",
+   "Sign the assignment and transfer the promissory notes",
+   "Notify each debtor who the new creditor is"
+  ],
+  "states": [
+   "late over 120 days",
+   "charged off",
+   "in sale package",
+   "assigned",
+   "excluded",
+   "recovered after write-off"
+  ],
+  "changes": "The loan leaves the balance sheet and someone else may own the right to collect",
+  "goes_wrong": "A loan under a fraud claim goes into the package; the debtor pays the old creditor after the sale; the signed note cannot be found",
+  "never": "Sell a debt that was paid, is disputed as identity theft, or keep collecting it after the assignment"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 9,
+  "name": "Identity theft claim",
+  "started_by": "A person who finds a debt they did not take",
+  "steps": [
+   "Receive the claim with id and, where required, a police report",
+   "Freeze collections and hide the negative report while it is studied",
+   "Compare selfie, device, phone, delivery address and signature of the origination",
+   "Rule fraud or rule valid",
+   "If fraud, cancel the loan, correct the bureaus and look for linked loans"
+  ],
+  "states": [
+   "received",
+   "frozen",
+   "under investigation",
+   "fraud confirmed",
+   "claim rejected",
+   "bureau corrected"
+  ],
+  "changes": "The victim is free of the debt and the loss moves to the company or the shop according to the contract",
+  "goes_wrong": "The legal term for the answer runs out; a real shopper claims fraud to avoid paying; the bureau correction is not sent",
+  "never": "Collect from the claimant during the investigation, or leave a victim reported"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 10,
+  "name": "Onboarding of a shop",
+  "started_by": "A sales person or the shop itself, on the web form",
+  "steps": [
+   "Collect tax id, legal representative, owners, bank account and category",
+   "Check sanctions lists, prohibited goods and the real existence of the shop",
+   "Set discount, terms offered, ticket limits and payout cycle",
+   "Sign the contract",
+   "Install the plugin (Shopify, VTEX, WooCommerce) or the in-store QR and make a test purchase"
+  ],
+  "states": [
+   "lead",
+   "documents pending",
+   "in review",
+   "approved",
+   "integrating",
+   "live",
+   "rejected",
+   "suspended"
+  ],
+  "changes": "The shop can offer instalments at its checkout with its own commercial terms",
+  "goes_wrong": "The bank account is not in the name of the company; the plugin goes live with test keys; the shop was set up to sell to itself",
+  "never": "Pay out to an account that was not verified as the shop's"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 11,
+  "name": "Detection of a shop that originates fraud",
+  "started_by": "The company's monitoring, when a shop's first-instalment default jumps",
+  "steps": [
+   "Watch first-payment default, ticket size, shared devices and shared addresses per shop",
+   "Raise an alert, for example when default on the first instalment passes 15%",
+   "Hold payouts and stop new loans at that shop",
+   "Call shoppers and ask for delivery proof",
+   "Reinstate the shop, or terminate it and claim the money"
+  ],
+  "states": [
+   "normal",
+   "alert",
+   "payouts held",
+   "under review",
+   "cleared",
+   "terminated",
+   "in recovery"
+  ],
+  "changes": "The leak is closed and the losses are assigned to the shop or to the company",
+  "goes_wrong": "The alert comes after several payouts are gone; a good shop loses a sales weekend for a false alert; a seller in the shop colludes using customers' ids",
+  "never": "Release held payouts before the review is closed, or tell the shop the exact rules that detected it"
+ },
+ {
+  "business": "buy now pay later for shops (like Addi)",
+  "n": 12,
+  "name": "Monthly report to the credit bureaus",
+  "started_by": "The company, on the monthly cut-off date",
+  "steps": [
+   "Freeze balances and days late at the cut-off",
+   "Give the shopper the legal notice before a first negative report, for example 20 days",
+   "Build the file with each loan's status",
+   "Send it and process the rejected records",
+   "Correct errors and claims in the next days"
+  ],
+  "states": [
+   "cut",
+   "notice sent",
+   "file sent",
+   "accepted",
+   "rejected records",
+   "corrected"
+  ],
+  "changes": "The shopper's payment behaviour is visible to other lenders",
+  "goes_wrong": "A payment made on the cut-off day is not in the file; the prior notice went to an old address; the id number is mistyped and another person is reported",
+  "never": "Report a person as late without prior notice, or keep a negative mark past its legal term"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 1,
+  "name": "Mass payout of payroll or suppliers",
+  "started_by": "A treasury analyst with a file, or the client's ERP by API",
+  "steps": [
+   "Load a batch, for example 1,200 payees with bank, account, id and amount",
+   "Validate format, duplicates and total against the available balance",
+   "An approver releases the batch",
+   "Route each payment by rail: instant, ACH cycle or same-bank transfer",
+   "Collect the answer for each payment and return the result file"
+  ],
+  "states": [
+   "draft",
+   "validated",
+   "pending approval",
+   "approved",
+   "processing",
+   "partially completed",
+   "completed",
+   "rejected"
+  ],
+  "changes": "Payees have money and the company's account is debited, payment by payment",
+  "goes_wrong": "30 accounts do not exist and come back; the batch misses the ACH cut-off and payroll lands on Monday; the same file is uploaded twice",
+  "never": "Send the same batch twice, or release it without the approval the company set"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 2,
+  "name": "Approval by amount and role",
+  "started_by": "A payment that exceeds what its creator may release alone",
+  "steps": [
+   "Find the rule for amount, account and type of payment",
+   "Notify the approvers in order or in parallel",
+   "Each approver sees payee, amount and changes since last time, and signs with a second factor",
+   "Gather the needed signatures, for example two above 50 million",
+   "Release or return with a reason"
+  ],
+  "states": [
+   "awaiting first signature",
+   "awaiting second signature",
+   "approved",
+   "rejected",
+   "expired"
+  ],
+  "changes": "The payment has the signatures that make it valid, with who and when",
+  "goes_wrong": "The approver is on holiday with no delegate; the batch is changed after the first signature; a fake urgent request from the boss is approved",
+  "never": "Let the person who created a payment be its only approver, or keep signatures valid after the content changed"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 3,
+  "name": "Instant payment by key",
+  "started_by": "A company that pays a person or business through the instant rail, by key",
+  "steps": [
+   "Resolve the key (phone, id, email, business code) in the central directory",
+   "Show or return the masked name of the holder",
+   "Reserve the funds and send the order",
+   "Receive accept or reject from the other bank in seconds",
+   "Confirm by webhook with the network id"
+  ],
+  "states": [
+   "key resolved",
+   "funds reserved",
+   "sent",
+   "accepted",
+   "rejected",
+   "uncertain"
+  ],
+  "changes": "The payee has the money at once and it cannot be pulled back",
+  "goes_wrong": "The network times out and nobody knows if it went through; the key moved to another bank; the payee bank is down",
+  "never": "Resend an uncertain payment before asking the network for its final state"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 4,
+  "name": "Collection with identified references",
+  "started_by": "A company that must collect from many payers",
+  "steps": [
+   "Create a virtual account, key, QR or payment link per customer or invoice",
+   "The payer pays from any bank",
+   "Match the credit with the invoice by reference and amount",
+   "Notify the client's system",
+   "Group what was collected and credit it to the main account"
+  ],
+  "states": [
+   "created",
+   "waiting for payment",
+   "paid",
+   "underpaid",
+   "overpaid",
+   "expired",
+   "unmatched"
+  ],
+  "changes": "The invoice is known to be paid without anyone reading the bank statement",
+  "goes_wrong": "The payer sends another amount; pays an expired reference; pays twice for the same invoice",
+  "never": "Credit one company's collection to another, or lose a credit that has no reference"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 5,
+  "name": "Bank reconciliation of the day",
+  "started_by": "The platform, when statements arrive after the bank's close",
+  "steps": [
+   "Fetch statements by API, SFTP or MT940 file from each bank",
+   "Normalise the movements",
+   "Match them to orders by id, amount and date",
+   "Sort what is left: bank fee, tax on movements, return, unknown",
+   "Post the entries and leave a list of open items"
+  ],
+  "states": [
+   "statement pending",
+   "loaded",
+   "matched",
+   "open item",
+   "explained",
+   "closed"
+  ],
+  "changes": "The balance in the platform equals the balance in each bank, with every difference explained",
+  "goes_wrong": "The bank sends the file late or changes its format; one bank line groups 40 payments; the bank reverses a movement from days ago",
+  "never": "Close the day with a difference hidden in an adjustment"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 6,
+  "name": "Return of a payment already sent",
+  "started_by": "The receiving bank, hours or days after the ACH cycle",
+  "steps": [
+   "Receive the return with its code: account closed, wrong holder, invalid account",
+   "Find the original payment",
+   "Credit the money back to the company's account",
+   "Mark the payee's data as bad",
+   "Tell the client so it can correct and pay again as a new payment"
+  ],
+  "states": [
+   "sent",
+   "settled",
+   "returned",
+   "credited back",
+   "reissued"
+  ],
+  "changes": "The money is back and the payee is still unpaid",
+  "goes_wrong": "The return comes without the original id; the ERP keeps the supplier as paid; the payment is reissued to the same bad account",
+  "never": "Leave the returned money in a transit account without telling its owner"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 7,
+  "name": "Consolidated cash position",
+  "started_by": "The treasurer, each morning",
+  "steps": [
+   "Read balances from every bank and wallet connected",
+   "Separate available, in transit and blocked",
+   "Add the day's known payments and collections",
+   "Convert foreign currency balances",
+   "Show the position by company and bank with the time of each reading"
+  ],
+  "states": [
+   "updating",
+   "complete",
+   "partial with stale bank",
+   "disconnected"
+  ],
+  "changes": "The treasurer knows how much cash there is and where, before deciding payments",
+  "goes_wrong": "One bank connection is down and shows yesterday's balance as today's; a transfer between own accounts is counted twice; the bank credential expired",
+  "never": "Show a stale balance without its date"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 8,
+  "name": "Sweep between own accounts",
+  "started_by": "A rule set by the treasurer, at a time or a balance",
+  "steps": [
+   "Read the balances at the set hour",
+   "Compute the excess or shortage against the target, for example keep 100 million in the payroll bank",
+   "Create the transfers between accounts of the same group",
+   "Send them and check the result",
+   "Record the loan between companies if owner entities differ"
+  ],
+  "states": [
+   "scheduled",
+   "computed",
+   "in transit",
+   "done",
+   "failed",
+   "skipped"
+  ],
+  "changes": "Cash is where it is needed or where it earns yield",
+  "goes_wrong": "The balance changes between the reading and the transfer; the transfer arrives after the cut-off and the payroll account is short; two rules move money in a circle",
+  "never": "Leave an account below the minimum needed for approved payments, or send to an account outside the group"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 9,
+  "name": "Payee registration and account check",
+  "started_by": "The analyst, or the supplier who sends bank details",
+  "steps": [
+   "Take name, tax id, bank, type and number of the account",
+   "Verify the holder with a validation service or a one-peso test transfer",
+   "Screen the payee against sanctions lists",
+   "A second person approves the new or changed payee",
+   "Hold changed accounts for a cooling period, for example 24 hours"
+  ],
+  "states": [
+   "new",
+   "validating",
+   "verified",
+   "name mismatch",
+   "approved",
+   "blocked"
+  ],
+  "changes": "The payee can be paid and there is proof that the account is theirs",
+  "goes_wrong": "An email with changed bank details comes from a thief; the bank does not return the holder's name; the savings and current account types are swapped",
+  "never": "Pay to a changed account on the strength of an email alone"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 10,
+  "name": "Cross-border payment with currency exchange",
+  "started_by": "A company that pays a supplier abroad",
+  "steps": [
+   "Quote rate and fee, valid for seconds or minutes",
+   "Collect invoice and purpose for the exchange declaration",
+   "Take the local currency",
+   "Buy the foreign currency and send by SWIFT or local rail abroad, or with stablecoins as a bridge",
+   "Confirm the credit and file the exchange form"
+  ],
+  "states": [
+   "quoted",
+   "accepted",
+   "funded",
+   "in compliance review",
+   "sent",
+   "credited",
+   "returned",
+   "quote expired"
+  ],
+  "changes": "The supplier abroad has the foreign currency and the company has its legal support",
+  "goes_wrong": "The rate expires before the funds arrive; the intermediary bank takes a fee and the supplier receives less; the payment stops for a sanctions match",
+  "never": "Execute at a rate worse than the accepted one without a new acceptance, or omit the exchange declaration"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 11,
+  "name": "Onboarding of a company",
+  "started_by": "The company's finance lead with an account executive",
+  "steps": [
+   "Collect incorporation papers, financial statements and list of final beneficial owners",
+   "Check lists of sanctions and of politically exposed persons",
+   "Rate the risk of the activity and expected volumes",
+   "Sign the contract and the powers over the bank accounts",
+   "Create users, roles, limits and API keys, and connect the first bank"
+  ],
+  "states": [
+   "application",
+   "documents pending",
+   "compliance review",
+   "approved",
+   "enabled",
+   "rejected"
+  ],
+  "changes": "The company can move money through the platform within limits",
+  "goes_wrong": "An owner is hidden behind another company; the legal representative changed and the paper is old; the bank takes weeks to enable the connection",
+  "never": "Enable payouts before the final beneficial owners are known and checked"
+ },
+ {
+  "business": "business bank payments and treasury platform (like Cobre)",
+  "n": 12,
+  "name": "Alert and suspicious operation report",
+  "started_by": "The monitoring rules, on a company's movement that does not fit its profile",
+  "steps": [
+   "Raise the alert: sudden volume, many new payees, money in and out the same day",
+   "The analyst reviews history, invoices and parties",
+   "Ask the client for support without revealing the suspicion",
+   "Decide to close or escalate to the compliance officer",
+   "File the report with the financial intelligence unit"
+  ],
+  "states": [
+   "alert",
+   "in analysis",
+   "information requested",
+   "closed",
+   "escalated",
+   "reported"
+  ],
+  "changes": "The operation is explained on file, or the authority knows of it",
+  "goes_wrong": "So many false alerts that a real one waits weeks; the client sends false invoices; the payment had already left on an instant rail",
+  "never": "Tell the client that a report was made"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 1,
+  "name": "Card authorisation",
+  "started_by": "The cardholder, by paying at a merchant's checkout",
+  "steps": [
+   "The browser swaps the card number for a token",
+   "The merchant's server asks for the charge with token, amount and instalments",
+   "Risk rules and routing choose the acquirer path",
+   "The network and the issuer answer approved or a decline code",
+   "The gateway answers the merchant and sends the webhook"
+  ],
+  "states": [
+   "tokenised",
+   "initiated",
+   "approved",
+   "declined",
+   "error",
+   "uncertain"
+  ],
+  "changes": "The issuer has reserved the money for the merchant and there is an approval code",
+  "goes_wrong": "The issuer approves but the answer is lost on the way; soft decline for insufficient funds or suspected fraud; the merchant retries and charges twice",
+  "never": "Store the security code, or leave an approval without answer unreversed"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 2,
+  "name": "Capture of a preauthorisation",
+  "started_by": "The merchant, for example a hotel at check-out",
+  "steps": [
+   "Find the authorisation and its remaining amount",
+   "The merchant sends the final amount, equal or lower",
+   "Check it is inside the window, for example 7 to 28 days depending on brand",
+   "Send the capture into clearing",
+   "Release what was not captured"
+  ],
+  "states": [
+   "authorised",
+   "partially captured",
+   "captured",
+   "voided",
+   "expired"
+  ],
+  "changes": "The reservation becomes a real charge that will be settled",
+  "goes_wrong": "The authorisation expired and the issuer may dispute; the final amount is higher than reserved; the merchant forgets to void and the client's limit stays held",
+  "never": "Capture more than the authorised amount beyond the permitted tolerance"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 3,
+  "name": "Authentication with 3-D Secure",
+  "started_by": "The gateway, when risk or the issuer's market calls for it",
+  "steps": [
+   "Send device and purchase data to the issuer's access control server",
+   "The issuer says frictionless or asks for a challenge",
+   "The cardholder confirms in the bank app or with a code",
+   "The gateway gets the cryptogram and the ECI value",
+   "They travel with the authorisation"
+  ],
+  "states": [
+   "not enrolled",
+   "attempted",
+   "frictionless",
+   "challenge pending",
+   "authenticated",
+   "failed",
+   "timed out"
+  ],
+  "changes": "Fraud liability moves from the merchant to the issuer in most cases",
+  "goes_wrong": "The code never arrives and the sale is lost; the challenge window does not open inside the app's web view; the ECI is sent wrong and liability does not shift",
+  "never": "Authorise as authenticated a transaction whose authentication failed"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 4,
+  "name": "Refund to the cardholder",
+  "started_by": "The merchant, from the console or the API",
+  "steps": [
+   "Find the captured charge and its refundable balance",
+   "Void it if clearing has not run yet, refund it otherwise",
+   "Check that the merchant's balance covers it",
+   "Send it to the network with the reference of the original",
+   "Notify, with up to 15 or 30 days until it shows on the statement"
+  ],
+  "states": [
+   "requested",
+   "voided",
+   "processing",
+   "refunded",
+   "partially refunded",
+   "rejected",
+   "waiting for balance"
+  ],
+  "changes": "The cardholder gets the money back and the merchant's next payout is lower",
+  "goes_wrong": "The card was cancelled or replaced; the merchant has no balance; the cardholder also opens a chargeback for the same sale",
+  "never": "Refund in total more than was captured, or refund to a different card"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 5,
+  "name": "Chargeback and representment",
+  "started_by": "The cardholder, who disputes at the issuing bank",
+  "steps": [
+   "Receive the dispute from the network with reason code and deadline",
+   "Debit the amount and a fee from the merchant",
+   "The merchant uploads evidence: delivery proof, 3DS, conversation",
+   "The analyst builds the representment in the brand's format",
+   "The issuer accepts or goes to pre-arbitration and arbitration"
+  ],
+  "states": [
+   "received",
+   "evidence requested",
+   "represented",
+   "won",
+   "lost",
+   "pre-arbitration",
+   "arbitration",
+   "expired"
+  ],
+  "changes": "The money ends with the cardholder or returns to the merchant, for good",
+  "goes_wrong": "The merchant answers after the deadline; evidence does not fit the reason code; friendly fraud wins for lack of a signature",
+  "never": "Miss the network's deadline because of the gateway, or debit the merchant twice for one dispute"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 6,
+  "name": "Clearing with the networks",
+  "started_by": "The acquirer, in the nightly batch",
+  "steps": [
+   "Close the batch of captures and refunds",
+   "Build the clearing file per brand (Visa Base II, Mastercard IPM)",
+   "Send it in the network's window",
+   "Receive rejects and interchange per transaction",
+   "Correct and resend the rejected items"
+  ],
+  "states": [
+   "captured",
+   "in file",
+   "presented",
+   "accepted",
+   "rejected",
+   "re-presented"
+  ],
+  "changes": "The networks know what each issuer owes the acquirer, and the real interchange cost is known",
+  "goes_wrong": "A wrong merchant category raises the interchange or rejects the item; the file is sent twice; late presentment is charged back",
+  "never": "Present twice the same transaction, or present one that was voided"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 7,
+  "name": "Payout to the merchant",
+  "started_by": "The acquirer, on the merchant's cycle, for example T+2",
+  "steps": [
+   "Sum captured sales net of refunds, chargebacks and earlier debts",
+   "Subtract commission (for example 2.9% plus fixed fee), VAT and withholdings",
+   "Hold back the rolling reserve if the risk level needs it",
+   "Transfer to the merchant's bank account",
+   "Publish the report by transaction"
+  ],
+  "states": [
+   "pending",
+   "available",
+   "in reserve",
+   "sent",
+   "paid",
+   "bounced",
+   "negative balance"
+  ],
+  "changes": "The merchant has its sales in the bank, with a detail that adds up",
+  "goes_wrong": "Bank holidays shift the date; instalment sales are paid on another calendar; the merchant changes bank account on the same day",
+  "never": "Pay a merchant with another merchant's funds, or release a reserve before its term"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 8,
+  "name": "Three-way reconciliation",
+  "started_by": "The operations team, each day",
+  "steps": [
+   "Load the internal ledger, the networks' settlement and the bank statement",
+   "Match by reference number, amount and date",
+   "List differences: in the network and not here, here and not in the network, other amount",
+   "Solve each one: reversal, adjustment, claim to the processor",
+   "Sign the day's close"
+  ],
+  "states": [
+   "loaded",
+   "matched",
+   "difference",
+   "in claim",
+   "resolved",
+   "closed"
+  ],
+  "changes": "It is proven that the money received equals what was sold minus fees",
+  "goes_wrong": "Time zones put a sale on another day; the processor nets fees in one line; an uncertain transaction appears charged",
+  "never": "Pay the merchant for a sale the network never settled without marking it as own risk"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 9,
+  "name": "Payment with cash or bank transfer",
+  "started_by": "The shopper without a card, at the merchant's checkout",
+  "steps": [
+   "The gateway creates a voucher with barcode or reference and expiry, or redirects to the bank",
+   "The shopper pays at a store or authorises in the bank",
+   "The collecting network notifies",
+   "The gateway confirms to the merchant by webhook",
+   "The money comes days later from the collector"
+  ],
+  "states": [
+   "initialised",
+   "awaiting payment",
+   "approved",
+   "declined",
+   "expired"
+  ],
+  "changes": "The merchant can ship an order paid without a card",
+  "goes_wrong": "The shopper pays an expired voucher; the bank leaves the transaction pending for hours; the store's confirmation arrives in a file the next day",
+  "never": "Confirm the order by the browser's return page without the network's confirmation"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 10,
+  "name": "Recurring charge with stored card",
+  "started_by": "The gateway's scheduler, on the subscription date",
+  "steps": [
+   "Take the token and the mandate accepted in the first charge",
+   "Charge marking it as merchant initiated with the original network id",
+   "Classify the decline as retryable or final",
+   "Retry on chosen days, for example 1, 3 and 7",
+   "Refresh the card with the account updater, or notify the merchant"
+  ],
+  "states": [
+   "active",
+   "charged",
+   "retrying",
+   "past due",
+   "paused",
+   "cancelled"
+  ],
+  "changes": "The month is paid without the cardholder present, or the merchant knows it is not",
+  "goes_wrong": "The card expired; the issuer blocks for excess retries and the brand fines; the customer cancelled and is charged the same day",
+  "never": "Retry a card with a do-not-retry code, or charge after the cancellation"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 11,
+  "name": "Merchant onboarding and underwriting",
+  "started_by": "The merchant or a sales person",
+  "steps": [
+   "Collect legal papers, owners, web site, sales volume and bank account",
+   "Check sanctions and the brands' terminated merchant list (MATCH)",
+   "Assign category code, risk level, limits and reserve",
+   "Set commission and payout cycle and sign",
+   "Give credentials, test in sandbox and go live"
+  ],
+  "states": [
+   "application",
+   "in review",
+   "information requested",
+   "approved",
+   "in sandbox",
+   "live",
+   "rejected"
+  ],
+  "changes": "The merchant can accept payments with a merchant id at each network",
+  "goes_wrong": "The business sells something other than declared; a travel agency is accepted without a reserve and goes broke with undelivered trips; production keys leak in a public repository",
+  "never": "Enable a merchant with a category code that hides its real activity"
+ },
+ {
+  "business": "payment gateway and acquirer (like Kushki)",
+  "n": 12,
+  "name": "Card testing attack",
+  "started_by": "A bot, which tries thousands of stolen cards on a merchant's checkout",
+  "steps": [
+   "Detect the jump of small attempts and declines by IP, device or card range",
+   "Block or add a captcha and speed limits",
+   "Reverse the charges that did pass",
+   "Warn the merchant and rotate its keys if they were used",
+   "Report the tested cards and adjust the rules"
+  ],
+  "states": [
+   "normal",
+   "anomaly",
+   "mitigating",
+   "contained",
+   "in follow-up"
+  ],
+  "changes": "The attack stops, and the merchant avoids chargebacks and brand fines",
+  "goes_wrong": "The bot changes IP and device on every try; the rule also blocks a real sale such as Black Friday; the merchant pays the fee of 40,000 declines",
+  "never": "Answer the attacker with the exact decline reason"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 1,
+  "name": "Loan application of a delivery worker",
+  "started_by": "A person who wants a motorcycle to work, through WhatsApp or the web",
+  "steps": [
+   "Ask for id, city, licence, work and the motorcycle wanted",
+   "Ask permission to read earnings from the work app or bank statements",
+   "Join bureau data and earnings to estimate a payable instalment",
+   "Give an answer: approved with a down payment, approved with guarantor, or no",
+   "Hand over to an advisor or a dealer"
+  ],
+  "states": [
+   "lead",
+   "collecting data",
+   "in evaluation",
+   "preapproved",
+   "needs guarantor",
+   "declined",
+   "cooled off"
+  ],
+  "changes": "The person knows which motorcycle they can have, with what down payment and weekly or monthly instalment",
+  "goes_wrong": "Screenshots of earnings are edited; the person has no bureau history; they abandon while looking for a document",
+  "never": "Approve an instalment above what the person earns with work, or charge a fee to study the application"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 2,
+  "name": "Choice of motorcycle and quote",
+  "started_by": "The preapproved applicant, with the dealer's catalogue",
+  "steps": [
+   "Filter models by approved amount and use, for example 125 cc for delivery",
+   "Check stock and colour at a dealer of the city",
+   "Add registration, compulsory insurance, theft policy, GPS and helmet",
+   "Compute down payment and instalments for 12, 24 or 36 months",
+   "Issue a quote with expiry"
+  ],
+  "states": [
+   "preapproved",
+   "quoted",
+   "reserved at dealer",
+   "expired",
+   "replaced"
+  ],
+  "changes": "There is one concrete motorcycle and a total cost the person accepts",
+  "goes_wrong": "The dealer sells the reserved unit; the price rises with the new model year; registration costs differ in another municipality",
+  "never": "Hide insurance or GPS costs until the signature"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 3,
+  "name": "Signature and guarantee over the motorcycle",
+  "started_by": "The company, once documents and down payment are complete",
+  "steps": [
+   "Verify identity face to face or by video",
+   "Collect the down payment and check it reached the bank",
+   "Sign loan, promissory note and pledge over the vehicle",
+   "Register the pledge in the registry of movable guarantees",
+   "Order the payment to the dealer"
+  ],
+  "states": [
+   "documents complete",
+   "down payment received",
+   "signed",
+   "pledge registered",
+   "ready to disburse",
+   "fallen through"
+  ],
+  "changes": "The lender has a legal right over the motorcycle and the client a loan with conditions",
+  "goes_wrong": "The down payment is given to the dealer in cash and not reported; the guarantor does not sign; the chassis number is typed wrong in the pledge",
+  "never": "Disburse with no signed pledge that carries the correct chassis and engine numbers"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 4,
+  "name": "Payment to the dealer and delivery",
+  "started_by": "The company, after the signature",
+  "steps": [
+   "Receive the dealer's invoice with chassis and engine",
+   "Compare it with the quote and the contract",
+   "Pay the dealer",
+   "Register the motorcycle: plate, ownership card and pledge",
+   "Install the GPS and hand over with photos and a delivery record"
+  ],
+  "states": [
+   "invoice received",
+   "paid to dealer",
+   "in registration",
+   "ready for delivery",
+   "delivered",
+   "delayed"
+  ],
+  "changes": "The client has a plated motorcycle to work with and the first due date starts to run",
+  "goes_wrong": "Registration takes three weeks and the client cannot earn; the dealer delivers another unit; an old traffic fine of the client blocks the registration",
+  "never": "Hand over the motorcycle without plate and compulsory insurance"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 5,
+  "name": "Collection from work earnings",
+  "started_by": "The company, each week when the work app pays the rider",
+  "steps": [
+   "The rider authorises a discount at the work platform or a debit in the wallet",
+   "Send the platform the list of amounts to retain",
+   "The platform retains up to the agreed share, for example 25%",
+   "Receive the money and the file with each retention",
+   "Apply it to the loan and tell the rider"
+  ],
+  "states": [
+   "authorised",
+   "ordered",
+   "retained",
+   "partially retained",
+   "applied",
+   "no earnings",
+   "authorisation revoked"
+  ],
+  "changes": "The instalment is paid with work, without the rider going out to pay",
+  "goes_wrong": "The rider moves to another app; a week of rain or illness leaves few earnings; the platform retains and transfers late",
+  "never": "Retain more than the authorised share or leave the rider with no income that week"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 6,
+  "name": "Direct instalment payment",
+  "started_by": "The client, who pays by transfer, QR or cash",
+  "steps": [
+   "Send the reminder with link and amount before the due date",
+   "The client pays by the chosen means",
+   "Identify it by the loan's reference",
+   "Apply it to arrears, insurance, interest and principal",
+   "Send the receipt and the balance"
+  ],
+  "states": [
+   "upcoming",
+   "due",
+   "paid",
+   "partial",
+   "late",
+   "payment to identify"
+  ],
+  "changes": "The loan is up to date and the client keeps a history that improves the next credit",
+  "goes_wrong": "The client sends a photo of a transfer that never arrived; a relative pays without reference; a payment over the instalment is applied as the client did not want",
+  "never": "Take a photo as proof of payment without the money in the bank"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 7,
+  "name": "Recovery of a late client who works",
+  "started_by": "The collections team, from the first days late",
+  "steps": [
+   "See whether the GPS shows the motorcycle working and whether there are earnings",
+   "Talk to the client: accident, theft, illness, loss of the app account",
+   "Offer smaller weekly payments or a pause",
+   "Record the promise and follow it",
+   "Escalate to a visit if there is no answer"
+  ],
+  "states": [
+   "1-15 days late",
+   "contacted",
+   "arrangement in place",
+   "up to date",
+   "broken",
+   "31-60 days late",
+   "in field visit"
+  ],
+  "changes": "The client keeps the tool of work and pays again, or the case moves to repossession",
+  "goes_wrong": "The client changes number and removes the GPS; the arrangement does not fit real earnings; the visitor collects cash and does not report it",
+  "never": "Threaten, or switch the engine off remotely while the motorcycle is moving"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 8,
+  "name": "Repossession of the motorcycle",
+  "started_by": "The company, for example at 60 to 90 days late and with no arrangement",
+  "steps": [
+   "Check that no payment, claim or arrangement is open",
+   "Send the formal notice with the time to pay",
+   "Offer voluntary surrender",
+   "If refused, execute the pledge through the legal route",
+   "Record the state of the motorcycle and take it to a yard"
+  ],
+  "states": [
+   "in default",
+   "notice sent",
+   "voluntary surrender",
+   "legal order",
+   "recovered",
+   "not found",
+   "redeemed by client"
+  ],
+  "changes": "The motorcycle is in the lender's hands and the client may still pay to recover it within the term",
+  "goes_wrong": "The motorcycle was sold for parts; the client paid that same morning; another person works on it and resists",
+  "never": "Take it by force or without legal title, or from a client who is up to date"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 9,
+  "name": "Sale of a recovered motorcycle",
+  "started_by": "The remarketing team, once the redemption term is over",
+  "steps": [
+   "Appraise it with photos, mileage and debts for fines and taxes",
+   "Repair what pays for itself",
+   "Publish or auction to dealers with a floor price",
+   "Sell and transfer ownership, lifting the pledge",
+   "Apply the price to the debt and settle the balance or surplus with the client"
+  ],
+  "states": [
+   "in yard",
+   "appraised",
+   "in repair",
+   "for sale",
+   "sold",
+   "transferred",
+   "settled"
+  ],
+  "changes": "The debt is reduced by a real sale price and the motorcycle has a new owner or a new loan",
+  "goes_wrong": "Accumulated fines eat the price; the transfer needs the old owner's signature; months in the yard lose value",
+  "never": "Keep the surplus over the debt, or sell to an employee below the appraised value"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 10,
+  "name": "Theft or total loss of the motorcycle",
+  "started_by": "The client, who reports that it was stolen or destroyed",
+  "steps": [
+   "Guide the client to file the police report and freeze the GPS trail",
+   "Notify the insurer within its term, for example 3 days",
+   "Send ownership card, report, keys and invoice",
+   "The insurer pays the lender first as beneficiary",
+   "Close the loan and give the rest to the client, or agree the shortfall"
+  ],
+  "states": [
+   "reported",
+   "searching by GPS",
+   "found",
+   "claim filed",
+   "paid by insurer",
+   "claim denied",
+   "loan closed"
+  ],
+  "changes": "The debt is settled by the insurance and the client can apply for another motorcycle",
+  "goes_wrong": "The policy had lapsed for non-payment; the insurer denies because keys were left on; the deductible leaves a debt without a motorcycle",
+  "never": "Keep charging late interest on the insured part while the insurer decides, or hide from the client the amount received"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 11,
+  "name": "Renewal of compulsory and theft insurance",
+  "started_by": "The company, 30 days before expiry",
+  "steps": [
+   "List the policies about to expire",
+   "Quote and add the cost to the instalments or collect it at once",
+   "The client accepts",
+   "Issue the policy with the lender as beneficiary",
+   "Send the digital policy to the client"
+  ],
+  "states": [
+   "in force",
+   "about to expire",
+   "offered",
+   "renewed",
+   "lapsed",
+   "financed"
+  ],
+  "changes": "The motorcycle stays legal on the road and the guarantee stays covered",
+  "goes_wrong": "The client buys false compulsory insurance on the street; the plate is wrong and the policy is invalid; the cost pushes the client into arrears",
+  "never": "Leave a financed motorcycle without theft cover without telling the client"
+ },
+ {
+  "business": "loans to buy a motorcycle, paid with work (like Galgo)",
+  "n": 12,
+  "name": "Payoff and release of the pledge",
+  "started_by": "The client, who pays the last instalment or asks to pay early",
+  "steps": [
+   "Compute the payoff balance on a date, without interest not yet accrued",
+   "Receive the payment",
+   "Issue the certificate of no debt",
+   "Cancel the pledge at the registry and at the transit office",
+   "Offer a second loan to a good payer"
+  ],
+  "states": [
+   "payoff quoted",
+   "paid off",
+   "certificate issued",
+   "pledge release in process",
+   "released"
+  ],
+  "changes": "The motorcycle belongs to the client free of charges and can be sold",
+  "goes_wrong": "A small balance of cents or insurance stays open; the release takes weeks and the client loses a sale; the GPS stays active",
+  "never": "Keep the pledge or the GPS tracking after the debt is paid"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 1,
+  "name": "Opening an account by phone",
+  "started_by": "A person who downloads the app",
+  "steps": [
+   "Register the phone number and confirm it with a code",
+   "Take a photo of the id and a selfie with liveness",
+   "Check the id against the civil registry and sanctions lists",
+   "Accept terms and create the PIN",
+   "Open a simplified deposit with monthly limits"
+  ],
+  "states": [
+   "registered",
+   "phone verified",
+   "identity in review",
+   "active with limits",
+   "active full",
+   "rejected",
+   "duplicate"
+  ],
+  "changes": "The person has a number that holds money, with the limits of its level",
+  "goes_wrong": "Photo unreadable and the person gives up; the phone number belonged to another user; somebody opens it with another person's id to receive fraud money",
+  "never": "Open two accounts for the same id, or give a recycled number access to its previous owner's money"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 2,
+  "name": "Sending money to another person",
+  "started_by": "The user, who picks a contact, key or QR",
+  "steps": [
+   "Look up the receiver and show a partial name",
+   "Enter the amount and a message",
+   "Confirm with PIN or biometrics",
+   "Debit one and credit the other at the same instant",
+   "Notify both with a receipt"
+  ],
+  "states": [
+   "draft",
+   "confirmed",
+   "completed",
+   "rejected",
+   "held for review"
+  ],
+  "changes": "The balance moved from one person to the other, for good and at no visible cost",
+  "goes_wrong": "Sent to a wrong number; the user taps twice with a poor signal; the receiver has reached the monthly limit",
+  "never": "Debit without crediting, or take money back from the receiver without consent or legal order"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 3,
+  "name": "Cash-in at a corner shop",
+  "started_by": "The user, with cash at an agent",
+  "steps": [
+   "The user gives the phone number or shows a QR",
+   "The agent types the amount in the terminal",
+   "The agent's float is debited and the wallet credited",
+   "Both receive the confirmation",
+   "The agent keeps the cash and earns a commission"
+  ],
+  "states": [
+   "requested",
+   "credited",
+   "failed",
+   "reversed"
+  ],
+  "changes": "Paper money is now balance, and the agent has more cash and less float",
+  "goes_wrong": "The agent runs out of float; the agent types another number; the terminal says error but the credit did happen",
+  "never": "Credit a wallet without debiting the agent's float"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 4,
+  "name": "Cash-out at an ATM or agent",
+  "started_by": "The user, who asks for a code in the app",
+  "steps": [
+   "Choose the amount and generate a code of 6 digits valid for example for 30 minutes",
+   "Reserve the balance",
+   "Type phone and code at the ATM",
+   "The ATM delivers notes and confirms",
+   "Debit the reserve, or release it if not used"
+  ],
+  "states": [
+   "code active",
+   "reserved",
+   "dispensed",
+   "expired",
+   "disputed",
+   "reversed"
+  ],
+  "changes": "The user has notes and a lower balance",
+  "goes_wrong": "The ATM debits and delivers nothing; the user is tricked into dictating the code; the agent has no cash",
+  "never": "Let a code be used twice, or lose the reserve of an expired code"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 5,
+  "name": "Top-up from a bank account",
+  "started_by": "The user, with money in another bank",
+  "steps": [
+   "Choose bank and amount",
+   "Authorise in the bank's page or use an instant transfer to the wallet's key",
+   "The bank confirms",
+   "Credit the wallet",
+   "Settle with the bank through the clearing house"
+  ],
+  "states": [
+   "started",
+   "awaiting bank",
+   "credited",
+   "declined",
+   "pending over an hour"
+  ],
+  "changes": "The balance came in from outside and the safeguarded funds account grew by the same amount",
+  "goes_wrong": "The bank debits and the wallet shows nothing for hours; the account belongs to someone else; the top-up exceeds the monthly limit and must go back",
+  "never": "Credit before a firm confirmation from the bank"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 6,
+  "name": "QR payment at a shop",
+  "started_by": "The user at the counter",
+  "steps": [
+   "Scan the static or dynamic QR",
+   "Read merchant and amount, or type the amount",
+   "Confirm with PIN or biometrics",
+   "Debit the wallet and credit the merchant",
+   "The shop hears or sees the confirmation"
+  ],
+  "states": [
+   "scanned",
+   "confirmed",
+   "paid",
+   "declined",
+   "refunded"
+  ],
+  "changes": "The shop is paid without a card or a terminal",
+  "goes_wrong": "A thief glued another QR over the shop's; the shopper shows a fake receipt screen; the shop has no signal and does not see the payment",
+  "never": "Say paid on the user's phone when the merchant was not credited"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 7,
+  "name": "Bills and phone top-ups",
+  "started_by": "The user, who picks a biller",
+  "steps": [
+   "Choose the biller and type or scan the reference",
+   "Ask the biller for the amount due",
+   "Confirm and debit",
+   "Send the payment to the biller or aggregator",
+   "Keep the receipt and offer to schedule the next one"
+  ],
+  "states": [
+   "consulted",
+   "debited",
+   "confirmed by biller",
+   "pending",
+   "failed and refunded"
+  ],
+  "changes": "The bill is paid or the phone has credit",
+  "goes_wrong": "The aggregator does not answer after the debit; the bill was already paid at the bank; the biller takes two days and cuts the service",
+  "never": "Keep the user's money when the biller did not take the payment"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 8,
+  "name": "Money received from abroad",
+  "started_by": "A relative abroad, through a remittance partner",
+  "steps": [
+   "The partner sends name, phone, amount and origin",
+   "Check name against the holder and sanctions lists",
+   "Convert at the rate shown to the sender",
+   "Credit the wallet",
+   "Tell the user what happened and what the money is for if the law asks"
+  ],
+  "states": [
+   "announced",
+   "in review",
+   "available",
+   "credited",
+   "rejected",
+   "returned to sender"
+  ],
+  "changes": "The family has local money in minutes, without a queue at an agency",
+  "goes_wrong": "The name does not match by a second surname; the user is over the limit and cannot receive; the partner cancels after the credit",
+  "never": "Credit a remittance that matches a sanctions list before review"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 9,
+  "name": "Account taken over by a thief",
+  "started_by": "The user who reports it, or the system when it sees a strange device",
+  "steps": [
+   "Block access and sessions at once",
+   "Freeze movements in progress and the wallets that received",
+   "Verify the true owner with biometrics",
+   "Review the entry path: swapped SIM, false call, shared code",
+   "Return access with new credentials and answer about the money"
+  ],
+  "states": [
+   "suspicion",
+   "blocked",
+   "owner verified",
+   "recovered",
+   "money recovered",
+   "money not recovered"
+  ],
+  "changes": "The owner controls the account again and the thief's route is closed",
+  "goes_wrong": "The money left in two minutes through five mule wallets; the thief passes as the victim with support; a legitimate user stays blocked for days",
+  "never": "Return access with only a code sent to a number that has just changed SIM"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 10,
+  "name": "Savings pocket with a goal",
+  "started_by": "The user, who puts money aside",
+  "steps": [
+   "Create the pocket with name, goal and date",
+   "Move an amount or set a rule, for example 10% of what comes in or round up",
+   "Separate it from the spendable balance",
+   "Accrue yield if the product pays it",
+   "Withdraw to the main balance or finish at the goal"
+  ],
+  "states": [
+   "open",
+   "saving",
+   "goal reached",
+   "withdrawn",
+   "closed"
+  ],
+  "changes": "Part of the money is out of daily sight and may earn yield",
+  "goes_wrong": "The automatic rule leaves the user without money for the bus; the yield shown differs from the credited one because of withholding tax; the pocket is forgotten",
+  "never": "Stop the user from taking out money that has no agreed term"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 11,
+  "name": "Small loan inside the wallet",
+  "started_by": "The wallet, which offers it to a user with good movements",
+  "steps": [
+   "Compute a limit from cash-ins, bills and history, for example 100,000 to 30 days",
+   "Show amount, cost and date",
+   "The user accepts and the money arrives at once",
+   "Collect on the due date from the balance, with permission",
+   "Raise the next limit or block it"
+  ],
+  "states": [
+   "offered",
+   "accepted",
+   "disbursed",
+   "paid",
+   "partially collected",
+   "late"
+  ],
+  "changes": "The user has money today and a dated debt",
+  "goes_wrong": "The balance is zero on the due date; the wallet takes the whole salary when it arrives; users borrow to pay the previous loan",
+  "never": "Take protected funds such as a state subsidy to collect the loan"
+ },
+ {
+  "business": "digital wallet for people",
+  "n": 12,
+  "name": "Daily match of balances and safeguarded money",
+  "started_by": "The wallet's finance team, at each close",
+  "steps": [
+   "Sum the balances of all wallets, including reserves and pockets",
+   "Read the balance of the custody accounts at banks",
+   "Compare allowing for money in transit with each partner",
+   "Investigate each difference by channel",
+   "Fund the shortfall and file the regulator's report"
+  ],
+  "states": [
+   "cut",
+   "matched",
+   "difference in transit",
+   "unexplained difference",
+   "funded",
+   "reported"
+  ],
+  "changes": "It is proven that each unit of balance has a real unit at a bank",
+  "goes_wrong": "An agent network settles late; a retry created balance out of nothing; the custody bank charged a fee to the wrong account",
+  "never": "Use users' money for the company's expenses, or have balances above the custody funds overnight"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 1,
+  "name": "Quote and purchase of a car policy",
+  "started_by": "The visitor, with plate and id",
+  "steps": [
+   "Look up make, model year and value by plate",
+   "Ask for city, driver's age, use and past claims",
+   "Compute the premium for each cover and deductible",
+   "The client chooses, declares the facts true and pays",
+   "Issue the policy with number and term"
+  ],
+  "states": [
+   "quote",
+   "quote saved",
+   "pending inspection",
+   "paid",
+   "issued",
+   "expired",
+   "not insurable"
+  ],
+  "changes": "The risk belongs to the insurer from a date and hour written on the policy",
+  "goes_wrong": "The value table has no such version; the client declares private use and drives for an app; the payment passes and the policy is not issued",
+  "never": "Take the premium and leave the client without a policy or an answer"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 2,
+  "name": "Remote inspection of the insured object",
+  "started_by": "The insurer, before it covers a used car, a phone or a home",
+  "steps": [
+   "Send a link that opens the camera",
+   "Guide the photos: four sides, chassis, odometer, damage",
+   "Check place, time and that they are not pictures of a screen",
+   "Detect earlier damage, by model and by an inspector",
+   "Accept, accept with exclusions, or refuse"
+  ],
+  "states": [
+   "link sent",
+   "in progress",
+   "in review",
+   "approved",
+   "approved with exclusions",
+   "rejected",
+   "expired"
+  ],
+  "changes": "The state of the object is on record before the cover, with its earlier damage excluded",
+  "goes_wrong": "Dark photos at night; the client crashed yesterday and wants cover today; the link expires and the sale cools down",
+  "never": "Give own damage cover on a used car without inspection or a waiting period"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 3,
+  "name": "Underwriting of a risk outside the rules",
+  "started_by": "The quoting engine, when it cannot accept alone",
+  "steps": [
+   "Refer the case with its reason, for example a home above the limit or 3 claims in two years",
+   "The underwriter asks for more information",
+   "Check accumulation in the area and the reinsurance treaty",
+   "Set a loading, a higher deductible, an exclusion or a no",
+   "The client accepts the counter-offer or leaves"
+  ],
+  "states": [
+   "referred",
+   "information requested",
+   "in analysis",
+   "counter-offered",
+   "accepted",
+   "declined"
+  ],
+  "changes": "A person with authority answers for a risk priced by hand",
+  "goes_wrong": "The client waits three days and buys elsewhere; the treaty excludes that type of risk; too many insured homes in the same flood area",
+  "never": "Accept a risk above the underwriter's authority or without reinsurance capacity"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 4,
+  "name": "Report of a car accident",
+  "started_by": "The insured, from the road, by chat, voice or app",
+  "steps": [
+   "Ask if somebody is hurt and send assistance or a tow truck",
+   "Take place, time, account, photos and data of the other driver",
+   "Check that the policy was in force and paid at that moment",
+   "Open the claim with number and initial reserve",
+   "Assign adjuster and workshop"
+  ],
+  "states": [
+   "reported",
+   "cover checked",
+   "open",
+   "assistance on the way",
+   "documents pending",
+   "not covered"
+  ],
+  "changes": "There is a claim with a number, money reserved and somebody in charge",
+  "goes_wrong": "The insured admits fault on the spot; the accident was before the purchase; reports days later without photos",
+  "never": "Ask for paperwork before asking about the injured, or refuse for lack of a document that can come later"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 5,
+  "name": "Adjustment and repair at the workshop",
+  "started_by": "The adjuster, once the claim is open",
+  "steps": [
+   "The workshop sends an estimate for parts and labour",
+   "Compare with photos and price tables",
+   "Authorise in full, in part, or declare total loss, for example over 75% of the value",
+   "The insured pays the deductible",
+   "Repair, deliver and pay the workshop"
+  ],
+  "states": [
+   "estimate received",
+   "authorised",
+   "waiting for parts",
+   "in repair",
+   "delivered",
+   "total loss",
+   "reopened"
+  ],
+  "changes": "The car is back as it was, or the claim turns into money",
+  "goes_wrong": "The part takes two months to import; hidden damage adds to the estimate; the client returns for a bad repair",
+  "never": "Pay for old damage that the inspection recorded, or start the repair without the owner's approval"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 6,
+  "name": "Payment of a total loss or theft",
+  "started_by": "The insurer, once cover is confirmed",
+  "steps": [
+   "Set the value by the table at the date of the loss",
+   "Subtract deductible and premiums owed",
+   "Ask for ownership transfer, keys and cancellation of the plate if applicable",
+   "Pay first the bank with a lien and then the insured",
+   "Take the salvage and auction it"
+  ],
+  "states": [
+   "total loss declared",
+   "offer sent",
+   "accepted",
+   "documents pending",
+   "paid",
+   "salvage sold",
+   "disputed"
+  ],
+  "changes": "The insured has money, the policy ends for that car and the wreck belongs to the insurer",
+  "goes_wrong": "The client expects the market price and not the table's; unpaid fines block the transfer; the stolen car turns up after the payment",
+  "never": "Go beyond the legal time to pay, for example one month from complete documents, or ignore the lien holder"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 7,
+  "name": "Suspected fraud in a claim",
+  "started_by": "The claims system or the adjuster, on signals",
+  "steps": [
+   "Score the claim: recent policy, repeated photos, same workshop, inconsistent account",
+   "Send it to the special investigation unit",
+   "Interview, visit the place, cross with other insurers",
+   "Conclude: pay, deny with proof, or negotiate withdrawal",
+   "Report to the authority and mark the network if proven"
+  ],
+  "states": [
+   "alert",
+   "in investigation",
+   "cleared",
+   "denied",
+   "withdrawn",
+   "reported to authority"
+  ],
+  "changes": "The claim continues clean or is denied with evidence",
+  "goes_wrong": "An honest client waits weeks for a false signal; there is suspicion but no proof and the term expires; a workshop and an adjuster collude",
+  "never": "Deny only because of a model's score, or accuse the client without evidence"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 8,
+  "name": "Renewal of the policy",
+  "started_by": "The insurer, 30 to 45 days before the end",
+  "steps": [
+   "Recompute with claims, new value of the car and new tariff",
+   "Decide to renew, renew with changes or not renew",
+   "Send the offer with last year's price beside it",
+   "The client accepts, negotiates or keeps silent",
+   "Charge and issue the new term with no gap"
+  ],
+  "states": [
+   "to renew",
+   "offered",
+   "accepted",
+   "renewed",
+   "lost",
+   "not renewed by insurer"
+  ],
+  "changes": "The cover goes on another year with a new price",
+  "goes_wrong": "The increase makes the client leave; the stored card fails and the car is uncovered without knowing; not-renewed notice arrives late",
+  "never": "Leave a gap of days between policies that both sides thought continuous"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 9,
+  "name": "Change of policy during its term",
+  "started_by": "The insured, who changes car, address, beneficiary or cover",
+  "steps": [
+   "Take the change and its effective date",
+   "Recompute risk and pro rata premium for the remaining days",
+   "Ask for inspection if the object changes",
+   "Charge or return the difference",
+   "Issue the endorsement attached to the policy"
+  ],
+  "states": [
+   "requested",
+   "quoted",
+   "pending payment",
+   "endorsed",
+   "rejected"
+  ],
+  "changes": "The policy describes the present risk, with its history of versions",
+  "goes_wrong": "The client sells the car and does not report it; an accident occurs between request and endorsement; the pro rata refund is wrong",
+  "never": "Apply a change with effect before a known accident"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 10,
+  "name": "Monthly premium and lapse for non-payment",
+  "started_by": "The insurer, on the date of each instalment",
+  "steps": [
+   "Charge the card or account",
+   "If it fails, notify and retry within the grace period, for example 30 days",
+   "Warn with the exact date on which cover ends",
+   "Lapse the policy if there is no payment",
+   "Offer reinstatement with a new inspection"
+  ],
+  "states": [
+   "up to date",
+   "in grace",
+   "notified",
+   "lapsed",
+   "reinstated"
+  ],
+  "changes": "Cover goes on paid, or ends on a date that the client knew",
+  "goes_wrong": "The charge fails for an expired card and the client believes there is cover; crashes within the grace period; the payment arrives one hour after the lapse",
+  "never": "Deny an accident that occurred in the grace period, or collect a premium for a lapsed policy and say nothing"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 11,
+  "name": "Cancellation and refund of unearned premium",
+  "started_by": "The client who leaves, or the insurer with prior notice",
+  "steps": [
+   "Verify the policy holder and the reason",
+   "Check for open claims and for a lien that demands cover",
+   "Compute the unearned premium, pro rata or with the short-rate table",
+   "End the cover on the date",
+   "Refund and inform the bank with a lien"
+  ],
+  "states": [
+   "requested",
+   "in retention",
+   "cancelled",
+   "refund pending",
+   "refunded",
+   "withdrawn"
+  ],
+  "changes": "There is no more cover and the client has the money for the days not used",
+  "goes_wrong": "The total was financed and the refund belongs to the financier; the client cancels after collecting a claim; cancellation is made hard on purpose",
+  "never": "Cancel backwards over days with a claim, or keep charging after the cancellation"
+ },
+ {
+  "business": "general insurance sold online",
+  "n": 12,
+  "name": "Recovery from the party at fault",
+  "started_by": "The insurer, after paying a claim caused by another",
+  "steps": [
+   "Decide fault from the accident report, photos and rules",
+   "Send the demand to the other insurer or driver with the proof of payment",
+   "Negotiate or go to the agreement between insurers",
+   "Collect in full or in part",
+   "Return the deductible to the insured and lower the claim cost"
+  ],
+  "states": [
+   "paid with recourse",
+   "demand sent",
+   "in negotiation",
+   "recovered",
+   "in court",
+   "time-barred",
+   "waived"
+  ],
+  "changes": "The cost falls on who caused it and the insured can recover the deductible",
+  "goes_wrong": "The other driver has no insurance or assets; the insured had signed a waiver at the scene; the legal term expires with no demand",
+  "never": "Recover more than was paid, or keep the deductible that belongs to the insured"
+ }
+]

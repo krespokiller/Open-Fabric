@@ -1,0 +1,1738 @@
+[
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 1,
+  "name": "Upfront quote and ride request",
+  "started_by": "Rider, by entering a destination in the app",
+  "steps": [
+   "App resolves the pickup pin and the destination, asking for the door or terminal at places like airports",
+   "Route distance and time are estimated and priced per product (economy, XL, premium), with the zone's current surge, tolls and booking fee",
+   "Rider sees price and pickup ETA per product and picks one",
+   "A hold for the quoted amount is placed on the card, or cash is accepted where the city allows it",
+   "Request is confirmed and handed to matching"
+  ],
+  "states": [
+   "quoted",
+   "quote expired",
+   "payment hold failed",
+   "requested"
+  ],
+  "changes": "A ride request exists with a locked price valid for a few minutes, a pickup point and a payment method on hold.",
+  "goes_wrong": "The GPS pin lands on the wrong side of a highway; surge changes between quote and confirmation; the card hold is declined.",
+  "never": "Charge a surge multiplier the rider did not see and accept before confirming."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 2,
+  "name": "Driver matching and offer",
+  "started_by": "Dispatch system, when a ride is requested",
+  "steps": [
+   "Nearby online drivers with an eligible vehicle and valid documents are gathered, including those about to finish a trip",
+   "Requests and drivers of the area are matched in small batches to reduce total pickup time",
+   "One driver gets the offer with fare, pickup distance and destination area, and about 10 to 15 seconds to answer",
+   "On decline or timeout the next driver is offered the trip",
+   "On acceptance the rider sees name, plate, vehicle, rating and live ETA"
+  ],
+  "states": [
+   "searching",
+   "offered",
+   "declined",
+   "offer expired",
+   "accepted",
+   "no drivers available"
+  ],
+  "changes": "One driver is committed to one rider and stops receiving other offers, except a chained trip after this one.",
+  "goes_wrong": "Drivers in a row decline a short or far pickup; two acceptances race for the same trip; a stale GPS position makes a distant driver look near.",
+  "never": "Assign the same trip to two drivers, or offer it to a driver whose licence, insurance or background check has lapsed."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 3,
+  "name": "Pickup, waiting and trip start",
+  "started_by": "Driver, on accepting the trip",
+  "steps": [
+   "Driver navigates to the pickup while the rider follows the car on the map",
+   "Driver marks arrival inside a geofence and the free wait starts, typically 2 to 5 minutes",
+   "They contact each other by masked call or chat if they cannot find each other",
+   "Rider checks plate and face, and gives a 4-digit PIN if that option is on",
+   "Driver starts the trip and the destination opens in navigation"
+  ],
+  "states": [
+   "en route to pickup",
+   "arrived",
+   "waiting free",
+   "waiting paid",
+   "PIN verified",
+   "in progress"
+  ],
+  "changes": "The rider is on board, the trip meter is recording and trip insurance cover applies.",
+  "goes_wrong": "Rider gets into the wrong car; driver taps arrived from two blocks away; driver starts the trip without the rider aboard.",
+  "never": "Start a PIN-protected trip without the right PIN, or show either party the other's real phone number."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 4,
+  "name": "Trip in progress, route change and drop-off",
+  "started_by": "Driver starts the trip; rider or driver may change it",
+  "steps": [
+   "GPS points are recorded and the ETA is shared with the rider and with trusted contacts",
+   "Rider adds a stop or changes the destination, and the app reprices and asks for acceptance",
+   "System notices long unexplained stops or deviations and sends a safety check to both",
+   "Driver ends the trip at the drop-off",
+   "Final fare is computed: the upfront price stands unless the route or time differs materially"
+  ],
+  "states": [
+   "in progress",
+   "stop added",
+   "destination changed",
+   "safety check sent",
+   "completed"
+  ],
+  "changes": "The trip is closed with an actual route, distance, duration and final fare, and the driver is free again.",
+  "goes_wrong": "Driver forgets to end the trip and time keeps running; GPS is lost in a tunnel and the distance is wrong; driver takes a long route on purpose.",
+  "never": "Lose or edit the GPS trace of a trip, which is the evidence for fares, insurance and incidents."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 5,
+  "name": "Cancellation and no-show",
+  "started_by": "Rider, driver, or the system when the wait limit runs out",
+  "steps": [
+   "One party cancels and picks a reason, or the driver declares a no-show after the wait timer",
+   "System checks how long since acceptance, whether the driver was moving towards the pickup, and whether the driver was late",
+   "Fee is applied or waived by city policy, usually free within the first 2 minutes",
+   "Fee goes mostly to the driver and the hold is released",
+   "If the driver cancelled, the request goes back to matching with priority"
+  ],
+  "states": [
+   "cancelled by rider free",
+   "cancelled by rider with fee",
+   "cancelled by driver",
+   "no-show",
+   "rematching"
+  ],
+  "changes": "The trip ends without a ride, somebody bears a small fee or none, and cancellation rates move.",
+  "goes_wrong": "Driver parks nearby and waits to collect the no-show fee; driver pressures the rider to cancel so as to protect his rate; fee is charged when the driver never moved.",
+  "never": "Charge the rider a fee for a cancellation caused by the driver or by the platform."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 6,
+  "name": "Rider payment, tip and split",
+  "started_by": "System, when the trip is completed",
+  "steps": [
+   "Final fare with tolls, wait time and taxes is composed",
+   "Card hold is captured, or the driver collects cash and the platform's commission becomes a debt of the driver",
+   "Receipt is sent with the map and the breakdown",
+   "Rider can tip, up to about 30 days later, and split the fare with others who accepted",
+   "A failed charge is retried and leaves the account with an outstanding balance"
+  ],
+  "states": [
+   "hold",
+   "captured",
+   "paid in cash",
+   "partially split",
+   "charge failed",
+   "outstanding balance",
+   "settled"
+  ],
+  "changes": "The rider has paid or owes a balance that blocks the next request, and the driver's earning is recorded.",
+  "goes_wrong": "Card declines after the trip is over; rider says he paid cash and the driver says he did not; hold and capture both show on the bank statement.",
+  "never": "Capture the same trip twice, or take commission from a tip."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 7,
+  "name": "Surge pricing by zone",
+  "started_by": "Pricing system, every few minutes per zone",
+  "steps": [
+   "Open requests, app openings, available drivers and ETAs are measured per hexagonal zone",
+   "A multiplier or a flat addition is computed and smoothed against neighbouring zones and the previous minutes",
+   "Regulatory and emergency caps are applied",
+   "Drivers see the heat map and riders see the higher price before confirming",
+   "It decays as drivers arrive or demand falls"
+  ],
+  "states": [
+   "base",
+   "rising",
+   "surging",
+   "capped",
+   "decaying"
+  ],
+  "changes": "Prices in the zone go up or down, some riders wait and some drivers move there.",
+  "goes_wrong": "Drivers log off together at an airport to provoke surge; surge fires during a disaster or an attack; the surge is gone when the driver arrives.",
+  "never": "Exceed the legal or emergency cap, or reprice a trip that was already confirmed."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 8,
+  "name": "Driver onboarding and document clearance",
+  "started_by": "Applicant driver",
+  "steps": [
+   "Applicant uploads licence, vehicle registration, insurance, photo and, where needed, a private-hire permit",
+   "A background and driving record check is ordered from a provider with the applicant's consent",
+   "Vehicle year, doors and inspection are checked against the city's rules",
+   "A person reviews unreadable or mismatched documents",
+   "Account is activated for the products the vehicle qualifies for",
+   "Expiry dates are watched, with warnings before each one"
+  ],
+  "states": [
+   "applied",
+   "documents pending",
+   "background check running",
+   "in review",
+   "approved",
+   "rejected",
+   "document expired"
+  ],
+  "changes": "A person and a specific vehicle may go online in a specific city, until the first document expires.",
+  "goes_wrong": "A rejected person applies with a relative's identity; background check takes weeks; insurance lapses unnoticed.",
+  "never": "Let a driver go online with a failed background check or an expired licence or insurance."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 9,
+  "name": "Driver earnings and cash-out",
+  "started_by": "Driver asks for an instant cash-out, or the weekly close runs",
+  "steps": [
+   "Each trip's fare, tolls, wait, tip, commission and booking fee are posted to the driver's balance",
+   "Bonuses such as quests of N trips or guaranteed hourly earnings are evaluated",
+   "Commission owed on cash trips, adjustments and tax withholding are netted",
+   "Weekly payout goes to the bank, or an instant payout to a debit card for a small fee",
+   "Statement and yearly tax summary are issued"
+  ],
+  "states": [
+   "accruing",
+   "statement closed",
+   "payout sent",
+   "payout returned",
+   "negative balance"
+  ],
+  "changes": "The driver's balance goes to zero or stays negative, and the money is in his bank.",
+  "goes_wrong": "Driver works only cash trips and the commission debt piles up; bank details are changed by an account thief just before payout; a fare adjustment lands after payout.",
+  "never": "Pay out twice for the same week, or send a payout to a freshly changed account without verifying the driver."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 10,
+  "name": "Safety incident or crash",
+  "started_by": "Rider, driver, or crash detection on the phone",
+  "steps": [
+   "Emergency button calls the local number and shares plate, position and trip",
+   "A trained safety agent opens a case and contacts both parties",
+   "Accounts involved are suspended while a serious report is investigated",
+   "Trip trace, chat and audio if recorded are preserved",
+   "Insurer is notified with the period of the trip, which decides the cover",
+   "Decision is taken: reinstate, warn, ban, and answer police requests"
+  ],
+  "states": [
+   "reported",
+   "triaged by severity",
+   "account on hold",
+   "investigating",
+   "insurer notified",
+   "closed"
+  ],
+  "changes": "There is a case with preserved evidence, and a person may lose access to the platform.",
+  "goes_wrong": "A serious assault report is handled as a normal support ticket; insurer disputes whether a trip was active; a false report costs an innocent driver his income.",
+  "never": "Match the reporting rider and the reported driver again, or leave the reported driver online during a serious case."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 11,
+  "name": "Fare dispute and lost item",
+  "started_by": "Rider, from the trip history",
+  "steps": [
+   "Rider picks the trip and the reason: route, charge, cleaning fee, lost item",
+   "For a fare, the actual trace is compared with the quoted route",
+   "For a lost item, a masked call to the driver is connected and a return is arranged with a fixed fee to the driver",
+   "For a cleaning fee, the driver's photos and time are reviewed",
+   "Refund, credit or refusal is issued, and the driver's earning is adjusted or not"
+  ],
+  "states": [
+   "opened",
+   "awaiting driver",
+   "evidence reviewed",
+   "refunded",
+   "credited",
+   "denied",
+   "item returned"
+  ],
+  "changes": "Money may move back to the rider, and the item is returned or declared not found.",
+  "goes_wrong": "Driver uses recycled photos of a stain to claim a cleaning fee; driver denies having the phone; rider asks for a refund on every trip.",
+  "never": "Take money back from the driver for a mistake of the platform, or give the rider the driver's address to fetch an item."
+ },
+ {
+  "business": "rides on demand (like Uber)",
+  "n": 12,
+  "name": "Ratings, identity selfie and deactivation",
+  "started_by": "Both parties rate after the trip; the system asks for a selfie at random",
+  "steps": [
+   "Rider and driver rate each other from 1 to 5 without seeing the other's rating first",
+   "The average of the last few hundred trips is updated, excluding ratings caused by traffic or price",
+   "System occasionally asks for a live selfie before going online and compares it with the profile",
+   "Below a city threshold, for example 4.6, the driver is warned and then deactivated",
+   "Driver can appeal to a person with evidence"
+  ],
+  "states": [
+   "active",
+   "warned",
+   "selfie required",
+   "suspended",
+   "deactivated",
+   "under appeal",
+   "reinstated"
+  ],
+  "changes": "The person keeps, loses or recovers access to work.",
+  "goes_wrong": "Someone else drives with a rented account; face matching fails for darker skin or a new beard; ratings carry discrimination.",
+  "never": "Deactivate a driver permanently by an automatic decision with no reason given and no human to appeal to."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 1,
+  "name": "Placing a food order",
+  "started_by": "Hungry customer in the app",
+  "steps": [
+   "Customer sets the address and sees only restaurants open and within delivery radius",
+   "Builds a basket from one restaurant with modifiers such as size, extras and no onion",
+   "Sees item prices, delivery fee, service fee, small-order fee, tip and ETA range",
+   "Pays by card, wallet or cash",
+   "Order is sent to the restaurant"
+  ],
+  "states": [
+   "basket",
+   "payment pending",
+   "placed",
+   "payment failed",
+   "rejected at checkout because the restaurant closed"
+  ],
+  "changes": "An order with fixed items, modifiers, price and promised time range is waiting for the restaurant.",
+  "goes_wrong": "A dish is sold out but still listed; address has no apartment number; the restaurant pauses while the customer pays.",
+  "never": "Take payment for an order that never reaches the restaurant, or drop an allergy note on the way."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 2,
+  "name": "Restaurant acceptance and preparation",
+  "started_by": "System, when it sends the order to the restaurant tablet or point of sale",
+  "steps": [
+   "Tablet rings until someone accepts, normally within about 5 minutes",
+   "Restaurant accepts and confirms or changes the preparation time",
+   "Kitchen ticket is printed with modifiers and notes",
+   "If an item is missing, restaurant proposes a replacement or a partial refund",
+   "Restaurant marks the bag ready, sealed and with its order code"
+  ],
+  "states": [
+   "sent",
+   "accepted",
+   "auto-rejected by timeout",
+   "preparing",
+   "item unavailable",
+   "ready for pickup"
+  ],
+  "changes": "Food is being made at the restaurant's cost, and the preparation time drives the courier dispatch.",
+  "goes_wrong": "Nobody hears the tablet at rush hour; staff mark ready before it is; the order is printed twice through the integration and the kitchen cooks it twice.",
+  "never": "Let the kitchen cook an order that the customer or the platform has already cancelled."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 3,
+  "name": "Courier dispatch and stacking",
+  "started_by": "Dispatch system, timed so that the courier arrives when the food is ready",
+  "steps": [
+   "Ready time is predicted per restaurant and hour",
+   "Couriers are ranked by distance, vehicle, thermal bag and current load",
+   "Offer shows pay, distance and restaurant, with under a minute to answer",
+   "A second order from the same or a nearby restaurant is stacked if it adds only a few minutes",
+   "If declined several times, the pay is raised or the radius widened"
+  ],
+  "states": [
+   "unassigned",
+   "offered",
+   "declined",
+   "assigned",
+   "stacked",
+   "reassigning"
+  ],
+  "changes": "A courier is bound to one or two orders with a sequence of stops.",
+  "goes_wrong": "Rain halves the couriers and orders sit cooling; low-pay orders are declined by ten couriers; stacking makes the first customer's food cold.",
+  "never": "Give an alcohol order to a courier who is under age, or leave a ready order unassigned with no alert to anyone."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 4,
+  "name": "Pickup at the restaurant",
+  "started_by": "Courier, on arriving at the restaurant",
+  "steps": [
+   "Courier marks arrival and shows the order code",
+   "Waits if not ready, and the wait time is recorded against the restaurant",
+   "Checks bag count, drinks and seal, without opening it",
+   "Confirms pickup by code or swipe",
+   "Customer sees the courier on the map"
+  ],
+  "states": [
+   "courier at restaurant",
+   "waiting",
+   "picked up",
+   "unassigned after long wait"
+  ],
+  "changes": "Custody of the food passes from the restaurant to the courier.",
+  "goes_wrong": "Two bags with similar codes are swapped; courier waits 25 minutes and leaves; courier marks pickup and keeps the food.",
+  "never": "Hand over an order to a courier other than the one assigned."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 5,
+  "name": "Doorstep handover",
+  "started_by": "Courier, on reaching the customer's address",
+  "steps": [
+   "Courier follows the instructions: lobby, gate, leave at door",
+   "Calls or chats through a masked number if nobody answers",
+   "Handover is proven by a PIN, a photo at the door, or cash collected",
+   "For alcohol, the customer's identity document is checked",
+   "After about 5 to 8 minutes without answer, the courier may close it as undeliverable"
+  ],
+  "states": [
+   "arriving",
+   "at the door",
+   "delivered to person",
+   "left at door",
+   "customer unreachable",
+   "undeliverable"
+  ],
+  "changes": "The customer has the food, the order closes and the courier is paid.",
+  "goes_wrong": "Photo shows the wrong door; customer says it never came; building guard does not let the courier up.",
+  "never": "Hand alcohol to a minor or to someone who cannot show a document."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 6,
+  "name": "Order cancellation midway",
+  "started_by": "Customer, restaurant, courier or platform",
+  "steps": [
+   "Someone asks to cancel and the order's stage is read",
+   "Before acceptance the refund is full",
+   "After cooking started, the restaurant is paid for the food and the customer gets little or nothing back, unless the order is very late",
+   "Courier is released, with partial pay if already on the way",
+   "Food already picked up is discarded or kept by the courier, not resold"
+  ],
+  "states": [
+   "cancellation requested",
+   "cancelled before preparation",
+   "cancelled during preparation",
+   "cancelled after pickup",
+   "refund issued"
+  ],
+  "changes": "The order dies and its cost falls on the customer, restaurant or platform according to who caused it.",
+  "goes_wrong": "Customer cancels at the second the restaurant accepts; no courier is found and the platform cancels after the food is made; the kitchen does not see the cancellation.",
+  "never": "Charge the restaurant for food it cooked in good faith when the platform found no courier."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 7,
+  "name": "Missing, wrong or cold food claim",
+  "started_by": "Customer, usually within 48 hours",
+  "steps": [
+   "Customer marks the affected items and adds a photo",
+   "System looks at order value, customer's refund history, restaurant's error rate and courier's trace",
+   "Refund or credit is decided, automatically for small amounts",
+   "Cost is assigned to restaurant, courier incident or platform",
+   "Restaurant can contest the charge within a window"
+  ],
+  "states": [
+   "claimed",
+   "auto-approved",
+   "in review",
+   "refunded",
+   "credited",
+   "denied",
+   "contested by restaurant"
+  ],
+  "changes": "The customer is compensated in part or in full, and somebody's statement carries the deduction.",
+  "goes_wrong": "Serial refunders with altered or generated photos; missing drink charged to the restaurant when the courier lost it; allergen error treated as a wrong item.",
+  "never": "Close a claim of illness or allergic reaction with an automatic coupon."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 8,
+  "name": "Restaurant onboarding and menu sync",
+  "started_by": "Restaurant owner or the platform's sales person",
+  "steps": [
+   "Contract is signed with a commission, often 15 to 30 percent depending on the plan",
+   "Tax data, bank account and food licence are verified",
+   "Menu with photos, modifiers, allergens and taxes is loaded by hand or from the point of sale",
+   "Hours, delivery radius and preparation times are set",
+   "A test order is sent and the shop goes live"
+  ],
+  "states": [
+   "lead",
+   "contract signed",
+   "verification pending",
+   "menu in build",
+   "test order passed",
+   "live",
+   "paused"
+  ],
+  "changes": "A new restaurant appears to customers in its area and can receive orders.",
+  "goes_wrong": "Virtual brands repeat the same kitchen under ten names; point-of-sale sync wipes modifiers or prices; food licence is expired.",
+  "never": "Publish a restaurant that has not agreed to be on the platform, or one without a valid food licence."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 9,
+  "name": "Restaurant settlement",
+  "started_by": "Weekly closing process",
+  "steps": [
+   "Delivered orders of the week are gathered at menu price",
+   "Commission, restaurant-funded promotions, ads and refunds charged to the restaurant are deducted",
+   "Cash orders and tax withholding are treated by country",
+   "Statement and commission invoice are issued",
+   "Bank transfer is sent, and unmatched orders are disputed"
+  ],
+  "states": [
+   "open week",
+   "closed",
+   "invoiced",
+   "paid",
+   "payout returned",
+   "disputed"
+  ],
+  "changes": "The restaurant receives its net sales, and the platform books its commission.",
+  "goes_wrong": "A promotion co-funded by both is charged entirely to the restaurant; refunds of last week make the statement negative; owner sold the shop and the bank account is the old one.",
+  "never": "Deduct from a restaurant a promotion or an ad that it did not accept."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 10,
+  "name": "Courier shift, zone and earnings",
+  "started_by": "Courier, by going online or booking a slot",
+  "steps": [
+   "Courier books a block or logs on freely, depending on the city",
+   "App checks identity by selfie, vehicle and zone",
+   "Per-order pay is computed from base, distance, wait, peak bonus and tip",
+   "Cash collected from customers is a debt the courier deposits, with a limit",
+   "Weekly or daily payout is made"
+  ],
+  "states": [
+   "offline",
+   "online",
+   "on order",
+   "on break",
+   "blocked by cash limit",
+   "paid out"
+  ],
+  "changes": "The courier earned for the orders delivered and owes the cash carried.",
+  "goes_wrong": "Account rented to someone without papers; courier keeps the cash and disappears; peak bonus promised is not applied.",
+  "never": "Hide a tip or use it to cover the base pay without telling courier and customer."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 11,
+  "name": "Restaurant and zone load control",
+  "started_by": "System or operations agent at peak hours, or the restaurant itself",
+  "steps": [
+   "Ready-late rate, open orders and free couriers are watched per zone",
+   "ETA shown to customers is stretched or the delivery radius is reduced",
+   "Busy restaurants get longer preparation times or are paused for 15 to 30 minutes",
+   "Courier bonuses are turned on in the zone",
+   "Normal settings return when the backlog falls"
+  ],
+  "states": [
+   "normal",
+   "busy",
+   "radius reduced",
+   "paused",
+   "closed by weather",
+   "recovering"
+  ],
+  "changes": "Fewer or slower orders come in, so that the ones accepted can be delivered.",
+  "goes_wrong": "Restaurant forgets to unpause and loses the night; radius shrinks after customers already paid; bonus arrives when the peak is over.",
+  "never": "Keep offering couriers bonuses to ride through a storm or flood alert in force."
+ },
+ {
+  "business": "food delivery with couriers",
+  "n": 12,
+  "name": "Promotion or subscription free delivery",
+  "started_by": "Marketing team, the restaurant, or a customer with a paid membership",
+  "steps": [
+   "Campaign sets discount, minimum basket, cap, dates, eligible shops and who funds it",
+   "Customer enters a code or the membership waives the delivery fee over a minimum",
+   "Checkout checks eligibility by account, device, card and address",
+   "Discount is split between platform and restaurant in the ledger",
+   "Budget is consumed and the campaign stops when it is spent"
+  ],
+  "states": [
+   "draft",
+   "active",
+   "redeemed",
+   "budget exhausted",
+   "expired",
+   "abuse blocked"
+  ],
+  "changes": "The customer pays less and the difference is booked to whoever funds it.",
+  "goes_wrong": "People open new accounts for the first-order coupon; a 50 percent code without a cap leaks on social networks; membership is renewed after cancellation.",
+  "never": "Keep charging a membership after the customer has cancelled it."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 1,
+  "name": "Shipment creation and label",
+  "started_by": "Merchant or its store system, through the API or a file",
+  "steps": [
+   "Merchant sends sender, recipient, phone, weight, dimensions, declared value and cash-on-delivery amount",
+   "Address is normalised, geocoded and checked against coverage",
+   "Service and price are chosen: same day, next day or standard",
+   "Tracking number and barcode label with route or sort code are issued",
+   "Label is printed and stuck on the parcel"
+  ],
+  "states": [
+   "created",
+   "address invalid",
+   "out of coverage",
+   "label issued",
+   "voided"
+  ],
+  "changes": "A tracking number exists, but the carrier has not received anything yet.",
+  "goes_wrong": "Address is a landmark without a number; declared weight is half the real one; the same order is sent twice and gets two labels.",
+  "never": "Give two parcels the same tracking number."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 2,
+  "name": "Collection at the merchant (first mile)",
+  "started_by": "Merchant's booking or a fixed daily pickup",
+  "steps": [
+   "Van gets the list of merchants with expected parcel counts and time windows",
+   "Driver scans each parcel at the merchant's dock",
+   "Count is compared with the manifest and differences are written down",
+   "Merchant and driver sign the handover",
+   "Parcels are unloaded at the origin hub"
+  ],
+  "states": [
+   "pickup scheduled",
+   "van arrived",
+   "picked up",
+   "partial pickup",
+   "merchant not ready",
+   "pickup failed"
+  ],
+  "changes": "Custody and liability pass from the merchant to the carrier, parcel by parcel.",
+  "goes_wrong": "Merchant marks parcels as shipped that were not ready; driver signs for 100 without scanning and 97 arrive; van fills up before the last merchant.",
+  "never": "Accept a sealed sack as counted without scanning each parcel or noting it as uncounted."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 3,
+  "name": "Hub sortation and line haul",
+  "started_by": "Hub, on receiving vans or trucks",
+  "steps": [
+   "Inbound scan records the arrival",
+   "Parcel is measured and weighed and the price corrected if it differs",
+   "It is sorted by destination hub or delivery route",
+   "Bags or pallets are closed with a seal and loaded on the night truck",
+   "Destination hub scans it in before dawn"
+  ],
+  "states": [
+   "received at hub",
+   "sorted",
+   "missorted",
+   "bagged",
+   "in transit",
+   "arrived at destination hub",
+   "held"
+  ],
+  "changes": "The parcel is in the building from which it will be delivered.",
+  "goes_wrong": "Unreadable label leaves the parcel in the exceptions cage; missort sends it to another city; the truck misses the cut-off and the whole route is a day late.",
+  "never": "Send forward lithium batteries or other dangerous goods undeclared once they are detected."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 4,
+  "name": "Route building and van loading",
+  "started_by": "Dispatcher or routing engine, before the morning wave",
+  "steps": [
+   "Parcels for the day are grouped by zone, promised window, volume and weight",
+   "Routes of about 80 to 180 stops are built within van capacity and legal hours",
+   "Routes are assigned to own drivers or subcontractors",
+   "Driver loads in reverse stop order, scanning each parcel out",
+   "Leftovers are declared and roll over to the next day"
+  ],
+  "states": [
+   "planned",
+   "assigned",
+   "loading",
+   "out for delivery",
+   "rolled over"
+  ],
+  "changes": "Each parcel has a van, a driver, a stop number and an estimated window sent to the recipient.",
+  "goes_wrong": "Volume was underestimated and 20 parcels do not fit; driver calls in sick at 6; the plan ignores a street market or a driving restriction by plate.",
+  "never": "Mark a parcel out for delivery when it was not loaded on the van."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 5,
+  "name": "Delivery and proof",
+  "started_by": "Driver, at the recipient's stop",
+  "steps": [
+   "Recipient gets a message with the window or the number of stops left",
+   "Driver scans the parcel at the door",
+   "Hands it to the recipient, a neighbour or the doorman as the instructions allow",
+   "Proof is taken: name, signature, photo or one-time code for valuable goods",
+   "Event with GPS position is sent to merchant and recipient"
+  ],
+  "states": [
+   "at stop",
+   "delivered",
+   "delivered to neighbour",
+   "delivered to doorman",
+   "left in safe place"
+  ],
+  "changes": "Custody ends, the carrier may invoice, and the merchant's return period starts.",
+  "goes_wrong": "Driver marks deliveries from the van to close the route; photo shows only a door; parcel left at the door is stolen.",
+  "never": "Record a delivery where the recipient's name or signature was made up."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 6,
+  "name": "Failed attempt and rescheduling",
+  "started_by": "Driver, when delivery is not possible",
+  "steps": [
+   "Driver tries the bell and the phone, and picks a reason with a photo",
+   "Parcel returns to the depot and is scanned in that night",
+   "Recipient chooses a new day, a neighbour, a corrected address or a pickup point",
+   "Next attempt is planned, usually up to 2 or 3 in total",
+   "After the last one it is held some days and then returned to sender"
+  ],
+  "states": [
+   "attempted: nobody home",
+   "attempted: wrong address",
+   "refused",
+   "rescheduled",
+   "held at depot",
+   "attempts exhausted"
+  ],
+  "changes": "The parcel is alive with a new date or destination, and another trip has to be paid.",
+  "goes_wrong": "Fake attempt with nobody ringing; recipient corrects the address and the change does not reach the driver; parcel out at the van is forgotten and not scanned back.",
+  "never": "Redirect a parcel to a new address on the word of someone who was not verified as the recipient."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 7,
+  "name": "Cash on delivery and remittance",
+  "started_by": "Driver, on delivering a parcel with an amount to collect",
+  "steps": [
+   "App shows the exact amount, and the driver collects cash, card or a transfer",
+   "Parcel is handed over only after payment",
+   "Driver deposits the day's cash at the depot and it is matched to his parcels",
+   "Shortages are assigned to the driver",
+   "Carrier remits to the merchant once or twice a week less its fee"
+  ],
+  "states": [
+   "to collect",
+   "collected",
+   "deposited",
+   "short",
+   "remitted to merchant"
+  ],
+  "changes": "The merchant's money passes from the recipient through the driver and carrier to the merchant.",
+  "goes_wrong": "Driver is robbed with the takings of the day; fake transfer screenshot; recipient refuses to pay because the content is not what was bought.",
+  "never": "Use the merchants' collected money as the carrier's working capital, or lose track of whose it is."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 8,
+  "name": "Lockers and pickup points",
+  "started_by": "Recipient's choice at checkout, or a redirect after a failed attempt",
+  "steps": [
+   "Free compartment of the right size or shop capacity is reserved",
+   "Courier deposits the parcel and scans it in",
+   "Recipient gets a code or QR valid for about 3 to 7 days",
+   "Recipient opens the compartment, or the shopkeeper checks code and document",
+   "Uncollected parcels are taken out and returned"
+  ],
+  "states": [
+   "reserved",
+   "deposited",
+   "ready to collect",
+   "collected",
+   "expired",
+   "removed by courier",
+   "point full"
+  ],
+  "changes": "The parcel is collected by the recipient at his own time, and the slot is free.",
+  "goes_wrong": "Locker is full when the van arrives; door does not open and the code is spent; the shop is closed during its stated hours.",
+  "never": "Open a compartment that contains another person's parcel."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 9,
+  "name": "Return from the buyer",
+  "started_by": "Recipient, authorised by the merchant",
+  "steps": [
+   "Merchant approves the return and a return label or QR is issued",
+   "Buyer drops it at a point or a driver collects it at home",
+   "For high-value goods the driver checks the item against a photo or serial number",
+   "Parcel travels back through the hub to the merchant's warehouse",
+   "Merchant confirms receipt, which triggers the buyer's refund"
+  ],
+  "states": [
+   "return authorised",
+   "label issued",
+   "collected",
+   "in transit back",
+   "received by merchant",
+   "rejected by merchant"
+  ],
+  "changes": "The goods are with the merchant again, and one more transport is invoiced.",
+  "goes_wrong": "Box comes back with a brick; label used for another item; return parcel arrives with no reference and nobody knows whose it is.",
+  "never": "Mix up a merchant's returned goods with another merchant's, or refuse custody records for them."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 10,
+  "name": "Lost, damaged or stuck parcel claim",
+  "started_by": "Merchant or recipient, or an alarm when a parcel has no scan for 48 hours or so",
+  "steps": [
+   "Case opens and the last scan and custodian are found",
+   "Hub cage, van and driver are searched, and the neighbour or doorman asked",
+   "After a set time, for example 7 to 10 days, it is declared lost",
+   "Damage is judged by photos, packaging and handling",
+   "Compensation is paid up to the declared value or the legal limit per kilo",
+   "Cost is charged to the hub, driver or subcontractor in custody"
+  ],
+  "states": [
+   "no movement",
+   "tracing",
+   "found",
+   "declared lost",
+   "claim accepted",
+   "claim rejected",
+   "compensated"
+  ],
+  "changes": "The parcel reappears or is paid for, and one link in the chain is held responsible.",
+  "goes_wrong": "Parcel is found after it was paid; merchant claims a value far above the declared one; damage blamed on packaging without evidence.",
+  "never": "Close a trace by marking the parcel as delivered."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 11,
+  "name": "Subcontractor and driver pay per route",
+  "started_by": "Weekly or fortnightly close with each delivery contractor",
+  "steps": [
+   "Valid deliveries, attempts, pickups and collections are counted by contractor",
+   "Per-stop or per-route rate with fuel and zone supplements is applied",
+   "Deductions for lost parcels, cash shortages and false scans are applied with evidence",
+   "Contractor reviews and disputes the pre-statement",
+   "Invoice is approved and paid"
+  ],
+  "states": [
+   "period open",
+   "pre-statement",
+   "disputed",
+   "approved",
+   "paid"
+  ],
+  "changes": "Contractors are paid for what they delivered and know their success rate.",
+  "goes_wrong": "Failed attempts caused by bad addresses are unpaid; a deduction arrives for a parcel that had been delivered; contractor does not pay its own drivers.",
+  "never": "Deduct a lost parcel from a driver who never scanned it into his custody."
+ },
+ {
+  "business": "last-mile parcels",
+  "n": 12,
+  "name": "Merchant invoicing and weight disputes",
+  "started_by": "Monthly or weekly billing close",
+  "steps": [
+   "Shipments billed are those physically received, by zone and service",
+   "Chargeable weight is the greater of real and volumetric, for example length by width by height over 5000",
+   "Surcharges are added: remote area, fuel, extra attempt, return",
+   "Volume discount and penalties for missing the service level are applied",
+   "Merchant disputes lines with dimension photos and credit notes are issued"
+  ],
+  "states": [
+   "unbilled",
+   "invoiced",
+   "disputed",
+   "credit note issued",
+   "paid",
+   "overdue",
+   "account suspended"
+  ],
+  "changes": "The merchant owes a precise amount per tracking number.",
+  "goes_wrong": "Labels created but never shipped are billed; machine measures a crumpled bag as a cube; merchant learns of surcharges a month later.",
+  "never": "Hold parcels already in transit from their recipients as leverage for the merchant's unpaid invoice."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 1,
+  "name": "Posting a load",
+  "started_by": "Shipper, freight broker or its transport system",
+  "steps": [
+   "Origin, destination, loading and unloading windows, pallets, weight, goods and equipment are entered (dry van, reefer, flatbed)",
+   "Special needs are marked: temperature, hazardous goods, tail lift, straps",
+   "A price is fixed or left open to bids, with the market rate per mile or kilometre as reference",
+   "Load is shown to all carriers or to a preferred group first",
+   "It stays up until it is covered or expires, often within 24 to 72 hours"
+  ],
+  "states": [
+   "draft",
+   "posted",
+   "private to preferred carriers",
+   "updated",
+   "covered",
+   "expired",
+   "withdrawn"
+  ],
+  "changes": "Carriers with a truck in the lane can see the load and call or bid.",
+  "goes_wrong": "Weight or dimensions are wrong and the truck is refused at the dock; the same load is posted by three brokers at different prices; a covered load stays on the board.",
+  "never": "Publish the consignee's exact address and the value of attractive goods to every visitor of the board."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 2,
+  "name": "Truck availability and backhaul search",
+  "started_by": "Carrier, owner-operator or fleet dispatcher",
+  "steps": [
+   "Truck's place, free date, equipment, and desired direction home are posted",
+   "Search is made by radius around the empty point, often 50 to 150 miles",
+   "Results are compared by rate, empty miles, fuel, tolls and hours left to the driver",
+   "System suggests chains, such as triangular routes, to avoid going home empty",
+   "Dispatcher bids or calls for the best"
+  ],
+  "states": [
+   "truck available",
+   "match found",
+   "bid sent",
+   "booked",
+   "repositioning empty"
+  ],
+  "changes": "The truck has a next load, or a decision to move empty towards a better market.",
+  "goes_wrong": "Loads found are already gone; good rate leads to a region with no outgoing freight; load does not fit the driver's remaining hours.",
+  "never": "Suggest a chain that can only be driven by breaking driving and rest limits."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 3,
+  "name": "Bidding, negotiation and rate confirmation",
+  "started_by": "Carrier, by bidding or accepting the listed price",
+  "steps": [
+   "Carrier offers a price and an arrival time",
+   "Broker or shipper counters, usually by phone or chat and within minutes",
+   "They agree on linehaul, fuel surcharge, detention after 2 free hours, lumper and layover",
+   "Rate confirmation with load number, addresses and terms is sent",
+   "Carrier signs it, and other bids are closed"
+  ],
+  "states": [
+   "bid received",
+   "countered",
+   "agreed verbally",
+   "rate confirmation sent",
+   "signed",
+   "fallen through"
+  ],
+  "changes": "There is a binding haulage agreement at an all-in price, and the load is no longer offered.",
+  "goes_wrong": "Carrier keeps bidding elsewhere and gives the load back an hour before loading; fees agreed by phone are missing on the paper; two carriers think they won.",
+  "never": "Dispatch a truck without a signed rate confirmation, or change the rate after it was signed without both agreeing."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 4,
+  "name": "Carrier vetting",
+  "started_by": "Carrier's first registration, or a broker before the first load",
+  "steps": [
+   "Operating authority, tax number and safety record are looked up in the public registry",
+   "Insurance certificate is requested directly from the insurer, for example 1 million in liability and 100 thousand in cargo",
+   "Contact data is compared with the registry, and recent changes of phone, email or ownership are flagged",
+   "Carrier agreement and payment data are signed",
+   "Monitoring runs daily for cancelled insurance or authority"
+  ],
+  "states": [
+   "applied",
+   "verifying",
+   "approved",
+   "approved with limits",
+   "rejected",
+   "suspended: insurance lapsed"
+  ],
+  "changes": "The carrier may book loads, up to a certain value or for certain goods.",
+  "goes_wrong": "A thief clones a real carrier's identity with a similar email domain; the certificate is edited; insurance excludes the goods to be carried.",
+  "never": "Give a load to a carrier whose insurance or authority is not in force on the loading day."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 5,
+  "name": "Double brokering and strategic theft response",
+  "started_by": "Broker's risk team, or an alert that truck and paper do not match",
+  "steps": [
+   "Driver, plate or company at the dock differs from the booked carrier",
+   "Loading is stopped or, if it already left, the driver is located",
+   "Registry phone of the real carrier is called to confirm",
+   "If the load was resold, it is agreed who holds it and who gets paid",
+   "Police, cargo insurer and theft network are notified",
+   "Account is blocked and payment frozen"
+  ],
+  "states": [
+   "alert",
+   "load on hold",
+   "verified legitimate",
+   "resold without permission",
+   "stolen",
+   "recovered",
+   "reported"
+  ],
+  "changes": "The load is recovered or reported, and the false carrier can no longer book.",
+  "goes_wrong": "Discovered only when the consignee asks for the goods two days later; the real haulier, unpaid, holds the load; shipper pays twice.",
+  "never": "Release payment to the booking party while the carrier that actually hauled is unknown."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 6,
+  "name": "Loading appointment and pickup",
+  "started_by": "Dispatcher, once the load is booked",
+  "steps": [
+   "Dock slot is booked with the shipper's warehouse",
+   "Driver arrives, gives pickup number, plate and document, and check-in time is recorded",
+   "Goods are loaded and pallets, condition, seal number and temperature are verified",
+   "Driver signs the bill of lading or consignment note (CMR), with reservations if there is damage",
+   "Truck is weighed if near the legal limit, for example 80,000 lb or 40 t"
+  ],
+  "states": [
+   "appointment set",
+   "checked in",
+   "waiting at dock",
+   "loading",
+   "loaded and sealed",
+   "refused at dock"
+  ],
+  "changes": "The carrier is liable for the described goods from this signature.",
+  "goes_wrong": "Goods are not ready and the driver waits 6 hours; axle overload is found on the road; reefer arrives at the wrong temperature.",
+  "never": "Sign a clean bill of lading for goods that are missing or visibly damaged."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 7,
+  "name": "In-transit tracking and check calls",
+  "started_by": "Broker's operations desk, during the haul",
+  "steps": [
+   "Position is received from the truck's telematics, the driver's phone or check calls",
+   "ETA is recalculated with traffic, border queues and the driver's mandatory rest",
+   "Reefer temperature is watched against the range",
+   "Delays are told to consignee and shipper, and the appointment is moved",
+   "In a breakdown, a rescue truck is found and the load is transferred with a new seal"
+  ],
+  "states": [
+   "in transit",
+   "on rest",
+   "at border",
+   "delayed",
+   "temperature alarm",
+   "broken down",
+   "near destination"
+  ],
+  "changes": "The consignee knows when it will arrive, and there is a record of positions and temperatures.",
+  "goes_wrong": "Driver turns off tracking; reefer unit fails at night and nobody sees the alarm; dispatcher presses the driver to skip the rest.",
+  "never": "Press or allow a driver to exceed legal driving hours to save an appointment."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 8,
+  "name": "Delivery and proof of delivery",
+  "started_by": "Driver, on arriving at the consignee",
+  "steps": [
+   "Driver checks in and the seal is broken in front of the receiver",
+   "Goods are unloaded, counted and compared with the paper",
+   "Shortages, damage or refused pallets are written on the document",
+   "Receiver signs and stamps with in and out times",
+   "Driver photographs it and uploads it the same day"
+  ],
+  "states": [
+   "at consignee",
+   "unloading",
+   "delivered clean",
+   "delivered with exceptions",
+   "partially refused",
+   "proof uploaded"
+  ],
+  "changes": "The haul is complete, and the signed proof opens the way to invoicing.",
+  "goes_wrong": "Unreadable or missing signature delays payment for weeks; consignee refuses for being 30 minutes late; refused pallets stay on the truck with no instructions.",
+  "never": "Invoice the shipper a haul as clean when the proof carries reservations."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 9,
+  "name": "Detention, layover and other accessorials",
+  "started_by": "Driver or carrier, when waiting goes beyond the free time",
+  "steps": [
+   "Clock starts at the appointment or at check-in, whichever is later",
+   "After about 2 free hours the broker is notified while the truck is still there",
+   "In and out times are supported by the signed paper or geofence",
+   "Charge is computed, for example 50 to 75 per hour with a daily cap",
+   "Broker asks the shipper for approval and adds it to the settlement"
+  ],
+  "states": [
+   "free time",
+   "detention running",
+   "claimed",
+   "approved",
+   "denied",
+   "paid"
+  ],
+  "changes": "The carrier gets paid for lost hours, or bears them.",
+  "goes_wrong": "Carrier claims the next week without times; broker is paid by the shipper and tells the carrier it was denied; driver came early and counts from there.",
+  "never": "Collect detention from the shipper and not pass on to the carrier what was agreed."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 10,
+  "name": "Carrier payment, quick pay and factoring",
+  "started_by": "Carrier, by sending invoice and proof of delivery",
+  "steps": [
+   "Invoice, rate confirmation and proof are matched",
+   "Normal term is about 30 days, or quick pay in 1 to 2 days for 1 to 5 percent",
+   "If the carrier sold its invoices, the notice of assignment orders payment to the factor",
+   "Fuel advances and claims are deducted",
+   "Payment is made and remittance is sent"
+  ],
+  "states": [
+   "documents pending",
+   "invoice matched",
+   "short-paid",
+   "scheduled",
+   "paid",
+   "assigned to factor"
+  ],
+  "changes": "The carrier or its factor has the money, and the broker waits for the shipper to pay at 30 to 60 days.",
+  "goes_wrong": "Paid to the carrier when it was due to the factor, and has to be paid again; bank details changed by a false email; proof is missing.",
+  "never": "Change a carrier's bank details from an email without calling the number already known."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 11,
+  "name": "Cargo claim for damage, loss or temperature",
+  "started_by": "Shipper or consignee, usually within the legal term (days for visible damage, up to 9 months in the US)",
+  "steps": [
+   "Claim is filed with bill of lading, exceptions, photos and commercial invoice",
+   "Carrier acknowledges it and tells its cargo insurer",
+   "Surveyor inspects, or temperature logs are read",
+   "Liability is settled by convention: full value, or a limit per kilo as in the CMR",
+   "Salvage is sold, and the payment is agreed or the claim is refused"
+  ],
+  "states": [
+   "filed",
+   "acknowledged",
+   "surveyed",
+   "accepted",
+   "denied",
+   "settled",
+   "in litigation"
+  ],
+  "changes": "Loss is distributed among the carrier, insurer and cargo owner.",
+  "goes_wrong": "No reservations were noted at delivery; damaged goods were thrown away before inspection; insurer excludes unattended parking.",
+  "never": "Offset an unproven claim against all the carrier's other invoices."
+ },
+ {
+  "business": "trucking freight exchange",
+  "n": 12,
+  "name": "Contract lanes and routing guide",
+  "started_by": "Shipper, in a yearly or quarterly tender",
+  "steps": [
+   "Shipper publishes lanes with expected volume and service demands",
+   "Carriers quote per lane, and the shipper awards a primary and several backups",
+   "Each new load is tendered to the primary, with 1 to 2 hours to accept",
+   "On refusal it cascades to the next and finally to the spot market",
+   "Acceptance, punctuality and rate against market are reviewed quarterly"
+  ],
+  "states": [
+   "tender open",
+   "awarded",
+   "load tendered",
+   "accepted",
+   "refused",
+   "cascaded",
+   "sent to spot"
+  ],
+  "changes": "The regular freight has agreed prices and an order of carriers, and only the rest goes to the open board.",
+  "goes_wrong": "Spot market rises and primaries refuse contract loads; promised volume never appears; the backup takes the load without knowing the site's rules.",
+  "never": "Show one bidder the rates quoted by its competitors."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 1,
+  "name": "Finding and unlocking a vehicle",
+  "started_by": "Rider, by scanning the QR code or number on the handlebar",
+  "steps": [
+   "Rider sees nearby vehicles with battery and range on the map, and may reserve one for about 10 minutes",
+   "Scans the code, and the app checks account, age, balance and local limits such as helmet selfie",
+   "Unlock command goes to the vehicle through its modem or by Bluetooth",
+   "Lock opens and the vehicle confirms",
+   "Unlock fee is charged and the minute meter starts"
+  ],
+  "states": [
+   "available",
+   "reserved",
+   "unlocking",
+   "unlock failed",
+   "in use"
+  ],
+  "changes": "One vehicle is in the custody of one rider, and the meter is running.",
+  "goes_wrong": "The vehicle on the map is inside a building or stolen; lock does not open but the meter starts; QR sticker was replaced with a fraudulent one.",
+  "never": "Start charging before the vehicle has confirmed that it is unlocked."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 2,
+  "name": "The ride with zones and speed limits",
+  "started_by": "Rider starts moving; the vehicle enforces the zone rules",
+  "steps": [
+   "Vehicle reports position every few seconds and checks the city's zones",
+   "Speed is capped, for example at 25 km/h in general and 6 to 10 in pedestrian zones",
+   "In no-ride zones the motor fades out with a warning, and outside the service area it slows and stops assisting",
+   "Rider may pause and lock it while the meter runs, sometimes at a lower rate",
+   "Low battery warns the rider to finish"
+  ],
+  "states": [
+   "riding",
+   "slow zone",
+   "no-ride zone",
+   "paused",
+   "out of service area",
+   "low battery"
+  ],
+  "changes": "Kilometres, battery and minutes have been spent, with the trace recorded.",
+  "goes_wrong": "GPS drift puts the rider in a forbidden zone and slows him on an avenue; two people ride one scooter; battery ends far from any parking.",
+  "never": "Cut the motor or brake suddenly while the vehicle is moving in traffic."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 3,
+  "name": "Ending the ride and parking check",
+  "started_by": "Rider, on tapping end ride",
+  "steps": [
+   "App checks that the vehicle is in a permitted area, marked bay or dock",
+   "Rider closes the lock or fits the bike in the dock",
+   "Rider takes a photo, which a model or a person reviews",
+   "Vehicle confirms it is locked and still, and the meter stops",
+   "A warning or fine follows for bad parking, for example 5 to 25"
+  ],
+  "states": [
+   "end requested",
+   "refused: outside parking",
+   "photo pending",
+   "ended",
+   "ended with parking warning",
+   "auto-ended by inactivity"
+  ],
+  "changes": "The vehicle is available to others, and the ride has a final duration and place.",
+  "goes_wrong": "Dock does not register the bike and the ride runs all night; phone dies before ending; photo is of the ground.",
+  "never": "Keep the meter running when the vehicle is known to be locked in a valid place."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 4,
+  "name": "Ride charge, passes and holds",
+  "started_by": "System, at the end of a ride",
+  "steps": [
+   "Unlock fee and minutes are added, or a pass or day ticket is applied",
+   "Station-based systems give for example 30 or 45 minutes free and then charge by block",
+   "Hold or prepaid wallet is used, and the difference captured",
+   "Fees out of zone and for bad parking are added",
+   "Receipt is sent, and a debt blocks the next ride"
+  ],
+  "states": [
+   "pre-authorised",
+   "charged",
+   "covered by pass",
+   "charge failed",
+   "in debt",
+   "refunded"
+  ],
+  "changes": "The rider has paid or owes, and the pass has fewer minutes.",
+  "goes_wrong": "A 14-hour ride charged because it did not end; pass renewed without the rider knowing; prepaid card has no balance for the total.",
+  "never": "Charge above the published daily cap or the stated replacement cost."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 5,
+  "name": "Battery swap round",
+  "started_by": "Operations planner, when batteries fall below about 20 percent",
+  "steps": [
+   "System lists vehicles by battery, demand of the place and distance",
+   "Swapper gets a route with a van or cargo bike loaded with charged batteries",
+   "At each vehicle he opens the compartment, changes the battery and scans both",
+   "He does a quick check of brakes, lights and stem",
+   "Empty ones return to the warehouse and charge in ventilated cabinets"
+  ],
+  "states": [
+   "low battery",
+   "task assigned",
+   "swapped",
+   "vehicle not found",
+   "battery charging",
+   "battery retired"
+  ],
+  "changes": "The vehicle goes back on the map with full range, and each battery's cycles are counted.",
+  "goes_wrong": "Vehicle is not where the GPS says; battery is swollen or knocked; swapper marks tasks without doing them.",
+  "never": "Charge or put back into service a damaged or swollen lithium battery."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 6,
+  "name": "Rebalancing the fleet",
+  "started_by": "Planner or demand model, usually at night and before the morning peak",
+  "steps": [
+   "Demand per zone or station for the next hours is predicted",
+   "Surpluses and gaps are found: full stations in the centre, empty ones uphill",
+   "Van routes to move vehicles are created, or riders get credits to end in a certain place",
+   "Crew loads, unloads and scans each vehicle",
+   "City caps per district are checked"
+  ],
+  "states": [
+   "surplus",
+   "deficit",
+   "in van",
+   "redeployed",
+   "station full",
+   "station empty"
+  ],
+  "changes": "Vehicles are where the first riders of the morning will look for them.",
+  "goes_wrong": "Rain cancels the predicted demand; van arrives after the peak; vehicles are dropped in a block that is already over the cap.",
+  "never": "Leave deployed vehicles blocking a pavement, ramp or emergency exit."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 7,
+  "name": "Damage report, inspection and repair",
+  "started_by": "Rider report, sensor fault or street crew",
+  "steps": [
+   "Report says which part: brake, tyre, stem, light, lock",
+   "Vehicle is locked out remotely and disappears from the map if safety is in doubt",
+   "Crew brings it to the workshop",
+   "Mechanic diagnoses, replaces parts and records the work",
+   "Test ride and checklist allow it to return, or it is scrapped for parts"
+  ],
+  "states": [
+   "reported",
+   "out of service",
+   "collected",
+   "in repair",
+   "waiting for parts",
+   "cleared",
+   "scrapped"
+  ],
+  "changes": "The vehicle is safe and back on the street, or leaves the fleet.",
+  "goes_wrong": "Riders report false faults to reserve it for themselves; brake report enters as low priority; workshop lacks parts and the fleet shrinks.",
+  "never": "Leave available for hire a vehicle with an open report on brakes, stem or frame."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 8,
+  "name": "Theft, vandalism and recovery",
+  "started_by": "Alarm from movement without a ride, or a vehicle with no signal",
+  "steps": [
+   "Vehicle moves while locked, and the alarm sounds and motor blocks",
+   "Last positions and last rider are examined",
+   "Recovery crew goes with Bluetooth sound to find it in flats, rivers or yards",
+   "Police report is made if it is inside a property",
+   "It is recovered, or written off after for example 30 days without signal"
+  ],
+  "states": [
+   "moving without ride",
+   "alarm",
+   "missing",
+   "located",
+   "recovered",
+   "written off"
+  ],
+  "changes": "The vehicle returns to the workshop or is removed from the count.",
+  "goes_wrong": "Modem is taken out and it goes silent; the last rider is blamed for a later theft; crew tries to enter a private house.",
+  "never": "Charge the last rider for a vehicle that was correctly ended and locked."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 9,
+  "name": "Complaint of badly parked vehicle",
+  "started_by": "A citizen, a disabled person's group or the city, by app, phone or QR",
+  "steps": [
+   "Report comes with the vehicle number, place and photo",
+   "It is ranked: blocks a ramp or door, fallen, or only untidy",
+   "Closest crew is sent with the deadline in the permit, for example 2 hours in the day",
+   "Crew moves it and uploads a photo",
+   "Last rider is warned or fined if his photo shows the fault"
+  ],
+  "states": [
+   "reported",
+   "assigned",
+   "moved",
+   "not found",
+   "closed late",
+   "impounded by the city"
+  ],
+  "changes": "The pavement is free, and the time of response counts in the city's assessment.",
+  "goes_wrong": "The city impounds it first and charges a fee; vehicle was moved by a passer-by after good parking; report without number.",
+  "never": "Close the report without having gone, when it blocks access for a wheelchair or a blind person."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 10,
+  "name": "City permit, caps and data sharing",
+  "started_by": "City's mobility office, by tender or yearly permit",
+  "steps": [
+   "City publishes a tender with number of operators, vehicle cap, fees and areas",
+   "Operator presents fleet, safety, insurance and parking plan",
+   "Permit is granted with for example a fee per vehicle and day",
+   "Zones, caps and vehicle status are exchanged by feed (GBFS, MDS)",
+   "Monthly compliance report leads to more vehicles, a fine or a withdrawal"
+  ],
+  "states": [
+   "tendering",
+   "awarded",
+   "in force",
+   "under warning",
+   "cap increased",
+   "suspended",
+   "ended"
+  ],
+  "changes": "The operator may have a certain number of vehicles in certain places, for a term.",
+  "goes_wrong": "Data of the feed does not match the count on the street; zone change arrives late in the vehicles; permit is lost and the fleet must leave in 30 days.",
+  "never": "Hand over ride traces that allow a named person to be followed."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 11,
+  "name": "Accident with injury",
+  "started_by": "Rider, passer-by, fall sensor or police",
+  "steps": [
+   "Emergency services are called first, and the vehicle is blocked remotely",
+   "Case is opened with time, place, speed and zone from telemetry",
+   "Vehicle is withdrawn and kept untouched for inspection",
+   "Insurer is notified of rider's and third-party cover",
+   "Cause is determined: mechanical, road, behaviour",
+   "If it is a fault of the model, the whole batch is stopped and the authority informed"
+  ],
+  "states": [
+   "reported",
+   "vehicle quarantined",
+   "insurer notified",
+   "inspected",
+   "batch recall",
+   "closed"
+  ],
+  "changes": "The injured party has a case with evidence, and a possible design fault is known.",
+  "goes_wrong": "Vehicle is repaired and returned to the street before inspection; rider was drunk or under age with a parent's account; injured pedestrian does not know which operator it was.",
+  "never": "Repair, reset or delete the data of a vehicle involved in an injury before the inspection."
+ },
+ {
+  "business": "shared bikes and scooters",
+  "n": 12,
+  "name": "Rider verification, minors and account sharing",
+  "started_by": "New rider, or a suspicion about an existing account",
+  "steps": [
+   "Phone and payment method are verified",
+   "Document is scanned with a selfie where the age is 16 or 18, or a transit card is linked",
+   "Safety lesson and beginner mode with lower speed are given for the first rides",
+   "At night a reaction test may be asked",
+   "Reports of minors or two on board lead to warning, suspension or ban"
+  ],
+  "states": [
+   "registered",
+   "age pending",
+   "verified",
+   "beginner mode",
+   "suspended",
+   "banned"
+  ],
+  "changes": "The person may ride with the speed and hours that correspond to him.",
+  "goes_wrong": "Child uses the parent's verified account; tourist's document is not recognised; one account unlocks five vehicles for a group.",
+  "never": "Allow a ride from an account known to be used by a person below the legal age."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 1,
+  "name": "Paying on the street by app or meter",
+  "started_by": "Driver, after parking in a regulated bay",
+  "steps": [
+   "Driver enters or picks the plate and the zone number on the sign",
+   "System reads zone rate, schedule, maximum stay and holidays",
+   "Driver chooses minutes, or start and stop",
+   "Payment is taken and a right to park is registered for that plate",
+   "Right is sent at once to the enforcement system"
+  ],
+  "states": [
+   "not started",
+   "active",
+   "about to expire",
+   "expired",
+   "stopped early"
+  ],
+  "changes": "The plate has a valid right in a zone until a given time, with no paper on the dashboard.",
+  "goes_wrong": "Plate mistyped by one character; driver chooses the zone across the street; meter is offline and the inspector does not see the payment.",
+  "never": "Sell time when parking is forbidden or free, for example at night, on a holiday or during street cleaning."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 2,
+  "name": "Extending and reaching the maximum stay",
+  "started_by": "Driver, from an alert about 10 minutes before the end",
+  "steps": [
+   "App warns that the time is running out",
+   "Driver extends remotely, and the progressive rate may rise in the second hour",
+   "System checks the maximum stay, for example 2 hours in the centre",
+   "On reaching it, no more is sold for that plate in that zone for a time",
+   "Unused minutes are returned in start and stop mode"
+  ],
+  "states": [
+   "active",
+   "extended",
+   "maximum reached",
+   "cooling-off period",
+   "ended"
+  ],
+  "changes": "The end time moves, or the car must leave so that the bay rotates.",
+  "goes_wrong": "Alert arrives late or never; driver evades the maximum by paying in another app; service fee is charged at each extension.",
+  "never": "Accept payment beyond the maximum stay and then fine the driver for it."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 3,
+  "name": "Plate patrol and fine",
+  "started_by": "Parking inspector on foot, or a car with plate-reading cameras",
+  "steps": [
+   "Plate is read and compared with rights, permits and exemptions",
+   "If there is none, a grace period is waited, for example 5 to 10 minutes",
+   "Inspector takes photos of plate, sign, bay and windscreen",
+   "A person confirms the camera's reading before issuing",
+   "Fine is issued with number, rule, amount and term, on the windscreen or by post"
+  ],
+  "states": [
+   "checked: valid",
+   "no right found",
+   "grace period",
+   "evidence taken",
+   "issued",
+   "voided"
+  ],
+  "changes": "The vehicle's keeper has a debt with the city and a date from which to dispute it.",
+  "goes_wrong": "Camera confuses 0 with O or 8 with B; payment entered seconds after the check; the sign is hidden by a tree or by works.",
+  "never": "Issue a fine without photographic evidence, or to a car with a valid right or disabled badge."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 4,
+  "name": "Fine notice, discount and collection",
+  "started_by": "City's processing office, after the fine is issued",
+  "steps": [
+   "Keeper is looked up in the vehicle registry",
+   "Notice is sent within the legal term",
+   "Driver may pay with a discount, for example 50 percent within 14 to 20 days",
+   "Unpaid ones get a surcharge and a formal order",
+   "Debt passes to enforcement: bailiffs, registration block or tax agency"
+  ],
+  "states": [
+   "issued",
+   "notified",
+   "paid with discount",
+   "paid",
+   "surcharged",
+   "in enforcement",
+   "prescribed",
+   "cancelled"
+  ],
+  "changes": "The fine is collected, or becomes an enforceable debt or lapses.",
+  "goes_wrong": "Car was sold and the registry still shows the old owner; rental company must name the driver; notice returned and surcharges run without anyone knowing.",
+  "never": "Add surcharges to a fine that was not properly notified, or while its appeal is pending."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 5,
+  "name": "Appeal against a fine",
+  "started_by": "Vehicle keeper or driver, within for example 28 days",
+  "steps": [
+   "Appellant gives fine number, reason and evidence such as payment receipt, badge or sale paper",
+   "Collection is paused and the discount is kept",
+   "Officer other than the inspector checks photos, payments, sign and meter faults",
+   "Reasoned decision is issued",
+   "If rejected, it can go to an independent tribunal"
+  ],
+  "states": [
+   "submitted",
+   "collection paused",
+   "under review",
+   "upheld for the driver",
+   "rejected",
+   "at tribunal"
+  ],
+  "changes": "The fine is cancelled and any payment returned, or it is confirmed with a new term.",
+  "goes_wrong": "Standard answer that does not address the reason; term passes without reply; plate error of one digit is treated as non-payment.",
+  "never": "Let the same inspector who issued the fine decide the appeal, or raise the amount for appealing."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 6,
+  "name": "Resident permit",
+  "started_by": "Resident, by applying to the city",
+  "steps": [
+   "Resident gives address, plate and proof that the car is his or his company's",
+   "City checks the population register, vehicle registry, debts and emissions class",
+   "Permit for a zone is granted, or a waiting list where there are more cars than spaces",
+   "Yearly fee is paid, often higher for the second car",
+   "Plate enters the list of rights, and visitors get a number of hours"
+  ],
+  "states": [
+   "applied",
+   "documents missing",
+   "waiting list",
+   "granted",
+   "renewal due",
+   "revoked"
+  ],
+  "changes": "The plate can park in its zone without paying per hour for a year.",
+  "goes_wrong": "Permits taken out at a relative's address and resold; change of car not recorded and it is fined at its own door; renewal letter does not arrive.",
+  "never": "Grant or refuse a place on the waiting list out of its published order."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 7,
+  "name": "Garage entry and exit by plate or ticket",
+  "started_by": "Driver, on arriving at the barrier of a garage",
+  "steps": [
+   "Camera reads the plate or the machine issues a ticket, and the counter goes down",
+   "Driver parks and the time runs",
+   "Driver pays at the machine, in the app or automatically with a linked card",
+   "There are about 10 to 15 minutes to leave after paying",
+   "Exit camera matches it and the barrier opens"
+  ],
+  "states": [
+   "entered",
+   "parked",
+   "paid",
+   "exit time exceeded",
+   "exited",
+   "lost ticket"
+  ],
+  "changes": "The stay is closed and paid, and one more space is free.",
+  "goes_wrong": "Plate misread at entry and unknown at exit; ticket lost and the full day is charged; barrier closes on a motorcycle or on a car behind another.",
+  "never": "Trap people or vehicles behind a barrier during a fire or power cut."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 8,
+  "name": "Booking a space in advance",
+  "started_by": "Driver, before an event, flight or working day",
+  "steps": [
+   "Driver chooses garage, arrival and departure",
+   "Rate and the allotment available for bookings are shown",
+   "Payment is made and the plate or a QR is registered",
+   "On arrival the barrier recognises the booking and does not issue a paid stay",
+   "Extra time is charged at the hourly rate, and there is a cancellation term"
+  ],
+  "states": [
+   "booked",
+   "arrived",
+   "in use",
+   "overstayed",
+   "no-show",
+   "cancelled",
+   "refused: garage full"
+  ],
+  "changes": "A space is committed to that plate for some hours.",
+  "goes_wrong": "Garage oversold on a match night; plate changed because of a rental car; both the booking and the ticket are charged.",
+  "never": "Turn away a driver with a paid booking without an alternative space and refund."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 9,
+  "name": "Tow and release from the pound",
+  "started_by": "Inspector or police, when a car blocks or accumulates fines",
+  "steps": [
+   "Cause is checked: garage entrance, bus lane, disabled bay, unpaid fines",
+   "Photos of the four sides are taken before it is moved",
+   "Tow truck takes it, and the place is recorded so that the owner can find it",
+   "Owner proves ownership and pays tow and daily storage",
+   "Car is handed over after inspecting its condition, or goes to auction after a legal term"
+  ],
+  "states": [
+   "tow ordered",
+   "on truck",
+   "in pound",
+   "claimed",
+   "released",
+   "unclaimed",
+   "auctioned"
+  ],
+  "changes": "The road is clear, and the owner recovers the car after paying or disputes it.",
+  "goes_wrong": "Owner thinks the car was stolen; damage in the tow without previous photos; car had a valid disabled badge that had fallen.",
+  "never": "Tow a vehicle with a person or animal inside."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 10,
+  "name": "Disabled badge and exemptions",
+  "started_by": "Holder of a disabled badge, or services such as carers, loading or electric cars",
+  "steps": [
+   "Holder applies with the medical resolution or official badge",
+   "City verifies it and links it to up to a few plates or to the person",
+   "Free or longer parking is recorded in the zones that apply",
+   "Inspector checks the badge and that the holder travels in the car when in doubt",
+   "It is renewed or cancelled on expiry or death"
+  ],
+  "states": [
+   "applied",
+   "verified",
+   "active",
+   "under misuse check",
+   "expired",
+   "withdrawn"
+  ],
+  "changes": "The holder can use reserved bays or park without paying, under stated conditions.",
+  "goes_wrong": "Badge of a dead relative in use; badge from another city is not in the system and is fined; holder changes car every week.",
+  "never": "Reveal the holder's diagnosis to inspectors or in the public file."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 11,
+  "name": "Rates, zones and occupancy adjustment",
+  "started_by": "City council or its mobility department, by ordinance",
+  "steps": [
+   "Occupancy per block is measured with payments, sensors and patrols",
+   "Target is fixed, for example 85 percent occupied so that one bay is always free",
+   "New rate by block, hour or emissions is proposed and approved",
+   "Signs, meters, apps and enforcement are changed for the same date",
+   "Effect is reviewed after some months"
+  ],
+  "states": [
+   "measuring",
+   "proposed",
+   "in consultation",
+   "approved",
+   "published",
+   "in force",
+   "replaced"
+  ],
+  "changes": "The price and hours of certain streets are different from a given day.",
+  "goes_wrong": "Sign shows the old rate and the app the new one; closing by works or an event is not loaded; shopkeepers appeal the ordinance.",
+  "never": "Charge or fine under a rate that is not yet published and signed on the street."
+ },
+ {
+  "business": "paid parking in a city",
+  "n": 12,
+  "name": "Settlement between city, operators and apps",
+  "started_by": "City treasury or concessionaire, at monthly close",
+  "steps": [
+   "Each app and meter operator reports its rights sold by zone",
+   "Totals are crossed with the central register of rights and bank deposits",
+   "Coins from the meters are collected with sealed boxes and counted against the meter's record",
+   "App's commission, concessionaire's share and city's canon are separated",
+   "Differences are explained, and transfers and report are issued"
+  ],
+  "states": [
+   "month open",
+   "reported",
+   "reconciling",
+   "difference found",
+   "settled",
+   "audited"
+  ],
+  "changes": "The city has its public income, and each operator its share, with traceable tickets.",
+  "goes_wrong": "Coin box counts less than the meter says; app sold in a zone that no longer exists; refunds of cancelled fines are not deducted.",
+  "never": "Record parking income without the sale that supports it, or let the concessionaire's pay grow with each fine without control."
+ }
+]

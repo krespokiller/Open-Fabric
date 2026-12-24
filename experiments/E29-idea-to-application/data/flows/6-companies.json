@@ -1,0 +1,1808 @@
+[
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 1,
+  "name": "Replenishment proposal",
+  "started_by": "The nightly planning run, or the buyer who opens the week's suggestions for a supplier",
+  "steps": [
+   "Compute available stock per SKU and warehouse: on hand minus reserved plus on order",
+   "Compare it with the reorder point: average daily sales times lead time plus safety stock",
+   "Round the suggested quantity to the supplier's case, pallet layer and minimum order",
+   "Buyer adjusts for promotions, season and cash available",
+   "Accepted lines are grouped into one draft purchase order per supplier"
+  ],
+  "states": [
+   "suggested",
+   "adjusted",
+   "accepted",
+   "dismissed",
+   "converted to order"
+  ],
+  "changes": "Draft purchase orders exist for the items that would run out before the next delivery; dismissed suggestions carry a reason",
+  "goes_wrong": "Lead time in the master is 10 days and the supplier now takes 25, so the item runs out; a one-off large sale inflates the average and overbuys; stock already on order is ignored and is bought twice",
+  "never": "A suggestion becomes a firm order to a supplier without the buyer, or a rule the buyer set in advance, accepting it"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 2,
+  "name": "Purchase order to a supplier",
+  "started_by": "The buyer",
+  "steps": [
+   "Draft the order with SKU, supplier code, quantity, unit cost, discount and requested date",
+   "Check total against the buyer's limit and the supplier's minimum",
+   "Purchasing manager approves if it is over the limit",
+   "Send it to the supplier by email, portal or EDI",
+   "Supplier confirms quantities, price and date, or proposes changes",
+   "Buyer accepts the changes and the expected arrival is fixed"
+  ],
+  "states": [
+   "draft",
+   "awaiting approval",
+   "sent",
+   "confirmed",
+   "partially received",
+   "received",
+   "closed short",
+   "cancelled"
+  ],
+  "changes": "Confirmed quantities count as stock on order with an expected date, and the company has a commitment to pay",
+  "goes_wrong": "The supplier never confirms and nobody notices until the date passes; the confirmed price differs from the agreed list; the order is in units and the supplier reads it in cases of 12",
+  "never": "The price or quantity of a sent order changes without a new version that the supplier has seen"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 3,
+  "name": "Receiving goods at the dock",
+  "started_by": "The warehouse receiver, when the supplier's truck arrives with a delivery note",
+  "steps": [
+   "Match the delivery note to an open purchase order",
+   "Count cases and units blind, without seeing the expected quantity",
+   "Record lot and expiry date where the item needs them",
+   "Set damaged or short-dated goods aside in quarantine",
+   "Post the receipt and print pallet labels",
+   "Put the pallets away in their bin locations"
+  ],
+  "states": [
+   "arrived",
+   "counting",
+   "received with differences",
+   "received",
+   "in quarantine",
+   "put away"
+  ],
+  "changes": "Stock on hand rises by what was counted, average cost is recalculated, and the order shows what is still pending",
+  "goes_wrong": "The receiver copies the delivery note instead of counting; goods arrive without an order and wait on the dock; the pallet is posted but put in another bin and cannot be found",
+  "never": "Goods that were not physically counted appear as available for sale"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 4,
+  "name": "Matching the supplier's invoice",
+  "started_by": "Accounts payable, when the supplier's invoice comes in",
+  "steps": [
+   "Link the invoice to its order and receipts",
+   "Compare quantity invoiced with quantity received",
+   "Compare unit price with the order price within the tolerance, for example 1 percent",
+   "Send differences to the buyer or the warehouse",
+   "Agree a credit note or accept the difference",
+   "Release the invoice for payment on its due date"
+  ],
+  "states": [
+   "registered",
+   "matched",
+   "blocked by price",
+   "blocked by quantity",
+   "released",
+   "paid"
+  ],
+  "changes": "The debt to the supplier is recognised for the right amount with a due date, and the received-not-invoiced balance is cleared",
+  "goes_wrong": "The supplier invoices the full order after a partial delivery; freight or a rebate is on the invoice but not on the order; the same invoice is registered twice with a slightly different number",
+  "never": "The company pays for goods it did not receive, or pays the same invoice twice"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 5,
+  "name": "Reserving stock for a customer order",
+  "started_by": "The sales rep or the customer's order portal, when an order from a shop is entered",
+  "steps": [
+   "Check the shop's credit limit and overdue balance",
+   "Check stock available to promise in the warehouse that serves its route",
+   "Reserve the quantity, by lot if the item has expiry",
+   "Offer a substitute or leave the missing part on backorder",
+   "Confirm order and delivery day to the shop"
+  ],
+  "states": [
+   "entered",
+   "held for credit",
+   "reserved",
+   "partially reserved",
+   "backordered",
+   "released to picking",
+   "cancelled"
+  ],
+  "changes": "The reserved units stop being available to other customers while staying physically in the warehouse",
+  "goes_wrong": "Two reps promise the last 40 cases to different shops; a reservation for an order that will never ship blocks stock for weeks; the system shows stock that is not on the shelf",
+  "never": "The same unit is reserved for two orders"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 6,
+  "name": "Picking, packing and loading a route",
+  "started_by": "The dispatch supervisor, when the wave for tomorrow's routes is released",
+  "steps": [
+   "Group the released orders by route and create pick lists by zone",
+   "Picker takes the goods, nearest expiry first, and scans each item",
+   "Checker verifies the order and records shorts",
+   "Load the truck in reverse delivery order",
+   "Issue the dispatch note and invoice for what was really loaded"
+  ],
+  "states": [
+   "released",
+   "picking",
+   "picked short",
+   "checked",
+   "loaded",
+   "dispatched"
+  ],
+  "changes": "Stock leaves the warehouse and becomes goods in transit on a given truck, with documents for the loaded quantities",
+  "goes_wrong": "The picker takes the wrong size of the same brand; the bin is empty although the system shows 18 units; an order is left on the dock and the truck leaves without it",
+  "never": "An order is invoiced for goods that never got on the truck"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 7,
+  "name": "Delivery and rejection at the shop",
+  "started_by": "The driver, on arriving at the customer's door",
+  "steps": [
+   "Hand over the goods and count with the shopkeeper",
+   "Record rejected items with a reason: damaged, not ordered, short expiry, no money",
+   "Take signature or photo as proof of delivery",
+   "Collect cash or transfer if the customer pays on delivery",
+   "Bring rejected goods back and hand over the cash at the depot",
+   "Settle the route: goods, returns and money must balance"
+  ],
+  "states": [
+   "in transit",
+   "delivered",
+   "partially delivered",
+   "rejected",
+   "not delivered",
+   "route settled"
+  ],
+  "changes": "The customer owes only what it accepted, rejected goods return to stock or quarantine, and the driver's load is accounted for",
+  "goes_wrong": "The shop is closed and the order goes round again; the driver records full delivery and the shop later claims 3 missing cases; the cash handed over is less than the receipts",
+  "never": "A route is closed with goods or cash that nobody accounts for"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 8,
+  "name": "Cycle count and stock adjustment",
+  "started_by": "The inventory controller, by a calendar that counts A items monthly and C items twice a year",
+  "steps": [
+   "Choose the bins to count and freeze their movements",
+   "Count without showing the system quantity",
+   "Recount when the difference passes the tolerance",
+   "Look for the cause: unposted receipt, wrong bin, wrong unit",
+   "Manager approves the adjustment by value",
+   "Post it with its reason"
+  ],
+  "states": [
+   "planned",
+   "counting",
+   "recount",
+   "difference under review",
+   "approved",
+   "posted"
+  ],
+  "changes": "The system quantity equals the shelf quantity, and the loss or gain is booked as an adjustment",
+  "goes_wrong": "Goods are picked while the bin is being counted; units and cases are mixed; differences are adjusted every month without anybody finding the cause",
+  "never": "The person who counts can also approve the write-off"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 9,
+  "name": "Transfer between warehouses",
+  "started_by": "The planner, when a branch is short and the main warehouse has excess",
+  "steps": [
+   "Create the transfer with origin, destination and quantities",
+   "Origin picks and ships it",
+   "Stock sits in transit while the truck travels",
+   "Destination counts on arrival",
+   "Settle the difference between shipped and received"
+  ],
+  "states": [
+   "requested",
+   "shipped",
+   "in transit",
+   "received",
+   "received with difference",
+   "closed"
+  ],
+  "changes": "Stock moves from one warehouse to the other with no sale and no change in total company stock",
+  "goes_wrong": "The destination never posts the receipt and stock stays in transit for months; 100 are shipped and 96 arrive; the transfer leaves the origin without stock for its own orders",
+  "never": "Units in transit are sold from either warehouse as if they were on its shelf"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 10,
+  "name": "Expiry and lot recall",
+  "started_by": "The system, when a lot is 60 days from expiry, or a manufacturer that announces a recall",
+  "steps": [
+   "Find the lot in every warehouse, truck and open reservation",
+   "Block it from sale",
+   "For a near-expiry lot, choose discount, return to the manufacturer or destruction",
+   "For a recall, list the customers who received the lot and notify them",
+   "Collect the units and record the quantity recovered",
+   "Claim credit from the manufacturer or write off the value"
+  ],
+  "states": [
+   "available",
+   "near expiry",
+   "blocked",
+   "recalled",
+   "returned",
+   "destroyed"
+  ],
+  "changes": "The lot can no longer be sold, and its units are discounted, recovered, returned or destroyed with evidence",
+  "goes_wrong": "Lot was not recorded at receiving, so nobody knows which customers have it; the manufacturer's return window closed 15 days ago; blocked pallets are picked because they stayed in the pick bin",
+  "never": "An expired or recalled lot is delivered to a customer"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 11,
+  "name": "Return to the supplier",
+  "started_by": "The warehouse or the buyer, when goods arrived damaged, wrong or unsold under a return agreement",
+  "steps": [
+   "Request a return authorisation with photos and order number",
+   "Supplier accepts, rejects or accepts part",
+   "Prepare the goods and hand them to the carrier",
+   "Supplier confirms what it received",
+   "Receive the credit note or replacement",
+   "Apply the credit to an open invoice"
+  ],
+  "states": [
+   "requested",
+   "authorised",
+   "shipped back",
+   "received by supplier",
+   "credited",
+   "refused"
+  ],
+  "changes": "The goods leave quarantine and the supplier owes a credit that reduces the next payment",
+  "goes_wrong": "The goods go back but the credit note never comes; the supplier credits at today's lower price; the claim is made after the 5 or 8 days allowed for damage",
+  "never": "Returned goods leave without a document showing what the supplier owes"
+ },
+ {
+  "business": "stock and purchasing for a distributor",
+  "n": 12,
+  "name": "Supplier price change",
+  "started_by": "The supplier, sending a new price list with an effective date",
+  "steps": [
+   "Load the new list and match supplier codes to SKUs",
+   "Show the change per item and the margin it leaves",
+   "Buyer negotiates, or buys ahead at the old price",
+   "Approve new costs from the effective date",
+   "Commercial manager decides new selling prices by customer list",
+   "Tell the sales reps before the date"
+  ],
+  "states": [
+   "received",
+   "under review",
+   "negotiating",
+   "approved",
+   "in force",
+   "rejected"
+  ],
+  "changes": "New orders use the new cost and new sales use the new price list from their dates; open orders keep the confirmed price",
+  "goes_wrong": "The list has 1,200 items and 30 are matched to the wrong SKU; cost rises and the selling price stays, so the item is sold at a loss; the new price is applied to orders confirmed before the date",
+  "never": "A new cost rewrites the cost or margin of sales already made"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 1,
+  "name": "Enabling a company to invoice electronically",
+  "started_by": "The owner of the small company or its accountant",
+  "steps": [
+   "Register tax ID, legal name, tax regime and responsibilities",
+   "Validate them against the tax authority's registry",
+   "Obtain or load the digital signature certificate",
+   "Send the test documents that the authority requires",
+   "Request and associate the numbering range with prefix and validity",
+   "Switch from test to production"
+  ],
+  "states": [
+   "registered",
+   "certificate pending",
+   "in testing",
+   "enabled",
+   "numbering associated",
+   "in production",
+   "suspended"
+  ],
+  "changes": "The company can issue legally valid invoices from its first authorised number",
+  "goes_wrong": "The legal name does not match the tax registry; the numbering range was authorised but never associated with the software; the certificate belongs to a former legal representative",
+  "never": "A test document reaches a real customer as a valid invoice, or one company signs with another's certificate"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 2,
+  "name": "Issuing an electronic invoice",
+  "started_by": "The owner, the clerk, or the shop's sales system after a sale",
+  "steps": [
+   "Choose the customer with tax ID and email",
+   "Add items with quantity, price, discount and tax rate",
+   "Compute taxes and withholdings, and set cash or credit terms",
+   "Take the next number, build the XML and sign it",
+   "Send it to the tax authority for validation",
+   "Deliver the validated XML and PDF with its unique code and QR to the customer"
+  ],
+  "states": [
+   "draft",
+   "signed",
+   "sent to authority",
+   "validated",
+   "rejected",
+   "delivered",
+   "delivery failed"
+  ],
+  "changes": "There is a valid tax document with a unique code, a receivable for the total, and tax to declare",
+  "goes_wrong": "The customer's tax ID or a rounding of the tax by one cent makes the authority reject it; the invoice is valid but the email bounces; the clerk uses the wrong tax rate for the product",
+  "never": "Two invoices carry the same number, or a validated invoice is edited or deleted"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 3,
+  "name": "Tax authority unavailable: contingency",
+  "started_by": "The invoicing system, when the authority's service does not answer or answers with errors",
+  "steps": [
+   "Detect that the failure is the authority's and not in the document",
+   "Mark the documents as issued in contingency",
+   "Give the customer the document with the contingency mark",
+   "Keep them in a queue with original date and time",
+   "Send them when the service returns, inside the legal window, commonly 48 hours",
+   "Record validation or correct those rejected"
+  ],
+  "states": [
+   "waiting",
+   "issued in contingency",
+   "queued",
+   "sent late",
+   "validated",
+   "rejected after contingency",
+   "out of time"
+  ],
+  "changes": "The shop keeps selling during the outage and every sale ends with a validated document",
+  "goes_wrong": "A timeout is taken as a rejection and the invoice is sent again under a second number; the queue is forgotten and the window passes; a document delivered to the customer is rejected afterwards",
+  "never": "A document whose answer is unknown is reissued with a new number before asking the authority for its status"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 4,
+  "name": "Credit note on a validated invoice",
+  "started_by": "The clerk, when goods are returned, a price was wrong or the invoice must be annulled",
+  "steps": [
+   "Find the original invoice and its unique code",
+   "Choose the reason: return, annulment, discount or price adjustment",
+   "Select items or amount, at most what remains uncredited",
+   "Issue, sign and validate the note",
+   "Send it to the customer",
+   "Lower the receivable, or refund or leave a balance if it was already paid"
+  ],
+  "states": [
+   "draft",
+   "validated",
+   "applied",
+   "balance in favour",
+   "refunded"
+  ],
+  "changes": "The original stays as issued, and the sale, tax and debt are reduced by the note",
+  "goes_wrong": "The note is issued without a reference to the invoice; the invoice was already assigned to a factor; the buyer had claimed the tax and the periods do not match",
+  "never": "The credit notes of an invoice add up to more than the invoice"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 5,
+  "name": "Buyer accepts or disputes the invoice",
+  "started_by": "The buyer, on receiving a credit invoice; in Colombia, for example, through events registered with the tax authority",
+  "steps": [
+   "Acknowledge receipt of the invoice",
+   "Confirm receipt of the goods or service",
+   "Accept expressly, or claim within the period, for example 3 working days",
+   "If the period passes in silence, record tacit acceptance",
+   "Seller answers a claim with a credit note or evidence"
+  ],
+  "states": [
+   "delivered",
+   "receipt acknowledged",
+   "goods received",
+   "accepted",
+   "tacitly accepted",
+   "claimed"
+  ],
+  "changes": "The invoice becomes firm and can be collected or assigned as a security, or it is in dispute and is not chased as a normal debt",
+  "goes_wrong": "The buyer's payables department ignores the event and the invoice cannot be assigned; the claim arrives by phone and not through the formal channel; tacit acceptance is declared without proof of delivery of the goods",
+  "never": "An invoice that the buyer claimed in time is presented as accepted"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 6,
+  "name": "Payment reminders",
+  "started_by": "The collection agent or automatic schedule, by days to due date: 3 before, on the day, 5, 15 and 30 after",
+  "steps": [
+   "Select unpaid invoices without a dispute or a live promise",
+   "Choose the channel and tone by age of debt and customer history",
+   "Send a message by email or WhatsApp with amount, invoice and payment link",
+   "Read the answer: will pay, already paid, disputes, asks for time",
+   "Record the outcome and set the next contact"
+  ],
+  "states": [
+   "not due",
+   "due",
+   "reminded",
+   "answered",
+   "promise",
+   "disputed",
+   "paid",
+   "unreachable"
+  ],
+  "changes": "The debtor knows what it owes and how to pay, and the next action has a date",
+  "goes_wrong": "The customer paid yesterday and still gets the reminder; the contact is the shopkeeper who no longer works there; five invoices bring five messages the same morning",
+  "never": "A debtor is contacted outside the legal hours or frequency, threatened, or has the debt disclosed to a third party"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 7,
+  "name": "Promise to pay and payment plan",
+  "started_by": "The debtor, answering a reminder, or the collector who offers it",
+  "steps": [
+   "Agree amount and date, or a number of instalments",
+   "Check it against the owner's limits, for example at most 3 instalments and 60 days",
+   "Record the agreement and send it in writing",
+   "Pause ordinary reminders until the date",
+   "On the date, check whether money came in",
+   "Close it as kept, or as broken and resume collection"
+  ],
+  "states": [
+   "proposed",
+   "agreed",
+   "current",
+   "partly kept",
+   "kept",
+   "broken"
+  ],
+  "changes": "The debt has a new expected date without changing the invoice, and the debtor's history shows whether it keeps its word",
+  "goes_wrong": "The debtor pays half and the plan is marked as broken; the promise is agreed by someone with no authority to pay; endless new promises hide a debt of 120 days",
+  "never": "An agent grants a discount or term that the creditor did not authorise"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 8,
+  "name": "Applying a payment to invoices",
+  "started_by": "A bank movement, a payment link notification or a receipt that the customer sends",
+  "steps": [
+   "Read amount, date, reference and payer",
+   "Look for the customer and its open invoices",
+   "Match by reference, by exact amount or by the oldest debt",
+   "Account for withholdings the customer deducted, with their certificates",
+   "Apply it to one or several invoices",
+   "Leave the rest as an advance or as unidentified"
+  ],
+  "states": [
+   "received",
+   "identified",
+   "partially applied",
+   "applied",
+   "unidentified",
+   "reversed"
+  ],
+  "changes": "The invoices are paid in full or in part, their reminders stop, and the customer's balance matches the bank",
+  "goes_wrong": "A transfer of 4,870,000 arrives for an invoice of 5,000,000 because of withholdings and is taken as a partial payment; the parent company pays and nobody recognises the name; a screenshot is accepted and the money never came",
+  "never": "A payment is applied twice, or an invoice is marked as paid on a screenshot alone"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 9,
+  "name": "Recurring monthly invoices",
+  "started_by": "The schedule that the owner set, for example the 1st of each month for 80 maintenance customers",
+  "steps": [
+   "Take the active contracts of the period",
+   "Add variable consumption, new prices and proration",
+   "Show a preview with changes against last month",
+   "Issue and validate them in a batch",
+   "Send each with its payment link",
+   "List those that failed for correction"
+  ],
+  "states": [
+   "scheduled",
+   "previewed",
+   "issuing",
+   "issued",
+   "failed",
+   "skipped"
+  ],
+  "changes": "Each active contract has exactly one invoice for the period and its receivable",
+  "goes_wrong": "A contract that ended last month is invoiced; the batch stops at number 47 and is run again from the start; the annual increase was not loaded",
+  "never": "A contract is invoiced twice for the same period"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 10,
+  "name": "Selling an invoice to a factor",
+  "started_by": "The owner, who needs cash before the 60 or 90 days of the term",
+  "steps": [
+   "Choose accepted, undisputed invoices that are not yet due",
+   "Send them to the factor with buyer and due date",
+   "Factor assesses the buyer and offers an advance, such as 85 percent, and a rate",
+   "Owner accepts and the assignment is registered and notified to the buyer",
+   "Factor pays the advance",
+   "Buyer pays the factor at maturity and the remainder is settled"
+  ],
+  "states": [
+   "eligible",
+   "offered",
+   "quoted",
+   "assigned",
+   "advanced",
+   "paid by buyer",
+   "settled",
+   "returned unpaid"
+  ],
+  "changes": "The company has cash today, the factor is the holder of the invoice, and the buyer must pay the factor",
+  "goes_wrong": "The buyer pays the old account of the seller; the buyer deducts a credit note issued after the assignment; the buyer does not pay and the contract has recourse against the seller",
+  "never": "The same invoice is assigned to two factors"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 11,
+  "name": "Receiving and booking supplier invoices",
+  "started_by": "A supplier, whose electronic invoice reaches the company's reception mailbox",
+  "steps": [
+   "Read the XML and verify its unique code with the authority",
+   "Check that the tax ID of the buyer is the company's",
+   "Classify the expense and its taxes and withholdings",
+   "Send the acknowledgement and acceptance events",
+   "Schedule its payment",
+   "Pass it to the accountant"
+  ],
+  "states": [
+   "received",
+   "verified",
+   "classified",
+   "acknowledged",
+   "accepted",
+   "claimed",
+   "scheduled",
+   "paid"
+  ],
+  "changes": "The purchase is a payable and a deductible cost with a valid support",
+  "goes_wrong": "The invoice sits in the owner's personal mail and the period to claim passes; only a PDF without XML arrives; a fraudster sends a similar invoice with another bank account",
+  "never": "The bank account of a supplier is changed because an email or an invoice says so, without confirming it by another channel"
+ },
+ {
+  "business": "electronic invoicing and collections for small companies",
+  "n": 12,
+  "name": "Monthly close and tax figures for the accountant",
+  "started_by": "The accountant, in the first days of the month",
+  "steps": [
+   "Compare invoices and notes issued with those the authority holds",
+   "Look for gaps in the numbering and documents without an answer",
+   "Compute tax charged, tax paid and withholdings",
+   "Reconcile receivables with the bank",
+   "Export the books and draft the return",
+   "Lock the period"
+  ],
+  "states": [
+   "open",
+   "under review",
+   "with differences",
+   "reconciled",
+   "locked",
+   "return filed"
+  ],
+  "changes": "The tax to pay is known and supported, and the documents of the month no longer change",
+  "goes_wrong": "A rejected invoice was counted as a sale; a credit note of the next month is put in this one; withholding certificates from customers are missing and the credit is lost",
+  "never": "A document is added with a date inside a period whose return was already filed, without a correction of the return"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 1,
+  "name": "Monthly or fortnightly payroll run",
+  "started_by": "The payroll analyst, by the pay calendar, for example cut-off on the 25th and pay on the 30th",
+  "steps": [
+   "Open the period and lock the cut-off of changes",
+   "Bring in salaries, hours, leave, commissions and loans",
+   "Compute gross pay, social security, income tax and other deductions",
+   "Compare each net pay with the last period and explain large changes",
+   "HR and finance approve the totals",
+   "Close it and produce payslips, bank file and accounting entry"
+  ],
+  "states": [
+   "open",
+   "cut off",
+   "calculated",
+   "under review",
+   "approved",
+   "paid",
+   "closed"
+  ],
+  "changes": "Every employee has a fixed net pay for the period, and the company owes salaries, taxes and contributions",
+  "goes_wrong": "The overtime of one site arrives after the cut-off; a person who left is still paid; a parameter such as the minimum wage is still last year's",
+  "never": "A closed payroll is recalculated in place; corrections go in as adjustments in a later or special run"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 2,
+  "name": "Hiring a person onto payroll",
+  "started_by": "HR, when a candidate signs the contract",
+  "steps": [
+   "Collect identity, bank account, tax form and contract terms",
+   "Register the employee with health, pension, risk insurer and family fund, or the local equivalents, before the first day",
+   "Set salary, schedule, cost centre and manager",
+   "Compute the first pay in proportion to the days worked",
+   "Check the bank account with a validation"
+  ],
+  "states": [
+   "signed",
+   "documents pending",
+   "registered",
+   "active",
+   "first pay done"
+  ],
+  "changes": "The person is insured from day one, and appears in the payroll with entitlement to leave that starts to accrue",
+  "goes_wrong": "Registration with the risk insurer is made after the first day and an accident is not covered; the start date is typed one month later; the account number has a digit wrong",
+  "never": "A person starts work without the mandatory social security registration"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 3,
+  "name": "Holiday request",
+  "started_by": "The employee, choosing dates on the phone or asking the assistant for them",
+  "steps": [
+   "Show accrued balance and days already booked",
+   "Count working days in the range, leaving out public holidays and rest days",
+   "Check notice period and how many of the team are away",
+   "Manager approves, refuses or proposes other dates",
+   "Reserve the days from the balance",
+   "Send it to the payroll of the period in which it falls"
+  ],
+  "states": [
+   "requested",
+   "approved",
+   "refused",
+   "scheduled",
+   "being taken",
+   "taken",
+   "cancelled"
+  ],
+  "changes": "The days are taken out of the balance, the team calendar shows the absence, and pay for those days uses the holiday base",
+  "goes_wrong": "The manager never answers and the employee buys tickets; the count uses calendar days in place of working days; half the shift is away in the same week",
+  "never": "Approved holiday is cancelled by the company without telling the employee and recording the reason"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 4,
+  "name": "Sick leave",
+  "started_by": "The employee or a relative, who reports the illness and sends the medical certificate",
+  "steps": [
+   "Report the absence on the first day",
+   "Receive the certificate with dates and origin: common illness, work accident or maternity",
+   "Validate issuer and dates",
+   "Split the days between those the employer pays and those the insurer pays",
+   "Pay the employee the percentage by law",
+   "Claim the money from the insurer and reconcile it"
+  ],
+  "states": [
+   "reported",
+   "certificate pending",
+   "validated",
+   "paid",
+   "claimed",
+   "reimbursed",
+   "refused by insurer",
+   "extended"
+  ],
+  "changes": "The absence is justified, pay is computed at the sick rate, and the insurer owes the company its part",
+  "goes_wrong": "The certificate never arrives and the days become unpaid absence; an extension is loaded as a new illness and restarts the days at the employer's cost; claims against the insurer are not filed and expire",
+  "never": "The diagnosis is shown to the manager or the team"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 5,
+  "name": "Overtime and shifts to pay",
+  "started_by": "The shift supervisor, or the clock when a person works beyond the schedule",
+  "steps": [
+   "Bring in clock marks and match them to the planned shift",
+   "Resolve missing or duplicate marks",
+   "Classify the hours: day, night, Sunday, holiday",
+   "Supervisor approves overtime against the weekly legal limit",
+   "Apply the surcharge of each type",
+   "Send hours to the payroll before the cut-off"
+  ],
+  "states": [
+   "marked",
+   "incomplete",
+   "classified",
+   "approved",
+   "rejected",
+   "sent to payroll"
+  ],
+  "changes": "Approved hours are a payable amount per type of hour on the employee's next payslip",
+  "goes_wrong": "A person forgets to clock out and shows 19 hours; a shift from 22:00 to 06:00 is split across two days and half the night surcharge is lost; overtime is worked but was never authorised",
+  "never": "Hours that were worked are deleted to stay within the limit or the budget"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 6,
+  "name": "Salary change",
+  "started_by": "The manager or HR: raise, promotion or annual increase",
+  "steps": [
+   "Propose the new salary with effective date and reason",
+   "Check it against the pay band and the budget",
+   "Approve it by the manager's manager and HR",
+   "Sign the amendment or send the letter",
+   "Apply it from the date, splitting the period if it falls in the middle",
+   "Compute arrears if the date is in the past"
+  ],
+  "states": [
+   "proposed",
+   "approved",
+   "refused",
+   "communicated",
+   "in force"
+  ],
+  "changes": "The salary has a new value from a date, the history keeps the old one, and contributions follow",
+  "goes_wrong": "The raise is approved after the cut-off and arrears are forgotten; the new amount is put over the old one and past periods come out changed; the employee hears about it before it is approved",
+  "never": "A person can approve or enter a change to their own salary"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 7,
+  "name": "Paying salaries through the bank",
+  "started_by": "The treasurer, with the approved payroll",
+  "steps": [
+   "Generate the bank file with account, identity and net pay",
+   "Check that count and total equal the approved payroll",
+   "Two authorised people release it at the bank",
+   "Bank returns accepted and rejected payments",
+   "Correct the rejected accounts and pay them the same day",
+   "Mark each payslip as paid"
+  ],
+  "states": [
+   "file generated",
+   "awaiting release",
+   "sent",
+   "paid",
+   "rejected",
+   "repaid"
+  ],
+  "changes": "The money is in the employees' accounts and the salary debt is cleared one by one",
+  "goes_wrong": "Three accounts are closed and return the money; the file is uploaded twice after a timeout; the total does not match because someone was changed after approval",
+  "never": "The same net pay leaves the company twice"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 8,
+  "name": "Employee changes bank account",
+  "started_by": "The employee, in the portal or by message to HR",
+  "steps": [
+   "Receive the new account and bank",
+   "Verify the identity with a second factor or a call to the known number",
+   "Check that the holder of the account is the employee",
+   "Notify the old email and phone of the change",
+   "Apply it from the next payroll that is not cut off"
+  ],
+  "states": [
+   "requested",
+   "verifying",
+   "confirmed",
+   "in force",
+   "rejected"
+  ],
+  "changes": "The next salary goes to the new account, and there is a record of who asked and how it was verified",
+  "goes_wrong": "A fraudster writes to HR from a similar email and takes a salary; the change comes after the bank file was generated; the account is a relative's and the bank rejects it",
+  "never": "The account is changed on the strength of an email alone"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 9,
+  "name": "Garnishment or loan deduction",
+  "started_by": "A court, a tax agency or the employee fund, by an order or authorisation signed by the employee",
+  "steps": [
+   "Register the order with amount or percentage, beneficiary and priority",
+   "Check the legal cap, for example a fifth of what exceeds the minimum wage, or up to half for child support",
+   "Deduct in each payroll by order of priority",
+   "Pay the beneficiary with the reference of the case",
+   "Follow the balance until it is paid or lifted"
+  ],
+  "states": [
+   "received",
+   "active",
+   "limited by cap",
+   "suspended",
+   "completed",
+   "lifted"
+  ],
+  "changes": "Part of the net pay goes to a third party every period and the debt falls",
+  "goes_wrong": "Two orders together leave the employee under the protected minimum; deduction continues after the last instalment; an order from the court is ignored and the company becomes liable",
+  "never": "The deductions leave the employee with less than the legally protected pay"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 10,
+  "name": "Termination and final settlement",
+  "started_by": "HR, by resignation, dismissal, end of contract or agreement",
+  "steps": [
+   "Record last day and cause",
+   "Compute pending salary, accrued unused holiday, bonuses and severance by cause",
+   "Subtract loans and advances that the employee authorised",
+   "Review and sign the settlement",
+   "Pay it within the legal time",
+   "Deregister from social security and close accesses"
+  ],
+  "states": [
+   "notice given",
+   "calculated",
+   "in review",
+   "signed",
+   "paid",
+   "disputed"
+  ],
+  "changes": "The employment ends, nothing remains owed, and the person has work certificate and settlement",
+  "goes_wrong": "The cause is entered as resignation and the indemnity is missing; holiday taken but not recorded is paid again; payment is late and a daily penalty runs, as in Colombia",
+  "never": "The person is taken off payroll with their settlement unpaid and no one responsible for it"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 11,
+  "name": "Social security and tax filing",
+  "started_by": "The payroll analyst, after closing the month and before the due date by company tax ID",
+  "steps": [
+   "Compute the contribution base of each person with salary, leave and absences",
+   "Mark entries, exits, sick leave and unpaid leave",
+   "Build the unified form or the tax return",
+   "Validate it with the operator and correct the errors",
+   "Finance pays it",
+   "Keep the proof and reconcile with what was deducted"
+  ],
+  "states": [
+   "prepared",
+   "with errors",
+   "validated",
+   "paid",
+   "corrected",
+   "overdue"
+  ],
+  "changes": "Employees are covered for the month, and what was withheld from them has reached the funds and the tax office",
+  "goes_wrong": "A person is filed at the wrong health provider and their contribution goes nowhere; unpaid leave is not marked and pays in full; it is paid after the due date with interest and coverage is suspended",
+  "never": "Money that was withheld from employees is not handed over"
+ },
+ {
+  "business": "payroll and leave",
+  "n": 12,
+  "name": "Employee disputes a payslip",
+  "started_by": "The employee, who sees less money than expected and asks in chat or at HR",
+  "steps": [
+   "Employee points to the period and the line",
+   "Explain the line with its inputs: hours, days, rate and legal rule",
+   "Compare with clock marks, leave and contract",
+   "Accept or refuse with a written reason",
+   "If accepted, add an adjustment to the next payroll or a special payment",
+   "Send a corrected payslip"
+  ],
+  "states": [
+   "raised",
+   "under review",
+   "explained",
+   "accepted",
+   "refused",
+   "adjusted"
+  ],
+  "changes": "The employee understands the figure or gets the difference, and the original payslip is kept with its adjustment",
+  "goes_wrong": "HR answers when the next payroll is already closed; the same missing overtime repeats each fortnight because the cause is not corrected; an overpayment is deducted all at once",
+  "never": "The answer to one employee reveals another's salary"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 1,
+  "name": "Lead capture and assignment",
+  "started_by": "A person who fills in a form, writes on WhatsApp or leaves a card at a fair",
+  "steps": [
+   "Record name, company, contact, source and consent",
+   "Look for the same person or company in the base",
+   "Score by size, sector and stated need",
+   "Assign by territory, product or turn",
+   "Rep makes first contact within the agreed time, such as 15 minutes for a web lead",
+   "Reassign if nobody acts"
+  ],
+  "states": [
+   "new",
+   "duplicate",
+   "assigned",
+   "contacted",
+   "unreachable",
+   "returned to marketing"
+  ],
+  "changes": "The lead has one owner and a clock on its first contact, and its source is known",
+  "goes_wrong": "The lead waits from Friday evening until Monday; two reps call the same company; the form is full of false data and spoils the campaign figures",
+  "never": "A lead stays without an owner, or a person who asked not to be contacted is assigned for outreach"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 2,
+  "name": "Lead qualification",
+  "started_by": "The development rep or an AI agent, in the first conversation",
+  "steps": [
+   "Ask about need, budget, who decides and when",
+   "Check that the company fits the ideal profile",
+   "Score or mark it by the agreed criteria",
+   "Book a meeting with the account executive, or set it aside with a reason",
+   "Hand over the notes of the conversation",
+   "Executive accepts or returns it"
+  ],
+  "states": [
+   "contacted",
+   "in conversation",
+   "qualified",
+   "disqualified",
+   "nurture",
+   "accepted by sales"
+  ],
+  "changes": "Sales has a real opportunity with a next meeting, or the lead goes to nurture with a date to return",
+  "goes_wrong": "Curious people are passed to meet the meeting quota; the executive gets there and asks everything again; a lead that says next year is discarded and is never called again",
+  "never": "The agent invents a price, a feature or a date to get the meeting"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 3,
+  "name": "Moving an opportunity through stages",
+  "started_by": "The account executive, after each meeting or commitment of the customer",
+  "steps": [
+   "Create the opportunity with amount, expected close and contacts",
+   "Record what the customer did: demo seen, access to the decision maker, criteria agreed",
+   "Move stage when its exit criterion is met",
+   "Set the next step with a date",
+   "Manager reviews those that have not moved for 30 days"
+  ],
+  "states": [
+   "discovery",
+   "demo",
+   "proposal",
+   "negotiation",
+   "verbal yes",
+   "won",
+   "lost",
+   "stalled"
+  ],
+  "changes": "The probability and the date in the forecast reflect what the customer has done, and there is a next step",
+  "goes_wrong": "The stage moves by the rep's optimism; the close date slips every month end; the only contact leaves the customer and the deal dies in silence",
+  "never": "An opportunity is counted as won without a signature or a purchase order"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 4,
+  "name": "Quote with a discount to approve",
+  "started_by": "The account executive, when the customer asks for a price",
+  "steps": [
+   "Choose products, seats or quantity, term and price list",
+   "Apply the discount the customer asks for",
+   "Compute margin and total, monthly and yearly",
+   "Send it to the manager over 10 percent, and to finance over 25",
+   "Issue version with validity, for example 30 days",
+   "Customer accepts, counters or lets it expire"
+  ],
+  "states": [
+   "draft",
+   "awaiting approval",
+   "approved",
+   "sent",
+   "countered",
+   "accepted",
+   "expired",
+   "superseded"
+  ],
+  "changes": "The company has a price offered and binding for a time, with a record of who approved the discount",
+  "goes_wrong": "The rep promises 30 percent by phone before it is approved; the customer signs version 2 when version 4 was in force; one-time setup is mixed with the monthly fee",
+  "never": "A quote with an unapproved discount reaches the customer"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 5,
+  "name": "Closing a deal and handing it over",
+  "started_by": "The customer, by signing the contract or sending the purchase order",
+  "steps": [
+   "Verify signature, legal name, amount and dates",
+   "Mark it as won with the final amount",
+   "Create the customer with billing data and first invoice request",
+   "Pass the promises made in the sale to the onboarding team",
+   "Hold the kick-off meeting",
+   "Compute the rep's commission"
+  ],
+  "states": [
+   "verbal yes",
+   "out for signature",
+   "signed",
+   "won",
+   "handed over",
+   "onboarding"
+  ],
+  "changes": "The prospect is a customer, billing and service have what they need, and the deal leaves the pipeline",
+  "goes_wrong": "Delivery finds out in the kick-off that sales promised an integration that does not exist; the signer has no power to bind the company; the invoice goes to the wrong entity of the group",
+  "never": "Service starts under terms that differ from those that were signed"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 6,
+  "name": "Losing a deal and learning from it",
+  "started_by": "The account executive, when the customer says no or stops answering",
+  "steps": [
+   "Confirm the no, or close by silence after a last message",
+   "Record reason and competitor chosen",
+   "Manager checks the reason in large deals",
+   "Remove it from the forecast",
+   "Set a date to go back, such as when the rival's contract ends",
+   "Review reasons each quarter"
+  ],
+  "states": [
+   "open",
+   "at risk",
+   "lost to competitor",
+   "lost to no decision",
+   "recycled"
+  ],
+  "changes": "The forecast is cleaner, and there is a reason that can be counted and a date to return",
+  "goes_wrong": "All are marked as lost by price because it is the first option; dead deals stay open so as not to lower the pipeline; the return date arrives and the rep has left",
+  "never": "A lost deal is deleted along with its history"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 7,
+  "name": "Weekly forecast",
+  "started_by": "The sales manager, every Monday or on the last days of the quarter",
+  "steps": [
+   "Each rep classifies the deals: commit, best case, pipeline",
+   "Compare with last week: what came in, slipped, grew or fell",
+   "Manager questions the large ones and their next step",
+   "Adjust the number with judgement",
+   "Send the number to the direction with the gap to quota",
+   "Freeze the picture for later comparison"
+  ],
+  "states": [
+   "open",
+   "submitted",
+   "adjusted",
+   "frozen",
+   "compared with actual"
+  ],
+  "changes": "The company has a committed figure for the period and a list of deals to rescue",
+  "goes_wrong": "Reps hide deals to look good later; one deal of 40 percent of the quota slips and the quarter falls; currencies are mixed in the sum",
+  "never": "The frozen forecast of a past week is rewritten with what is known today"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 8,
+  "name": "Renewal and expansion",
+  "started_by": "The system, 90 days before a contract ends, or the customer success manager",
+  "steps": [
+   "Create the renewal opportunity with the current amount",
+   "Look at usage, open tickets and payment behaviour",
+   "Talk to the sponsor before the notice deadline",
+   "Propose same terms, a price increase or more seats",
+   "Sign the renewal, reduction or cancellation",
+   "Update term and amount"
+  ],
+  "states": [
+   "upcoming",
+   "in conversation",
+   "at risk",
+   "renewed",
+   "expanded",
+   "reduced",
+   "churned"
+  ],
+  "changes": "The contract has a new term and value, or its end is known in advance and planned",
+  "goes_wrong": "The notice period of 60 days passes and the contract renews by itself against the customer's will; the sponsor changed job and the new one knows nothing; the price rise is learnt from the invoice",
+  "never": "A customer who gave notice in time is renewed and charged"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 9,
+  "name": "Merging duplicate accounts",
+  "started_by": "The sales operations analyst or the duplicate detector",
+  "steps": [
+   "Detect likely pairs by domain, tax ID, phone or similar name",
+   "Compare fields and choose the surviving record",
+   "Decide the owner if two reps have it",
+   "Move contacts, activities, deals and quotes to the survivor",
+   "Keep a trace of the old identifiers to undo it"
+  ],
+  "states": [
+   "suspected",
+   "under review",
+   "merged",
+   "not a duplicate",
+   "undone"
+  ],
+  "changes": "One customer has one record with all its history, and one owner",
+  "goes_wrong": "Two branches of a group with the same domain are merged and should be separate; the good phone is replaced by the old one; the merge takes the account from a rep in the middle of a deal",
+  "never": "The merge loses the opt-out of a contact, or it cannot be undone"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 10,
+  "name": "Outreach sequence to cold prospects",
+  "started_by": "The development rep, or an agent, with a list of target accounts",
+  "steps": [
+   "Choose the accounts and contacts by role",
+   "Remove customers, open deals and those who opted out",
+   "Send a series over some three weeks: emails, calls and LinkedIn",
+   "Stop the series as soon as the person answers",
+   "Classify the answer: interested, later, no, wrong person",
+   "Turn the interested ones into leads"
+  ],
+  "states": [
+   "enrolled",
+   "active",
+   "replied",
+   "bounced",
+   "opted out",
+   "finished without answer"
+  ],
+  "changes": "Some accounts enter in conversation, and the rest are marked with what happened",
+  "goes_wrong": "The person answers and still gets the third automatic email; the domain is marked as spam and even invoices stop arriving; the personalised text names the wrong company",
+  "never": "A person who asked to be removed gets another message from any sequence"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 11,
+  "name": "Rep leaves or territory is redistributed",
+  "started_by": "The sales manager, when a rep resigns or areas change",
+  "steps": [
+   "List accounts, open deals, renewals and tasks of the rep",
+   "Assign each to a new owner by territory or size",
+   "Hold a handover on the live deals",
+   "Introduce the new owner to the customer",
+   "Set the rule for commission on deals in progress",
+   "Close the old rep's access"
+  ],
+  "states": [
+   "active",
+   "in handover",
+   "reassigned",
+   "accepted by the new owner"
+  ],
+  "changes": "Every account and deal has an active owner, and it is known who gets paid for what is closed",
+  "goes_wrong": "The rep takes the contact list along; two weeks pass with deals without a next step; both reps claim the commission of the same deal",
+  "never": "Open deals or customer contacts remain with a user who can no longer enter"
+ },
+ {
+  "business": "sales pipeline (CRM)",
+  "n": 12,
+  "name": "Commission calculation",
+  "started_by": "Sales operations, at the end of the month or quarter",
+  "steps": [
+   "Take the deals won, or invoices collected, by the plan",
+   "Assign the credit, with splits such as 70/30 between two reps",
+   "Apply rate and accelerator over 100 percent of quota",
+   "Subtract clawbacks of customers who cancelled within the first months",
+   "Rep reviews the statement and disputes",
+   "Approve and send it to payroll"
+  ],
+  "states": [
+   "calculated",
+   "published",
+   "disputed",
+   "adjusted",
+   "approved",
+   "sent to payroll"
+  ],
+  "changes": "Each rep has an agreed variable pay for the period, with the deals that explain it",
+  "goes_wrong": "The plan changed in the middle of the quarter and the rule is applied backwards; one deal is credited in full to two people; commission is paid on a customer who never pays",
+  "never": "Commission is changed after approval without a visible adjustment"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 1,
+  "name": "Master plan to production orders",
+  "started_by": "The planner, each week, with customer orders, forecast and stock",
+  "steps": [
+   "Sum firm orders and forecast by product and week",
+   "Subtract finished stock and orders in process",
+   "Explode the bill of materials to get components and dates",
+   "Check hours available on the bottleneck machine",
+   "Move or split what does not fit",
+   "Firm the orders of the next two weeks"
+  ],
+  "states": [
+   "planned",
+   "overloaded",
+   "firmed",
+   "rescheduled",
+   "cancelled"
+  ],
+  "changes": "There is a set of firm production orders with quantity and date, and requirements for purchasing",
+  "goes_wrong": "The bill of materials has the old component and buys what is not needed; the plan assumes 100 percent of the capacity and the line gives 75; a rush order from sales breaks the firm weeks",
+  "never": "An order that is already on the floor changes quantity by itself in the next planning run"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 2,
+  "name": "Releasing a production order",
+  "started_by": "The planner or the shift supervisor, when the start date is near",
+  "steps": [
+   "Check that all the components are available, not only on order",
+   "Freeze the version of the bill of materials and routing",
+   "Reserve materials",
+   "Issue the order, lot number and drawings or recipe",
+   "Confirm mould, tooling and staff",
+   "Send it to the line"
+  ],
+  "states": [
+   "firmed",
+   "short of material",
+   "released",
+   "on the floor",
+   "held"
+  ],
+  "changes": "The order can start, its materials are taken, and it has a lot number and a fixed version",
+  "goes_wrong": "It is released with one screw missing and stands half done on the floor; an old drawing revision is printed; the only mould is in maintenance",
+  "never": "An order is made with a recipe or drawing revision that is no longer in force"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 3,
+  "name": "Issuing materials to the line",
+  "started_by": "The warehouse, from the released order's pick list",
+  "steps": [
+   "Pick components by lot, first expired first out",
+   "Scan lot against order",
+   "Deliver to the line and the operator confirms",
+   "Record extra issues with a reason",
+   "Return the leftovers at the end",
+   "In automatic lines, deduct by backflush from the units reported"
+  ],
+  "states": [
+   "requested",
+   "picked",
+   "delivered",
+   "extra issued",
+   "returned",
+   "consumed"
+  ],
+  "changes": "The components leave the warehouse and are part of the cost of work in process, with their lots traced",
+  "goes_wrong": "The operator takes a roll from the shelf without scanning; backflush deducts the theoretical 100 kg and 112 were used; two lots of dye are mixed in one batch",
+  "never": "A component lot blocked by quality enters production"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 4,
+  "name": "Machine setup and first piece",
+  "started_by": "The setter, on changing from one product to another",
+  "steps": [
+   "Stop the machine and take off the previous tooling",
+   "Fit the mould, blade or programme and set parameters",
+   "Clean, and verify there is no allergen or colour left if it applies",
+   "Run the first pieces and measure them",
+   "Quality approves the first piece",
+   "Begin the count of good production"
+  ],
+  "states": [
+   "changeover",
+   "adjusting",
+   "first piece under inspection",
+   "approved",
+   "rejected",
+   "running"
+  ],
+  "changes": "The machine is ready for the new product and the minutes of changeover are recorded",
+  "goes_wrong": "Setup planned for 40 minutes takes 2 hours; parameters are kept in the setter's notebook and he is on leave; production starts before quality measures and 300 pieces are scrapped",
+  "never": "Series production runs without an approved first piece"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 5,
+  "name": "Reporting production on the shift",
+  "started_by": "The operator, at each pallet or hour, or the machine's counter",
+  "steps": [
+   "Identify order, operation and operator",
+   "Record good units, scrap by cause and rework",
+   "Record the start and end times",
+   "Compare with the standard rate, for example 420 per hour",
+   "Hand the open order over to the next shift",
+   "Close the operation when the quantity is reached"
+  ],
+  "states": [
+   "operation pending",
+   "running",
+   "paused",
+   "partly complete",
+   "complete"
+  ],
+  "changes": "Progress of the order is known by operation, the next step can begin, and labour and machine time are charged",
+  "goes_wrong": "Everything is reported at the end of the shift from memory; good units reported at operation 20 exceed those of operation 10; the counter counts scrap as good",
+  "never": "More good units leave an operation than entered it"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 6,
+  "name": "Machine breakdown",
+  "started_by": "The operator, who presses the andon, or a sensor that detects the stop",
+  "steps": [
+   "Stop and mark the machine as down with a symptom",
+   "Call maintenance and measure time of response",
+   "Lock out the energy before opening the machine",
+   "Diagnose, take the spare part and repair",
+   "Test it and quality approves the restart",
+   "Planner moves the orders to another line"
+  ],
+  "states": [
+   "running",
+   "down",
+   "waiting for maintenance",
+   "under repair",
+   "waiting for spare",
+   "released",
+   "rescheduled"
+  ],
+  "changes": "The machine produces again, the lost minutes have a cause, and affected orders have a new date",
+  "goes_wrong": "The bearing is not in stock and takes 10 days; the stop is recorded as other and nobody learns; the operator restarts without telling and it fails again",
+  "never": "The machine is energised while somebody is working inside it"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 7,
+  "name": "Quality inspection and nonconformity",
+  "started_by": "The inspector, by sampling plan every so many units or at the end of the lot",
+  "steps": [
+   "Take the sample that the plan indicates",
+   "Measure the characteristics against tolerance, for example 25.00 mm plus or minus 0.05",
+   "If it fails, block the lot and the units since the last good check",
+   "Decide: rework, use as is with concession, downgrade or scrap",
+   "Find the cause and open a corrective action",
+   "Release or remove the lot"
+  ],
+  "states": [
+   "pending inspection",
+   "conforming",
+   "blocked",
+   "in review",
+   "rework",
+   "accepted by concession",
+   "scrapped",
+   "released"
+  ],
+  "changes": "The lot has a verdict with measurements and a signature, and only what conforms goes on",
+  "goes_wrong": "The gauge is out of calibration for two months; the lot was shipped before the result; the same defect returns because the action was only to retrain the operator",
+  "never": "A blocked lot is shipped or used without a signed disposition"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 8,
+  "name": "Outsourced operation",
+  "started_by": "The planner, when a step such as plating, heat treatment or dyeing is done outside",
+  "steps": [
+   "Create the service order linked to the production order",
+   "Send the semi-finished pieces with a delivery note",
+   "Subcontractor confirms date",
+   "Receive the pieces and count good, rejected and lost",
+   "Inspect the treatment with its certificate",
+   "Pay the service and continue the routing"
+  ],
+  "states": [
+   "to send",
+   "at subcontractor",
+   "late",
+   "partially returned",
+   "returned",
+   "inspected"
+  ],
+  "changes": "The pieces come back transformed, their value includes the service, and it is known where each batch was",
+  "goes_wrong": "500 pieces go out and 488 come back; the subcontractor mixes two customers' batches; the 5 days become 12 and the assembly line stops",
+  "never": "Pieces at the subcontractor's site disappear from the inventory of the company"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 9,
+  "name": "Finished goods receipt and order close",
+  "started_by": "The line supervisor, when the last operation is complete",
+  "steps": [
+   "Pack, label and assign pallets with lot and date",
+   "Deliver to the finished goods warehouse and count",
+   "Compare the quantity made with the one ordered",
+   "Return the materials left over",
+   "Compare real cost with standard: material, labour, machine",
+   "Close the order and explain the variance"
+  ],
+  "states": [
+   "complete",
+   "received",
+   "under review",
+   "closed",
+   "closed short"
+  ],
+  "changes": "There is finished stock available with lot and cost, work in process falls to zero, and the variance is known",
+  "goes_wrong": "The order stays open for weeks with 3 units pending; labels carry the lot of the previous order; scrap was not reported and the yield looks impossible",
+  "never": "Time or material is charged to an order that is closed"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 10,
+  "name": "Lot traceability and recall",
+  "started_by": "A customer complaint, a supplier notice or an audit exercise",
+  "steps": [
+   "Start with the lot of the finished product or of the component",
+   "Go back to raw material lots, machine, shift and inspections",
+   "Go forward to all the lots and customers with the same component",
+   "Block what remains in stock",
+   "Notify customers and the authority if required",
+   "Collect, count and decide the destination"
+  ],
+  "states": [
+   "complaint received",
+   "tracing",
+   "scope defined",
+   "blocked",
+   "notified",
+   "recovered",
+   "closed"
+  ],
+  "changes": "The affected lots and customers are known, no more leaves the plant, and what was recovered is reconciled with what was sold",
+  "goes_wrong": "One lot of rework was mixed without a record and the scope widens to a month; the paper records take 3 days when 4 hours are required; customers have already used it",
+  "never": "An affected lot is left out of the notice because the record was incomplete"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 11,
+  "name": "Engineering change",
+  "started_by": "Engineering, by a design improvement, a component out of production or a claim",
+  "steps": [
+   "Raise the change with the reason and the parts affected",
+   "Evaluate stock of the old part, tooling, cost and customer approval",
+   "Approve by engineering, quality, production and purchasing",
+   "Issue the new revision of drawing, bill of materials and routing",
+   "Fix the point of effect: date, lot or when the old stock runs out",
+   "Withdraw the old documents from the floor"
+  ],
+  "states": [
+   "proposed",
+   "in evaluation",
+   "approved",
+   "rejected",
+   "effective",
+   "superseded"
+  ],
+  "changes": "From a known lot, the product is made with the new revision, and the earlier ones keep their own",
+  "goes_wrong": "The new revision takes effect with 8,000 old parts in stock; purchasing keeps ordering the old one; a drawing copy stays taped to the machine",
+  "never": "Two revisions that are not interchangeable are mixed in one lot without a mark"
+ },
+ {
+  "business": "production orders in a factory",
+  "n": 12,
+  "name": "Preventive maintenance stop",
+  "started_by": "The maintenance plan, by hours of use or strokes, for example every 500 hours or 100,000 strokes",
+  "steps": [
+   "Generate the work order when the meter reaches the threshold",
+   "Agree on a window with production",
+   "Reserve spares and technician",
+   "Lock out, inspect, lubricate and replace what the list says",
+   "Record readings and findings",
+   "Return the machine and reset the meter"
+  ],
+  "states": [
+   "upcoming",
+   "scheduled",
+   "postponed",
+   "overdue",
+   "in progress",
+   "done"
+  ],
+  "changes": "The machine has a new interval, its history grows, and the plan takes into account those hours of stop",
+  "goes_wrong": "Production postpones it three times and the machine breaks in the peak week; the checklist is signed without doing it; the meter is not updated and the notice comes late",
+  "never": "A safety-critical inspection, such as a press guard or a pressure vessel, passes its limit with the machine still in use"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 1,
+  "name": "Capturing a receipt",
+  "started_by": "The employee, who takes a photo of the ticket at the restaurant or forwards the email of the airline",
+  "steps": [
+   "Upload photo, PDF or electronic invoice",
+   "Read merchant, tax ID, date, total, tax and currency",
+   "Employee corrects what was read badly",
+   "Choose category and project, and attendees if it is a meal",
+   "Compare with receipts already loaded",
+   "Leave it ready to go in a report"
+  ],
+  "states": [
+   "uploaded",
+   "reading",
+   "to review",
+   "ready",
+   "possible duplicate",
+   "unreadable"
+  ],
+  "changes": "The expense exists with its evidence and data, not yet claimed",
+  "goes_wrong": "The thermal paper faded; the tip is left out of the total; the invoice is in the employee's name and not the company's, so the tax cannot be deducted",
+  "never": "A figure read by the machine is changed or accepted without the image being kept"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 2,
+  "name": "Submitting an expense report",
+  "started_by": "The employee, on return from a trip or at month end",
+  "steps": [
+   "Group the expenses of the trip or month",
+   "Separate those paid with own money from those of the company card",
+   "Run the policy check on each line",
+   "Justify the lines marked or take them out",
+   "Declare it true and send it",
+   "Route it to the approver by cost centre and amount"
+  ],
+  "states": [
+   "draft",
+   "with warnings",
+   "submitted",
+   "returned",
+   "approved",
+   "rejected",
+   "paid"
+  ],
+  "changes": "The claim leaves the employee's hands with a total, and somebody has it to decide",
+  "goes_wrong": "The person keeps receipts for 4 months and passes the 60-day limit; the project code is already closed; the approver is on leave and it waits for three weeks",
+  "never": "The amounts or receipts of a submitted report change without returning it to draft and approving again"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 3,
+  "name": "Policy check on a line",
+  "started_by": "The system, at the time that each expense is saved or sent",
+  "steps": [
+   "Take category, amount, city, date and rank of the employee",
+   "Compare with the limit, for example 45 dollars for dinner or 180 a night in that city",
+   "Look at what is not reimbursable: alcohol, fines, minibar",
+   "Check whether a receipt is required above the minimum",
+   "Mark it as within policy, warning or blocked",
+   "Ask for a justification or a prior approval"
+  ],
+  "states": [
+   "within policy",
+   "over limit",
+   "missing receipt",
+   "not reimbursable",
+   "exception requested",
+   "exception granted"
+  ],
+  "changes": "Each line reaches the approver with its verdict and its reason, and the excess is separated",
+  "goes_wrong": "The limit is compared in another currency; a dinner for six is judged as for one; the policy changed yesterday and the trip was last month",
+  "never": "An expense is refused without saying which rule it breaks, or is judged with a policy that was not in force on its date"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 4,
+  "name": "Manager approval",
+  "started_by": "The report that arrives, by email, app or chat, to the employee's manager",
+  "steps": [
+   "See total, lines with warnings and comparison with the trip budget",
+   "Open the doubtful receipts",
+   "Approve all, refuse a line or return it with a question",
+   "If it is over the manager's limit, for example 2,000, it goes to the next level",
+   "If there is no answer in 3 days, remind and then escalate",
+   "Record who, when and from where"
+  ],
+  "states": [
+   "awaiting approval",
+   "question asked",
+   "partly approved",
+   "approved",
+   "rejected",
+   "escalated",
+   "delegated"
+  ],
+  "changes": "The company accepts the expense as its own, and finance can review and pay it",
+  "goes_wrong": "The manager approves 40 reports in a minute without looking; the delegate was not defined and the holiday blocks all; the refused line makes the whole report return",
+  "never": "A person approves their own expense, or a subordinate approves the boss's"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 5,
+  "name": "Finance audit before payment",
+  "started_by": "The accounts analyst, on approved reports, all or a sample by risk",
+  "steps": [
+   "Check that the receipt is valid for tax: tax ID, invoice number, company name",
+   "Look for duplicates between employees and against the card",
+   "Correct account, tax and cost centre",
+   "Look for signs such as round amounts, weekends or a split bill",
+   "Ask for clarification or cut the line",
+   "Release it for payment"
+  ],
+  "states": [
+   "in audit",
+   "information requested",
+   "adjusted",
+   "released",
+   "flagged for fraud"
+  ],
+  "changes": "The expense is ready for accounting with the right tax, and the unsupported part is out",
+  "goes_wrong": "Two colleagues claim the same dinner; the receipt is generated or altered; recoverable tax is lost because the ticket is not an invoice",
+  "never": "The analyst lowers an amount without telling the employee why"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 6,
+  "name": "Reimbursing the employee",
+  "started_by": "The treasurer, on the payment day, for example every Friday or with the payroll",
+  "steps": [
+   "Gather the released reports",
+   "Subtract the advance not yet settled and personal expenses on the card",
+   "Convert to the employee's currency with the rate of the rule",
+   "Pay by transfer or through payroll",
+   "Notify the detail to the employee",
+   "Post the entry and close the report"
+  ],
+  "states": [
+   "released",
+   "scheduled",
+   "paid",
+   "bounced",
+   "offset against advance",
+   "closed"
+  ],
+  "changes": "The employee gets back their money, and the company has the expense and no debt with them",
+  "goes_wrong": "Card expenses are reimbursed as if they had been paid with own money; the rate used is that of the payment and not that of the expense; the transfer bounces and nobody tells",
+  "never": "The same report is paid by transfer and also by payroll"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 7,
+  "name": "Cash advance and its settlement",
+  "started_by": "The employee, before a trip to a place where cards are not accepted",
+  "steps": [
+   "Request amount, reason and dates",
+   "Check that there is no earlier advance unsettled",
+   "Manager approves and treasury delivers it",
+   "Spend and keep the receipts",
+   "Present the settlement within the term, such as 5 working days after return",
+   "Return what is left or receive what is missing"
+  ],
+  "states": [
+   "requested",
+   "approved",
+   "delivered",
+   "awaiting settlement",
+   "overdue",
+   "settled",
+   "deducted from payroll"
+  ],
+  "changes": "The advance stops being a debt of the employee and becomes a supported expense plus money returned",
+  "goes_wrong": "The trip is cancelled and the money is not returned; receipts for 700 come in for an advance of 1,000; the person resigns with an open advance",
+  "never": "An advance is booked as an expense before it is supported"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 8,
+  "name": "Reconciling the corporate card",
+  "started_by": "The card issuer, whose feed brings the movements each day",
+  "steps": [
+   "Load the movement with merchant, amount and card",
+   "Assign it to the holder of the card",
+   "Match it with a receipt by amount, date and merchant",
+   "Ask the holder for missing receipts",
+   "Mark the personal ones to be charged to the employee",
+   "Close the monthly statement and pay the issuer"
+  ],
+  "states": [
+   "authorised",
+   "posted",
+   "matched",
+   "missing receipt",
+   "personal",
+   "disputed",
+   "closed"
+  ],
+  "changes": "Each movement of the statement has a holder, support and account, and the statement balances",
+  "goes_wrong": "The hotel authorises 300 and posts 342 with taxes; the merchant's name is that of the payment gateway and is not recognised; at the close, 15 percent has no receipt",
+  "never": "The employee is reimbursed for a movement that the company already pays to the issuer"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 9,
+  "name": "Pre-approval of a trip",
+  "started_by": "The employee or their assistant, who needs to travel",
+  "steps": [
+   "State destination, dates, reason and customer or project",
+   "Estimate flight, hotel, meals and transport",
+   "Check policy: class, days of anticipation, hotel limit",
+   "Manager approves against the budget",
+   "Book through the agency or the tool",
+   "Link the expenses that come later to the trip"
+  ],
+  "states": [
+   "requested",
+   "approved",
+   "refused",
+   "booked",
+   "under way",
+   "finished",
+   "cancelled"
+  ],
+  "changes": "The trip has an authorised budget, the money is committed, and each later expense has where to go",
+  "goes_wrong": "The approval takes two days and the fare rises 40 percent; the person buys first and asks later; a cancelled trip leaves a ticket credit that nobody uses",
+  "never": "Tickets charged to the company are issued without the approval that the policy demands"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 10,
+  "name": "Mileage and per diem claim",
+  "started_by": "The employee who used their own car or travels with a fixed daily rate",
+  "steps": [
+   "Enter origin, destination and stops, or days and city",
+   "Compute the kilometres with a map",
+   "Subtract the usual commute if the policy says so",
+   "Apply the rate per kilometre, or the daily rate, reduced on the first and last day",
+   "Subtract the meals already provided by the event",
+   "Send the claim with no receipt but with the trip as support"
+  ],
+  "states": [
+   "entered",
+   "calculated",
+   "adjusted",
+   "submitted",
+   "approved",
+   "paid"
+  ],
+  "changes": "The employee has an amount by a rule and not by receipt, taxed only if it exceeds the exempt limit",
+  "goes_wrong": "The person rounds 38 km to 60; the same day has per diem and also a dinner with receipt; the yearly rate changed in January and the old one is used",
+  "never": "Per diem and the real meal are both paid for the same day"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 11,
+  "name": "Disputing an unknown card charge",
+  "started_by": "The holder, who does not recognise a movement, or the fraud alert",
+  "steps": [
+   "Holder marks the charge and says what they know",
+   "Look for receipts, subscriptions and other holders",
+   "Block the card if fraud is suspected",
+   "Open the claim with the issuer within the term, for example 60 days",
+   "Follow up the provisional credit and the answer",
+   "Post the refund, or turn it back into an expense"
+  ],
+  "states": [
+   "flagged",
+   "under investigation",
+   "card blocked",
+   "claimed",
+   "provisional credit",
+   "won",
+   "lost"
+  ],
+  "changes": "The charge is recovered or explained, the statement is balanced, and the card is replaced if necessary",
+  "goes_wrong": "It was a subscription of a person who left; the holder notices it after the term; blocking the card leaves the traveller with no means of payment at the hotel",
+  "never": "The disputed charge is approved as a business expense only to close the month"
+ },
+ {
+  "business": "expense reports and approvals",
+  "n": 12,
+  "name": "Suspected fraud in expenses",
+  "started_by": "The audit analyst, a detection rule or an anonymous report",
+  "steps": [
+   "Gather the pattern: repeated receipts, altered images, dates on leave",
+   "Compare with calendar, trips and card",
+   "Keep the evidence and restrict who sees the case",
+   "HR and internal audit hear the employee",
+   "Decide: mistake, recovery of the money, sanction or dismissal",
+   "Correct the control that let it through"
+  ],
+  "states": [
+   "alert",
+   "under investigation",
+   "employee heard",
+   "dismissed as error",
+   "confirmed",
+   "recovered",
+   "closed"
+  ],
+  "changes": "There is a founded decision, the money is recovered if applicable, and the rule or limit is changed",
+  "goes_wrong": "The case is commented on in the office and the employee was innocent; the manager who approved is part of it; the evidence was deleted with the draft report",
+  "never": "A person is sanctioned on the sole word of an automatic alert, without being heard"
+ }
+]
