@@ -1,0 +1,84 @@
+{
+  "norm": 1,
+  "name": "Evening pottery",
+  "timezone": "America/Bogota",
+  "language": "es",
+  "records": {
+    "Potter": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 80}},
+      "credits": {"type": "int"}
+    }},
+    "Evening": {"fields": {
+      "title": {"type": "text", "required": true, "length": {"min": 1, "max": 120}},
+      "starts": {"type": "time", "required": true},
+      "seats": {"type": "int", "required": true, "min": 1, "max": 50},
+      "free": {"type": "int"}
+    }},
+    "Seat": {"fields": {
+      "evening_id": {"type": "ref", "to": "Evening", "required": true},
+      "potter_id": {"type": "ref", "to": "Potter", "required": true}
+    }}
+  },
+  "actor": {"type": "Potter", "role": "potter", "admin_key": "POTTERY_ADMIN_KEY", "header": "X-Api-Key", "prefix": ""},
+  "visibility": [
+    {"type": "Potter", "rows": [{"roles": ["potter"], "where": "row.id = actor.id"}]},
+    {"type": "Evening", "rows": [{"roles": ["potter"]}]},
+    {"type": "Seat", "rows": [{"roles": ["potter"], "where": "row.potter_id = actor.id"}]}
+  ],
+  "actions": {
+    "add_evening": {"route": "POST /evenings", "roles": ["admin"], "target": {"type": "Evening", "mode": "create"},
+                    "input": {"title": {}, "starts": {}, "seats": {}}},
+    "add_potter": {"route": "POST /potters", "roles": ["admin"], "target": {"type": "Potter", "mode": "create"},
+                   "input": {"name": {}}},
+    "top_up": {"route": "POST /potters/{id}/credits", "roles": ["admin"], "target": {"type": "Potter", "mode": "change"},
+               "input": {"amount": {"type": "int", "required": true, "min": 1, "max": 100}}},
+    "take_seat": {"route": "POST /evenings/{evening_id}/seats", "roles": ["potter"], "target": {"type": "Seat", "mode": "create"},
+                  "input": {"evening_id": {}}, "set": {"potter_id": "actor.id"},
+                  "answer": {"id": "id", "evening": "evening_id.title", "status": "status", "credits_left": "potter_id.credits"}},
+    "give_back": {"route": "POST /seats/{id}/give-back", "roles": ["potter"], "target": {"type": "Seat", "mode": "change"},
+                  "answer": {"id": "id", "evening": "evening_id.title", "status": "status", "credits_left": "potter_id.credits"}},
+    "call_off": {"route": "POST /evenings/{id}/call-off", "roles": ["admin"], "target": {"type": "Evening", "mode": "change"}}
+  },
+  "lifecycles": [
+    {"field": "Evening.status", "states": ["open", "called_off"], "initial": "open",
+     "moves": [{"action": "call_off", "from": ["open"], "to": "called_off"}]},
+    {"field": "Seat.status", "states": ["taken", "given_back", "called_off"], "initial": "taken",
+     "moves": [{"action": "give_back", "from": ["taken"], "to": "given_back"}]}
+  ],
+  "guards": [
+    {"actions": ["take_seat"], "require": "input.evening_id.status = 'open' and input.evening_id.starts > now", "error": "conflict", "code": "evening_closed"}
+  ],
+  "uniques": [
+    {"type": "Seat", "fields": ["evening_id", "potter_id"], "while": "row.status = 'taken'", "code": "already_seated"}
+  ],
+  "tallies": [
+    {"name": "seats_taken", "over": "Seat", "where": "row.evening_id = input.evening_id and row.status = 'taken'", "fn": "count",
+     "limit": {"max": "input.evening_id.seats", "actions": ["take_seat"], "code": "full"}},
+    {"name": "seats_of_row", "over": "Seat", "where": "row.evening_id = outer.id and row.status = 'taken'", "fn": "count"}
+  ],
+  "balances": [
+    {"name": "credits", "of": "Potter", "unit": "count", "opening": "1",
+     "entries": [
+       {"on": {"action": "top_up"}, "holder": "rec.id", "amount": "input.amount"},
+       {"on": {"move": "Seat.status", "from": ["none"], "to": ["taken"]}, "holder": "new.potter_id", "amount": "0 - 1", "floor": 0, "code": "no_credit"},
+       {"on": {"move": "Seat.status", "from": ["taken"], "to": ["given_back", "called_off"]}, "holder": "new.potter_id", "amount": "1"}]}
+  ],
+  "derived": [
+    {"field": "Potter.credits", "value": "balance.credits(row.id)", "worked_out": "live"},
+    {"field": "Evening.free", "value": "row.seats - tally.seats_of_row", "worked_out": "live"}
+  ],
+  "follow_ons": [
+    {"after": {"action": "call_off"},
+     "each": {"type": "Seat", "where": "row.evening_id = rec.id and row.status = 'taken'"},
+     "do": [{"move": {"to": "called_off"}}]}
+  ],
+  "waitings": [
+    {"name": "queue", "for": "take_seat", "group": "input.evening_id", "max_length": 5, "give": "at_once", "if_refused": "skip",
+     "status": 202, "answer": {"place": "id", "evening_id": "group", "state": "state"}}
+  ],
+  "views": {
+    "me": {"route": "GET /me", "roles": ["potter"], "parts": {
+      "me": {"one": {"type": "Potter", "find": {"id": "actor.id"}, "fields": {"name": "name", "credits": "credits"}}},
+      "seats": {"list": {"over": "Seat", "fields": {"evening": "evening_id.title", "status": "status"}}}}}
+  }
+}

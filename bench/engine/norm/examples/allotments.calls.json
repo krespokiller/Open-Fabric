@@ -1,0 +1,39 @@
+{
+  "admin_key": null,
+  "calls": [
+    {"about": "", "now": "2027-01-05T10:00:00Z", "method": "POST", "path": "/plots",
+     "body": {"number": "b7 ", "square_metres": 151},
+     "status": 201, "answer": {"id": {"$save": "plot"}, "number": "B7", "square_metres": 151}},
+    {"about": "100 x 50 + 51 x 30 = 6530; in 4 parts 1632, 1632, 1632, 1634; the first is due since January 1", "now": "2027-01-05T10:01:00Z", "method": "POST", "path": "/leases",
+     "body": {"plot": "b7", "holder_name": "Iris Moon", "year": 2027},
+     "status": 201, "answer": {"id": {"$save": "lease"}, "plot": "B7", "rent_cents": 6530, "owed_cents": 1632}},
+    {"about": "on April 1 two parts are due, 3264; 4000 is more", "now": "2027-04-02T09:00:00Z", "method": "POST", "path": "/leases/<lease>/payments",
+     "body": {"amount_cents": 4000, "paid_on": "2027-04-01"},
+     "status": 409, "answer": {"error": "too_much", "message": "too_much"}},
+    {"about": "3264 - 2000", "now": "2027-04-02T09:01:00Z", "method": "POST", "path": "/leases/<lease>/payments",
+     "body": {"amount_cents": 2000, "paid_on": "2027-04-01"},
+     "status": 201, "answer": {"id": {"$save": "payment"}, "amount_cents": 2000, "still_owed_cents": 1264}},
+    {"about": "2000 covers January and 368 of April", "now": "2027-04-02T09:02:00Z", "method": "GET", "path": "/leases/<lease>",
+     "status": 200, "answer": {
+       "lease": {"holder": "Iris Moon", "owed_cents": 1264},
+       "charges": [
+         {"due": "2027-01-01", "amount": 1632, "paid": 1632, "status": "paid"},
+         {"due": "2027-04-01", "amount": 1632, "paid": 368, "status": "open"},
+         {"due": "2027-07-01", "amount": 1632, "paid": 0, "status": "open"},
+         {"due": "2027-10-01", "amount": 1634, "paid": 0, "status": "open"}]}},
+    {"about": "", "now": "2027-04-02T09:03:00Z", "method": "POST", "path": "/compost",
+     "body": {"name": "Leaf mould", "bags": 5},
+     "status": 201, "answer": {"id": {"$save": "compost"}, "name": "leaf mould", "bags": 5}},
+    {"about": "the record is named by its natural key in the path; 5 - 3", "now": "2027-04-02T09:04:00Z", "method": "POST", "path": "/compost/leaf%20mould/reservations",
+     "body": {"bags": 3},
+     "status": 201, "answer": {"id": {"$save": "reservation"}, "bags": 3, "bags_left": 2, "code": {"$save": "code"}, "status": "reserved"}},
+    {"about": "a wrong code", "now": "2027-04-02T09:05:00Z", "method": "POST", "path": "/reservations/<reservation>/collect",
+     "body": {"code": "none"},
+     "status": 409, "answer": {"error": "wrong_code", "message": "wrong_code"}},
+    {"about": "48 hours after 09:04 the reservation ends by itself, at that very instant, and 3 bags go back", "now": "2027-04-04T09:04:00Z", "method": "GET", "path": "/compost",
+     "status": 200, "answer": [{"name": "leaf mould", "bags": 5}]},
+    {"about": "the state is looked at before the code", "now": "2027-04-04T09:05:00Z", "method": "POST", "path": "/reservations/<reservation>/collect",
+     "body": {"code": "<code>"},
+     "status": 409, "answer": {"error": "not_waiting", "message": "not_waiting"}}
+  ]
+}

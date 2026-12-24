@@ -1,0 +1,9 @@
+# The engine (prototype of E29)
+
+A sealed program that runs the server of a small business from an order sheet, with no code for each business. It is an instrument of [E29](../../experiments/E29-idea-to-application/README.md), stage 1, and not the product.
+
+| Folder | Holds |
+| --- | --- |
+| [`norm/`](norm/) | The exact form of an order and of every answer: `norm.md`, its schema, three examples, and the wishes that were left out. Written by an agent on 2026-12-24 from the 24 frozen mechanisms, with no ability added |
+
+This folder does not enter the hash of the experiments: no campaign uses it yet.
