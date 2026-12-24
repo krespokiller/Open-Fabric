@@ -1,0 +1,191 @@
+{
+  "norm": 1,
+  "name": "Parcel lockers",
+  "timezone": "UTC",
+  "language": "en",
+  "records": {
+    "Person": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 200}},
+      "role": {"type": "choice", "options": ["courier", "neighbour"], "required": true},
+      "balance_minor": {"type": "money"}
+    }},
+    "Mailbox": {"fields": {
+      "person_id": {"type": "ref", "to": "Person", "required": true}
+    }},
+    "Locker": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 200}},
+      "doors": {"type": "choices", "options": ["small", "medium", "large"], "required": true},
+      "just_small": {"type": "choices", "options": ["small", "medium", "large"], "default": ["small"]},
+      "just_medium": {"type": "choices", "options": ["small", "medium", "large"], "default": ["medium"]},
+      "just_large": {"type": "choices", "options": ["small", "medium", "large"], "default": ["large"]}
+    }},
+    "Door": {"fields": {
+      "locker_id": {"type": "ref", "to": "Locker", "required": true},
+      "number": {"type": "int", "number": {"per": ["locker_id"], "start": 1}},
+      "size": {"type": "choice", "options": ["small", "medium", "large"], "required": true}
+    }},
+    "Parcel": {"fields": {
+      "locker_id": {"type": "ref", "to": "Locker", "required": true},
+      "door_id": {"type": "ref", "to": "Door"},
+      "courier_id": {"type": "ref", "to": "Person", "required": true},
+      "neighbour_id": {"type": "ref", "to": "Person", "required": true},
+      "size": {"type": "choice", "options": ["small", "medium", "large"], "required": true},
+      "code": {"type": "text"},
+      "price_minor": {"type": "money", "required": true},
+      "late_fee_minor": {"type": "money", "required": true, "default": 0},
+      "announced_at": {"type": "time", "required": true},
+      "left_at": {"type": "time"},
+      "free_until": {"type": "time"},
+      "closed_at": {"type": "time"}
+    }},
+    "Month": {"fields": {
+      "month": {"type": "month", "required": true}
+    }}
+  },
+  "actor": {"type": "Person", "role_field": "role", "admin_key": "ADMIN_KEY"},
+  "visibility": [
+    {"type": "Person", "rows": [{"roles": ["courier", "neighbour"], "where": "row.id = actor.id"}]},
+    {"type": "Mailbox", "rows": [{"roles": ["courier"]}]},
+    {"type": "Locker", "rows": [{"roles": ["courier", "neighbour"]}]},
+    {"type": "Door", "rows": [{"roles": ["courier", "neighbour"]}]},
+    {"type": "Parcel",
+     "rows": [
+       {"roles": ["courier"], "where": "row.courier_id = actor.id"},
+       {"roles": ["neighbour"], "where": "row.neighbour_id = actor.id and row.left_at is not null"}],
+     "hide": [{"fields": ["code"], "when": "row.neighbour_id != actor.id"}]}
+  ],
+  "actions": {
+    "add_person": {"route": "POST /people", "roles": ["admin"], "target": {"type": "Person", "mode": "create"},
+      "input": {"name": {}, "role": {}},
+      "answer": {"id": "id", "name": "name", "role": "role", "balance_minor": "balance_minor", "api_key": "key"}},
+    "add_payment": {"route": "POST /people/{id}/payments", "roles": ["admin"], "status": 201, "target": {"type": "Person", "mode": "change"},
+      "input": {"amount_minor": {"type": "money", "required": true}},
+      "answer": {"id": "id", "name": "name", "role": "role", "balance_minor": "balance_minor"}},
+    "add_locker": {"route": "POST /lockers", "roles": ["admin"], "target": {"type": "Locker", "mode": "create"},
+      "input": {"name": {}, "doors": {}},
+      "answer": {"id": "id", "name": "name", "doors": "doors"}},
+    "announce": {"route": "POST /parcels", "roles": ["courier"], "target": {"type": "Parcel", "mode": "create"},
+      "input": {"locker_id": {}, "neighbour_id": {"type": "ref", "to": "Mailbox", "by": "person_id", "required": true}, "size": {}, "at": {"type": "time", "required": true}},
+      "clock": {"input": "at"},
+      "set": {
+        "courier_id": "actor.id",
+        "neighbour_id": "input.neighbour_id.person_id",
+        "price_minor": "calc.price_of_parcel",
+        "announced_at": "now"},
+      "answer": {"id": "id", "locker_id": "locker_id", "door_number": "door_id.number", "courier_id": "courier_id", "neighbour_id": "neighbour_id", "size": "size", "status": "status", "code": "code",
+        "price_minor": "price_minor", "late_fee_minor": "late_fee_minor", "announced_at": "announced_at", "left_at": "left_at", "free_until": "free_until", "closed_at": "closed_at"}},
+    "leave": {"route": "POST /parcels/{id}/leave", "roles": ["courier"], "target": {"type": "Parcel", "mode": "change"},
+      "input": {"at": {"type": "time", "required": true}}, "clock": {"input": "at", "in_order": true},
+      "set": {"left_at": "now", "free_until": "if(weekday(now + 72h) = 'sun', now + 96h, now + 72h)"},
+      "answer": {"id": "id", "locker_id": "locker_id", "door_number": "door_id.number", "courier_id": "courier_id", "neighbour_id": "neighbour_id", "size": "size", "status": "status", "code": "code",
+        "price_minor": "price_minor", "late_fee_minor": "late_fee_minor", "announced_at": "announced_at", "left_at": "left_at", "free_until": "free_until", "closed_at": "closed_at"}},
+    "extend": {"route": "POST /parcels/{id}/extend", "roles": ["neighbour"], "target": {"type": "Parcel", "mode": "change"},
+      "input": {"at": {"type": "time", "required": true}}, "clock": {"input": "at", "in_order": true},
+      "set": {"free_until": "if(weekday(rec.free_until + 48h) = 'sun', rec.free_until + 72h, rec.free_until + 48h)"},
+      "answer": {"id": "id", "locker_id": "locker_id", "door_number": "door_id.number", "courier_id": "courier_id", "neighbour_id": "neighbour_id", "size": "size", "status": "status", "code": "code",
+        "price_minor": "price_minor", "late_fee_minor": "late_fee_minor", "announced_at": "announced_at", "left_at": "left_at", "free_until": "free_until", "closed_at": "closed_at"}},
+    "pick_up": {"route": "POST /parcels/{id}/pickup", "roles": ["neighbour"], "reach": "any", "target": {"type": "Parcel", "mode": "change"},
+      "input": {"code": {"type": "text", "required": true}, "at": {"type": "time", "required": true}}, "clock": {"input": "at", "in_order": true},
+      "set": {"closed_at": "now", "late_fee_minor": "min(500, elapsed(rec.free_until, now, 'day', 'up') * 100)"},
+      "answer": {"id": "id", "locker_id": "locker_id", "door_number": "door_id.number", "courier_id": "courier_id", "neighbour_id": "neighbour_id", "size": "size", "status": "status", "code": "code",
+        "price_minor": "price_minor", "late_fee_minor": "late_fee_minor", "announced_at": "announced_at", "left_at": "left_at", "free_until": "free_until", "closed_at": "closed_at"}},
+    "take_back": {"route": "POST /parcels/{id}/return", "roles": ["courier"], "target": {"type": "Parcel", "mode": "change"},
+      "input": {"at": {"type": "time", "required": true}}, "clock": {"input": "at", "in_order": true},
+      "set": {"closed_at": "now"},
+      "answer": {"id": "id", "locker_id": "locker_id", "door_number": "door_id.number", "courier_id": "courier_id", "neighbour_id": "neighbour_id", "size": "size", "status": "status", "code": "code",
+        "price_minor": "price_minor", "late_fee_minor": "late_fee_minor", "announced_at": "announced_at", "left_at": "left_at", "free_until": "free_until", "closed_at": "closed_at"}},
+    "cancel": {"route": "POST /parcels/{id}/cancel", "roles": ["courier"], "target": {"type": "Parcel", "mode": "change"},
+      "input": {"at": {"type": "time", "required": true}}, "clock": {"input": "at", "in_order": true},
+      "set": {"closed_at": "now"},
+      "answer": {"id": "id", "locker_id": "locker_id", "door_number": "door_id.number", "courier_id": "courier_id", "neighbour_id": "neighbour_id", "size": "size", "status": "status", "code": "code",
+        "price_minor": "price_minor", "late_fee_minor": "late_fee_minor", "announced_at": "announced_at", "left_at": "left_at", "free_until": "free_until", "closed_at": "closed_at"}}
+  },
+  "repeat_keys": [{"actions": ["add_payment", "announce"], "header": "Idempotency-Key", "on_difference": "first_answer"}],
+  "lifecycles": [
+    {"field": "Parcel.status", "states": ["announced", "waiting", "picked_up", "returned", "cancelled"], "initial": "announced",
+     "moves": [
+       {"action": "leave", "from": ["announced"], "to": "waiting"},
+       {"action": "extend", "from": ["waiting"], "to": "waiting", "max_times": 1},
+       {"action": "pick_up", "from": ["waiting"], "to": "picked_up", "as_is": "rec.status = 'picked_up' and code_matches"},
+       {"action": "take_back", "from": ["waiting"], "to": "returned"},
+       {"action": "cancel", "from": ["announced"], "to": "cancelled"}]}
+  ],
+  "calendars": {"opening": {"week": {"mon-sun": ["06:00-23:00"]}}},
+  "windows": [
+    {"actions": ["leave", "pick_up", "take_back"], "value": "now", "calendar": "opening", "code": "lockers_closed"},
+    {"actions": ["leave"], "value": "now", "to": "rec.announced_at + 24h", "code": "too_late_to_leave"},
+    {"actions": ["extend"], "value": "now", "to": "rec.free_until", "code": "too_late_to_extend"},
+    {"actions": ["take_back"], "value": "now", "from": "rec.free_until + 7d", "code": "too_early_to_take_back"}
+  ],
+  "guards": [
+    {"actions": ["add_payment"], "require": "input.amount_minor != 0", "error": "invalid", "code": "amount_is_zero"},
+    {"actions": ["add_locker"], "require": "size(input.doors) >= 1", "error": "invalid", "code": "no_doors"},
+    {"actions": ["announce"], "require": "balance.purse(input.neighbour_id.person_id) > 0 - 1000", "error": "conflict", "code": "neighbour_owes_money"}
+  ],
+  "uniques": [{"type": "Mailbox", "fields": ["person_id"]}],
+  "tallies": [
+    {"name": "parcels_of_neighbour", "over": "Parcel", "fn": "count",
+     "where": "row.neighbour_id = input.neighbour_id.person_id and row.status in ('announced', 'waiting')",
+     "limit": {"max": "5", "actions": ["announce"], "code": "too_many_parcels"}},
+    {"name": "parcels_of_courier_this_month", "over": "Parcel", "fn": "count", "where": "row.courier_id = actor.id and month(row.announced_at) = month(now)"},
+    {"name": "months_known", "over": "Month", "fn": "count"}
+  ],
+  "assigns": [
+    {"type": "Parcel", "into": "door_id", "pool": {"type": "Door", "where": "row.locker_id = new.locker_id and row.size >= new.size"},
+     "order": ["size", "number"], "keep": {"states": ["announced", "waiting"]}, "actions": ["announce"], "none_free": "refuse", "code": "no_free_door"}
+  ],
+  "balances": [
+    {"name": "purse", "of": "Person", "unit": "money", "opening": "if(row.role = 'courier', 500, 0)", "entries": [
+      {"on": {"action": "add_payment"}, "holder": "rec.id", "amount": "input.amount_minor", "floor": 0, "code": "balance_too_low"},
+      {"on": {"action": "announce"}, "holder": "new.courier_id", "amount": "0 - new.price_minor", "floor": -2000, "code": "balance_too_low"},
+      {"on": {"action": "cancel"}, "holder": "rec.courier_id", "amount": "calc.money_back"},
+      {"on": {"action": "pick_up"}, "holder": "rec.neighbour_id", "amount": "0 - new.late_fee_minor", "floor": null}]}
+  ],
+  "rates": {
+    "announcing": {"gives": "money", "keys": [{"read": "input.size", "match": "exact"}],
+      "rows": [{"keys": ["small"], "value": 125}, {"keys": ["medium"], "value": 225}, {"keys": ["large"], "value": 375}]}
+  },
+  "calcs": [
+    {"name": "price_of_parcel", "steps": [
+      {"start": "rate.announcing"},
+      {"percent": "0 - 15", "when": "tally.parcels_of_courier_this_month >= 9"},
+      {"round": "down"}]},
+    {"name": "money_back", "steps": [
+      {"start": "rec.price_minor"},
+      {"times": "1/2", "when": "now > rec.announced_at + 1h"},
+      {"round": "up"}]}
+  ],
+  "series": [
+    {"on": "add_person", "when": "tally.months_known = 0", "every": {"unit": "month"}, "first": "start_of('year', 2020)", "count": "360",
+     "creates": {"type": "Month", "fields": {"month": "month(period)"}}}
+  ],
+  "derived": [{"field": "Person.balance_minor", "value": "balance.purse(row.id)", "worked_out": "live"}],
+  "follow_ons": [
+    {"after": {"action": "add_person"}, "when": "new.role = 'neighbour'", "do": [{"create": {"type": "Mailbox", "fields": {"person_id": "new.id"}}}]},
+    {"after": {"action": "add_locker"}, "when": "has_any(new.doors, new.just_small)", "do": [{"create": {"type": "Door", "fields": {"locker_id": "new.id", "size": "'small'"}}}]},
+    {"after": {"action": "add_locker"}, "when": "has_any(new.doors, new.just_medium)", "do": [{"create": {"type": "Door", "fields": {"locker_id": "new.id", "size": "'medium'"}}}]},
+    {"after": {"action": "add_locker"}, "when": "has_any(new.doors, new.just_large)", "do": [{"create": {"type": "Door", "fields": {"locker_id": "new.id", "size": "'large'"}}}]}
+  ],
+  "codes": [
+    {"field": "Parcel.code", "make_on": ["leave"], "length": 6, "alphabet": "digits", "valid_while": "rec.status = 'waiting'",
+     "check": {"action": "pick_up", "input": "code"}, "max_wrong": 3, "in_a_row": true, "lock": "30min", "code": "wrong_code"}
+  ],
+  "views": {
+    "person": {"route": "GET /people/{id}", "roles": ["courier", "neighbour", "admin"], "params": {"id": {"type": "ref", "to": "Person", "required": true}},
+      "part": {"one": {"type": "Person", "find": {"id": "input.id"}, "fields": {"id": "id", "name": "name", "role": "role", "balance_minor": "balance_minor"}}}},
+    "parcels": {"route": "GET /parcels", "roles": ["courier", "neighbour", "admin"],
+      "params": {"status": {"type": "choice", "options": ["announced", "waiting", "picked_up", "returned", "cancelled"]}},
+      "parts": {"parcels": {"list": {"over": "Parcel", "where": "row.status = input.status", "sort": ["announced_at desc", "id desc"], "fields": {"id": "id", "locker_id": "locker_id", "door_number": "door_id.number", "courier_id": "courier_id", "neighbour_id": "neighbour_id", "size": "size", "status": "status", "code": "code",
+        "price_minor": "price_minor", "late_fee_minor": "late_fee_minor", "announced_at": "announced_at", "left_at": "left_at", "free_until": "free_until", "closed_at": "closed_at"}}}}},
+    "parcel": {"route": "GET /parcels/{id}", "roles": ["courier", "neighbour", "admin"], "params": {"id": {"type": "ref", "to": "Parcel", "required": true}},
+      "part": {"one": {"type": "Parcel", "find": {"id": "input.id"}, "fields": {"id": "id", "locker_id": "locker_id", "door_number": "door_id.number", "courier_id": "courier_id", "neighbour_id": "neighbour_id", "size": "size", "status": "status", "code": "code",
+        "price_minor": "price_minor", "late_fee_minor": "late_fee_minor", "announced_at": "announced_at", "left_at": "left_at", "free_until": "free_until", "closed_at": "closed_at"}}}},
+    "report": {"route": "GET /reports/monthly", "roles": ["admin"], "params": {"month": {"type": "month", "required": true}}, "parts": {
+      "month": {"total": {"over": "Month", "where": "row.month = input.month", "fn": "min", "field": "month"}},
+      "parcels": {"total": {"over": "Parcel", "where": "month(row.announced_at) = input.month and row.status != 'cancelled'", "fn": "count"}},
+      "picked_up": {"total": {"over": "Parcel", "where": "month(row.announced_at) = input.month and row.status = 'picked_up'", "fn": "count"}},
+      "returned": {"total": {"over": "Parcel", "where": "month(row.announced_at) = input.month and row.status = 'returned'", "fn": "count"}},
+      "prices_minor": {"total": {"over": "Parcel", "where": "month(row.announced_at) = input.month and row.status != 'cancelled'", "fn": "sum", "field": "price_minor"}},
+      "late_fees_minor": {"total": {"over": "Parcel", "where": "month(row.announced_at) = input.month and row.status != 'cancelled'", "fn": "sum", "field": "late_fee_minor"}}}}
+  }
+}

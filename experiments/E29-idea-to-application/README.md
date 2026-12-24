@@ -131,7 +131,11 @@ Stage 0 holds, so it is built. It is a prototype inside the bench, not the produ
 | **It does not** | Under 80% of the hidden half, or fewer than 2 businesses whole, after three rounds of repair |
 | Go or Rust | The one with more of the hidden half. If they are within 2 points: the one with fewer dependencies and fewer lines to inspect, if it answers within twice the time of the other |
 
-**What the assistant expects:** both over 95% in the end, 3 of 5 businesses whole at the first try and 5 after repairs, and no difference in speed that matters, because the work is in the database.
+**What the three rounds may touch,** fixed before any engine runs: the faults of the engine and those of an order. Not the abilities of the norm. A business that fails because the norm cannot do something counts as failed, and the gap is a machine to improve.
+
+**Known before any engine runs (2026-12-24).** The five orders are written, with no code, of 16 to 17 KB each. Their author found gaps of the norm that the paper of stage 0 did not see, because it judged rule by rule and not the exact form of each answer: one heavy in the lockers, one medium in the clinic and one in the garage, and only light ones in the canteen and the building. **So the 4 of 5 is already in danger,** and the assistant now expects 2 or 3. Most of the gaps are about lists inside a record.
+
+**What the assistant expected before that:** both over 95% in the end, 3 of 5 businesses whole at the first try and 5 after repairs, and no difference in speed that matters, because the work is in the database.
 
 ### Stage 2: an unseen business
 
