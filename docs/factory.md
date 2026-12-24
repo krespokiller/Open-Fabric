@@ -21,6 +21,23 @@ From that, one test for every station: **if an agent is writing common code ther
 
 **The conclusion that this design rests on, to be tested:** the parts were right and the assembly was wrong. An agent must not receive code to edit. It must fill in an order, and a machine must do the rest.
 
+## The platform and the order
+
+On 2026-12-24 the owner corrected the first version of this page (translated from Spanish): "behind it, does not every client want the same? Webhooks, endpoints, interface, experience, good accessibility, good gestures, that it stays up to date, that it follows the latest trends, that it is not vulnerable, encryption: it is the same." The page spoke only of the rules, which are what changes. A car is first a platform.
+
+| Layer | Holds | Who decides it | In each application |
+| --- | --- | --- | --- |
+| **The platform** | Calls, events with signature and repetition, sessions and permissions, encryption, bad data, accessibility, gestures, copies, updates, logs | The factory, once. The client is never asked | The same, by version |
+| **The order** | Records and their names, prices, times, limits, who may do what, the look | The client | Different |
+
+Three things follow:
+
+- **The platform is where writing from scratch is most absurd, and there is a sign that it is also where agents fail.** In [E21](../experiments/E21-building-an-unseen-business/README.md) most of the 12 services that failed did so by a zero byte in a text, which has nothing to do with any business.
+- **What is common is not asked, and what is asked is the order.** Questions to the client are few and dear. None goes to something that the platform decides.
+- **Up to date and the latest trend are not the same thing.** An update of security goes to everyone at once. A change of fashion is a new look that the client chooses, because a sealed part that changes every month stops being a verified part.
+
+How much of an application is platform is not known. [E29](../experiments/E29-idea-to-application/README.md) counts it on services that are already built.
+
 ## The machines
 
 A machine is a program. The same order gives the same result, and it costs no tokens.

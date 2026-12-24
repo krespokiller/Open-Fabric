@@ -39,6 +39,24 @@ None yet.
 
 **What the assistant expects:** 78% `order`, 17% `slot`, 5% `out`.
 
+### Stage 0b: how much is the same for everybody
+
+Added on 2026-12-24, before its run, from a remark of the owner: behind it, every client wants the same.
+
+| Item | Value |
+| --- | --- |
+| Material | Seven services that Haiku wrote from scratch with every rule told: one each of the clinic, lockers, building, campsite, canteen, garage and library (the first run of `workshop-told` in [E06](../E06-piece-questions/README.md) and [E23](../E23-what-to-ask/README.md)). About 1,100 lines each |
+| Classes | `common`: it would be the same in any other business. `shape`: the same mechanism, with the names, fields and figures of this one. `own`: logic that only this business has |
+| Who | Two agents, each alone, who mark every line. A script checks that none is missing. Where they differ, the class that is worse for the idea: `own`, then `shape` |
+| Measure | Share of the lines that are not empty |
+
+| Reading, fixed before the run | Rule |
+| --- | --- |
+| Most of it is not of the client | `common` and `shape` together, at least 70% |
+| The remark does not hold in the code of a server | Under 50% |
+
+**What the assistant expects:** 30% `common`, 40% `shape`, 30% `own`. It counts lines of a server without screens, so it says nothing of accessibility, gestures or encryption. And few lines can hold most of the errors: a share of lines is not a share of the difficulty.
+
 ### Stage 1: the engine
 
 Only if stage 0 holds. The smallest engine that runs the order of one business of the first five, and passes its exam whole. Two versions of the same small core, in Go and in Rust, before one is chosen: the numbers are correct services, time to answer, memory, and lines and dependencies that somebody has to inspect.
