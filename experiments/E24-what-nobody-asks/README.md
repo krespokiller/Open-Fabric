@@ -2,11 +2,13 @@
 
 **Saying the defaults aloud does no better than asking more questions.** In [E23](../E23-what-to-ask/README.md) half of the rules that a builder never guesses were in no question. The idea was to say what the service will do when nobody says otherwise, so that the client corrects it. With 40 lines for the client it reaches 64 of 116 chances, and the control, plain questions, 62. By the criterion it stops here.
 
+**Sixty lines in good order reach 77 of 116,** when a Haiku joins the repeated ones of both kinds and puts the rest in order. It passes its criterion of 75, on businesses already used. The first 20 of them reach 35, the next 20 bring 29 more and the last 20, 13.
+
 **What did help is to ask each author for more.** With up to 40 questions for each author and not 20, the pool of a group holds 49 of the 70 chances of the four newest businesses, against 36 before. The limit is now the choice: 20 lines out of 100 keep little more than half of what is there.
 
 | Field | Value |
 | --- | --- |
-| Status | Stage 1 `reported` (exploratory). Proposed by the assistant on 2026-12-24, before any run |
+| Status | Stages 1 and 1b `reported` (exploratory). Proposed by the assistant on 2026-12-24, before any run |
 | Kind | exploratory. Stage 1 chooses, on businesses already used; if it goes on, stage 2 builds services on new ones |
 | Theses | T17, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ3 Elicitation |
@@ -111,6 +113,20 @@ Stage 1 leaves 88 of 116 chances written down and 62 to 64 within 40 lines. No n
 
 **The assistant expects** 60 lines to reach 70 with `long` and 72 with `mixed`: neither passes.
 
+### Result of stage 1b (2026-12-24)
+
+28 lists, all with 60 different numbers, 0.74 dollars. Chances reached, of 116; between brackets, a blind choice.
+
+| Pool | First 20 | First 40 | **First 60** | The whole pool |
+| --- | --- | --- | --- | --- |
+| `long`, 75 to 116 lines | 40 (31) | 63 (51) | **73** (64) | 76 |
+| `mixed`, 180 to 234 | 35 (28) | 64 (47) | **77** (59) | 88 |
+
+- **`mixed` passes the 75 and `long` does not,** so `mixed` goes to new businesses. The margin is 2, and so many looks at the same seven businesses make a pass easier: only new ones count.
+- **`silent` is worth something after all, but only with room.** With 20 and 40 lines it adds nothing. With 60, 4 more.
+- **For 20 lines the short way is better.** The chooser of E23, on the questions of `ask`, reaches 51; the first 20 of these lists, 35 and 40.
+- **The assistant expected** 70 and 72, and that neither would pass.
+
 **Controls of stage 1.** The new marks of the 20 questions of E23 agree with the old ones in 165 of 168 cells, by list and rule.
 
 ## 5. Deviations
@@ -128,4 +144,4 @@ None yet.
 
 - `silent` does not go on.
 - Authors are asked for up to 40 questions, not 20: 1.3 cents per author against 1.1.
-- **Next:** what to do with 100 lines. A client cannot answer them all, and 20 are too few.
+- **Next:** the 60 lines on businesses that nobody has used. And whether the rules that still come out late, when the service is already built, cost much or break what works.
