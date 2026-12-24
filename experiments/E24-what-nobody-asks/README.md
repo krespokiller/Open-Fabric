@@ -127,6 +127,27 @@ Stage 1 leaves 88 of 116 chances written down and 62 to 64 within 40 lines. No n
 - **For 20 lines the short way is better.** The chooser of E23, on the questions of `ask`, reaches 51; the first 20 of these lists, 35 and 40.
 - **The assistant expected** 70 and 72, and that neither would pass.
 
+### Stage 2: the 60 lines on new businesses (designed on 2026-12-24, before any brief)
+
+No service is built. In E06 and E23 every rule that was asked got built, 224 of 224, so what is in doubt is the list and not the builder.
+
+| Item | Value |
+| --- | --- |
+| Briefs | Four businesses that no experiment has used: a driving school, a laundry, a theatre and a food bank. Independent authors with the assignment of E23. A draw takes out 12 rules of each (`cut.mjs`, seed `E24`) |
+| Arms | `chosen`: the 20 of E23, chosen among the questions of three authors with up to 20 each. `sifted`: the first 60 lines of `mixed`, from three authors of `long` and three of `silent` |
+| Groups | Two of each arm and business. One choice for each, none repeated |
+| Client | One agent per business marks all the lists, mixed and without the name of the arm, with the assignment of stage 1 |
+| Measure | Omitted rules reached, of 96 chances: 48 rules by two groups. All of them, because nobody builds these from the brief alone and so nobody knows which ones a builder guesses |
+| Also | The first 20 and the first 40 of `sifted`. Dollars |
+
+**What would support the 60 lines.** `sifted` reaches at least 65% of the chances, at least 10 points more than `chosen`, and is not behind in any business.
+
+**What would count against them.** Less than 5 points more than `chosen`, or less than 55%. Between the two it is said as it is.
+
+**What the assistant expects.** What the seven used businesses give when all the omitted rules are counted: `chosen` 50%, `sifted` 67%.
+
+**What it cannot say:** whether a person would read 60 lines with care.
+
 **Controls of stage 1.** The new marks of the 20 questions of E23 agree with the old ones in 165 of 168 cells, by list and rule.
 
 ## 5. Deviations
