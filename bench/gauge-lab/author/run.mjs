@@ -122,6 +122,8 @@ for (let run = 1; run <= Number(v.runs); run++) for (const brief of v.briefs.spl
     const events = r.stdout.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
     const res = claudeCode.readResult(events);
     fs.writeFileSync(path.join(out, 'transcript.json'), JSON.stringify({ prompt: text, events }));
+    // An author of `code` may write the file next to the code that it reads.
+    if (arm === 'code' && !fs.existsSync(path.join(dir, FILE[arm])) && fs.existsSync(path.join(dir, 'service', FILE[arm]))) fs.copyFileSync(path.join(dir, 'service', FILE[arm]), path.join(dir, FILE[arm]));
     const made = fs.existsSync(path.join(dir, FILE[arm]));
     if (made) fs.copyFileSync(path.join(dir, FILE[arm]), path.join(out, FILE[arm]));
     const m = { brief, arm, run, made, lines: made ? fs.readFileSync(path.join(dir, FILE[arm]), 'utf8').split('\n').length : 0, seconds: Math.round(r.ms / 1000), timedOut: r.timedOut, costUsd: res?.costUsd ?? null, tokensIn: res?.promptTokens, tokensOut: res?.completionTokens, turns: res?.turns, models: res?.models };

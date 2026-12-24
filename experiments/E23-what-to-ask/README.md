@@ -57,7 +57,8 @@ Not run yet.
 
 ## 5. Deviations
 
-None.
+- One author of `code` (lockers, 4) wrote its list inside the folder of the service, and the runner did not find it. The list was taken as it was from the record of its session, before any list was marked.
+- The six authors of `code` read four services, so services 1 and 2 are read twice.
 
 ## 6. Limits
 
