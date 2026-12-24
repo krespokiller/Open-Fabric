@@ -47,11 +47,23 @@ A machine is a program. The same order gives the same result, and it costs no to
 | **The engine** | Runs any service from its order: records, states, rules, calendars, money, permissions, repeated calls, events, files, notices. Sealed: nobody edits it in a project | PostgreSQL for what a database guarantees better than any code (constraints, exclusion of overlaps, row security, transactions) and one binary in Go or Rust |
 | **The press** | Turns the order into tables, constraints, calls and permissions, and refuses an order that contradicts itself | Our own. It is a compiler |
 | **The paint shop** | Turns the order and the chosen look into screens, from finished and accessible components | An open-source component set, to be chosen by numbers |
+| **The doors** | From the same order, every action gets its doors: screen, call, chat, voice, and a door for other agents (MCP, an open protocol). One permission and one record for all | Our own, on open protocols |
 | **The box** | One command that starts everything from nothing, with certificates, copies and restore | Containers and an open-source web server |
 | **The gauge** | Tries the finished service: every rule of the order, bad data, calls at the same moment, one user after the data of another | It exists in part: `bench/gauge-lab/kit` |
 | **The recall** | Knows which part and version is in each application, and changes it when a fault is found | Versions pinned in the order |
 
 **When the order asks for something that no machine does,** there are two ways out, in this sequence: a *slot*, one small pure function with its own gauge and no access to the network or the database, and if that is not enough, the line stops there and says so. Every slot is counted. A slot that repeats in several businesses is a machine that is missing.
+
+### Agents and conversation as a way in
+
+The owner's view, on 2026-12-24 (translated from Spanish and shortened): by 2027 to 2030 agents will run all software, and interfaces will become chats, chat terminals and voice, so the factory has to think of it now. It is a forecast and nothing here proves it. The design does not need it to be right, and gains if it is:
+
+- **An action is described once, in the order,** with who may do it, its limits and what it changes. The doors are made from it. If tomorrow everything is voice, a door changes and the application does not.
+- **An agent is one more user, with less trust.** It has its own identity, acts for somebody, with limits of amount, of number and of kind of action. Above them it proposes and a person confirms. Everything it does is recorded, and what can be undone can be undone.
+- **The limits are kept by the engine and not by the instructions of the agent.** An agent can be deceived by a text that it reads. The engine does not read it.
+- **Counter-proposal of the assistant: not everything becomes a chat.** To ask for something and to do it, speaking is faster. To compare twenty products, to review a list or to confirm a payment, seeing is better. The conversation should be able to show a screen made for that moment, from the same finished components.
+
+To measure when there is an engine: the same ten tasks by screen, by chat and by an agent that acts alone. Finished tasks, wrong actions, time and cost, and how many forbidden actions get through when the agent is deceived on purpose. That last number has to be 0.
 
 ## The operators
 
