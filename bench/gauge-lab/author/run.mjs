@@ -13,13 +13,13 @@ import { copyKit } from '../../src/gauge/install.mjs';
 import { ROOT } from '../../src/util.mjs';
 import { briefText } from '../briefs.mjs';
 
-const { values: v } = parseArgs({ options: { arms: { type: 'string', default: 'free,contract' }, briefs: { type: 'string', default: 'booking,giftcards,dispatch' }, runs: { type: 'string', default: '1' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, cost: { type: 'string', default: '1' }, from: { type: 'string' } } });
+const { values: v } = parseArgs({ options: { arms: { type: 'string', default: 'free,contract' }, briefs: { type: 'string', default: 'booking,giftcards,dispatch' }, runs: { type: 'string', default: '1' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, cost: { type: 'string', default: '1' }, from: { type: 'string' }, services: { type: 'string' } } });
 const LAB = path.join(ROOT, 'gauge-lab');
 // In a work copy of the repository the main one is out of sight too: its history holds the exams.
 const TOP = path.dirname(ROOT); const dotGit = path.join(TOP, '.git');
 const HIDE = [TOP, ...(fs.existsSync(dotGit) && fs.statSync(dotGit).isFile() ? [fs.readFileSync(dotGit, 'utf8').replace(/^gitdir: /, '').split('/.git/')[0].trim()] : [])];
 // E06: `ask` lists its questions for the client. `doubts` is the arm `contract`, told that the client will answer the cases it marks as open.
-const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs', ask: 'questions.md', doubts: 'contract.mjs' };
+const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs', ask: 'questions.md', grid: 'questions.md', code: 'questions.md', doubts: 'contract.mjs' };
 const ASK = (brief) => `A team is about to build the service of the brief below. Before they start, write questions.md: the questions for the client about what the brief leaves open. The client knows the business and will answer each one, and the team will build from the brief and the answers. The service does not exist yet, so work from the brief.
 
 Ask about the rules of the business: any case where two careful builders could do something different and the client would care. Do not ask what the brief already says, nor about the technology.
@@ -27,6 +27,30 @@ Ask about the rules of the business: any case where two careful builders could d
 Go through the brief sentence by sentence and call by call before you write. Write one question per line, numbered, the most important first, 20 at most, and nothing else in the file. Then read the brief once more, correct the list, and stop.
 
 ${brief_(brief)}`;
+// E23: two other ways to ask. `grid` goes through the same headings for every call. `code` reads a service that was already built from
+// the brief alone (--services DIR, where DIR may contain the word BRIEF) and tells the client what it decided without asking.
+const HEADINGS = ['who may do it, and who may not', 'the least and the most: amounts, sizes, lengths, how many at once or per person', 'when: how early, how late, which days or hours, how long something lasts', 'twice: the same person, thing or request again', 'two people who want the same thing', 'the state it must be in, and what happens after it is finished, cancelled or expired', 'what else changes with it: money back, charges, places that become free, other records', 'exceptions: who or what is treated differently, and special prices', 'how a figure is worked out: rounding, parts of a day or an hour, what counts', 'what is shown, to whom, and in which order'];
+const GRID = (brief) => `A team is about to build the service of the brief below. Before they start, write questions.md: the questions for the client about what the brief leaves open. The client knows the business and will answer each one, and the team will build from the brief and the answers. The service does not exist yet, so work from the brief.
+
+First write notes.md, a table for yourself. Take each call of the brief, one by one, and for each call go through these headings:
+
+${HEADINGS.map((h) => `- ${h}`).join('\n')}
+
+For each heading write what the brief says or, if it says nothing, what a builder would do without asking. Do not skip a heading because it looks obvious.
+
+Then choose the questions. The best one is where the brief says nothing, a builder would do the simple thing without noticing that there was a choice, and a real business of this kind often has a rule of its own. Leave out what the brief already says, technology, and what every builder would do in the same way and any client would accept.
+
+Write one question per line, numbered, the most useful first, 20 at most, and nothing else in questions.md. Ask one thing in each, about one exact case, in words that the client understands. Then read the brief once more, correct the list, and stop.
+
+${brief_(brief)}`;
+const CODE = (brief) => `A team built the service of the brief below without asking the client anything. Its code is in the folder service. Wherever the brief said nothing, the code decided something, often without anybody noticing. Write questions.md: the decisions that the client has to confirm or correct. The client knows the business, does not read code, and will answer each one.
+
+Read the code call by call and compare it with the brief, sentence by sentence. Look for what the code allows and the brief never said was allowed, for what it refuses, for the limits that it has and for the ones that it does not have, for what it does the second time, at the edges of time, and after something is finished or cancelled, and for how it works out each figure.
+
+Write one per line, numbered, 20 at most, and nothing else in the file. Each line says what the service does now in one exact case, and asks if that is right. For example: "A customer can cancel one minute before the start and gets all the money back. Is that right?" Put first the ones where a real business of this kind would most likely want something else. Leave out what the brief already says, and technology. Then read the brief once more, correct the list, and stop.
+
+${brief_(brief)}`;
+const serviceOf = (brief, run) => path.join(path.resolve(v.services.replace('BRIEF', brief)), 'runs', `nextjs__workshop__${(run - 1) % 4 + 1}`, 'workspace');
 // Arm `pair` starts from two contracts that arm `contract` wrote apart (runs 2n-1 and 2n of --from) and settles their differences.
 const pairOf = (brief, run) => [2 * run - 1, 2 * run].map((n) => path.join(path.resolve(v.from), `${brief}__contract__${n}`, 'contract.mjs'));
 
@@ -50,6 +74,8 @@ ${brief_(brief)}`;
 function prompt(arm, brief) {
   if (arm === 'pair') return PAIR(brief);
   if (arm === 'ask') return ASK(brief);
+  if (arm === 'grid') return GRID(brief);
+  if (arm === 'code') return CODE(brief);
   const guide = fs.readFileSync(arm === 'contract' || arm === 'doubts' ? path.join(LAB, 'kit', 'GUIDE.md') : path.join(LAB, 'author', 'free-guide.md'), 'utf8');
   return `A team is about to build the service of the brief below. Before they start, write ${FILE[arm]}, from which the finished service will be checked. The service does not exist yet, so there is nothing to run it against: work from the brief. ${arm === 'doubts' ? "The client knows the business and will answer every case that the contract marks as open with x.unsure('the question'), and the team will build from the brief and the answers. So mark each case where two careful builders could do something different and the client would care, and write the question so that the client understands it." : 'Nobody can answer questions.'} The guide says how to write it, and its files are in this folder.
 
@@ -66,7 +92,8 @@ ${briefText(brief)}
 }
 
 function install(dir, arm, brief, run) {
-  if (arm === 'ask') return;
+  if (arm === 'ask' || arm === 'grid') return;
+  if (arm === 'code') { fs.cpSync(serviceOf(brief, run), path.join(dir, 'service'), { recursive: true, filter: (f) => !/\/(node_modules|\.next|\.git|\.claude)$/.test(f) }); return; }
   fs.mkdirSync(path.join(dir, 'kit'));
   const command = (name, line) => fs.writeFileSync(path.join(dir, name), `#!/bin/sh\ncd "$(dirname "$0")" && exec node --no-warnings ${line} "$@"\n`, { mode: 0o755 });
   if (arm !== 'free') {
