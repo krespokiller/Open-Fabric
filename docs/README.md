@@ -51,7 +51,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E05 line against workshop](../experiments/E05-line-vs-workshop/README.md) | Not run | T14, T15, T16, T20 | Proposed. Parked on 2026-11-29 |
 | [E06 piece questions](../experiments/E06-piece-questions/README.md) | Exploratory, 2026-12-24 | T17 | Reported, inconclusive: 19.4 points more omitted rules met, 20 asked for |
 | [E23 what to ask](../experiments/E23-what-to-ask/README.md) | Exploratory, 2026-12-24 | T17 | Reported: 61% of the omitted rules met with 20 chosen questions, 46% with the first 20, 21% without asking. No whole exam passed |
-| [E24 what nobody asks](../experiments/E24-what-nobody-asks/README.md) | Exploratory, 2026-12-24 | T17 | Stage 1 reported: saying aloud the defaults that nobody notices does no better than as many plain questions, 64 against 62 of 116 |
+| [E24 what nobody asks](../experiments/E24-what-nobody-asks/README.md) | Exploratory, 2026-12-24 | T17 | Reported, in between: on new businesses 60 lines reach 60% of the omitted rules and 20 questions 41%; 65% was asked for |
 | [E25 late rules](../experiments/E25-late-rules/README.md) | Not run | None | Designed: rules that the client finds missing when the service is already built |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |

@@ -1,14 +1,14 @@
 # E24: The rules nobody asks about
 
-**Saying the defaults aloud does no better than asking more questions.** In [E23](../E23-what-to-ask/README.md) half of the rules that a builder never guesses were in no question. The idea was to say what the service will do when nobody says otherwise, so that the client corrects it. With 40 lines for the client it reaches 64 of 116 chances, and the control, plain questions, 62. By the criterion it stops here.
+**A list of 60 lines finds more than 20 questions, and still misses four rules of every ten.** On four businesses that nobody had used it reaches 58 of 96 of the rules left out of the brief (60%), and the 20 chosen questions of [E23](../E23-what-to-ask/README.md) 39 (41%). The difference is what was asked for, and the level is not: the criterion wanted 65%. **So it is not supported, and it is not refuted.**
 
-**Sixty lines in good order reach 77 of 116,** when a Haiku joins the repeated ones of both kinds and puts the rest in order. It passes its criterion of 75, on businesses already used. The first 20 of them reach 35, the next 20 bring 29 more and the last 20, 13.
+**With 20 lines, the 20 questions of E23 are better:** 41% against 33% for the first 20 of the long list. The length does the work, not the order.
 
-**What did help is to ask each author for more.** With up to 40 questions for each author and not 20, the pool of a group holds 49 of the 70 chances of the four newest businesses, against 36 before. The limit is now the choice: 20 lines out of 100 keep little more than half of what is there.
+**Saying the defaults aloud does no better than asking more questions.** The idea was to say what the service will do when nobody says otherwise, so that the client corrects it. With 40 lines for the client it reaches 64 of 116 chances and plain questions 62. It adds something only in the long list.
 
 | Field | Value |
 | --- | --- |
-| Status | Stages 1 and 1b `reported` (exploratory). Proposed by the assistant on 2026-12-24, before any run |
+| Status | Stages 1, 1b and 2 `reported` (exploratory). Proposed by the assistant on 2026-12-24, before any run |
 | Kind | exploratory. Stage 1 chooses, on businesses already used; if it goes on, stage 2 builds services on new ones |
 | Theses | T17, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ3 Elicitation |
@@ -148,6 +148,29 @@ No service is built. In E06 and E23 every rule that was asked got built, 224 of 
 
 **What it cannot say:** whether a person would read 60 lines with care.
 
+### Result of stage 2 (2026-12-24)
+
+72 authors, 0.83 dollars, and 16 choices, 0.39. Omitted rules reached, of 24 per business:
+
+| | Driving school | Laundry | Theatre | Food bank | All, of 96 |
+| --- | --- | --- | --- | --- | --- |
+| `chosen`, 20 questions | 12 | 7 | 11 | 9 | **39, 41%** |
+| `sifted`, the first 20 lines | 9 | 6 | 11 | 6 | 32, 33% |
+| `sifted`, the first 40 | 14 | 7 | 12 | 9 | 42, 44% |
+| `sifted`, all 60 | 19 | 13 | 14 | 12 | **58, 60%** |
+
+| Condition | Result | Met |
+| --- | --- | --- |
+| At least 65% of the chances | 60% | No |
+| At least 10 points more than `chosen` | 20 points | Yes |
+| Not behind in any business | Ahead in the four | Yes |
+
+- **By the criterion it is in between, and it is said as it is.**
+- **New businesses give less than the used ones,** in both arms: 41% against 50%, and 60% against 67%. That is why stage 1b was not enough.
+- **The last 20 lines bring more than the 20 before them,** 16 against 10. The order of the list does not put the useful ones first.
+- **The assistant expected** 50% and 67%.
+- One marker says that it was a little more generous with statements than with questions. That favours `sifted`. It was the one of the driving school; without that business it is 39 of 72 against 27, 17 points.
+
 **Controls of stage 1.** The new marks of the 20 questions of E23 agree with the old ones in 165 of 168 cells, by list and rule.
 
 ## 5. Deviations
@@ -165,4 +188,4 @@ None yet.
 
 - `silent` does not go on.
 - Authors are asked for up to 40 questions, not 20: 1.3 cents per author against 1.1.
-- **Next:** the 60 lines on businesses that nobody has used. And whether the rules that still come out late, when the service is already built, cost much or break what works.
+- **No list so far finds everything.** After three ways of writing, two of choosing and up to 60 lines, four of ten forgotten rules stay out. The assistant proposes to stop improving the list and look at what happens after the first service exists: [E25](../E25-late-rules/README.md).

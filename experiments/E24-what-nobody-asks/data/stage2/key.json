@@ -1,0 +1,90 @@
+{
+ "driving": {
+  "A": {
+   "arm": "sifted",
+   "group": "123",
+   "lines": 60
+  },
+  "B": {
+   "arm": "sifted",
+   "group": "456",
+   "lines": 60
+  },
+  "C": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  },
+  "D": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  }
+ },
+ "laundry": {
+  "A": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  },
+  "B": {
+   "arm": "sifted",
+   "group": "456",
+   "lines": 60
+  },
+  "C": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  },
+  "D": {
+   "arm": "sifted",
+   "group": "123",
+   "lines": 60
+  }
+ },
+ "theatre": {
+  "A": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  },
+  "B": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  },
+  "C": {
+   "arm": "sifted",
+   "group": "456",
+   "lines": 60
+  },
+  "D": {
+   "arm": "sifted",
+   "group": "123",
+   "lines": 60
+  }
+ },
+ "foodbank": {
+  "A": {
+   "arm": "chosen",
+   "group": "123",
+   "lines": 20
+  },
+  "B": {
+   "arm": "chosen",
+   "group": "456",
+   "lines": 20
+  },
+  "C": {
+   "arm": "sifted",
+   "group": "456",
+   "lines": 60
+  },
+  "D": {
+   "arm": "sifted",
+   "group": "123",
+   "lines": 60
+  }
+ }
+}
