@@ -10,9 +10,9 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { InfraError, ROOT, readJson, sh, tail, writeJson } from './util.mjs';
 import { loadStack, createWorkspace, listFiles } from './workspace.mjs';
-import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm, usesContract, usesGauge, usesHand } from './prompts.mjs';
+import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm, usesClient, usesContract, usesGauge, usesHand } from './prompts.mjs';
 import { createSolver } from './solvers/index.mjs';
-import { contractFiles, handFiles } from './solvers/agent.mjs';
+import { clientFile, contractFiles, handFiles } from './solvers/agent.mjs';
 import { loadTask } from './tasks.mjs';
 import { startApp } from './runner.mjs';
 import { NOT_JUDGED, judge, judgeAttempt, runLevelJudgement, suiteHashes, experimentHash } from './judge.mjs';
@@ -194,10 +194,10 @@ export async function runMatrix({ cmd, values, stacks, stamp }) {
   if (solverName === 'chat' && task.name !== 'checkout') throw new Error('--solver chat runs only --task checkout');
   if (arms.some(usesGauge) && !task.gauge) throw new Error(`the task ${task.name} has no gauge`);
   let contracts = null;
-  if (arms.some(usesContract)) {
-    if (!values.contracts) throw new Error('the arms that end in -contract need --contracts DIR, with one file per run');
+  if (arms.some(usesContract) || arms.some(usesClient)) {
+    if (!values.contracts) throw new Error('the arms with a contract or with the words of the client need --contracts DIR, with one file per run');
     contracts = {};
-    for (let n = 1; n <= Number(values.runs); n++) contracts[n] = [...contractFiles(values.contracts, task.name, n), ...(arms.some(usesHand) ? handFiles(values.contracts, task.name, n) : [])].map((f) => createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 16)).join(' ');
+    for (let n = 1; n <= Number(values.runs); n++) contracts[n] = [...(arms.some(usesContract) ? contractFiles(values.contracts, task.name, n) : []), ...arms.filter(usesClient).map((a) => clientFile(values.contracts, a, task.name, n)), ...(arms.some(usesHand) ? handFiles(values.contracts, task.name, n) : [])].map((f) => createHash('sha256').update(fs.readFileSync(f)).digest('hex').slice(0, 16)).join(' ');
   }
   if (solverName !== 'chat' && values.runtime !== 'native') throw new Error('coding agents need --runtime native: they use the same PostgreSQL as the judge');
   const slots = values.slots === undefined ? null : values.slots.split(',').map((s) => s.trim());

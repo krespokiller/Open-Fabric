@@ -181,3 +181,22 @@ Rules recovered out of 12, by group of three authors. The two clients agree on 1
 - Three businesses, one model, and authors of briefs and clients that are also agents.
 
 **What it changes.** The product that this points to is not a contract. It is a step before building: ask the client 20 questions, which costs less than one cent per author. What is still to be shown is that the answers give more correct services. That is the next stage, with the arms `silent` and `ask`; the arm `contract` is dropped from the builds, which the design had promised, because it recovers less and costs more.
+
+### Second measure: does asking make better services? (designed on 2026-12-24, before any exam or build)
+
+Proposed by the assistant, who has read neither the omitted rules nor the answers.
+
+| Item | Value |
+| --- | --- |
+| Arms | `workshop`: the brief with 12 rules missing. `workshop-answers`: the same, and the 20 questions of a group of `ask` with the answers of the client. `workshop-told`: the same, and the 12 omitted rules, asked or not. It is the ceiling: the most that any way of asking could give |
+| Answers | Written by an agent that plays the client, with the brief and the sheet. It gives a rule only when the question asks for it, and says "I do not mind" when nothing decides it |
+| Runs | 4 per brief of the first two arms, two with each group of questions. 2 per brief of `workshop-told`. 30 builds, one attempt each, Claude Code with Haiku, Next.js |
+| Judge | One exam per brief, by an author who knows the 30 to 40 rules that could go, and not which ones went. Each test lists the rules it needs. A service with one rule broken must fail the tests of that rule and no other |
+| Primary measure | Of the 12 omitted rules, how many the service meets: all the tests that need that rule alone pass |
+| Other measures | The rules that stayed in the brief, and the ordinary use, so that answers which confuse the builder are seen. Services that pass the whole exam. Dollars and minutes |
+
+**What would support asking.** `workshop-answers` meets at least 20 points more of the omitted rules than `workshop`, more in each of the three briefs, and does not meet fewer of the rules that stayed.
+
+**What would count against it.** Less than 10 points of difference: then the agent already does the usual thing, and the questions waste the client's time. Between 10 and 20 points it is said as it is.
+
+**What the assistant expects.** `workshop` meets 4 of 12, `workshop-answers` 7, `workshop-told` 11. If `workshop-told` is far from 12, the builder does not follow what it is told, and that is another problem.

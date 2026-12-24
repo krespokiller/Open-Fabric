@@ -61,7 +61,7 @@ export function experimentHash(root = ROOT) {
       }
     } else files.push(rel);
   };
-  for (const d of ['task', 'arms', 'suites', 'src', 'stacks', 'gauge-lab/kit', 'gauge-lab/heldout']) walk(d);
+  for (const d of ['task', 'arms', 'suites', 'src', 'stacks', 'gauge-lab/kit', 'gauge-lab/heldout', 'gauge-lab/ask']) walk(d);
   for (const f of files) {
     h.update(f.split(path.sep).join('/'));
     h.update(hashableBytes(fs.readFileSync(path.join(root, f))));

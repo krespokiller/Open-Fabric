@@ -11,11 +11,11 @@ import { loadStack, listFiles } from '../src/workspace.mjs';
 import { TASK_NAMES, loadTask } from '../src/tasks.mjs';
 import { SUITES } from '../src/judge.mjs';
 import { bothSuitesPerfect } from '../src/report.mjs';
-import { AGENT_ARMS, buildAgentPrompt } from '../src/prompts.mjs';
+import { AGENT_ARMS, buildAgentPrompt, usesClient } from '../src/prompts.mjs';
 import { installContract, installGauge } from '../src/gauge/install.mjs';
 import { startPsp } from '../src/psp.mjs';
 import { installCatalog, loadPieces } from '../src/catalog/install.mjs';
-import { collectChanges, contractFiles, handFiles } from '../src/solvers/agent.mjs';
+import { collectChanges, clientFile, contractFiles, handFiles } from '../src/solvers/agent.mjs';
 import { claudeCode } from '../src/solvers/claude-code.mjs';
 import { codex } from '../src/solvers/codex.mjs';
 import { createSolver } from '../src/solvers/index.mjs';
@@ -67,7 +67,7 @@ test('the checkout piece on its own carries nothing of the extension', () => {
 test('the prompts of the arms differ only in one part, and the brief says nothing about the risks', () => {
   for (const name of TASK_NAMES) {
     const task = loadTask(name);
-    const [workshop, ...others] = AGENT_ARMS.map((arm) => buildAgentPrompt({ stack, arm, task, feedback: '' }).split('\n\n---\n\n'));
+    const [workshop, ...others] = AGENT_ARMS.map((arm) => buildAgentPrompt({ stack, arm, task, feedback: '', client: usesClient(arm) ? 'Answer: until ten.' : null }).split('\n\n---\n\n'));
     for (const other of others) {
       assert.equal(other.length, workshop.length + 1);
       assert.equal(other.filter((p) => !workshop.includes(p)).length, 1);
@@ -121,6 +121,18 @@ test('the gauge of the arm workshop-mixed takes the checks by hand of its run to
   assert.throws(() => handFiles(dir, 'shop', 2), /no checks by hand/);
   const tools = tmp(t); installContract(tools, contractFiles(dir, 'shop', 1), handFiles(dir, 'shop', 1));
   assert.match(fs.readFileSync(path.join(tools, 'gauge'), 'utf8'), /contract\.mjs" "[^"]*contract-2\.mjs" "[^"]*checks\.mjs" "\$@"/);
+});
+
+test('the words of the client reach only the arms that have them, each run its own', (t) => {
+  const dir = tmp(t);
+  fs.writeFileSync(path.join(dir, 'answers-shop-1.md'), '1. How late?\nAnswer: until ten.\n');
+  assert.equal(path.basename(clientFile(dir, 'workshop-answers', 'shop', 1)), 'answers-shop-1.md');
+  assert.throws(() => clientFile(dir, 'workshop-answers', 'shop', 2), /no answers-shop-2/);
+  assert.throws(() => clientFile(dir, 'workshop-told', 'shop', 1), /no told-shop-1/);
+  const base = { stack: loadStack('nextjs'), task: loadTask('dispatch'), feedback: null };
+  assert.match(buildAgentPrompt({ ...base, arm: 'workshop-answers', client: 'Answer: until ten.' }), /until ten/);
+  assert.throws(() => buildAgentPrompt({ ...base, arm: 'workshop', client: 'x' }), /does not take/);
+  assert.throws(() => buildAgentPrompt({ ...base, arm: 'workshop-answers' }), /needs/);
 });
 
 test('the gauge runs away from the repository, says what fails and exits with 1', async (t) => {

@@ -7,7 +7,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { InfraError, ROOT, copyDir, sh, tail } from '../util.mjs';
-import { buildAgentPrompt, usesCatalog, usesContract, usesHand, usesGauge } from '../prompts.mjs';
+import { buildAgentPrompt, usesCatalog, usesContract, usesHand, usesGauge, usesClient } from '../prompts.mjs';
 import { installCatalog } from '../catalog/install.mjs';
 import { installContract, installGauge } from '../gauge/install.mjs';
 import { listFiles } from '../workspace.mjs';
@@ -79,6 +79,13 @@ export const handFiles = (dir, task, run) => {
   return found.map((f) => path.join(dir, f));
 };
 
+// What the client said, for the arms that have it: answers-vet-3.md or told-vet-3.md.
+export const clientFile = (dir, arm, task, run) => {
+  const f = path.join(dir, `${arm.slice(arm.lastIndexOf('-') + 1)}-${task}-${run}.md`);
+  if (!fs.existsSync(f)) throw new Error(`there is no ${path.basename(f)}`);
+  return f;
+};
+
 export function agentSolver(cli, { modelConfig, maxCostUsd, timeoutMs, catalog, contracts, pgAdminUrl, localPsp }) {
   return {
     name: cli.name,
@@ -100,7 +107,8 @@ export function agentSolver(cli, { modelConfig, maxCostUsd, timeoutMs, catalog, 
         if (usesCatalog(arm)) await installCatalog(tools, stack, catalog);
         if (usesGauge(arm)) installGauge(tools, task);
         if (usesContract(arm)) installContract(tools, contractFiles(contracts, task.name, runIndex), usesHand(arm) ? handFiles(contracts, task.name, runIndex) : []);
-        const prompt = buildAgentPrompt({ stack, arm, task, feedback });
+        const client = usesClient(arm) ? fs.readFileSync(clientFile(contracts, arm, task.name, runIndex), 'utf8') : null;
+        const prompt = buildAgentPrompt({ stack, arm, task, feedback, client });
         const run = await withDevDatabase(pgAdminUrl, (db) => runSandboxed(cli.command({ model: modelConfig.model, maxCostUsd }), {
           cwd: project,
           input: prompt,
