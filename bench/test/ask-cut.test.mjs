@@ -38,3 +38,10 @@ test('a rule is recovered by a list only within the first questions that count, 
   assert.deepEqual([...found(marks, 60)].sort(), ['a', 'c', 'd']);
   assert.equal(found(undefined, 20).size, 0);
 });
+test('a choice is read by its numbers, once each and 20 at most, and a blind choice is worth what chance gives', async () => {
+  const { blind, numbers } = await import('../gauge-lab/ask/pools.mjs');
+  assert.deepEqual(numbers('3\n- 12\n3\n99\n0\n7. Why?\n', 50), [3, 12, 7]);
+  assert.equal(numbers(Array.from({ length: 30 }, (_, i) => i + 1).join('\n'), 30).length, 20);
+  assert.ok(Math.abs(blind([1], 60, 20) - 1 / 3) < 1e-9);
+  assert.equal(blind([60, 0], 60, 20), 1);
+});

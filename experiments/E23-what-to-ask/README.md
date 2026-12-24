@@ -1,17 +1,19 @@
 # E23: What to ask
 
-**Not run yet.** It looks for a way of asking the client that finds the rules a builder would not guess. In [E06](../E06-piece-questions/README.md) every rule that was asked got built, 58 of 58, and Haiku's questions reached only 24 of 92 of the ones it never guesses, 26%. The rest were lost, 68 of 68.
+**No way of asking tried so far wins with 20 questions.** Of 46 chances to reach a rule that Haiku never guesses, plain questions reach 12, a table of fixed headings 11, and reading a service already built 16. The criterion asked for 19. But the same three authors do know more: with all their questions, up to 60, they reach 24, 23 and 26. What is lost is lost when the list is cut to 20. The next step is to choose better among them.
+
+This experiment looks for a way of asking the client that finds the rules a builder would not guess. In [E06](../E06-piece-questions/README.md) every rule that was asked got built, 58 of 58, and Haiku's questions reached only 24 of 92 of the ones it never guesses, 26%. The rest were lost, 68 of 68.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`. The assistant proposed all of it on 2026-12-24, before writing any list |
+| Status | Stage 1 `reported`, stage 1b `designed`. The assistant proposed all of it on 2026-12-24, stage 1 before writing any list and stage 1b before any choice |
 | Kind | exploratory, in two stages: choose a way of asking, then try it on businesses that nobody has used |
-| Dates | not run |
+| Dates | Stage 1: 2026-12-24 |
 | Theses | T17, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ3 Elicitation |
 | Scope | Claude Code with Haiku, Next.js |
 | Tag and hash | None |
-| Data | None yet |
+| Data | [`data/`](data/): the mixed lists and their key, the marks of the six clients, `recall.csv` and the cost of each author. The lists of `ask` come from E06 |
 
 ## 1. Verdict per thesis
 
@@ -53,7 +55,49 @@ Not designed in detail. New briefs from authors who know nothing of this, a new 
 
 ## 4. Results
 
-Not run yet.
+### Stage 1 (2026-12-24)
+
+Rules never guessed that are recovered, out of 46 (23 rules, two groups of authors each).
+
+| | First 20 questions | First 40 | All, 60 at most |
+| --- | --- | --- | --- |
+| `ask` | 12 | 22 | 24 |
+| `grid` | 11 | 18 | 23 |
+| `code` | **16** | 25 | 26 |
+| Needed with 20 | 19 | | |
+
+| With 20 questions | Clinic, of 12 | Lockers, of 16 | Building, of 18 | Rules that are guessed, of 26 |
+| --- | --- | --- | --- | --- |
+| `ask` | 3 | 3 | 6 | 17 |
+| `grid` | 1 | 5 | 5 | 15 |
+| `code` | 3 | 5 | 8 | 13 |
+
+- **By the criterion, neither goes on.** `code` has 4 more than `ask`, and 7 were needed.
+- **The table of headings does nothing,** and in the clinic it does worse.
+- **Reading the code points the right way:** more of the rules that matter and fewer of the ones that Haiku guesses anyway. With so few groups the difference may be chance.
+- **More questions do more than another way of asking.** `ask` with 40 reaches 22, above any arm with 20.
+- **Together, the three arms reach 13 of the 23 rules with 20 questions each, and 17 with all of theirs.** Six rules were reached by nobody.
+- Dollars for 18 authors: `ask` 0.17, `grid` 0.30, `code` 0.35, and `code` needs a service built before, about 0.12 each.
+- **The assistant expected** 12, 16 and 20. It was wrong about both new arms.
+
+**Controls.** The marks of the first 20 questions of `ask` are the same as in E06 in 72 of 72 cells. The two clients agree on 216 of 216 cells, by group and rule. That looked too good, so it was checked: the files differ question by question (the clinic has 107 and 97 `full` marks), they were finished within seconds of each other, and no session opened the file of another. Two clients that are the same model read alike: **take them as one judge, not as two**.
+
+### Stage 1b: choosing 20 among those already written (designed on 2026-12-24, before any choice)
+
+The criterion of stage 1 said what to do in this case: study the choice.
+
+| Item | Value |
+| --- | --- |
+| Pools | `pick-ask`: all the questions of a group of `ask`. `pick-code`: all those of a group of `code`. `pick-both`: both, in turns |
+| Who chooses | One Haiku, with the brief and the pool. For each question it writes what the builder would do without asking and how likely it is that the client wants something else, and joins the repeated ones. Then it gives 20 numbers |
+| No rewriting | It chooses by number, so the marks of stage 1 hold, nobody has to mark again, and a choice cannot be favoured by its wording |
+| Runs | 3 choices per pool, group and brief: 54 |
+| Measure | Rules never guessed among the 20 chosen, out of 46, as the mean of the three choices |
+| Controls | The first 20 of the pool, and a blind choice of 20, which is worked out exactly |
+| What would choose a way | 19 of 46 or more, as in stage 1. The best goes to stage 2 |
+| What would stop it | No pool above its first 20 by 3 or more: then Haiku does not know which of its questions matter, and the way out is to ask more questions and not to choose |
+
+**The assistant expects** `pick-ask` 17, `pick-code` 20 and `pick-both` 21.
 
 ## 5. Deviations
 

@@ -13,13 +13,13 @@ import { copyKit } from '../../src/gauge/install.mjs';
 import { ROOT } from '../../src/util.mjs';
 import { briefText } from '../briefs.mjs';
 
-const { values: v } = parseArgs({ options: { arms: { type: 'string', default: 'free,contract' }, briefs: { type: 'string', default: 'booking,giftcards,dispatch' }, runs: { type: 'string', default: '1' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, cost: { type: 'string', default: '1' }, from: { type: 'string' }, services: { type: 'string' } } });
+const { values: v } = parseArgs({ options: { arms: { type: 'string', default: 'free,contract' }, briefs: { type: 'string', default: 'booking,giftcards,dispatch' }, runs: { type: 'string', default: '1' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, cost: { type: 'string', default: '1' }, from: { type: 'string' }, services: { type: 'string' }, pools: { type: 'string' } } });
 const LAB = path.join(ROOT, 'gauge-lab');
 // In a work copy of the repository the main one is out of sight too: its history holds the exams.
 const TOP = path.dirname(ROOT); const dotGit = path.join(TOP, '.git');
 const HIDE = [TOP, ...(fs.existsSync(dotGit) && fs.statSync(dotGit).isFile() ? [fs.readFileSync(dotGit, 'utf8').replace(/^gitdir: /, '').split('/.git/')[0].trim()] : [])];
 // E06: `ask` lists its questions for the client. `doubts` is the arm `contract`, told that the client will answer the cases it marks as open.
-const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs', ask: 'questions.md', grid: 'questions.md', code: 'questions.md', doubts: 'contract.mjs' };
+const FILE = { free: 'checks.mjs', contract: 'contract.mjs', pair: 'contract.mjs', ask: 'questions.md', grid: 'questions.md', code: 'questions.md', 'pick-ask': 'chosen.md', 'pick-code': 'chosen.md', 'pick-both': 'chosen.md', doubts: 'contract.mjs' };
 const ASK = (brief) => `A team is about to build the service of the brief below. Before they start, write questions.md: the questions for the client about what the brief leaves open. The client knows the business and will answer each one, and the team will build from the brief and the answers. The service does not exist yet, so work from the brief.
 
 Ask about the rules of the business: any case where two careful builders could do something different and the client would care. Do not ask what the brief already says, nor about the technology.
@@ -50,6 +50,16 @@ Read the code call by call and compare it with the brief, sentence by sentence. 
 Write one per line, numbered, 20 at most, and nothing else in the file. Each line says what the service does now in one exact case, and asks if that is right. For example: "A customer can cancel one minute before the start and gets all the money back. Is that right?" Put first the ones where a real business of this kind would most likely want something else. Leave out what the brief already says, and technology. Then read the brief once more, correct the list, and stop.
 
 ${brief_(brief)}`;
+// E23, stage 1b: chooses 20 questions among those of a pool (--pools DIR). Runs 1 to 3 have the pool of group 123, and 4 to 6 the one of 456.
+const PICK = (brief) => `A team is about to build the service of the brief below. pool.md, in this folder, has the questions that several people wrote for the client, numbered. The client will answer only 20 of them. Choose which.
+
+If nobody asks, the builder decides alone, quickly, and does the simple and usual thing. An answer is worth something only when it changes what the builder would have done. So a question that sounds important is worth nothing if the client will almost surely say "yes, the usual".
+
+First write notes.md, a table for yourself with every question of the pool: its number, what the builder would do without asking, what else the client of a real business of this kind could want, and how likely that is, from 0 to 100. Say too which questions ask about the same thing: only one of them can be chosen, the one whose answer would tell the most.
+
+Then write chosen.md: the numbers of the 20 questions, one per line, the most useful first, and nothing else. Do not rewrite the questions. Check that there are 20 different numbers and that no two ask about the same thing, and stop.
+
+${brief_(brief)}`;
 const serviceOf = (brief, run) => path.join(path.resolve(v.services.replace('BRIEF', brief)), 'runs', `nextjs__workshop__${(run - 1) % 4 + 1}`, 'workspace');
 // Arm `pair` starts from two contracts that arm `contract` wrote apart (runs 2n-1 and 2n of --from) and settles their differences.
 const pairOf = (brief, run) => [2 * run - 1, 2 * run].map((n) => path.join(path.resolve(v.from), `${brief}__contract__${n}`, 'contract.mjs'));
@@ -76,6 +86,7 @@ function prompt(arm, brief) {
   if (arm === 'ask') return ASK(brief);
   if (arm === 'grid') return GRID(brief);
   if (arm === 'code') return CODE(brief);
+  if (arm.startsWith('pick-')) return PICK(brief);
   const guide = fs.readFileSync(arm === 'contract' || arm === 'doubts' ? path.join(LAB, 'kit', 'GUIDE.md') : path.join(LAB, 'author', 'free-guide.md'), 'utf8');
   return `A team is about to build the service of the brief below. Before they start, write ${FILE[arm]}, from which the finished service will be checked. The service does not exist yet, so there is nothing to run it against: work from the brief. ${arm === 'doubts' ? "The client knows the business and will answer every case that the contract marks as open with x.unsure('the question'), and the team will build from the brief and the answers. So mark each case where two careful builders could do something different and the client would care, and write the question so that the client understands it." : 'Nobody can answer questions.'} The guide says how to write it, and its files are in this folder.
 
@@ -93,6 +104,7 @@ ${briefText(brief)}
 
 function install(dir, arm, brief, run) {
   if (arm === 'ask' || arm === 'grid') return;
+  if (arm.startsWith('pick-')) { fs.copyFileSync(path.join(path.resolve(v.pools), `${brief}-${arm.slice(5)}-${run <= 3 ? '123' : '456'}.md`), path.join(dir, 'pool.md')); return; }
   if (arm === 'code') { fs.cpSync(serviceOf(brief, run), path.join(dir, 'service'), { recursive: true, filter: (f) => !/\/(node_modules|\.next|\.git|\.claude)$/.test(f) }); return; }
   fs.mkdirSync(path.join(dir, 'kit'));
   const command = (name, line) => fs.writeFileSync(path.join(dir, name), `#!/bin/sh\ncd "$(dirname "$0")" && exec node --no-warnings ${line} "$@"\n`, { mode: 0o755 });
