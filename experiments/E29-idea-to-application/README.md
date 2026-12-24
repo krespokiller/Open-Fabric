@@ -76,6 +76,25 @@ Added on 2026-12-24, before any brief was written. The owner asked for several l
 
 **What the assistant expects:** the marketplace comes out with some machines more; the fintech too, with one large new machine, the one that lets an agent act only within limits and leaves a record; the site needs few rules and a good paint shop; the game needs another factory, except its accounts, purchases and scores.
 
+### Stage 0d: do the flows of all businesses run out
+
+Added on 2026-12-24, before its run. The owner asked to think of every model of business, and named some: Addi, Cobre, Kushki, Mercado Libre, Galgo, Uber, and agents on WhatsApp that make appointments, collect debts and do work of every kind. The list of businesses has no end. The question is whether the list of **flows** has one.
+
+| Item | Value |
+| --- | --- |
+| Businesses | 48 kinds, in 8 families of 6: payments and credit; buying and selling; transport and places; bookings and health; agents that talk; companies inside (stock, invoices, people); content, learning and community; property, public services and trades |
+| Flows | One author per family, who works alone and is not told what it is for. For each business, its 12 most important flows: who starts it, the steps, what changes, what can go wrong, and what must never happen |
+| Types | Two agents, each alone, go through the 48 in two different random orders and give each flow a type. Two flows are of the same type when they have the same states, the same guarantees and the same kind of actors, and differ only in names, figures and fields. If not, a new type |
+| Measure | New types that each business adds, in order; and how many types are needed for 80% of the 576 flows |
+
+| Reading, fixed before the run | Rule |
+| --- | --- |
+| **They run out** | In both orders, the last 12 businesses add fewer than 1 new type each on average, and at most 40 types cover 80% of the flows |
+| **They do not** | In either order, the last 12 add 3 or more each |
+| Between the two | It is said as it is, with the families that keep adding |
+
+**What the assistant expects:** about 70 types in all, 35 for the 80%, and 0.8 new ones per business at the end. The agents write from what they know of these businesses, not from inside them, and may forget what makes each one different. That favours the idea.
+
 ### Stage 1: the engine
 
 Only if stage 0 holds. The smallest engine that runs the order of one business of the first five, and passes its exam whole. Two versions of the same small core, in Go and in Rust, before one is chosen: the numbers are correct services, time to answer, memory, and lines and dependencies that somebody has to inspect.

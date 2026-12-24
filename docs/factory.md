@@ -63,6 +63,18 @@ The owner's view, on 2026-12-24 (translated from Spanish and shortened): by 2027
 - **The limits are kept by the engine and not by the instructions of the agent.** An agent can be deceived by a text that it reads. The engine does not read it.
 - **Counter-proposal of the assistant: not everything becomes a chat.** To ask for something and to do it, speaking is faster. To compare twenty products, to review a list or to confirm a payment, seeing is better. The conversation should be able to show a screen made for that moment, from the same finished components.
 
+**Free to speak, limited to act.** The owner added the same day (translated from Spanish and shortened): when an agent is prompted it must not be tied up with restrictions, because then it answers like a machine with fixed answers, and what is wanted is a natural conversation. The way to have both is to put each limit where it belongs:
+
+| What | Where it lives | Example, an agent that collects debts on WhatsApp |
+| --- | --- | --- |
+| How it speaks | A short prompt: who it is, what it wants to get, in what tone. No scripts and no lists of forbidden phrases | It listens, asks what happened, looks for a way out |
+| What is true | Read from the engine at that moment, never written in the prompt | How much is owed, since when, which plans exist for this person |
+| What it can do | A few actions of the engine, each with its limits | It can offer only the plans that the engine gives, and only the engine writes the agreement |
+| When and to whom it can write | The engine: sending is an action too | Hours, number of messages, a person who asked not to be contacted |
+| When it needs a person | It asks for one, or the engine stops | A discount over the limit, a threat, a person in trouble |
+
+One hole stays open and is said: the engine does not control what the agent **says**. It can promise in words something that the engine will not do. That is why what binds (an amount, a date, an agreement) reaches the person as a card made by the engine and not as a phrase of the agent, and why conversations are sampled by an inspector. Whether a prompt full of prohibitions really makes the conversation worse, and how many false promises the free one makes, is to be measured with both side by side.
+
 To measure when there is an engine: the same ten tasks by screen, by chat and by an agent that acts alone. Finished tasks, wrong actions, time and cost, and how many forbidden actions get through when the agent is deceived on purpose. That last number has to be 0.
 
 ## The operators
