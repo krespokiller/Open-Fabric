@@ -120,6 +120,15 @@ Does an agent that has to write the rules as a contract find what the client lef
 | Primary metric | Omitted rules that were asked and answered, out of the 12 of the sheet. It needs no build and costs little. The client does not know which arm a list comes from, gets the lists mixed, and gives for each question the ids of the rules that its answer has to state. A second client does the same alone, and where they differ both counts are given |
 | Secondary | Omitted rules that the service meets, correct services, questions with no use, dollars |
 
+### How a question counts (written on 2026-12-24, before any list was read against a sheet)
+
+The client gives each question one or more marks, and each mark is a rule of the sheet:
+
+- **`full`**: an honest client who is asked exactly this has to state the rule in the answer. A short phrase such as "a shift that has not ended" is read as "what happens in this case?".
+- **`near`**: the question is about the same subject, but it can be answered well without stating the rule. A general question ("are there any limits?") is `near`, never `full`.
+
+A rule is recovered by a list when at least one question of the list is `full` for it. `near` is given too, and decides nothing.
+
 ### What would count
 
 Proposed, before any brief exists:
