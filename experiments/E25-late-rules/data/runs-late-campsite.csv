@@ -1,0 +1,9 @@
+stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total,slot,gauge_pass,correct,first_correct,first_correct_attempt,judge_agrees,solver,task,cost_usd,turns,hidden3_passed,hidden3_total
+nextjs,workshop-late,1,1,741776,25966,767742,false,58,58,visible_checks_pass,true,166290,139566,12079,,,,1,1,1,1,1,claude-code,campsite,0.030686060000000008,24,,
+nextjs,workshop-late,2,1,713326,39169,752495,false,58,58,visible_checks_pass,true,199055,174106,11615,,,,1,1,1,1,1,claude-code,campsite,0.03895401000000001,24,,
+nextjs,workshop-late,3,1,1110445,33809,1144254,false,58,58,visible_checks_pass,true,202672,176873,11814,,,,1,1,1,1,1,claude-code,campsite,0.04131122,32,,
+nextjs,workshop-late,4,1,1085407,28259,1113666,false,58,58,visible_checks_pass,true,187181,159895,12732,,,,1,1,1,1,1,claude-code,campsite,0.03508317,27,,
+nextjs,workshop-late,5,1,784073,37630,821703,false,58,58,visible_checks_pass,true,206600,181130,11716,,,,1,1,1,1,1,claude-code,campsite,0.039135539999999996,26,,
+nextjs,workshop-late,6,1,859947,29797,889744,false,58,58,visible_checks_pass,true,172325,144737,12694,,,,1,1,1,1,1,claude-code,campsite,0.03383474000000001,30,,
+nextjs,workshop-late,7,1,720127,31319,751446,false,58,58,visible_checks_pass,true,182222,155885,12410,,,,1,1,1,1,1,claude-code,campsite,0.033155380000000005,23,,
+nextjs,workshop-late,8,1,1181098,44499,1225597,false,58,58,visible_checks_pass,true,238733,211795,12342,,,,1,1,1,1,1,claude-code,campsite,0.0480114,31,,

@@ -1,0 +1,4 @@
+stack,arm,run,calls,prompt_tokens,completion_tokens,total_tokens,tokens_estimated,hidden_passed,hidden_total,stop_reason,built_final,wall_ms,model_ms,build_ms,hidden2_passed,hidden2_total,slot,gauge_pass,correct,first_correct,first_correct_attempt,judge_agrees,solver,task,cost_usd,turns,hidden3_passed,hidden3_total
+nextjs,workshop-told,1,1,2734136,106537,2840673,false,78,78,visible_checks_pass,true,505550,464653,12878,,,,1,1,1,1,1,claude-code,library,0.24901477000000005,46,,
+nextjs,workshop-told,2,1,2117263,96284,2213547,false,78,78,visible_checks_pass,true,466112,425332,14012,,,,1,1,1,1,1,claude-code,library,0.17736591000000002,49,,
+nextjs,workshop-told,3,1,1225535,73596,1299131,false,78,78,visible_checks_pass,true,364044,323366,14143,,,,1,1,1,1,1,claude-code,library,0.06500575,19,,

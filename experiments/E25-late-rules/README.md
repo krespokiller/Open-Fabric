@@ -1,10 +1,14 @@
 # E25: Rules that arrive late
 
-**Designed, not run.** Asking before the build finds more rules each time, and never all of them ([E23](../E23-what-to-ask/README.md), [E24](../E24-what-nobody-asks/README.md)). This experiment asks what happens to the rest: the service is built, the client uses it and says what is missing. Does the change cost much, and does it break what worked?
+**A rule that arrives after the build costs 3 to 4 cents and 3 to 4 minutes, and breaks almost nothing.** 32 services already built got everything that was missing, in one message. They ended about as good as the ones that were told everything from the start: 11 and 13 whole exams of 16, against 13. Of 1,768 tests that passed before the change, 2 failed after it. **The criterion of "late is fine" is met in both groups.**
+
+**The limit is large: here the client sees every broken rule and says it well, all at once.** A real one finds them late, one by one, and not all. That is not measured.
+
+Asking before the build only gets better the longer the list, and never finds everything ([E23](../E23-what-to-ask/README.md), [E24](../E24-what-nobody-asks/README.md)).
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`. Proposed by the assistant on 2026-12-24, before any run |
+| Status | `reported` (2026-12-24). Designed by the assistant and published before any run |
 | Kind | exploratory |
 | Theses | None of the registry. It serves the decision of what to build: a list of questions before the build, or a loop of changes after it |
 | Research questions | RQ3 Elicitation |
@@ -55,11 +59,36 @@ Rules asked for in each run, counted before the builds:
 
 ## 4. Results
 
-None yet.
+44 builds, 2026-12-24. All ended by themselves and none was left out. 32 changes 1.15 dollars, 12 new references 1.77.
+
+| | Nobody asked, changed later | 20 answers, changed later | Everything told before |
+| --- | --- | --- | --- |
+| Services | 16 | 16 | 16 |
+| Omitted rules met, before the change | 39 of 188 | 114 of 188 | |
+| **Omitted rules met, at the end** | **181 of 188, 96.3%** | **187 of 188, 99.5%** | 187 of 188, 99.5% |
+| Rules that were in the brief | 385 of 388 | 386 of 388 | 386 of 388 |
+| **Tests that passed and fail after the change** | **2 of 825, 0.24%** | **0 of 943** | |
+| **Whole exams** | **11** | **13** | 13 |
+| Canteen, library, car workshop, campsite | 2, 4, 1, 4 | 2, 4, 3, 4 | 3, 4, 2, 4 |
+| Dollars of the change | 0.043 | 0.029 | |
+| Dollars in all, without the questions | 0.145 | 0.179 | 0.148 |
+| Minutes of the change | 3.6 | 2.7 | |
+
+| Condition of "late is fine" | Nobody asked | 20 answers |
+| --- | --- | --- |
+| At least 95% of the omitted rules | 96.3%, yes | 99.5%, yes |
+| At most 1% of the tests lost | 0.24%, yes | 0%, yes |
+| At most 3 whole exams fewer | 2 fewer, yes | The same, yes |
+
+- **Before the change, none of these 32 services passed its whole exam** (E23).
+- **The first margin is thin.** 95% was 179 of 188 and it got 181. Of the 7 rules missing, 5 are of the car workshop and 3 of them of one service, which left 7 tests of its exam failing: it was asked for 12 rules, the most of all.
+- **Whether asking first helps the end result is not settled.** 13 against 11 whole exams of 16 may be chance. In dollars it does not pay here: making and choosing the 20 questions costs about 4 cents more per list, and is not in the table.
+- **The assistant expected less:** whole exams 11 for everything told, 10 after the answers and 8 from nothing; it was 13, 13 and 11. In dollars it expected 0.15, 0.24 and 0.21.
 
 ## 5. Deviations
 
-None yet.
+- The first launch failed at its first command, by a missing line in the script of the assistant. Nothing was built.
+- The results of the canteen and of the library were looked at while the other two businesses ran. Nothing was changed after looking.
 
 ## 6. Limits
 
@@ -68,6 +97,11 @@ None yet.
 - The database starts empty: nothing is said about moving the data of a service in use.
 - One canteen rule cannot be tested. One rule of the canteen that stayed in the brief fails in two services by the sample data of the exam ([E23](../E23-what-to-ask/README.md)): those two can hardly pass their whole exam.
 
+- The first services and one of the four references per business are those of E23, built on another day.
+- Haiku only, one stack, and small services written by the same agent that changes them.
+
 ## 7. What changes
 
-Nothing yet.
+- **By the rule written before the runs,** asking before the build is worth what it saves in changes and no more, and the effort goes to how the client finds out what is missing.
+- **It moves the question of the project.** An agent can add a rule that somebody says. What is not known is whether somebody says it, and whether the service keeps it after many changes.
+- **Next, proposed by the assistant:** the same rules one by one, each in a new session, with and without a check that stays for each rule already said. If changes one by one break more, that check is a candidate for the centre of OpenFabric.
