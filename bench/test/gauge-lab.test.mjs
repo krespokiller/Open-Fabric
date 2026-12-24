@@ -453,6 +453,9 @@ test('a doubt that no series of calls meets is still asked, once, and first when
   assert.equal(merge(new Set(['GET /orders: orders with the same slot: their order is not said']), ["x.unsure('orders with the same slot: their order is not said')"]).length, 1);
   assert.ok(got.some((q) => q.ask === 'a month that has not ended'));
   assert.ok(!got.some((q) => q.ask.includes('wrong day')));
+  const { written } = await import('../gauge-lab/kit/questions.mjs');
+  assert.deepEqual(written(`const Q = { len: 'How long does a visit last,' + ' from start to end?', free: "Can the vet's fee be zero, or is it refused?" }; // the client's own words
+    if (x) y.unsure(Q.len); y.unsure('an empty name'); y.refuse('a wrong day');`), ['How long does a visit last, from start to end?', "Can the vet's fee be zero, or is it refused?", 'an empty name']);
 });
 
 test('the tool runs in the folder of an author, with nothing else of the repository', async () => {
