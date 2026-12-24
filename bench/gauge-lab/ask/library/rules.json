@@ -1,0 +1,224 @@
+[
+  {
+    "id": "r01",
+    "text": "Only a day later than the open one can be opened.",
+    "question": "Can the back office open a day that is the same as, or earlier than, the day that is open now?",
+    "answer": "No. Only a day later than the one that is open now can be opened; the same day or an earlier one is refused."
+  },
+  {
+    "id": "r02",
+    "text": "A guardian can also see the child and their activity, renew their loans and cancel their reservations.",
+    "question": "What can a guardian see or do for the child with their own key?",
+    "answer": "A guardian can see the child's person and activity, renew the child's loans and cancel the child's reservations. Nothing else."
+  },
+  {
+    "id": "r03",
+    "text": "In the activity, `open` loans come before the others, and otherwise the newest loan or reservation comes first.",
+    "question": "In which order do the loans and the reservations come in the activity of a member?",
+    "answer": "Open loans come before the closed ones, and inside each group the newest comes first. Reservations also come newest first."
+  },
+  {
+    "id": "r04",
+    "text": "What people read is private: in the activity, a librarian does not get the `returned` loans of a member.",
+    "question": "Can a librarian see all the past loans of a member?",
+    "answer": "No, what people read is private. In the activity a librarian does not get the returned loans; the member and the back office do."
+  },
+  {
+    "id": "r05",
+    "text": "Titles are listed in alphabetical order of `name`, and then of `author`, ignoring capitals.",
+    "question": "In which order are the titles listed?",
+    "answer": "In alphabetical order of name, and of author when the name is the same, ignoring capitals."
+  },
+  {
+    "id": "r06",
+    "text": "The number in `waiting` is only for librarians and the back office, and a member gets `null`.",
+    "question": "Can members see how many reservations are waiting for a title?",
+    "answer": "No. Only librarians and the back office see that number; a member gets null in waiting."
+  },
+  {
+    "id": "r07",
+    "text": "The `due_on` of a new loan is 21 days after `lent_on`.",
+    "question": "How long does a loan last?",
+    "answer": "21 days: the due_on of a new loan is 21 days after lent_on, for everybody."
+  },
+  {
+    "id": "r08",
+    "text": "An adult can have 5 open loans at a time and a child 3.",
+    "question": "How many open loans can a member have at the same time?",
+    "answer": "An adult can have 5 and a child 3. One more is refused."
+  },
+  {
+    "id": "r09",
+    "text": "Nobody has two open loans of the same title.",
+    "question": "Can a member borrow two copies of the same title at the same time?",
+    "answer": "No. A second loan of a title is refused while the member has an open loan of that title."
+  },
+  {
+    "id": "r10",
+    "text": "A child can only borrow or reserve titles that are `for_children`.",
+    "question": "Can a child borrow or reserve any title?",
+    "answer": "No. A child can only borrow or reserve titles with for_children true. Adults can take any title."
+  },
+  {
+    "id": "r11",
+    "text": "A member with a late loan cannot borrow anything else until it is closed, but can still reserve.",
+    "question": "Can a member who has a late loan borrow or reserve something else?",
+    "answer": "They cannot borrow anything else until the late loan is closed. They can still reserve."
+  },
+  {
+    "id": "r12",
+    "text": "A member who owes 1000 or more cannot borrow, renew or reserve.",
+    "question": "Is a member who owes money stopped from doing anything, and from what amount?",
+    "answer": "From 1000 cents owed, that amount included, a member cannot borrow, renew or reserve. They can again when they owe less than 1000."
+  },
+  {
+    "id": "r13",
+    "text": "Our two desks sometimes serve the same member, or want the same copy, at the same moment, and everything here has to hold then too.",
+    "question": "Can two calls about the same member or the same copy arrive at the same moment, and what should happen then?",
+    "answer": "Yes, we have two desks and it happens. Every rule has to hold then too: for example, only one of two loans of the same copy works."
+  },
+  {
+    "id": "r14",
+    "text": "Each renewal moves `due_on` 14 days later than it was.",
+    "question": "How much time does a renewal give, and from which day does it count?",
+    "answer": "14 days more, counted from the due_on that the loan had, not from the day of the renewal."
+  },
+  {
+    "id": "r15",
+    "text": "A loan can be renewed twice at most.",
+    "question": "How many times can a loan be renewed?",
+    "answer": "Twice at most. A third renewal is refused."
+  },
+  {
+    "id": "r16",
+    "text": "A loan that is already late cannot be renewed.",
+    "question": "Can a loan be renewed when it is already late?",
+    "answer": "No, a late loan cannot be renewed. On the due_on day itself it still can."
+  },
+  {
+    "id": "r17",
+    "text": "A loan cannot be renewed while anybody is `waiting` for its title.",
+    "question": "Can a loan be renewed when somebody else has reserved that title?",
+    "answer": "No. While there is any waiting reservation for the title, its loans cannot be renewed. A reservation that is already ready does not matter."
+  },
+  {
+    "id": "r18",
+    "text": "Only the back office can close a loan as `lost`.",
+    "question": "Can a librarian close a loan as lost, or only the back office?",
+    "answer": "Only the back office can close a loan as lost. Librarians can only close it as returned."
+  },
+  {
+    "id": "r19",
+    "text": "A loan closed as `returned` cannot be closed again.",
+    "question": "What happens when a loan that was already closed as returned is closed again?",
+    "answer": "It is refused, with any outcome, and nothing changes: the loan, the charge and the copy stay as they are."
+  },
+  {
+    "id": "r20",
+    "text": "A `lost` loan can be closed once more, as `returned`, if the copy turns up: `charge_minor` is calculated again as for a return on that day, and the difference goes to `owed_minor` and to `charged_minor` of that month, even below 0.",
+    "question": "What happens when a copy that was closed as lost turns up later?",
+    "answer": "Its loan can be closed once more, as returned. The charge is calculated again as for a return on that day, and the difference goes to what the member owes and to the charges of that month in the report; both can go below 0."
+  },
+  {
+    "id": "r21",
+    "text": "It is 25 for each day after `due_on`, the day of the return included.",
+    "question": "How much is the late charge, and which days does it count?",
+    "answer": "25 cents for each day after due_on, the day of the return included."
+  },
+  {
+    "id": "r22",
+    "text": "A copy that comes back one or two days late pays nothing, and a later one gets no discount for those days.",
+    "question": "Are there some days of grace before the late charge?",
+    "answer": "Yes. One or two days late pay nothing. From the third day late the member pays the full late charge, with the first two days included."
+  },
+  {
+    "id": "r23",
+    "text": "The late charge of a loan is never more than the `price_minor` of its title.",
+    "question": "Is there a maximum for the late charge of a loan?",
+    "answer": "Yes. It is never more than the price_minor of the title."
+  },
+  {
+    "id": "r24",
+    "text": "A child pays half of the late charge of an adult, with half a cent rounded down.",
+    "question": "Do children pay the same late charge as adults?",
+    "answer": "No. A child pays half of the final late charge that an adult would pay for the same loan, and half a cent is rounded down."
+  },
+  {
+    "id": "r25",
+    "text": "Nothing is charged before a loan is closed: while it is `open`, `charge_minor` is 0.",
+    "question": "Does the late charge grow day by day while the loan is open, or is it charged when the loan is closed?",
+    "answer": "It is charged only when the loan is closed. While the loan is open its charge_minor is 0 and nothing is added to what the member owes, however late it is."
+  },
+  {
+    "id": "r26",
+    "text": "For a `lost` copy the member pays the `price_minor` of the title and no late charge.",
+    "question": "What does a member pay for a lost copy?",
+    "answer": "The whole price_minor of the title, the same for an adult and a child, and no late charge, even if the loan was late."
+  },
+  {
+    "id": "r27",
+    "text": "It can be for part of what they owe, but never for more.",
+    "question": "Can a member pay only a part of what they owe, or more than they owe?",
+    "answer": "They can pay a part. A payment for more than they owe is refused."
+  },
+  {
+    "id": "r28",
+    "text": "Our desk app sends an `Idempotency-Key` header with every payment, and a key that comes again for the same member is the same payment: it counts once and gets the same answer.",
+    "question": "What happens if the desk app sends the same payment twice, for example after a lost connection?",
+    "answer": "The app sends an Idempotency-Key header with every payment. The same key again for the same member is the same payment: it counts once and gets the same answer as the first time."
+  },
+  {
+    "id": "r29",
+    "text": "The reservation that was made first goes first.",
+    "question": "When several members are waiting for the same title, who gets the copy that comes back?",
+    "answer": "The one whose reservation was made first."
+  },
+  {
+    "id": "r30",
+    "text": "A title can only be reserved when none of its copies is `available`.",
+    "question": "Can a member reserve a title that has a copy available on the shelf?",
+    "answer": "No. A title can only be reserved when none of its copies is available."
+  },
+  {
+    "id": "r31",
+    "text": "A member can have at most 4 reservations that are `waiting` or `ready`.",
+    "question": "How many reservations can a member have at the same time?",
+    "answer": "At most 4 that are waiting or ready. The collected, cancelled and expired ones do not count."
+  },
+  {
+    "id": "r32",
+    "text": "Nobody can reserve a title that they have on loan, or for which they already have a `waiting` or `ready` reservation.",
+    "question": "Can a member reserve a title that they already have on loan or have already reserved?",
+    "answer": "No. It is refused if they have an open loan of that title, or a waiting or ready reservation for it."
+  },
+  {
+    "id": "r33",
+    "text": "The `collect_by` is 3 days after the day on which the reservation became `ready`.",
+    "question": "How long does a member have to collect a copy that is held for them?",
+    "answer": "3 days: collect_by is 3 days after the day on which the reservation became ready, and on that day they can still collect it."
+  },
+  {
+    "id": "r34",
+    "text": "A `held` copy that the member does not take in the end is treated like one that has just come back.",
+    "question": "What happens to the held copy when a ready reservation is cancelled or expires?",
+    "answer": "It is treated like a copy that has just come back: it is held for the next waiting reservation from that day, or becomes available if there is none."
+  },
+  {
+    "id": "r35",
+    "text": "A reservation that expires costs the member 100, which goes to their `owed_minor`.",
+    "question": "Does a member pay anything for a reservation that they never collect?",
+    "answer": "Yes. A reservation that expires costs 100 cents, the same for an adult and a child, added to what the member owes."
+  },
+  {
+    "id": "r36",
+    "text": "Only a `waiting` or `ready` reservation can be cancelled, and that is free.",
+    "question": "Which reservations can be cancelled, and does cancelling cost anything?",
+    "answer": "Only those that are waiting or ready. Cancelling is always free, also when the copy is already held."
+  },
+  {
+    "id": "r37",
+    "text": "A renewal does not count as a loan in the report.",
+    "question": "Do renewals count as loans in the monthly report?",
+    "answer": "No. Only new loans count, not renewals."
+  }
+]

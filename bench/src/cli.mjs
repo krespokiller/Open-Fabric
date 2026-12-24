@@ -29,8 +29,8 @@ Arms:   bare, docs, tests, of-spec, of-code (all by default; tests is the contro
         the binary is found in PATH or in ENGRAM_BIN). workshop-gauge and line-gauge add checks that the agent can run
         while it works; only the tasks booking, giftcards and dispatch have them. workshop-contract takes its checks
         from the rules in --contracts; workshop-mixed also takes checks-<task>-<run>.mjs from there. workshop-list adds
-        one page of what usually breaks in any service. workshop-answers and workshop-told add what the client said, from
-        answers-<task>-<run>.md and told-<task>-<run>.md in --contracts.
+        one page of what usually breaks in any service. workshop-answers, workshop-chosen and workshop-told add what the client said,
+        from answers-<task>-<run>.md, chosen-<task>-<run>.md and told-<task>-<run>.md in --contracts.
 Solver: who writes the code. chat (default) is any OpenAI-compatible server, local or hosted. claude-code and codex are
         coding agents: they run on Linux only, in a sandbox that hides this repository, and accept only those arms.
 `;

@@ -29,12 +29,13 @@ export const KIT_ARMS = ['kit-bare', 'kit-tests'];
 // `workshop-list` is the cheap rival of all of them: one page of what usually breaks, for any service, and no command.
 // `workshop-answers` and `workshop-told` (E06) add what the client said after the brief: the answers to the questions that somebody
 // asked before the build, or everything that the brief left out, asked or not, which is the most that asking could give.
-export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge', 'workshop-contract', 'line-contract', 'workshop-list', 'workshop-mixed', 'workshop-answers', 'workshop-told'];
+// `workshop-chosen` (E23) has the answers to the questions that somebody chose among many.
+export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge', 'workshop-contract', 'line-contract', 'workshop-list', 'workshop-mixed', 'workshop-answers', 'workshop-chosen', 'workshop-told'];
 export const usesCatalog = (arm) => arm.startsWith('line');
 export const usesGauge = (arm) => arm.endsWith('-gauge');
 export const usesContract = (arm) => arm.endsWith('-contract') || arm.endsWith('-mixed');
 export const usesHand = (arm) => arm.endsWith('-mixed');
-export const usesClient = (arm) => arm.endsWith('-answers') || arm.endsWith('-told');
+export const usesClient = (arm) => /-(answers|chosen|told)$/.test(arm);
 const CATALOG_TEXT = 'This machine has a local catalog of verified pieces of code, reached with the command `pieces` (`pieces list`, `pieces show NAME`, `pieces add NAME`). Look there before writing. When a piece covers part of the task, install it instead of writing that part again, and then change or add only what the task asks for and the piece does not do.';
 const GAUGE_TEXT = 'This machine has an independent gauge for this service, reached with the command `gauge`. It sends real requests to your running service (by default at http://127.0.0.1:8080; `gauge --url URL` for another address) and says what fails. Run it when the service works, fix what it finds and run it again until everything passes. It does not cover everything the task asks for.';
 const CONTRACT_TEXT = `${GAUGE_TEXT} Its checks come from the business rules that somebody else wrote from this same task, so the rules can hold a mistake: when a failure contradicts the task, the task is right.`;

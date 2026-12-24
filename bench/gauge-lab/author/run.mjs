@@ -13,7 +13,7 @@ import { copyKit } from '../../src/gauge/install.mjs';
 import { ROOT } from '../../src/util.mjs';
 import { briefText } from '../briefs.mjs';
 
-const { values: v } = parseArgs({ options: { arms: { type: 'string', default: 'free,contract' }, briefs: { type: 'string', default: 'booking,giftcards,dispatch' }, runs: { type: 'string', default: '1' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, cost: { type: 'string', default: '1' }, from: { type: 'string' }, services: { type: 'string' }, pools: { type: 'string' } } });
+const { values: v } = parseArgs({ options: { arms: { type: 'string', default: 'free,contract' }, briefs: { type: 'string', default: 'booking,giftcards,dispatch' }, runs: { type: 'string', default: '1' }, only: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, cost: { type: 'string', default: '1' }, from: { type: 'string' }, services: { type: 'string' }, pools: { type: 'string' } } });
 const LAB = path.join(ROOT, 'gauge-lab');
 // In a work copy of the repository the main one is out of sight too: its history holds the exams.
 const TOP = path.dirname(ROOT); const dotGit = path.join(TOP, '.git');
@@ -121,7 +121,8 @@ function install(dir, arm, brief, run) {
   }
 }
 
-for (let run = 1; run <= Number(v.runs); run++) for (const brief of v.briefs.split(',')) for (const arm of v.arms.split(',')) {
+const RUNS = v.only ? v.only.split(',').map(Number) : Array.from({ length: Number(v.runs) }, (_, i) => i + 1);
+for (const run of RUNS) for (const brief of v.briefs.split(',')) for (const arm of v.arms.split(',')) {
   const out = path.resolve(v.out, `${brief}__${arm}__${run}`);
   if (fs.existsSync(path.join(out, 'metrics.json'))) continue;
   fs.mkdirSync(out, { recursive: true });

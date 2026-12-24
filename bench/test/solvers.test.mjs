@@ -129,6 +129,7 @@ test('the words of the client reach only the arms that have them, each run its o
   assert.equal(path.basename(clientFile(dir, 'workshop-answers', 'shop', 1)), 'answers-shop-1.md');
   assert.throws(() => clientFile(dir, 'workshop-answers', 'shop', 2), /no answers-shop-2/);
   assert.throws(() => clientFile(dir, 'workshop-told', 'shop', 1), /no told-shop-1/);
+  assert.throws(() => clientFile(dir, 'workshop-chosen', 'shop', 1), /no chosen-shop-1/);
   const base = { stack: loadStack('nextjs'), task: loadTask('dispatch'), feedback: null };
   assert.match(buildAgentPrompt({ ...base, arm: 'workshop-answers', client: 'Answer: until ten.' }), /until ten/);
   assert.throws(() => buildAgentPrompt({ ...base, arm: 'workshop', client: 'x' }), /does not take/);

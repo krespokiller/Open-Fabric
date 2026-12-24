@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 
 const LAB = path.dirname(fileURLToPath(import.meta.url));
 export const HELD_OUT = ['stock', 'rental', 'invoices', 'classes', 'timesheets', 'takeaway'];
-// Briefs with rules taken out by lot (E06). Next to each one is the sheet with those rules: only the client reads it.
-export const WITH_GAPS = ['vet', 'lockers', 'building'];
+// Briefs with rules taken out by lot (E06, and E23 the last four). Next to each one is the sheet with those rules: only the client reads it.
+export const WITH_GAPS = ['vet', 'lockers', 'building', 'library', 'garage', 'canteen', 'campsite'];
 const folder = (name) => (HELD_OUT.includes(name) ? 'heldout' : WITH_GAPS.includes(name) ? 'ask' : null);
 export const briefText = (name) => fs.readFileSync(folder(name) ? path.join(LAB, folder(name), name, 'brief.md') : path.join(LAB, '..', 'task', `${name}.md`), 'utf8');
 // Briefs without a payment provider.

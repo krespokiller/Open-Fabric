@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "We keep plates in capital letters and without spaces, however they are typed.",
+    "question": "Do we clean up the plates people type, for example small letters or spaces?",
+    "answer": "Yes. We keep and return them in capital letters and without spaces, however they are typed."
+  },
+  {
+    "id": "r02",
+    "text": "The same plate cannot be registered twice, not even by another customer.",
+    "question": "Can the same plate be registered more than once, for example by two customers?",
+    "answer": "No. The second registration of a plate is refused, whoever sends it."
+  },
+  {
+    "id": "r03",
+    "text": "A customer books from tomorrow on, and at most 60 days ahead.",
+    "question": "How soon and how far ahead can a customer book?",
+    "answer": "From tomorrow on, and at most 60 days ahead. This limit is only for customers."
+  },
+  {
+    "id": "r04",
+    "text": "We do not take cars in on Sundays.",
+    "question": "Are there days of the week on which no car can be booked in?",
+    "answer": "Yes, Sundays. A booking for a Sunday is refused."
+  },
+  {
+    "id": "r05",
+    "text": "We take in at most 6 cars on the same day, whoever books them, and only a `cancelled` job frees its place.",
+    "question": "Is there a limit to how many cars we take in on one day, and which jobs count for it?",
+    "answer": "At most 6 for the same day, also counting what the back office books. All jobs count except the `cancelled` ones."
+  },
+  {
+    "id": "r06",
+    "text": "Customers can only book jobs for their own cars.",
+    "question": "Can a customer book a job for a car that another customer registered?",
+    "answer": "No, only for their own cars. The back office can book any car."
+  },
+  {
+    "id": "r07",
+    "text": "A car cannot get a new job until its previous one is `rejected`, `cancelled` or `handed_back`.",
+    "question": "Can a car have two open jobs at the same time?",
+    "answer": "No. A new job is refused until the previous one of that car is `rejected`, `cancelled` or `handed_back`."
+  },
+  {
+    "id": "r08",
+    "text": "Our app sends an `Idempotency-Key` header with every booking, and a caller who repeats one gets the first job back, not another.",
+    "question": "What happens if the app sends the same booking twice, for example after a bad connection?",
+    "answer": "The app sends an `Idempotency-Key` header with every booking. If the same caller repeats a key, return the job of the first time and do not create another."
+  },
+  {
+    "id": "r09",
+    "text": "A customer sees only the jobs of their own cars.",
+    "question": "Which jobs can a customer see?",
+    "answer": "Only the jobs of their own cars, in the list and one by one."
+  },
+  {
+    "id": "r10",
+    "text": "A mechanic sees all the `booked` jobs, and of the others only those where they are the mechanic.",
+    "question": "Which jobs can a mechanic see?",
+    "answer": "All the `booked` ones, whoever the customer is, and of the rest only those where they are the mechanic."
+  },
+  {
+    "id": "r11",
+    "text": "The list goes by `day`, earliest first, and within a day in the order of booking.",
+    "question": "In what order does the list of jobs come?",
+    "answer": "By `day`, earliest first. Jobs of the same day go in the order in which they were booked."
+  },
+  {
+    "id": "r12",
+    "text": "Once a mechanic has sent an estimate, no other mechanic can estimate or finish that job.",
+    "question": "Can a different mechanic send an estimate for a job that a colleague has already estimated, or finish it?",
+    "answer": "No. The first mechanic who sends an estimate keeps the job, and only that one can estimate it again or finish it."
+  },
+  {
+    "id": "r13",
+    "text": "A mechanic has at most 5 jobs `estimated` or `approved` at the same time.",
+    "question": "Is there a limit to how many jobs a mechanic can have in hand at once?",
+    "answer": "Yes, 5 jobs that are `estimated` or `approved`. The estimate that would give them a sixth is refused."
+  },
+  {
+    "id": "r14",
+    "text": "No estimate is sent before the `day` of the job.",
+    "question": "Can a mechanic send the estimate before the day the car comes in?",
+    "answer": "No. An estimate is only accepted from the `day` of the job on."
+  },
+  {
+    "id": "r15",
+    "text": "Labour is never less than 30 minutes, in an estimate or in the finished work.",
+    "question": "Is there a minimum of labour?",
+    "answer": "Yes, 30 minutes, both in an estimate and in the finished work. Less than that is refused."
+  },
+  {
+    "id": "r16",
+    "text": "`valid_until` has to be in the future, and at most 14 days away.",
+    "question": "What limits does `valid_until` have?",
+    "answer": "It has to be later than the moment the estimate is sent, and at most 14 days after it."
+  },
+  {
+    "id": "r17",
+    "text": "The mechanic can send a new estimate while the job is `estimated` or `approved`: it replaces the old one, and the customer has to answer again.",
+    "question": "Can the mechanic change an estimate that has already been sent, or even approved?",
+    "answer": "Yes, by sending a new one while the job is `estimated` or `approved`. It replaces the old one, the job goes back to `estimated` and the customer has to answer again."
+  },
+  {
+    "id": "r18",
+    "text": "From the exact moment of `valid_until` it is too late to answer.",
+    "question": "Can the customer still answer once `valid_until` has come?",
+    "answer": "No. From that exact moment on, both approving and rejecting are refused, and the job stays as it is."
+  },
+  {
+    "id": "r19",
+    "text": "The `price_minor` they send is the price they saw, and if it is not the price of the estimate, the answer is refused.",
+    "question": "What is the `price_minor` in the answer for, and what if it does not match?",
+    "answer": "It is the price the customer saw. If it is not the price of the estimate as it is now, the answer is refused and nothing changes."
+  },
+  {
+    "id": "r20",
+    "text": "If they send the same decision again, they get the job as it is and nothing changes.",
+    "question": "What happens if the customer sends the same decision twice?",
+    "answer": "The second time they get the job as it is, with a normal answer, and nothing changes or is charged again."
+  },
+  {
+    "id": "r21",
+    "text": "A customer who rejects is charged 3000 for our time.",
+    "question": "Does the customer pay anything when they reject the estimate?",
+    "answer": "Yes, 3000 for our time. It goes in `charged_minor`."
+  },
+  {
+    "id": "r22",
+    "text": "The stock never goes below zero: a call that needs more of a part than there is gets refused, and changes nothing.",
+    "question": "What happens if there are not enough parts in stock when the customer approves or the mechanic finishes?",
+    "answer": "The whole call is refused and nothing changes, neither the job nor the stock of any part. The stock never goes below zero."
+  },
+  {
+    "id": "r23",
+    "text": "If a job stops being `approved` before the work is finished, all its parts go back to the stock.",
+    "question": "What happens to the parts set aside for an approved job if it does not go ahead as approved?",
+    "answer": "If it stops being `approved` before the work is finished, for whatever reason, all its parts go back to the stock at that moment."
+  },
+  {
+    "id": "r24",
+    "text": "When the work is finished, the parts that were not used go back to the stock, and any extra ones leave it.",
+    "question": "What happens to the stock if the parts really used are not the ones in the estimate?",
+    "answer": "On finishing, the parts that were not used go back to the stock and the extra ones leave it."
+  },
+  {
+    "id": "r25",
+    "text": "Labour is charged by the quarter of an hour, and a quarter that has started counts whole.",
+    "question": "Is labour charged by the exact minute?",
+    "answer": "No, by the quarter of an hour. A quarter that has started is charged whole, so the minutes are rounded up to the next 15."
+  },
+  {
+    "id": "r26",
+    "text": "A customer who already has 3 or more jobs `handed_back` when the estimate is sent gets 10% off the labour, in that estimate and in the finished work.",
+    "question": "Do regular customers get a discount?",
+    "answer": "Yes, 10% off the labour, not the parts, if they already have 3 or more jobs `handed_back` when the estimate is sent. It applies to that estimate and to its finished work."
+  },
+  {
+    "id": "r27",
+    "text": "We add 21% of tax on top of labour and parts.",
+    "question": "Is there any tax to add to the prices?",
+    "answer": "Yes, add 21% on top of the labour and the parts, inside `price_minor` of the estimate and of the work. Any other charge has no tax added."
+  },
+  {
+    "id": "r28",
+    "text": "A price is rounded only once, at the end, to the nearest cent, with half a cent up.",
+    "question": "How are prices rounded when they do not come out in whole cents?",
+    "answer": "Only once, at the end of the calculation of each price, to the nearest cent, with half a cent up."
+  },
+  {
+    "id": "r29",
+    "text": "The finished work uses the part prices of the approved estimate, even if they have changed since, and a part that was not in it costs its price on finishing.",
+    "question": "If the price of a part changes after the estimate, which price does the finished work use?",
+    "answer": "The one it had when the approved estimate was sent. A part that was not in that estimate costs what it costs at the moment of finishing."
+  },
+  {
+    "id": "r30",
+    "text": "That price can be at most 10% above the approved one, or the job cannot be finished.",
+    "question": "Can the finished work cost more than the estimate the customer approved?",
+    "answer": "Yes, but at most 10% more than the price of the approved estimate. Above that, finishing the job is refused."
+  },
+  {
+    "id": "r31",
+    "text": "`finished_on` cannot be before the `day` of the job or in the future.",
+    "question": "Which dates are allowed in `finished_on`?",
+    "answer": "From the `day` of the job until today, both included."
+  },
+  {
+    "id": "r32",
+    "text": "A car is never handed back before `finished_on` or on a future day.",
+    "question": "Which dates are allowed for the hand-back?",
+    "answer": "From `finished_on` until today, both included."
+  },
+  {
+    "id": "r33",
+    "text": "A finished car stays free for 3 days after `finished_on`, and each later day, including that of the hand-back, adds 1000 to `charged_minor` when we hand it back.",
+    "question": "Does the customer pay anything for leaving a finished car with us for a long time?",
+    "answer": "The first 3 days after `finished_on` are free. Each day after those, including the day of the hand-back, adds 1000 to `charged_minor` at the hand-back."
+  },
+  {
+    "id": "r34",
+    "text": "The car only leaves if `paid_minor` is exactly the `charged_minor` of the job handed back.",
+    "question": "What if `paid_minor` is not the same as what the customer has to pay?",
+    "answer": "Then the hand-back is refused and nothing changes. It has to be exactly the final `charged_minor` of the job."
+  },
+  {
+    "id": "r35",
+    "text": "A customer can cancel only while the job is `booked`, and after that only the back office can.",
+    "question": "Until when can the customer cancel, and who can do it later?",
+    "answer": "The customer can cancel only while the job is `booked`. When it is `estimated` or `approved`, only the back office can."
+  },
+  {
+    "id": "r36",
+    "text": "A customer who cancels on the `day` of the job or later is charged 2000, and any other cancellation is free.",
+    "question": "Does a cancellation cost the customer anything?",
+    "answer": "If the customer cancels on the `day` of the job or later, 2000, in `charged_minor`. Cancelling before that day is free, and so is any cancellation by the back office."
+  }
+]

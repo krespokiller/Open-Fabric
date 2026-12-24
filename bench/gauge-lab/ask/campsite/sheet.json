@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r34",
+    "text": "Free pitches come cheapest `night_minor` first, and by `name` at the same price.",
+    "question": "In what order do the free pitches come?",
+    "answer": "The cheapest `night_minor` first, and by `name` when the price is the same."
+  },
+  {
+    "id": "r35",
+    "text": "A guest sees their stays with the latest `from` first.",
+    "question": "In what order does a guest see their stays?",
+    "answer": "The one with the latest `from` first."
+  },
+  {
+    "id": "r28",
+    "text": "Each amount is rounded only once, at the end, to the nearest cent, with half a cent up.",
+    "question": "How are amounts rounded?",
+    "answer": "To the nearest cent, half a cent up, once for each amount of the bill and only at the end, not night by night."
+  },
+  {
+    "id": "r26",
+    "text": "From 7 nights on, there is a 10% discount on `pitch_minor` and on nothing else.",
+    "question": "Is there a discount for long stays?",
+    "answer": "Yes, 10% off the whole `pitch_minor` when the stay has 7 nights or more. People and extras have no discount."
+  },
+  {
+    "id": "r15",
+    "text": "Once the guest has arrived, `from` stays as it is, and nights, adults, children and extras can be added but not taken away.",
+    "question": "What can be changed in a stay once the guest has arrived?",
+    "answer": "Nights at the end, adults, children and extras can be added, but none of them can be taken away. The `from` cannot change any more."
+  },
+  {
+    "id": "r11",
+    "text": "If a call comes again with the same `Idempotency-Key` and the same content, it gets the first answer again and nothing is written twice; with other content it is refused.",
+    "question": "What happens when a call comes again with the same `Idempotency-Key`?",
+    "answer": "With the same content it gets the first answer again and nothing is written twice. With different content it is refused."
+  },
+  {
+    "id": "r14",
+    "text": "A guest can change their stay up to and including the third day before `from`, and later only reception can do it.",
+    "question": "Until when can a guest change their own stay?",
+    "answer": "Up to and including the third day before `from`. Later only reception can change it."
+  },
+  {
+    "id": "r10",
+    "text": "A guest has at most 3 stays with status `booked` at the same time, also when reception makes the booking.",
+    "question": "Is there a limit to how many bookings one guest can have at the same time?",
+    "answer": "At most 3 stays with status `booked` at a time. It is the same when reception books for them."
+  },
+  {
+    "id": "r02",
+    "text": "When a guest makes any call about a stay of somebody else, the answer is `404`, as if it did not exist.",
+    "question": "What does a guest get when they ask for the stay of another guest?",
+    "answer": "A `404`, the same as for a stay that does not exist."
+  },
+  {
+    "id": "r07",
+    "text": "A stay with any night in July or August lasts at least 3 nights.",
+    "question": "Is there a minimum length for a stay, for example in summer?",
+    "answer": "A stay with any night in July or August has at least 3 nights. The rest of the year one night is enough."
+  },
+  {
+    "id": "r08",
+    "text": "Children count for `max_people` just like adults.",
+    "question": "Do children count for the `max_people` of a pitch?",
+    "answer": "Yes, each child counts as one person, just like an adult."
+  },
+  {
+    "id": "r17",
+    "text": "A guest can only arrive when they have paid at least 30% of `total_minor`.",
+    "question": "Does a guest have to pay something before they arrive?",
+    "answer": "Yes, `paid_minor` has to be at least 30% of `total_minor`, or we refuse the arrival."
+  }
+]

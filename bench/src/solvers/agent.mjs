@@ -79,7 +79,7 @@ export const handFiles = (dir, task, run) => {
   return found.map((f) => path.join(dir, f));
 };
 
-// What the client said, for the arms that have it: answers-vet-3.md or told-vet-3.md.
+// What the client said, for the arms that have it: answers-vet-3.md, chosen-vet-3.md or told-vet-3.md.
 export const clientFile = (dir, arm, task, run) => {
   const f = path.join(dir, `${arm.slice(arm.lastIndexOf('-') + 1)}-${task}-${run}.md`);
   if (!fs.existsSync(f)) throw new Error(`there is no ${path.basename(f)}`);

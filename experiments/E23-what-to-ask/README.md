@@ -144,6 +144,8 @@ The criterion of stage 1 said what to do in this case: study the choice.
 
 **Why few services will pass the whole exam in any arm but the last:** about half of the rules that a builder never guesses were not in the questions of any author of `ask`.
 
+**The briefs (2026-12-24, before any list).** 36 or 37 rules that could go in each, 13 endpoints, 1353 to 1445 words, a little longer than those of E06. The author of the library warns that some names of fields hint that a rule exists. That is the same for every arm.
+
 ## 5. Deviations
 
 - One author of `code` (lockers, 4) wrote its list inside the folder of the service, and the runner did not find it. The list was taken as it was from the record of its session, before any list was marked.

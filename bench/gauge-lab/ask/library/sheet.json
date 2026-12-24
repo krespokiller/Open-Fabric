@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r03",
+    "text": "In the activity, `open` loans come before the others, and otherwise the newest loan or reservation comes first.",
+    "question": "In which order do the loans and the reservations come in the activity of a member?",
+    "answer": "Open loans come before the closed ones, and inside each group the newest comes first. Reservations also come newest first."
+  },
+  {
+    "id": "r28",
+    "text": "Our desk app sends an `Idempotency-Key` header with every payment, and a key that comes again for the same member is the same payment: it counts once and gets the same answer.",
+    "question": "What happens if the desk app sends the same payment twice, for example after a lost connection?",
+    "answer": "The app sends an Idempotency-Key header with every payment. The same key again for the same member is the same payment: it counts once and gets the same answer as the first time."
+  },
+  {
+    "id": "r18",
+    "text": "Only the back office can close a loan as `lost`.",
+    "question": "Can a librarian close a loan as lost, or only the back office?",
+    "answer": "Only the back office can close a loan as lost. Librarians can only close it as returned."
+  },
+  {
+    "id": "r11",
+    "text": "A member with a late loan cannot borrow anything else until it is closed, but can still reserve.",
+    "question": "Can a member who has a late loan borrow or reserve something else?",
+    "answer": "They cannot borrow anything else until the late loan is closed. They can still reserve."
+  },
+  {
+    "id": "r35",
+    "text": "A reservation that expires costs the member 100, which goes to their `owed_minor`.",
+    "question": "Does a member pay anything for a reservation that they never collect?",
+    "answer": "Yes. A reservation that expires costs 100 cents, the same for an adult and a child, added to what the member owes."
+  },
+  {
+    "id": "r12",
+    "text": "A member who owes 1000 or more cannot borrow, renew or reserve.",
+    "question": "Is a member who owes money stopped from doing anything, and from what amount?",
+    "answer": "From 1000 cents owed, that amount included, a member cannot borrow, renew or reserve. They can again when they owe less than 1000."
+  },
+  {
+    "id": "r32",
+    "text": "Nobody can reserve a title that they have on loan, or for which they already have a `waiting` or `ready` reservation.",
+    "question": "Can a member reserve a title that they already have on loan or have already reserved?",
+    "answer": "No. It is refused if they have an open loan of that title, or a waiting or ready reservation for it."
+  },
+  {
+    "id": "r27",
+    "text": "It can be for part of what they owe, but never for more.",
+    "question": "Can a member pay only a part of what they owe, or more than they owe?",
+    "answer": "They can pay a part. A payment for more than they owe is refused."
+  },
+  {
+    "id": "r01",
+    "text": "Only a day later than the open one can be opened.",
+    "question": "Can the back office open a day that is the same as, or earlier than, the day that is open now?",
+    "answer": "No. Only a day later than the one that is open now can be opened; the same day or an earlier one is refused."
+  },
+  {
+    "id": "r14",
+    "text": "Each renewal moves `due_on` 14 days later than it was.",
+    "question": "How much time does a renewal give, and from which day does it count?",
+    "answer": "14 days more, counted from the due_on that the loan had, not from the day of the renewal."
+  },
+  {
+    "id": "r34",
+    "text": "A `held` copy that the member does not take in the end is treated like one that has just come back.",
+    "question": "What happens to the held copy when a ready reservation is cancelled or expires?",
+    "answer": "It is treated like a copy that has just come back: it is held for the next waiting reservation from that day, or becomes available if there is none."
+  },
+  {
+    "id": "r31",
+    "text": "A member can have at most 4 reservations that are `waiting` or `ready`.",
+    "question": "How many reservations can a member have at the same time?",
+    "answer": "At most 4 that are waiting or ready. The collected, cancelled and expired ones do not count."
+  }
+]

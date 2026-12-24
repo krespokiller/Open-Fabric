@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r14",
+    "text": "Nobody can order for a day more than 60 days from today.",
+    "question": "How far ahead can a meal be ordered?",
+    "answer": "At most 60 days from today, for families and for the office. Day 60 is allowed and day 61 is refused."
+  },
+  {
+    "id": "r33",
+    "text": "The list goes by `class` and then by the name of the child, both in alphabetical order.",
+    "question": "In what order does the kitchen list come?",
+    "answer": "By `class` and, inside each class, by the name of the child, both in alphabetical order."
+  },
+  {
+    "id": "r23",
+    "text": "After its day, a meal that nobody collected stays `ordered`, is still paid for and can no longer be cancelled.",
+    "question": "What happens to a meal that nobody collected, once its day has passed?",
+    "answer": "It stays `ordered`, the family gets nothing back, and nobody can cancel it any more."
+  },
+  {
+    "id": "r06",
+    "text": "We accept payments from 500 to 50000 cents, both included.",
+    "question": "Is there a minimum or a maximum for a payment?",
+    "answer": "Yes, from 500 to 50000 cents, both included. Any other amount is refused."
+  },
+  {
+    "id": "r15",
+    "text": "A child can have only one meal a day.",
+    "question": "Can a child have more than one meal on the same day?",
+    "answer": "No, only one meal a day. A second order for that child and day is refused, whatever the dish."
+  },
+  {
+    "id": "r31",
+    "text": "A cancelled menu stays cancelled, and no new menu can be written for that day.",
+    "question": "Can a cook write a new menu for a day whose menu was cancelled?",
+    "answer": "No. The menu stays cancelled and no new one can be written for that day."
+  },
+  {
+    "id": "r25",
+    "text": "For any later order, a cancelled meal counts as if it had never existed, and its portion is free for anybody.",
+    "question": "Does a cancelled meal still count when somebody orders afterwards?",
+    "answer": "No. For later orders it counts as if it had never existed, and its portion is free for anybody."
+  },
+  {
+    "id": "r12",
+    "text": "Once it is published, a menu can no longer be changed or go back to draft.",
+    "question": "Can a menu be changed after it is published?",
+    "answer": "No. Once published it cannot be changed or go back to draft."
+  },
+  {
+    "id": "r22",
+    "text": "A meal cancelled before its day gives its whole price back to the balance, and one cancelled on the day itself gives nothing back.",
+    "question": "How much money does a family get back when a meal is cancelled?",
+    "answer": "The whole price if it is cancelled before the day of the meal, and nothing if it is cancelled on the day itself. It is the same when the office cancels it."
+  },
+  {
+    "id": "r34",
+    "text": "The list has the `ordered` and `served` meals, never the cancelled ones.",
+    "question": "Which meals appear in the kitchen list, depending on their status?",
+    "answer": "The `ordered` and the `served` ones. Cancelled meals never appear."
+  },
+  {
+    "id": "r32",
+    "text": "They are the ones the child has now, not the ones from when the meal was ordered.",
+    "question": "If the allergens of a child change after ordering, which ones does the kitchen list show?",
+    "answer": "The ones the child has now, not the ones from when the meal was ordered."
+  },
+  {
+    "id": "r36",
+    "text": "The `meals` include the cancelled ones.",
+    "question": "Does the statement list the cancelled meals too?",
+    "answer": "Yes, the statement lists all the meals of the month, also the cancelled ones."
+  }
+]

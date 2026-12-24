@@ -4,7 +4,7 @@
 //   brief      what a client would really write: what the service does, without the hazards of running it in production
 //   booking, giftcards, dispatch   three more briefs of that kind, each for another business (E18)
 //   stock, rental, invoices, classes, timesheets, takeaway   the held-out exams of gauge-lab/heldout/ (E19). Nobody who works on the kit opens their judge.
-//   vet, lockers, building   three briefs with rules missing, in gauge-lab/ask/ (E06). Nobody who works on the arms opens their judge or their sheet.
+//   vet, lockers, building   three briefs with rules missing, in gauge-lab/ask/ (E06), and four more: library, garage, canteen, campsite (E23). Nobody who works on the arms opens their judge or their sheet.
 //              Neither these nor the held-out ones have a reference service here, so validate-gold does not take them, and no gauge made by hand
 // `suites` maps the columns of the results (hidden, hidden2, hidden3) to the suites that judge the task (judge.mjs). A run
 // is correct when it passes all of them. `overlay` is the reference solution (workspace.mjs).
@@ -41,6 +41,10 @@ const TASKS = {
   vet: withGaps('vet'),
   lockers: withGaps('lockers'),
   building: withGaps('building'),
+  library: withGaps('library'),
+  garage: withGaps('garage'),
+  canteen: withGaps('canteen'),
+  campsite: withGaps('campsite'),
 };
 export const TASK_NAMES = Object.keys(TASKS);
 export const TASK_SUITES = Object.fromEntries(Object.entries(TASKS).map(([name, t]) => [name, t.suites]));
