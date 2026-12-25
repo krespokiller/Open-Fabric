@@ -382,6 +382,8 @@ Another agent, that had not written the engine, read its 15,800 lines and attack
 
 **Repaired the same day.** The engine refuses such a sheet. It also reads the head of each request before the HTTP library does, in 440 new lines, and holds at most 1,000 connections. It passes **671 of 671 cases of the gauge, 336 of them hidden**, and the five businesses give 53, 57, 73, 53 of 54 and 59. The new lines stand where a request is cut from the next one, a place where servers are attacked, so they get an inspection of their own.
 
+**Inspection of those 440 lines (2026-12-25).** A third agent: [`2026-12-25-front.md`](../../bench/engine/inspection/2026-12-25-front.md). No critical hole. It found no way for the two readers to disagree on where a request ends: 70 cases by hand, 44,466 odd requests through HAProxy and nginx, and minutes of random bytes. **Two serious ones, both about the limits that the assistant had asked for:** 1,000 silent connections stop the engine for everybody for up to two minutes, and 64 unfinished bodies without a key block the others. A limit made to protect the engine became the way to stop it. The builder repairs both, and three minor ones, in the version after stage 2; the frozen one stays as it is, because no exam and no operator depends on it. The advice of the inspector is to keep the file.
+
 ### Trials of stage 2 (they count for nothing)
 
 Haiku filled in two orders of used businesses with the norm 1.0, alone, from the complete brief.
