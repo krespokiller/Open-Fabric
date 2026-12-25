@@ -378,6 +378,8 @@ The cheapest operator can run the machine. It is dear: the same model writes suc
 
 **With the work sheet,** norm 1.1 and the engine in Go: the garage passes 73 of 73 for US$0.49 in 8 minutes. The sheet saves little, because the operator looked up the long norm six times anyway. It stays, and stage 2 uses it in all its runs.
 
+**The canteen again, with the sheet: 1 of 57,** for US$0.68 in 12 minutes. One word: the brief calls the key of a person `api_key`, the engine calls it `key` when the order says nothing, and nobody could enter. The operator had made 188 checks of its own and all passed, because its script used the name of the engine. With that word corrected by hand it passes 54 of 57 and the 36 rules. It is a fault of the station and not of the worker, so the work sheet got two lines: the names of the first answer, and a last step that compares every endpoint with the brief by its raw answer. A third round of trials says if that is enough.
+
 ### The gauge with the norm 1.1 (2026-12-25)
 
 669 cases now, 106 of them for the four new abilities. The engine in Go passes 334 of 334 in the public half and **333 of 335 in the hidden half, with all the new ones**. The two that fail are the same as before: the order of the first checks of a request that the HTTP library refuses by itself. Its author judged that the engine is wrong, and the builder got that in one general sentence. The two public failures of stage 1, in both engines, were faults of the gauge: one case had lost its environment, and one database was shared. With them corrected, on the norm 1.0: Go 561 of 563 and Rust 563 of 563.

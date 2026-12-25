@@ -17,6 +17,7 @@ Write `order.json` from this sheet; open `norm.md` only at the section (§) that
 9. **Lists and screens** → `views`.
 10. **Codes** of the refusals (`code`, `errors`), and `repeat_keys` where the brief speaks of retries.
 11. Try each rule at its edge: the last that passes and the first that does not.
+12. **Last, the contract, line by line.** For every endpoint of the brief: make the call as the brief writes it and compare the raw answer with the brief, name by name, with the status. Not from memory, and not with a script that you wrote for your own order: it knows your names. One wrong name in the first call and the client can do nothing.
 
 ## 2. A complete order
 
@@ -266,7 +267,7 @@ A Calc, Rate or Tally has the names of the place that uses it. If two actions us
 ## 6. What you get without asking
 
 - Status 201 for `create`, 200 for the others; Views 200; a place in a waiting list 202.
-- Answer of an action: `id`, all fields, the states; not `created`. When it creates an actor, also `key`, once.
+- Answer of an action: `id`, all fields, the states; not `created`. When it creates an actor, also `key`, once. **If the brief calls it something else, write the whole `answer`:** `{"id": "id", "name": "name", "api_key": "key"}`.
 - Refusal: `{"error": "ROOM_FULL", "message": "ROOM_FULL"}`; change it with `error_body`: `{"error": {"code": "$code", "message": "$message"}}`. Without `code`, the code is the name of the reason.
 - `code` in the entry is for its main reason; for the others use `errors` of the action or of the sheet: `bad_input` 400, `no_key` and `bad_key` 401, `forbidden_role` 403, `not_found` and `unknown_ref` 404, `bad_state` 409. All of them: §7.
 - The first check that fails answers: key, role, body (JSON), repeat key, input, 404, `as_is`, state, windows, code, guards, writes (interval, unit, stock, balance), Unique and limits.

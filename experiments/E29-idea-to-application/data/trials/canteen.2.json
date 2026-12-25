@@ -1,0 +1,14 @@
+{
+ "business": "canteen",
+ "run": 1,
+ "order": true,
+ "gaps": true,
+ "cost_usd": 0.6776534499999999,
+ "minutes": 12.4,
+ "turns": 41,
+ "end": "done",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "other_files": 0
+}
