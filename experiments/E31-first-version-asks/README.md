@@ -39,6 +39,7 @@ What the client says goes to a new session that changes the service, as in E25.
 | A session that leaves no file | It says nothing, and the change is made with nothing. It is not repeated |
 | Screens, checked apart | The service with screens passes the same exam: tests that passed and fail with the screens |
 | Sessions | 16 screens, 40 of the client, 24 authors, 8 choices, 16 pages and 48 changes |
+| Commands | None of these sessions can run commands, except the client in the browser, that has only that one. The authors of E23 could |
 | Trial | One service of the lockers of E06, through everything. If it shows that the browser or the screens do not work, they are corrected before the first session of `used` |
 
 | Question | Rule, fixed now |

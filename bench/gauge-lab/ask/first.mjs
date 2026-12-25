@@ -106,15 +106,17 @@ Use it as in the ordinary days of your business. Put in what your business has, 
 Write changes.md: what is not right for your business and what is missing. One per line, numbered, and nothing else in the file. Say only what you have seen while using it. ${SAY} Write each one down as soon as you see it, so that nothing is lost if your time ends. If everything is right, write only "Nothing." When you have been through the days of your business, stop.
 `;
 
-// One session of an agent in an empty folder, with the files that it is given. What it leaves is kept, and it is not repeated.
-async function session({ out, text, file, give = () => {}, only = null, cost, tools = null }) {
+// One session of an agent in an empty folder, with the files that it is given. It runs no commands, except the client in the browser, that
+// has only that one: nobody starts a service on the port of another campaign, nor calls the API behind the screens.
+// What it leaves is kept, and it is not repeated.
+async function session({ out, text, file, give = () => {}, only = 'Read,Write,Edit,Glob,Grep', cost, tools = null }) {
   if (has(path.join(out, 'metrics.json'))) return json(path.join(out, 'metrics.json'));
   const dir = fs.mkdtempSync('/var/tmp/first-');
   try {
     give(dir);
     const env = Object.fromEntries([...claudeCode.hostEnv, 'HOME', 'LANG', 'PATH', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE'].filter((n) => process.env[n]).map((n) => [n, process.env[n]]));
     if (tools) env.PATH = `${path.join(dir, tools)}:${env.PATH}`;
-    const argv = claudeCode.command({ model: 'haiku', maxCostUsd: cost }); if (only) { argv[argv.indexOf('--tools') + 1] = 'Bash,Read,Write,Edit'; argv[argv.indexOf('--allowedTools') + 1] = only; }
+    const argv = claudeCode.command({ model: 'haiku', maxCostUsd: cost }); argv[argv.indexOf('--tools') + 1] = only.replace(/\(.*?\)/g, ''); argv[argv.indexOf('--allowedTools') + 1] = only;
     const r = await runSandboxed(argv, { cwd: dir, env, input: text, timeoutMs: 40 * 60_000, hide: [...repoFolders(), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions')] });
     const events = r.stdout.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }); const res = claudeCode.readResult(events);
     const made = has(path.join(dir, file)); put(path.join(out, 'transcript.json'), JSON.stringify({ prompt: text, events })); if (made) fs.copyFileSync(path.join(dir, file), path.join(out, file));
