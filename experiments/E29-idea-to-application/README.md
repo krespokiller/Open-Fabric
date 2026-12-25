@@ -168,6 +168,17 @@ The bar is high and it is known: with every rule told, Haiku from scratch passed
 | **Is it better today, with its gaps?** | Yes if more services of `order` pass both exams whole, with p < 0.05, and their median cost is at most twice that of `scratch`. No if `scratch` has as many or more |
 | **Does it say what it cannot do?** | Of the rules that a service of `order` fails, the share that its list had announced. No threshold: it is reported, beside the same share in what `scratch` says at the end |
 
+**Controls of the exams, before any order is filled in (2026-12-25).** Made by the assistant with `prove.mjs` and `prove-hazards.mjs`, apart from the authors, and counts only. Every reference passes both exams, twice on one service and in reverse order.
+
+| | Library | Campsite | Driving school | Laundry | Theatre | Food bank |
+| --- | --- | --- | --- | --- | --- | --- |
+| Rules with a test of their own | 37 of 37 | 35 of 36 | 39 of 39 | 34 of 34 | 36 of 38 | 29 of 36 |
+| Tests of hazards | 28 | 28 | 28 | 28 | 28 | 28 |
+| Planted hazards that they see | 39 of 39 | 40 of 40 | 40 of 40 | 40 of 40 | 40 of 40 | 40 of 40 |
+| Correct designs, different from the reference, that they accept | 14 of 14 | 14 of 14 | 14 of 14 | 14 of 14 | 14 of 14 | 14 of 14 |
+
+Nine of the ten rules without a test of their own need a clock that nobody can move from outside. The hazards were proved on a service in memory; on a real database a narrow race shows less often, for both arms the same.
+
 **What the assistant expects:** 80% in the first question, in between; yes in the second, about 14 of 18 against 3 of 18; **no in the third.** Stage 0 found that five of the six businesses have at least one rule that the norm cannot do, so at most the three services of the campsite can pass whole, and `scratch` can do better than that. The gaps are not excused: a person who buys a service does not care whose fault it is.
 
 ### Stage 3: the whole line
@@ -364,6 +375,12 @@ Haiku filled in two orders of used businesses with the norm 1.0, alone, from the
 | Building | 53 of 53 | 34 of 34 | 0.53 | 10 |
 
 The cheapest operator can run the machine. It is dear: the same model writes such a service from scratch for 0.07 to 0.20. Of the 137,000 tokens that it wrote for the canteen, 108,000 were thought, most of them about the form. So the author of the norm wrote a work sheet of 5,000 words, [`handbook.md`](../../bench/engine/handbook/handbook.md), and it is tried on used businesses before stage 2 starts.
+
+**With the work sheet,** norm 1.1 and the engine in Go: the garage passes 73 of 73 for US$0.49 in 8 minutes. The sheet saves little, because the operator looked up the long norm six times anyway. It stays, and stage 2 uses it in all its runs.
+
+### The gauge with the norm 1.1 (2026-12-25)
+
+669 cases now, 106 of them for the four new abilities. The engine in Go passes 334 of 334 in the public half and **333 of 335 in the hidden half, with all the new ones**. The two that fail are the same as before: the order of the first checks of a request that the HTTP library refuses by itself. Its author judged that the engine is wrong, and the builder got that in one general sentence. The two public failures of stage 1, in both engines, were faults of the gauge: one case had lost its environment, and one database was shared. With them corrected, on the norm 1.0: Go 561 of 563 and Rust 563 of 563.
 
 ## 5. Deviations
 

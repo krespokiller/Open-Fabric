@@ -1,0 +1,274 @@
+{
+  "norm": 1,
+  "name": "Accounts, repairs and votes for the buildings we manage",
+  "timezone": "UTC",
+  "language": "en",
+
+  "records": {
+    "Person": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 100}},
+      "role": {"type": "choice", "options": ["owner", "tenant"], "required": true}
+    }},
+    "Building": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 200}},
+      "flats": {"type": "list", "items_type": "Flat", "parent": "building_id", "min_items": 1,
+                "total": {"field": "share", "equals": 1000}}
+    }},
+    "Flat": {"fields": {
+      "building_id": {"type": "ref", "to": "Building", "required": true},
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 20}},
+      "share": {"type": "int", "required": true, "min": 1, "max": 1000},
+      "owner_id": {"type": "ref", "to": "Person", "required": true},
+      "tenant_id": {"type": "ref", "to": "Person"},
+      "owed_minor": {"type": "money"},
+      "credit_minor": {"type": "money"}
+    }},
+    "Budget": {"fields": {
+      "building_id": {"type": "ref", "to": "Building", "required": true},
+      "year": {"type": "int", "required": true, "min": 2000, "max": 2100},
+      "total_minor": {"type": "money", "required": true, "min": 0}
+    }},
+    "Payment": {"fields": {
+      "flat_id": {"type": "ref", "to": "Flat", "required": true},
+      "amount_minor": {"type": "money", "required": true, "min": 1},
+      "date": {"type": "day", "required": true}
+    }},
+    "Repair": {"fields": {
+      "flat_id": {"type": "ref", "to": "Flat", "required": true},
+      "person_id": {"type": "ref", "to": "Person", "required": true},
+      "place": {"type": "choice", "options": ["flat", "shared"], "required": true},
+      "text": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 1000}},
+      "note": {"type": "text", "clean": ["trim"], "length": {"min": 1, "max": 1000}},
+      "cost_minor": {"type": "money", "min": 0}
+    }},
+    "Vote": {"fields": {
+      "building_id": {"type": "ref", "to": "Building", "required": true},
+      "question": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 500}},
+      "closes_at": {"type": "time", "required": true},
+      "yes": {"type": "int"},
+      "no": {"type": "int"},
+      "result": {"type": "text"}
+    }},
+    "Ballot": {"fields": {
+      "vote_id": {"type": "ref", "to": "Vote", "required": true},
+      "person_id": {"type": "ref", "to": "Person", "required": true},
+      "choice": {"type": "choice", "options": ["yes", "no"], "required": true},
+      "weight": {"type": "int"}
+    }}
+  },
+
+  "actor": {"type": "Person", "role_field": "role", "admin_key": "ADMIN_KEY"},
+
+  "visibility": [
+    {"type": "Flat", "rows": [
+      {"roles": ["owner"], "where": "row.owner_id = actor.id"},
+      {"roles": ["tenant"], "where": "row.tenant_id = actor.id"}
+    ]},
+    {"type": "Repair", "rows": [
+      {"roles": ["owner", "tenant"], "where": "row.person_id = actor.id or row.flat_id.owner_id = actor.id or (row.place = 'shared' and tally.my_flats_in_building > 0)"}
+    ]},
+    {"type": "Vote", "rows": [
+      {"roles": ["owner"], "where": "tally.my_shares_in_vote > 0"}
+    ], "hide": [
+      {"fields": ["yes", "no"], "roles": ["owner"], "when": "row.status = 'open'"}
+    ]},
+    {"type": "Ballot", "rows": [
+      {"roles": ["owner"], "where": "row.person_id = actor.id"}
+    ]},
+    {"type": "fee.charge", "rows": [
+      {"roles": ["owner"], "where": "row.debtor.owner_id = actor.id"}
+    ]}
+  ],
+
+  "actions": {
+    "add_person": {"route": "POST /people", "roles": ["admin"],
+      "target": {"type": "Person", "mode": "create"},
+      "input": {"name": {}, "role": {}},
+      "answer": {"id": "id", "name": "name", "role": "role", "api_key": "key"}},
+
+    "add_building": {"route": "POST /buildings", "roles": ["admin"],
+      "target": {"type": "Building", "mode": "create"},
+      "input": {"name": {}, "flats": {}},
+      "answer": {"id": "id", "name": "name", "flats": {"$list": "flats", "$fields":
+        {"id": "id", "building_id": "building_id", "name": "name", "share": "share", "owner_id": "owner_id", "tenant_id": "tenant_id"}}}},
+
+    "change_flat": {"route": "PUT /flats/{id}", "roles": ["admin"],
+      "target": {"type": "Flat", "mode": "change"},
+      "input": {"owner_id": {"required": true}, "tenant_id": {}},
+      "answer": {"id": "id", "building_id": "building_id", "name": "name", "share": "share", "owner_id": "owner_id", "tenant_id": "tenant_id"}},
+
+    "create_budget": {"route": "POST /buildings/{id}/budgets", "roles": ["admin"],
+      "target": {"type": "Budget", "mode": "create"},
+      "input": {"id": {"type": "ref", "to": "Building", "required": true}, "year": {}, "total_minor": {}},
+      "set": {"building_id": "input.id"},
+      "answer": {"id": "id", "building_id": "building_id", "year": "year", "total_minor": "total_minor"}},
+
+    "record_payment": {"route": "POST /flats/{id}/payments", "roles": ["admin"],
+      "target": {"type": "Payment", "mode": "create"},
+      "input": {"id": {"type": "ref", "to": "Flat", "required": true}, "amount_minor": {}, "date": {}},
+      "set": {"flat_id": "input.id"},
+      "answer": {"id": "id", "flat_id": "flat_id", "status": "status", "amount_minor": "amount_minor", "date": "date"}},
+
+    "cancel_payment": {"route": "POST /payments/{id}/cancel", "roles": ["admin"],
+      "target": {"type": "Payment", "mode": "change"},
+      "answer": {"id": "id", "flat_id": "flat_id", "status": "status", "amount_minor": "amount_minor", "date": "date"}},
+
+    "ask_repair": {"route": "POST /repairs", "roles": ["owner", "tenant"],
+      "target": {"type": "Repair", "mode": "create"},
+      "input": {"flat_id": {"type": "ref", "to": "Flat", "required": true}, "place": {}, "text": {}},
+      "set": {"person_id": "actor.id"},
+      "answer": {"id": "id", "flat_id": "flat_id", "person_id": "person_id", "place": "place", "text": "text", "status": "status", "note": "note", "cost_minor": "cost_minor", "created_at": "created"}},
+
+    "set_repair_status": {"route": "POST /repairs/{id}/status", "roles": ["admin", "owner", "tenant"],
+      "target": {"type": "Repair", "mode": "change"},
+      "input": {"status": {"type": "choice", "options": ["accepted", "rejected", "done", "cancelled"], "required": true}, "note": {}, "cost_minor": {}},
+      "answer": {"id": "id", "flat_id": "flat_id", "person_id": "person_id", "place": "place", "text": "text", "status": "status", "note": "note", "cost_minor": "cost_minor", "created_at": "created"}},
+
+    "create_vote": {"route": "POST /buildings/{id}/votes", "roles": ["admin"],
+      "target": {"type": "Vote", "mode": "create"},
+      "input": {"id": {"type": "ref", "to": "Building", "required": true}, "question": {}, "closes_at": {}},
+      "set": {"building_id": "input.id"},
+      "answer": {"id": "id", "building_id": "building_id", "question": "question", "status": "status", "closes_at": "closes_at", "yes": "yes", "no": "no", "result": "result"}},
+
+    "cast_ballot": {"route": "POST /votes/{id}/ballots", "roles": ["owner"],
+      "target": {"type": "Ballot", "mode": "upsert", "find": {"vote_id": "input.id", "person_id": "actor.id"}},
+      "input": {"id": {"type": "ref", "to": "Vote", "required": true}, "choice": {}},
+      "set": {"weight": "tally.my_shares"},
+      "answer": {"vote_id": "vote_id", "choice": "choice"}}
+  },
+
+  "views": {
+    "account": {"route": "GET /flats/{id}/account", "roles": ["owner", "admin"],
+      "params": {"id": {"type": "ref", "to": "Flat", "required": true}},
+      "parts": {
+        "flat_id": {"one": {"type": "Flat", "find": {"id": "input.id"}, "fields": "id"}},
+        "owed_minor": {"one": {"type": "Flat", "find": {"id": "input.id"}, "fields": "owed_minor"}},
+        "credit_minor": {"one": {"type": "Flat", "find": {"id": "input.id"}, "fields": "credit_minor"}},
+        "fees": {"list": {"over": "fee.charge", "where": "row.debtor = input.id", "sort": ["due asc"],
+          "fields": {"month": "month", "amount_minor": "amount", "paid_minor": "paid"}}}
+      }},
+    "repairs": {"route": "GET /repairs", "roles": ["owner", "tenant", "admin"],
+      "parts": {
+        "repairs": {"list": {"over": "Repair", "sort": ["created desc"],
+          "fields": {"id": "id", "flat_id": "flat_id", "person_id": "person_id", "place": "place", "text": "text", "status": "status", "note": "note", "cost_minor": "cost_minor", "created_at": "created"}}}
+      }},
+    "vote": {"route": "GET /votes/{id}", "roles": ["owner", "admin"],
+      "params": {"id": {"type": "ref", "to": "Vote", "required": true}},
+      "part": {"one": {"type": "Vote", "find": {"id": "input.id"},
+        "fields": {"id": "id", "building_id": "building_id", "question": "question", "status": "status", "closes_at": "closes_at", "yes": "yes", "no": "no", "result": "result"}}}}
+  },
+
+  "repeat_keys": [{"actions": ["record_payment"], "header": "Idempotency-Key", "required": true}],
+
+  "lifecycles": [
+    {"field": "Payment.status", "states": ["recorded", "cancelled"], "initial": "recorded",
+     "moves": [{"action": "cancel_payment", "from": ["recorded"], "to": "cancelled", "as_is": "rec.status = 'cancelled'"}]},
+    {"field": "Repair.status", "states": ["asked", "accepted", "rejected", "done", "cancelled"], "initial": "asked",
+     "moves": [
+       {"action": "set_repair_status", "from": ["asked"], "to": "accepted", "roles": ["admin"], "when": "input.status = 'accepted'"},
+       {"action": "set_repair_status", "from": ["asked"], "to": "rejected", "roles": ["admin"], "when": "input.status = 'rejected'"},
+       {"action": "set_repair_status", "from": ["accepted"], "to": "done", "roles": ["admin"], "when": "input.status = 'done'"},
+       {"action": "set_repair_status", "from": ["asked"], "to": "cancelled", "roles": ["owner", "tenant"], "when": "input.status = 'cancelled'"}
+     ]},
+    {"field": "Vote.status", "states": ["open", "closed"], "initial": "open",
+     "timed": [{"from": ["open"], "at": "row.closes_at", "to": "closed"}]}
+  ],
+
+  "guards": [
+    {"actions": ["change_flat"], "require": "new.owner_id = rec.owner_id or account.fee(rec.id).owed = 0",
+     "error": "conflict", "code": "OWNER_OWES_MONEY", "message": "The owner of a flat cannot change while the flat owes money"},
+    {"actions": ["change_flat"], "require": "new.owner_id = rec.owner_id or tally.open_votes = 0",
+     "error": "conflict", "code": "VOTE_OPEN", "message": "The owner of a flat cannot change while a vote is open in its building"},
+    {"actions": ["change_flat"], "require": "new.owner_id.role = 'owner' and (new.tenant_id is null or new.tenant_id.role = 'tenant')",
+     "error": "invalid", "code": "WRONG_ROLE", "message": "The owner must have the owner role and the tenant the tenant role"},
+    {"actions": ["create_vote"], "require": "input.closes_at > now",
+     "error": "invalid", "code": "CLOSES_IN_PAST", "message": "closes_at must be in the future"},
+    {"actions": ["create_vote"], "require": "input.closes_at <= now + 30d",
+     "error": "invalid", "code": "VOTE_TOO_LONG", "message": "A vote lasts at most 30 days"},
+    {"actions": ["record_payment"], "require": "input.date <= today",
+     "error": "invalid", "code": "FUTURE_PAYMENT", "message": "A payment cannot be dated in the future"},
+    {"actions": ["ask_repair"], "require": "input.flat_id.owner_id = actor.id or (input.flat_id.tenant_id = actor.id and input.place = 'flat')",
+     "error": "forbidden", "code": "NOT_YOUR_FLAT", "message": "Only the owner can ask for a shared repair; a tenant asks for repairs inside the flat"},
+    {"actions": ["ask_repair"], "require": "input.place != 'flat' or account.fee(input.flat_id).open_due_count < 3",
+     "error": "conflict", "code": "FLAT_IN_ARREARS", "message": "A flat with three or more due fees not fully paid cannot ask for repairs inside it"},
+    {"actions": ["set_repair_status"], "require": "input.status != 'cancelled' or rec.person_id = actor.id",
+     "error": "forbidden", "code": "NOT_THE_REQUESTER", "message": "Only the person who asked for the repair can cancel it"},
+    {"actions": ["set_repair_status"], "require": "input.status != 'rejected' or input.note is not null",
+     "error": "invalid", "code": "NOTE_REQUIRED", "message": "A repair is rejected only with a note"},
+    {"actions": ["set_repair_status"], "require": "input.status != 'done' or input.cost_minor is not null",
+     "error": "invalid", "code": "COST_REQUIRED", "message": "A repair marked done needs its cost"},
+    {"actions": ["set_repair_status"], "require": "input.cost_minor is null or input.status = 'done'",
+     "error": "invalid", "code": "COST_ONLY_WHEN_DONE", "message": "The cost of a repair is given when it is done"},
+    {"actions": ["cast_ballot"], "require": "input.id.status = 'open'",
+     "error": "conflict", "code": "VOTE_CLOSED", "message": "The vote is closed"},
+    {"actions": ["cast_ballot"], "require": "tally.my_shares > 0",
+     "error": "forbidden", "code": "NOT_OWNER_IN_BUILDING", "message": "Only owners of flats in the building can vote"},
+    {"actions": ["cast_ballot"], "require": "tally.owing_charges = 0",
+     "error": "forbidden", "code": "OWES_MONEY", "message": "An owner with a flat that owes money cannot vote"}
+  ],
+
+  "windows": [
+    {"actions": ["cancel_payment"], "value": "today", "to": "rec.date + 60d", "code": "TOO_LATE", "message": "A payment can be cancelled until 60 days after its date"}
+  ],
+
+  "uniques": [
+    {"type": "Flat", "fields": ["tenant_id"], "code": "TENANT_TAKEN", "message": "This person already rents another flat"},
+    {"type": "Budget", "fields": ["building_id", "year"], "code": "BUDGET_EXISTS", "message": "The building already has a budget for this year"},
+    {"type": "Ballot", "fields": ["vote_id", "person_id"]}
+  ],
+
+  "tallies": [
+    {"name": "my_shares", "over": "Flat", "where": "row.building_id = input.id.building_id and row.owner_id = actor.id", "fn": "sum", "field": "share"},
+    {"name": "my_shares_in_vote", "over": "Flat", "where": "row.building_id = outer.building_id and row.owner_id = actor.id", "fn": "sum", "field": "share"},
+    {"name": "my_flats_in_building", "over": "Flat", "where": "row.building_id = outer.flat_id.building_id and (row.owner_id = actor.id or row.tenant_id = actor.id)", "fn": "count"},
+    {"name": "owing_charges", "over": "fee.charge", "where": "row.debtor.building_id = input.id.building_id and row.debtor.owner_id = actor.id and row.due <= today and row.left > 0", "fn": "count"},
+    {"name": "open_votes", "over": "Vote", "where": "row.building_id = rec.building_id and row.status = 'open'", "fn": "count"},
+    {"name": "voters", "over": "Ballot", "where": "row.vote_id = outer.id", "fn": "count"},
+    {"name": "owners", "over": "Flat", "where": "row.building_id = outer.building_id", "fn": "count_distinct", "field": "owner_id"},
+    {"name": "yes_total", "over": "Ballot", "where": "row.vote_id = outer.id and row.choice = 'yes'", "fn": "sum", "field": "weight"},
+    {"name": "no_total", "over": "Ballot", "where": "row.vote_id = outer.id and row.choice = 'no'", "fn": "sum", "field": "weight"},
+    {"name": "wrong_role_flats", "over": "Flat", "where": "row.building_id = new.id and (row.owner_id.role != 'owner' or (row.tenant_id is not null and row.tenant_id.role != 'tenant'))", "fn": "count",
+     "limit": {"max": "0", "actions": ["add_building"], "error": "invalid", "code": "WRONG_ROLE", "message": "Owners must have the owner role and tenants the tenant role"}},
+    {"name": "asked_repairs", "over": "Repair", "where": "row.person_id = actor.id and row.status = 'asked'", "fn": "count",
+     "limit": {"max": "3","actions": ["ask_repair"], "code": "TOO_MANY_OPEN_REPAIRS", "message": "You can have at most 3 repairs asked at a time"}}
+  ],
+
+  "receivables": [
+    {"name": "fee", "of": "Flat", "kinds": ["monthly", "repair"], "apply": "oldest_first", "excess": "credit",
+     "order": ["due", "kind", "created"],
+     "payments": {"on": "record_payment", "debtor": "new.flat_id", "amount": "new.amount_minor", "date": "new.date", "counts_while": "row.status = 'recorded'"}}
+  ],
+
+  "calcs": [
+    {"name": "flat_year", "steps": [{"start": "new.total_minor * row.share / 1000"}, {"round": "half_up"}]}
+  ],
+
+  "series": [
+    {"on": "create_budget",
+     "for_each": {"type": "Flat", "where": "row.building_id = new.building_id"},
+     "every": {"unit": "month", "n": 1},
+     "first": "start_of('year', new.year)",
+     "count": "12",
+     "creates": {"charge": "fee", "debtor": "row.id", "due": "period", "kind": "monthly"},
+     "amount": {"split": "flat_year"},
+     "leftover_to": "last"}
+  ],
+
+  "derived": [
+    {"field": "Flat.owed_minor", "value": "account.fee(row.id).owed", "worked_out": "live"},
+    {"field": "Flat.credit_minor", "value": "account.fee(row.id).credit", "worked_out": "live"},
+    {"field": "Vote.yes", "value": "tally.yes_total", "worked_out": "live"},
+    {"field": "Vote.no", "value": "tally.no_total", "worked_out": "live"},
+    {"field": "Vote.result", "value": "if(row.status = 'closed', if(tally.yes_total > tally.no_total and tally.voters * 2 >= tally.owners, 'passed', 'failed'), null)", "worked_out": "live"}
+  ],
+
+  "follow_ons": [
+    {"after": {"action": "change_flat"},
+     "when": "rec.tenant_id is not null and rec.tenant_id != new.tenant_id",
+     "each": {"type": "Repair", "where": "row.flat_id = rec.id and row.person_id = rec.tenant_id and row.status = 'asked'"},
+     "do": [{"move": {"to": "cancelled"}}]},
+    {"after": {"move": "Repair.status", "to": ["done"]},
+     "when": "new.place = 'flat' and new.cost_minor is not null",
+     "do": [{"charge": {"receivable": "fee", "debtor": "new.flat_id", "amount": "new.cost_minor", "due": "start_of('month', today)", "kind": "repair"}}]}
+  ]
+}

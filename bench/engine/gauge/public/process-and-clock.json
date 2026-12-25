@@ -40,5 +40,5 @@
    {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/people/<a>/top-up", "headers": {"X-Request-Id": "r1"}, "body": {"amount": 70}, "expect": {"status": 200, "body": {"purse": 70}, "match": "subset"}},
    {"at": "2027-03-01T10:04:00Z", "as": "ada", "method": "GET", "path": "/people/<a>", "expect": {"status": 200, "body": {"purse": 70}, "match": "subset"}}
   ]},
-{"id": "process-and-clock/clock-wrong-mode", "mechanism": "Process and clock", "level": 1, "says": "§1.1 «Any other value: exit 2» | §1.1 «A missing or malformed variable of this table is load `sheet_env`.»", "sheet": "tiny", "refused": {"exit": 2, "code": "sheet_env"}}
+{"id": "process-and-clock/clock-wrong-mode", "mechanism": "Process and clock", "level": 1, "says": "§1.1 «Any other value: exit 2» | §1.1 «A missing or malformed variable of this table is load `sheet_env`.»", "sheet": "tiny", "env": {"ENGINE_TEST_CLOCK": "yes"}, "refused": {"exit": 2, "code": "sheet_env"}}
 ]

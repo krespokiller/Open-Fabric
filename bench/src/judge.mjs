@@ -24,6 +24,16 @@ import { tests as library } from '../gauge-lab/ask/library/judge.mjs';
 import { tests as garage } from '../gauge-lab/ask/garage/judge.mjs';
 import { tests as canteen } from '../gauge-lab/ask/canteen/judge.mjs';
 import { tests as campsite } from '../gauge-lab/ask/campsite/judge.mjs';
+import { tests as driving } from '../gauge-lab/ask/driving/judge.mjs';
+import { tests as laundry } from '../gauge-lab/ask/laundry/judge.mjs';
+import { tests as theatre } from '../gauge-lab/ask/theatre/judge.mjs';
+import { tests as foodbank } from '../gauge-lab/ask/foodbank/judge.mjs';
+import { tests as libraryHazards } from '../gauge-lab/ask/library/hazards.mjs';
+import { tests as campsiteHazards } from '../gauge-lab/ask/campsite/hazards.mjs';
+import { tests as drivingHazards } from '../gauge-lab/ask/driving/hazards.mjs';
+import { tests as laundryHazards } from '../gauge-lab/ask/laundry/hazards.mjs';
+import { tests as theatreHazards } from '../gauge-lab/ask/theatre/hazards.mjs';
+import { tests as foodbankHazards } from '../gauge-lab/ask/foodbank/hazards.mjs';
 import { ROOT, sha256File } from './util.mjs';
 import { SECRETS } from './runner.mjs';
 
@@ -41,6 +51,8 @@ export const SUITES = {
   'stock-exam': stock, 'rental-exam': rental, 'invoices-exam': invoices, 'classes-exam': classes, 'timesheets-exam': timesheets, 'takeaway-exam': takeaway,
   'vet-exam': vet, 'lockers-exam': lockers, 'building-exam': building,
   'library-exam': library, 'garage-exam': garage, 'canteen-exam': canteen, 'campsite-exam': campsite,
+  'driving-exam': driving, 'laundry-exam': laundry, 'theatre-exam': theatre, 'foodbank-exam': foodbank,
+  'library-dangers': libraryHazards, 'campsite-dangers': campsiteHazards, 'driving-dangers': drivingHazards, 'laundry-dangers': laundryHazards, 'theatre-dangers': theatreHazards, 'foodbank-dangers': foodbankHazards,
 };
 
 export function suiteHashes() {

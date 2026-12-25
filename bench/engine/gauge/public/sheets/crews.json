@@ -1,0 +1,1117 @@
+{
+ "norm": "1.1",
+ "name": "Crews and their trips",
+ "timezone": "Europe/Oslo",
+ "records": {
+  "Person": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "role": {
+     "type": "choice",
+     "options": [
+      "crew",
+      "chief"
+     ],
+     "default": "crew",
+     "required": true
+    },
+    "boss": {
+     "type": "ref",
+     "to": "Person"
+    },
+    "shown": {
+     "type": "bool",
+     "default": false
+    }
+   }
+  },
+  "Boat": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "owner": {
+     "type": "ref",
+     "to": "Person"
+    },
+    "veiled": {
+     "type": "bool",
+     "default": false
+    },
+    "parts": {
+     "type": "list",
+     "items_type": "Part",
+     "parent": "boat",
+     "position": "place"
+    }
+   }
+  },
+  "Part": {
+   "fields": {
+    "boat": {
+     "type": "ref",
+     "to": "Boat",
+     "required": true
+    },
+    "place": {
+     "type": "int"
+    },
+    "label": {
+     "type": "text",
+     "required": true
+    },
+    "spare": {
+     "type": "bool",
+     "default": false
+    }
+   }
+  },
+  "Crew": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "lead": {
+     "type": "ref",
+     "to": "Person"
+    },
+    "boat": {
+     "type": "ref",
+     "to": "Boat"
+    },
+    "note": {
+     "type": "text"
+    },
+    "closed_on": {
+     "type": "day"
+    }
+   }
+  },
+  "Trip": {
+   "fields": {
+    "crew": {
+     "type": "ref",
+     "to": "Crew",
+     "required": true
+    },
+    "title": {
+     "type": "text",
+     "required": true
+    },
+    "km": {
+     "type": "int"
+    },
+    "guide": {
+     "type": "ref",
+     "to": "Person"
+    },
+    "hush": {
+     "type": "bool",
+     "default": false
+    },
+    "stops": {
+     "type": "list",
+     "items": {
+      "town": {
+       "type": "text",
+       "required": true
+      },
+      "km": {
+       "type": "int"
+      },
+      "host": {
+       "type": "ref",
+       "to": "Person"
+      }
+     }
+    }
+   }
+  },
+  "Post": {
+   "fields": {
+    "trip": {
+     "type": "ref",
+     "to": "Trip",
+     "required": true
+    },
+    "words": {
+     "type": "text",
+     "required": true
+    },
+    "by": {
+     "type": "ref",
+     "to": "Person"
+    }
+   }
+  },
+  "Payment": {
+   "fields": {
+    "person": {
+     "type": "ref",
+     "to": "Person",
+     "required": true
+    },
+    "cents": {
+     "type": "money",
+     "required": true
+    },
+    "on_day": {
+     "type": "day",
+     "required": true
+    }
+   }
+  }
+ },
+ "actor": {
+  "type": "Person",
+  "role_field": "role",
+  "admin_key": "CREWS_KEY"
+ },
+ "visibility": [
+  {
+   "type": "Person",
+   "rows": [
+    {
+     "roles": [
+      "crew"
+     ],
+     "where": "row.id = actor.id or row.shown = true"
+    },
+    {
+     "roles": [
+      "chief"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Boat",
+   "rows": [
+    {
+     "roles": [
+      "crew",
+      "chief"
+     ]
+    }
+   ],
+   "hide": [
+    {
+     "fields": [
+      "owner"
+     ],
+     "roles": [
+      "crew"
+     ],
+     "when": "row.veiled = true"
+    }
+   ]
+  },
+  {
+   "type": "Part",
+   "rows": [
+    {
+     "roles": [
+      "crew"
+     ],
+     "where": "row.spare = false"
+    },
+    {
+     "roles": [
+      "chief"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Crew",
+   "rows": [
+    {
+     "roles": [
+      "crew",
+      "chief"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Trip",
+   "rows": [
+    {
+     "roles": [
+      "crew"
+     ],
+     "where": "row.hush = false"
+    },
+    {
+     "roles": [
+      "chief"
+     ]
+    }
+   ],
+   "hide": [
+    {
+     "fields": [
+      "crew"
+     ],
+     "roles": [
+      "crew"
+     ],
+     "when": "row.km > 100"
+    }
+   ]
+  },
+  {
+   "type": "Post",
+   "rows": [
+    {
+     "roles": [
+      "crew"
+     ],
+     "where": "row.by = actor.id"
+    },
+    {
+     "roles": [
+      "chief"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "dues.charge",
+   "rows": [
+    {
+     "roles": [
+      "crew"
+     ],
+     "where": "row.debtor = actor.id"
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "add_person": {
+   "route": "POST /people",
+   "target": {
+    "type": "Person",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "role": {},
+    "boss": {},
+    "shown": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "edit_person": {
+   "route": "PATCH /people/{id}",
+   "target": {
+    "type": "Person",
+    "mode": "change"
+   },
+   "input": {
+    "name": {},
+    "boss": {},
+    "shown": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_boat": {
+   "route": "POST /boats",
+   "target": {
+    "type": "Boat",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "owner": {},
+    "veiled": {},
+    "parts": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "edit_boat": {
+   "route": "PATCH /boats/{id}",
+   "target": {
+    "type": "Boat",
+    "mode": "change"
+   },
+   "input": {
+    "name": {},
+    "owner": {},
+    "veiled": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_crew": {
+   "route": "POST /crews",
+   "target": {
+    "type": "Crew",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "lead": {},
+    "boat": {},
+    "note": {}
+   },
+   "roles": [
+    "admin"
+   ],
+   "answer": {
+    "id": "id",
+    "name": "name",
+    "lead": {
+     "$of": "lead",
+     "$fields": {
+      "name": "name",
+      "boss": {
+       "$of": "boss",
+       "$fields": {
+        "name": "name"
+       }
+      }
+     }
+    },
+    "chief": {
+     "$of": "lead.boss",
+     "$fields": {
+      "name": "name"
+     }
+    },
+    "boat": {
+     "$of": "boat",
+     "$fields": {
+      "name": "name"
+     }
+    },
+    "owner": {
+     "$of": "boat.owner",
+     "$fields": {
+      "name": "name"
+     }
+    },
+    "owner_name": "boat.owner.name",
+    "closed": {
+     "$when": "row.status = 'closed'",
+     "$fields": {
+      "on": "closed_on",
+      "note": "note"
+     }
+    },
+    "told": {
+     "$of": "lead",
+     "$when": "row.note is not null",
+     "$fields": {
+      "name": "name"
+     }
+    }
+   }
+  },
+  "set_crew": {
+   "route": "PATCH /crews/{id}",
+   "target": {
+    "type": "Crew",
+    "mode": "change"
+   },
+   "input": {
+    "lead": {},
+    "boat": {}
+   },
+   "roles": [
+    "admin"
+   ],
+   "answer": {
+    "id": "id",
+    "name": "name",
+    "lead": {
+     "$of": "lead",
+     "$fields": {
+      "name": "name",
+      "boss": {
+       "$of": "boss",
+       "$fields": {
+        "name": "name"
+       }
+      }
+     }
+    },
+    "chief": {
+     "$of": "lead.boss",
+     "$fields": {
+      "name": "name"
+     }
+    },
+    "boat": {
+     "$of": "boat",
+     "$fields": {
+      "name": "name"
+     }
+    },
+    "owner": {
+     "$of": "boat.owner",
+     "$fields": {
+      "name": "name"
+     }
+    },
+    "owner_name": "boat.owner.name",
+    "closed": {
+     "$when": "row.status = 'closed'",
+     "$fields": {
+      "on": "closed_on",
+      "note": "note"
+     }
+    },
+    "told": {
+     "$of": "lead",
+     "$when": "row.note is not null",
+     "$fields": {
+      "name": "name"
+     }
+    }
+   }
+  },
+  "note": {
+   "route": "POST /crews/{id}/note",
+   "target": {
+    "type": "Crew",
+    "mode": "change"
+   },
+   "input": {
+    "note": {}
+   },
+   "answer": {
+    "id": "id",
+    "name": "name",
+    "lead": {
+     "$of": "lead",
+     "$fields": {
+      "name": "name",
+      "boss": {
+       "$of": "boss",
+       "$fields": {
+        "name": "name"
+       }
+      }
+     }
+    },
+    "chief": {
+     "$of": "lead.boss",
+     "$fields": {
+      "name": "name"
+     }
+    },
+    "boat": {
+     "$of": "boat",
+     "$fields": {
+      "name": "name"
+     }
+    },
+    "owner": {
+     "$of": "boat.owner",
+     "$fields": {
+      "name": "name"
+     }
+    },
+    "owner_name": "boat.owner.name",
+    "closed": {
+     "$when": "row.status = 'closed'",
+     "$fields": {
+      "on": "closed_on",
+      "note": "note"
+     }
+    },
+    "told": {
+     "$of": "lead",
+     "$when": "row.note is not null",
+     "$fields": {
+      "name": "name"
+     }
+    },
+    "trips": {
+     "$records": {
+      "over": "Trip",
+      "by": "crew",
+      "sort": [
+       "title"
+      ]
+     },
+     "$fields": "title"
+    }
+   }
+  },
+  "close": {
+   "route": "POST /crews/{id}/close",
+   "target": {
+    "type": "Crew",
+    "mode": "change"
+   },
+   "answer": {
+    "closed": {
+     "$when": "row.status = 'closed'",
+     "$fields": {
+      "on": "closed_on",
+      "note": "note"
+     }
+    },
+    "trips": {
+     "$records": {
+      "over": "Trip",
+      "by": "crew",
+      "sort": [
+       "created"
+      ]
+     },
+     "$fields": {
+      "title": "title",
+      "guide": {
+       "$of": "guide",
+       "$fields": {
+        "name": "name"
+       }
+      }
+     }
+    }
+   }
+  },
+  "add_trip": {
+   "route": "POST /trips",
+   "target": {
+    "type": "Trip",
+    "mode": "create"
+   },
+   "input": {
+    "crew": {},
+    "title": {},
+    "km": {},
+    "guide": {},
+    "hush": {},
+    "stops": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "edit_trip": {
+   "route": "PATCH /trips/{id}",
+   "target": {
+    "type": "Trip",
+    "mode": "change"
+   },
+   "input": {
+    "title": {},
+    "km": {},
+    "hush": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_post": {
+   "route": "POST /posts",
+   "target": {
+    "type": "Post",
+    "mode": "create"
+   },
+   "input": {
+    "trip": {},
+    "words": {},
+    "by": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "say": {
+   "route": "POST /trips/{trip}/say",
+   "target": {
+    "type": "Post",
+    "mode": "create"
+   },
+   "input": {
+    "trip": {},
+    "words": {}
+   },
+   "roles": [
+    "chief"
+   ],
+   "answer": {
+    "here": {
+     "$of": "trip",
+     "$fields": {
+      "posts": {
+       "$records": {
+        "over": "Post",
+        "by": "trip"
+       },
+       "$fields": "words"
+      }
+     }
+    }
+   }
+  },
+  "fine": {
+   "route": "POST /people/{id}/fine",
+   "target": {
+    "type": "Person",
+    "mode": "change"
+   },
+   "input": {
+    "cents": {
+     "type": "money"
+    },
+    "due": {
+     "type": "day"
+    }
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "pay": {
+   "route": "POST /payments",
+   "target": {
+    "type": "Payment",
+    "mode": "create"
+   },
+   "input": {
+    "person": {},
+    "cents": {},
+    "on_day": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Crew.status",
+   "states": [
+    "open",
+    "closed"
+   ],
+   "initial": "open",
+   "moves": [
+    {
+     "action": "close",
+     "from": [
+      "open"
+     ],
+     "to": "closed"
+    }
+   ]
+  }
+ ],
+ "derived": [
+  {
+   "field": "Crew.closed_on",
+   "value": "today",
+   "worked_out": {
+    "on": [
+     {
+      "action": "close"
+     }
+    ]
+   }
+  }
+ ],
+ "follow_ons": [
+  {
+   "after": {
+    "action": "close"
+   },
+   "do": [
+    {
+     "create": {
+      "type": "Trip",
+      "fields": {
+       "crew": "rec.id",
+       "title": "'farewell'",
+       "guide": "rec.lead"
+      }
+     }
+    }
+   ]
+  }
+ ],
+ "receivables": [
+  {
+   "name": "dues",
+   "of": "Person",
+   "charges": [
+    {
+     "on": {
+      "action": "fine"
+     },
+     "debtor": "rec.id",
+     "amount": "input.cents",
+     "due": "input.due"
+    }
+   ],
+   "payments": {
+    "on": "pay",
+    "debtor": "new.person",
+    "amount": "new.cents",
+    "date": "new.on_day"
+   },
+   "apply": "oldest_first"
+  }
+ ],
+ "repeat_keys": [
+  {
+   "actions": [
+    "note"
+   ]
+  }
+ ],
+ "views": {
+  "crew": {
+   "route": "GET /crews/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Crew",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Crew",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "id": "id",
+      "name": "name",
+      "lead": {
+       "$of": "lead",
+       "$fields": {
+        "name": "name",
+        "boss": {
+         "$of": "boss",
+         "$fields": {
+          "name": "name"
+         }
+        }
+       }
+      },
+      "chief": {
+       "$of": "lead.boss",
+       "$fields": {
+        "name": "name"
+       }
+      },
+      "boat": {
+       "$of": "boat",
+       "$fields": {
+        "name": "name"
+       }
+      },
+      "owner": {
+       "$of": "boat.owner",
+       "$fields": {
+        "name": "name"
+       }
+      },
+      "owner_name": "boat.owner.name",
+      "closed": {
+       "$when": "row.status = 'closed'",
+       "$fields": {
+        "on": "closed_on",
+        "note": "note"
+       }
+      },
+      "told": {
+       "$of": "lead",
+       "$when": "row.note is not null",
+       "$fields": {
+        "name": "name"
+       }
+      }
+     }
+    }
+   }
+  },
+  "crews": {
+   "route": "GET /crews",
+   "params": {
+    "boat": {
+     "type": "ref",
+     "to": "Boat"
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Crew",
+     "where": "row.boat = input.boat",
+     "sort": [
+      "name"
+     ],
+     "fields": {
+      "name": "name",
+      "lead": {
+       "$of": "lead",
+       "$fields": {
+        "name": "name"
+       }
+      },
+      "open": {
+       "$when": "row.status = 'open' and row.note is not null",
+       "$fields": {
+        "note": "note"
+       }
+      }
+     }
+    }
+   }
+  },
+  "top": {
+   "route": "GET /crews/{id}/top",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Crew",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Crew",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "name": "name",
+      "far": {
+       "$records": {
+        "over": "Trip",
+        "by": "crew",
+        "where": "row.km >= 10 and outer.status = 'open'",
+        "sort": [
+         "km desc"
+        ],
+        "max": 2
+       },
+       "$fields": {
+        "title": "title",
+        "km": "km"
+       }
+      }
+     }
+    }
+   }
+  },
+  "trips": {
+   "route": "GET /crews/{id}/trips",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Crew",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Crew",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "trips": {
+       "$records": {
+        "over": "Trip",
+        "by": "crew",
+        "sort": [
+         "title"
+        ]
+       },
+       "$fields": {
+        "title": "title",
+        "guide": {
+         "$of": "guide",
+         "$fields": {
+          "name": "name"
+         }
+        },
+        "posts": {
+         "$records": {
+          "over": "Post",
+          "by": "trip",
+          "sort": [
+           "created desc"
+          ],
+          "max": 2
+         },
+         "$fields": {
+          "words": "words",
+          "by": {
+           "$of": "by",
+           "$fields": {
+            "name": "name"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "plain": {
+   "route": "GET /crews/{id}/plain",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Crew",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Crew",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "trips": {
+       "$records": {
+        "over": "Trip",
+        "by": "crew"
+       }
+      }
+     }
+    }
+   }
+  },
+  "trip": {
+   "route": "GET /trips/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Trip",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Trip",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "title": "title",
+      "stops": {
+       "$list": "stops",
+       "$fields": {
+        "town": "town",
+        "host": {
+         "$of": "host",
+         "$fields": {
+          "name": "name"
+         }
+        },
+        "far": {
+         "$when": "item.km > 10",
+         "$fields": {
+          "km": "km"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "boat": {
+   "route": "GET /boats/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Boat",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Boat",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "name": "name",
+      "owned": {
+       "$when": "row.owner is not null",
+       "$fields": {
+        "owner": "owner"
+       }
+      },
+      "all": {
+       "$list": "parts",
+       "$fields": "label"
+      },
+      "parts": {
+       "$records": {
+        "over": "Part",
+        "by": "boat"
+       },
+       "$fields": {
+        "place": "place",
+        "label": "label"
+       }
+      }
+     }
+    }
+   }
+  },
+  "dues": {
+   "route": "GET /people/{id}/dues",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Person",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Person",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "open": {
+       "$records": {
+        "over": "dues.charge",
+        "by": "debtor",
+        "where": "row.left > 0",
+        "sort": [
+         "due desc"
+        ]
+       },
+       "$fields": {
+        "due": "due",
+        "left": "left",
+        "status": "status"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

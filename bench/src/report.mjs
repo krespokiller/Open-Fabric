@@ -20,8 +20,8 @@ const armsInOrder = (present) => [
 ];
 const armRank = (a) => (ARM_ORDER.includes(a) ? String(ARM_ORDER.indexOf(a)).padStart(2, '0') : `99${slotKey(a)}`);
 // A run is correct only when it passes every test of both hidden suites. A run without the second suite is not correct.
-// The extended task has a third suite, and then all three count. A held-out exam is one suite, and then it is the only one that counts.
-const isExam = (r) => /-exam$/.test(TASK_SUITES[r.params?.task]?.hidden || '');
+// The extended task has a third suite, and then all three count. A held-out exam of one suite is the only one that counts.
+const isExam = (r) => { const s = TASK_SUITES[r.params?.task]; return /-exam$/.test(s?.hidden || '') && !s.hidden2; };
 export const bothSuitesPerfect = (r) => r.hiddenTotal > 0 && r.hiddenPassed === r.hiddenTotal && (isExam(r) || (r.hidden2Total > 0 && r.hidden2Passed === r.hidden2Total))
   && (r.hidden3Total === undefined || (r.hidden3Total > 0 && r.hidden3Passed === r.hidden3Total));
 // Every check the arm could see passed at the end of the run (the stop rule ends a run exactly then).

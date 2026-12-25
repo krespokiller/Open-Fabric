@@ -1,0 +1,340 @@
+{
+  "norm": "1.1",
+  "name": "Car repair workshop: jobs and estimates",
+  "timezone": "UTC",
+  "language": "en",
+  "errors": {"bad_input": {"status": 400, "code": "INVALID"}},
+
+  "records": {
+    "Person": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 80}},
+      "role": {"type": "choice", "options": ["customer", "mechanic"], "required": true},
+      "hourly_minor": {"type": "money", "min": 0}}},
+
+    "Car": {"fields": {
+      "customer_id": {"type": "ref", "to": "Person", "required": true},
+      "plate": {"type": "text", "required": true, "clean": ["trim", "upper", "no_spaces"], "length": {"min": 1}},
+      "model": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1}}}},
+
+    "Part": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1}},
+      "price_minor": {"type": "money", "required": true, "min": 0},
+      "stock": {"type": "int", "required": true, "min": 0}}},
+
+    "Job": {"fields": {
+      "car_id": {"type": "ref", "to": "Car", "required": true},
+      "customer_id": {"type": "ref", "to": "Person", "required": true},
+      "mechanic_id": {"type": "ref", "to": "Person"},
+      "day": {"type": "day", "required": true},
+      "problem": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1}},
+
+      "est_minutes": {"type": "int", "min": 30},
+      "valid_until": {"type": "time"},
+      "est_billed_minutes": {"type": "int"},
+      "labour_discount": {"type": "bool", "default": false},
+      "est_price_minor": {"type": "money"},
+      "est_parts": {"type": "list", "unique_by": "part_id", "copy": {"price_minor": "part_id.price_minor"}, "items": {
+        "part_id": {"type": "ref", "to": "Part", "required": true},
+        "quantity": {"type": "int", "required": true, "min": 1},
+        "price_minor": {"type": "money"}}},
+
+      "work_minutes": {"type": "int", "min": 30},
+      "finished_on": {"type": "day"},
+      "work_billed_minutes": {"type": "int"},
+      "work_price_minor": {"type": "money"},
+      "work_parts": {"type": "list", "unique_by": "part_id", "items": {
+        "part_id": {"type": "ref", "to": "Part", "required": true},
+        "quantity": {"type": "int", "required": true, "min": 1}}},
+
+      "handed_back_on": {"type": "day"},
+      "charged_minor": {"type": "money", "default": 0}}}
+  },
+
+  "actor": {"type": "Person", "role_field": "role", "admin_key": "ADMIN_KEY"},
+
+  "visibility": [
+    {"type": "Person", "rows": [{"roles": ["customer", "mechanic"], "where": "row.id = actor.id"}]},
+    {"type": "Car", "rows": [{"roles": ["customer"], "where": "row.customer_id = actor.id"}]},
+    {"type": "Part", "rows": [{"roles": ["mechanic"]}]},
+    {"type": "Job", "rows": [
+      {"roles": ["customer"], "where": "row.customer_id = actor.id"},
+      {"roles": ["mechanic"], "where": "row.status = 'booked' or row.mechanic_id = actor.id"}]}
+  ],
+
+  "actions": {
+    "add_person": {"route": "POST /people", "roles": ["admin"],
+      "target": {"type": "Person", "mode": "create"},
+      "input": {"name": {}, "role": {}, "hourly_minor": {}},
+      "answer": {"id": "id", "name": "name", "role": "role", "hourly_minor": "hourly_minor", "api_key": "key"}},
+
+    "add_car": {"route": "POST /cars", "roles": ["customer"],
+      "target": {"type": "Car", "mode": "create"},
+      "input": {"plate": {}, "model": {}},
+      "set": {"customer_id": "actor.id"}},
+
+    "add_part": {"route": "POST /parts", "roles": ["admin"],
+      "target": {"type": "Part", "mode": "create"},
+      "input": {"name": {}, "price_minor": {}, "stock": {}}},
+
+    "deliver": {"route": "POST /parts/{id}/deliveries", "roles": ["admin"],
+      "target": {"type": "Part", "mode": "change"},
+      "input": {"quantity": {"type": "int", "required": true, "min": 1}, "price_minor": {"required": true}}},
+
+    "book": {"route": "POST /jobs", "roles": ["customer", "admin"],
+      "target": {"type": "Job", "mode": "create"},
+      "input": {"car_id": {}, "day": {}, "problem": {}},
+      "set": {"customer_id": "input.car_id.customer_id"},
+      "answer": {"id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id",
+        "day": "day", "problem": "problem", "status": "status",
+        "estimate": {"$when": "row.est_minutes is not null", "$fields": {
+          "labour_minutes": "est_minutes",
+          "parts": {"$list": "est_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "est_price_minor",
+          "valid_until": "valid_until"}},
+        "work": {"$when": "row.work_minutes is not null", "$fields": {
+          "labour_minutes": "work_minutes",
+          "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "work_price_minor"}},
+        "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}},
+
+    "estimate": {"route": "POST /jobs/{id}/estimate", "roles": ["mechanic"],
+      "target": {"type": "Job", "mode": "change"},
+      "input": {
+        "est_minutes": {"type": "int", "required": true, "min": 30, "wire": "labour_minutes"},
+        "est_parts": {"wire": "parts", "unique_by": "part_id"},
+        "valid_until": {"type": "time", "required": true}},
+      "set": {"mechanic_id": "actor.id"},
+      "answer": {"id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id",
+        "day": "day", "problem": "problem", "status": "status",
+        "estimate": {"$when": "row.est_minutes is not null", "$fields": {
+          "labour_minutes": "est_minutes",
+          "parts": {"$list": "est_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "est_price_minor",
+          "valid_until": "valid_until"}},
+        "work": {"$when": "row.work_minutes is not null", "$fields": {
+          "labour_minutes": "work_minutes",
+          "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "work_price_minor"}},
+        "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}},
+
+    "answer": {"route": "POST /jobs/{id}/answer", "roles": ["customer"],
+      "target": {"type": "Job", "mode": "change"},
+      "input": {
+        "decision": {"type": "choice", "options": ["approve", "reject"], "required": true},
+        "price_minor": {"type": "money", "required": true, "min": 0}},
+      "answer": {"id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id",
+        "day": "day", "problem": "problem", "status": "status",
+        "estimate": {"$when": "row.est_minutes is not null", "$fields": {
+          "labour_minutes": "est_minutes",
+          "parts": {"$list": "est_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "est_price_minor",
+          "valid_until": "valid_until"}},
+        "work": {"$when": "row.work_minutes is not null", "$fields": {
+          "labour_minutes": "work_minutes",
+          "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "work_price_minor"}},
+        "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}},
+
+    "finish": {"route": "POST /jobs/{id}/finish", "roles": ["mechanic"],
+      "target": {"type": "Job", "mode": "change"},
+      "input": {
+        "work_minutes": {"type": "int", "required": true, "min": 30, "wire": "labour_minutes"},
+        "work_parts": {"wire": "parts", "unique_by": "part_id"},
+        "finished_on": {"required": true}},
+      "answer": {"id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id",
+        "day": "day", "problem": "problem", "status": "status",
+        "estimate": {"$when": "row.est_minutes is not null", "$fields": {
+          "labour_minutes": "est_minutes",
+          "parts": {"$list": "est_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "est_price_minor",
+          "valid_until": "valid_until"}},
+        "work": {"$when": "row.work_minutes is not null", "$fields": {
+          "labour_minutes": "work_minutes",
+          "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "work_price_minor"}},
+        "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}},
+
+    "hand_back": {"route": "POST /jobs/{id}/hand-back", "roles": ["admin"],
+      "target": {"type": "Job", "mode": "change"},
+      "input": {
+        "handed_back_on": {"type": "day", "required": true, "wire": "day"},
+        "paid_minor": {"type": "money", "required": true, "min": 0}},
+      "answer": {"id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id",
+        "day": "day", "problem": "problem", "status": "status",
+        "estimate": {"$when": "row.est_minutes is not null", "$fields": {
+          "labour_minutes": "est_minutes",
+          "parts": {"$list": "est_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "est_price_minor",
+          "valid_until": "valid_until"}},
+        "work": {"$when": "row.work_minutes is not null", "$fields": {
+          "labour_minutes": "work_minutes",
+          "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "work_price_minor"}},
+        "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}},
+
+    "cancel": {"route": "POST /jobs/{id}/cancel", "roles": ["customer", "admin"],
+      "target": {"type": "Job", "mode": "change"},
+      "answer": {"id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id",
+        "day": "day", "problem": "problem", "status": "status",
+        "estimate": {"$when": "row.est_minutes is not null", "$fields": {
+          "labour_minutes": "est_minutes",
+          "parts": {"$list": "est_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "est_price_minor",
+          "valid_until": "valid_until"}},
+        "work": {"$when": "row.work_minutes is not null", "$fields": {
+          "labour_minutes": "work_minutes",
+          "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+          "price_minor": "work_price_minor"}},
+        "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}}
+  },
+
+  "views": {
+    "list_parts": {"route": "GET /parts", "roles": ["mechanic", "admin"],
+      "parts": {
+        "parts": {"list": {"over": "Part", "sort": ["name asc"],
+          "fields": {"id": "id", "name": "name", "price_minor": "price_minor", "stock": "stock"}}}}},
+
+    "list_jobs": {"route": "GET /jobs", "roles": ["customer", "mechanic", "admin"],
+      "params": {"status": {"type": "choice", "options": ["booked", "estimated", "approved", "rejected", "finished", "handed_back", "cancelled"]}},
+      "parts": {
+        "jobs": {"list": {"over": "Job", "where": "row.status = input.status", "sort": ["day asc", "created asc"],
+          "fields": {
+            "id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id",
+            "day": "day", "problem": "problem", "status": "status",
+            "estimate": {"$when": "row.est_minutes is not null", "$fields": {
+              "labour_minutes": "est_minutes",
+              "parts": {"$list": "est_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+              "price_minor": "est_price_minor",
+              "valid_until": "valid_until"}},
+            "work": {"$when": "row.work_minutes is not null", "$fields": {
+              "labour_minutes": "work_minutes",
+              "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+              "price_minor": "work_price_minor"}},
+            "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}}}}},
+
+    "get_job": {"route": "GET /jobs/{id}", "roles": ["customer", "mechanic", "admin"],
+      "params": {"id": {"type": "ref", "to": "Job", "required": true}},
+      "part": {"one": {"type": "Job", "find": {"id": "input.id"},
+        "fields": {
+          "id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id",
+          "day": "day", "problem": "problem", "status": "status",
+          "estimate": {"$when": "row.est_minutes is not null", "$fields": {
+            "labour_minutes": "est_minutes",
+            "parts": {"$list": "est_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+            "price_minor": "est_price_minor",
+            "valid_until": "valid_until"}},
+          "work": {"$when": "row.work_minutes is not null", "$fields": {
+            "labour_minutes": "work_minutes",
+            "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}},
+            "price_minor": "work_price_minor"}},
+          "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}}}}
+  },
+
+  "calendars": {
+    "garage": {"week": {"mon-sat": ["08:00-18:00"]}}
+  },
+
+  "windows": [
+    {"actions": ["book"], "roles": ["customer"], "value": "input.day", "from": "today + 1d", "to": "today + 60d",
+      "error": "invalid", "code": "DAY_OUT_OF_RANGE"},
+    {"actions": ["book"], "value": "input.day", "calendar": "garage", "error": "invalid", "code": "CLOSED"},
+    {"actions": ["estimate"], "value": "today", "from": "rec.day", "error": "invalid", "code": "TOO_EARLY"},
+    {"actions": ["estimate"], "value": "input.valid_until", "from": "now", "from_included": false, "to": "now + 14d",
+      "error": "invalid", "code": "VALID_UNTIL"},
+    {"actions": ["answer"], "value": "now", "to": "rec.valid_until", "to_included": false, "code": "ESTIMATE_EXPIRED"},
+    {"actions": ["finish"], "value": "input.finished_on", "from": "rec.day", "to": "today", "error": "invalid", "code": "BAD_FINISH_DAY"},
+    {"actions": ["hand_back"], "value": "input.handed_back_on", "from": "rec.finished_on", "to": "today", "error": "invalid", "code": "BAD_RETURN_DAY"}
+  ],
+
+  "guards": [
+    {"actions": ["add_person"], "require": "input.role = 'customer' or input.hourly_minor is not null", "error": "invalid", "code": "HOURLY_NEEDED"},
+    {"actions": ["add_person"], "require": "input.role = 'mechanic' or input.hourly_minor is null", "error": "invalid", "code": "NO_HOURLY"},
+    {"actions": ["estimate"], "require": "rec.mechanic_id is null or rec.mechanic_id = actor.id", "error": "forbidden", "code": "NOT_YOUR_JOB"},
+    {"actions": ["finish"], "require": "rec.mechanic_id = actor.id", "error": "forbidden", "code": "NOT_YOUR_JOB"},
+    {"actions": ["answer"], "require": "input.price_minor = rec.est_price_minor", "error": "conflict", "code": "PRICE_CHANGED"},
+    {"actions": ["finish"], "require": "new.work_price_minor <= rec.est_price_minor * 1.1", "error": "conflict", "code": "OVER_ESTIMATE"},
+    {"actions": ["hand_back"], "require": "input.paid_minor = new.charged_minor", "error": "conflict", "code": "NOT_PAID"}
+  ],
+
+  "uniques": [
+    {"type": "Car", "fields": ["plate"], "code": "PLATE_TAKEN"},
+    {"type": "Job", "fields": ["car_id"], "while": "row.status in ('booked', 'estimated', 'approved', 'finished')", "code": "CAR_HAS_JOB"}
+  ],
+
+  "tallies": [
+    {"name": "cars_that_day", "over": "Job", "where": "row.day = new.day and row.status != 'cancelled'", "fn": "count",
+      "limit": {"max": "6", "actions": ["book"], "code": "DAY_FULL"}},
+    {"name": "mechanic_open", "over": "Job", "where": "row.mechanic_id = new.mechanic_id and (row.status = 'estimated' or row.status = 'approved')", "fn": "count",
+      "limit": {"max": "5", "actions": ["estimate"], "code": "MECHANIC_FULL"}},
+    {"name": "handed_before", "over": "Job", "where": "row.customer_id = new.customer_id and row.status = 'handed_back'", "fn": "count"}
+  ],
+
+  "stocks": [
+    {"level": "Part.stock", "code": "NOT_ENOUGH_STOCK",
+      "claims": [
+        {"type": "Job", "states": ["approved"], "items": "rec.est_parts", "item": "part_id", "quantity": "item.quantity"},
+        {"type": "Job", "states": ["finished", "handed_back"], "items": "rec.work_parts", "item": "part_id", "quantity": "item.quantity"}],
+      "add": [{"action": "deliver", "item": "rec.id", "quantity": "input.quantity"}]}
+  ],
+
+  "calcs": [
+    {"name": "billed_est", "steps": [
+      {"start": "new.est_minutes"},
+      {"round": "up", "to": 15}]},
+    {"name": "billed_work", "steps": [
+      {"start": "new.work_minutes"},
+      {"round": "up", "to": 15}]},
+    {"name": "estimate_price", "steps": [
+      {"start": "new.est_billed_minutes * new.mechanic_id.hourly_minor"},
+      {"times": "1/60"},
+      {"percent": "0 - 10", "when": "new.labour_discount"},
+      {"lines": {"items": "new.est_parts", "quantity": "item.quantity", "unit_price": ["item.price_minor"]}},
+      {"percent": "21"},
+      {"round": "half_up"}]},
+    {"name": "work_price", "steps": [
+      {"start": "new.work_billed_minutes * new.mechanic_id.hourly_minor"},
+      {"times": "1/60"},
+      {"percent": "0 - 10", "when": "new.labour_discount"},
+      {"lines": {"items": "new.work_parts", "quantity": "item.quantity",
+        "unit_price": ["prior(rec.est_parts, item.part_id).price_minor", "item.part_id.price_minor"]}},
+      {"percent": "21"},
+      {"round": "half_up"}]},
+    {"name": "late_fee", "steps": [
+      {"time": {"from": "rec.finished_on + 3d", "to": "input.handed_back_on", "unit": "day", "round": "up", "rate": "1000"}},
+      {"round": "half_up"}]}
+  ],
+
+  "derived": [
+    {"field": "Job.est_billed_minutes", "value": "calc.billed_est", "worked_out": {"on": [{"action": "estimate"}]}},
+    {"field": "Job.labour_discount", "value": "tally.handed_before >= 3", "worked_out": {"on": [{"action": "estimate"}]}},
+    {"field": "Job.est_price_minor", "value": "calc.estimate_price", "worked_out": {"on": [{"action": "estimate"}]}},
+    {"field": "Job.work_billed_minutes", "value": "calc.billed_work", "worked_out": {"on": [{"action": "finish"}]}},
+    {"field": "Job.work_price_minor", "value": "calc.work_price", "worked_out": {"on": [{"action": "finish"}]}},
+    {"field": "Job.charged_minor", "value": "new.work_price_minor", "worked_out": {"on": [{"action": "finish"}]}},
+    {"field": "Job.charged_minor", "value": "3000", "worked_out": {"on": [{"move": "Job.status", "to": ["rejected"]}]}},
+    {"field": "Job.charged_minor", "value": "if(actor.role = 'customer' and rec.day <= today, 2000, 0)", "worked_out": {"on": [{"action": "cancel"}]}},
+    {"field": "Job.charged_minor", "value": "rec.charged_minor + calc.late_fee", "worked_out": {"on": [{"action": "hand_back"}]}}
+  ],
+
+  "lifecycles": [
+    {"field": "Job.status",
+      "states": ["booked", "estimated", "approved", "rejected", "finished", "handed_back", "cancelled"],
+      "initial": "booked",
+      "moves": [
+        {"action": "estimate", "from": ["booked", "estimated", "approved"], "to": "estimated"},
+        {"action": "answer", "from": ["estimated"], "to": "approved", "when": "input.decision = 'approve'"},
+        {"action": "answer", "from": ["estimated"], "to": "rejected", "when": "input.decision = 'reject'"},
+        {"action": "answer", "from": ["approved"], "to": "approved", "when": "input.decision = 'approve'",
+          "as_is": "rec.status = 'approved' and input.decision = 'approve'"},
+        {"action": "answer", "from": ["rejected"], "to": "rejected", "when": "input.decision = 'reject'",
+          "as_is": "rec.status = 'rejected' and input.decision = 'reject'"},
+        {"action": "finish", "from": ["approved"], "to": "finished"},
+        {"action": "hand_back", "from": ["finished"], "to": "handed_back"},
+        {"action": "cancel", "from": ["booked"], "to": "cancelled", "roles": ["customer", "admin"]},
+        {"action": "cancel", "from": ["estimated", "approved"], "to": "cancelled", "roles": ["admin"]}]}
+  ],
+
+  "repeat_keys": [
+    {"actions": ["book"], "header": "Idempotency-Key"}
+  ]
+}

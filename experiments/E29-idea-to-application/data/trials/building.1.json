@@ -1,0 +1,14 @@
+{
+ "business": "building",
+ "run": 1,
+ "order": true,
+ "gaps": true,
+ "cost_usd": 0.5324342000000001,
+ "minutes": 9.8,
+ "turns": 46,
+ "end": "done",
+ "models": [
+  "claude-haiku-5-5"
+ ],
+ "other_files": 0
+}

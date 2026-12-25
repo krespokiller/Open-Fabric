@@ -57,10 +57,10 @@ export function setAt(root, pointer, value) {
 export function sheetText(sheet, change = [], swap) {
   const s = structuredClone(sheet); for (const c of change) setAt(s, c.at, c.value); let t = JSON.stringify(s); if (swap) { if (!t.includes(swap[0])) throw new Error('swap: text not found'); t = t.replace(swap[0], () => swap[1]); } return t;
 }
-export function loadSuite(suite, only) {
+export function loadSuite(suite, only, norm = 'all') {
   const out = [];
   for (const folder of suite === 'all' ? ['public', 'hidden'] : [suite]) for (const f of fs.readdirSync(path.join(HERE, folder)).filter(f => f.endsWith('.json')).sort())
-    for (const c of parseJson(fs.readFileSync(path.join(HERE, folder, f), 'utf8'))) { c.folder = folder; if (!only || only.split(',').some(o => c.id === o || c.mechanism === o)) out.push(c); }
+    for (const c of parseJson(fs.readFileSync(path.join(HERE, folder, f), 'utf8'))) { c.folder = folder; c.norm ??= '1.0'; if (norm !== 'all' && c.norm !== norm) continue; if (!only || only.split(',').some(o => c.id === o || c.mechanism === o)) out.push(c); }
   return out;
 }
 export const plain = v => v instanceof Num ? Number(v.text) : Array.isArray(v) ? v.map(plain) : isObj(v) ? Object.fromEntries(Object.entries(v).map(([k, x]) => [k, plain(x)])) : v;
@@ -172,23 +172,23 @@ const structuredCloneGroup = g => ({ same: { ...g.same }, sets: Object.fromEntri
 
 let turns = 0;
 export async function runSuite(o) {
-  const cases = loadSuite(o.suite, o.only), plan = makePlan(cases), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gauge-')), admin = await pg(o.pg), results = [], turn = ++turns; const t0 = Date.now(); const dbs = new Set(); let live = null;
+  const cases = loadSuite(o.suite, o.only, o.norm), plan = makePlan(cases), dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gauge-')), admin = await pg(o.pg), results = [], turn = ++turns; const t0 = Date.now(); const dbs = new Set(); let live = null;
   const url = db => { const u = new URL(o.pg); u.pathname = '/' + db; return u.toString(); }, drop = async db => { await admin.query(`DROP DATABASE IF EXISTS "${db}" WITH (FORCE)`); dbs.delete(db); }, make = async db => { await admin.query(`CREATE DATABASE "${db}"`); dbs.add(db); };
   const clean = async () => { if (live) await live.kill(); for (const d of [...dbs]) await drop(d).catch(() => {}); admin.end(); fs.rmSync(dir, { recursive: true, force: true }); };
   const stopNow = async () => { await clean(); process.exit(130); }; process.on('SIGINT', stopNow); process.on('SIGTERM', stopNow);
-  const add = (c, f, ms) => { results.push({ id: c.id, folder: c.folder, mechanism: c.mechanism, passed: !f, ms, ...(f ? { failure: f } : {}) }); if (f && !o.quiet) console.log(`\nFAILED ${c.id} (${c.mechanism})\n  norm      ${c.says}\n  call      ${f.call}${f.at ? ` at ${f.at}` : ''}: ${f.request}\n  expected  ${String(f.expected).replaceAll('\n', '\n            ')}\n  received  ${String(f.received).replaceAll('\n', '\n            ')}${f.difference ? `\n  first     ${f.difference}` : ''}`); };
+  const add = (c, f, ms) => { results.push({ id: c.id, folder: c.folder, norm: c.norm, mechanism: c.mechanism, passed: !f, ms, ...(f ? { failure: f } : {}) }); if (f && !o.quiet) console.log(`\nFAILED ${c.id} (${c.mechanism})\n  norm      ${c.says}\n  call      ${f.call}${f.at ? ` at ${f.at}` : ''}: ${f.request}\n  expected  ${String(f.expected).replaceAll('\n', '\n            ')}\n  received  ${String(f.received).replaceAll('\n', '\n            ')}${f.difference ? `\n  first     ${f.difference}` : ''}`); };
   try {
-    const refusedDb = `gauge_${process.pid}x${turn}_r`; if (plan.some(g => g.refused)) await make(refusedDb);
+    
     for (let n = 0; n < plan.length; n++) {
       const g = plan[n], d = path.join(dir, String(n)), file = path.join(d, 'order.json'), key = 'gauge-office-key-0001', adminName = g.sheet.actor?.admin_key; fs.mkdirSync(d);
       const left = [...g.cases]; for (let round = 0; left.length; round++) {
-        const db = g.refused ? refusedDb : `gauge_${process.pid}x${turn}_${n}_${round}`; const env = { DATABASE_URL: url(db), PORT: String(o.port), ORDER_FILE: file, ENGINE_TEST_CLOCK: 'on', ...(adminName ? { [adminName]: key } : {}), ...g.env }; for (const k of Object.keys(env)) if (env[k] === null) delete env[k];
+        const db = `gauge_${process.pid}x${turn}_${g.refused ? 'r_' + n : `${n}_${round}`}`; const env = { DATABASE_URL: url(db), PORT: String(o.port), ORDER_FILE: file, ENGINE_TEST_CLOCK: 'on', ...(adminName ? { [adminName]: key } : {}), ...g.env }; for (const k of Object.keys(env)) if (env[k] === null) delete env[k];
         const e = live = new Engine(o.engine, env, o.port), ctx = { engine: e, sheet: g.sheet, adminKey: key, write: x => { let s = JSON.parse(g.text); for (const y of plain(x.change ?? [])) setAt(s, y.at, y.value); if (x.reorder) s = Object.fromEntries(Object.entries(s).reverse()); fs.writeFileSync(file, x.reorder ? JSON.stringify(s, null, 2) : JSON.stringify(s)); } };
-        fs.writeFileSync(file, g.text); if (!g.refused) await make(db); const t = Date.now(); e.start();
+        fs.writeFileSync(file, g.text); await make(db); const t = Date.now(); e.start();
         if (g.refused) {
-          const c = left.shift(), want = c.refused.code, code = await e.ended(15000); if (code === undefined) await e.kill(); const lines = e.err.split('\n').flatMap(l => { try { const x = JSON.parse(l); return x && typeof x === 'object' && 'load' in x ? [x.load] : []; } catch { return []; } }), touched = code !== undefined && (await pg(o.pg, db).then(async p => { const r = await p.query("SELECT 1 FROM pg_namespace WHERE nspname = 'engine'"); p.end(); return r; })).length > 0;
+          const c = left.shift(), want = c.refused.code, code = await e.ended(15000); if (code === undefined) await e.kill(); const lines = e.err.split('\n').flatMap(l => { try { const x = JSON.parse(l); return x && typeof x === 'object' && 'load' in x ? [x.load] : []; } catch { return []; } }), touched = (await pg(o.pg, db).then(async p => { const r = await p.query("SELECT 1 FROM pg_namespace WHERE nspname = 'engine'"); p.end(); return r; })).length > 0;
           const ok = code === 2 && lines.length > 0 && lines.every(l => l === want) && !touched; add(c, ok ? null : { call: 0, request: 'start with a sheet that must be refused', expected: `exit code 2, on standard error lines {"load":"${want}",…} and no other code, no schema "engine"`, received: `${code === undefined ? 'it went on running' : `exit code ${code}`}, codes: ${lines.join(', ') || 'none'}${touched ? ', and the schema "engine" exists' : ''}\n${cut(e.err, 600)}` }, Date.now() - t);
-          if (touched) { await drop(db); await make(db); } continue;
+          await drop(db); continue; // a database of its own: one that started by mistake cannot harm the next
         }
         if (!await e.ready()) { const f = { call: 0, request: 'start of the engine', expected: 'GET /health answers 200', received: `${e.code === undefined ? 'no answer in 45 seconds' : `exit code ${e.code}`}\n${cut(e.err.slice(0, 1200))}` }; for (const c of left.splice(0)) add(c, f, 0); }
         while (left.length) { const c = left.shift(), t1 = Date.now(); let f; if (o.mark) ctx.mark = `${n}.${g.cases.indexOf(c)}`; try { f = await runCase(c, ctx); } catch (x) { f = { call: 0, request: 'the case could not go on', expected: '', received: x.stack }; } add(c, f, Date.now() - t1); if (f && /no answer|ECONN|socket hang up/.test(String(f.received))) await e.ended(1500); if (e.code !== undefined) break; } // an engine that ended begins again on an empty database
@@ -202,9 +202,9 @@ export async function runSuite(o) {
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const a = {}; for (let i = 2; i < process.argv.length; i++) { const k = process.argv[i]; if (k.startsWith('--')) a[k.slice(2)] = process.argv[i + 1]?.startsWith('--') || process.argv[i + 1] === undefined ? true : process.argv[++i]; }
-  if (!a.engine || !['public', 'hidden', 'all'].includes(a.suite ?? 'public')) { console.error('node run.mjs --engine "<command>" [--pg postgres://postgres@127.0.0.1:55433/postgres] [--suite public|hidden|all] [--port 8141] [--only <id or mechanism>[,…]] [--json <file>]'); process.exit(64); }
-  const r = await runSuite({ engine: a.engine, pg: a.pg ?? 'postgres://postgres@127.0.0.1:55433/postgres', suite: a.suite ?? 'public', port: Number(a.port ?? 8141), only: a.only, quiet: a.quiet });
+  if (!a.engine || !['public', 'hidden', 'all'].includes(a.suite ?? 'public') || !['1.0', '1.1', 'all'].includes(a.norm ?? 'all')) { console.error('node run.mjs --engine "<command>" [--pg postgres://postgres@127.0.0.1:55433/postgres] [--suite public|hidden|all] [--norm 1.0|1.1|all] [--port 8141] [--only <id or mechanism>[,…]] [--json <file>]'); process.exit(64); }
+  const r = await runSuite({ engine: a.engine, pg: a.pg ?? 'postgres://postgres@127.0.0.1:55433/postgres', suite: a.suite ?? 'public', port: Number(a.port ?? 8141), only: a.only, norm: a.norm, quiet: a.quiet });
   const by = {}; for (const x of r.results) { const m = by[x.mechanism] ??= [0, 0]; m[1]++; if (x.passed) m[0]++; } const all = r.results.filter(x => x.passed).length;
-  console.log(''); for (const [m, [p, t]] of Object.entries(by).sort()) console.log(`${m.padEnd(24)} ${String(p).padStart(3)} of ${t}${p < t ? '   <--' : ''}`); console.log(`${'All'.padEnd(24)} ${String(all).padStart(3)} of ${r.results.length}   (${r.starts} starts, ${r.seconds.toFixed(1)} s)`);
+  console.log(''); for (const [m, [p, t]] of Object.entries(by).sort()) console.log(`${m.padEnd(24)} ${String(p).padStart(3)} of ${t}${p < t ? '   <--' : ''}`); for (const v of ['1.0', '1.1']) for (const f of ['public', 'hidden']) { const l = r.results.filter(x => x.norm === v && x.folder === f); if (l.length) console.log(`${`  ${v} ${f}`.padEnd(24)} ${String(l.filter(x => x.passed).length).padStart(3)} of ${l.length}`); } console.log(`${'All'.padEnd(24)} ${String(all).padStart(3)} of ${r.results.length}   (${r.starts} starts, ${r.seconds.toFixed(1)} s)`);
   if (a.json) fs.writeFileSync(a.json, JSON.stringify(r, null, 1)); process.exit(all === r.results.length && all > 0 ? 0 : 1);
 }

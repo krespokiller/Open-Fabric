@@ -1,0 +1,896 @@
+{
+ "norm": "1.1",
+ "name": "A fair with everything",
+ "timezone": "Europe/Rome",
+ "records": {
+  "Guest": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "points": {
+     "type": "int"
+    },
+    "marks": {
+     "type": "list",
+     "position": "nr",
+     "items": {
+      "nr": {
+       "type": "int"
+      },
+      "what": {
+       "type": "text",
+       "required": true
+      },
+      "on": {
+       "type": "day"
+      }
+     }
+    }
+   }
+  },
+  "Good": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "left": {
+     "type": "int",
+     "required": true,
+     "min": 0
+    }
+   }
+  },
+  "Order": {
+   "fields": {
+    "guest": {
+     "type": "ref",
+     "to": "Guest",
+     "required": true
+    },
+    "n": {
+     "type": "int"
+    },
+    "goods": {
+     "type": "list",
+     "position": "place",
+     "items": {
+      "place": {
+       "type": "int"
+      },
+      "good": {
+       "type": "ref",
+       "to": "Good",
+       "required": true
+      }
+     }
+    }
+   }
+  },
+  "Want": {
+   "fields": {
+    "guest": {
+     "type": "ref",
+     "to": "Guest"
+    }
+   }
+  },
+  "Room": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
+  "Course": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "slots": {
+     "type": "list",
+     "items_type": "Slot",
+     "parent": "course",
+     "position": "nr"
+    }
+   }
+  },
+  "Slot": {
+   "fields": {
+    "course": {
+     "type": "ref",
+     "to": "Course",
+     "required": true
+    },
+    "nr": {
+     "type": "int"
+    },
+    "room": {
+     "type": "ref",
+     "to": "Room",
+     "required": true
+    },
+    "starts": {
+     "type": "time",
+     "required": true
+    },
+    "ends": {
+     "type": "time",
+     "required": true
+    }
+   }
+  },
+  "Class": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "seats": {
+     "type": "int",
+     "required": true
+    }
+   }
+  },
+  "Place": {
+   "fields": {
+    "class": {
+     "type": "ref",
+     "to": "Class",
+     "required": true
+    },
+    "guest": {
+     "type": "ref",
+     "to": "Guest",
+     "required": true
+    },
+    "meals": {
+     "type": "list",
+     "position": "nr",
+     "items": {
+      "nr": {
+       "type": "int"
+      },
+      "meal": {
+       "type": "text",
+       "required": true
+      }
+     }
+    }
+   }
+  },
+  "Rental": {
+   "fields": {
+    "guest": {
+     "type": "ref",
+     "to": "Guest",
+     "required": true
+    },
+    "due": {
+     "type": "time",
+     "required": true
+    }
+   }
+  }
+ },
+ "actor": {
+  "type": "Guest",
+  "role": "guest",
+  "admin_key": "FAIR_KEY"
+ },
+ "visibility": [
+  {
+   "type": "Guest",
+   "rows": [
+    {
+     "roles": [
+      "guest"
+     ],
+     "where": "row.id = actor.id"
+    }
+   ]
+  },
+  {
+   "type": "Good",
+   "rows": [
+    {
+     "roles": [
+      "guest"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Order",
+   "rows": [
+    {
+     "roles": [
+      "guest"
+     ],
+     "where": "row.guest = actor.id"
+    }
+   ]
+  },
+  {
+   "type": "Room",
+   "rows": [
+    {
+     "roles": [
+      "guest"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Course",
+   "rows": [
+    {
+     "roles": [
+      "guest"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Slot",
+   "rows": [
+    {
+     "roles": [
+      "guest"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Class",
+   "rows": [
+    {
+     "roles": [
+      "guest"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Place",
+   "rows": [
+    {
+     "roles": [
+      "guest"
+     ],
+     "where": "row.guest = actor.id"
+    }
+   ]
+  },
+  {
+   "type": "Rental",
+   "rows": [
+    {
+     "roles": [
+      "guest"
+     ],
+     "where": "row.guest = actor.id"
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "add_guest": {
+   "route": "POST /guests",
+   "target": {
+    "type": "Guest",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_good": {
+   "route": "POST /goods",
+   "target": {
+    "type": "Good",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "left": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_room": {
+   "route": "POST /rooms",
+   "target": {
+    "type": "Room",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_class": {
+   "route": "POST /classes",
+   "target": {
+    "type": "Class",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "seats": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "rent": {
+   "route": "POST /rentals",
+   "target": {
+    "type": "Rental",
+    "mode": "create"
+   },
+   "input": {
+    "guest": {},
+    "due": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "give_back": {
+   "route": "POST /rentals/{id}/back",
+   "target": {
+    "type": "Rental",
+    "mode": "change"
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "buy": {
+   "route": "POST /orders",
+   "target": {
+    "type": "Order",
+    "mode": "create"
+   },
+   "input": {
+    "goods": {
+     "type": "list",
+     "of": {
+      "type": "ref",
+      "to": "Good"
+     },
+     "repeats": "keep",
+     "min_items": 1,
+     "max_items": 6,
+     "as_items": {
+      "list": "goods",
+      "field": "good"
+     }
+    }
+   },
+   "roles": [
+    "guest"
+   ],
+   "set": {
+    "guest": "actor.id",
+    "n": "count(input.goods)"
+   },
+   "answer": {
+    "id": "id",
+    "n": "n",
+    "goods": {
+     "$list": "goods",
+     "$fields": "good.name"
+    },
+    "guest": {
+     "$of": "guest",
+     "$fields": {
+      "name": "name",
+      "points": "points"
+     }
+    }
+   }
+  },
+  "drop": {
+   "route": "POST /orders/{id}/drop",
+   "target": {
+    "type": "Order",
+    "mode": "change"
+   },
+   "roles": [
+    "guest"
+   ],
+   "answer": {
+    "status": "status"
+   }
+  },
+  "want": {
+   "route": "POST /wants",
+   "target": {
+    "type": "Want",
+    "mode": "create"
+   },
+   "input": {
+    "goods": {
+     "type": "list",
+     "of": {
+      "type": "ref",
+      "to": "Good"
+     },
+     "repeats": "refuse",
+     "min_items": 1
+    }
+   },
+   "roles": [
+    "guest"
+   ],
+   "set": {
+    "guest": "actor.id"
+   },
+   "answer": {
+    "id": "id"
+   }
+  },
+  "plan": {
+   "route": "POST /courses",
+   "target": {
+    "type": "Course",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "room": {
+     "type": "ref",
+     "to": "Room",
+     "required": true
+    },
+    "starts": {
+     "type": "time",
+     "required": true
+    },
+    "weeks": {
+     "type": "int",
+     "required": true
+    }
+   },
+   "roles": [
+    "admin"
+   ],
+   "answer": {
+    "id": "id",
+    "name": "name",
+    "slots": {
+     "$list": "slots",
+     "$fields": {
+      "nr": "nr",
+      "starts": "starts"
+     }
+    }
+   },
+   "make_items": [
+    {
+     "list": "slots",
+     "times": "input.weeks",
+     "max": 10,
+     "fields": {
+      "room": "input.room",
+      "starts": "input.starts + days(7 * (turn - 1))",
+      "ends": "input.starts + days(7 * (turn - 1)) + 2h"
+     }
+    }
+   ]
+  },
+  "join": {
+   "route": "POST /classes/{class}/places",
+   "target": {
+    "type": "Place",
+    "mode": "create"
+   },
+   "input": {
+    "class": {},
+    "meals": {
+     "type": "list",
+     "of": {
+      "type": "text",
+      "clean": [
+       "trim"
+      ]
+     },
+     "repeats": "keep",
+     "max_items": 3,
+     "as_items": {
+      "list": "meals",
+      "field": "meal"
+     }
+    }
+   },
+   "roles": [
+    "guest"
+   ],
+   "set": {
+    "guest": "actor.id"
+   },
+   "answer": {
+    "id": "id",
+    "meals": {
+     "$list": "meals",
+     "$fields": "meal"
+    }
+   }
+  },
+  "leave": {
+   "route": "POST /places/{id}/leave",
+   "target": {
+    "type": "Place",
+    "mode": "change"
+   },
+   "roles": [
+    "guest"
+   ],
+   "answer": {
+    "status": "status"
+   }
+  }
+ },
+ "repeat_keys": [
+  {
+   "actions": [
+    "buy",
+    "plan"
+   ]
+  }
+ ],
+ "lifecycles": [
+  {
+   "field": "Order.status",
+   "states": [
+    "held",
+    "dropped"
+   ],
+   "initial": "held",
+   "moves": [
+    {
+     "action": "drop",
+     "from": [
+      "held"
+     ],
+     "to": "dropped"
+    }
+   ]
+  },
+  {
+   "field": "Place.status",
+   "states": [
+    "held",
+    "left"
+   ],
+   "initial": "held",
+   "moves": [
+    {
+     "action": "leave",
+     "from": [
+      "held"
+     ],
+     "to": "left"
+    }
+   ]
+  },
+  {
+   "field": "Rental.status",
+   "states": [
+    "out",
+    "late",
+    "back"
+   ],
+   "initial": "out",
+   "moves": [
+    {
+     "action": "give_back",
+     "from": [
+      "out",
+      "late"
+     ],
+     "to": "back"
+    }
+   ],
+   "timed": [
+    {
+     "from": [
+      "out"
+     ],
+     "at": "row.due",
+     "to": "late"
+    }
+   ]
+  }
+ ],
+ "guards": [
+  {
+   "actions": [
+    "want"
+   ],
+   "require": "tally.there = count_distinct(input.goods)",
+   "code": "not_all_there"
+  }
+ ],
+ "tallies": [
+  {
+   "name": "there",
+   "over": "Good",
+   "where": "has(input.goods, row.id) and row.left > 0",
+   "fn": "count"
+  },
+  {
+   "name": "taken",
+   "over": "Place",
+   "where": "row.class = new.class and row.status = 'held'",
+   "fn": "count",
+   "limit": {
+    "max": "new.class.seats",
+    "actions": [
+     "join"
+    ],
+    "code": "class_full"
+   }
+  }
+ ],
+ "intervals": [
+  {
+   "type": "Slot",
+   "resource": "room",
+   "from": "starts",
+   "to": "ends",
+   "code": "room_busy"
+  }
+ ],
+ "stocks": [
+  {
+   "level": "Good.left",
+   "claims": [
+    {
+     "type": "Order",
+     "states": [
+      "held"
+     ],
+     "items": "rec.goods"
+    }
+   ]
+  }
+ ],
+ "balances": [
+  {
+   "name": "points",
+   "of": "Guest",
+   "unit": "count",
+   "opening": "20",
+   "entries": [
+    {
+     "on": {
+      "move": "Order.status",
+      "to": [
+       "held"
+      ]
+     },
+     "holder": "new.guest",
+     "amount": "0 - new.n",
+     "code": "no_points"
+    },
+    {
+     "on": {
+      "move": "Order.status",
+      "to": [
+       "dropped"
+      ]
+     },
+     "holder": "new.guest",
+     "amount": "new.n"
+    }
+   ]
+  }
+ ],
+ "derived": [
+  {
+   "field": "Guest.points",
+   "value": "balance.points(row.id)",
+   "worked_out": "live"
+  }
+ ],
+ "follow_ons": [
+  {
+   "after": {
+    "timed": "Rental.status",
+    "to": [
+     "late"
+    ]
+   },
+   "each": {
+    "type": "Guest",
+    "where": "row.id = rec.guest"
+   },
+   "do": [
+    {
+     "add_items": {
+      "list": "marks",
+      "max": 1,
+      "fields": {
+       "what": "'late'",
+       "on": "today"
+      }
+     }
+    },
+    {
+     "entry": {
+      "balance": "points",
+      "holder": "rec.guest",
+      "amount": "0 - 5",
+      "floor": null
+     }
+    }
+   ]
+  }
+ ],
+ "waitings": [
+  {
+   "name": "queue",
+   "for": "join",
+   "group": "input.class",
+   "give": "at_once"
+  }
+ ],
+ "views": {
+  "me": {
+   "route": "GET /me",
+   "roles": [
+    "guest"
+   ],
+   "part": {
+    "one": {
+     "type": "Guest",
+     "find": {
+      "id": "actor.id"
+     },
+     "fields": {
+      "name": "name",
+      "points": "points",
+      "marks": "marks",
+      "orders": {
+       "$records": {
+        "over": "Order",
+        "by": "guest",
+        "where": "row.status = 'held'",
+        "sort": [
+         "created desc"
+        ]
+       },
+       "$fields": {
+        "n": "n",
+        "goods": {
+         "$list": "goods",
+         "$fields": {
+          "place": "place",
+          "good": {
+           "$of": "good",
+           "$fields": {
+            "name": "name",
+            "left": "left"
+           }
+          }
+         }
+        }
+       }
+      },
+      "places": {
+       "$records": {
+        "over": "Place",
+        "by": "guest"
+       },
+       "$fields": {
+        "class": "class.name",
+        "meals": {
+         "$list": "meals",
+         "$fields": "meal"
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "good": {
+   "route": "GET /goods/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Good",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Good",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "room": {
+   "route": "GET /rooms/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Room",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Room",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "slots": {
+       "$records": {
+        "over": "Slot",
+        "by": "room",
+        "sort": [
+         "starts"
+        ]
+       },
+       "$fields": {
+        "nr": "nr",
+        "course": {
+         "$of": "course",
+         "$fields": {
+          "name": "name"
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "course": {
+   "route": "GET /courses/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Course",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Course",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "id": "id",
+      "name": "name",
+      "slots": {
+       "$list": "slots",
+       "$fields": {
+        "nr": "nr",
+        "starts": "starts"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

@@ -25,6 +25,9 @@ const heldOut = (name, more = {}) => ({ files: [`../gauge-lab/heldout/${name}/br
 // Briefs with 12 rules taken out by lot (E06). Their exam asks for every rule, also the ones that the brief does not say.
 const withGaps = (name) => ({ files: [`../gauge-lab/ask/${name}/brief.md`], overlay: null, suites: { hidden: `${name}-exam` }, labels: ['The exam'], visible: ['health'], psp: false });
 
+// The complete brief of six of those businesses, for E29 (stage 2). Two exams judge it: the rules, and what nobody writes in a brief.
+const whole = (name) => ({ files: [`../gauge-lab/ask/${name}/full.md`], overlay: null, suites: { hidden: `${name}-exam`, hidden2: `${name}-dangers` }, labels: ['What the brief says', 'Hazards the brief does not mention'], visible: ['health'], psp: false });
+
 const TASKS = {
   checkout: { files: ['task.md'], overlay: 'gold', suites: { hidden: 'hidden', hidden2: 'hidden2' }, labels: ['Rules', 'Rules, independent suite'] },
   extended: { files: ['task.md', 'extension.md'], overlay: 'gold-extended', suites: { hidden: 'hidden', hidden2: 'hidden2', hidden3: 'hidden3' }, labels: ['Base rules', 'Base rules, independent suite', 'Rules of the extension'] },
@@ -45,6 +48,12 @@ const TASKS = {
   garage: withGaps('garage'),
   canteen: withGaps('canteen'),
   campsite: withGaps('campsite'),
+  'library-whole': whole('library'),
+  'campsite-whole': whole('campsite'),
+  'driving-whole': whole('driving'),
+  'laundry-whole': whole('laundry'),
+  'theatre-whole': whole('theatre'),
+  'foodbank-whole': whole('foodbank'),
 };
 export const TASK_NAMES = Object.keys(TASKS);
 export const TASK_SUITES = Object.fromEntries(Object.entries(TASKS).map(([name, t]) => [name, t.suites]));

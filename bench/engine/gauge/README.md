@@ -1,6 +1,6 @@
 # The gauge
 
-A suite of black-box cases that decides whether an engine obeys `norm/norm.md`. It needs Node 22 and a PostgreSQL 16, and no npm packages. It knows nothing about how an engine is made: it starts a command, sends HTTP calls and compares the answers.
+A suite of black-box cases that decides whether an engine obeys `norm/norm.md` (version 1.0) and `norm11/norm.md` (version 1.1). It needs Node 22 and a PostgreSQL 16, and no npm packages. It knows nothing about how an engine is made: it starts a command, sends HTTP calls and compares the answers.
 
 ## Run it
 
@@ -15,6 +15,7 @@ nice -n 19 node run.mjs --engine "/path/to/engine" --only "Stock,Balance"       
 | `--engine` | the command that starts the engine. It must be one program with its arguments, because the runner stops it with SIGTERM |
 | `--pg` | an administrator URL. Default `postgres://postgres@127.0.0.1:55433/postgres` |
 | `--suite` | `public` (default), `hidden` or `all` |
+| `--norm` | `1.0`, `1.1` or `all` (default): the version of the norm that the cases are about. An engine of version 1.0 is run with `--norm 1.0`; one of version 1.1 must pass both |
 | `--port` | where the engine listens. Default 8141 |
 | `--only` | ids or names of mechanisms |
 | `--json` | writes all results to a file |
@@ -24,7 +25,7 @@ The exit code is 0 if everything passed, 1 if a case failed and 64 if the option
 
 ## What happens
 
-- The runner makes an empty database `gauge_…`, writes the sheet to a file, and starts the engine with `DATABASE_URL`, `PORT`, `ORDER_FILE`, `ENGINE_TEST_CLOCK=on` and the key of the back office. Cases that share a sheet run one after the other in one start. A case with `alone` or its own `env` has a start of its own. Every database is dropped at the end.
+- The runner makes an empty database `gauge_…`, writes the sheet to a file, and starts the engine with `DATABASE_URL`, `PORT`, `ORDER_FILE`, `ENGINE_TEST_CLOCK=on` and the key of the back office. Cases that share a sheet run one after the other in one start. A case with `alone` or its own `env` has a start of its own. A sheet that must be refused has a start and a database of its own, so an engine that starts by mistake does not harm the next case. Every database is dropped at the end.
 - If the engine ends in the middle of a case, that case fails and the next ones go on with a new start and an empty database.
 - A failure prints the sentence of the norm, the number of the call in the case, the call, what was expected, what was received and the first difference.
 - Numbers are compared by their digits: `5.0` in an answer is not `5`.
@@ -37,6 +38,7 @@ The files are arrays of cases. The sheets are in `sheets/`.
 | Key | Meaning |
 | --- | --- |
 | `id`, `mechanism`, `level` | name, group and difficulty from 1 to 3 |
+| `norm` | `1.1` if the case is about version 1.1; missing: 1.0 |
 | `says` | the sentences of the norm that the case tests, with their sections |
 | `sheet`, `change` | a file of `sheets/`, and changes to it: `at` is a JSON pointer, a change without `value` deletes |
 | `swap`, `env` | a replacement in the text of the sheet; variables of the environment, `null` removes one |

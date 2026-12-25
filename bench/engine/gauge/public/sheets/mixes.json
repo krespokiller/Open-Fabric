@@ -1,0 +1,643 @@
+{
+ "norm": "1.1",
+ "name": "Mixes of songs",
+ "timezone": "Europe/Paris",
+ "records": {
+  "User": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
+  "Song": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "code": {
+     "type": "text",
+     "clean": [
+      "trim",
+      "upper"
+     ]
+    },
+    "price": {
+     "type": "money",
+     "required": true
+    },
+    "banned": {
+     "type": "bool",
+     "default": false
+    }
+   }
+  },
+  "Mix": {
+   "fields": {
+    "title": {
+     "type": "text"
+    },
+    "picks": {
+     "type": "list",
+     "position": "place",
+     "max_items": 6,
+     "copy": {
+      "cents": "song.price"
+     },
+     "items": {
+      "place": {
+       "type": "int"
+      },
+      "song": {
+       "type": "ref",
+       "to": "Song",
+       "required": true
+      },
+      "cents": {
+       "type": "money"
+      },
+      "label": {
+       "type": "text",
+       "default": "new"
+      }
+     }
+    },
+    "words": {
+     "type": "list",
+     "items": {
+      "word": {
+       "type": "text",
+       "required": true
+      }
+     }
+    },
+    "n": {
+     "type": "int"
+    },
+    "kinds": {
+     "type": "int"
+    },
+    "has_x": {
+     "type": "bool"
+    },
+    "total": {
+     "type": "money"
+    }
+   }
+  },
+  "Sum": {
+   "fields": {
+    "n": {
+     "type": "int"
+    },
+    "days": {
+     "type": "int"
+    },
+    "red": {
+     "type": "bool"
+    },
+    "has_x": {
+     "type": "bool"
+    },
+    "has_d": {
+     "type": "bool"
+    },
+    "cash": {
+     "type": "money"
+    }
+   }
+  },
+  "Booking": {
+   "fields": {
+    "name": {
+     "type": "text"
+    },
+    "seats": {
+     "type": "list",
+     "items_type": "Seat",
+     "parent": "booking",
+     "position": "place",
+     "max_items": 4
+    }
+   }
+  },
+  "Seat": {
+   "fields": {
+    "booking": {
+     "type": "ref",
+     "to": "Booking",
+     "required": true
+    },
+    "place": {
+     "type": "int"
+    },
+    "chair": {
+     "type": "int",
+     "required": true
+    }
+   }
+  }
+ },
+ "actor": {
+  "type": "User",
+  "role": "user",
+  "admin_key": "MIXES_KEY"
+ },
+ "visibility": [
+  {
+   "type": "User",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ],
+     "where": "row.id = actor.id"
+    }
+   ]
+  },
+  {
+   "type": "Song",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ],
+     "where": "row.banned = false"
+    }
+   ]
+  },
+  {
+   "type": "Mix",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Booking",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Seat",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "add_user": {
+   "route": "POST /users",
+   "target": {
+    "type": "User",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_song": {
+   "route": "POST /songs",
+   "target": {
+    "type": "Song",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "code": {},
+    "price": {},
+    "banned": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "edit_song": {
+   "route": "PATCH /songs/{id}",
+   "target": {
+    "type": "Song",
+    "mode": "change"
+   },
+   "input": {
+    "name": {},
+    "price": {},
+    "banned": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_mix": {
+   "route": "POST /mixes",
+   "target": {
+    "type": "Mix",
+    "mode": "create"
+   },
+   "input": {
+    "title": {},
+    "songs": {
+     "type": "list",
+     "of": {
+      "type": "ref",
+      "to": "Song"
+     },
+     "repeats": "keep",
+     "min_items": 1,
+     "max_items": 5,
+     "as_items": {
+      "list": "picks",
+      "field": "song"
+     }
+    },
+    "words": {
+     "type": "list",
+     "of": {
+      "type": "text",
+      "clean": [
+       "trim",
+       "lower"
+      ],
+      "length": {
+       "min": 1,
+       "max": 8
+      }
+     },
+     "repeats": "refuse",
+     "max_items": 3,
+     "as_items": {
+      "list": "words",
+      "field": "word"
+     }
+    }
+   },
+   "set": {
+    "n": "count(input.songs)",
+    "kinds": "count_distinct(input.songs)",
+    "has_x": "has(input.words, 'x')",
+    "total": "calc.mix"
+   },
+   "answer": {
+    "id": "id",
+    "songs": {
+     "$list": "picks",
+     "$fields": "song.name"
+    },
+    "places": {
+     "$list": "picks",
+     "$fields": "place"
+    },
+    "cents": {
+     "$list": "picks",
+     "$fields": "cents"
+    },
+    "words": {
+     "$list": "words",
+     "$fields": "word"
+    },
+    "n": "n",
+    "kinds": "kinds",
+    "x": "has_x",
+    "total": "total"
+   }
+  },
+  "by_code": {
+   "route": "POST /mixes/by-code",
+   "target": {
+    "type": "Mix",
+    "mode": "create"
+   },
+   "input": {
+    "codes": {
+     "type": "list",
+     "of": {
+      "type": "ref",
+      "to": "Song",
+      "by": "code"
+     },
+     "repeats": "refuse",
+     "as_items": {
+      "list": "picks",
+      "field": "song"
+     }
+    }
+   },
+   "answer": {
+    "id": "id",
+    "songs": {
+     "$list": "picks",
+     "$fields": "song.name"
+    },
+    "places": {
+     "$list": "picks",
+     "$fields": "place"
+    },
+    "cents": {
+     "$list": "picks",
+     "$fields": "cents"
+    },
+    "words": {
+     "$list": "words",
+     "$fields": "word"
+    },
+    "n": "n",
+    "kinds": "kinds",
+    "x": "has_x",
+    "total": "total"
+   }
+  },
+  "redo": {
+   "route": "PUT /mixes/{id}/songs",
+   "target": {
+    "type": "Mix",
+    "mode": "change"
+   },
+   "input": {
+    "songs": {
+     "type": "list",
+     "of": {
+      "type": "ref",
+      "to": "Song"
+     },
+     "repeats": "keep",
+     "min_items": 0,
+     "max_items": 5,
+     "as_items": {
+      "list": "picks",
+      "field": "song"
+     }
+    },
+    "words": {
+     "type": "list",
+     "of": {
+      "type": "text",
+      "clean": [
+       "trim",
+       "lower"
+      ],
+      "length": {
+       "min": 1,
+       "max": 8
+      }
+     },
+     "repeats": "refuse",
+     "max_items": 3,
+     "as_items": {
+      "list": "words",
+      "field": "word"
+     }
+    }
+   },
+   "answer": {
+    "id": "id",
+    "songs": {
+     "$list": "picks",
+     "$fields": "song.name"
+    },
+    "places": {
+     "$list": "picks",
+     "$fields": "place"
+    },
+    "cents": {
+     "$list": "picks",
+     "$fields": "cents"
+    },
+    "words": {
+     "$list": "words",
+     "$fields": "word"
+    },
+    "n": "n",
+    "kinds": "kinds",
+    "x": "has_x",
+    "total": "total"
+   }
+  },
+  "sum": {
+   "route": "POST /sums",
+   "target": {
+    "type": "Sum",
+    "mode": "create"
+   },
+   "input": {
+    "nums": {
+     "type": "list",
+     "of": {
+      "type": "int",
+      "min": -5,
+      "max": 50
+     },
+     "repeats": "refuse"
+    },
+    "dates": {
+     "type": "list",
+     "of": {
+      "type": "day"
+     },
+     "repeats": "keep",
+     "max_items": 4
+    },
+    "kinds": {
+     "type": "list",
+     "of": {
+      "type": "choice",
+      "options": [
+       "red",
+       "green",
+       "blue"
+      ]
+     },
+     "repeats": "refuse"
+    },
+    "coins": {
+     "type": "list",
+     "of": {
+      "type": "money"
+     },
+     "repeats": "keep"
+    },
+    "x": {
+     "type": "int"
+    },
+    "d": {
+     "type": "day"
+    }
+   },
+   "set": {
+    "n": "count(input.nums)",
+    "days": "count_distinct(input.dates)",
+    "red": "has(input.kinds, 'red')",
+    "has_x": "has(input.nums, input.x)",
+    "has_d": "has(input.dates, input.d)",
+    "cash": "calc.coins"
+   }
+  },
+  "book": {
+   "route": "POST /bookings",
+   "target": {
+    "type": "Booking",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "chairs": {
+     "type": "list",
+     "of": {
+      "type": "int",
+      "min": 1,
+      "max": 99999
+     },
+     "repeats": "refuse",
+     "min_items": 1,
+     "max_items": 4,
+     "as_items": {
+      "list": "seats",
+      "field": "chair"
+     }
+    }
+   },
+   "answer": {
+    "id": "id",
+    "chairs": {
+     "$list": "seats",
+     "$fields": "chair"
+    },
+    "places": {
+     "$list": "seats",
+     "$fields": "place"
+    }
+   }
+  }
+ },
+ "uniques": [
+  {
+   "type": "Song",
+   "fields": [
+    "code"
+   ]
+  },
+  {
+   "type": "Seat",
+   "fields": [
+    "chair"
+   ],
+   "code": "chair_taken"
+  }
+ ],
+ "calcs": [
+  {
+   "name": "mix",
+   "steps": [
+    {
+     "lines": {
+      "items": "input.songs",
+      "quantity": "item.position",
+      "unit_price": [
+       "item.value.price"
+      ]
+     }
+    },
+    {
+     "round": "half_up"
+    }
+   ]
+  },
+  {
+   "name": "coins",
+   "steps": [
+    {
+     "lines": {
+      "items": "input.coins",
+      "quantity": "1",
+      "unit_price": [
+       "item.value"
+      ]
+     }
+    },
+    {
+     "round": "half_up"
+    }
+   ]
+  }
+ ],
+ "repeat_keys": [
+  {
+   "actions": [
+    "add_mix"
+   ]
+  }
+ ],
+ "views": {
+  "mix": {
+   "route": "GET /mixes/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Mix",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Mix",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "id": "id",
+      "songs": {
+       "$list": "picks",
+       "$fields": "song.name"
+      },
+      "places": {
+       "$list": "picks",
+       "$fields": "place"
+      },
+      "cents": {
+       "$list": "picks",
+       "$fields": "cents"
+      },
+      "words": {
+       "$list": "words",
+       "$fields": "word"
+      },
+      "n": "n",
+      "kinds": "kinds",
+      "x": "has_x",
+      "total": "total"
+     }
+    }
+   }
+  },
+  "seats": {
+   "route": "GET /seats",
+   "params": {
+    "chair": {
+     "type": "int"
+    }
+   },
+   "part": {
+    "total": {
+     "over": "Seat",
+     "where": "row.chair = input.chair",
+     "fn": "count"
+    }
+   }
+  }
+ }
+}

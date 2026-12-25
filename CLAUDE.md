@@ -28,7 +28,7 @@ Every arm gets the same task (`bench/task/task.md`, a checkout service) in one o
 # from bench/
 node src/cli.mjs validate-gold --stacks nextjs,django   # references must pass 61/61 per stack (Docker)
 node src/cli.mjs selftest --stacks nextjs,django        # whole loop with a fake model, no tokens
-node --test "test/*.test.mjs"                           # unit tests of the harness and the controls (202 on 2026-12-22; check `fail 0`, not the number), no Docker, no model
+node --test "test/*.test.mjs"                           # unit tests of the harness and the controls (252 on 2026-12-25; check `fail 0`, not the number), no Docker, no model
 node src/cli.mjs run --model <name> --stacks nextjs,django --runs 3 --budget 6
 node src/cli.mjs run --solver claude-code --model haiku --task brief --arms workshop,checklist,line --stacks nextjs --budget 1 \
   --runtime native --pg-admin-url postgres://... --max-cost-usd 3   # a coding agent. It costs money: only with the owner's go-ahead

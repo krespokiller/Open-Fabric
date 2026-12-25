@@ -1,0 +1,362 @@
+{
+ "norm": "1.1",
+ "name": "Typed in the next morning",
+ "timezone": "Europe/Oslo",
+ "records": {
+  "Team": {
+   "fields": {
+    "pin": {
+     "type": "text"
+    },
+    "visits": {
+     "type": "int",
+     "default": 0
+    }
+   }
+  },
+  "Crate": {
+   "fields": {
+    "pin": {
+     "type": "text"
+    },
+    "visits": {
+     "type": "int",
+     "default": 0
+    }
+   }
+  },
+  "Box": {
+   "fields": {
+    "pin": {
+     "type": "text"
+    },
+    "visits": {
+     "type": "int",
+     "default": 0
+    }
+   }
+  },
+  "Gate": {
+   "fields": {
+    "pin": {
+     "type": "text"
+    },
+    "visits": {
+     "type": "int",
+     "default": 0
+    }
+   }
+  },
+  "Safe": {
+   "fields": {
+    "pin": {
+     "type": "text"
+    },
+    "visits": {
+     "type": "int",
+     "default": 0
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_teams": {
+   "route": "POST /teams",
+   "target": {
+    "type": "Team",
+    "mode": "create"
+   }
+  },
+  "add_crates": {
+   "route": "POST /crates",
+   "target": {
+    "type": "Crate",
+    "mode": "create"
+   }
+  },
+  "add_boxes": {
+   "route": "POST /boxes",
+   "target": {
+    "type": "Box",
+    "mode": "create"
+   }
+  },
+  "add_gates": {
+   "route": "POST /gates",
+   "target": {
+    "type": "Gate",
+    "mode": "create"
+   }
+  },
+  "add_safes": {
+   "route": "POST /safes",
+   "target": {
+    "type": "Safe",
+    "mode": "create"
+   }
+  },
+  "try_teams": {
+   "route": "POST /teams/{id}/enter",
+   "target": {
+    "type": "Team",
+    "mode": "change"
+   },
+   "input": {
+    "pin": {
+     "type": "text",
+     "required": true
+    },
+    "at": {
+     "type": "time",
+     "required": true
+    },
+    "refuse": {
+     "type": "bool"
+    }
+   },
+   "clock": {
+    "input": "at"
+   },
+   "set": {
+    "visits": "rec.visits + 1"
+   },
+   "answer": {
+    "visits": "visits"
+   }
+  },
+  "try_crates": {
+   "route": "POST /crates/{id}/enter",
+   "target": {
+    "type": "Crate",
+    "mode": "change"
+   },
+   "input": {
+    "pin": {
+     "type": "text",
+     "required": true
+    },
+    "at": {
+     "type": "time",
+     "required": true
+    },
+    "refuse": {
+     "type": "bool"
+    }
+   },
+   "clock": {
+    "input": "at"
+   },
+   "set": {
+    "visits": "rec.visits + 1"
+   },
+   "answer": {
+    "visits": "visits"
+   }
+  },
+  "try_boxes": {
+   "route": "POST /boxes/{id}/enter",
+   "target": {
+    "type": "Box",
+    "mode": "change"
+   },
+   "input": {
+    "pin": {
+     "type": "text",
+     "required": true
+    },
+    "on": {
+     "type": "day",
+     "required": true
+    }
+   },
+   "clock": {
+    "input": "on"
+   },
+   "set": {
+    "visits": "rec.visits + 1"
+   },
+   "answer": {
+    "visits": "visits"
+   }
+  },
+  "try_gates": {
+   "route": "POST /gates/{id}/enter",
+   "target": {
+    "type": "Gate",
+    "mode": "change"
+   },
+   "input": {
+    "pin": {
+     "type": "text",
+     "required": true
+    },
+    "at": {
+     "type": "time",
+     "required": true
+    },
+    "refuse": {
+     "type": "bool"
+    }
+   },
+   "clock": {
+    "input": "at"
+   },
+   "set": {
+    "visits": "rec.visits + 1"
+   },
+   "answer": {
+    "visits": "visits"
+   }
+  },
+  "try_safes": {
+   "route": "POST /safes/{id}/enter",
+   "target": {
+    "type": "Safe",
+    "mode": "change"
+   },
+   "input": {
+    "pin": {
+     "type": "text",
+     "required": true
+    },
+    "at": {
+     "type": "time",
+     "required": true
+    },
+    "refuse": {
+     "type": "bool"
+    }
+   },
+   "clock": {
+    "input": "at"
+   },
+   "set": {
+    "visits": "rec.visits + 1"
+   },
+   "answer": {
+    "visits": "visits"
+   }
+  },
+  "force": {
+   "route": "POST /gates/{id}/force",
+   "target": {
+    "type": "Gate",
+    "mode": "change"
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Gate.status",
+   "states": [
+    "shut",
+    "open"
+   ],
+   "initial": "shut",
+   "moves": [
+    {
+     "action": "try_gates",
+     "from": [
+      "shut"
+     ],
+     "to": "open",
+     "as_is": "code_matches"
+    },
+    {
+     "action": "force",
+     "from": [
+      "shut"
+     ],
+     "to": "open"
+    }
+   ]
+  }
+ ],
+ "guards": [
+  {
+   "actions": [
+    "try_teams",
+    "try_safes"
+   ],
+   "require": "not input.refuse",
+   "code": "not_now"
+  }
+ ],
+ "codes": [
+  {
+   "field": "Team.pin",
+   "make_on": [
+    "add_teams"
+   ],
+   "length": 6,
+   "alphabet": "digits",
+   "check": {
+    "action": "try_teams",
+    "input": "pin"
+   },
+   "max_wrong": 2,
+   "lock": "30min",
+   "lock_clock": "call"
+  },
+  {
+   "field": "Crate.pin",
+   "make_on": [
+    "add_crates"
+   ],
+   "length": 6,
+   "alphabet": "digits",
+   "check": {
+    "action": "try_crates",
+    "input": "pin"
+   },
+   "max_wrong": 1,
+   "lock": "30min"
+  },
+  {
+   "field": "Box.pin",
+   "make_on": [
+    "add_boxes"
+   ],
+   "length": 6,
+   "alphabet": "digits",
+   "check": {
+    "action": "try_boxes",
+    "input": "pin"
+   },
+   "max_wrong": 1,
+   "lock": "2d",
+   "lock_clock": "call"
+  },
+  {
+   "field": "Gate.pin",
+   "make_on": [
+    "add_gates"
+   ],
+   "length": 6,
+   "alphabet": "digits",
+   "check": {
+    "action": "try_gates",
+    "input": "pin"
+   },
+   "max_wrong": 1,
+   "lock": "30min",
+   "lock_clock": "call"
+  },
+  {
+   "field": "Safe.pin",
+   "make_on": [
+    "add_safes"
+   ],
+   "length": 6,
+   "alphabet": "digits",
+   "check": {
+    "action": "try_safes",
+    "input": "pin"
+   },
+   "max_wrong": 3,
+   "lock": "1h",
+   "in_a_row": false,
+   "lock_clock": "call"
+  }
+ ]
+}

@@ -1,0 +1,785 @@
+{
+ "norm": "1.1",
+ "name": "Items made by the engine",
+ "timezone": "Europe/Lisbon",
+ "records": {
+  "User": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
+  "Route": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
+  "Stop": {
+   "fields": {
+    "route": {
+     "type": "ref",
+     "to": "Route",
+     "required": true
+    },
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "rank": {
+     "type": "int"
+    },
+    "secret": {
+     "type": "bool",
+     "default": false
+    }
+   }
+  },
+  "Order": {
+   "fields": {
+    "who": {
+     "type": "text"
+    },
+    "route": {
+     "type": "ref",
+     "to": "Route"
+    },
+    "tickets": {
+     "type": "list",
+     "position": "no",
+     "max_items": 8,
+     "total": {
+      "field": "price",
+      "max": 500
+     },
+     "items": {
+      "no": {
+       "type": "int"
+      },
+      "number": {
+       "type": "int"
+      },
+      "price": {
+       "type": "money",
+       "default": 7
+      },
+      "label": {
+       "type": "text",
+       "default": "std"
+      }
+     }
+    },
+    "stops": {
+     "type": "list",
+     "items": {
+      "name": {
+       "type": "text",
+       "required": true
+      },
+      "at": {
+       "type": "int"
+      }
+     }
+    },
+    "sum": {
+     "type": "money"
+    }
+   }
+  },
+  "Journal": {
+   "fields": {
+    "what": {
+     "type": "text"
+    },
+    "lines": {
+     "type": "list",
+     "position": "nr",
+     "min_items": 1,
+     "items": {
+      "nr": {
+       "type": "int"
+      },
+      "text": {
+       "type": "text",
+       "required": true
+      }
+     }
+    }
+   }
+  },
+  "Long": {
+   "fields": {
+    "a": {
+     "type": "list",
+     "items": {
+      "n": {
+       "type": "int"
+      }
+     }
+    },
+    "b": {
+     "type": "list",
+     "items": {
+      "n": {
+       "type": "int"
+      }
+     }
+    }
+   }
+  },
+  "Race": {
+   "fields": {
+    "name": {
+     "type": "text"
+    },
+    "done": {
+     "type": "int",
+     "default": 0
+    },
+    "places": {
+     "type": "list",
+     "position": "place",
+     "max_items": 6,
+     "items": {
+      "place": {
+       "type": "int"
+      },
+      "who": {
+       "type": "ref",
+       "to": "Runner",
+       "required": true
+      },
+      "bib": {
+       "type": "int"
+      }
+     },
+     "copy": {
+      "bib": "who.bib"
+     }
+    }
+   }
+  },
+  "Runner": {
+   "fields": {
+    "race": {
+     "type": "ref",
+     "to": "Race",
+     "required": true
+    },
+    "bib": {
+     "type": "int"
+    }
+   }
+  },
+  "Good": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "left": {
+     "type": "int",
+     "required": true,
+     "min": 0
+    }
+   }
+  },
+  "Bag": {
+   "fields": {
+    "name": {
+     "type": "text"
+    },
+    "pieces": {
+     "type": "list",
+     "items_type": "Piece",
+     "parent": "bag",
+     "position": "nr"
+    }
+   }
+  },
+  "Piece": {
+   "fields": {
+    "bag": {
+     "type": "ref",
+     "to": "Bag",
+     "required": true
+    },
+    "nr": {
+     "type": "int"
+    },
+    "good": {
+     "type": "ref",
+     "to": "Good",
+     "required": true
+    }
+   }
+  }
+ },
+ "actor": {
+  "type": "User",
+  "role": "user",
+  "admin_key": "MAKERS_KEY"
+ },
+ "visibility": [
+  {
+   "type": "User",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ],
+     "where": "row.id = actor.id"
+    }
+   ]
+  },
+  {
+   "type": "Route",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Stop",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ],
+     "where": "row.secret = false"
+    }
+   ]
+  },
+  {
+   "type": "Order",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Race",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Runner",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Good",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Bag",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Piece",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "add_user": {
+   "route": "POST /users",
+   "target": {
+    "type": "User",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_route": {
+   "route": "POST /routes",
+   "target": {
+    "type": "Route",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_stop": {
+   "route": "POST /stops",
+   "target": {
+    "type": "Stop",
+    "mode": "create"
+   },
+   "input": {
+    "route": {},
+    "name": {},
+    "rank": {},
+    "secret": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_good": {
+   "route": "POST /goods",
+   "target": {
+    "type": "Good",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "left": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "order": {
+   "route": "POST /orders",
+   "target": {
+    "type": "Order",
+    "mode": "create"
+   },
+   "input": {
+    "who": {},
+    "route": {},
+    "tickets": {},
+    "how_many": {
+     "type": "int"
+    },
+    "price": {
+     "type": "money",
+     "default": 10
+    },
+    "extra": {
+     "type": "bool"
+    }
+   },
+   "answer": {
+    "id": "id",
+    "tickets": "tickets",
+    "stops": "stops",
+    "sum": "sum"
+   },
+   "make_items": [
+    {
+     "list": "tickets",
+     "times": "input.how_many",
+     "max": 5,
+     "fields": {
+      "number": "turn",
+      "price": "input.price"
+     }
+    },
+    {
+     "list": "tickets",
+     "when": "input.extra = true",
+     "max": 1,
+     "fields": {
+      "number": "0 - turn",
+      "label": "'gift'"
+     }
+    },
+    {
+     "list": "stops",
+     "for_each": {
+      "type": "Stop",
+      "where": "row.route = input.route",
+      "order": [
+       "rank desc"
+      ]
+     },
+     "max": 4,
+     "fields": {
+      "name": "each.name",
+      "at": "each.rank * 10 + turn"
+     }
+    }
+   ]
+  },
+  "long": {
+   "route": "POST /longs",
+   "target": {
+    "type": "Long",
+    "mode": "create"
+   },
+   "input": {
+    "x": {
+     "type": "int",
+     "required": true
+    },
+    "y": {
+     "type": "int",
+     "required": true
+    }
+   },
+   "make_items": [
+    {
+     "list": "a",
+     "times": "input.x",
+     "max": 600,
+     "fields": {
+      "n": "turn"
+     }
+    },
+    {
+     "list": "b",
+     "times": "input.y",
+     "max": 600,
+     "fields": {}
+    }
+   ],
+   "answer": {
+    "id": "id"
+   }
+  },
+  "add_race": {
+   "route": "POST /races",
+   "target": {
+    "type": "Race",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "add_runner": {
+   "route": "POST /runners",
+   "target": {
+    "type": "Runner",
+    "mode": "create"
+   },
+   "input": {
+    "race": {},
+    "bib": {}
+   }
+  },
+  "finish": {
+   "route": "POST /runners/{id}/finish",
+   "target": {
+    "type": "Runner",
+    "mode": "change"
+   }
+  },
+  "pack": {
+   "route": "POST /bags",
+   "target": {
+    "type": "Bag",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "good": {
+     "type": "ref",
+     "to": "Good",
+     "required": true
+    },
+    "copies": {
+     "type": "int",
+     "required": true
+    }
+   },
+   "make_items": [
+    {
+     "list": "pieces",
+     "times": "input.copies",
+     "max": 20,
+     "fields": {
+      "good": "input.good"
+     }
+    }
+   ],
+   "answer": {
+    "id": "id",
+    "pieces": {
+     "$list": "pieces",
+     "$fields": {
+      "nr": "nr",
+      "good": "good.name"
+     }
+    }
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Runner.status",
+   "states": [
+    "running",
+    "finished"
+   ],
+   "initial": "running",
+   "moves": [
+    {
+     "action": "finish",
+     "from": [
+      "running"
+     ],
+     "to": "finished"
+    }
+   ]
+  },
+  {
+   "field": "Piece.status",
+   "states": [
+    "in",
+    "out"
+   ],
+   "initial": "in"
+  }
+ ],
+ "guards": [
+  {
+   "actions": [
+    "order"
+   ],
+   "require": "input.who != 'nobody'",
+   "code": "nobody"
+  }
+ ],
+ "derived": [
+  {
+   "field": "Order.sum",
+   "value": "calc.sum",
+   "worked_out": {
+    "on": [
+     {
+      "action": "order"
+     }
+    ]
+   }
+  }
+ ],
+ "calcs": [
+  {
+   "name": "sum",
+   "steps": [
+    {
+     "lines": {
+      "items": "new.tickets",
+      "quantity": "1",
+      "unit_price": [
+       "item.price"
+      ]
+     }
+    },
+    {
+     "round": "half_up"
+    }
+   ]
+  }
+ ],
+ "stocks": [
+  {
+   "level": "Good.left",
+   "claims": [
+    {
+     "type": "Piece",
+     "states": [
+      "in"
+     ],
+     "items": "rec.good"
+    }
+   ]
+  }
+ ],
+ "follow_ons": [
+  {
+   "after": {
+    "move": "Runner.status",
+    "to": [
+     "finished"
+    ]
+   },
+   "each": {
+    "type": "Race",
+    "where": "row.id = rec.race"
+   },
+   "do": [
+    {
+     "set": {
+      "done": "row.done + 1"
+     }
+    },
+    {
+     "add_items": {
+      "list": "places",
+      "max": 1,
+      "fields": {
+       "who": "rec.id"
+      }
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "action": "order"
+   },
+   "when": "new.route is not null",
+   "do": [
+    {
+     "create": {
+      "type": "Journal",
+      "fields": {
+       "what": "new.who"
+      },
+      "make_items": [
+       {
+        "list": "lines",
+        "max": 1,
+        "fields": {
+         "text": "'start'"
+        }
+       },
+       {
+        "list": "lines",
+        "for_each": {
+         "type": "Stop",
+         "where": "row.route = new.route and row.name != 'skip'",
+         "order": [
+          "name"
+         ]
+        },
+        "max": 9,
+        "fields": {
+         "text": "each.name"
+        }
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "views": {
+  "race": {
+   "route": "GET /races/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Race",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Race",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": {
+      "done": "done",
+      "places": "places"
+     }
+    }
+   }
+  },
+  "good": {
+   "route": "GET /goods/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Good",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Good",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "orders": {
+   "route": "GET /orders",
+   "params": {
+    "who": {
+     "type": "text"
+    }
+   },
+   "part": {
+    "total": {
+     "over": "Order",
+     "where": "row.who = input.who",
+     "fn": "count"
+    }
+   }
+  },
+  "journals": {
+   "route": "GET /journals",
+   "roles": [
+    "admin"
+   ],
+   "params": {
+    "what": {
+     "type": "text"
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Journal",
+     "where": "row.what = input.what",
+     "fields": {
+      "lines": "lines"
+     }
+    }
+   }
+  },
+  "longs": {
+   "route": "GET /longs",
+   "roles": [
+    "admin"
+   ],
+   "part": {
+    "total": {
+     "over": "Long",
+     "fn": "count"
+    }
+   }
+  }
+ }
+}
