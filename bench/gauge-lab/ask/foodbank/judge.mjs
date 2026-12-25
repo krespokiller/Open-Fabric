@@ -21,9 +21,8 @@ function windows() {
 const onDay = (n) => [midnight(n), midnight(n + 1)];
 const anyDay = () => onDay(3 + Math.floor(Math.random() * 9));
 
-// Sessions share one calendar, so each test takes a free piece of it.
-const taken = [];
-function piece([from, to], minutes) {
+// Sessions share one calendar, so each test takes a free piece of it. `taken` holds the pieces that the test knows are in use.
+function piece(taken, [from, to], minutes) {
   const length = minutes * MINUTE;
   for (let n = 0; n < 5000; n++) {
     const a = Math.ceil((from + Math.random() * (to - from - length)) / MINUTE) * MINUTE;
@@ -40,6 +39,7 @@ const refused = (res, what) => ok(res.status >= 400 && res.status < 500, `${what
 function kit(ctx) {
   const { req, expectStatus, adminKey, prefix } = ctx;
   let n = 0;
+  const taken = [];
   const name = (what) => `${prefix} ${what} ${++n}`;
   const post = async (path, key, body, status, headers) => {
     const res = await req('POST', path, { key, body, headers });
@@ -90,13 +90,16 @@ function kit(ctx) {
     },
     available: async (p) => intField(await inList('/products', 'products', adminKey, p.id), 'available', 'GET /products'),
     sessionTry: (from, to, places = 25) => req('POST', '/sessions', { key: adminKey, body: { starts_at: iso(from), ends_at: iso(to), places } }),
-    // Another run may have left a session in that piece of the calendar, so a refusal gets another piece.
+    // Another test may have left a session in that piece of the calendar, so after a refusal the test looks at the list and takes another.
+    piece: (window, minutes) => piece(taken, window, minutes),
+    look: async () => { for (const s of await list('/sessions', 'sessions', adminKey)) taken.push([Date.parse(s.starts_at), Date.parse(s.ends_at)]); },
     session: async (window = anyDay(), places = 25) => {
       let res;
       for (let i = 0; i < 6; i++) {
-        const [a, b] = piece(window, 3);
+        const [a, b] = k.piece(window, 3);
         res = await k.sessionTry(a, b, places);
         if (res.status < 400 || res.status >= 500) break;
+        await k.look();
       }
       expectStatus(res, 201, 'POST /sessions');
       return res.json ?? fail('POST /sessions: no body');
@@ -417,9 +420,10 @@ test('products are listed by name', ['r09'], async (k) => {
 test('a session that overlaps another is refused', ['r10'], async (k) => {
   let from, res;
   for (let n = 0; n < 4; n++) {
-    [from] = piece(anyDay(), 9);
+    [from] = k.piece(anyDay(), 9);
     res = await k.sessionTry(from + 3 * MINUTE, from + 6 * MINUTE);
     if (res.status === 201) break;
+    await k.look();
   }
   k.expectStatus(res, 201, 'POST /sessions');
   for (const [a, b, what] of [[3, 6, 'the same time'], [4, 5, 'inside the other'], [1, 8, 'around the other'], [1, 4, 'over its start'], [5, 8, 'over its end']]) {
@@ -430,11 +434,12 @@ test('a session that overlaps another is refused', ['r10'], async (k) => {
 test('a session can start when another ends', ['r10'], async (k) => {
   let res;
   for (let n = 0; n < 4; n++) {
-    const [from] = piece(anyDay(), 9);
+    const [from] = k.piece(anyDay(), 9);
     res = await k.sessionTry(from + 3 * MINUTE, from + 6 * MINUTE);
     if (res.status === 201) res = await k.sessionTry(from + 6 * MINUTE, from + 9 * MINUTE);
     if (res.status === 201) res = await k.sessionTry(from, from + 3 * MINUTE);
     if (res.status === 201) return;
+    await k.look();
   }
   k.expectStatus(res, 201, 'a session next to another');
 });
