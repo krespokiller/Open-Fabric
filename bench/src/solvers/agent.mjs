@@ -17,6 +17,12 @@ import { runSandboxed, sandboxProblem } from './sandbox.mjs';
 // Folders the agent creates and the judge rebuilds by itself.
 const BUILD_FOLDERS = ['node_modules/', '.next/', '.git/', '.venv/', '__pycache__/', 'next-env.d.ts', 'tsconfig.tsbuildinfo'];
 // A command that names one of these may have looked for the judge. It does not fail the run: a person reads it.
+// Every checkout of this repository on the machine, and not only the one that runs: any of them holds the judge.
+export function repoFolders(root = path.dirname(ROOT)) {
+  const r = spawnSync('git', ['-C', root, 'worktree', 'list', '--porcelain'], { encoding: 'utf8' });
+  const all = r.status === 0 ? [...r.stdout.matchAll(/^worktree (.+)$/gm)].map((m) => m[1]) : [];
+  return [...new Set([root, ...all])];
+}
 const LOOKS_FOR_JUDGE = /open-?fabric|hidden\d?\.mjs|bench\/suites|github\.com|githubusercontent/i;
 
 // The judge uses other values, so code that only works with these fails.
@@ -128,7 +134,7 @@ export function agentSolver(cli, { modelConfig, maxCostUsd, timeoutMs, catalog, 
             ...db, ...DEV_SECRETS, PSP_URL: `http://127.0.0.1:${localPsp.port}`, ...(stack.native?.env || {}),
           },
           // The repository holds the judge and the references. The other two hold transcripts of whoever runs the bench.
-          hide: [path.dirname(ROOT), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions')],
+          hide: [...repoFolders(), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions')],
         }));
         const events = parseEvents(run.stdout);
         const result = cli.readResult(events); // throws InfraError when the agent never got to work

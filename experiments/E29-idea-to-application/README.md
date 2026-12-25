@@ -1,22 +1,22 @@
 # E29: Do real businesses fit in the machines?
 
-**On paper the bet holds: 93% of the rules of six unseen businesses are done by 24 mechanisms with parameters only. Whole flows do not run out, so the part is the mechanism. For businesses of every kind about 70 are needed, not 24. Now the engine is built.** The factory of [`docs/factory.md`](../../docs/factory.md) stands on one bet: that the rules of ordinary businesses can be filled in as an order for a few sealed machines, with almost no code written for each one. If that is false there is nothing to build. This experiment tests the bet first on paper, then with an engine, and last with the whole line, from the idea to the application.
+**On paper the bet holds: 93% of the rules of six unseen businesses are done by 24 mechanisms with parameters only. Whole flows do not run out, so the part is the mechanism. For businesses of every kind about 70 are needed, not 24.** **In practice, today, it loses (stage 2, 2026-12-25): on six unseen businesses, Haiku with the engine gives 0 of 18 services whole, and Haiku writing the code from scratch 10 of 18, for a third of the money.** The factory of [`docs/factory.md`](../../docs/factory.md) stands on one bet: that the rules of ordinary businesses can be filled in as an order for a few sealed machines, with almost no code written for each one. If that is false there is nothing to build. This experiment tests the bet first on paper, then with an engine, and last with the whole line, from the idea to the application.
 
 | Field | Value |
 | --- | --- |
-| Status | Stages 0, 0b, 0c and 0d `reported` (2026-12-24). 0e too. Stage 1 running, the others `proposed` |
+| Status | Stages 0 to 0e (2026-12-24), 1, 1b and 2 (2026-12-25) `reported`. The causes of stage 2 are being looked for. Stage 3 `proposed` |
 | Kind | exploratory, in stages |
-| Dates | Designed 2026-12-24. Not run |
+| Dates | 2026-12-24 and 25 |
 | Theses | T33 (proposed), and T28, defined in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ2 Assembly |
 | Scope | Stage 0: eleven businesses written for earlier experiments. No model builds anything |
-| Data | None |
+| Data | [`data/`](data/) |
 
 **Who decided what.** The goal and the philosophy are the owner's, restated on 2026-12-24 and quoted in [`docs/factory.md`](../../docs/factory.md). The stages, the numbers and the design are the assistant's proposal.
 
 ## 1. Verdict per thesis
 
-None yet.
+**T33: evidence against, exploratory.** Stage 2 gives 0 of 18 services whole with the engine and 10 of 18 from scratch, at 3.3 times the cost. An exploratory experiment gives no verdict in the registry, and the owner has not confirmed the criterion.
 
 ## 2. Design
 
@@ -407,6 +407,41 @@ The cheapest operator can run the machine. It is dear: the same model writes suc
 
 The 18 orders exist, each with its list of gaps. Together they cost US$11.51: US$0.60 and 10 minutes at the median, US$0.42 to US$1.07. The theatre is the dearest business. **No exam has run, so this says nothing of whether they work.** The table is [`data/stage2-orders.csv`](data/stage2-orders.csv), and [`data/stage2-orders.sha256`](data/stage2-orders.sha256) has the fingerprints of the sheets and the lists, published before the exams so that nobody can touch them afterwards without it showing.
 
+### Stage 2 (2026-12-25): from scratch wins
+
+**On six businesses that the engine had never seen, Haiku from scratch gives 10 of 18 services whole, and Haiku with the engine gives 0 of 18, for more than three times the money.** By the rule written before any order, the factory is not better today. The thesis T33 has this evidence against it.
+
+| | `order` | `scratch` |
+| --- | --- | --- |
+| Services that pass the exam of the rules whole | 0 of 18 | **18 of 18** |
+| Services that pass all the hazards | 7 of 18 | **10 of 18** |
+| **Services that pass both** | **0 of 18** | **10 of 18** |
+| Tests of hazards passed | 399 of 504 | 494 of 504 |
+| Dollars, median and range | 0.60 (0.42 to 1.07) | 0.19 (0.06 to 0.28) |
+| Minutes, median | 10.3 | 8.4 |
+
+| Rules met, of those with a test of their own | Run 1 | Run 2 | Run 3 | `scratch`, the three |
+| --- | --- | --- | --- | --- |
+| Library | 34 of 37 | 29 | 34 | 37 |
+| Campsite | 34 of 35 | 33 | 14 | 35 |
+| Driving school | 38 of 39 | 34 | **39** | 39 |
+| Laundry | 31 of 34 | 30 | 30 | 34 |
+| Theatre | 5 of 36 | 34 | 5 | 36 |
+| Food bank | 27 of 29 | 4 | 4 | 29 |
+
+| Question | Rule | Result |
+| --- | --- | --- |
+| Can the cheapest operator run the machine? | At least 90% of the rules that stage 0 judged as `order`; under 70%, no | **In between: 76%** (446 of 588) |
+| Does the assembled service hold better? | More services pass all the hazards, p < 0.05 | **No:** 7 against 10, p = 0.51 |
+| Is it better today, with its gaps? | More services pass both, p < 0.05, and at most twice the cost. No if `scratch` has as many or more | **No:** 0 against 10, p = 0.0003 the other way, and 3.3 times the cost |
+| Does it say what it cannot do? | Reported | Pending: it needs somebody who may read the exams |
+
+**What the assistant expected:** 80%, 14 against 3, and no. The first was near. **The second was wrong, and it was the one that mattered:** the sealed machine had to be sounder than code from scratch in what nobody asks for, and it was not. `scratch` was expected to hold 3 of 18 and held 10.
+
+**Two different things happen in `order`,** seen in the counts only. Thirteen services are near: they miss between 0 and 8 rules. Five fall down together, with 4, 4, 5, 5 and 14 rules, as the canteen did in a trial because of one word. Why, is for somebody who may read the exams. No explanation will change this table.
+
+Data: [`data/stage2-exams.csv`](data/stage2-exams.csv).
+
 ### The gauge with the norm 1.1 (2026-12-25)
 
 669 cases now, 106 of them for the four new abilities. The engine in Go passes 334 of 334 in the public half and **333 of 335 in the hidden half, with all the new ones**. The two that fail are the same as before: the order of the first checks of a request that the HTTP library refuses by itself. Its author judged that the engine is wrong, and the builder got that in one general sentence. The two public failures of stage 1, in both engines, were faults of the gauge: one case had lost its environment, and one database was shared. With them corrected, on the norm 1.0: Go 561 of 563 and Rust 563 of 563.
@@ -414,6 +449,8 @@ The 18 orders exist, each with its list of gaps. Together they cost US$11.51: US
 ## 5. Deviations
 
 **2026-12-25, stage 2.** The arm `scratch` was going to wait for E27 and E28. The assistant put it before E28, because this comparison decides more. No exam of either arm had run; only the cost and the minutes of seven orders were known. While the arm `order` ran, the engine was inspected and repaired on the same machine: the minutes of the operators carry that load.
+
+**2026-12-25, stage 2, the main folder was in sight.** The sandbox of `scratch` covers `/tmp` and the folder that it is launched from. This arm was launched from a second copy of the repository, so the first copy stayed readable. It had the complete briefs of the six businesses and the exams of the rules of two, library and campsite, and none of the hazards. The assistant went through the 637 tool calls of the 18 sessions: none leaves its own folder and the temporary ones, and the audit of the harness has no hit. The arm stands.
 
 **2026-12-25, stage 2, one attempt thrown away.** The first service of `scratch`, a library, started at 04:08 UTC. At the same time the assistant was trying a repair of E27, and its trial put another service on the port that the agent uses to try its own. The attempt was stopped before its end and before any exam, set apart and started again from zero. The rest runs in one queue, one thing at a time. The driving school goes last in that queue, because its exam sees less before 05:00 UTC.
 

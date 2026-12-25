@@ -1,3 +1,5 @@
+import os from 'node:os';
+import { execFileSync } from 'node:child_process';
 // The two ports added for coding agents: the catalog of pieces and the solver. No model and no Docker.
 // The sandbox needs Linux and Engram needs its binary: those tests are skipped where they are missing.
 import test from 'node:test';
@@ -15,7 +17,7 @@ import { AGENT_ARMS, buildAgentPrompt, usesClient, usesBrief, usesStart } from '
 import { installContract, installGauge } from '../src/gauge/install.mjs';
 import { startPsp } from '../src/psp.mjs';
 import { installCatalog, loadPieces } from '../src/catalog/install.mjs';
-import { collectChanges, clientFile, contractFiles, folderHash, handFiles, startFolder } from '../src/solvers/agent.mjs';
+import { collectChanges, clientFile, contractFiles, folderHash, handFiles, startFolder, repoFolders } from '../src/solvers/agent.mjs';
 import { claudeCode } from '../src/solvers/claude-code.mjs';
 import { codex } from '../src/solvers/codex.mjs';
 import { createSolver } from '../src/solvers/index.mjs';
@@ -246,4 +248,10 @@ test('the sandbox hides the repository, returns the output and ends what the age
   assert.ok(fs.existsSync(path.join(ROOT, 'suites')), 'the repository is still there outside');
   assert.doesNotMatch(spawnSync('ps', ['ax', '-o', 'args'], { encoding: 'utf8' }).stdout, new RegExp(`^${marker}$`, 'm'));
   assert.equal((await run('sleep 30', 300)).timedOut, true);
+});
+
+test('the sandbox covers every checkout of the repository, not only the one that runs', () => {
+  const base = fs.mkdtempSync(path.join(os.tmpdir(), 'repo-')); const git = (...a) => execFileSync('git', ['-C', path.join(base, 'main'), '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...a], { stdio: 'pipe' });
+  fs.mkdirSync(path.join(base, 'main')); git('init', '-q'); git('commit', '-q', '--allow-empty', '-m', 'x'); git('worktree', 'add', '-q', '--detach', path.join(base, 'other'));
+  try { for (const from of ['main', 'other']) assert.deepEqual(repoFolders(path.join(base, from)).map((d) => path.basename(d)).sort(), ['main', 'other']); } finally { fs.rmSync(base, { recursive: true, force: true }); }
 });
