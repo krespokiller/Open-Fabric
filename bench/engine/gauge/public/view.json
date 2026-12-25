@@ -1,0 +1,83 @@
+[
+{"id": "view/sort-text/b", "mechanism": "View", "level": 3, "says": "§3.3 «(capitals do not count, accents do)» | §9.23 «**`null` always comes last, with `asc` and with `desc`.**» | §9.23 «The last tie is broken by id, ascending.»", "sheet": "library", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gogeni", "title": "luz"}, "expect": {"status": 201, "body": {"$save": "b0"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gogeni", "title": "Éxito"}, "expect": {"status": 201, "body": {"$save": "b1"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gogeni", "title": "exito"}, "expect": {"status": 201, "body": {"$save": "b2"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gogeni", "title": "niña"}, "expect": {"status": 201, "body": {"$save": "b3"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gogeni", "title": "nido"}, "expect": {"status": 201, "body": {"$save": "b4"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gogeni", "title": null}, "expect": {"status": 201, "body": {"$save": "b5"}, "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gogeni", "title": "Zeta"}, "expect": {"status": 201, "body": {"$save": "b6"}, "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gogeni", "title": "NIDO"}, "expect": {"status": 201, "body": {"$save": "b7"}, "match": "exact"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gogeni", "title": "ópera"}, "expect": {"status": 201, "body": {"$save": "b8"}, "match": "exact"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "GET", "path": "/by-title?shelf=gogeni", "expect": {"status": 200, "body": ["exito", "Éxito", "luz", "nido", "NIDO", "niña", "ópera", "Zeta", null], "match": "exact"}},
+   {"at": "2027-03-01T10:11:00Z", "method": "GET", "path": "/by-title-desc?shelf=gogeni", "expect": {"status": 200, "body": ["Zeta", "ópera", "niña", "nido", "NIDO", "luz", "Éxito", "exito", null], "match": "exact"}}
+  ]},
+{"id": "view/sort-others/a", "mechanism": "View", "level": 2, "says": "§9.23 «`choice` by rank» | §9.23 «Numbers, `day`, `time`, `month` by value; `false` before `true`»", "sheet": "library", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/books", "body": {"shelf": "bibite", "genre": "poetry", "pages": 3}, "expect": {"status": 201, "body": {"$save": "b0"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/books", "body": {"shelf": "bibite", "genre": "novel", "pages": 9}, "expect": {"status": 201, "body": {"$save": "b1"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/books", "body": {"shelf": "bibite", "genre": null, "pages": 1}, "expect": {"status": 201, "body": {"$save": "b2"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/books", "body": {"shelf": "bibite", "genre": "essay", "pages": 5}, "expect": {"status": 201, "body": {"$save": "b3"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/books", "body": {"shelf": "bibite", "genre": "novel", "pages": 2}, "expect": {"status": 201, "body": {"$save": "b4"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/by-genre?shelf=bibite", "expect": {"status": 200, "body": [{"g": "poetry", "p": 3}, {"g": "essay", "p": 5}, {"g": "novel", "p": 2}, {"g": "novel", "p": 9}, {"g": null, "p": 1}], "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "GET", "path": "/by-pages?shelf=bibite", "expect": {"status": 200, "body": [9, 5, 3, 2, 1], "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "GET", "path": "/by-pages-up?shelf=bibite", "expect": {"status": 200, "body": [1, 2, 3, 5, 9], "match": "exact"}}
+  ]},
+{"id": "view/pages/b", "mechanism": "View", "level": 1, "says": "§9.23 «a whole number from 1; missing is 1, wrong is `bad_input`; past the end the list is empty»", "sheet": "library", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/books", "body": {"shelf": "lefetu", "pages": 45}, "expect": {"status": 201, "body": {"$save": "b0"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/books", "body": {"shelf": "lefetu", "pages": 12}, "expect": {"status": 201, "body": {"$save": "b1"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/books", "body": {"shelf": "lefetu", "pages": 28}, "expect": {"status": 201, "body": {"$save": "b2"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/books", "body": {"shelf": "lefetu", "pages": 13}, "expect": {"status": 201, "body": {"$save": "b3"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/books", "body": {"shelf": "lefetu", "pages": 36}, "expect": {"status": 201, "body": {"$save": "b4"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/paged?shelf=lefetu", "expect": {"status": 200, "body": [12, 13, 28], "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "GET", "path": "/paged?shelf=lefetu&sheet=2", "expect": {"status": 200, "body": [36, 45], "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "GET", "path": "/paged?shelf=lefetu&sheet=1", "expect": {"status": 200, "body": [12, 13, 28], "match": "exact"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "GET", "path": "/paged?shelf=lefetu&sheet=4", "expect": {"status": 200, "body": [], "match": "exact"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "GET", "path": "/paged?shelf=lefetu&sheet=-1", "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:11:00Z", "method": "GET", "path": "/paged?shelf=lefetu&sheet=1.5", "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}}
+  ]},
+{"id": "view/not-sent/b", "mechanism": "View", "level": 1, "says": "§9.23 «**A parameter that is not sent does not filter.**»", "sheet": "library", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/books", "body": {"shelf": "butadi", "genre": "novel", "pages": 10, "title": "A"}, "expect": {"status": 201, "body": {"$save": "b0"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/books", "body": {"shelf": "butadi", "genre": "essay", "pages": 20, "title": "B"}, "expect": {"status": 201, "body": {"$save": "b1"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/books", "body": {"shelf": "butadi", "genre": "novel", "pages": 30, "title": "A"}, "expect": {"status": 201, "body": {"$save": "b2"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/books", "body": {"shelf": "butadi", "genre": "novel", "pages": null, "title": "B"}, "expect": {"status": 201, "body": {"$save": "b3"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/search?shelf=butadi", "expect": {"status": 200, "body": [10, 20, 30, null], "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/search?shelf=butadi&genre=novel", "expect": {"status": 200, "body": [10, 30, null], "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "GET", "path": "/search?shelf=butadi&max=20", "expect": {"status": 200, "body": [10, 20], "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "GET", "path": "/search?shelf=butadi&min=15&max=25", "expect": {"status": 200, "body": [20], "match": "exact"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "GET", "path": "/search?shelf=butadi&title=", "expect": {"status": 200, "body": [], "match": "exact"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "GET", "path": "/search?genre=novel", "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:11:00Z", "method": "GET", "path": "/search?shelf=butadi&genre=Novel", "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}}
+  ]},
+{"id": "view/latest-per/b", "mechanism": "View", "level": 3, "says": "§9.23 «only the last in `order` stays, as `last` in §9.11. After that comes `where`.»", "sheet": "library", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gonova", "genre": "novel", "pages": 90, "out": "2027-03-01"}, "expect": {"status": 201, "body": {"$save": "b0"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gonova", "genre": "novel", "pages": 500, "out": "2027-01-01"}, "expect": {"status": 201, "body": {"$save": "b1"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gonova", "genre": null, "pages": 330, "out": null}, "expect": {"status": 201, "body": {"$save": "b2"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gonova", "genre": null, "pages": 340, "out": null}, "expect": {"status": 201, "body": {"$save": "b3"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gonova", "genre": "essay", "pages": 15, "out": "2026-05-05"}, "expect": {"status": 201, "body": {"$save": "b4"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/newest?shelf=gonova", "expect": {"status": 200, "body": [{"g": "essay", "p": 15}, {"g": "novel", "p": 90}, {"g": null, "p": 340}], "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "GET", "path": "/newest?shelf=gonova&heavy=true", "expect": {"status": 200, "body": [{"g": null, "p": 340}], "match": "exact"}}
+  ]},
+{"id": "view/shapes/a", "mechanism": "View", "level": 2, "says": "§9.23 «the array of the items of a list, each with the shape, whose paths begin at the item» | §5.2 «If a reference is `null`, the rest of the path is `null`.»", "sheet": "library", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/authors", "body": {"name": "Paz"}, "expect": {"status": 201, "body": {"id": {"$save": "a"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/books", "body": {"shelf": "levomi", "title": "t", "pages": 50, "author": {"$is": "a"}, "notes": [{"word": "w1", "n": 50}, {"word": "w2"}]}, "expect": {"status": 201, "body": {"$save": "x"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/books/<x>", "expect": {"status": 200, "body": {"it": {"t": "t", "by": {"name": "Paz", "books": 1}, "words": ["w1", "w2"], "notes": [{"w": "w1", "count": 50}, {"w": "w2", "count": null}]}, "raw": {"id": {"$is": "x"}, "shelf": "levomi", "title": "t", "genre": null, "pages": 50, "out": null, "author": {"$is": "a"}, "fav": null, "heavy": false, "notes": [{"word": "w1", "n": 50}, {"word": "w2", "n": null}]}}, "match": "exact"}}
+  ]},
+{"id": "view/totals", "mechanism": "View", "level": 1, "says": "§9.23 «one value: `fn` as in §9.11, without `first` and `last`, over the rows in reach»", "sheet": "library", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "GET", "path": "/numbers?shelf=kisaga", "expect": {"status": 200, "body": {"n": 0, "kinds": 0, "sum": 0, "low": null, "high": null, "last": null}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/books", "body": {"shelf": "kisaga", "genre": "novel", "pages": 78, "out": "2027-01-09"}, "expect": {"status": 201, "body": {"$save": "x"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/books", "body": {"shelf": "kisaga", "genre": "essay", "pages": -3, "out": "2026-12-31"}, "expect": {"status": 201, "body": {"$save": "y"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/books", "body": {"shelf": "kisaga", "genre": "novel"}, "expect": {"status": 201, "body": {"$save": "z"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/books", "body": {"shelf": "kisaga"}, "expect": {"status": 201, "body": {"$save": "w"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/numbers?shelf=kisaga", "expect": {"status": 200, "body": {"n": 4, "kinds": 2, "sum": 75, "low": -3, "high": 78, "last": "2027-01-09"}, "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "GET", "path": "/numbers?shelf=kisaga&genre=novel", "expect": {"status": 200, "body": {"n": 2, "kinds": 1, "sum": 78, "low": 78, "high": 78, "last": "2027-01-09"}, "match": "exact"}}
+  ]},
+{"id": "view/or-in-brackets", "mechanism": "View", "level": 2, "says": "§9.23 «A piece that names a parameter that was not sent and has no default counts as true.»", "sheet": "library", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gunaso", "genre": "novel", "pages": 10}, "expect": {"status": 201, "body": {"$save": "b0"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gunaso", "genre": "essay", "pages": 20}, "expect": {"status": 201, "body": {"$save": "b1"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/books", "body": {"shelf": "gunaso", "genre": "poetry", "pages": 30}, "expect": {"status": 201, "body": {"$save": "b2"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/either?shelf=gunaso&genre=novel&min=30", "expect": {"status": 200, "body": [10, 30], "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/either?shelf=gunaso&genre=essay", "expect": {"status": 200, "body": [10, 20, 30], "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/either?shelf=gunaso&genre=essay&min=99", "expect": {"status": 200, "body": [20], "match": "exact"}}
+  ]},
+{"id": "view/page-and-parameter", "mechanism": "View", "level": 1, "says": "§9.23 «`param` cannot be a name of `params` (load `duplicate_name`)»", "sheet": "library", "refused": {"exit": 2, "code": "duplicate_name"}, "change": [{"at": "/views/paged/part/list/page/param", "value": "shelf"}]}
+]

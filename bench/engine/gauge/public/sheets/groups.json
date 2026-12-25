@@ -1,0 +1,325 @@
+{
+ "norm": 1,
+ "name": "Groups with limits",
+ "timezone": "UTC",
+ "records": {
+  "Group": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "cap": {
+     "type": "int"
+    },
+    "max_sum": {
+     "type": "int"
+    },
+    "floor": {
+     "type": "int"
+    },
+    "n": {
+     "type": "int"
+    },
+    "kinds": {
+     "type": "int"
+    },
+    "sum": {
+     "type": "int"
+    },
+    "lo": {
+     "type": "int"
+    },
+    "hi": {
+     "type": "int"
+    },
+    "first_n": {
+     "type": "int"
+    },
+    "last_n": {
+     "type": "int"
+    }
+   }
+  },
+  "Entry": {
+   "fields": {
+    "group": {
+     "type": "ref",
+     "to": "Group",
+     "required": true
+    },
+    "kind": {
+     "type": "text"
+    },
+    "n": {
+     "type": "int"
+    },
+    "rank": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_group": {
+   "route": "POST /groups",
+   "target": {
+    "type": "Group",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "cap": {},
+    "max_sum": {},
+    "floor": {}
+   }
+  },
+  "edit_group": {
+   "route": "PATCH /groups/{id}",
+   "target": {
+    "type": "Group",
+    "mode": "change"
+   },
+   "input": {
+    "cap": {}
+   }
+  },
+  "add": {
+   "route": "POST /entries",
+   "target": {
+    "type": "Entry",
+    "mode": "create"
+   },
+   "input": {
+    "group": {},
+    "kind": {},
+    "n": {},
+    "rank": {}
+   }
+  },
+  "leave": {
+   "route": "POST /entries/{id}/leave",
+   "target": {
+    "type": "Entry",
+    "mode": "change"
+   }
+  },
+  "change_n": {
+   "route": "PATCH /entries/{id}",
+   "target": {
+    "type": "Entry",
+    "mode": "change"
+   },
+   "input": {
+    "n": {}
+   }
+  },
+  "free_add": {
+   "route": "POST /free-entries",
+   "target": {
+    "type": "Entry",
+    "mode": "create"
+   },
+   "input": {
+    "group": {},
+    "kind": {},
+    "n": {},
+    "rank": {}
+   }
+  },
+  "solo": {
+   "route": "POST /solo-entries",
+   "target": {
+    "type": "Entry",
+    "mode": "create"
+   },
+   "input": {
+    "group": {},
+    "kind": {},
+    "n": {}
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Entry.status",
+   "states": [
+    "in",
+    "gone"
+   ],
+   "initial": "in",
+   "moves": [
+    {
+     "action": "leave",
+     "from": [
+      "in"
+     ],
+     "to": "gone"
+    }
+   ]
+  }
+ ],
+ "guards": [
+  {
+   "actions": [
+    "solo"
+   ],
+   "require": "tally.count_new = 0",
+   "code": "not_alone"
+  }
+ ],
+ "tallies": [
+  {
+   "name": "count_new",
+   "over": "Entry",
+   "where": "row.group = new.group and row.status = 'in'",
+   "fn": "count",
+   "limit": {
+    "max": "new.group.cap",
+    "actions": [
+     "add",
+     "solo"
+    ],
+    "code": "group_full"
+   }
+  },
+  {
+   "name": "sum_new",
+   "over": "Entry",
+   "where": "row.group = new.group and row.status = 'in'",
+   "fn": "sum",
+   "field": "n",
+   "limit": {
+    "max": "new.group.max_sum",
+    "actions": [
+     "add",
+     "change_n"
+    ],
+    "status": 422,
+    "code": "too_heavy"
+   }
+  },
+  {
+   "name": "rest",
+   "over": "Entry",
+   "where": "row.group = new.group and row.status = 'in'",
+   "fn": "count",
+   "limit": {
+    "min": "new.group.floor",
+    "actions": [
+     "leave"
+    ],
+    "error": "forbidden"
+   }
+  },
+  {
+   "name": "g_n",
+   "over": "Entry",
+   "where": "row.group = outer.id and row.status = 'in'",
+   "fn": "count"
+  },
+  {
+   "name": "g_kinds",
+   "over": "Entry",
+   "where": "row.group = outer.id and row.status = 'in'",
+   "fn": "count_distinct",
+   "field": "kind"
+  },
+  {
+   "name": "g_sum",
+   "over": "Entry",
+   "where": "row.group = outer.id and row.status = 'in'",
+   "fn": "sum",
+   "field": "n"
+  },
+  {
+   "name": "g_lo",
+   "over": "Entry",
+   "where": "row.group = outer.id and row.status = 'in'",
+   "fn": "min",
+   "field": "n"
+  },
+  {
+   "name": "g_hi",
+   "over": "Entry",
+   "where": "row.group = outer.id and row.status = 'in'",
+   "fn": "max",
+   "field": "n"
+  },
+  {
+   "name": "g_first",
+   "over": "Entry",
+   "where": "row.group = outer.id",
+   "fn": "first",
+   "order": [
+    "rank"
+   ]
+  },
+  {
+   "name": "g_last",
+   "over": "Entry",
+   "where": "row.group = outer.id",
+   "fn": "last",
+   "order": [
+    "rank"
+   ]
+  }
+ ],
+ "derived": [
+  {
+   "field": "Group.n",
+   "value": "tally.g_n",
+   "worked_out": "live"
+  },
+  {
+   "field": "Group.kinds",
+   "value": "tally.g_kinds",
+   "worked_out": "live"
+  },
+  {
+   "field": "Group.sum",
+   "value": "tally.g_sum",
+   "worked_out": "live"
+  },
+  {
+   "field": "Group.lo",
+   "value": "tally.g_lo",
+   "worked_out": "live"
+  },
+  {
+   "field": "Group.hi",
+   "value": "tally.g_hi",
+   "worked_out": "live"
+  },
+  {
+   "field": "Group.first_n",
+   "value": "tally.g_first.n",
+   "worked_out": "live"
+  },
+  {
+   "field": "Group.last_n",
+   "value": "tally.g_last.n",
+   "worked_out": "live"
+  }
+ ],
+ "views": {
+  "group": {
+   "route": "GET /groups/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Group",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Group",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

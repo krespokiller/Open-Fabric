@@ -1,0 +1,11 @@
+[
+{"id": "sheet-load/undeclared-parameter", "mechanism": "Sheet load", "level": 1, "says": "§9.4 «Every path parameter must be declared (load `bad_route`)»", "sheet": "tiny", "refused": {"exit": 2, "code": "bad_route"}, "change": [{"at": "/actions/add/route", "value": "POST /shelves/{shelf}/counters"}]},
+{"id": "sheet-load/mark", "mechanism": "Sheet load", "level": 1, "says": "§3.2 «begins with a byte order mark»", "sheet": "tiny", "swap": ["{\"norm\"", "﻿{\"norm\""], "refused": {"exit": 2, "code": "sheet_json"}},
+{"id": "sheet-load/key-twice", "mechanism": "Sheet load", "level": 1, "says": "§6.2 «it breaks §3.2»", "sheet": "tiny", "swap": ["\"norm\":1", "\"norm\":1,\"norm\":1"], "refused": {"exit": 2, "code": "sheet_json"}},
+{"id": "sheet-load/shape-before-zone", "mechanism": "Sheet load", "level": 1, "says": "§6.2 «The engine stops after the first group with a fault»", "sheet": "tiny", "refused": {"exit": 2, "code": "sheet_shape"}, "change": [{"at": "/timezone", "value": "Mars/Base"}, {"at": "/colour", "value": "red"}]},
+{"id": "sheet-load/other-norm", "mechanism": "Sheet load", "level": 1, "says": "§6.1 «must be `1`»", "sheet": "tiny", "refused": {"exit": 2, "code": "sheet_shape"}, "change": [{"at": "/norm", "value": 2}]},
+{"id": "sheet-load/zone", "mechanism": "Sheet load", "level": 1, "says": "§6.2 «unknown time zone»", "sheet": "tiny", "refused": {"exit": 2, "code": "bad_zone"}, "change": [{"at": "/timezone", "value": "Europe/Atlantis"}]},
+{"id": "sheet-load/zone-before-names", "mechanism": "Sheet load", "level": 1, "says": "§6.2 «The engine stops after the first group with a fault»", "sheet": "tiny", "refused": {"exit": 2, "code": "bad_zone"}, "change": [{"at": "/timezone", "value": "Mars/Base"}, {"at": "/actions/up/set/n", "value": "rec.nothing"}]},
+{"id": "sheet-load/shape-wins", "mechanism": "Sheet load", "level": 1, "says": "§6.2 «so what the schema can catch is always `sheet_shape`, also where the text gives another code»", "sheet": "tiny", "refused": {"exit": 2, "code": "sheet_shape"}, "change": [{"at": "/records/Counter/fields/n/length", "value": {"max": 3}}]},
+{"id": "sheet-load/cut", "mechanism": "Sheet load", "level": 1, "says": "§6.2 «it breaks §3.2»", "sheet": "tiny", "swap": ["\"timezone\"", ",\"timezone\""], "refused": {"exit": 2, "code": "sheet_json"}}
+]

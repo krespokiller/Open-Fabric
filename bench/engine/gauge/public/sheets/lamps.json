@@ -1,0 +1,121 @@
+{
+ "norm": 1,
+ "name": "Lamps that turn by themselves",
+ "timezone": "UTC",
+ "records": {
+  "Lamp": {
+   "fields": {
+    "label": {
+     "type": "text",
+     "required": true
+    },
+    "since": {
+     "type": "time"
+    },
+    "turns": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add": {
+   "route": "POST /lamps",
+   "target": {
+    "type": "Lamp",
+    "mode": "create"
+   },
+   "input": {
+    "label": {}
+   }
+  },
+  "stop": {
+   "route": "POST /lamps/{id}/stop",
+   "target": {
+    "type": "Lamp",
+    "mode": "change"
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Lamp.colour",
+   "states": [
+    "red",
+    "green",
+    "off"
+   ],
+   "initial": "red",
+   "moves": [
+    {
+     "action": "stop",
+     "from": [
+      "red",
+      "green"
+     ],
+     "to": "off"
+    }
+   ],
+   "timed": [
+    {
+     "from": [
+      "red"
+     ],
+     "at": "row.since + 10min",
+     "to": "green"
+    },
+    {
+     "from": [
+      "green"
+     ],
+     "at": "row.since + 5min",
+     "to": "red"
+    }
+   ]
+  }
+ ],
+ "derived": [
+  {
+   "field": "Lamp.since",
+   "value": "now",
+   "worked_out": {
+    "on": [
+     {
+      "move": "Lamp.colour"
+     }
+    ]
+   }
+  },
+  {
+   "field": "Lamp.turns",
+   "value": "coalesce(rec.turns, 0) + 1",
+   "worked_out": {
+    "on": [
+     {
+      "move": "Lamp.colour"
+     }
+    ]
+   }
+  }
+ ],
+ "views": {
+  "lamp": {
+   "route": "GET /lamps/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Lamp",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Lamp",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,46 @@
+[
+{"id": "calculation/lines/a", "mechanism": "Calculation", "level": 2, "says": "§9.17 «for each item adds `quantity` × the first of `unit_price` that is not `null`» | §9.17 «the amount × (100 + `expr`) / 100» | §3.4 «`half_even` to the nearest, halves to the even multiple»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/products", "body": {"name": "a", "price": 60}, "expect": {"status": 201, "body": {"id": {"$save": "a"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/products", "body": {"name": "c", "price": 35}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/lines", "body": {"lines": [{"product": {"$is": "a"}, "qty": 2}, {"product": {"$is": "c"}, "qty": 2}, {"product": {"$is": "a"}, "qty": 1, "special": null}], "discount": 1}, "expect": {"status": 201, "body": {"cents": 248}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/lines", "body": {"lines": [], "discount": 5}, "expect": {"status": 201, "body": {"cents": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/lines", "body": {"lines": [{"product": {"$is": "a"}, "qty": 1}], "discount": 0.75}, "expect": {"status": 201, "body": {"cents": 60}, "match": "subset"}}
+  ]},
+{"id": "calculation/round-modes/b", "mechanism": "Calculation", "level": 3, "says": "§3.4 «So −2.5 gives −3, −2, −3, −2.» | §9.17 «to a multiple of `n` (default 1), by §3.4»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/rounds", "body": {"n": 35}, "expect": {"status": 201, "body": {"hu": 4, "he": 4, "up": 4, "down": 3, "to": 25}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/rounds", "body": {"n": -35}, "expect": {"status": 201, "body": {"hu": -4, "he": -4, "up": -4, "down": -3, "to": -25}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/rounds", "body": {"n": -39}, "expect": {"status": 201, "body": {"hu": -4, "he": -4, "up": -4, "down": -3, "to": -25}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/rounds", "body": {"n": 75}, "expect": {"status": 201, "body": {"hu": 8, "he": 8, "up": 8, "down": 7, "to": 50}, "match": "subset"}}
+  ]},
+{"id": "calculation/time-step/a", "mechanism": "Calculation", "level": 2, "says": "§9.17 «adds `elapsed(from, to, unit, round)` × `rate`; **0 units if `to` is not later than `from`**» | §9.17 «not below, not above it»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/parking", "body": {"from": "2027-03-03T10:00:00Z", "to": "2027-03-03T11:01:00Z"}, "expect": {"status": 201, "body": {"cents": 290}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/parking", "body": {"from": "2027-03-03T10:00:00Z", "to": "2027-03-03T11:00:00Z"}, "expect": {"status": 201, "body": {"cents": 170}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/parking", "body": {"from": "2027-03-03T10:00:00Z", "to": "2027-03-03T10:00:00Z"}, "expect": {"status": 201, "body": {"cents": 50}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/parking", "body": {"from": "2027-03-03T10:00:00Z", "to": "2027-03-04T10:00:00Z"}, "expect": {"status": 201, "body": {"cents": 2000}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/parking", "body": {"from": "2027-03-03T10:00:00Z", "to": "2027-03-04T02:00:00Z"}, "expect": {"status": 201, "body": {"cents": 1970}, "match": "subset"}}
+  ]},
+{"id": "calculation/length/b", "mechanism": "Calculation", "level": 2, "says": "§9.17 «the units are `length`/1 or `length`/60, rounded `up` or `down`, 0 if negative» | §9.17 «A `null` in any other step makes the amount `null`, and it stays `null` until the end.»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/talks", "body": {"min": 60}, "expect": {"status": 201, "body": {"cents": 46}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/talks", "body": {"min": -90}, "expect": {"status": 201, "body": {"cents": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/talks", "body": {"min": 121}, "expect": {"status": 201, "body": {"cents": 137}, "match": "subset"}}
+  ]},
+{"id": "calculation/each-day/b", "mechanism": "Calculation", "level": 2, "says": "§9.17 «For each day from `from` until the day before `to`, adds its value with `period` = that day.» | §9.18 «which is `period` inside `each_day` and `today` elsewhere» | §9.17 «Over 1000 days: `too_many`»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/nights", "body": {"from": "2027-07-30", "to": "2027-08-02"}, "expect": {"status": 201, "body": {"cents": 24000}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/nights", "body": {"from": "2027-03-05", "to": "2027-03-05"}, "expect": {"status": 201, "body": {"cents": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/nights", "body": {"from": "2027-03-01", "to": "2027-03-08"}, "expect": {"status": 201, "body": {"cents": 36000}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/nights", "body": {"from": "2027-03-01", "to": "2029-11-26"}, "expect": {"status": 409, "body": {"error": "too_many", "message": "too_many"}, "match": "exact"}}
+  ]},
+{"id": "calculation/limits-and-fractions/b", "mechanism": "Calculation", "level": 2, "says": "§9.17 «the amount × that fraction of two whole numbers above 0» | §9.17 «`null`: passed over»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/limits", "body": {"n": 23}, "expect": {"status": 201, "body": {"cents": 20}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/limits", "body": {"n": 24}, "expect": {"status": 201, "body": {"cents": 21}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/limits", "body": {"n": 23, "floor": 29}, "expect": {"status": 201, "body": {"cents": 29}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/limits", "body": {"n": 23, "floor": 29, "cap": 22}, "expect": {"status": 201, "body": {"cents": 22}, "match": "subset"}}
+  ]},
+{"id": "calculation/prior/a", "mechanism": "Calculation", "level": 3, "says": "§9.17 «is field `g` of the first item of the list `l` whose field `f` is equal to `item.f`, or `null` if there is none»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/products", "body": {"name": "a", "price": 81}, "expect": {"status": 201, "body": {"id": {"$save": "a"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/products", "body": {"name": "c", "price": 36}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/agreed", "body": {"prices": [{"product": {"$is": "c"}, "price": 9}, {"product": {"$is": "c"}, "price": 999}]}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/agreed/<g>/quotes", "body": {"lines": [{"product": {"$is": "a"}, "qty": 2}, {"product": {"$is": "c"}, "qty": 3}]}, "expect": {"status": 201, "body": {"cents": 189}, "match": "subset"}}
+  ]},
+{"id": "calculation/needs-a-later-one", "mechanism": "Calculation", "level": 1, "says": "§9.17 «A Calculation can use only those before it in the sheet (load `cycle`).»", "sheet": "prices", "refused": {"exit": 2, "code": "cycle"}, "change": [{"at": "/calcs/5/steps/0/start", "value": "calc.r_half_even"}]}
+]

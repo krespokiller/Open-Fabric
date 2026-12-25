@@ -1,0 +1,181 @@
+{
+ "norm": 1,
+ "name": "People who cannot be equal",
+ "timezone": "UTC",
+ "records": {
+  "Person": {
+   "fields": {
+    "email": {
+     "type": "text",
+     "clean": [
+      "trim",
+      "lower"
+     ]
+    },
+    "team": {
+     "type": "text"
+    },
+    "nick": {
+     "type": "text"
+    },
+    "seat": {
+     "type": "int"
+    },
+    "main": {
+     "type": "bool",
+     "required": true,
+     "default": false
+    }
+   }
+  }
+ },
+ "actions": {
+  "add": {
+   "route": "POST /people",
+   "target": {
+    "type": "Person",
+    "mode": "create"
+   },
+   "input": {
+    "email": {},
+    "team": {},
+    "nick": {},
+    "seat": {},
+    "main": {}
+   }
+  },
+  "edit": {
+   "route": "PATCH /people/{id}",
+   "target": {
+    "type": "Person",
+    "mode": "change"
+   },
+   "input": {
+    "email": {},
+    "team": {},
+    "nick": {},
+    "seat": {},
+    "main": {}
+   }
+  },
+  "crown": {
+   "route": "POST /people/{id}/crown",
+   "target": {
+    "type": "Person",
+    "mode": "change"
+   },
+   "set": {
+    "main": "true"
+   }
+  },
+  "swap": {
+   "route": "POST /people/{id}/swap",
+   "target": {
+    "type": "Person",
+    "mode": "change"
+   },
+   "input": {
+    "with": {
+     "type": "ref",
+     "to": "Person",
+     "required": true
+    }
+   },
+   "set": {
+    "seat": "input.with.seat"
+   }
+  }
+ },
+ "uniques": [
+  {
+   "type": "Person",
+   "fields": [
+    "email"
+   ],
+   "code": "email_used"
+  },
+  {
+   "type": "Person",
+   "fields": [
+    "team",
+    "nick"
+   ]
+  },
+  {
+   "type": "Person",
+   "fields": [
+    "team"
+   ],
+   "while": "row.main = true",
+   "status": 422,
+   "code": "two_mains"
+  },
+  {
+   "type": "Person",
+   "fields": [
+    "team",
+    "seat"
+   ],
+   "code": "seat_used"
+  }
+ ],
+ "follow_ons": [
+  {
+   "after": {
+    "action": "crown"
+   },
+   "each": {
+    "type": "Person",
+    "where": "row.team = rec.team and row.main = true and row.id != rec.id"
+   },
+   "do": [
+    {
+     "set": {
+      "main": "false"
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "action": "swap"
+   },
+   "each": {
+    "type": "Person",
+    "where": "row.id = input.with"
+   },
+   "do": [
+    {
+     "set": {
+      "seat": "rec.seat"
+     }
+    }
+   ]
+  }
+ ],
+ "views": {
+  "team": {
+   "route": "GET /teams/{team}",
+   "params": {
+    "team": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Person",
+     "where": "row.team = input.team",
+     "sort": [
+      "id"
+     ],
+     "fields": {
+      "nick": "nick",
+      "seat": "seat",
+      "main": "main"
+     }
+    }
+   }
+  }
+ }
+}

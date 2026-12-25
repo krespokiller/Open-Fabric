@@ -1,0 +1,223 @@
+{
+ "norm": 1,
+ "name": "Rooms, stays and slots",
+ "timezone": "Europe/Madrid",
+ "records": {
+  "Room": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "places": {
+     "type": "int"
+    }
+   }
+  },
+  "Stay": {
+   "fields": {
+    "room": {
+     "type": "ref",
+     "to": "Room"
+    },
+    "from_day": {
+     "type": "day"
+    },
+    "to_day": {
+     "type": "day"
+    },
+    "heads": {
+     "type": "int",
+     "default": 1
+    }
+   }
+  },
+  "Slot": {
+   "fields": {
+    "room": {
+     "type": "ref",
+     "to": "Room",
+     "required": true
+    },
+    "starts": {
+     "type": "time",
+     "required": true
+    },
+    "ends": {
+     "type": "time"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_room": {
+   "route": "POST /rooms",
+   "target": {
+    "type": "Room",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "places": {}
+   }
+  },
+  "edit_room": {
+   "route": "PATCH /rooms/{id}",
+   "target": {
+    "type": "Room",
+    "mode": "change"
+   },
+   "input": {
+    "places": {}
+   }
+  },
+  "stay": {
+   "route": "POST /stays",
+   "target": {
+    "type": "Stay",
+    "mode": "create"
+   },
+   "input": {
+    "room": {},
+    "from_day": {},
+    "to_day": {},
+    "heads": {}
+   }
+  },
+  "move_stay": {
+   "route": "PATCH /stays/{id}",
+   "target": {
+    "type": "Stay",
+    "mode": "change"
+   },
+   "input": {
+    "room": {},
+    "from_day": {},
+    "to_day": {},
+    "heads": {}
+   }
+  },
+  "drop": {
+   "route": "POST /stays/{id}/drop",
+   "target": {
+    "type": "Stay",
+    "mode": "change"
+   }
+  },
+  "retake": {
+   "route": "POST /stays/{id}/retake",
+   "target": {
+    "type": "Stay",
+    "mode": "change"
+   }
+  },
+  "slot": {
+   "route": "POST /slots",
+   "target": {
+    "type": "Slot",
+    "mode": "create"
+   },
+   "input": {
+    "room": {},
+    "starts": {},
+    "ends": {}
+   }
+  },
+  "move_slot": {
+   "route": "PATCH /slots/{id}",
+   "target": {
+    "type": "Slot",
+    "mode": "change"
+   },
+   "input": {
+    "starts": {},
+    "ends": {}
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Stay.status",
+   "states": [
+    "held",
+    "dropped"
+   ],
+   "initial": "held",
+   "moves": [
+    {
+     "action": "drop",
+     "from": [
+      "held"
+     ],
+     "to": "dropped"
+    },
+    {
+     "action": "retake",
+     "from": [
+      "dropped"
+     ],
+     "to": "held"
+    }
+   ]
+  }
+ ],
+ "intervals": [
+  {
+   "type": "Stay",
+   "resource": "room",
+   "from": "from_day",
+   "to": "to_day",
+   "amount": "row.heads",
+   "capacity": "row.places",
+   "counts_in": [
+    "held"
+   ],
+   "code": "full"
+  },
+  {
+   "type": "Slot",
+   "resource": "room",
+   "from": "starts",
+   "to": "ends",
+   "before": "10min",
+   "after": "15min"
+  }
+ ],
+ "views": {
+  "stays": {
+   "route": "GET /stays",
+   "params": {
+    "room": {
+     "type": "ref",
+     "to": "Room",
+     "required": true
+    }
+   },
+   "part": {
+    "total": {
+     "over": "Stay",
+     "where": "row.room = input.room and row.status = 'held'",
+     "fn": "sum",
+     "field": "heads"
+    }
+   }
+  },
+  "slots": {
+   "route": "GET /slots",
+   "params": {
+    "room": {
+     "type": "ref",
+     "to": "Room",
+     "required": true
+    }
+   },
+   "part": {
+    "total": {
+     "over": "Slot",
+     "where": "row.room = input.room",
+     "fn": "count"
+    }
+   }
+  }
+ }
+}

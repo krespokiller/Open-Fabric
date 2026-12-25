@@ -1,0 +1,336 @@
+{
+ "norm": 1,
+ "name": "Things of every type",
+ "timezone": "America/Bogota",
+ "records": {
+  "Thing": {
+   "fields": {
+    "label": {
+     "type": "text"
+    },
+    "n": {
+     "type": "int"
+    },
+    "lim": {
+     "type": "int",
+     "min": 1,
+     "max": 10
+    },
+    "amount": {
+     "type": "money"
+    },
+    "dec": {
+     "type": "decimal"
+    },
+    "declim": {
+     "type": "decimal",
+     "min": 0.5,
+     "max": 2.25
+    },
+    "flag": {
+     "type": "bool"
+    },
+    "short": {
+     "type": "text",
+     "clean": [
+      "trim"
+     ],
+     "length": {
+      "min": 2,
+      "max": 5
+     }
+    },
+    "code": {
+     "type": "text",
+     "clean": [
+      "no_spaces",
+      "upper"
+     ]
+    },
+    "low": {
+     "type": "text",
+     "clean": [
+      "lower"
+     ]
+    },
+    "up": {
+     "type": "text",
+     "clean": [
+      "upper",
+      "trim"
+     ]
+    },
+    "digits": {
+     "type": "text",
+     "clean": [
+      "digits_only"
+     ]
+    },
+    "kind": {
+     "type": "choice",
+     "options": [
+      "small",
+      "medium",
+      "large"
+     ]
+    },
+    "tags": {
+     "type": "choices",
+     "options": [
+      "red",
+      "green",
+      "blue"
+     ]
+    },
+    "d": {
+     "type": "day"
+    },
+    "t": {
+     "type": "time"
+    },
+    "m": {
+     "type": "month"
+    },
+    "dur": {
+     "type": "duration"
+    },
+    "other": {
+     "type": "ref",
+     "to": "Thing"
+    },
+    "level": {
+     "type": "int",
+     "default": 3
+    },
+    "dlim": {
+     "type": "day",
+     "min": "2027-01-10",
+     "max": "2027-01-20"
+    }
+   }
+  },
+  "Box": {
+   "fields": {
+    "label": {
+     "type": "text"
+    },
+    "rows": {
+     "type": "list",
+     "items": {
+      "name": {
+       "type": "text",
+       "required": true
+      },
+      "qty": {
+       "type": "int"
+      }
+     }
+    }
+   }
+  },
+  "Product": {
+   "fields": {
+    "a": {
+     "type": "int",
+     "required": true
+    },
+    "b": {
+     "type": "int",
+     "required": true
+    },
+    "total": {
+     "type": "money"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add": {
+   "route": "POST /things",
+   "target": {
+    "type": "Thing",
+    "mode": "create"
+   },
+   "input": {
+    "label": {},
+    "n": {},
+    "lim": {},
+    "amount": {},
+    "dec": {},
+    "declim": {},
+    "flag": {},
+    "short": {},
+    "code": {},
+    "low": {},
+    "up": {},
+    "digits": {},
+    "kind": {},
+    "tags": {},
+    "d": {},
+    "t": {},
+    "m": {},
+    "dur": {},
+    "other": {},
+    "level": {},
+    "dlim": {}
+   }
+  },
+  "edit": {
+   "route": "PATCH /things/{id}",
+   "target": {
+    "type": "Thing",
+    "mode": "change"
+   },
+   "input": {
+    "label": {},
+    "n": {},
+    "lim": {},
+    "amount": {},
+    "dec": {},
+    "declim": {},
+    "flag": {},
+    "short": {},
+    "code": {},
+    "low": {},
+    "up": {},
+    "digits": {},
+    "kind": {},
+    "tags": {},
+    "d": {},
+    "t": {},
+    "m": {},
+    "dur": {},
+    "other": {},
+    "level": {},
+    "dlim": {}
+   }
+  },
+  "add_box": {
+   "route": "POST /boxes",
+   "target": {
+    "type": "Box",
+    "mode": "create"
+   },
+   "input": {
+    "label": {},
+    "rows": {}
+   },
+   "unknown": "refuse"
+  },
+  "multiply": {
+   "route": "POST /products",
+   "target": {
+    "type": "Product",
+    "mode": "create"
+   },
+   "input": {
+    "a": {},
+    "b": {}
+   },
+   "set": {
+    "total": "input.a * input.b"
+   }
+  }
+ },
+ "views": {
+  "thing": {
+   "route": "GET /things/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Thing",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Thing",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "label": {
+   "route": "GET /things/{id}/label",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Thing",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Thing",
+     "find": {
+      "id": "input.id"
+     },
+     "fields": "label"
+    }
+   }
+  },
+  "count": {
+   "route": "GET /things/total",
+   "params": {
+    "label": {
+     "type": "text"
+    }
+   },
+   "part": {
+    "total": {
+     "over": "Thing",
+     "where": "row.label = input.label",
+     "fn": "count"
+    }
+   }
+  },
+  "named": {
+   "route": "GET /names/{name}",
+   "params": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Thing",
+     "where": "row.label = input.name",
+     "fields": "n"
+    }
+   }
+  },
+  "things": {
+   "route": "GET /things",
+   "params": {
+    "label": {
+     "type": "text"
+    },
+    "n": {
+     "type": "int"
+    },
+    "dec": {
+     "type": "decimal"
+    },
+    "flag": {
+     "type": "bool"
+    },
+    "d": {
+     "type": "day"
+    },
+    "t": {
+     "type": "time"
+    }
+   },
+   "unknown": "refuse",
+   "part": {
+    "list": {
+     "over": "Thing",
+     "where": "row.label = input.label and row.n = input.n and row.dec = input.dec and row.flag = input.flag and row.d = input.d and row.t = input.t",
+     "fields": "n"
+    }
+   }
+  }
+ }
+}

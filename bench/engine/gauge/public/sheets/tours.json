@@ -1,0 +1,558 @@
+{
+ "norm": 1,
+ "name": "Guided walks",
+ "timezone": "Europe/Lisbon",
+ "records": {
+  "Walker": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "points": {
+     "type": "int"
+    },
+    "notices": {
+     "type": "int"
+    }
+   }
+  },
+  "Kit": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "left": {
+     "type": "int",
+     "required": true,
+     "min": 0
+    }
+   }
+  },
+  "Guide": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
+  "Tour": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "day": {
+     "type": "day",
+     "required": true
+    },
+    "until": {
+     "type": "day",
+     "required": true
+    },
+    "sponsor": {
+     "type": "ref",
+     "to": "Walker"
+    }
+   }
+  },
+  "Booking": {
+   "fields": {
+    "tour": {
+     "type": "ref",
+     "to": "Tour",
+     "required": true
+    },
+    "walker": {
+     "type": "ref",
+     "to": "Walker",
+     "required": true
+    },
+    "kit": {
+     "type": "ref",
+     "to": "Kit"
+    },
+    "guide": {
+     "type": "ref",
+     "to": "Guide"
+    },
+    "price": {
+     "type": "money",
+     "required": true,
+     "min": 0
+    },
+    "from_day": {
+     "type": "day"
+    },
+    "to_day": {
+     "type": "day"
+    },
+    "memo": {
+     "type": "text"
+    },
+    "cancelled_on": {
+     "type": "day"
+    }
+   }
+  },
+  "Notice": {
+   "fields": {
+    "walker": {
+     "type": "ref",
+     "to": "Walker",
+     "required": true
+    },
+    "tour": {
+     "type": "ref",
+     "to": "Tour",
+     "required": true
+    },
+    "was": {
+     "type": "choice",
+     "options": [
+      "booked",
+      "cancelled",
+      "done"
+     ]
+    },
+    "price": {
+     "type": "money"
+    },
+    "memo": {
+     "type": "text"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_walker": {
+   "route": "POST /walkers",
+   "target": {
+    "type": "Walker",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "add_kit": {
+   "route": "POST /kits",
+   "target": {
+    "type": "Kit",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "left": {}
+   }
+  },
+  "add_guide": {
+   "route": "POST /guides",
+   "target": {
+    "type": "Guide",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "add_tour": {
+   "route": "POST /tours",
+   "target": {
+    "type": "Tour",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "day": {},
+    "until": {},
+    "sponsor": {}
+   }
+  },
+  "book": {
+   "route": "POST /bookings",
+   "target": {
+    "type": "Booking",
+    "mode": "create"
+   },
+   "input": {
+    "tour": {},
+    "walker": {},
+    "kit": {},
+    "guide": {},
+    "price": {}
+   },
+   "set": {
+    "from_day": "input.tour.day",
+    "to_day": "input.tour.until"
+   }
+  },
+  "cancel": {
+   "route": "POST /bookings/{id}/cancel",
+   "target": {
+    "type": "Booking",
+    "mode": "change"
+   }
+  },
+  "finish": {
+   "route": "POST /bookings/{id}/finish",
+   "target": {
+    "type": "Booking",
+    "mode": "change"
+   }
+  },
+  "call_off": {
+   "route": "POST /tours/{id}/call-off",
+   "target": {
+    "type": "Tour",
+    "mode": "change"
+   }
+  },
+  "wipe": {
+   "route": "POST /tours/{id}/wipe",
+   "target": {
+    "type": "Tour",
+    "mode": "change"
+   }
+  },
+  "rename": {
+   "route": "PATCH /tours/{id}",
+   "target": {
+    "type": "Tour",
+    "mode": "change"
+   },
+   "input": {
+    "name": {}
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Tour.status",
+   "states": [
+    "on",
+    "off"
+   ],
+   "initial": "on",
+   "moves": [
+    {
+     "action": "call_off",
+     "from": [
+      "on"
+     ],
+     "to": "off"
+    }
+   ]
+  },
+  {
+   "field": "Booking.status",
+   "states": [
+    "booked",
+    "cancelled",
+    "done"
+   ],
+   "initial": "booked",
+   "moves": [
+    {
+     "action": "cancel",
+     "from": [
+      "booked"
+     ],
+     "to": "cancelled"
+    },
+    {
+     "action": "finish",
+     "from": [
+      "booked"
+     ],
+     "to": "done"
+    }
+   ]
+  }
+ ],
+ "balances": [
+  {
+   "name": "points",
+   "of": "Walker",
+   "unit": "count",
+   "opening": "100",
+   "entries": [
+    {
+     "on": {
+      "move": "Booking.status",
+      "from": [
+       "none"
+      ]
+     },
+     "holder": "new.walker",
+     "amount": "0 - new.price",
+     "code": "no_points"
+    },
+    {
+     "on": {
+      "move": "Booking.status",
+      "from": [
+       "booked"
+      ],
+      "to": [
+       "cancelled"
+      ]
+     },
+     "holder": "new.walker",
+     "amount": "new.price"
+    }
+   ]
+  }
+ ],
+ "stocks": [
+  {
+   "level": "Kit.left",
+   "claims": [
+    {
+     "type": "Booking",
+     "states": [
+      "booked"
+     ],
+     "items": "rec.kit"
+    }
+   ]
+  }
+ ],
+ "intervals": [
+  {
+   "type": "Booking",
+   "resource": "guide",
+   "from": "from_day",
+   "to": "to_day",
+   "counts_in": [
+    "booked"
+   ],
+   "code": "guide_busy"
+  }
+ ],
+ "tallies": [
+  {
+   "name": "notices",
+   "over": "Notice",
+   "where": "row.walker = outer.id",
+   "fn": "count"
+  }
+ ],
+ "derived": [
+  {
+   "field": "Walker.points",
+   "value": "balance.points(row.id)",
+   "worked_out": "live"
+  },
+  {
+   "field": "Walker.notices",
+   "value": "tally.notices",
+   "worked_out": "live"
+  },
+  {
+   "field": "Booking.cancelled_on",
+   "value": "today",
+   "worked_out": {
+    "on": [
+     {
+      "move": "Booking.status",
+      "to": [
+       "cancelled"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "follow_ons": [
+  {
+   "after": {
+    "action": "call_off"
+   },
+   "each": {
+    "type": "Booking",
+    "where": "row.tour = rec.id and row.status = 'booked'"
+   },
+   "do": [
+    {
+     "create": {
+      "type": "Notice",
+      "fields": {
+       "walker": "row.walker",
+       "tour": "rec.id",
+       "was": "row.status",
+       "price": "row.price",
+       "memo": "row.memo"
+      }
+     }
+    },
+    {
+     "move": {
+      "to": "cancelled"
+     }
+    },
+    {
+     "set": {
+      "memo": "'called off'"
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "action": "call_off"
+   },
+   "when": "rec.sponsor is not null",
+   "do": [
+    {
+     "entry": {
+      "balance": "points",
+      "holder": "rec.sponsor",
+      "amount": "0 - 60",
+      "floor": 0
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "action": "wipe"
+   },
+   "each": {
+    "type": "Booking",
+    "where": "row.tour = rec.id"
+   },
+   "do": [
+    {
+     "move": {
+      "to": "cancelled"
+     }
+    }
+   ]
+  },
+  {
+   "after": {
+    "move": "Booking.status",
+    "to": [
+     "done"
+    ]
+   },
+   "do": [
+    {
+     "entry": {
+      "balance": "points",
+      "holder": "new.walker",
+      "amount": "7"
+     }
+    }
+   ]
+  }
+ ],
+ "views": {
+  "walker": {
+   "route": "GET /walkers/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Walker",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Walker",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "kit": {
+   "route": "GET /kits/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Kit",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Kit",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "tour": {
+   "route": "GET /tours/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Tour",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Tour",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "bookings": {
+   "route": "GET /tours/{id}/bookings",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Tour",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Booking",
+     "where": "row.tour = input.id",
+     "sort": [
+      "id"
+     ],
+     "fields": {
+      "status": "status",
+      "memo": "memo",
+      "on": "cancelled_on"
+     }
+    }
+   }
+  },
+  "notices": {
+   "route": "GET /tours/{id}/notices",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Tour",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Notice",
+     "where": "row.tour = input.id",
+     "sort": [
+      "id"
+     ],
+     "fields": {
+      "was": "was",
+      "price": "price",
+      "memo": "memo",
+      "who": "walker.name"
+     }
+    }
+   }
+  }
+ }
+}

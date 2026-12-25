@@ -1,0 +1,74 @@
+[
+{"id": "tally/max/b", "mechanism": "Tally", "level": 1, "says": "§9.11 «So a `max` of 5 accepts the fifth and refuses the sixth.» | §9.11 «A limit, or a Tally, that is `null` refuses nothing.»", "sheet": "groups", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/groups", "body": {"name": "g", "cap": 4}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/groups", "body": {"name": "g"}, "expect": {"status": 201, "body": {"id": {"$save": "h"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "n": 0}, "expect": {"status": 201, "body": {"id": {"$save": "e0"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "n": 1}, "expect": {"status": 201, "body": {"id": {"$save": "e1"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "n": 2}, "expect": {"status": 201, "body": {"id": {"$save": "e2"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "n": 3}, "expect": {"status": 201, "body": {"id": {"$save": "e3"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 409, "body": {"error": "group_full", "message": "group_full"}, "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "h"}}, "expect": {"status": 201, "body": {"id": {"$save": "h0"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "h"}}, "expect": {"status": 201, "body": {"id": {"$save": "h1"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "h"}}, "expect": {"status": 201, "body": {"id": {"$save": "h2"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:11:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "h"}}, "expect": {"status": 201, "body": {"id": {"$save": "h3"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:12:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "h"}}, "expect": {"status": 201, "body": {"id": {"$save": "h4"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:13:00Z", "method": "POST", "path": "/entries/<e0>/leave", "expect": {"status": 200, "body": {"status": "gone"}, "match": "subset"}},
+   {"at": "2027-03-01T10:14:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 201, "body": {"id": {"$save": "x"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:15:00Z", "method": "GET", "path": "/groups/<g>", "expect": {"status": 200, "body": {"n": 4}, "match": "subset"}}
+  ]},
+{"id": "tally/sum-of-the-result/a", "mechanism": "Tally", "level": 2, "says": "§9.11 «are worked out on the result of the call»", "sheet": "groups", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/groups", "body": {"name": "g", "max_sum": 67}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "n": 16}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "n": 52}, "expect": {"status": 422, "body": {"error": "too_heavy", "message": "too_heavy"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "n": 51}, "expect": {"status": 201, "body": {"id": {"$save": "c"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "n": null}, "expect": {"status": 201, "body": {"id": {"$save": "d"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "n": -5}, "expect": {"status": 201, "body": {"id": {"$save": "f"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "PATCH", "path": "/entries/<a>", "body": {"n": 21}, "expect": {"status": 200, "body": {"n": 21}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "PATCH", "path": "/entries/<a>", "body": {"n": 22}, "expect": {"status": 422, "body": {"error": "too_heavy", "message": "too_heavy"}, "match": "exact"}}
+  ]},
+{"id": "tally/min/b", "mechanism": "Tally", "level": 1, "says": "§9.11 «if the Tally is above `max` or below `min`»", "sheet": "groups", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/groups", "body": {"name": "g", "floor": 2}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 201, "body": {"id": {"$save": "e0"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 201, "body": {"id": {"$save": "e1"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 201, "body": {"id": {"$save": "e2"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/entries/<e0>/leave", "expect": {"status": 200, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/entries/<e1>/leave", "expect": {"status": 403, "body": {"error": "over_limit", "message": "over_limit"}, "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "GET", "path": "/groups/<g>", "expect": {"status": 200, "body": {"n": 2}, "match": "subset"}}
+  ]},
+{"id": "tally/functions/b", "mechanism": "Tally", "level": 1, "says": "§9.11 «how many different values of `field`, without `null`» | §9.11 «of `field` (number, `day`, `time`, `month`), without `null`»", "sheet": "groups", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/groups", "body": {"name": "g"}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/groups/<g>", "expect": {"status": 200, "body": {"n": 0, "kinds": 0, "sum": 0, "lo": null, "hi": null, "first_n": null, "last_n": null}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "kind": "x", "n": 5}, "expect": {"status": 201, "body": {"id": {"$save": "e0"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "kind": null, "n": 5}, "expect": {"status": 201, "body": {"id": {"$save": "e1"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "kind": "X", "n": null}, "expect": {"status": 201, "body": {"id": {"$save": "e2"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "kind": "x", "n": 51}, "expect": {"status": 201, "body": {"id": {"$save": "e3"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "kind": "y", "n": -1}, "expect": {"status": 201, "body": {"id": {"$save": "e4"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "GET", "path": "/groups/<g>", "expect": {"status": 200, "body": {"n": 5, "kinds": 3, "sum": 60, "lo": -1, "hi": 51}, "match": "subset"}}
+  ]},
+{"id": "tally/first-and-last/a", "mechanism": "Tally", "level": 2, "says": "§9.11 «For `last` the order is turned round, with the tie by id too, but records with `null` in it still come at the end»", "sheet": "groups", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/groups", "body": {"name": "g"}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "rank": 3, "n": 1}, "expect": {"status": 201, "body": {"id": {"$save": "e0"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "rank": 1, "n": 2}, "expect": {"status": 201, "body": {"id": {"$save": "e1"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "rank": 1, "n": 3}, "expect": {"status": 201, "body": {"id": {"$save": "e2"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "rank": null, "n": 4}, "expect": {"status": 201, "body": {"id": {"$save": "e3"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "rank": 9, "n": 5}, "expect": {"status": 201, "body": {"id": {"$save": "e4"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "rank": 9, "n": 6}, "expect": {"status": 201, "body": {"id": {"$save": "e5"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "GET", "path": "/groups/<g>", "expect": {"status": 200, "body": {"first_n": 2, "last_n": 6}, "match": "subset"}}
+  ]},
+{"id": "tally/together/b", "mechanism": "Tally", "level": 2, "says": "§9.11 «are worked out on the result of the call» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "groups", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/groups", "body": {"name": "g", "max_sum": 38}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}, "n": 7}, "times": 11}], "expect": {"answers": [{"status": 201, "body": {"n": 7}, "match": "subset", "times": 5}, {"status": 422, "body": {"error": "too_heavy", "message": "too_heavy"}, "match": "exact", "times": 6}]}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/groups/<g>", "expect": {"status": 200, "body": {"sum": 35}, "match": "subset"}}
+  ]},
+{"id": "tally/other-actions", "mechanism": "Tally", "level": 2, "says": "§9.11 «A limit is not checked in calls of other actions nor in timed moves.»", "sheet": "groups", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/groups", "body": {"name": "g", "cap": 1}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/free-entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 409, "body": {"error": "group_full", "message": "group_full"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "PATCH", "path": "/groups/<g>", "body": {"cap": 0}, "expect": {"status": 200, "body": {"cap": 0, "n": 2}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "PATCH", "path": "/groups/<g>", "body": {"cap": 3}, "expect": {"status": 200, "body": {"cap": 3}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 201, "body": {"id": {"$save": "c"}, "status": "in"}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 409, "body": {"error": "group_full", "message": "group_full"}, "match": "exact"}}
+  ]},
+{"id": "tally/tally-in-tally", "mechanism": "Tally", "level": 1, "says": "§9.11 «`where` cannot use `tally`, `calc`, `rate`»", "sheet": "groups", "refused": {"exit": 2, "code": "cycle"}, "change": [{"at": "/tallies/2/where", "value": "row.group = new.group and row.n = tally.count_new"}]}
+]

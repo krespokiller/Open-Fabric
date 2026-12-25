@@ -1,0 +1,44 @@
+[
+{"id": "process-and-clock/bad-clock/a", "mechanism": "Process and clock", "level": 1, "says": "§4.4 «A wrong value, or the header twice: `bad_clock`.» | §4.4 «Both checks come before every other one, and also for `/health`.»", "sheet": "things", "calls": [
+   {"method": "GET", "path": "/health", "headers": {"X-Engine-Now": "2027-03-01"}, "expect": {"status": 400, "body": {"error": "bad_clock", "message": "bad_clock"}, "match": "exact"}},
+   {"method": "GET", "path": "/zz", "headers": {"X-Engine-Now": "2027-03-01T10:00:00"}, "expect": {"status": 400, "body": {"error": "bad_clock", "message": "bad_clock"}, "match": "exact"}},
+   {"method": "POST", "path": "/things", "headers": {"X-Engine-Now": ["2027-03-01T10:00:00Z", "2027-03-01T10:00:00Z"]}, "expect": {"status": 400, "body": {"error": "bad_clock", "message": "bad_clock"}, "match": "exact"}}
+  ]},
+{"id": "process-and-clock/clock-back/a", "mechanism": "Process and clock", "level": 2, "says": "§4.4 «The value can be earlier than in the call before; nothing is undone.» | §5.2 «Every record has the fields `id` (`ref` to its own type) and `created` (`time`: `now` of the call that created it).»", "sheet": "orders", "calls": [
+   {"at": "2027-06-01T17:09:00Z", "method": "POST", "path": "/logs", "body": {}, "expect": {"status": 201, "body": {"at": "2027-06-01T17:09:00Z"}, "match": "subset"}},
+   {"at": "2025-02-03T05:35:00Z", "method": "POST", "path": "/logs", "body": {}, "expect": {"status": 201, "body": {"at": "2025-02-03T05:35:00Z"}, "match": "subset"}},
+   {"method": "POST", "path": "/logs", "headers": {"X-Engine-Now": "2027-06-01T17:09:00.1209Z"}, "body": {}, "expect": {"status": 201, "body": {"at": "2027-06-01T17:09:00.120Z"}, "match": "subset"}}
+  ]},
+{"id": "process-and-clock/restart-same/a", "mechanism": "Process and clock", "level": 2, "says": "§1.2 «Equal: go on with the data as it is.»", "sheet": "tours", "alone": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Eva"}, "expect": {"status": 201, "body": {"id": {"$save": "w"}, "points": 100}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/kits", "body": {"name": "K", "left": 9}, "expect": {"status": 201, "body": {"id": {"$save": "k"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/tours", "body": {"name": "T", "day": "2027-05-01", "until": "2027-05-02"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/bookings", "body": {"tour": {"$is": "t"}, "walker": {"$is": "w"}, "kit": {"$is": "k"}, "price": 35}, "expect": {"status": 201, "body": {"id": {"$save": "b"}, "status": "booked"}, "match": "subset"}},
+   {"restart": true, "reorder": true},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/walkers/<w>", "expect": {"status": 200, "body": {"points": 65}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/kits/<k>", "expect": {"status": 200, "body": {"left": 8}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/bookings/<b>/cancel", "expect": {"status": 200, "body": {"status": "cancelled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "GET", "path": "/walkers/<w>", "expect": {"status": 200, "body": {"points": 100}, "match": "subset"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "GET", "path": "/kits/<k>", "expect": {"status": 200, "body": {"left": 9}, "match": "subset"}}
+  ]},
+{"id": "process-and-clock/test-clock-off", "mechanism": "Process and clock", "level": 1, "says": "§4.4 «In normal mode a request that has this header is refused with `test_clock_off`, whatever its value.»", "sheet": "things", "env": {"ENGINE_TEST_CLOCK": ""}, "calls": [
+   {"method": "GET", "path": "/health", "headers": {"X-Engine-Now": "2027-03-01T10:00:00Z"}, "expect": {"status": 400, "body": {"error": "test_clock_off", "message": "test_clock_off"}, "match": "exact"}},
+   {"method": "GET", "path": "/zz", "headers": {"X-Engine-Now": "rubbish"}, "expect": {"status": 400, "body": {"error": "test_clock_off", "message": "test_clock_off"}, "match": "exact"}},
+   {"method": "GET", "path": "/health", "expect": {"status": 200, "body": {"status": "ok"}, "match": "exact"}},
+   {"method": "POST", "path": "/things", "body": {"n": 1}, "expect": {"status": 201, "body": {"n": 1}, "match": "subset"}}
+  ]},
+{"id": "process-and-clock/restart-other-sheet", "mechanism": "Process and clock", "level": 2, "says": "§1.2 «exit with code 3 and change nothing»", "sheet": "tiny", "alone": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/counters", "body": {"name": "c", "n": 24}, "expect": {"status": 201, "body": {"id": {"$save": "c"}, "n": 24}, "match": "subset"}},
+   {"restart": true, "change": [{"at": "/records/Counter/fields/name/length", "value": {"max": 50}}], "exit": 3},
+   {"restart": true},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/counters/<c>", "expect": {"status": 200, "body": {"n": 24}, "match": "subset"}}
+  ]},
+{"id": "process-and-clock/restart-memory", "mechanism": "Process and clock", "level": 3, "says": "§1.2 «no process may keep data of the business in memory between calls» | §9.5 «the stored answer»", "sheet": "wallets", "alone": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/people", "body": {"name": "Ada"}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "key": {"$save": "ada"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/people/<a>/top-up", "headers": {"X-Request-Id": "r1"}, "body": {"amount": 70}, "expect": {"status": 200, "body": {"purse": 70}, "match": "subset"}},
+   {"restart": true},
+   {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/people/<a>/top-up", "headers": {"X-Request-Id": "r1"}, "body": {"amount": 70}, "expect": {"status": 200, "body": {"purse": 70}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "ada", "method": "GET", "path": "/people/<a>", "expect": {"status": 200, "body": {"purse": 70}, "match": "subset"}}
+  ]},
+{"id": "process-and-clock/clock-wrong-mode", "mechanism": "Process and clock", "level": 1, "says": "§1.1 «Any other value: exit 2» | §1.1 «A missing or malformed variable of this table is load `sheet_env`.»", "sheet": "tiny", "refused": {"exit": 2, "code": "sheet_env"}}
+]

@@ -1,0 +1,337 @@
+{
+ "norm": 1,
+ "name": "Wallets and transfers",
+ "timezone": "UTC",
+ "records": {
+  "Person": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "purse": {
+     "type": "int"
+    }
+   }
+  },
+  "Transfer": {
+   "fields": {
+    "sender": {
+     "type": "ref",
+     "to": "Person",
+     "required": true
+    },
+    "receiver": {
+     "type": "ref",
+     "to": "Person",
+     "required": true
+    },
+    "amount": {
+     "type": "money",
+     "required": true,
+     "min": 1
+    },
+    "memo": {
+     "type": "text"
+    }
+   }
+  },
+  "Memo": {
+   "fields": {
+    "words": {
+     "type": "text",
+     "required": true
+    },
+    "by": {
+     "type": "ref",
+     "to": "Person"
+    },
+    "seen": {
+     "type": "time"
+    }
+   }
+  }
+ },
+ "actor": {
+  "type": "Person",
+  "role": "person",
+  "admin_key": "WALLETS_KEY"
+ },
+ "visibility": [
+  {
+   "type": "Person",
+   "rows": [
+    {
+     "roles": [
+      "person"
+     ]
+    }
+   ],
+   "hide": [
+    {
+     "fields": [
+      "purse"
+     ],
+     "roles": [
+      "person"
+     ],
+     "when": "row.id != actor.id"
+    }
+   ]
+  },
+  {
+   "type": "Transfer",
+   "rows": [
+    {
+     "roles": [
+      "person"
+     ],
+     "where": "row.sender = actor.id or row.receiver = actor.id"
+    }
+   ],
+   "hide": [
+    {
+     "fields": [
+      "memo"
+     ],
+     "roles": [
+      "person"
+     ],
+     "when": "row.sender = actor.id and balance.money(row.sender) < 10"
+    }
+   ]
+  },
+  {
+   "type": "Memo",
+   "rows": [
+    {
+     "roles": [
+      "person"
+     ]
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "join": {
+   "route": "POST /people",
+   "target": {
+    "type": "Person",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "public"
+   ]
+  },
+  "top_up": {
+   "route": "POST /people/{id}/top-up",
+   "target": {
+    "type": "Person",
+    "mode": "change"
+   },
+   "input": {
+    "amount": {
+     "type": "money",
+     "required": true,
+     "min": 1
+    }
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "take_out": {
+   "route": "POST /people/{id}/take-out",
+   "target": {
+    "type": "Person",
+    "mode": "change"
+   },
+   "input": {
+    "amount": {
+     "type": "money",
+     "required": true,
+     "min": 1
+    }
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "send": {
+   "route": "POST /transfers",
+   "target": {
+    "type": "Transfer",
+    "mode": "create"
+   },
+   "input": {
+    "receiver": {},
+    "amount": {},
+    "memo": {}
+   },
+   "roles": [
+    "person"
+   ],
+   "set": {
+    "sender": "actor.id"
+   }
+  },
+  "jot": {
+   "route": "POST /memos",
+   "target": {
+    "type": "Memo",
+    "mode": "create"
+   },
+   "input": {
+    "words": {}
+   },
+   "roles": [
+    "person",
+    "admin"
+   ],
+   "set": {
+    "by": "actor.id",
+    "seen": "now"
+   }
+  }
+ },
+ "repeat_keys": [
+  {
+   "actions": [
+    "send"
+   ]
+  },
+  {
+   "actions": [
+    "top_up",
+    "take_out"
+   ],
+   "header": "X-Request-Id",
+   "required": true,
+   "scope": "all",
+   "keep": "24h"
+  },
+  {
+   "actions": [
+    "jot"
+   ],
+   "on_difference": "first_answer"
+  },
+  {
+   "actions": [
+    "join"
+   ],
+   "header": "X-Join-Id"
+  }
+ ],
+ "balances": [
+  {
+   "name": "money",
+   "of": "Person",
+   "unit": "money",
+   "entries": [
+    {
+     "on": {
+      "action": "top_up"
+     },
+     "holder": "rec.id",
+     "amount": "input.amount"
+    },
+    {
+     "on": {
+      "action": "take_out"
+     },
+     "holder": "rec.id",
+     "amount": "0 - input.amount",
+     "code": "no_funds"
+    },
+    {
+     "on": {
+      "action": "send"
+     },
+     "holder": "new.sender",
+     "amount": "0 - new.amount",
+     "code": "no_funds"
+    },
+    {
+     "on": {
+      "action": "send"
+     },
+     "holder": "new.receiver",
+     "amount": "new.amount"
+    }
+   ]
+  }
+ ],
+ "derived": [
+  {
+   "field": "Person.purse",
+   "value": "balance.money(row.id)",
+   "worked_out": "live"
+  }
+ ],
+ "views": {
+  "person": {
+   "route": "GET /people/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Person",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Person",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "transfers": {
+   "route": "GET /transfers",
+   "params": {
+    "memo": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "parts": {
+    "n": {
+     "total": {
+      "over": "Transfer",
+      "where": "row.memo = input.memo",
+      "fn": "count"
+     }
+    },
+    "sum": {
+     "total": {
+      "over": "Transfer",
+      "where": "row.memo = input.memo",
+      "fn": "sum",
+      "field": "amount"
+     }
+    }
+   }
+  },
+  "memos": {
+   "route": "GET /memos",
+   "params": {
+    "words": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "total": {
+     "over": "Memo",
+     "where": "row.words = input.words",
+     "fn": "count"
+    }
+   }
+  }
+ }
+}

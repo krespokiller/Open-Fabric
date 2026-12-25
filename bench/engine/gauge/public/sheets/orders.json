@@ -1,0 +1,405 @@
+{
+ "norm": 1,
+ "name": "Orders with lines",
+ "timezone": "Europe/Lisbon",
+ "records": {
+  "Dish": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "price": {
+     "type": "money",
+     "required": true,
+     "min": 0
+    }
+   }
+  },
+  "Order": {
+   "fields": {
+    "branch": {
+     "type": "text"
+    },
+    "note": {
+     "type": "text"
+    },
+    "number": {
+     "type": "int",
+     "number": {
+      "per": [
+       "branch"
+      ],
+      "start": 100
+     }
+    },
+    "items": {
+     "type": "list",
+     "items": {
+      "dish": {
+       "type": "ref",
+       "to": "Dish",
+       "required": true
+      },
+      "qty": {
+       "type": "int",
+       "required": true,
+       "min": 1,
+       "max": 20
+      },
+      "price": {
+       "type": "money"
+      }
+     },
+     "min_items": 1,
+     "max_items": 3,
+     "unique_by": "dish",
+     "copy": {
+      "price": "dish.price"
+     }
+    }
+   }
+  },
+  "Split": {
+   "fields": {
+    "title": {
+     "type": "text"
+    },
+    "shares": {
+     "type": "list",
+     "items": {
+      "who": {
+       "type": "text",
+       "required": true,
+       "clean": [
+        "trim",
+        "lower"
+       ]
+      },
+      "pct": {
+       "type": "int"
+      }
+     },
+     "unique_by": "who",
+     "total": {
+      "field": "pct",
+      "equals": 100
+     }
+    }
+   }
+  },
+  "Fee": {
+   "fields": {
+    "title": {
+     "type": "text"
+    },
+    "items": {
+     "type": "list",
+     "items": {
+      "what": {
+       "type": "text",
+       "required": true
+      },
+      "cents": {
+       "type": "money"
+      }
+     },
+     "total": {
+      "field": "cents",
+      "min": 100,
+      "max": 500
+     }
+    }
+   }
+  },
+  "Trip": {
+   "fields": {
+    "kind": {
+     "type": "choice",
+     "options": [
+      "family",
+      "school"
+     ],
+     "required": true
+    },
+    "people": {
+     "type": "list",
+     "items": {
+      "name": {
+       "type": "text",
+       "required": true
+      },
+      "adult": {
+       "type": "bool",
+       "required": true
+      }
+     },
+     "at_least": {
+      "where": "item.adult = true",
+      "n": 2,
+      "when": "input.kind = 'school'"
+     }
+    }
+   }
+  },
+  "Invoice": {
+   "fields": {
+    "title": {
+     "type": "text",
+     "required": true
+    },
+    "lines": {
+     "type": "list",
+     "items_type": "Line",
+     "parent": "invoice"
+    }
+   }
+  },
+  "Line": {
+   "fields": {
+    "invoice": {
+     "type": "ref",
+     "to": "Invoice",
+     "required": true
+    },
+    "what": {
+     "type": "text",
+     "required": true
+    },
+    "cents": {
+     "type": "money",
+     "required": true,
+     "min": 0
+    },
+    "paid": {
+     "type": "bool",
+     "default": false
+    }
+   }
+  },
+  "Gap": {
+   "fields": {
+    "a": {
+     "type": "int"
+    },
+    "b": {
+     "type": "int"
+    },
+    "diff": {
+     "type": "int",
+     "required": true,
+     "min": 0,
+     "max": 50
+    }
+   }
+  },
+  "Log": {
+   "fields": {
+    "what": {
+     "type": "text",
+     "default": "nothing"
+    },
+    "must": {
+     "type": "int",
+     "required": true,
+     "default": 4
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_dish": {
+   "route": "POST /dishes",
+   "target": {
+    "type": "Dish",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "price": {}
+   }
+  },
+  "edit_dish": {
+   "route": "PATCH /dishes/{id}",
+   "target": {
+    "type": "Dish",
+    "mode": "change"
+   },
+   "input": {
+    "price": {}
+   }
+  },
+  "order": {
+   "route": "POST /orders",
+   "target": {
+    "type": "Order",
+    "mode": "create"
+   },
+   "input": {
+    "branch": {},
+    "note": {},
+    "items": {}
+   }
+  },
+  "split": {
+   "route": "POST /splits",
+   "target": {
+    "type": "Split",
+    "mode": "create"
+   },
+   "input": {
+    "title": {},
+    "shares": {}
+   }
+  },
+  "fee": {
+   "route": "POST /fees",
+   "target": {
+    "type": "Fee",
+    "mode": "create"
+   },
+   "input": {
+    "title": {},
+    "items": {}
+   }
+  },
+  "trip": {
+   "route": "POST /trips",
+   "target": {
+    "type": "Trip",
+    "mode": "create"
+   },
+   "input": {
+    "kind": {},
+    "people": {}
+   }
+  },
+  "invoice": {
+   "route": "POST /invoices",
+   "target": {
+    "type": "Invoice",
+    "mode": "create"
+   },
+   "input": {
+    "title": {},
+    "lines": {}
+   }
+  },
+  "pay_line": {
+   "route": "POST /lines/{id}/pay",
+   "target": {
+    "type": "Line",
+    "mode": "change"
+   },
+   "set": {
+    "paid": "true"
+   }
+  },
+  "gap": {
+   "route": "POST /gaps",
+   "target": {
+    "type": "Gap",
+    "mode": "create"
+   },
+   "input": {
+    "a": {},
+    "b": {}
+   },
+   "set": {
+    "diff": "input.a - input.b"
+   }
+  },
+  "log": {
+   "route": "POST /logs",
+   "target": {
+    "type": "Log",
+    "mode": "create"
+   },
+   "input": {
+    "what": {},
+    "must": {}
+   },
+   "answer": {
+    "id": "id",
+    "what": "what",
+    "must": "must",
+    "at": "created"
+   }
+  }
+ },
+ "views": {
+  "order": {
+   "route": "GET /orders/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Order",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Order",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "invoice": {
+   "route": "GET /invoices/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Invoice",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Invoice",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "dish": {
+   "route": "GET /dishes/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Dish",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Dish",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "numbers": {
+   "route": "GET /numbers",
+   "params": {
+    "branch": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Order",
+     "where": "row.branch = input.branch",
+     "sort": [
+      "number"
+     ],
+     "fields": "number"
+    }
+   }
+  }
+ }
+}

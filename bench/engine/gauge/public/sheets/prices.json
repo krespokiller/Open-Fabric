@@ -1,0 +1,954 @@
+{
+ "norm": 1,
+ "name": "Prices",
+ "timezone": "Europe/Madrid",
+ "records": {
+  "Product": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "price": {
+     "type": "money",
+     "required": true
+    }
+   }
+  },
+  "Quote": {
+   "fields": {
+    "cents": {
+     "type": "money"
+    }
+   }
+  },
+  "Rounds": {
+   "fields": {
+    "hu": {
+     "type": "int"
+    },
+    "he": {
+     "type": "int"
+    },
+    "up": {
+     "type": "int"
+    },
+    "down": {
+     "type": "int"
+    },
+    "to": {
+     "type": "int"
+    }
+   }
+  },
+  "Rent": {
+   "fields": {
+    "zone": {
+     "type": "text",
+     "required": true
+    },
+    "size_from": {
+     "type": "int",
+     "required": true
+    },
+    "size_to": {
+     "type": "int"
+    },
+    "price": {
+     "type": "money",
+     "required": true
+    },
+    "since": {
+     "type": "day"
+    }
+   }
+  },
+  "Found": {
+   "fields": {
+    "word": {
+     "type": "text"
+    },
+    "gone": {
+     "type": "int"
+    },
+    "len": {
+     "type": "duration"
+    }
+   }
+  },
+  "Agreed": {
+   "fields": {
+    "prices": {
+     "type": "list",
+     "items": {
+      "product": {
+       "type": "ref",
+       "to": "Product",
+       "required": true
+      },
+      "price": {
+       "type": "money",
+       "required": true
+      }
+     }
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_product": {
+   "route": "POST /products",
+   "target": {
+    "type": "Product",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "price": {}
+   }
+  },
+  "agree": {
+   "route": "POST /agreed",
+   "target": {
+    "type": "Agreed",
+    "mode": "create"
+   },
+   "input": {
+    "prices": {}
+   }
+  },
+  "lines": {
+   "route": "POST /lines",
+   "target": {
+    "type": "Quote",
+    "mode": "create"
+   },
+   "input": {
+    "discount": {
+     "type": "decimal"
+    },
+    "lines": {
+     "type": "list",
+     "items": {
+      "product": {
+       "type": "ref",
+       "to": "Product",
+       "required": true
+      },
+      "qty": {
+       "type": "int",
+       "required": true
+      },
+      "special": {
+       "type": "money"
+      }
+     }
+    }
+   },
+   "set": {
+    "cents": "calc.lines"
+   }
+  },
+  "prior": {
+   "route": "POST /agreed/{agreed}/quotes",
+   "target": {
+    "type": "Quote",
+    "mode": "create"
+   },
+   "input": {
+    "agreed": {
+     "type": "ref",
+     "to": "Agreed",
+     "required": true
+    },
+    "lines": {
+     "type": "list",
+     "items": {
+      "product": {
+       "type": "ref",
+       "to": "Product",
+       "required": true
+      },
+      "qty": {
+       "type": "int",
+       "required": true
+      }
+     }
+    }
+   },
+   "set": {
+    "cents": "calc.with_prior"
+   }
+  },
+  "parking": {
+   "route": "POST /parking",
+   "target": {
+    "type": "Quote",
+    "mode": "create"
+   },
+   "input": {
+    "from": {
+     "type": "time",
+     "required": true
+    },
+    "to": {
+     "type": "time",
+     "required": true
+    }
+   },
+   "set": {
+    "cents": "calc.parking"
+   }
+  },
+  "talk": {
+   "route": "POST /talks",
+   "target": {
+    "type": "Quote",
+    "mode": "create"
+   },
+   "input": {
+    "min": {
+     "type": "int"
+    }
+   },
+   "set": {
+    "cents": "calc.talk"
+   }
+  },
+  "nights": {
+   "route": "POST /nights",
+   "target": {
+    "type": "Quote",
+    "mode": "create"
+   },
+   "input": {
+    "from": {
+     "type": "day",
+     "required": true
+    },
+    "to": {
+     "type": "day",
+     "required": true
+    }
+   },
+   "set": {
+    "cents": "calc.nights"
+   }
+  },
+  "rounds": {
+   "route": "POST /rounds",
+   "target": {
+    "type": "Rounds",
+    "mode": "create"
+   },
+   "input": {
+    "n": {
+     "type": "int",
+     "required": true
+    }
+   },
+   "set": {
+    "hu": "calc.r_half_up",
+    "he": "calc.r_half_even",
+    "up": "calc.r_up",
+    "down": "calc.r_down",
+    "to": "calc.r_to"
+   }
+  },
+  "limits": {
+   "route": "POST /limits",
+   "target": {
+    "type": "Quote",
+    "mode": "create"
+   },
+   "input": {
+    "n": {
+     "type": "int",
+     "required": true
+    },
+    "floor": {
+     "type": "int"
+    },
+    "cap": {
+     "type": "int"
+    }
+   },
+   "set": {
+    "cents": "calc.limits"
+   }
+  },
+  "water": {
+   "route": "POST /water",
+   "target": {
+    "type": "Quote",
+    "mode": "create"
+   },
+   "input": {
+    "m3": {
+     "type": "int"
+    }
+   },
+   "set": {
+    "cents": "calc.water"
+   }
+  },
+  "age": {
+   "route": "POST /ages",
+   "target": {
+    "type": "Quote",
+    "mode": "create"
+   },
+   "input": {
+    "age": {
+     "type": "int"
+    },
+    "member": {
+     "type": "bool",
+     "default": false
+    }
+   },
+   "set": {
+    "cents": "rate.age"
+   }
+  },
+  "dated": {
+   "route": "POST /dated",
+   "target": {
+    "type": "Quote",
+    "mode": "create"
+   },
+   "input": {
+    "k": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "set": {
+    "cents": "rate.dated"
+   }
+  },
+  "add_rent": {
+   "route": "POST /rents",
+   "target": {
+    "type": "Rent",
+    "mode": "create"
+   },
+   "input": {
+    "zone": {},
+    "size_from": {},
+    "size_to": {},
+    "price": {},
+    "since": {}
+   }
+  },
+  "edit_rent": {
+   "route": "PATCH /rents/{id}",
+   "target": {
+    "type": "Rent",
+    "mode": "change"
+   },
+   "input": {
+    "price": {},
+    "size_to": {}
+   }
+  },
+  "rent": {
+   "route": "POST /rent-quotes",
+   "target": {
+    "type": "Quote",
+    "mode": "create"
+   },
+   "input": {
+    "zone": {
+     "type": "text",
+     "required": true
+    },
+    "size": {
+     "type": "int",
+     "required": true
+    }
+   },
+   "set": {
+    "cents": "rate.rent"
+   }
+  },
+  "look": {
+   "route": "POST /looks",
+   "target": {
+    "type": "Found",
+    "mode": "create"
+   },
+   "input": {
+    "w": {
+     "type": "text"
+    }
+   },
+   "set": {
+    "word": "rate.word",
+    "gone": "rate.gone",
+    "len": "rate.len"
+   }
+  }
+ },
+ "rates": {
+  "parking": {
+   "gives": "money",
+   "keys": [
+    {
+     "read": "weekday(input.from)"
+    }
+   ],
+   "rows": [
+    {
+     "keys": [
+      "mon"
+     ],
+     "value": 120
+    },
+    {
+     "keys": [
+      "tue"
+     ],
+     "value": 120
+    },
+    {
+     "keys": [
+      "wed"
+     ],
+     "value": 120
+    },
+    {
+     "keys": [
+      "thu"
+     ],
+     "value": 120
+    },
+    {
+     "keys": [
+      "fri"
+     ],
+     "value": 120
+    },
+    {
+     "keys": [
+      "sat"
+     ],
+     "value": 250
+    }
+   ],
+   "missing": "refuse",
+   "code": "no_parking"
+  },
+  "night": {
+   "gives": "money",
+   "keys": [
+    {
+     "read": "weekday(period)"
+    }
+   ],
+   "rows": [
+    {
+     "keys": [
+      "mon"
+     ],
+     "value": 5000
+    },
+    {
+     "keys": [
+      "tue"
+     ],
+     "value": 5000
+    },
+    {
+     "keys": [
+      "wed"
+     ],
+     "value": 5000
+    },
+    {
+     "keys": [
+      "thu"
+     ],
+     "value": 5000
+    },
+    {
+     "keys": [
+      "sun"
+     ],
+     "value": 5000
+    },
+    {
+     "keys": [
+      "fri"
+     ],
+     "value": 7500
+    },
+    {
+     "keys": [
+      "sat"
+     ],
+     "value": 7500
+    },
+    {
+     "keys": [
+      "mon"
+     ],
+     "value": 9000,
+     "valid_from": "2027-08-01"
+    },
+    {
+     "keys": [
+      "tue"
+     ],
+     "value": 9000,
+     "valid_from": "2027-08-01"
+    },
+    {
+     "keys": [
+      "wed"
+     ],
+     "value": 9000,
+     "valid_from": "2027-08-01"
+    },
+    {
+     "keys": [
+      "thu"
+     ],
+     "value": 9000,
+     "valid_from": "2027-08-01"
+    },
+    {
+     "keys": [
+      "fri"
+     ],
+     "value": 9000,
+     "valid_from": "2027-08-01"
+    },
+    {
+     "keys": [
+      "sat"
+     ],
+     "value": 9000,
+     "valid_from": "2027-08-01"
+    },
+    {
+     "keys": [
+      "sun"
+     ],
+     "value": 9000,
+     "valid_from": "2027-08-01"
+    }
+   ]
+  },
+  "water": {
+   "gives": "money",
+   "mode": "graduated",
+   "keys": [
+    {
+     "read": "input.m3",
+     "match": "band"
+    }
+   ],
+   "rows": [
+    {
+     "keys": [
+      {
+       "from": 0,
+       "to": 10
+      }
+     ],
+     "value": 35
+    },
+    {
+     "keys": [
+      {
+       "from": 10,
+       "to": 25
+      }
+     ],
+     "value": 80
+    },
+    {
+     "keys": [
+      {
+       "from": 25,
+       "to": 100
+      }
+     ],
+     "value": 210
+    }
+   ],
+   "code": "no_tier"
+  },
+  "age": {
+   "gives": "money",
+   "keys": [
+    {
+     "read": "input.age",
+     "match": "band"
+    },
+    {
+     "read": "input.member"
+    }
+   ],
+   "rows": [
+    {
+     "keys": [
+      {
+       "from": 0,
+       "to": 12
+      },
+      false
+     ],
+     "value": 300
+    },
+    {
+     "keys": [
+      {
+       "from": 12,
+       "to": 65
+      },
+      false
+     ],
+     "value": 900
+    },
+    {
+     "keys": [
+      {
+       "from": 65
+      },
+      false
+     ],
+     "value": 450
+    },
+    {
+     "keys": [
+      {
+       "from": 0,
+       "to": null
+      },
+      true
+     ],
+     "value": 100
+    }
+   ]
+  },
+  "dated": {
+   "gives": "money",
+   "keys": [
+    {
+     "read": "input.k"
+    }
+   ],
+   "rows": [
+    {
+     "keys": [
+      "x"
+     ],
+     "value": 10
+    },
+    {
+     "keys": [
+      "x"
+     ],
+     "value": 20,
+     "valid_from": "2027-03-01"
+    },
+    {
+     "keys": [
+      "x"
+     ],
+     "value": 30,
+     "valid_from": "2027-06-01"
+    },
+    {
+     "keys": [
+      "y"
+     ],
+     "value": 77,
+     "valid_from": "2027-03-01"
+    }
+   ],
+   "missing": {
+    "value": 0
+   }
+  },
+  "rent": {
+   "gives": "money",
+   "keys": [
+    {
+     "read": "input.zone"
+    },
+    {
+     "read": "input.size",
+     "match": "band"
+    }
+   ],
+   "rows": {
+    "type": "Rent",
+    "keys": [
+     "zone",
+     {
+      "from": "size_from",
+      "to": "size_to"
+     }
+    ],
+    "value": "price",
+    "valid_from": "since"
+   }
+  },
+  "word": {
+   "gives": "text",
+   "keys": [
+    {
+     "read": "input.w"
+    }
+   ],
+   "rows": [
+    {
+     "keys": [
+      "a"
+     ],
+     "value": "Alpha"
+    }
+   ],
+   "missing": {
+    "value": "none"
+   }
+  },
+  "gone": {
+   "gives": "int",
+   "keys": [
+    {
+     "read": "input.w"
+    }
+   ],
+   "rows": [
+    {
+     "keys": [
+      "a"
+     ],
+     "value": 1
+    }
+   ],
+   "missing": {
+    "value": null
+   }
+  },
+  "len": {
+   "gives": "duration",
+   "keys": [
+    {
+     "read": "input.w"
+    }
+   ],
+   "rows": [
+    {
+     "keys": [
+      "a"
+     ],
+     "value": "45min"
+    }
+   ],
+   "missing": {
+    "value": "2w"
+   }
+  }
+ },
+ "calcs": [
+  {
+   "name": "lines",
+   "steps": [
+    {
+     "lines": {
+      "items": "input.lines",
+      "quantity": "item.qty",
+      "unit_price": [
+       "item.special",
+       "item.product.price"
+      ]
+     }
+    },
+    {
+     "percent": "0 - input.discount",
+     "when": "input.discount is not null"
+    },
+    {
+     "round": "half_even"
+    }
+   ]
+  },
+  {
+   "name": "with_prior",
+   "steps": [
+    {
+     "lines": {
+      "items": "input.lines",
+      "quantity": "item.qty",
+      "unit_price": [
+       "prior(input.agreed.prices, item.product).price",
+       "item.product.price"
+      ]
+     }
+    },
+    {
+     "round": "down"
+    }
+   ]
+  },
+  {
+   "name": "parking",
+   "steps": [
+    {
+     "start": "50"
+    },
+    {
+     "time": {
+      "from": "input.from",
+      "to": "input.to",
+      "unit": "hour",
+      "round": "up",
+      "rate": "rate.parking"
+     }
+    },
+    {
+     "at_most": "2000"
+    },
+    {
+     "round": "up"
+    }
+   ]
+  },
+  {
+   "name": "talk",
+   "steps": [
+    {
+     "time": {
+      "length": "input.min",
+      "unit": "hour",
+      "round": "up",
+      "rate": "45.5"
+     }
+    },
+    {
+     "round": "half_up"
+    }
+   ]
+  },
+  {
+   "name": "nights",
+   "steps": [
+    {
+     "each_day": {
+      "from": "input.from",
+      "to": "input.to",
+      "rate": "night"
+     }
+    },
+    {
+     "percent": "0 - 10",
+     "when": "elapsed(input.from, input.to, 'day', 'down') >= 7"
+    },
+    {
+     "round": "half_up"
+    }
+   ]
+  },
+  {
+   "name": "r_half_up",
+   "steps": [
+    {
+     "start": "input.n / 10"
+    },
+    {
+     "round": "half_up"
+    }
+   ]
+  },
+  {
+   "name": "r_half_even",
+   "steps": [
+    {
+     "start": "input.n / 10"
+    },
+    {
+     "round": "half_even"
+    }
+   ]
+  },
+  {
+   "name": "r_up",
+   "steps": [
+    {
+     "start": "input.n / 10"
+    },
+    {
+     "round": "up"
+    }
+   ]
+  },
+  {
+   "name": "r_down",
+   "steps": [
+    {
+     "start": "input.n / 10"
+    },
+    {
+     "round": "down"
+    }
+   ]
+  },
+  {
+   "name": "r_to",
+   "steps": [
+    {
+     "start": "input.n"
+    },
+    {
+     "times": "1/2"
+    },
+    {
+     "round": "half_up",
+     "to": 25
+    }
+   ]
+  },
+  {
+   "name": "limits",
+   "steps": [
+    {
+     "start": "input.n"
+    },
+    {
+     "add": "7"
+    },
+    {
+     "times": "2/3"
+    },
+    {
+     "at_least": "input.floor"
+    },
+    {
+     "at_most": "input.cap"
+    },
+    {
+     "round": "up"
+    }
+   ]
+  },
+  {
+   "name": "water",
+   "steps": [
+    {
+     "start": "rate.water"
+    },
+    {
+     "percent": "21"
+    },
+    {
+     "round": "half_up"
+    }
+   ]
+  }
+ ]
+}

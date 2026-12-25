@@ -1,0 +1,81 @@
+[
+{"id": "lifecycle/states/b", "mechanism": "Lifecycle", "level": 1, "says": "§9.6 «`from` has the present state (`none` if the record does not exist) and whose `when` is true or missing. None: `bad_state`.»", "sheet": "tickets", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t", "points": 0}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/pause", "expect": {"status": 409, "body": {"error": "wrong_state", "message": "wrong_state"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/open", "expect": {"status": 200, "body": {"status": "open"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/pause", "expect": {"status": 409, "body": {"error": "wrong_state", "message": "wrong_state"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/close", "expect": {"status": 200, "body": {"status": "closed"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/open", "expect": {"status": 409, "body": {"error": "wrong_state", "message": "wrong_state"}, "match": "exact"}}
+  ]},
+{"id": "lifecycle/who-may/b", "mechanism": "Lifecycle", "level": 2, "says": "§9.6 «take the entries whose `roles` has the caller's role or is missing. None: `move_forbidden`.»", "sheet": "tickets", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/agents", "body": {"name": "Max"}, "expect": {"status": 201, "body": {"id": {"$save": "max_id"}, "key": {"$save": "max"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "max", "method": "POST", "path": "/tickets/<t>/close", "expect": {"status": 403, "body": {"error": "move_forbidden", "message": "move_forbidden"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/close", "expect": {"status": 200, "body": {"status": "closed"}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "max", "method": "GET", "path": "/tickets/<t>", "expect": {"status": 200, "body": {"status": "closed", "closer": null}, "match": "subset"}}
+  ]},
+{"id": "lifecycle/max-times/b", "mechanism": "Lifecycle", "level": 2, "says": "§9.6 «If it was already made `max_times` times on this record: `too_many_times`.» | §9.6 «`to` can be equal to the state: that is a move too.»", "sheet": "tickets", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t", "points": 1}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/open", "expect": {"status": 200, "body": {"status": "open"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/poke", "expect": {"status": 200, "body": {"status": "open"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/poke", "expect": {"status": 200, "body": {"status": "open"}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/poke", "expect": {"status": 200, "body": {"status": "open"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/poke", "expect": {"status": 409, "body": {"error": "too_many_times", "message": "too_many_times"}, "match": "exact"}}
+  ]},
+{"id": "lifecycle/max-times-together/a", "mechanism": "Lifecycle", "level": 2, "says": "§9.6 «If it was already made `max_times` times on this record: `too_many_times`.» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "tickets", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/open", "expect": {"status": 200, "body": {"status": "open"}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/poke", "times": 7}], "expect": {"answers": [{"status": 200, "body": {"status": "open"}, "match": "subset", "times": 3}, {"status": 409, "body": {"error": "too_many_times", "message": "too_many_times"}, "match": "exact", "times": 4}]}}
+  ]},
+{"id": "lifecycle/first-of-them/b", "mechanism": "Lifecycle", "level": 2, "says": "§9.6 «The first of them is the move.» | §9.6 «If no entry names this action, the Lifecycle does not touch it: the action is allowed in every state, also a final one»", "sheet": "tickets", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t", "points": 28}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/route", "expect": {"status": 200, "body": {"status": "small"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/route", "expect": {"status": 409, "body": {"error": "wrong_state", "message": "wrong_state"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "admin", "method": "PATCH", "path": "/tickets/<t>", "body": {"title": "z"}, "expect": {"status": 200, "body": {"title": "z", "status": "small"}, "match": "subset"}}
+  ]},
+{"id": "lifecycle/two-lifecycles/a", "mechanism": "Lifecycle", "level": 3, "says": "§8.1 «then the move of each Lifecycle, in the order of the sheet»", "sheet": "tickets", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/bill", "expect": {"status": 409, "body": {"error": "wrong_state", "message": "wrong_state"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/open", "expect": {"status": 200, "body": {"status": "open"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/bill", "expect": {"status": 200, "body": {"status": "open", "billing": "billed"}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/bill", "expect": {"status": 422, "body": {"error": "already_billed", "message": "already_billed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "as": "admin", "method": "GET", "path": "/tickets/<t>", "expect": {"status": 200, "body": {"status": "open", "billing": "billed"}, "match": "subset"}}
+  ]},
+{"id": "lifecycle/timed/b", "mechanism": "Lifecycle", "level": 2, "says": "§9.6 «the move is due from the instant `at` on (`at` ≤ `now`)» | §8.2 «`now` is the time of the move»", "sheet": "tickets", "calls": [
+   {"at": "2027-04-01T06:00:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "x"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}}, "match": "subset"}},
+   {"at": "2027-04-04T05:59:59.999Z", "as": "admin", "method": "GET", "path": "/tickets/<t>", "expect": {"status": 200, "body": {"status": "new", "closed_at": null}, "match": "subset"}},
+   {"at": "2027-04-06T00:00:00Z", "as": "admin", "method": "GET", "path": "/tickets/<t>", "expect": {"status": 200, "body": {"status": "closed", "closed_at": "2027-04-04T06:00:00Z", "closer": null}, "match": "subset"}}
+  ]},
+{"id": "lifecycle/timed-stays/b", "mechanism": "Lifecycle", "level": 3, "says": "§8.1 «which stays even if the call is refused later» | §9.6 «it can be in the past when the record enters the state, and then the move is made before the next call»", "sheet": "tickets", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t", "due": "2027-02-02T07:56:00Z"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/open", "expect": {"status": 200, "body": {"status": "open", "expired_at": null}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/tickets/zz/zz", "expect": {"status": 404, "body": {"error": "no_route", "message": "no_route"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "admin", "method": "GET", "path": "/tickets/<t>", "expect": {"status": 200, "body": {"status": "expired", "expired_at": "2027-02-02T07:56:00Z"}, "match": "subset"}}
+  ]},
+{"id": "lifecycle/timed-chain/a", "mechanism": "Lifecycle", "level": 3, "says": "§9.6 «Before one call, each record makes each entry of `timed` at most once, so a circle of moves in the past does not go on for ever.»", "sheet": "lamps", "calls": [
+   {"at": "2027-03-08T10:00:00Z", "method": "POST", "path": "/lamps", "body": {"label": "l"}, "expect": {"status": 201, "body": {"id": {"$save": "l"}, "colour": "red", "since": "2027-03-08T10:00:00Z", "turns": 1}, "match": "subset"}},
+   {"at": "2027-03-09T02:40:00Z", "method": "GET", "path": "/lamps/<l>", "expect": {"status": 200, "body": {"colour": "red", "since": "2027-03-08T10:15:00Z", "turns": 3}, "match": "subset"}},
+   {"at": "2027-03-09T02:40:00Z", "method": "GET", "path": "/lamps/<l>", "expect": {"status": 200, "body": {"colour": "red", "since": "2027-03-08T10:30:00Z", "turns": 5}, "match": "subset"}},
+   {"at": "2027-03-09T02:41:00Z", "method": "POST", "path": "/lamps/<l>/stop", "expect": {"status": 200, "body": {"colour": "off", "turns": 8}, "match": "subset"}}
+  ]},
+{"id": "lifecycle/timed-together/b", "mechanism": "Lifecycle", "level": 3, "says": "§8.1 «the engine applies it first and begins the transaction again» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "lamps", "moment": true, "calls": [
+   {"at": "2027-03-09T15:10:00Z", "method": "POST", "path": "/lamps", "body": {"label": "l"}, "expect": {"status": 201, "body": {"id": {"$save": "l"}}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-09T15:21:00Z", "method": "GET", "path": "/lamps/<l>", "times": 8}], "expect": {"answers": [{"status": 200, "body": {"id": {"$is": "l"}, "label": "l", "since": "2027-03-09T15:20:00Z", "turns": 2, "colour": "green"}, "match": "exact", "times": 8}]}}
+  ]},
+{"id": "lifecycle/timed-refused/b", "mechanism": "Lifecycle", "level": 3, "says": "§9.6 «If a timed move is refused (an effect of it breaks a rule), it is undone alone, the record stays in its state» | §9.6 «It is tried again before each later call.»", "sheet": "loans", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/loans", "body": {"who": "a", "slot": "q39723", "due": "2027-03-15T16:36:00Z"}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "status": "out", "owed": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/loans", "body": {"who": "b", "slot": "q39723", "due": "2027-03-15T16:36:00Z"}, "expect": {"status": 201, "body": {"id": {"$save": "b"}, "status": "out", "owed": 0}, "match": "subset"}},
+   {"at": "2027-03-15T16:56:00Z", "method": "GET", "path": "/loans/<b>", "expect": {"status": 200, "body": {"status": "out", "owed": 0}, "match": "subset"}},
+   {"at": "2027-03-15T16:57:00Z", "method": "GET", "path": "/loans/<a>", "expect": {"status": 200, "body": {"status": "late", "owed": 500}, "match": "subset"}},
+   {"at": "2027-03-15T18:11:00Z", "method": "GET", "path": "/loans/<a>", "expect": {"status": 200, "body": {"status": "lost"}, "match": "subset"}},
+   {"at": "2027-03-15T18:12:00Z", "method": "GET", "path": "/loans/<b>", "expect": {"status": 200, "body": {"status": "lost", "owed": 500}, "match": "subset"}}
+  ]},
+{"id": "lifecycle/as-is", "mechanism": "Lifecycle", "level": 2, "says": "§9.6 «if `as_is` is true, the answer is 200 with the record as it is, in the shape of `answer`. Nothing changes.»", "sheet": "tickets", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/open", "expect": {"status": 200, "body": {"status": "open"}, "match": "subset"}},
+   {"at": "2027-03-02T09:00:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/close", "expect": {"status": 200, "body": {"status": "closed", "closed_at": "2027-03-02T09:00:00Z"}, "match": "subset"}},
+   {"at": "2027-03-02T11:00:00Z", "as": "admin", "method": "POST", "path": "/tickets/<t>/close", "expect": {"status": 200, "body": {"status": "closed", "closed_at": "2027-03-02T09:00:00Z"}, "match": "subset"}}
+  ]},
+{"id": "lifecycle/at-reads-now", "mechanism": "Lifecycle", "level": 1, "says": "§5.2 «only `row`: no `now`, `today`, `actor`, N»", "sheet": "lamps", "refused": {"exit": 2, "code": "bad_name"}, "change": [{"at": "/lifecycles/0/timed/0/at", "value": "now + 10min"}]},
+{"id": "lifecycle/field-declared-too", "mechanism": "Lifecycle", "level": 1, "says": "§9.6 «must not be among the `fields` of `T`»", "sheet": "shop", "refused": {"exit": 2, "code": "duplicate_name"}, "change": [{"at": "/records/Basket/fields/status", "value": {"type": "text"}}]}
+]

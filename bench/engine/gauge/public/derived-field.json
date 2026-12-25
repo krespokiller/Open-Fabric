@@ -1,0 +1,32 @@
+[
+{"id": "derived-field/live/b", "mechanism": "Derived field", "level": 1, "says": "§9.20 «never stored; its value at each read is `value` with `row` = the record»", "sheet": "library", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/books", "body": {"shelf": "pefoni", "pages": 300}, "expect": {"status": 201, "body": {"$save": "x"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "PATCH", "path": "/books/<x>", "body": {"pages": 300}, "expect": {"status": 200, "body": {"heavy": false}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "PATCH", "path": "/books/<x>", "body": {"pages": 900}, "expect": {"status": 200, "body": {"heavy": true}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "PATCH", "path": "/books/<x>", "body": {"pages": null}, "expect": {"status": 200, "body": {"heavy": false}, "match": "exact"}}
+  ]},
+{"id": "derived-field/live-over-others/b", "mechanism": "Derived field", "level": 2, "says": "§9.11 «when a Tally is used inside a filter or a `live` field, its `where` has its own `row`; `outer` is the `row` of the place that asked»", "sheet": "library", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/authors", "body": {"name": "Ada"}, "expect": {"status": 201, "body": {"id": {"$save": "Ada"}, "books": 0, "longest": null}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/authors", "body": {"name": "Bo"}, "expect": {"status": 201, "body": {"id": {"$save": "Bo"}, "books": 0, "longest": null}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/books", "body": {"shelf": "kobafe", "author": {"$is": "Ada"}, "pages": 188}, "expect": {"status": 201, "body": {"$save": "x"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/books", "body": {"shelf": "kobafe", "author": {"$is": "Ada"}, "pages": 193}, "expect": {"status": 201, "body": {"$save": "y"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/books", "body": {"shelf": "kobafe", "author": {"$is": "Bo"}}, "expect": {"status": 201, "body": {"$save": "z"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/authors/<Ada>", "expect": {"status": 200, "body": {"books": 2, "longest": 193}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "GET", "path": "/authors/<Bo>", "expect": {"status": 200, "body": {"books": 1, "longest": null}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "PATCH", "path": "/books/<y>", "body": {"pages": 1}, "expect": {"status": 200, "body": {"heavy": false}, "match": "exact"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "GET", "path": "/authors/<Ada>", "expect": {"status": 200, "body": {"books": 2, "longest": 188}, "match": "subset"}}
+  ]},
+{"id": "derived-field/stored-on-move/a", "mechanism": "Derived field", "level": 2, "says": "§8.2 «a Derived field react to a move in the same way whoever makes it» | §9.20 «If the entry does not apply, or no trigger fires, the field keeps its value»", "sheet": "tours", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Eva"}, "expect": {"status": 201, "body": {"id": {"$save": "eva"}, "points": 100, "notices": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Leo"}, "expect": {"status": 201, "body": {"id": {"$save": "leo"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/kits", "body": {"name": "k", "left": 5}, "expect": {"status": 201, "body": {"id": {"$save": "k"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/guides", "body": {"name": "g"}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/tours", "body": {"name": "T", "day": "2027-05-10", "until": "2027-05-12"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "on"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/bookings", "body": {"tour": {"$is": "t"}, "walker": {"$is": "eva"}, "price": 5}, "expect": {"status": 201, "body": {"id": {"$save": "x"}, "status": "booked"}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "GET", "path": "/tours/<t>/bookings", "expect": {"status": 200, "body": [{"status": "booked", "memo": null, "on": null}], "match": "exact"}},
+   {"at": "2027-04-02T22:30:00Z", "method": "POST", "path": "/tours/<t>/call-off", "expect": {"status": 200, "body": {"status": "off"}, "match": "subset"}},
+   {"at": "2027-04-09T10:00:00Z", "method": "PATCH", "path": "/tours/<t>", "body": {"name": "z"}, "expect": {"status": 200, "body": {"name": "z"}, "match": "subset"}},
+   {"at": "2027-04-09T10:01:00Z", "method": "GET", "path": "/tours/<t>/bookings", "expect": {"status": 200, "body": [{"status": "cancelled", "memo": "called off", "on": "2027-04-02"}], "match": "exact"}}
+  ]},
+{"id": "derived-field/circle", "mechanism": "Derived field", "level": 1, "says": "§6.2 «live Derived fields, Calculations or Tallies that need each other»", "sheet": "library", "refused": {"exit": 2, "code": "cycle"}, "change": [{"at": "/derived/1/value", "value": "row.longest + 1"}, {"at": "/derived/2/value", "value": "row.books + 1"}]}
+]

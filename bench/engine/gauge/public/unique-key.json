@@ -1,0 +1,46 @@
+[
+{"id": "unique-key/after-cleaning/a", "mechanism": "Unique key", "level": 1, "says": "§9.10 «cannot be equal in all `fields`. A `null` in one of the fields is different from everything.»", "sheet": "people", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/people", "body": {"email": "u49608@x.io"}, "expect": {"status": 201, "body": {"id": {"$save": "a"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/people", "body": {"email": " U49608@X.IO "}, "expect": {"status": 409, "body": {"error": "email_used", "message": "email_used"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/people", "body": {}, "expect": {"status": 201, "body": {"id": {"$save": "b"}, "email": null}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/people", "body": {"email": null}, "expect": {"status": 201, "body": {"id": {"$save": "c"}, "email": null}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "PATCH", "path": "/people/<b>", "body": {"email": "u49608@x.io"}, "expect": {"status": 409, "body": {"error": "email_used", "message": "email_used"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "PATCH", "path": "/people/<a>", "body": {"email": "u49608@x.io"}, "expect": {"status": 200, "body": {"email": "u49608@x.io"}, "match": "subset"}}
+  ]},
+{"id": "unique-key/two-fields/a", "mechanism": "Unique key", "level": 1, "says": "§9.10 «cannot be equal in all `fields`» | §3.3 «No Unicode normalisation. Two texts are equal if their code points are equal.»", "sheet": "people", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/people", "body": {"team": "t19917", "nick": "José"}, "expect": {"status": 201, "body": {"id": {"$save": "a"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/people", "body": {"team": "t19917", "nick": "José"}, "expect": {"status": 201, "body": {"id": {"$save": "b"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/people", "body": {"team": "t19917", "nick": "JOSÉ"}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/people", "body": {"team": "t19917", "nick": "José"}, "expect": {"status": 409, "body": {"error": "duplicate", "message": "duplicate"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/people", "body": {"team": "t19917x", "nick": "José"}, "expect": {"status": 201, "body": {"id": {"$save": "d"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/people", "body": {"team": "t19917"}, "expect": {"status": 201, "body": {"id": {"$save": "e"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/people", "body": {"team": "t19917"}, "expect": {"status": 201, "body": {"id": {"$save": "f"}}, "match": "subset"}}
+  ]},
+{"id": "unique-key/while/b", "mechanism": "Unique key", "level": 2, "says": "§9.10 «Two records of the type that satisfy `while` (missing: all)»", "sheet": "people", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/people", "body": {"team": "t61488", "main": true}, "expect": {"status": 201, "body": {"id": {"$save": "a"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/people", "body": {"team": "t61488"}, "expect": {"status": 201, "body": {"id": {"$save": "b"}, "main": false}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "PATCH", "path": "/people/<b>", "body": {"main": true}, "expect": {"status": 422, "body": {"error": "two_mains", "message": "two_mains"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "PATCH", "path": "/people/<a>", "body": {"main": false}, "expect": {"status": 200, "body": {"main": false}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "PATCH", "path": "/people/<b>", "body": {"main": true}, "expect": {"status": 200, "body": {"main": true}, "match": "subset"}}
+  ]},
+{"id": "unique-key/repaired-at-the-end/a", "mechanism": "Unique key", "level": 3, "says": "§9.10 «a call may break it for a moment and repair it, for example when a Follow-on closes the old record»", "sheet": "people", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/people", "body": {"team": "t24948", "nick": "a", "seat": 12, "main": true}, "expect": {"status": 201, "body": {"id": {"$save": "a"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/people", "body": {"team": "t24948", "nick": "b", "seat": 13}, "expect": {"status": 201, "body": {"id": {"$save": "b"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/people/<b>/crown", "expect": {"status": 200, "body": {"main": true}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/teams/t24948", "expect": {"status": 200, "body": [{"nick": "a", "seat": 12, "main": false}, {"nick": "b", "seat": 13, "main": true}], "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "PATCH", "path": "/people/<a>", "body": {"seat": 13}, "expect": {"status": 409, "body": {"error": "seat_used", "message": "seat_used"}, "match": "exact"}}
+  ]},
+{"id": "unique-key/together/b", "mechanism": "Unique key", "level": 2, "says": "§9.10 «Two records of the type that satisfy `while` (missing: all) cannot be equal in all `fields`.» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "people", "moment": true, "calls": [
+   {"together": true, "calls": [{"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/people", "body": {"team": "t74114", "main": true}, "times": 6}], "expect": {"answers": [{"status": 201, "body": {"main": true}, "match": "subset", "times": 1}, {"status": 422, "body": {"error": "two_mains", "message": "two_mains"}, "match": "exact", "times": 5}]}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/teams/t74114", "expect": {"status": 200, "body": [{"nick": null, "seat": null, "main": true}], "match": "exact"}}
+  ]},
+{"id": "unique-key/crowns-together", "mechanism": "Unique key", "level": 3, "says": "§8.4 «The result is always one that some order of the calls, one after the other, could give.» | §9.10 «when a Follow-on closes the old record»", "sheet": "people", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/people", "body": {"team": "t32571", "nick": "a", "main": true}, "expect": {"status": 201, "body": {"id": {"$save": "a"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/people", "body": {"team": "t32571", "nick": "b", "main": false}, "expect": {"status": 201, "body": {"id": {"$save": "b"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/people", "body": {"team": "t32571", "nick": "c", "main": false}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/people", "body": {"team": "t32571", "nick": "d", "main": false}, "expect": {"status": 201, "body": {"id": {"$save": "d"}}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/people/<b>/crown"}, {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/people/<c>/crown"}, {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/people/<d>/crown"}], "expect": {"answers": [{"status": 200, "body": {"team": "t32571", "main": true}, "match": "subset", "times": 3}]}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/people", "body": {"team": "t32571", "main": true}, "expect": {"status": 422, "body": {"error": "two_mains", "message": "two_mains"}, "match": "exact"}}
+  ]},
+{"id": "unique-key/list-field", "mechanism": "Unique key", "level": 1, "says": "§9.10 «`fields` are stored fields, not `list` or `choices` (load `bad_type`)»", "sheet": "library", "refused": {"exit": 2, "code": "bad_type"}, "change": [{"at": "/uniques", "value": [{"type": "Book", "fields": ["notes"]}]}]}
+]

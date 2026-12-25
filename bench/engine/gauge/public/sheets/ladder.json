@@ -1,0 +1,497 @@
+{
+ "norm": 1,
+ "name": "Every check in one call",
+ "timezone": "UTC",
+ "records": {
+  "User": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "purse": {
+     "type": "int"
+    }
+   }
+  },
+  "Desk": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
+  "Tool": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "left": {
+     "type": "int",
+     "required": true,
+     "min": 0
+    }
+   }
+  },
+  "Job": {
+   "fields": {
+    "owner": {
+     "type": "ref",
+     "to": "User",
+     "required": true
+    },
+    "label": {
+     "type": "text"
+    },
+    "desk": {
+     "type": "ref",
+     "to": "Desk"
+    },
+    "tool": {
+     "type": "ref",
+     "to": "Tool"
+    },
+    "from_day": {
+     "type": "day"
+    },
+    "to_day": {
+     "type": "day"
+    },
+    "units": {
+     "type": "int"
+    },
+    "twice": {
+     "type": "int",
+     "max": 60
+    },
+    "extra": {
+     "type": "int"
+    },
+    "pin": {
+     "type": "text"
+    }
+   }
+  },
+  "Side": {
+   "fields": {
+    "job": {
+     "type": "ref",
+     "to": "Job",
+     "required": true
+    }
+   }
+  }
+ },
+ "actor": {
+  "type": "User",
+  "role": "user",
+  "admin_key": "LADDER_KEY"
+ },
+ "visibility": [
+  {
+   "type": "User",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ],
+     "where": "row.id = actor.id"
+    }
+   ]
+  },
+  {
+   "type": "Desk",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Tool",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Job",
+   "rows": [
+    {
+     "roles": [
+      "user"
+     ],
+     "where": "row.owner = actor.id"
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "add_user": {
+   "route": "POST /users",
+   "target": {
+    "type": "User",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_desk": {
+   "route": "POST /desks",
+   "target": {
+    "type": "Desk",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "add_tool": {
+   "route": "POST /tools",
+   "target": {
+    "type": "Tool",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "left": {}
+   }
+  },
+  "draft": {
+   "route": "POST /jobs",
+   "target": {
+    "type": "Job",
+    "mode": "create"
+   },
+   "roles": [
+    "user"
+   ],
+   "set": {
+    "owner": "actor.id"
+   }
+  },
+  "side": {
+   "route": "POST /jobs/{job}/sides",
+   "target": {
+    "type": "Side",
+    "mode": "create"
+   },
+   "input": {
+    "job": {}
+   },
+   "roles": [
+    "user"
+   ]
+  },
+  "end_side": {
+   "route": "POST /sides/{id}/end",
+   "target": {
+    "type": "Side",
+    "mode": "change"
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "confirm": {
+   "route": "POST /jobs/{id}/confirm",
+   "target": {
+    "type": "Job",
+    "mode": "change"
+   },
+   "input": {
+    "when": {
+     "type": "time",
+     "required": true
+    },
+    "code": {
+     "type": "text",
+     "required": true
+    },
+    "kind": {
+     "type": "text"
+    },
+    "label": {},
+    "desk": {},
+    "tool": {},
+    "from_day": {},
+    "to_day": {},
+    "units": {
+     "type": "int",
+     "required": true,
+     "max": 100
+    }
+   },
+   "roles": [
+    "user"
+   ],
+   "set": {
+    "twice": "input.units * 2",
+    "extra": "rate.extra"
+   },
+   "answer": {
+    "id": "id",
+    "status": "status",
+    "extra": "extra"
+   }
+  }
+ },
+ "repeat_keys": [
+  {
+   "actions": [
+    "confirm"
+   ],
+   "required": true
+  }
+ ],
+ "lifecycles": [
+  {
+   "field": "Job.status",
+   "states": [
+    "draft",
+    "confirmed"
+   ],
+   "initial": "draft",
+   "moves": [
+    {
+     "action": "confirm",
+     "from": [
+      "draft"
+     ],
+     "to": "confirmed",
+     "as_is": "rec.status = 'confirmed' and input.label = rec.label"
+    }
+   ]
+  },
+  {
+   "field": "Side.status",
+   "states": [
+    "open",
+    "ended",
+    "shut"
+   ],
+   "initial": "open",
+   "moves": [
+    {
+     "action": "end_side",
+     "from": [
+      "open"
+     ],
+     "to": "ended"
+    }
+   ]
+  }
+ ],
+ "windows": [
+  {
+   "actions": [
+    "confirm"
+   ],
+   "value": "input.when",
+   "from": "now",
+   "code": "too_early"
+  },
+  {
+   "actions": [
+    "confirm"
+   ],
+   "value": "input.when",
+   "to": "now + 30d",
+   "code": "too_late"
+  }
+ ],
+ "guards": [
+  {
+   "actions": [
+    "confirm"
+   ],
+   "require": "input.units != 13",
+   "code": "guard_one"
+  },
+  {
+   "actions": [
+    "confirm"
+   ],
+   "require": "input.kind != 'odd'",
+   "code": "guard_two"
+  }
+ ],
+ "codes": [
+  {
+   "field": "Job.pin",
+   "make_on": [
+    "draft"
+   ],
+   "length": 6,
+   "alphabet": "digits",
+   "check": {
+    "action": "confirm",
+    "input": "code"
+   },
+   "max_wrong": 50,
+   "lock": "1h"
+  }
+ ],
+ "rates": {
+  "extra": {
+   "gives": "int",
+   "keys": [
+    {
+     "read": "input.kind"
+    }
+   ],
+   "rows": [
+    {
+     "keys": [
+      "plain"
+     ],
+     "value": 4
+    },
+    {
+     "keys": [
+      "odd"
+     ],
+     "value": 5
+    }
+   ]
+  }
+ },
+ "intervals": [
+  {
+   "type": "Job",
+   "resource": "desk",
+   "from": "from_day",
+   "to": "to_day",
+   "counts_in": [
+    "confirmed"
+   ]
+  }
+ ],
+ "stocks": [
+  {
+   "level": "Tool.left",
+   "claims": [
+    {
+     "type": "Job",
+     "states": [
+      "confirmed"
+     ],
+     "items": "rec.tool",
+     "quantity": "rec.units"
+    }
+   ]
+  }
+ ],
+ "balances": [
+  {
+   "name": "purse",
+   "of": "User",
+   "unit": "count",
+   "opening": "40",
+   "entries": [
+    {
+     "on": {
+      "action": "confirm"
+     },
+     "holder": "actor.id",
+     "amount": "0 - new.units"
+    }
+   ]
+  }
+ ],
+ "derived": [
+  {
+   "field": "User.purse",
+   "value": "balance.purse(row.id)",
+   "worked_out": "live"
+  }
+ ],
+ "follow_ons": [
+  {
+   "after": {
+    "action": "confirm"
+   },
+   "each": {
+    "type": "Side",
+    "where": "row.job = rec.id"
+   },
+   "do": [
+    {
+     "move": {
+      "to": "shut"
+     }
+    }
+   ]
+  }
+ ],
+ "uniques": [
+  {
+   "type": "Job",
+   "fields": [
+    "label"
+   ],
+   "while": "row.status = 'confirmed'",
+   "code": "label_used"
+  }
+ ],
+ "tallies": [
+  {
+   "name": "mine",
+   "over": "Job",
+   "where": "row.owner = new.owner and row.status = 'confirmed'",
+   "fn": "count",
+   "limit": {
+    "max": "2",
+    "actions": [
+     "confirm"
+    ],
+    "code": "two_at_most"
+   }
+  }
+ ],
+ "views": {
+  "me": {
+   "route": "GET /me",
+   "roles": [
+    "user"
+   ],
+   "part": {
+    "one": {
+     "type": "User",
+     "find": {
+      "id": "actor.id"
+     }
+    }
+   }
+  },
+  "tool": {
+   "route": "GET /tools/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Tool",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Tool",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

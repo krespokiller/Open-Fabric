@@ -1,0 +1,55 @@
+[
+{"id": "balance/floor/b", "mechanism": "Balance", "level": 1, "says": "§9.15 «A negative one is refused with `below_floor` if the balance after it would be below `floor` (included: equal is accepted). `floor` missing is 0, `null` is no limit.»", "sheet": "passes", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/holders", "body": {"name": "h", "start": 27}, "expect": {"status": 201, "body": {"id": {"$save": "h"}, "left": 27}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/holders/<h>/use", "body": {"amount": 28}, "expect": {"status": 402, "body": {"error": "empty", "message": "empty"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/holders/<h>/use", "body": {"amount": 27}, "expect": {"status": 200, "body": {"left": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/holders/<h>/lend", "body": {"amount": 51}, "expect": {"status": 409, "body": {"error": "below_floor", "message": "below_floor"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/holders/<h>/lend", "body": {"amount": 50}, "expect": {"status": 200, "body": {"left": -50}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/holders/<h>/earn", "body": {"amount": 20}, "expect": {"status": 200, "body": {"left": -30}, "match": "subset"}}
+  ]},
+{"id": "balance/expires/b", "mechanism": "Balance", "level": 3, "says": "§9.15 «a negative line uses what is left of the positive lines, the one that expires first before the others (never is last; at equal time the older first)» | §9.15 «what is left of positive lines with `expires` ≤ `now` is lost»", "sheet": "passes", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/holders", "body": {"name": "h"}, "expect": {"status": 201, "body": {"id": {"$save": "h"}, "left": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "PATCH", "path": "/holders/<h>", "body": {"ttl": null}, "expect": {"status": 200, "body": {}, "match": "subset"}},
+   {"at": "2027-04-05T10:00:00Z", "method": "POST", "path": "/holders/<h>/earn", "body": {"amount": 10}, "expect": {"status": 200, "body": {"left": 10}, "match": "subset"}},
+   {"at": "2027-04-05T10:01:00Z", "method": "PATCH", "path": "/holders/<h>", "body": {"ttl": 3}, "expect": {"status": 200, "body": {}, "match": "subset"}},
+   {"at": "2027-04-05T10:00:00Z", "method": "POST", "path": "/holders/<h>/earn", "body": {"amount": 6}, "expect": {"status": 200, "body": {"left": 16}, "match": "subset"}},
+   {"at": "2027-04-06T10:00:00Z", "method": "POST", "path": "/holders/<h>/use", "body": {"amount": 4}, "expect": {"status": 200, "body": {"left": 12}, "match": "subset"}},
+   {"at": "2027-04-08T10:00:00Z", "method": "GET", "path": "/holders/<h>", "expect": {"status": 200, "body": {"left": 10}, "match": "subset"}},
+   {"at": "2027-04-08T10:01:00Z", "method": "PATCH", "path": "/holders/<h>", "body": {"ttl": 1}, "expect": {"status": 200, "body": {}, "match": "subset"}},
+   {"at": "2027-04-08T10:00:00Z", "method": "POST", "path": "/holders/<h>/earn", "body": {"amount": 5}, "expect": {"status": 200, "body": {"left": 15}, "match": "subset"}},
+   {"at": "2027-04-08T22:00:00Z", "method": "POST", "path": "/holders/<h>/use", "body": {"amount": 12}, "expect": {"status": 200, "body": {"left": 3}, "match": "subset"}},
+   {"at": "2027-04-09T10:00:00Z", "method": "GET", "path": "/holders/<h>", "expect": {"status": 200, "body": {"left": 3}, "match": "subset"}}
+  ]},
+{"id": "balance/debt-first/a", "mechanism": "Balance", "level": 3, "says": "§9.15 «a positive line first pays the debt; the rest stays»", "sheet": "passes", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/holders", "body": {"name": "h", "ttl": 2}, "expect": {"status": 201, "body": {"id": {"$save": "h"}, "left": 0}, "match": "subset"}},
+   {"at": "2027-04-10T10:00:00Z", "method": "POST", "path": "/holders/<h>/lend", "body": {"amount": 23}, "expect": {"status": 200, "body": {"left": -23}, "match": "subset"}},
+   {"at": "2027-04-10T10:00:00Z", "method": "POST", "path": "/holders/<h>/earn", "body": {"amount": 28}, "expect": {"status": 200, "body": {"left": 5}, "match": "subset"}},
+   {"at": "2027-04-12T10:00:00Z", "method": "GET", "path": "/holders/<h>", "expect": {"status": 200, "body": {"left": 0}, "match": "subset"}}
+  ]},
+{"id": "balance/expires-by-local-days/b", "mechanism": "Balance", "level": 3, "says": "§9.15 «worked out for each positive line of `entries` and of Follow-ons» | §4.3 «On a `time`, move the local date so and keep the local time of day»", "sheet": "passes", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/holders", "body": {"name": "h", "ttl": 1}, "expect": {"status": 201, "body": {"id": {"$save": "h"}, "left": 0}, "match": "subset"}},
+   {"at": "2027-10-30T08:00:00Z", "method": "POST", "path": "/holders/<h>/earn", "body": {"amount": 7}, "expect": {"status": 200, "body": {"left": 7}, "match": "subset"}},
+   {"at": "2027-10-31T08:59:59Z", "method": "GET", "path": "/holders/<h>", "expect": {"status": 200, "body": {"left": 7}, "match": "subset"}},
+   {"at": "2027-10-31T09:00:00Z", "method": "GET", "path": "/holders/<h>", "expect": {"status": 200, "body": {"left": 0}, "match": "subset"}}
+  ]},
+{"id": "balance/together/b", "mechanism": "Balance", "level": 2, "says": "§9.15 «A negative one is refused with `below_floor` if the balance after it would be below `floor`» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "passes", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/holders", "body": {"name": "h", "start": 48}, "expect": {"status": 201, "body": {"id": {"$save": "h"}, "left": 48}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/holders/<h>/use", "body": {"amount": 7}, "times": 10}], "expect": {"answers": [{"status": 200, "body": {"left": {"$each": [6, 13, 20, 27, 34, 41]}}, "match": "subset", "times": 6}, {"status": 402, "body": {"error": "empty", "message": "empty"}, "match": "exact", "times": 4}]}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/holders/<h>", "expect": {"status": 200, "body": {"left": 6}, "match": "subset"}}
+  ]},
+{"id": "balance/ring-together/a", "mechanism": "Balance", "level": 3, "says": "§9.15 «Several lines in one call are written one after the other, each seeing those before.» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "wallets", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/people", "body": {"name": "ada"}, "expect": {"status": 201, "body": {"id": {"$save": "ada_id"}, "key": {"$save": "ada"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/people/<ada_id>/top-up", "headers": {"X-Request-Id": "silakoada"}, "body": {"amount": 100}, "expect": {"status": 200, "body": {"purse": 100}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/people", "body": {"name": "bo"}, "expect": {"status": 201, "body": {"id": {"$save": "bo_id"}, "key": {"$save": "bo"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "admin", "method": "POST", "path": "/people/<bo_id>/top-up", "headers": {"X-Request-Id": "silakobo"}, "body": {"amount": 100}, "expect": {"status": 200, "body": {"purse": 100}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:05:00Z", "as": "ada", "method": "POST", "path": "/transfers", "body": {"receiver": {"$is": "bo_id"}, "amount": 10}, "times": 3}, {"at": "2027-03-01T10:05:00Z", "as": "bo", "method": "POST", "path": "/transfers", "body": {"receiver": {"$is": "ada_id"}, "amount": 20}, "times": 3}], "expect": {"answers": [{"status": 201, "body": {}, "match": "subset", "times": 6}]}},
+   {"at": "2027-03-01T10:06:00Z", "as": "ada", "method": "GET", "path": "/people/<ada_id>", "expect": {"status": 200, "body": {"purse": 130}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "as": "bo", "method": "GET", "path": "/people/<bo_id>", "expect": {"status": 200, "body": {"purse": 70}, "match": "subset"}}
+  ]},
+{"id": "balance/opening-once", "mechanism": "Balance", "level": 2, "says": "§9.15 «is worked out once, when the holder's record is created, and written as its first line»", "sheet": "passes", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/holders", "body": {"name": "h", "start": 31, "ttl": 1}, "expect": {"status": 201, "body": {"id": {"$save": "h"}, "left": 31}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "PATCH", "path": "/holders/<h>", "body": {"start": 500}, "expect": {"status": 200, "body": {"start": 500, "left": 31}, "match": "subset"}},
+   {"at": "2027-05-01T00:00:00Z", "method": "GET", "path": "/holders/<h>", "expect": {"status": 200, "body": {"left": 31}, "match": "subset"}}
+  ]},
+{"id": "balance/wrong-holder", "mechanism": "Balance", "level": 1, "says": "§5.3 «if it is of the same type»", "sheet": "tours", "refused": {"exit": 2, "code": "bad_type"}, "change": [{"at": "/balances/0/entries/0/holder", "value": "new.tour"}]}
+]

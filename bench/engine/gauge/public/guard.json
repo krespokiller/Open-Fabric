@@ -1,0 +1,31 @@
+[
+{"id": "guard/refuses/a", "mechanism": "Guard", "level": 1, "says": "§9.7 «if the entry applies and `require` is not true (false or `null`), the call is refused with the reason `error`»", "sheet": "tickets", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t", "points": 5}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "PATCH", "path": "/tickets/<t>", "body": {"points": 101}, "expect": {"status": 400, "body": {"error": "too_many_points", "message": "too_many_points"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "PATCH", "path": "/tickets/<t>", "body": {"points": 100}, "expect": {"status": 200, "body": {"points": 100}, "match": "subset"}}
+  ]},
+{"id": "guard/for-some-roles/b", "mechanism": "Guard", "level": 2, "says": "§6.1 «An entry that has `roles` applies only if the role of the caller is in the list; one that has `when`, only if the expression is true.»", "sheet": "tickets", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/agents", "body": {"name": "Max"}, "expect": {"status": 201, "body": {"id": {"$save": "max_id"}, "key": {"$save": "max"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t", "points": 32}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "max", "method": "PATCH", "path": "/tickets/<t>", "body": {"points": 31}, "expect": {"status": 403, "body": {"error": "forbidden", "message": "forbidden"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "max", "method": "PATCH", "path": "/tickets/<t>", "body": {"points": 33}, "expect": {"status": 200, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "admin", "method": "PATCH", "path": "/tickets/<t>", "body": {"points": 31}, "expect": {"status": 200, "body": {"points": 31}, "match": "subset"}}
+  ]},
+{"id": "guard/before-the-write/a", "mechanism": "Guard", "level": 2, "says": "§8.1 «a `tally` in them does not count the record that the call is about to create»", "sheet": "groups", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/groups", "body": {"name": "g"}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/solo-entries", "body": {"group": {"$is": "g"}, "n": 1}, "expect": {"status": 201, "body": {"id": {"$save": "e"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/solo-entries", "body": {"group": {"$is": "g"}}, "expect": {"status": 409, "body": {"error": "not_alone", "message": "not_alone"}, "match": "exact"}}
+  ]},
+{"id": "guard/guard-together/b", "mechanism": "Guard", "level": 3, "says": "§8.1 «one PostgreSQL transaction at level `SERIALIZABLE`» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "groups", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/groups", "body": {"name": "g"}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/solo-entries", "body": {"group": {"$is": "g"}, "n": 1}, "times": 8}], "expect": {"answers": [{"status": 201, "body": {"status": "in"}, "match": "subset", "times": 1}, {"status": 409, "body": {"error": "not_alone", "message": "not_alone"}, "match": "exact", "times": 7}]}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/groups/<g>", "expect": {"status": 200, "body": {"n": 1}, "match": "subset"}}
+  ]},
+{"id": "guard/when-and-now", "mechanism": "Guard", "level": 2, "says": "§9.7 «For the actions named» | §7 «`invalid` 400, `forbidden` 403, `not_found` 404, `conflict` 409»", "sheet": "tickets", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "as": "admin", "method": "POST", "path": "/tickets", "body": {"title": "t"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "new", "billing": "unbilled"}, "match": "subset"}},
+   {"at": "2027-03-01T12:00:00Z", "as": "admin", "method": "PATCH", "path": "/tickets/<t>", "body": {"due": "2027-03-01T12:00:00Z"}, "expect": {"status": 409, "body": {"error": "past", "message": "past"}, "match": "exact"}},
+   {"at": "2027-03-01T12:00:00Z", "as": "admin", "method": "PATCH", "path": "/tickets/<t>", "body": {"due": "2027-03-01T12:00:00.001Z"}, "expect": {"status": 200, "body": {"due": "2027-03-01T12:00:00.001Z"}, "match": "subset"}},
+   {"at": "2027-03-02T12:00:00Z", "as": "admin", "method": "PATCH", "path": "/tickets/<t>", "body": {"title": "later"}, "expect": {"status": 200, "body": {"title": "later"}, "match": "subset"}}
+  ]},
+{"id": "guard/not-a-condition", "mechanism": "Guard", "level": 1, "says": "§5.3 «Every expression is checked at load (`bad_type`).»", "sheet": "tickets", "refused": {"exit": 2, "code": "bad_type"}, "change": [{"at": "/guards/0/require", "value": "new.points + 1"}]}
+]

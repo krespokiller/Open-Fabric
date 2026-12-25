@@ -1,0 +1,216 @@
+{
+ "norm": 1,
+ "name": "Loans that become late by themselves",
+ "timezone": "Europe/Madrid",
+ "records": {
+  "Shelf": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "left": {
+     "type": "int",
+     "required": true,
+     "min": 0
+    }
+   }
+  },
+  "Loan": {
+   "fields": {
+    "who": {
+     "type": "text",
+     "required": true
+    },
+    "slot": {
+     "type": "text"
+    },
+    "due": {
+     "type": "time",
+     "required": true
+    },
+    "shelf": {
+     "type": "ref",
+     "to": "Shelf"
+    },
+    "owed": {
+     "type": "money"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_shelf": {
+   "route": "POST /shelves",
+   "target": {
+    "type": "Shelf",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "left": {}
+   }
+  },
+  "lend": {
+   "route": "POST /loans",
+   "target": {
+    "type": "Loan",
+    "mode": "create"
+   },
+   "input": {
+    "who": {},
+    "slot": {},
+    "due": {},
+    "shelf": {}
+   }
+  },
+  "wear": {
+   "route": "POST /loans/{id}/wear",
+   "target": {
+    "type": "Loan",
+    "mode": "change"
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Loan.status",
+   "states": [
+    "out",
+    "late",
+    "lost"
+   ],
+   "initial": "out",
+   "timed": [
+    {
+     "from": [
+      "out"
+     ],
+     "at": "row.due",
+     "to": "late"
+    },
+    {
+     "from": [
+      "late"
+     ],
+     "at": "row.due + minutes(90)",
+     "to": "lost"
+    }
+   ]
+  },
+  {
+   "field": "Loan.care",
+   "states": [
+    "good",
+    "worn"
+   ],
+   "initial": "good",
+   "moves": [
+    {
+     "action": "wear",
+     "from": [
+      "good"
+     ],
+     "to": "worn"
+    }
+   ]
+  }
+ ],
+ "stocks": [
+  {
+   "level": "Shelf.left",
+   "claims": [
+    {
+     "type": "Loan",
+     "states": [
+      "out",
+      "late"
+     ],
+     "state_field": "status",
+     "items": "rec.shelf"
+    }
+   ]
+  }
+ ],
+ "receivables": [
+  {
+   "name": "fines",
+   "of": "Loan",
+   "apply": "oldest_first"
+  }
+ ],
+ "follow_ons": [
+  {
+   "after": {
+    "timed": "Loan.status",
+    "to": [
+     "late"
+    ]
+   },
+   "do": [
+    {
+     "charge": {
+      "receivable": "fines",
+      "debtor": "rec.id",
+      "amount": "500",
+      "due": "today"
+     }
+    }
+   ]
+  }
+ ],
+ "uniques": [
+  {
+   "type": "Loan",
+   "fields": [
+    "slot"
+   ],
+   "while": "row.status = 'late'"
+  }
+ ],
+ "derived": [
+  {
+   "field": "Loan.owed",
+   "value": "account.fines(row.id).owed",
+   "worked_out": "live"
+  }
+ ],
+ "views": {
+  "loan": {
+   "route": "GET /loans/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Loan",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Loan",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "shelf": {
+   "route": "GET /shelves/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Shelf",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Shelf",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,579 @@
+{
+ "norm": 1,
+ "name": "A library",
+ "timezone": "Europe/Madrid",
+ "language": "es",
+ "records": {
+  "Author": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "shelf": {
+     "type": "text"
+    },
+    "books": {
+     "type": "int"
+    },
+    "longest": {
+     "type": "int"
+    }
+   }
+  },
+  "Book": {
+   "fields": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    },
+    "title": {
+     "type": "text"
+    },
+    "genre": {
+     "type": "choice",
+     "options": [
+      "novel",
+      "essay",
+      "poetry"
+     ]
+    },
+    "pages": {
+     "type": "int"
+    },
+    "out": {
+     "type": "day"
+    },
+    "author": {
+     "type": "ref",
+     "to": "Author"
+    },
+    "fav": {
+     "type": "bool"
+    },
+    "heavy": {
+     "type": "bool"
+    },
+    "notes": {
+     "type": "list",
+     "items": {
+      "word": {
+       "type": "text",
+       "required": true
+      },
+      "n": {
+       "type": "int"
+      }
+     }
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_author": {
+   "route": "POST /authors",
+   "target": {
+    "type": "Author",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "shelf": {}
+   }
+  },
+  "add_book": {
+   "route": "POST /books",
+   "target": {
+    "type": "Book",
+    "mode": "create"
+   },
+   "input": {
+    "shelf": {},
+    "title": {},
+    "genre": {},
+    "pages": {},
+    "out": {},
+    "author": {},
+    "fav": {},
+    "notes": {}
+   },
+   "answer": "id"
+  },
+  "edit_book": {
+   "route": "PATCH /books/{id}",
+   "target": {
+    "type": "Book",
+    "mode": "change"
+   },
+   "input": {
+    "pages": {},
+    "title": {}
+   },
+   "answer": {
+    "heavy": "heavy"
+   }
+  }
+ },
+ "tallies": [
+  {
+   "name": "by_author",
+   "over": "Book",
+   "where": "row.author = outer.id",
+   "fn": "count"
+  },
+  {
+   "name": "longest",
+   "over": "Book",
+   "where": "row.author = outer.id",
+   "fn": "max",
+   "field": "pages"
+  }
+ ],
+ "derived": [
+  {
+   "field": "Book.heavy",
+   "value": "row.pages > 300",
+   "worked_out": "live"
+  },
+  {
+   "field": "Author.books",
+   "value": "tally.by_author",
+   "worked_out": "live"
+  },
+  {
+   "field": "Author.longest",
+   "value": "tally.longest",
+   "worked_out": "live"
+  }
+ ],
+ "views": {
+  "by_title": {
+   "route": "GET /by-title",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.shelf = input.shelf",
+     "sort": [
+      "title"
+     ],
+     "fields": "title"
+    }
+   }
+  },
+  "by_title_desc": {
+   "route": "GET /by-title-desc",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.shelf = input.shelf",
+     "sort": [
+      "title desc"
+     ],
+     "fields": "title"
+    }
+   }
+  },
+  "by_genre": {
+   "route": "GET /by-genre",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.shelf = input.shelf",
+     "sort": [
+      "genre desc",
+      "pages"
+     ],
+     "fields": {
+      "g": "genre",
+      "p": "pages"
+     }
+    }
+   }
+  },
+  "by_pages": {
+   "route": "GET /by-pages",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.shelf = input.shelf",
+     "sort": [
+      "pages desc"
+     ],
+     "fields": "pages"
+    }
+   }
+  },
+  "by_pages_up": {
+   "route": "GET /by-pages-up",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.shelf = input.shelf",
+     "sort": [
+      "pages asc"
+     ],
+     "fields": "pages"
+    }
+   }
+  },
+  "by_author": {
+   "route": "GET /by-author",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.shelf = input.shelf",
+     "sort": [
+      "author.name",
+      "title"
+     ],
+     "fields": {
+      "a": "author.name",
+      "t": "title"
+     }
+    }
+   }
+  },
+  "by_fav": {
+   "route": "GET /by-fav",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.shelf = input.shelf",
+     "sort": [
+      "fav",
+      "heavy desc"
+     ],
+     "fields": {
+      "f": "fav",
+      "h": "heavy",
+      "p": "pages"
+     }
+    }
+   }
+  },
+  "paged": {
+   "route": "GET /paged",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.shelf = input.shelf",
+     "sort": [
+      "pages"
+     ],
+     "fields": "pages",
+     "page": {
+      "size": 3,
+      "param": "sheet"
+     }
+    }
+   }
+  },
+  "search": {
+   "route": "GET /search",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    },
+    "genre": {
+     "type": "choice",
+     "options": [
+      "novel",
+      "essay",
+      "poetry"
+     ]
+    },
+    "min": {
+     "type": "int"
+    },
+    "max": {
+     "type": "int"
+    },
+    "title": {
+     "type": "text",
+     "clean": [
+      "trim"
+     ]
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.shelf = input.shelf and row.genre = input.genre and row.pages >= input.min and row.pages <= input.max and row.title = input.title",
+     "sort": [
+      "pages"
+     ],
+     "fields": "pages"
+    }
+   }
+  },
+  "either": {
+   "route": "GET /either",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    },
+    "genre": {
+     "type": "choice",
+     "options": [
+      "novel",
+      "essay",
+      "poetry"
+     ]
+    },
+    "min": {
+     "type": "int"
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.shelf = input.shelf and (row.genre = input.genre or row.pages >= input.min)",
+     "sort": [
+      "pages"
+     ],
+     "fields": "pages"
+    }
+   }
+  },
+  "whole": {
+   "route": "GET /whole",
+   "params": {
+    "genre": {
+     "type": "choice",
+     "options": [
+      "novel",
+      "essay",
+      "poetry"
+     ]
+    },
+    "min": {
+     "type": "int"
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "where": "row.genre = input.genre and row.fav = true or row.pages >= input.min",
+     "sort": [
+      "pages"
+     ],
+     "fields": "pages"
+    }
+   }
+  },
+  "newest": {
+   "route": "GET /newest",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    },
+    "heavy": {
+     "type": "bool"
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Book",
+     "latest_per": {
+      "by": [
+       "shelf",
+       "genre"
+      ],
+      "order": [
+       "out"
+      ]
+     },
+     "where": "row.shelf = input.shelf and row.heavy = input.heavy",
+     "sort": [
+      "pages"
+     ],
+     "fields": {
+      "g": "genre",
+      "p": "pages"
+     }
+    }
+   }
+  },
+  "numbers": {
+   "route": "GET /numbers",
+   "params": {
+    "shelf": {
+     "type": "text",
+     "required": true
+    },
+    "genre": {
+     "type": "choice",
+     "options": [
+      "novel",
+      "essay",
+      "poetry"
+     ]
+    }
+   },
+   "parts": {
+    "n": {
+     "total": {
+      "over": "Book",
+      "where": "row.shelf = input.shelf and row.genre = input.genre",
+      "fn": "count"
+     }
+    },
+    "kinds": {
+     "total": {
+      "over": "Book",
+      "where": "row.shelf = input.shelf and row.genre = input.genre",
+      "fn": "count_distinct",
+      "field": "genre"
+     }
+    },
+    "sum": {
+     "total": {
+      "over": "Book",
+      "where": "row.shelf = input.shelf and row.genre = input.genre",
+      "fn": "sum",
+      "field": "pages"
+     }
+    },
+    "low": {
+     "total": {
+      "over": "Book",
+      "where": "row.shelf = input.shelf and row.genre = input.genre",
+      "fn": "min",
+      "field": "pages"
+     }
+    },
+    "high": {
+     "total": {
+      "over": "Book",
+      "where": "row.shelf = input.shelf and row.genre = input.genre",
+      "fn": "max",
+      "field": "pages"
+     }
+    },
+    "last": {
+     "total": {
+      "over": "Book",
+      "where": "row.shelf = input.shelf and row.genre = input.genre",
+      "fn": "max",
+      "field": "out"
+     }
+    }
+   }
+  },
+  "book": {
+   "route": "GET /books/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Book",
+     "required": true
+    }
+   },
+   "parts": {
+    "it": {
+     "one": {
+      "type": "Book",
+      "find": {
+       "id": "input.id"
+      },
+      "fields": {
+       "t": "title",
+       "by": {
+        "name": "author.name",
+        "books": "author.books"
+       },
+       "words": {
+        "$list": "notes",
+        "$fields": "word"
+       },
+       "notes": {
+        "$list": "notes",
+        "$fields": {
+         "w": "word",
+         "count": "n"
+        }
+       }
+      }
+     }
+    },
+    "raw": {
+     "one": {
+      "type": "Book",
+      "find": {
+       "id": "input.id"
+      }
+     }
+    }
+   }
+  },
+  "author": {
+   "route": "GET /authors/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Author",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Author",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

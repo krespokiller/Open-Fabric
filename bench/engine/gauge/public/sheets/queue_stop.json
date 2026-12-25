@@ -1,0 +1,349 @@
+{
+ "norm": 1,
+ "name": "A waiting list that stops at the first who cannot",
+ "timezone": "Europe/Madrid",
+ "records": {
+  "Person": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "coins": {
+     "type": "int"
+    }
+   }
+  },
+  "Class": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "seats": {
+     "type": "int",
+     "required": true
+    },
+    "taken": {
+     "type": "int"
+    }
+   }
+  },
+  "Place": {
+   "fields": {
+    "class": {
+     "type": "ref",
+     "to": "Class",
+     "required": true
+    },
+    "person": {
+     "type": "ref",
+     "to": "Person"
+    }
+   }
+  }
+ },
+ "actor": {
+  "type": "Person",
+  "role": "pupil",
+  "admin_key": "SCHOOL_KEY"
+ },
+ "visibility": [
+  {
+   "type": "Person",
+   "rows": [
+    {
+     "roles": [
+      "pupil"
+     ],
+     "where": "row.id = actor.id"
+    }
+   ]
+  },
+  {
+   "type": "Class",
+   "rows": [
+    {
+     "roles": [
+      "pupil"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Place",
+   "rows": [
+    {
+     "roles": [
+      "pupil"
+     ],
+     "where": "row.person = actor.id"
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "add_person": {
+   "route": "POST /people",
+   "target": {
+    "type": "Person",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "take_coins": {
+   "route": "POST /people/{id}/coins",
+   "target": {
+    "type": "Person",
+    "mode": "change"
+   },
+   "input": {
+    "n": {
+     "type": "int",
+     "required": true
+    }
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add_class": {
+   "route": "POST /classes",
+   "target": {
+    "type": "Class",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "seats": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "grow": {
+   "route": "PATCH /classes/{id}",
+   "target": {
+    "type": "Class",
+    "mode": "change"
+   },
+   "input": {
+    "seats": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "join": {
+   "route": "POST /classes/{class}/places",
+   "target": {
+    "type": "Place",
+    "mode": "create"
+   },
+   "input": {
+    "class": {},
+    "on": {
+     "type": "day",
+     "default": "2027-01-01"
+    }
+   },
+   "roles": [
+    "pupil",
+    "admin"
+   ],
+   "set": {
+    "person": "actor.id"
+   },
+   "answer": {
+    "id": "id",
+    "class": "class.name",
+    "status": "status"
+   }
+  },
+  "leave": {
+   "route": "POST /places/{id}/leave",
+   "target": {
+    "type": "Place",
+    "mode": "change"
+   },
+   "answer": {
+    "status": "status"
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Place.status",
+   "states": [
+    "held",
+    "left"
+   ],
+   "initial": "held",
+   "moves": [
+    {
+     "action": "leave",
+     "from": [
+      "held"
+     ],
+     "to": "left"
+    }
+   ]
+  }
+ ],
+ "tallies": [
+  {
+   "name": "taken",
+   "over": "Place",
+   "where": "row.class = new.class and row.status = 'held'",
+   "fn": "count",
+   "limit": {
+    "max": "new.class.seats",
+    "actions": [
+     "join"
+    ],
+    "code": "class_full"
+   }
+  },
+  {
+   "name": "taken_of",
+   "over": "Place",
+   "where": "row.class = outer.id and row.status = 'held'",
+   "fn": "count"
+  }
+ ],
+ "uniques": [
+  {
+   "type": "Place",
+   "fields": [
+    "class",
+    "person"
+   ],
+   "while": "row.status = 'held'",
+   "code": "has_place"
+  }
+ ],
+ "balances": [
+  {
+   "name": "coins",
+   "of": "Person",
+   "unit": "count",
+   "opening": "5",
+   "entries": [
+    {
+     "on": {
+      "action": "join"
+     },
+     "holder": "new.person",
+     "amount": "0 - 2",
+     "when": "new.person is not null",
+     "code": "no_coins"
+    },
+    {
+     "on": {
+      "action": "take_coins"
+     },
+     "holder": "rec.id",
+     "amount": "input.n",
+     "floor": null
+    }
+   ]
+  }
+ ],
+ "derived": [
+  {
+   "field": "Person.coins",
+   "value": "balance.coins(row.id)",
+   "worked_out": "live"
+  },
+  {
+   "field": "Class.taken",
+   "value": "tally.taken_of",
+   "worked_out": "live"
+  }
+ ],
+ "waitings": [
+  {
+   "name": "line",
+   "for": "join",
+   "group": "input.class",
+   "give": "at_once",
+   "if_refused": "stop",
+   "status": 200,
+   "answer": {
+    "place": "id",
+    "class": "group.name",
+    "state": "state"
+   }
+  }
+ ],
+ "views": {
+  "person": {
+   "route": "GET /people/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Person",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Person",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "class": {
+   "route": "GET /classes/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Class",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Class",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "line": {
+   "route": "GET /classes/{id}/line",
+   "roles": [
+    "admin"
+   ],
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Class",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "line.entry",
+     "where": "row.group = input.id",
+     "sort": [
+      "id"
+     ],
+     "fields": {
+      "who": "person.name",
+      "state": "state",
+      "until": "offer_until"
+     }
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,89 @@
+{
+ "norm": 1,
+ "name": "A zone whose clock jumps at midnight",
+ "timezone": "America/Santiago",
+ "records": {
+  "Meter": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "value": {
+     "type": "int"
+    },
+    "read_on": {
+     "type": "day"
+    },
+    "stamp": {
+     "type": "time"
+    },
+    "next": {
+     "type": "time"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_meter": {
+   "route": "POST /meters",
+   "target": {
+    "type": "Meter",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "read": {
+   "route": "POST /meters/{id}/readings",
+   "target": {
+    "type": "Meter",
+    "mode": "change"
+   },
+   "input": {
+    "on": {
+     "type": "day",
+     "required": true
+    },
+    "value": {
+     "type": "int",
+     "required": true
+    }
+   },
+   "clock": {
+    "input": "on",
+    "in_order": true
+   },
+   "set": {
+    "read_on": "today",
+    "stamp": "now"
+   },
+   "errors": {
+    "out_of_order": {
+     "code": "older_reading"
+    }
+   }
+  },
+  "later": {
+   "route": "POST /meters/{id}/later",
+   "target": {
+    "type": "Meter",
+    "mode": "change"
+   },
+   "input": {
+    "from": {
+     "type": "time",
+     "required": true
+    },
+    "n": {
+     "type": "int",
+     "required": true
+    }
+   },
+   "set": {
+    "next": "input.from + days(input.n)"
+   }
+  }
+ }
+}

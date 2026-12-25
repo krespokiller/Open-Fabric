@@ -1,0 +1,66 @@
+[
+{"id": "record/number/a", "mechanism": "Record", "level": 1, "says": "§9.1 «The first in a group of equal `per` values gets `start` (default 1), each next one the highest + 1.» | §9.1 «A refused call uses up no number.»", "sheet": "orders", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/dishes", "body": {"name": "d", "price": 18}, "expect": {"status": 201, "body": {"id": {"$save": "d"}, "price": 18}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/orders", "body": {"branch": "br504", "items": [{"dish": {"$is": "d"}, "qty": 1}]}, "expect": {"status": 201, "body": {"branch": "br504", "number": 100}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/orders", "body": {"branch": "br504z", "items": [{"dish": {"$is": "d"}, "qty": 1}]}, "expect": {"status": 201, "body": {"branch": "br504z", "number": 100}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/orders", "body": {"branch": "br504", "items": [{"dish": {"$is": "d"}, "qty": 1}]}, "expect": {"status": 201, "body": {"branch": "br504", "number": 101}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/orders", "body": {"branch": "br504", "items": []}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/orders", "body": {"branch": "br504", "items": [{"dish": {"$is": "d"}, "qty": 1}]}, "expect": {"status": 201, "body": {"branch": "br504", "number": 102}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/orders", "body": {"branch": "br504z", "items": [{"dish": {"$is": "d"}, "qty": 1}]}, "expect": {"status": 201, "body": {"branch": "br504z", "number": 101}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "GET", "path": "/numbers?branch=br504", "expect": {"status": 200, "body": [100, 101, 102], "match": "exact"}}
+  ]},
+{"id": "record/number-together/b", "mechanism": "Record", "level": 3, "says": "§9.1 «each next one the highest + 1» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "orders", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/dishes", "body": {"name": "d", "price": 7}, "expect": {"status": 201, "body": {"id": {"$save": "d"}, "price": 7}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/orders", "body": {"branch": "tg411", "items": [{"dish": {"$is": "d"}, "qty": 1}]}, "times": 9}], "expect": {"answers": [{"status": 201, "body": {"number": {"$each": [100, 101, 102, 103, 104, 105, 106, 107, 108]}}, "match": "subset", "times": 9}]}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/numbers?branch=tg411", "expect": {"status": 200, "body": [100, 101, 102, 103, 104, 105, 106, 107, 108], "match": "exact"}}
+  ]},
+{"id": "record/list-rules/a", "mechanism": "Record", "level": 1, "says": "§9.1 «two items with the same value that is not `null` are wrong, compared after cleaning» | §9.1 «An item that is not an object is wrong.»", "sheet": "orders", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/dishes", "body": {"name": "d", "price": 62}, "expect": {"status": 201, "body": {"id": {"$save": "d"}, "price": 62}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/dishes", "body": {"name": "e", "price": 72}, "expect": {"status": 201, "body": {"id": {"$save": "e"}, "price": 72}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/dishes", "body": {"name": "f", "price": 33}, "expect": {"status": 201, "body": {"id": {"$save": "f"}, "price": 33}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/dishes", "body": {"name": "g", "price": 85}, "expect": {"status": 201, "body": {"id": {"$save": "g"}, "price": 85}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/orders", "body": {"items": [{"dish": {"$is": "d"}, "qty": 2}, {"dish": {"$is": "e"}, "qty": 2}, {"dish": {"$is": "f"}, "qty": 2}, {"dish": {"$is": "g"}, "qty": 2}]}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/orders", "body": {"items": [{"dish": {"$is": "d"}, "qty": 0}]}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/orders", "body": {"items": [{"$is": "d"}]}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/orders", "body": {"items": [{"dish": {"$is": "d"}}]}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "POST", "path": "/orders", "body": {"items": [{"dish": {"$is": "d"}, "qty": 2}, {"dish": {"$is": "e"}, "qty": 2}, {"dish": {"$is": "f"}, "qty": 2}]}, "expect": {"status": 201, "body": {}, "match": "subset"}}
+  ]},
+{"id": "record/copy-stays/b", "mechanism": "Record", "level": 2, "says": "§9.1 «The engine fills it when the list is stored, and it stays. The caller cannot send it.»", "sheet": "orders", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/dishes", "body": {"name": "d", "price": 739}, "expect": {"status": 201, "body": {"id": {"$save": "d"}, "price": 739}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/dishes", "body": {"name": "e", "price": 740}, "expect": {"status": 201, "body": {"id": {"$save": "e"}, "price": 740}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/orders", "body": {"items": [{"dish": {"$is": "e"}, "qty": 3, "price": 1}, {"dish": {"$is": "d"}, "qty": 2}]}, "expect": {"status": 201, "body": {"id": {"$save": "o"}, "items": [{"dish": {"$is": "e"}, "qty": 3, "price": 740}, {"dish": {"$is": "d"}, "qty": 2, "price": 739}]}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "PATCH", "path": "/dishes/<d>", "body": {"price": 784}, "expect": {"status": 200, "body": {"price": 784}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/orders/<o>", "expect": {"status": 200, "body": {"items": [{"dish": {"$is": "e"}, "qty": 3, "price": 740}, {"dish": {"$is": "d"}, "qty": 2, "price": 739}]}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/orders", "body": {"items": [{"dish": {"$is": "d"}, "qty": 1}]}, "expect": {"status": 201, "body": {"items": [{"dish": {"$is": "d"}, "qty": 1, "price": 784}]}, "match": "subset"}}
+  ]},
+{"id": "record/total/a", "mechanism": "Record", "level": 2, "says": "§9.1 «the sum of the field over the items, `null` as 0»", "sheet": "orders", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/splits", "body": {"shares": [{"who": "ana", "pct": 55}, {"who": "leo", "pct": 45}, {"who": "eva", "pct": null}]}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/splits", "body": {"shares": [{"who": "ana", "pct": 55}, {"who": "leo", "pct": 46}]}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/splits", "body": {"shares": [{"who": "ana", "pct": 55}, {"who": " ANA ", "pct": 45}]}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/splits", "body": {}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}}
+  ]},
+{"id": "record/at-least/a", "mechanism": "Record", "level": 2, "says": "§9.1 «at least `n` items satisfy `where`; checked only if `when` is true or missing»", "sheet": "orders", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/trips", "body": {"kind": "school", "people": [{"name": "p0", "adult": true}, {"name": "p1", "adult": false}, {"name": "p2", "adult": false}]}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/trips", "body": {"kind": "school", "people": [{"name": "p0", "adult": true}, {"name": "p1", "adult": false}, {"name": "p2", "adult": true}]}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/trips", "body": {"kind": "family", "people": [{"name": "p0", "adult": false}]}, "expect": {"status": 201, "body": {"kind": "family"}, "match": "subset"}}
+  ]},
+{"id": "record/items-with-type/b", "mechanism": "Record", "level": 2, "says": "§9.1 «each item is a record of type `I`, with its own `id`» | §9.23 «(for an `items_type`, also `id`, without the `parent`)»", "sheet": "orders", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/invoices", "body": {"title": "I", "lines": [{"what": "w0", "cents": 81}, {"what": "w1", "cents": 329}, {"what": "w2", "cents": 5802}]}, "expect": {"status": 201, "body": {"id": {"$save": "i"}, "title": "I", "lines": [{"id": {"$save": "l0"}, "what": "w0", "cents": 81, "paid": false}, {"id": {"$save": "l1"}, "what": "w1", "cents": 329, "paid": false}, {"id": {"$save": "l2"}, "what": "w2", "cents": 5802, "paid": false}]}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/lines/<l2>/pay", "expect": {"status": 200, "body": {"id": {"$is": "l2"}, "paid": true, "invoice": {"$is": "i"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/invoices/<i>", "expect": {"status": 200, "body": {"lines": [{"id": {"$is": "l0"}, "what": "w0", "cents": 81, "paid": false}, {"id": {"$is": "l1"}, "what": "w1", "cents": 329, "paid": false}, {"id": {"$is": "l2"}, "what": "w2", "cents": 5802, "paid": true}]}, "match": "subset"}}
+  ]},
+{"id": "record/bad-record/a", "mechanism": "Record", "level": 2, "says": "§9.1 «on the final `new` at step 12 (`bad_record`)» | §9.1 «If that value is `null` when the call runs: `bad_record`.»", "sheet": "orders", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/gaps", "body": {"a": 65, "b": 15}, "expect": {"status": 201, "body": {"diff": 50}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/gaps", "body": {"a": 15, "b": 16}, "expect": {"status": 409, "body": {"error": "bad_record", "message": "bad_record"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/gaps", "body": {"a": 15}, "expect": {"status": 409, "body": {"error": "bad_record", "message": "bad_record"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/gaps", "body": {"a": 15, "b": 15}, "expect": {"status": 201, "body": {"diff": 0}, "match": "subset"}}
+  ]},
+{"id": "record/default/b", "mechanism": "Record", "level": 1, "says": "§9.1 «literal, used when a record is created and nothing gives the field» | §9.4 «it is wrong if it is `required`»", "sheet": "orders", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/logs", "body": {}, "expect": {"status": 201, "body": {"what": "nothing", "must": 4}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/logs", "body": {"must": 0}, "expect": {"status": 201, "body": {"what": "nothing", "must": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/logs", "body": {"must": null}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}}
+  ]},
+{"id": "record/item-as-target", "mechanism": "Record", "level": 1, "says": "§9.1 «can be target only of actions with mode `change`»", "sheet": "orders", "refused": {"exit": 2, "code": "bad_pair"}, "change": [{"at": "/actions/add_line", "value": {"route": "POST /lines", "target": {"type": "Line", "mode": "create"}, "input": {"invoice": {}, "what": {}, "cents": {}}}}]},
+{"id": "record/option-twice", "mechanism": "Record", "level": 1, "says": "§9.1 «words, all different (load `duplicate_name`)»", "sheet": "tiny", "refused": {"exit": 2, "code": "duplicate_name"}, "change": [{"at": "/records/Counter/fields/k/options", "value": ["a", "b", "a"]}]},
+{"id": "record/id-declared", "mechanism": "Record", "level": 1, "says": "§9.1 «`id` and `created` exist in every type and cannot be declared (load `duplicate_name`)»", "sheet": "tiny", "refused": {"exit": 2, "code": "duplicate_name"}, "change": [{"at": "/records/Counter/fields/created", "value": {"type": "time"}}]}
+]

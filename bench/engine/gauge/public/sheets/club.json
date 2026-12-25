@@ -1,0 +1,461 @@
+{
+ "norm": 1,
+ "name": "A club with members and notes",
+ "timezone": "Europe/Paris",
+ "records": {
+  "Member": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true,
+     "clean": [
+      "trim"
+     ],
+     "length": {
+      "min": 1,
+      "max": 60
+     }
+    },
+    "level": {
+     "type": "choice",
+     "options": [
+      "basic",
+      "gold"
+     ],
+     "required": true,
+     "default": "basic"
+    },
+    "banned": {
+     "type": "bool",
+     "required": true,
+     "default": false
+    }
+   }
+  },
+  "Note": {
+   "fields": {
+    "owner": {
+     "type": "ref",
+     "to": "Member",
+     "required": true
+    },
+    "title": {
+     "type": "text",
+     "required": true
+    },
+    "body": {
+     "type": "text"
+    },
+    "pin": {
+     "type": "text"
+    },
+    "open": {
+     "type": "bool",
+     "required": true,
+     "default": false
+    },
+    "marks": {
+     "type": "list",
+     "items": {
+      "mark": {
+       "type": "text",
+       "required": true
+      }
+     }
+    }
+   }
+  },
+  "Reply": {
+   "fields": {
+    "note": {
+     "type": "ref",
+     "to": "Note",
+     "required": true
+    },
+    "author": {
+     "type": "ref",
+     "to": "Member",
+     "required": true
+    },
+    "words": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
+  "Badge": {
+   "fields": {
+    "label": {
+     "type": "text",
+     "required": true
+    }
+   }
+  }
+ },
+ "actor": {
+  "type": "Member",
+  "role_field": "level",
+  "admin_key": "CLUB_ADMIN_KEY",
+  "blocked_when": "row.banned = true"
+ },
+ "visibility": [
+  {
+   "type": "Member",
+   "rows": [
+    {
+     "roles": [
+      "basic",
+      "gold"
+     ],
+     "where": "row.id = actor.id"
+    }
+   ]
+  },
+  {
+   "type": "Note",
+   "rows": [
+    {
+     "roles": [
+      "basic"
+     ],
+     "where": "row.owner = actor.id or row.open = true"
+    },
+    {
+     "roles": [
+      "gold"
+     ]
+    },
+    {
+     "roles": [
+      "public"
+     ],
+     "where": "row.open = true"
+    }
+   ],
+   "hide": [
+    {
+     "fields": [
+      "pin"
+     ],
+     "roles": [
+      "basic",
+      "public"
+     ]
+    },
+    {
+     "fields": [
+      "marks",
+      "body"
+     ],
+     "roles": [
+      "gold"
+     ],
+     "when": "row.open = false"
+    }
+   ]
+  },
+  {
+   "type": "Reply",
+   "rows": [
+    {
+     "roles": [
+      "basic",
+      "gold"
+     ]
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "join": {
+   "route": "POST /members",
+   "target": {
+    "type": "Member",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "public",
+    "admin"
+   ]
+  },
+  "set_level": {
+   "route": "POST /members/{id}/level",
+   "target": {
+    "type": "Member",
+    "mode": "change"
+   },
+   "input": {
+    "level": {
+     "type": "choice",
+     "options": [
+      "basic",
+      "gold"
+     ],
+     "required": true
+    }
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "ban": {
+   "route": "POST /members/{id}/ban",
+   "target": {
+    "type": "Member",
+    "mode": "change"
+   },
+   "input": {
+    "banned": {
+     "type": "bool",
+     "required": true
+    }
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "write": {
+   "route": "POST /notes",
+   "target": {
+    "type": "Note",
+    "mode": "create"
+   },
+   "input": {
+    "title": {},
+    "body": {},
+    "pin": {},
+    "open": {},
+    "marks": {}
+   },
+   "roles": [
+    "basic",
+    "gold"
+   ],
+   "set": {
+    "owner": "actor.id"
+   }
+  },
+  "edit_note": {
+   "route": "PATCH /notes/{id}",
+   "target": {
+    "type": "Note",
+    "mode": "change"
+   },
+   "input": {
+    "title": {},
+    "open": {}
+   },
+   "roles": [
+    "basic",
+    "gold"
+   ]
+  },
+  "give_note": {
+   "route": "POST /notes/{id}/give",
+   "target": {
+    "type": "Note",
+    "mode": "change"
+   },
+   "input": {
+    "to": {
+     "type": "ref",
+     "to": "Member",
+     "required": true
+    }
+   },
+   "roles": [
+    "admin",
+    "basic"
+   ],
+   "set": {
+    "owner": "input.to"
+   }
+  },
+  "stamp": {
+   "route": "POST /notes/{id}/stamp",
+   "target": {
+    "type": "Note",
+    "mode": "change"
+   },
+   "input": {
+    "word": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "roles": [
+    "basic"
+   ],
+   "reach": "any",
+   "set": {
+    "body": "input.word"
+   },
+   "answer": {
+    "id": "id",
+    "body": "body",
+    "pin": "pin"
+   }
+  },
+  "reply": {
+   "route": "POST /replies",
+   "target": {
+    "type": "Reply",
+    "mode": "create"
+   },
+   "input": {
+    "note": {},
+    "words": {}
+   },
+   "roles": [
+    "basic",
+    "gold"
+   ],
+   "set": {
+    "author": "actor.id"
+   },
+   "answer": {
+    "id": "id",
+    "note": "note",
+    "title": "note.title",
+    "pin": "note.pin",
+    "owner": "note.owner",
+    "owner_name": "note.owner.name"
+   }
+  },
+  "add_badge": {
+   "route": "POST /badges",
+   "target": {
+    "type": "Badge",
+    "mode": "create"
+   },
+   "input": {
+    "label": {}
+   }
+  }
+ },
+ "views": {
+  "notes": {
+   "route": "GET /notes",
+   "roles": [
+    "public",
+    "basic",
+    "gold",
+    "admin"
+   ],
+   "params": {
+    "title": {
+     "type": "text"
+    },
+    "pin": {
+     "type": "text"
+    }
+   },
+   "parts": {
+    "notes": {
+     "list": {
+      "over": "Note",
+      "where": "row.title = input.title and row.pin = input.pin",
+      "sort": [
+       "id"
+      ],
+      "fields": {
+       "body": "body",
+       "pin": "pin",
+       "marks": "marks"
+      }
+     }
+    },
+    "total": {
+     "total": {
+      "over": "Note",
+      "where": "row.title = input.title and row.pin = input.pin",
+      "fn": "count"
+     }
+    }
+   }
+  },
+  "note": {
+   "route": "GET /notes/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Note",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Note",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   },
+   "roles": [
+    "public",
+    "basic",
+    "gold",
+    "admin"
+   ]
+  },
+  "replies": {
+   "route": "GET /replies",
+   "params": {
+    "words": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Reply",
+     "where": "row.words = input.words",
+     "sort": [
+      "id"
+     ],
+     "fields": {
+      "title": "note.title",
+      "note": "note"
+     }
+    }
+   }
+  },
+  "badges": {
+   "route": "GET /badges",
+   "params": {
+    "label": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Badge",
+     "where": "row.label = input.label",
+     "fields": "label"
+    }
+   }
+  },
+  "member": {
+   "route": "GET /members/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Member",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Member",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

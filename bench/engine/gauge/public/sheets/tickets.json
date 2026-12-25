@@ -1,0 +1,368 @@
+{
+ "norm": 1,
+ "name": "Tickets with states",
+ "timezone": "UTC",
+ "records": {
+  "Agent": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
+  "Ticket": {
+   "fields": {
+    "title": {
+     "type": "text",
+     "required": true
+    },
+    "due": {
+     "type": "time"
+    },
+    "points": {
+     "type": "int",
+     "default": 0
+    },
+    "closed_at": {
+     "type": "time"
+    },
+    "expired_at": {
+     "type": "time"
+    },
+    "closer": {
+     "type": "ref",
+     "to": "Agent"
+    }
+   }
+  }
+ },
+ "actor": {
+  "type": "Agent",
+  "role": "agent",
+  "admin_key": "TICKETS_KEY",
+  "header": "X-Api-Key",
+  "prefix": ""
+ },
+ "visibility": [
+  {
+   "type": "Ticket",
+   "rows": [
+    {
+     "roles": [
+      "agent"
+     ]
+    }
+   ]
+  },
+  {
+   "type": "Agent",
+   "rows": [
+    {
+     "roles": [
+      "agent"
+     ]
+    }
+   ]
+  }
+ ],
+ "actions": {
+  "hire": {
+   "route": "POST /agents",
+   "target": {
+    "type": "Agent",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
+  "add": {
+   "route": "POST /tickets",
+   "target": {
+    "type": "Ticket",
+    "mode": "create"
+   },
+   "input": {
+    "title": {},
+    "due": {},
+    "points": {}
+   }
+  },
+  "edit": {
+   "route": "PATCH /tickets/{id}",
+   "target": {
+    "type": "Ticket",
+    "mode": "change"
+   },
+   "input": {
+    "title": {},
+    "due": {},
+    "points": {}
+   }
+  },
+  "open": {
+   "route": "POST /tickets/{id}/open",
+   "target": {
+    "type": "Ticket",
+    "mode": "change"
+   }
+  },
+  "pause": {
+   "route": "POST /tickets/{id}/pause",
+   "target": {
+    "type": "Ticket",
+    "mode": "change"
+   }
+  },
+  "close": {
+   "route": "POST /tickets/{id}/close",
+   "target": {
+    "type": "Ticket",
+    "mode": "change"
+   }
+  },
+  "poke": {
+   "route": "POST /tickets/{id}/poke",
+   "target": {
+    "type": "Ticket",
+    "mode": "change"
+   }
+  },
+  "route_it": {
+   "route": "POST /tickets/{id}/route",
+   "target": {
+    "type": "Ticket",
+    "mode": "change"
+   }
+  },
+  "bill": {
+   "route": "POST /tickets/{id}/bill",
+   "target": {
+    "type": "Ticket",
+    "mode": "change"
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Ticket.status",
+   "states": [
+    "new",
+    "open",
+    "paused",
+    "closed",
+    "expired",
+    "big",
+    "small"
+   ],
+   "initial": "new",
+   "moves": [
+    {
+     "action": "open",
+     "from": [
+      "new",
+      "paused"
+     ],
+     "to": "open"
+    },
+    {
+     "action": "pause",
+     "from": [
+      "open"
+     ],
+     "to": "paused",
+     "when": "rec.points > 0",
+     "max_times": 2
+    },
+    {
+     "action": "close",
+     "from": [
+      "new"
+     ],
+     "to": "closed",
+     "roles": [
+      "admin"
+     ]
+    },
+    {
+     "action": "close",
+     "from": [
+      "open",
+      "paused"
+     ],
+     "to": "closed",
+     "as_is": "rec.status = 'closed'"
+    },
+    {
+     "action": "poke",
+     "from": [
+      "open"
+     ],
+     "to": "open",
+     "max_times": 3
+    },
+    {
+     "action": "route_it",
+     "from": [
+      "new",
+      "open"
+     ],
+     "to": "big",
+     "when": "rec.points >= 50"
+    },
+    {
+     "action": "route_it",
+     "from": [
+      "new",
+      "open"
+     ],
+     "to": "small"
+    },
+    {
+     "action": "bill",
+     "from": [
+      "open",
+      "closed"
+     ],
+     "to": "open"
+    }
+   ],
+   "timed": [
+    {
+     "from": [
+      "open"
+     ],
+     "at": "row.due",
+     "to": "expired"
+    },
+    {
+     "from": [
+      "new"
+     ],
+     "at": "row.created + 3d",
+     "to": "closed"
+    }
+   ],
+   "code": "wrong_state"
+  },
+  {
+   "field": "Ticket.billing",
+   "states": [
+    "unbilled",
+    "billed"
+   ],
+   "initial": "unbilled",
+   "moves": [
+    {
+     "action": "bill",
+     "from": [
+      "unbilled"
+     ],
+     "to": "billed"
+    }
+   ],
+   "status": 422,
+   "code": "already_billed"
+  }
+ ],
+ "guards": [
+  {
+   "actions": [
+    "edit"
+   ],
+   "require": "new.points <= 100",
+   "error": "invalid",
+   "code": "too_many_points"
+  },
+  {
+   "actions": [
+    "edit"
+   ],
+   "require": "new.points >= rec.points",
+   "roles": [
+    "agent"
+   ],
+   "error": "forbidden"
+  },
+  {
+   "actions": [
+    "edit"
+   ],
+   "require": "new.due > now",
+   "when": "input.due is not null",
+   "code": "past"
+  }
+ ],
+ "derived": [
+  {
+   "field": "Ticket.closed_at",
+   "value": "now",
+   "worked_out": {
+    "on": [
+     {
+      "move": "Ticket.status",
+      "to": [
+       "closed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "field": "Ticket.closer",
+   "value": "actor.id",
+   "worked_out": {
+    "on": [
+     {
+      "move": "Ticket.status",
+      "from": [
+       "open",
+       "paused"
+      ],
+      "to": [
+       "closed"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "field": "Ticket.expired_at",
+   "value": "now",
+   "worked_out": {
+    "on": [
+     {
+      "timed": "Ticket.status",
+      "to": [
+       "expired"
+      ]
+     }
+    ]
+   }
+  }
+ ],
+ "views": {
+  "ticket": {
+   "route": "GET /tickets/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Ticket",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Ticket",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

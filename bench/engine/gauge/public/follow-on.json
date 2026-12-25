@@ -1,0 +1,65 @@
+[
+{"id": "follow-on/each-and-row/b", "mechanism": "Follow-on", "level": 2, "says": "§9.21 «**`row` is that record as it is just before this entry changes it, and stays so for the whole `do`**» | §9.21 «All `{move: {field, to}}` and `{set: {f: expr}}` together make one change»", "sheet": "tours", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Eva"}, "expect": {"status": 201, "body": {"id": {"$save": "eva"}, "points": 100, "notices": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Leo"}, "expect": {"status": 201, "body": {"id": {"$save": "leo"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/kits", "body": {"name": "k", "left": 5}, "expect": {"status": 201, "body": {"id": {"$save": "k"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/guides", "body": {"name": "g"}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/tours", "body": {"name": "T", "day": "2027-05-10", "until": "2027-05-12"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "on"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/bookings", "body": {"tour": {"$is": "t"}, "walker": {"$is": "eva"}, "price": 6}, "expect": {"status": 201, "body": {"id": {"$save": "x"}, "status": "booked"}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/bookings", "body": {"tour": {"$is": "t"}, "walker": {"$is": "leo"}, "price": 7}, "expect": {"status": 201, "body": {"id": {"$save": "y"}, "status": "booked"}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/bookings", "body": {"tour": {"$is": "t"}, "walker": {"$is": "eva"}, "price": 3}, "expect": {"status": 201, "body": {"id": {"$save": "z"}, "status": "booked"}, "match": "subset"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "POST", "path": "/bookings/<z>/cancel", "expect": {"status": 200, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "POST", "path": "/tours/<t>/call-off", "expect": {"status": 200, "body": {"id": {"$is": "t"}, "name": "T", "day": "2027-05-10", "until": "2027-05-12", "sponsor": null, "status": "off"}, "match": "exact"}},
+   {"at": "2027-03-01T10:11:00Z", "method": "GET", "path": "/tours/<t>/notices", "expect": {"status": 200, "body": [{"was": "booked", "price": 6, "memo": null, "who": "Eva"}, {"was": "booked", "price": 7, "memo": null, "who": "Leo"}], "match": "exact"}},
+   {"at": "2027-03-01T10:12:00Z", "method": "GET", "path": "/tours/<t>/bookings", "expect": {"status": 200, "body": [{"status": "cancelled", "memo": "called off", "on": "2027-03-01"}, {"status": "cancelled", "memo": "called off", "on": "2027-03-01"}, {"status": "cancelled", "memo": null, "on": "2027-03-01"}], "match": "exact"}},
+   {"at": "2027-03-01T10:13:00Z", "method": "GET", "path": "/walkers/<eva>", "expect": {"status": 200, "body": {"points": 100, "notices": 1}, "match": "subset"}},
+   {"at": "2027-03-01T10:14:00Z", "method": "POST", "path": "/tours/<t>/call-off", "expect": {"status": 409, "body": {"error": "bad_state", "message": "bad_state"}, "match": "exact"}}
+  ]},
+{"id": "follow-on/when-and-entry/a", "mechanism": "Follow-on", "level": 2, "says": "§9.21 «any refusal refuses the whole call» | §9.21 «work out `when`»", "sheet": "tours", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Eva"}, "expect": {"status": 201, "body": {"id": {"$save": "eva"}, "points": 100, "notices": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Leo"}, "expect": {"status": 201, "body": {"id": {"$save": "leo"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/kits", "body": {"name": "k", "left": 5}, "expect": {"status": 201, "body": {"id": {"$save": "k"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/guides", "body": {"name": "g"}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/tours", "body": {"name": "T", "day": "2027-05-10", "until": "2027-05-12"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "on"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/tours", "body": {"name": "S", "day": "2027-05-10", "until": "2027-05-12", "sponsor": {"$is": "leo"}}, "expect": {"status": 201, "body": {"id": {"$save": "t"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/bookings", "body": {"tour": {"$is": "t"}, "walker": {"$is": "leo"}, "price": 40}, "expect": {"status": 201, "body": {"id": {"$save": "x"}, "status": "booked"}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/tours/<t>/call-off", "expect": {"status": 200, "body": {"status": "off"}, "match": "subset"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "GET", "path": "/walkers/<leo>", "expect": {"status": 200, "body": {"points": 40, "notices": 1}, "match": "subset"}}
+  ]},
+{"id": "follow-on/final-state/b", "mechanism": "Follow-on", "level": 2, "says": "§9.21 «If the record is already in that state there is no move. If it is in a **final** state: `final_state`.»", "sheet": "tours", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Eva"}, "expect": {"status": 201, "body": {"id": {"$save": "eva"}, "points": 100, "notices": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Leo"}, "expect": {"status": 201, "body": {"id": {"$save": "leo"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/kits", "body": {"name": "k", "left": 5}, "expect": {"status": 201, "body": {"id": {"$save": "k"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/guides", "body": {"name": "g"}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/tours", "body": {"name": "T", "day": "2027-05-10", "until": "2027-05-12"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "on"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/bookings", "body": {"tour": {"$is": "t"}, "walker": {"$is": "eva"}, "price": 20}, "expect": {"status": 201, "body": {"id": {"$save": "x"}, "status": "booked"}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/bookings", "body": {"tour": {"$is": "t"}, "walker": {"$is": "eva"}, "price": 30}, "expect": {"status": 201, "body": {"id": {"$save": "y"}, "status": "booked"}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/bookings/<x>/cancel", "expect": {"status": 200, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "POST", "path": "/bookings/<y>/finish", "expect": {"status": 200, "body": {"status": "done"}, "match": "subset"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "POST", "path": "/tours/<t>/wipe", "expect": {"status": 409, "body": {"error": "final_state", "message": "final_state"}, "match": "exact"}},
+   {"at": "2027-03-01T10:11:00Z", "method": "GET", "path": "/walkers/<eva>", "expect": {"status": 200, "body": {"points": 77}, "match": "subset"}}
+  ]},
+{"id": "follow-on/together/a", "mechanism": "Follow-on", "level": 3, "says": "§9.21 «find all records that satisfy `where` now, after the writes so far» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "tours", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Eva"}, "expect": {"status": 201, "body": {"id": {"$save": "eva"}, "points": 100, "notices": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/walkers", "body": {"name": "Leo"}, "expect": {"status": 201, "body": {"id": {"$save": "leo"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/kits", "body": {"name": "k", "left": 5}, "expect": {"status": 201, "body": {"id": {"$save": "k"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/guides", "body": {"name": "g"}, "expect": {"status": 201, "body": {"id": {"$save": "g"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/tours", "body": {"name": "T", "day": "2027-05-10", "until": "2027-05-12"}, "expect": {"status": 201, "body": {"id": {"$save": "t"}, "status": "on"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/bookings", "body": {"tour": {"$is": "t"}, "walker": {"$is": "eva"}, "price": 20, "kit": {"$is": "k"}}, "expect": {"status": 201, "body": {"id": {"$save": "x"}, "status": "booked"}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/bookings", "body": {"tour": {"$is": "t"}, "walker": {"$is": "eva"}, "price": 30, "kit": {"$is": "k"}}, "expect": {"status": 201, "body": {"id": {"$save": "y"}, "status": "booked"}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/tours/<t>/call-off", "times": 5}], "expect": {"answers": [{"status": 200, "body": {"status": "off"}, "match": "subset", "times": 1}, {"status": 409, "body": {"error": "bad_state", "message": "bad_state"}, "match": "exact", "times": 4}]}},
+   {"at": "2027-03-01T10:09:00Z", "method": "GET", "path": "/walkers/<eva>", "expect": {"status": 200, "body": {"points": 100}, "match": "subset"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "GET", "path": "/kits/<k>", "expect": {"status": 200, "body": {"left": 5}, "match": "subset"}}
+  ]},
+{"id": "follow-on/charge-by-the-clock/b", "mechanism": "Follow-on", "level": 2, "says": "§9.21 «It fires for the target of the action, or for a record that makes a timed move» | §8.2 «the same, only if the clock made the move»", "sheet": "loans", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/shelves", "body": {"name": "s", "left": 6}, "expect": {"status": 201, "body": {"id": {"$save": "s"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/loans", "body": {"who": "a", "slot": null, "due": "2027-03-10T12:34:00Z", "shelf": {"$is": "s"}}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "status": "out", "owed": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/shelves/<s>", "expect": {"status": 200, "body": {"left": 5}, "match": "subset"}},
+   {"at": "2027-03-10T14:03:00Z", "method": "GET", "path": "/loans/<a>", "expect": {"status": 200, "body": {"status": "late", "owed": 500}, "match": "subset"}},
+   {"at": "2027-03-10T14:03:00Z", "method": "POST", "path": "/loans/<a>/wear", "expect": {"status": 200, "body": {"status": "late", "care": "worn"}, "match": "subset"}},
+   {"at": "2027-03-10T14:03:00Z", "method": "GET", "path": "/shelves/<s>", "expect": {"status": 200, "body": {"left": 5}, "match": "subset"}},
+   {"at": "2027-03-10T14:04:00Z", "method": "GET", "path": "/shelves/<s>", "expect": {"status": 200, "body": {"left": 6}, "match": "subset"}},
+   {"at": "2027-03-10T14:05:00Z", "method": "GET", "path": "/loans/<a>", "expect": {"status": 200, "body": {"status": "lost", "care": "worn", "owed": 500}, "match": "subset"}}
+  ]},
+{"id": "follow-on/move-without-each", "mechanism": "Follow-on", "level": 1, "says": "§9.21 «They need `each` (load `bad_pair`).»", "sheet": "tours", "refused": {"exit": 2, "code": "bad_pair"}, "change": [{"at": "/follow_ons/2/each"}]}
+]

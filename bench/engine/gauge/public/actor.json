@@ -1,0 +1,50 @@
+[
+{"id": "actor/who-calls/a", "mechanism": "Actor", "level": 1, "says": "§9.2 «If `public` is not written in `roles` of the action or view: `no_key`.» | §9.2 «is `bad_key`, also where `public` may call»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": "ann"}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "level": "basic", "key": {"$save": "ann"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/notes", "body": {"title": "t"}, "expect": {"status": 401, "body": {"error": "no_key", "message": "no_key"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/members", "headers": {"Authorization": "Bearer xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"}, "body": {"name": "q"}, "expect": {"status": 401, "body": {"error": "bad_key", "message": "bad_key"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/badges?label=1", "expect": {"status": 401, "body": {"error": "no_key", "message": "no_key"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/badges?label=1", "headers": {"Authorization": "Basic <ann>"}, "expect": {"status": 401, "body": {"error": "bad_key", "message": "bad_key"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/badges?label=1", "headers": {"Authorization": ["Bearer <ann>", "Bearer <ann>"]}, "expect": {"status": 401, "body": {"error": "bad_key", "message": "bad_key"}, "match": "exact"}}
+  ]},
+{"id": "actor/prefix/a", "mechanism": "Actor", "level": 2, "says": "§9.2 «compared without looking at capitals; can be empty). Spaces around it are cut off.»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": "ann"}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "level": "basic", "key": {"$save": "ann"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/badges?label=zz1", "headers": {"Authorization": "bearer <ann>"}, "expect": {"status": 200, "body": [], "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/badges?label=zz1", "headers": {"Authorization": "Bearer   <ann>"}, "expect": {"status": 200, "body": [], "match": "exact"}}
+  ]},
+{"id": "actor/roles/a", "mechanism": "Actor", "level": 1, "says": "§8.1 «The role is in `roles` of the action» | §9.2 «**`roles` missing** in an action or view: every caller with a key. `public` has to be written.»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": "ann"}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "level": "basic", "key": {"$save": "ann"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "ann", "method": "POST", "path": "/members/<ann_id>/ban", "body": {"banned": true}, "expect": {"status": 403, "body": {"error": "forbidden_role", "message": "forbidden_role"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/notes", "body": {"title": "t"}, "expect": {"status": 403, "body": {"error": "forbidden_role", "message": "forbidden_role"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "ann", "method": "POST", "path": "/badges", "body": {"label": "b"}, "expect": {"status": 201, "body": {"id": {"$save": "x"}, "label": "b"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/badges", "body": {"label": "b"}, "expect": {"status": 401, "body": {"error": "no_key", "message": "no_key"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "as": "ann", "method": "POST", "path": "/members", "body": {"name": "m"}, "expect": {"status": 403, "body": {"error": "forbidden_role", "message": "forbidden_role"}, "match": "exact"}}
+  ]},
+{"id": "actor/role-now/a", "mechanism": "Actor", "level": 2, "says": "§9.2 «The role is read in each call; if `role_field` changes, the next call has the new role.»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": "ann"}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "level": "basic", "key": {"$save": "ann"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/members", "body": {"name": "bob"}, "expect": {"status": 201, "body": {"id": {"$save": "bob_id"}, "level": "basic", "key": {"$save": "bob"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "ann", "method": "POST", "path": "/notes", "body": {"title": "rn8214", "body": "B"}, "expect": {"status": 201, "body": {"id": {"$save": "n"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "bob", "method": "GET", "path": "/notes?title=rn8214", "expect": {"status": 200, "body": {"total": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "admin", "method": "POST", "path": "/members/<bob_id>/level", "body": {"level": "gold"}, "expect": {"status": 200, "body": {"level": "gold"}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "as": "bob", "method": "GET", "path": "/notes?title=rn8214", "expect": {"status": 200, "body": {"total": 1}, "match": "subset"}}
+  ]},
+{"id": "actor/blocked/b", "mechanism": "Actor", "level": 2, "says": "§9.2 «a record for which `blocked_when` is true, is `bad_key`»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": "ann"}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "level": "basic", "key": {"$save": "ann"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "admin", "method": "POST", "path": "/members/<ann_id>/ban", "body": {"banned": true}, "expect": {"status": 200, "body": {"banned": true}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "ann", "method": "GET", "path": "/notes", "expect": {"status": 401, "body": {"error": "bad_key", "message": "bad_key"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "admin", "method": "POST", "path": "/members/<ann_id>/ban", "body": {"banned": false}, "expect": {"status": 200, "body": {"banned": false}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "ann", "method": "GET", "path": "/badges?label=zz1", "expect": {"status": 200, "body": [], "match": "exact"}}
+  ]},
+{"id": "actor/join-together/b", "mechanism": "Actor", "level": 3, "says": "§9.2 «the engine makes 32 random bytes from a secure source» | §9.5 «`public`, which is one caller for all who have no key»", "sheet": "wallets", "moment": true, "calls": [
+   {"together": true, "calls": [{"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/people", "body": {"name": "P"}, "times": 8}], "expect": {"answers": [{"status": 201, "body": {"id": {"$distinct": "ids"}, "key": {"$distinct": "keys"}}, "match": "subset", "times": 8}]}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/people", "headers": {"X-Join-Id": "j886068"}, "body": {"name": "Q"}, "expect": {"status": 201, "body": {"id": {"$save": "q"}, "key": {"$save": "kq"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/people", "headers": {"X-Join-Id": "j886068"}, "body": {"name": "Q"}, "expect": {"status": 201, "body": {"id": {"$is": "q"}, "name": "Q", "purse": 0, "key": null}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "kq", "method": "GET", "path": "/people/<q>", "expect": {"status": 200, "body": {"name": "Q", "purse": 0}, "match": "subset"}}
+  ]},
+{"id": "actor/key-once", "mechanism": "Actor", "level": 1, "says": "§9.2 «writes them as 43 characters of base64url without padding» | §9.2 «The path `key` of the answer of that action gives it, once.»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": " Ann "}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "name": "Ann", "level": "basic", "banned": false, "key": {"$match": "^[A-Za-z0-9_-]{43}$", "$save": "ann"}}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "as": "ann", "method": "GET", "path": "/members/<ann_id>", "expect": {"status": 200, "body": {"id": {"$is": "ann_id"}, "name": "Ann", "level": "basic", "banned": false}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/members/<ann_id>/level", "body": {"level": "gold"}, "expect": {"status": 200, "body": {"id": {"$is": "ann_id"}, "name": "Ann", "level": "gold", "banned": false}, "match": "exact"}}
+  ]},
+{"id": "actor/role-of-the-engine", "mechanism": "Actor", "level": 1, "says": "§9.2 «`admin` and `public` are roles of the engine and cannot be among them (load `duplicate_name`)»", "sheet": "club", "refused": {"exit": 2, "code": "duplicate_name"}, "change": [{"at": "/records/Member/fields/level/options", "value": ["basic", "gold", "admin"]}, {"at": "/actions/set_level/input/level/options", "value": ["basic", "gold"]}]}
+]

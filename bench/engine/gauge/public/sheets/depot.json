@@ -1,0 +1,256 @@
+{
+ "norm": 1,
+ "name": "A depot that gives out codes",
+ "timezone": "UTC",
+ "records": {
+  "Box": {
+   "fields": {
+    "note": {
+     "type": "text"
+    },
+    "pin": {
+     "type": "text"
+    }
+   }
+  },
+  "Door": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "pin": {
+     "type": "text"
+    },
+    "used": {
+     "type": "int"
+    }
+   }
+  },
+  "Safe": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "word": {
+     "type": "text"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_box": {
+   "route": "POST /boxes",
+   "target": {
+    "type": "Box",
+    "mode": "create"
+   },
+   "input": {
+    "note": {}
+   }
+  },
+  "renew": {
+   "route": "POST /boxes/{id}/renew",
+   "target": {
+    "type": "Box",
+    "mode": "change"
+   }
+  },
+  "open": {
+   "route": "POST /boxes/{id}/open",
+   "target": {
+    "type": "Box",
+    "mode": "change"
+   },
+   "input": {
+    "pin": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
+  "send": {
+   "route": "POST /boxes/{id}/send",
+   "target": {
+    "type": "Box",
+    "mode": "change"
+   }
+  },
+  "add_door": {
+   "route": "POST /doors",
+   "target": {
+    "type": "Door",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "enter": {
+   "route": "POST /doors/{id}/enter",
+   "target": {
+    "type": "Door",
+    "mode": "change"
+   },
+   "input": {
+    "code": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "answer": {
+    "id": "id",
+    "name": "name"
+   }
+  },
+  "new_pin": {
+   "route": "POST /doors/{id}/pin",
+   "target": {
+    "type": "Door",
+    "mode": "change"
+   }
+  },
+  "add_safe": {
+   "route": "POST /safes",
+   "target": {
+    "type": "Safe",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "try_it": {
+   "route": "POST /safes/{id}/try",
+   "target": {
+    "type": "Safe",
+    "mode": "change"
+   },
+   "input": {
+    "word": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "answer": "name"
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Box.status",
+   "states": [
+    "held",
+    "opened",
+    "sent"
+   ],
+   "initial": "held",
+   "moves": [
+    {
+     "action": "open",
+     "from": [
+      "held",
+      "sent"
+     ],
+     "to": "opened",
+     "as_is": "rec.status = 'opened' and code_matches"
+    },
+    {
+     "action": "send",
+     "from": [
+      "held"
+     ],
+     "to": "sent"
+    }
+   ]
+  }
+ ],
+ "codes": [
+  {
+   "field": "Box.pin",
+   "make_on": [
+    "add_box",
+    "renew"
+   ],
+   "length": 6,
+   "alphabet": "digits",
+   "valid_while": "rec.status != 'sent'",
+   "check": {
+    "action": "open",
+    "input": "pin"
+   },
+   "max_wrong": 5,
+   "lock": "30min",
+   "status": 403,
+   "code": "bad_pin"
+  },
+  {
+   "field": "Door.pin",
+   "make_on": [
+    "add_door",
+    "new_pin"
+   ],
+   "length": 5,
+   "alphabet": "digits",
+   "check": {
+    "action": "enter",
+    "input": "code"
+   },
+   "max_wrong": 3,
+   "lock": "15min"
+  },
+  {
+   "field": "Safe.word",
+   "make_on": [
+    "add_safe"
+   ],
+   "length": 12,
+   "alphabet": "letters_digits",
+   "check": {
+    "action": "try_it",
+    "input": "word"
+   },
+   "max_wrong": 3,
+   "in_a_row": false,
+   "lock": "1h"
+  }
+ ],
+ "views": {
+  "box": {
+   "route": "GET /boxes/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Box",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Box",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "door": {
+   "route": "GET /doors/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Door",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Door",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

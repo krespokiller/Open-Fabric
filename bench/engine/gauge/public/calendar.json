@@ -1,0 +1,52 @@
+[
+{"id": "calendar/over-midnight/b", "mechanism": "Calendar", "level": 2, "says": "§9.9 «If the closing is not later than the opening it is on the next day» | §9.9 «stretches that touch or overlap make one without a break»", "sheet": "salon", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/drinks", "body": {"starts": "2027-03-13T23:00:00+01:00", "ends": "2027-03-14T04:30:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/drinks", "body": {"starts": "2027-03-13T19:00:00+01:00", "ends": "2027-03-13T21:00:00+01:00"}, "expect": {"status": 409, "body": {"error": "bar_closed", "message": "bar_closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/drinks", "body": {"starts": "2027-03-14T23:15:00+01:00", "ends": "2027-03-15T00:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/drinks", "body": {"starts": "2027-03-14T23:15:00+01:00", "ends": "2027-03-15T00:15:00+01:00"}, "expect": {"status": 409, "body": {"error": "bar_closed", "message": "bar_closed"}, "match": "exact"}}
+  ]},
+{"id": "calendar/ranges/a", "mechanism": "Calendar", "level": 1, "says": "§9.9 «a range such as `mon-fri` (it can pass the end of the week: `sat-mon`)» | §9.9 «A weekday not named is closed.»", "sheet": "salon", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/early", "body": {"starts": "2027-03-08T09:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/early", "body": {"starts": "2027-03-09T09:00:00+01:00"}, "expect": {"status": 409, "body": {"error": "outside_window", "message": "outside_window"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/early", "body": {"starts": "2027-03-13T09:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}}
+  ]},
+{"id": "calendar/exceptions/a", "mechanism": "Calendar", "level": 2, "says": "§9.9 «the hours of `week` for that day are not used, and its stretches are `[open, close)` of those records» | §9.9 «if it is the only one, the day is closed»", "sheet": "salon", "alone": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/holidays", "body": {"on_day": "2027-03-02"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/holidays", "body": {"on_day": "2027-03-03", "opens": "2027-03-03T07:00:00+01:00", "closes": "2027-03-03T08:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/holidays", "body": {"on_day": "2027-03-03", "opens": "2027-03-03T08:00:00+01:00", "closes": "2027-03-03T10:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-02T10:00:00+01:00", "ends": "2027-03-02T11:00:00+01:00"}, "expect": {"status": 409, "body": {"error": "closed", "message": "closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-02T11:00:00+01:00", "ends": "2027-03-02T12:00:00+01:00"}, "expect": {"status": 409, "body": {"error": "closed", "message": "closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-03T07:30:00+01:00", "ends": "2027-03-03T10:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-03T09:30:00+01:00", "ends": "2027-03-03T10:30:00+01:00"}, "expect": {"status": 409, "body": {"error": "closed", "message": "closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/trips", "body": {"d": "2027-03-02"}, "expect": {"status": 423, "body": {"error": "shut", "message": "shut"}, "match": "exact"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "POST", "path": "/trips", "body": {"d": "2027-03-03"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-04T10:00:00+01:00", "ends": "2027-03-04T11:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}}
+  ]},
+{"id": "calendar/for-each-record/a", "mechanism": "Calendar", "level": 2, "says": "§9.9 «`exceptions.of`, a required `ref` to `T`, says whose exception it is»", "sheet": "salon", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/rooms", "body": {"name": "x"}, "expect": {"status": 201, "body": {"id": {"$save": "x"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/rooms", "body": {"name": "y"}, "expect": {"status": 201, "body": {"id": {"$save": "y"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/specials", "body": {"room": {"$is": "x"}, "on_day": "2027-03-18", "opens": "2027-03-18T20:00:00+01:00", "closes": "2027-03-18T22:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/rooms/<x>/visits", "body": {"starts": "2027-03-18T09:00:00+01:00", "ends": "2027-03-18T10:00:00+01:00"}, "expect": {"status": 409, "body": {"error": "room_closed", "message": "room_closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/rooms/<y>/visits", "body": {"starts": "2027-03-18T09:00:00+01:00", "ends": "2027-03-18T10:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/rooms/<x>/visits", "body": {"starts": "2027-03-18T20:00:00+01:00", "ends": "2027-03-18T22:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/rooms/<y>/visits", "body": {"starts": "2027-03-18T20:00:00+01:00", "ends": "2027-03-18T22:00:00+01:00"}, "expect": {"status": 409, "body": {"error": "room_closed", "message": "room_closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/rooms/<x>/ask", "body": {"a": "2027-03-18", "b": "2027-03-20"}, "expect": {"status": 201, "body": {"next_d": "2027-03-18", "n": 2}, "match": "subset"}}
+  ]},
+{"id": "calendar/next-open/b", "mechanism": "Calendar", "level": 3, "says": "§5.4 «`next_open(c, t)`, `open_days(c, a, b)`» | §9.9 «If the local day of `t` has no stretch: the same local time on the next open day, even if that moment is not open. Otherwise the first open instant after `t`.»", "sheet": "salon", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/ask", "body": {"t": "2027-03-10T10:20:00Z", "a": "2027-03-13"}, "expect": {"status": 201, "body": {"next_t": "2027-03-10T10:20:00Z", "next_d": "2027-03-13"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/ask", "body": {"t": "2027-03-13T13:00:00Z", "a": "2027-03-14"}, "expect": {"status": 201, "body": {"next_t": "2027-03-15T08:00:00Z", "next_d": "2027-03-15"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/ask", "body": {"t": "2027-03-14T20:30:00Z", "a": null}, "expect": {"status": 201, "body": {"next_t": "2027-03-15T20:30:00Z", "next_d": null}, "match": "subset"}}
+  ]},
+{"id": "calendar/open-days/a", "mechanism": "Calendar", "level": 2, "says": "§9.9 «how many open days `d` there are with `a` ≤ `d` < `b`» | §9.9 «Over 1000 days: `too_many`.»", "sheet": "salon", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/ask", "body": {"a": "2027-03-15", "b": "2027-03-22"}, "expect": {"status": 201, "body": {"n": 6}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/ask", "body": {"a": "2027-03-21", "b": "2027-03-22"}, "expect": {"status": 201, "body": {"n": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/ask", "body": {"a": "2027-03-19", "b": "2027-03-19"}, "expect": {"status": 201, "body": {"n": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/ask", "body": {"a": "2027-03-15", "b": "2029-12-10"}, "expect": {"status": 409, "body": {"error": "too_many", "message": "too_many"}, "match": "exact"}}
+  ]},
+{"id": "calendar/change-of-hour/b", "mechanism": "Calendar", "level": 3, "says": "§9.9 «from its opening to its closing instant, by §4.2» | §4.2 «it happens twice: the first of the two»", "sheet": "salon", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/drinks", "body": {"starts": "2027-10-30T23:00:00Z", "ends": "2027-10-31T04:00:00Z"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/drinks", "body": {"starts": "2027-10-31T03:00:00Z", "ends": "2027-10-31T04:30:00Z"}, "expect": {"status": 409, "body": {"error": "bar_closed", "message": "bar_closed"}, "match": "exact"}}
+  ]},
+{"id": "calendar/weekday-twice", "mechanism": "Calendar", "level": 1, "says": "§9.9 «A weekday named twice: load `duplicate_name`.»", "sheet": "salon", "refused": {"exit": 2, "code": "duplicate_name"}, "change": [{"at": "/calendars/late/week/sun", "value": ["14:00-15:00"]}]},
+{"id": "calendar/of-whom", "mechanism": "Calendar", "level": 1, "says": "§9.9 «Such a Calendar is always named with its record, `name(x)`, and the others never (load `bad_type`).»", "sheet": "salon", "refused": {"exit": 2, "code": "bad_type"}, "change": [{"at": "/windows/8/calendar", "value": "room"}]}
+]

@@ -321,8 +321,20 @@ The data are in `data/parts-1.csv`, `parts-1.json`, `parts-2.csv` and `parts-2.j
 - **It is what the gaps of the orders announced:** the three with a medium or heavy gap fail and the two with light ones pass. The causes are being separated into engine, order, norm and exam.
 - **The engine** has 14,567 lines of Go and one direct dependency, the driver of PostgreSQL. It passes the 30 calls of the examples and 279 of 281 cases of the public half of the gauge. The hidden half comes next.
 - **The engine in Rust gives the same result, test by test** (round 0, the same orders). Another agent built it alone, from the same norm: 12,888 lines, 15 direct dependencies and 87 crates in all, 279 of 281 cases of the public half, the same two that the engine in Go fails, and both teams say that those two are faults of the gauge. In the exams both fail the same 29 tests and no other. So the norm is read in one way by two builders who did not speak to each other.
+- **The gauge:** 563 cases by an agent that never saw an engine, 58 of them with calls at the same moment. In the half that no builder saw, **the engine in Go passes 280 of 282 (99.3%) and the one in Rust 282 of 282.** The rule asked for 95%. In the public half both pass 279 of 281.
+- **Go is chosen, by the rule.** The two are within 2 points, so what counts is what a person would have to inspect, if it is not slower than twice the other.
+
+| | Go | Rust |
+| --- | --- | --- |
+| Direct dependencies, all | **1, 6** | 15, 87 |
+| Own lines, without separate test files | 14,567 | **12,888** (45 unit tests inside) |
+| Lines of the dependencies that are compiled | **77,424** | 921,711, not all of them reach the binary |
+| Median ms of a booking, 1 and 8 at a time | **2.2**, 21.4 | 3.9, **17.8** |
+| Median ms of a list, 1 and 8 at a time | **2.9**, 16.2 | 3.6, **14.9** |
+
+The time is the median of 5 rounds of 800 calls, one engine after the other, on a machine that was doing other work ([`data/speed.jsonl`](data/speed.jsonl)). A first look with 3 rounds of 600 gave bookings in Go at 2.2 times those of Rust, over the limit of the rule; the longer measure, made to decide, gives 1.2. The rule did not say how to weigh fewer own lines against more lines of others. They were added up. Rust loses nothing in quality: it is the better one in the gauge, and it stays as the control of the other.
 - **Whose fault is each of the 29 failures** (another agent, that could read the exams): none of the engine, none of an exam, 1 of an order and **28 of the norm**. Four abilities are missing: a list of plain values that can repeat (23 tests, all in the lockers), an object of an answer that is empty as a whole, a list that the engine makes itself inside an answer, and a lock after wrong codes that counts with the clock of the call. With a translator that plays only those four, the three businesses pass whole. It is a probe and does not count.
-- **So stage 1 stays between its two readings:** 2 businesses whole, where 4 were asked for, and fewer than 2 meant that the engine does not exist. The rounds of repair could touch the engine and the orders, and not the abilities, so more rounds would not change it. With the order of the garage corrected it goes from 70 to 71 of 73.
+- **So stage 1 stays between its two readings:** the gauge passes, and 2 businesses are whole, where 4 were asked for, and fewer than 2 meant that the engine does not exist. The rounds of repair could touch the engine and the orders, and not the abilities, so more rounds would not change it. With the order of the garage corrected it goes from 70 to 71 of 73.
 - **The paper of stage 0 was too kind.** Its author said that the 178 rules of these five fitted whole. Rule by rule it was nearly true, 155 of the 175 rules with a test of their own are met. What does not fit is the exact form of what goes in and out.
 - **These are the five businesses that the list of mechanisms was made from.** It is the easy side. The test is stage 2.
 

@@ -1,0 +1,412 @@
+{
+ "norm": 1,
+ "name": "A salon with opening hours",
+ "timezone": "Europe/Madrid",
+ "records": {
+  "Visit": {
+   "fields": {
+    "starts": {
+     "type": "time",
+     "required": true
+    },
+    "ends": {
+     "type": "time"
+    }
+   }
+  },
+  "Trip": {
+   "fields": {
+    "d": {
+     "type": "day",
+     "required": true
+    },
+    "until": {
+     "type": "day"
+    }
+   }
+  },
+  "Offer": {
+   "fields": {
+    "d": {
+     "type": "day"
+    },
+    "t": {
+     "type": "time"
+    }
+   }
+  },
+  "Holiday": {
+   "fields": {
+    "on_day": {
+     "type": "day",
+     "required": true
+    },
+    "opens": {
+     "type": "time"
+    },
+    "closes": {
+     "type": "time"
+    }
+   }
+  },
+  "Room": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
+  "Special": {
+   "fields": {
+    "room": {
+     "type": "ref",
+     "to": "Room",
+     "required": true
+    },
+    "on_day": {
+     "type": "day",
+     "required": true
+    },
+    "opens": {
+     "type": "time"
+    },
+    "closes": {
+     "type": "time"
+    }
+   }
+  },
+  "Answer": {
+   "fields": {
+    "next_t": {
+     "type": "time"
+    },
+    "next_d": {
+     "type": "day"
+    },
+    "n": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "calendars": {
+  "shop": {
+   "week": {
+    "mon-fri": [
+     "09:00-13:00",
+     "16:00-20:00"
+    ],
+    "sat": [
+     "10:00-14:00"
+    ]
+   },
+   "exceptions": {
+    "type": "Holiday",
+    "day": "on_day",
+    "open": "opens",
+    "close": "closes"
+   }
+  },
+  "bar": {
+   "week": {
+    "fri-sat": [
+     "20:00-02:00"
+    ],
+    "sun": [
+     "02:00-05:00",
+     "12:00-24:00"
+    ]
+   }
+  },
+  "late": {
+   "week": {
+    "sat-mon": [
+     "08:00-12:00"
+    ],
+    "wed": []
+   }
+  },
+  "room": {
+   "week": {
+    "mon-sun": [
+     "08:00-18:00"
+    ]
+   },
+   "per": "Room",
+   "exceptions": {
+    "type": "Special",
+    "of": "room",
+    "day": "on_day",
+    "open": "opens",
+    "close": "closes"
+   }
+  }
+ },
+ "actions": {
+  "visit": {
+   "route": "POST /visits",
+   "target": {
+    "type": "Visit",
+    "mode": "create"
+   },
+   "input": {
+    "starts": {},
+    "ends": {}
+   }
+  },
+  "drink": {
+   "route": "POST /drinks",
+   "target": {
+    "type": "Visit",
+    "mode": "create"
+   },
+   "input": {
+    "starts": {},
+    "ends": {}
+   }
+  },
+  "early": {
+   "route": "POST /early",
+   "target": {
+    "type": "Visit",
+    "mode": "create"
+   },
+   "input": {
+    "starts": {}
+   }
+  },
+  "grid": {
+   "route": "POST /grid",
+   "target": {
+    "type": "Visit",
+    "mode": "create"
+   },
+   "input": {
+    "starts": {}
+   }
+  },
+  "trip": {
+   "route": "POST /trips",
+   "target": {
+    "type": "Trip",
+    "mode": "create"
+   },
+   "input": {
+    "d": {},
+    "until": {}
+   }
+  },
+  "offer": {
+   "route": "POST /offers",
+   "target": {
+    "type": "Offer",
+    "mode": "create"
+   },
+   "input": {
+    "d": {},
+    "t": {}
+   }
+  },
+  "offer_t": {
+   "route": "POST /offers-until",
+   "target": {
+    "type": "Offer",
+    "mode": "create"
+   },
+   "input": {
+    "t": {},
+    "last": {
+     "type": "day"
+    },
+    "after": {
+     "type": "time"
+    }
+   }
+  },
+  "holiday": {
+   "route": "POST /holidays",
+   "target": {
+    "type": "Holiday",
+    "mode": "create"
+   },
+   "input": {
+    "on_day": {},
+    "opens": {},
+    "closes": {}
+   }
+  },
+  "room": {
+   "route": "POST /rooms",
+   "target": {
+    "type": "Room",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "special": {
+   "route": "POST /specials",
+   "target": {
+    "type": "Special",
+    "mode": "create"
+   },
+   "input": {
+    "room": {},
+    "on_day": {},
+    "opens": {},
+    "closes": {}
+   }
+  },
+  "use_room": {
+   "route": "POST /rooms/{room}/visits",
+   "target": {
+    "type": "Visit",
+    "mode": "create"
+   },
+   "input": {
+    "room": {
+     "type": "ref",
+     "to": "Room",
+     "required": true
+    },
+    "starts": {},
+    "ends": {}
+   }
+  },
+  "ask": {
+   "route": "POST /ask",
+   "target": {
+    "type": "Answer",
+    "mode": "create"
+   },
+   "input": {
+    "t": {
+     "type": "time"
+    },
+    "a": {
+     "type": "day"
+    },
+    "b": {
+     "type": "day"
+    }
+   },
+   "set": {
+    "next_t": "next_open(shop, input.t)",
+    "next_d": "next_open(shop, input.a)",
+    "n": "open_days(shop, input.a, input.b)"
+   }
+  },
+  "ask_room": {
+   "route": "POST /rooms/{room}/ask",
+   "target": {
+    "type": "Answer",
+    "mode": "create"
+   },
+   "input": {
+    "room": {
+     "type": "ref",
+     "to": "Room",
+     "required": true
+    },
+    "t": {
+     "type": "time"
+    },
+    "a": {
+     "type": "day"
+    },
+    "b": {
+     "type": "day"
+    }
+   },
+   "set": {
+    "next_t": "next_open(room(input.room), input.t)",
+    "next_d": "next_open(room(input.room), input.a)",
+    "n": "open_days(room(input.room), input.a, input.b)"
+   }
+  }
+ },
+ "windows": [
+  {
+   "actions": [
+    "visit"
+   ],
+   "value": "input.starts",
+   "calendar": "shop",
+   "whole_until": "input.ends",
+   "code": "closed"
+  },
+  {
+   "actions": [
+    "drink"
+   ],
+   "value": "input.starts",
+   "calendar": "bar",
+   "whole_until": "input.ends",
+   "code": "bar_closed"
+  },
+  {
+   "actions": [
+    "early"
+   ],
+   "value": "input.starts",
+   "calendar": "late"
+  },
+  {
+   "actions": [
+    "grid"
+   ],
+   "value": "input.starts",
+   "step": "45min",
+   "error": "invalid"
+  },
+  {
+   "actions": [
+    "trip"
+   ],
+   "value": "input.d",
+   "calendar": "shop",
+   "whole_until": "input.until",
+   "status": 423,
+   "code": "shut"
+  },
+  {
+   "actions": [
+    "offer"
+   ],
+   "value": "input.d",
+   "from": "today + 2d",
+   "to": "today + 30d",
+   "to_included": false,
+   "code": "day_window"
+  },
+  {
+   "actions": [
+    "offer"
+   ],
+   "value": "input.t",
+   "from": "now",
+   "from_included": false,
+   "code": "time_window",
+   "message": "Too early"
+  },
+  {
+   "actions": [
+    "offer_t"
+   ],
+   "value": "input.t",
+   "to": "input.last",
+   "from": "input.after"
+  },
+  {
+   "actions": [
+    "use_room"
+   ],
+   "value": "input.starts",
+   "calendar": "room(input.room)",
+   "whole_until": "input.ends",
+   "code": "room_closed"
+  }
+ ]
+}

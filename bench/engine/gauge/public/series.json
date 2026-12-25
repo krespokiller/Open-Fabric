@@ -1,0 +1,66 @@
+[
+{"id": "series/months/b", "mechanism": "Series", "level": 1, "says": "§9.19 «always counted from `first` (from January 31 by months: January 31, February 28, March 31)» | §9.19 «`count` 0 or negative, or `until` before `first`: none.»", "sheet": "courses", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/monthly", "body": {"name": "clofulo", "first": "2027-12-30", "times": 4}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/courses/<c>/lessons", "expect": {"status": 200, "body": ["2027-12-30", "2028-01-30", "2028-02-29", "2028-03-30"], "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/monthly", "body": {"name": "clofulo", "first": "2027-01-31", "times": -2}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/courses/<c>/lessons", "expect": {"status": 200, "body": [], "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/monthly", "body": {"name": "x", "times": 2}, "expect": {"status": 409, "body": {"error": "no_value", "message": "no_value"}, "match": "exact"}}
+  ]},
+{"id": "series/weekdays/b", "mechanism": "Series", "level": 3, "says": "§9.19 «the named weekdays of the week of `first` and of every `n`-th week after it, without days before `first`» | §9.19 «the last day that a period may begin on, **included**»", "sheet": "courses", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/weekly", "body": {"name": "ctelipi", "first": "2027-03-07", "until": "2027-03-31"}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/courses/<c>/lessons", "expect": {"status": 200, "body": ["2027-03-16", "2027-03-18", "2027-03-30"], "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/weekly", "body": {"name": "ctelipi", "first": "2027-03-18", "until": "2027-03-17"}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/courses/<c>/lessons", "expect": {"status": 200, "body": [], "match": "exact"}}
+  ]},
+{"id": "series/skip/a", "mechanism": "Series", "level": 2, "says": "§9.19 «With `skip` that record alone is undone and left out.» | §9.19 «and `period` is not an open day: `closed_day`»", "sheet": "courses", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/daily", "body": {"name": "cgovira", "first": "2027-05-20", "times": 5, "room": "R80794"}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/courses/<c>/lessons", "expect": {"status": 200, "body": ["2027-05-20", "2027-05-21", "2027-05-24"], "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/daily", "body": {"name": "cgovira", "first": "2027-05-21", "times": 5, "room": "R80794"}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/courses/<c>/lessons", "expect": {"status": 200, "body": ["2027-05-25"], "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/daily", "body": {"name": "cgovira", "first": "2027-05-20", "times": 2}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/courses/<c>/lessons", "expect": {"status": 200, "body": ["2027-05-20", "2027-05-21"], "match": "exact"}}
+  ]},
+{"id": "series/refuse-all/b", "mechanism": "Series", "level": 2, "says": "§9.19 «With `on_conflict: refuse_all` (default) the call is refused.» | §9.19 «Without `skip` both wait for step 14.»", "sheet": "courses", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/strict-daily", "body": {"name": "cgedabo", "first": "2027-07-18", "times": 1, "room": "R37632"}, "expect": {"status": 409, "body": {"error": "closed_day", "message": "closed_day"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/courses?name=cgedabo", "expect": {"status": 200, "body": 0, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/strict-daily", "body": {"name": "cgedabo", "first": "2027-07-12", "times": 3, "room": "R37632"}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/courses/<c>/lessons", "expect": {"status": 200, "body": ["2027-07-12", "2027-07-13", "2027-07-14"], "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/strict-daily", "body": {"name": "cgedabo", "first": "2027-07-13", "times": 1, "room": "R37632"}, "expect": {"status": 409, "body": {"error": "room_taken", "message": "room_taken"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/courses?name=cgedabo", "expect": {"status": 200, "body": 1, "match": "exact"}}
+  ]},
+{"id": "series/split/b", "mechanism": "Series", "level": 2, "says": "§9.19 «each gets the whole part, and `leftover_to` (the `first` or the `last` of the periods that are created, default `last`) gets the rest too» | §9.19 «A `null` amount is `no_value`, a negative one with `split` or a charge is `bad_amount`.»", "sheet": "courses", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/paid", "body": {"name": "cfusume", "first": "2027-05-03", "times": 7, "price": 235}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/courses/<c>/parts", "expect": {"status": 200, "body": [37, 33, 33, 33, 33, 33, 33], "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/paid", "body": {"name": "x", "first": "2027-05-03", "times": 7, "price": -7}, "expect": {"status": 409, "body": {"error": "bad_amount", "message": "bad_amount"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/paid", "body": {"name": "x", "first": "2027-05-03", "times": 7}, "expect": {"status": 409, "body": {"error": "no_value", "message": "no_value"}, "match": "exact"}}
+  ]},
+{"id": "series/past/b", "mechanism": "Series", "level": 2, "says": "§9.19 «`past: skip` then leaves out the periods before `today` (they were counted in `count`)»", "sheet": "courses", "calls": [
+   {"at": "2027-03-14T23:30:00Z", "method": "POST", "path": "/late", "body": {"name": "cmimana", "first": "2026-11-15", "times": 3}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-14T23:31:00Z", "method": "GET", "path": "/courses/<c>/lessons", "expect": {"status": 200, "body": ["2027-03-15"], "match": "exact"}},
+   {"at": "2027-03-15T23:30:00Z", "method": "POST", "path": "/late", "body": {"name": "cmimana", "first": "2026-11-15", "times": 4}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-15T23:31:00Z", "method": "GET", "path": "/courses/<c>/lessons", "expect": {"status": 200, "body": ["2027-05-15"], "match": "exact"}}
+  ]},
+{"id": "series/for-each/a", "mechanism": "Series", "level": 2, "says": "§9.19 «each record that satisfies it, in order of id, is `row`» | §9.19 «the target already has a record of this entry for this subject and period: `period_exists`»", "sheet": "courses", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/courses", "body": {"name": "k", "price": 20}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/courses/<c>/students", "body": {"name": "Zoe"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/courses/<c>/students", "body": {"name": "Ana"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/courses/<c>/fees", "body": {"on": "2027-03-01"}, "expect": {"status": 200, "body": {"id": {"$is": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/courses/<c>/fees", "expect": {"status": 200, "body": [{"who": "Zoe", "cents": 20, "on": "2027-03-01"}, {"who": "Ana", "cents": 20, "on": "2027-03-01"}], "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/courses/<c>/students", "body": {"name": "New"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/courses/<c>/fees", "body": {"on": "2027-03-01"}, "expect": {"status": 409, "body": {"error": "charged_before", "message": "charged_before"}, "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/courses/<c>/fees", "body": {"on": "2027-03-02"}, "expect": {"status": 200, "body": {"id": {"$is": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "GET", "path": "/courses/<c>/fees", "expect": {"status": 200, "body": [{"who": "Zoe", "cents": 20, "on": "2027-03-01"}, {"who": "Ana", "cents": 20, "on": "2027-03-01"}, {"who": "Zoe", "cents": 20, "on": "2027-03-02"}, {"who": "Ana", "cents": 20, "on": "2027-03-02"}, {"who": "New", "cents": 20, "on": "2027-03-02"}], "match": "exact"}}
+  ]},
+{"id": "series/together/a", "mechanism": "Series", "level": 3, "says": "§9.19 «unique index on (entry, target, subject, period)» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "courses", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/courses", "body": {"name": "k", "price": 9}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/courses/<c>/students", "body": {"name": "a"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/courses/<c>/students", "body": {"name": "b"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/courses/<c>/fees", "body": {"on": "2027-03-01"}, "times": 5}], "expect": {"answers": [{"status": 200, "body": {"id": {"$is": "c"}}, "match": "subset", "times": 1}, {"status": 409, "body": {"error": "charged_before", "message": "charged_before"}, "match": "exact", "times": 4}]}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/courses/<c>/fees", "expect": {"status": 200, "body": [{"who": "a", "cents": 9, "on": "2027-03-01"}, {"who": "b", "cents": 9, "on": "2027-03-01"}], "match": "exact"}}
+  ]},
+{"id": "series/too-many", "mechanism": "Series", "level": 2, "says": "§9.19 «More than 1000 periods × subjects: `too_many`, before anything is written.»", "sheet": "courses", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/monthly", "body": {"name": "cvakinu", "first": "2027-01-31", "times": 1001}, "expect": {"status": 409, "body": {"error": "too_many", "message": "too_many"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/courses?name=cvakinu", "expect": {"status": 200, "body": 0, "match": "exact"}}
+  ]},
+{"id": "series/skip-and-split", "mechanism": "Series", "level": 1, "says": "§9.19 «`skip` with `split`: load `bad_pair`»", "sheet": "courses", "refused": {"exit": 2, "code": "bad_pair"}, "change": [{"at": "/series/4/on_conflict", "value": "skip"}]}
+]

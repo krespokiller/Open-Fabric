@@ -1,0 +1,172 @@
+{
+ "norm": 1,
+ "name": "Passes whose credits end",
+ "timezone": "Europe/Madrid",
+ "records": {
+  "Holder": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "start": {
+     "type": "int",
+     "required": true,
+     "default": 0
+    },
+    "ttl": {
+     "type": "int"
+    },
+    "left": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_holder": {
+   "route": "POST /holders",
+   "target": {
+    "type": "Holder",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "start": {},
+    "ttl": {}
+   }
+  },
+  "edit_holder": {
+   "route": "PATCH /holders/{id}",
+   "target": {
+    "type": "Holder",
+    "mode": "change"
+   },
+   "input": {
+    "start": {},
+    "ttl": {}
+   }
+  },
+  "earn": {
+   "route": "POST /holders/{id}/earn",
+   "target": {
+    "type": "Holder",
+    "mode": "change"
+   },
+   "input": {
+    "amount": {
+     "type": "int"
+    }
+   }
+  },
+  "use": {
+   "route": "POST /holders/{id}/use",
+   "target": {
+    "type": "Holder",
+    "mode": "change"
+   },
+   "input": {
+    "amount": {
+     "type": "int",
+     "required": true
+    }
+   }
+  },
+  "lend": {
+   "route": "POST /holders/{id}/lend",
+   "target": {
+    "type": "Holder",
+    "mode": "change"
+   },
+   "input": {
+    "amount": {
+     "type": "int",
+     "required": true
+    }
+   }
+  },
+  "fine": {
+   "route": "POST /holders/{id}/fine",
+   "target": {
+    "type": "Holder",
+    "mode": "change"
+   },
+   "input": {
+    "amount": {
+     "type": "int",
+     "required": true
+    }
+   }
+  }
+ },
+ "balances": [
+  {
+   "name": "pass",
+   "of": "Holder",
+   "unit": "count",
+   "opening": "row.start",
+   "expires": "now + days(row.ttl)",
+   "entries": [
+    {
+     "on": {
+      "action": "earn"
+     },
+     "holder": "rec.id",
+     "amount": "input.amount"
+    },
+    {
+     "on": {
+      "action": "use"
+     },
+     "holder": "rec.id",
+     "amount": "0 - input.amount",
+     "status": 402,
+     "code": "empty"
+    },
+    {
+     "on": {
+      "action": "lend"
+     },
+     "holder": "rec.id",
+     "amount": "0 - input.amount",
+     "floor": -50
+    },
+    {
+     "on": {
+      "action": "fine"
+     },
+     "holder": "rec.id",
+     "amount": "0 - input.amount",
+     "floor": null
+    }
+   ]
+  }
+ ],
+ "derived": [
+  {
+   "field": "Holder.left",
+   "value": "balance.pass(row.id)",
+   "worked_out": "live"
+  }
+ ],
+ "views": {
+  "holder": {
+   "route": "GET /holders/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Holder",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Holder",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

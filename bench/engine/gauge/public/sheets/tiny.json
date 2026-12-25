@@ -1,0 +1,70 @@
+{
+ "norm": 1,
+ "name": "A counter",
+ "timezone": "UTC",
+ "records": {
+  "Counter": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "n": {
+     "type": "int",
+     "required": true,
+     "default": 0
+    },
+    "k": {
+     "type": "choice",
+     "options": [
+      "a",
+      "b"
+     ]
+    }
+   }
+  }
+ },
+ "actions": {
+  "add": {
+   "route": "POST /counters",
+   "target": {
+    "type": "Counter",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "n": {}
+   }
+  },
+  "up": {
+   "route": "POST /counters/{id}/up",
+   "target": {
+    "type": "Counter",
+    "mode": "change"
+   },
+   "set": {
+    "n": "rec.n + 1"
+   }
+  }
+ },
+ "views": {
+  "counter": {
+   "route": "GET /counters/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Counter",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Counter",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

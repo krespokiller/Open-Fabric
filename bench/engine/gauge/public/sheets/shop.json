@@ -1,0 +1,199 @@
+{
+ "norm": 1,
+ "name": "A shop with stock",
+ "timezone": "UTC",
+ "records": {
+  "Item": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "left": {
+     "type": "int",
+     "required": true,
+     "min": 0
+    }
+   }
+  },
+  "Basket": {
+   "fields": {
+    "lines": {
+     "type": "list",
+     "items": {
+      "item": {
+       "type": "ref",
+       "to": "Item"
+      },
+      "qty": {
+       "type": "int"
+      }
+     }
+    },
+    "gift": {
+     "type": "ref",
+     "to": "Item"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_item": {
+   "route": "POST /items",
+   "target": {
+    "type": "Item",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "left": {}
+   }
+  },
+  "restock": {
+   "route": "POST /items/{id}/restock",
+   "target": {
+    "type": "Item",
+    "mode": "change"
+   },
+   "input": {
+    "by": {
+     "type": "int"
+    }
+   }
+  },
+  "recount": {
+   "route": "POST /items/{id}/recount",
+   "target": {
+    "type": "Item",
+    "mode": "change"
+   },
+   "input": {
+    "by": {
+     "type": "int",
+     "required": true
+    }
+   }
+  },
+  "buy": {
+   "route": "POST /baskets",
+   "target": {
+    "type": "Basket",
+    "mode": "create"
+   },
+   "input": {
+    "lines": {},
+    "gift": {}
+   }
+  },
+  "edit": {
+   "route": "PUT /baskets/{id}/lines",
+   "target": {
+    "type": "Basket",
+    "mode": "change"
+   },
+   "input": {
+    "lines": {}
+   }
+  },
+  "pay": {
+   "route": "POST /baskets/{id}/pay",
+   "target": {
+    "type": "Basket",
+    "mode": "change"
+   }
+  },
+  "drop": {
+   "route": "POST /baskets/{id}/drop",
+   "target": {
+    "type": "Basket",
+    "mode": "change"
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Basket.status",
+   "states": [
+    "held",
+    "paid",
+    "dropped"
+   ],
+   "initial": "held",
+   "moves": [
+    {
+     "action": "pay",
+     "from": [
+      "held"
+     ],
+     "to": "paid"
+    },
+    {
+     "action": "drop",
+     "from": [
+      "held",
+      "paid"
+     ],
+     "to": "dropped"
+    }
+   ]
+  }
+ ],
+ "stocks": [
+  {
+   "level": "Item.left",
+   "code": "sold_out",
+   "claims": [
+    {
+     "type": "Basket",
+     "states": [
+      "held",
+      "paid"
+     ],
+     "items": "rec.lines",
+     "quantity": "item.qty"
+    },
+    {
+     "type": "Basket",
+     "states": [
+      "held",
+      "paid"
+     ],
+     "items": "rec.gift"
+    }
+   ],
+   "add": [
+    {
+     "action": "restock",
+     "item": "rec.id",
+     "quantity": "input.by"
+    },
+    {
+     "action": "recount",
+     "item": "rec.id",
+     "quantity": "input.by",
+     "can_reduce": true
+    }
+   ]
+  }
+ ],
+ "views": {
+  "item": {
+   "route": "GET /items/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Item",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Item",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

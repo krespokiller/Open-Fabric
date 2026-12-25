@@ -1,0 +1,65 @@
+[
+{"id": "stock/claims/a", "mechanism": "Stock", "level": 1, "says": "§9.14 «While a record of `type` is in one of `states`, it claims items.» | §9.14 «If a level would fall below 0, `out_of_stock`.»", "sheet": "shop", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/items", "body": {"name": "a", "left": 20}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "left": 20}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "a"}, "qty": 5}]}, "expect": {"status": 201, "body": {"id": {"$save": "x"}, "status": "held"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 15}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "a"}, "qty": 16}]}, "expect": {"status": 409, "body": {"error": "sold_out", "message": "sold_out"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "a"}, "qty": 15}]}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/baskets/<x>/drop", "expect": {"status": 200, "body": {"status": "dropped"}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 5}, "match": "subset"}}
+  ]},
+{"id": "stock/difference/b", "mechanism": "Stock", "level": 2, "says": "§9.14 «and moves the difference: more claimed lowers the level, less raises it» | §9.14 «The same item twice in a list: the quantities add up.»", "sheet": "shop", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/items", "body": {"name": "a", "left": 28}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "left": 28}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/items", "body": {"name": "c", "left": 21}, "expect": {"status": 201, "body": {"id": {"$save": "c"}, "left": 21}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "a"}, "qty": 3}, {"item": {"$is": "c"}, "qty": 2}, {"item": {"$is": "a"}, "qty": 4}]}, "expect": {"status": 201, "body": {"id": {"$save": "x"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 21}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/items/<c>", "expect": {"status": 200, "body": {"left": 19}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "PUT", "path": "/baskets/<x>/lines", "body": {"lines": [{"item": {"$is": "c"}, "qty": 9}]}, "expect": {"status": 200, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 28}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "GET", "path": "/items/<c>", "expect": {"status": 200, "body": {"left": 12}, "match": "subset"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "PUT", "path": "/baskets/<x>/lines", "body": {"lines": [{"item": {"$is": "a"}, "qty": 29}]}, "expect": {"status": 409, "body": {"error": "sold_out", "message": "sold_out"}, "match": "exact"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "PUT", "path": "/baskets/<x>/lines", "body": {"lines": [{"item": {"$is": "c"}, "qty": 21}, {"item": {"$is": "a"}, "qty": 23}, {"item": {"$is": "a"}, "qty": 6}]}, "expect": {"status": 409, "body": {"error": "sold_out", "message": "sold_out"}, "match": "exact"}},
+   {"at": "2027-03-01T10:11:00Z", "method": "GET", "path": "/items/<c>", "expect": {"status": 200, "body": {"left": 12}, "match": "subset"}},
+   {"at": "2027-03-01T10:12:00Z", "method": "PUT", "path": "/baskets/<x>/lines", "body": {"lines": []}, "expect": {"status": 200, "body": {"lines": []}, "match": "subset"}},
+   {"at": "2027-03-01T10:13:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 28}, "match": "subset"}},
+   {"at": "2027-03-01T10:14:00Z", "method": "GET", "path": "/items/<c>", "expect": {"status": 200, "body": {"left": 21}, "match": "subset"}}
+  ]},
+{"id": "stock/one-reference/a", "mechanism": "Stock", "level": 2, "says": "§9.14 «For one `ref`, the claim is that record, `quantity` (default 1) reads `rec`» | §9.14 «over all entries of this Stock»", "sheet": "shop", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/items", "body": {"name": "a", "left": 4}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "left": 4}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "a"}, "qty": 4}], "gift": {"$is": "a"}}, "expect": {"status": 409, "body": {"error": "sold_out", "message": "sold_out"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "a"}, "qty": 3}], "gift": {"$is": "a"}}, "expect": {"status": 201, "body": {"id": {"$save": "x"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "PUT", "path": "/baskets/<x>/lines", "body": {"lines": []}, "expect": {"status": 200, "body": {"gift": {"$is": "a"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 3}, "match": "subset"}}
+  ]},
+{"id": "stock/add/a", "mechanism": "Stock", "level": 2, "says": "§9.14 «Negative without `can_reduce: true`: `bad_amount`. `null` in either: `no_value`.»", "sheet": "shop", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/items", "body": {"name": "a", "left": 5}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "left": 5}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/items/<a>/restock", "body": {"by": 1}, "expect": {"status": 200, "body": {"left": 6}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/items/<a>/restock", "body": {"by": -1}, "expect": {"status": 409, "body": {"error": "bad_amount", "message": "bad_amount"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/items/<a>/restock", "body": {}, "expect": {"status": 409, "body": {"error": "no_value", "message": "no_value"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/items/<a>/recount", "body": {"by": -5}, "expect": {"status": 200, "body": {"left": 1}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/items/<a>/recount", "body": {"by": -2}, "expect": {"status": 409, "body": {"error": "sold_out", "message": "sold_out"}, "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/items/<a>/recount", "body": {"by": 1}, "expect": {"status": 200, "body": {"left": 2}, "match": "subset"}}
+  ]},
+{"id": "stock/null-and-negative/a", "mechanism": "Stock", "level": 2, "says": "§9.14 «A `null` reference claims nothing; a `null` quantity is `no_value`, a negative one `bad_amount`.»", "sheet": "shop", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/items", "body": {"name": "a", "left": 9}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "left": 9}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "a"}, "qty": null}]}, "expect": {"status": 409, "body": {"error": "no_value", "message": "no_value"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "a"}, "qty": 3}, {"item": {"$is": "a"}, "qty": -1}]}, "expect": {"status": 409, "body": {"error": "bad_amount", "message": "bad_amount"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": null, "qty": 5}, {"item": {"$is": "a"}, "qty": 1}]}, "expect": {"status": 201, "body": {"gift": null}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 8}, "match": "subset"}}
+  ]},
+{"id": "stock/together/b", "mechanism": "Stock", "level": 2, "says": "§9.14 «If a level would fall below 0, `out_of_stock`.» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "shop", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/items", "body": {"name": "a", "left": 10}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "left": 10}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "a"}, "qty": 3}]}, "times": 8}], "expect": {"answers": [{"status": 201, "body": {"status": "held"}, "match": "subset", "times": 3}, {"status": 409, "body": {"error": "sold_out", "message": "sold_out"}, "match": "exact", "times": 5}]}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 1}, "match": "subset"}}
+  ]},
+{"id": "stock/two-items-together/a", "mechanism": "Stock", "level": 3, "says": "§8.4 «When PostgreSQL reports a serialization failure (40001) or a deadlock (40P01)» | §9.14 «then the levels are changed in order of the item's id»", "sheet": "shop", "moment": true, "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/items", "body": {"name": "a", "left": 100}, "expect": {"status": 201, "body": {"id": {"$save": "a"}, "left": 100}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/items", "body": {"name": "c", "left": 100}, "expect": {"status": 201, "body": {"id": {"$save": "c"}, "left": 100}, "match": "subset"}},
+   {"together": true, "calls": [{"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "a"}, "qty": 3}, {"item": {"$is": "c"}, "qty": 5}]}, "times": 4}, {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/baskets", "body": {"lines": [{"item": {"$is": "c"}, "qty": 7}, {"item": {"$is": "a"}, "qty": 2}]}, "times": 4}], "expect": {"answers": [{"status": 201, "body": {"status": "held"}, "match": "subset", "times": 8}]}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/items/<a>", "expect": {"status": 200, "body": {"left": 80}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/items/<c>", "expect": {"status": 200, "body": {"left": 52}, "match": "subset"}}
+  ]},
+{"id": "stock/which-lifecycle", "mechanism": "Stock", "level": 1, "says": "§9.12 «`state_field` is needed only if states are given and the type has several Lifecycles (load `bad_pair` if missing); the same holds for Assignment and Stock»", "sheet": "loans", "refused": {"exit": 2, "code": "bad_pair"}, "change": [{"at": "/stocks/0/claims/0/state_field"}]}
+]

@@ -1,0 +1,41 @@
+[
+{"id": "rate-table/bands/a", "mechanism": "Rate table", "level": 1, "says": "§9.18 «every band has `from` ≤ key < `to`; `to` `null` or missing is no end. A key that is `null` matches nothing.»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/ages", "body": {"age": 11, "member": false}, "expect": {"status": 201, "body": {"cents": 300}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/ages", "body": {"age": 12, "member": false}, "expect": {"status": 201, "body": {"cents": 900}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/ages", "body": {"age": 200, "member": false}, "expect": {"status": 201, "body": {"cents": 450}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/ages", "body": {"age": 0, "member": true}, "expect": {"status": 201, "body": {"cents": 100}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/ages", "body": {"age": -1}, "expect": {"status": 409, "body": {"error": "rate_missing", "message": "rate_missing"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/ages", "body": {"member": true}, "expect": {"status": 409, "body": {"error": "rate_missing", "message": "rate_missing"}, "match": "exact"}}
+  ]},
+{"id": "rate-table/valid-from/b", "mechanism": "Rate table", "level": 2, "says": "§9.18 «the one with the latest `valid_from` (missing is the earliest)» | §9.18 «A row is valid if `valid_from` ≤ the reference day»", "sheet": "prices", "calls": [
+   {"at": "2027-05-31T21:59:00Z", "method": "POST", "path": "/dated", "body": {"k": "x"}, "expect": {"status": 201, "body": {"cents": 20}, "match": "subset"}},
+   {"at": "2027-05-31T22:00:00Z", "method": "POST", "path": "/dated", "body": {"k": "x"}, "expect": {"status": 201, "body": {"cents": 30}, "match": "subset"}},
+   {"at": "2020-01-01T00:00:00Z", "method": "POST", "path": "/dated", "body": {"k": "x"}, "expect": {"status": 201, "body": {"cents": 10}, "match": "subset"}},
+   {"at": "2027-03-01T10:00:00Z", "method": "POST", "path": "/dated", "body": {"k": "z"}, "expect": {"status": 201, "body": {"cents": 0}, "match": "subset"}}
+  ]},
+{"id": "rate-table/graduated/b", "mechanism": "Rate table", "level": 2, "says": "§9.18 «The result is the sum over them of `value` × the part of the key's value that lies between `from` and `to`.» | §9.18 «or some part of the way from 0 to it is in no row: missing. At 0 the result is 0.»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/water", "body": {"m3": 25}, "expect": {"status": 201, "body": {"cents": 1876}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/water", "body": {"m3": 100}, "expect": {"status": 201, "body": {"cents": 20933}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/water", "body": {"m3": 0}, "expect": {"status": 201, "body": {"cents": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/water", "body": {"m3": 101}, "expect": {"status": 409, "body": {"error": "no_tier", "message": "no_tier"}, "match": "exact"}}
+  ]},
+{"id": "rate-table/rows-are-records/a", "mechanism": "Rate table", "level": 2, "says": "§9.18 «All records of the type are rows.» | §9.18 «In records: `rate_overlap` when the second is stored.»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/rents", "body": {"zone": "z58245", "size_from": 0, "size_to": 50, "price": 449}, "expect": {"status": 201, "body": {"id": {"$save": "r0"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/rents", "body": {"zone": "z58245", "size_from": 50, "size_to": null, "price": 499}, "expect": {"status": 201, "body": {"id": {"$save": "r50"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/rent-quotes", "body": {"zone": "z58245", "size": 49}, "expect": {"status": 201, "body": {"cents": 449}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/rent-quotes", "body": {"zone": "z58245", "size": 50}, "expect": {"status": 201, "body": {"cents": 499}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/rents", "body": {"zone": "z58245", "size_from": 49, "size_to": 50, "price": 1}, "expect": {"status": 409, "body": {"error": "rate_overlap", "message": "rate_overlap"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/rent-quotes", "body": {"zone": "z58245x", "size": 3}, "expect": {"status": 409, "body": {"error": "rate_missing", "message": "rate_missing"}, "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/rents", "body": {"zone": "z58245", "size_from": 60, "size_to": 70, "price": 8, "since": "2027-03-02"}, "expect": {"status": 201, "body": {"id": {"$save": "r60"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/rent-quotes", "body": {"zone": "z58245", "size": 65}, "expect": {"status": 201, "body": {"cents": 499}, "match": "subset"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "PATCH", "path": "/rents/<r0>", "body": {"size_to": 51}, "expect": {"status": 409, "body": {"error": "rate_overlap", "message": "rate_overlap"}, "match": "exact"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "PATCH", "path": "/rents/<r0>", "body": {"price": 450}, "expect": {"status": 200, "body": {"price": 450}, "match": "subset"}},
+   {"at": "2027-03-01T10:11:00Z", "method": "POST", "path": "/rent-quotes", "body": {"zone": "z58245", "size": 0}, "expect": {"status": 201, "body": {"cents": 450}, "match": "subset"}}
+  ]},
+{"id": "rate-table/missing", "mechanism": "Rate table", "level": 2, "says": "§9.18 «`{\"value\": v}` gives `v`, which can be `null`» | §9.18 «`missing`: `refuse` (default) refuses with `rate_missing`»", "sheet": "prices", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/looks", "body": {"w": "a"}, "expect": {"status": 201, "body": {"word": "Alpha", "gone": 1, "len": "45min"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/looks", "body": {}, "expect": {"status": 201, "body": {"word": "none", "gone": null, "len": "2w"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/rent-quotes", "body": {"zone": "nowhere", "size": 1}, "expect": {"status": 409, "body": {"error": "rate_missing", "message": "rate_missing"}, "match": "exact"}}
+  ]},
+{"id": "rate-table/value-may-be-null", "mechanism": "Rate table", "level": 1, "says": "§9.18 «must be `required` (load `bad_type`)»", "sheet": "prices", "refused": {"exit": 2, "code": "bad_type"}, "change": [{"at": "/records/Rent/fields/price/required", "value": false}]}
+]

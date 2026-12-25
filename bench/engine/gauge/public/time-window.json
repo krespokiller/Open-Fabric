@@ -1,0 +1,43 @@
+[
+{"id": "time-window/closing-time/b", "mechanism": "Time window", "level": 1, "says": "§9.8 «So a stretch that ends exactly at closing time passes.» | §9.9 «opening included and closing not»", "sheet": "salon", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-16T16:00:00+01:00", "ends": "2027-03-16T20:00:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-16T19:00:00+01:00", "ends": "2027-03-16T20:01:00+01:00"}, "expect": {"status": 409, "body": {"error": "closed", "message": "closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-16T20:00:00+01:00", "ends": "2027-03-16T20:30:00+01:00"}, "expect": {"status": 409, "body": {"error": "closed", "message": "closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-16T15:59:00+01:00", "ends": "2027-03-16T17:00:00+01:00"}, "expect": {"status": 409, "body": {"error": "closed", "message": "closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-16T19:59:00+01:00"}, "expect": {"status": 201, "body": {"ends": null}, "match": "subset"}}
+  ]},
+{"id": "time-window/stretch-and-gap/b", "mechanism": "Time window", "level": 2, "says": "§9.8 «every moment of the stretch from `value`, included, to `whole_until`, **not included**, is open» | §9.8 «If `whole_until` is not later than `value`, the window fails»", "sheet": "salon", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-05T12:00:00+01:00", "ends": "2027-03-05T17:00:00+01:00"}, "expect": {"status": 409, "body": {"error": "closed", "message": "closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-05T17:00:00+01:00", "ends": "2027-03-05T16:30:00+01:00"}, "expect": {"status": 409, "body": {"error": "closed", "message": "closed"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-05T17:00:00+01:00", "ends": "2027-03-05T17:01:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/visits", "body": {"starts": "2027-03-06T09:30:00+01:00", "ends": "2027-03-06T11:00:00+01:00"}, "expect": {"status": 409, "body": {"error": "closed", "message": "closed"}, "match": "exact"}}
+  ]},
+{"id": "time-window/limits-of-a-day/a", "mechanism": "Time window", "level": 2, "says": "§9.8 «`value` ≥ and ≤ the limit, or > and < if `from_included`, `to_included` is `false`» | §9.8 «If `value` is `null` the entry checks nothing.»", "sheet": "salon", "calls": [
+   {"at": "2027-05-11T21:30:00Z", "method": "POST", "path": "/offers", "body": {"d": "2027-05-12"}, "expect": {"status": 409, "body": {"error": "day_window", "message": "day_window"}, "match": "exact"}},
+   {"at": "2027-05-11T21:30:00Z", "method": "POST", "path": "/offers", "body": {"d": "2027-05-13"}, "expect": {"status": 201, "body": {"d": "2027-05-13"}, "match": "subset"}},
+   {"at": "2027-05-11T21:30:00Z", "method": "POST", "path": "/offers", "body": {"d": "2027-06-09"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-05-11T21:30:00Z", "method": "POST", "path": "/offers", "body": {"d": "2027-06-10"}, "expect": {"status": 409, "body": {"error": "day_window", "message": "day_window"}, "match": "exact"}},
+   {"at": "2027-05-11T21:30:00Z", "method": "POST", "path": "/offers", "body": {}, "expect": {"status": 201, "body": {"d": null, "t": null}, "match": "subset"}}
+  ]},
+{"id": "time-window/limits-of-a-time/b", "mechanism": "Time window", "level": 2, "says": "§9.8 «If `value` is a `time` and the limit a `day`, the local day of `value` is compared.» | §9.8 «A limit that is `null` is not checked.»", "sheet": "salon", "calls": [
+   {"at": "2027-06-26T10:00:00Z", "method": "POST", "path": "/offers", "body": {"t": "2027-06-26T10:00:00Z"}, "expect": {"status": 409, "body": {"error": "time_window", "message": "Too early"}, "match": "exact"}},
+   {"at": "2027-06-26T10:00:00Z", "method": "POST", "path": "/offers", "body": {"t": "2027-06-26T10:00:00.001Z"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-06-26T10:01:00Z", "method": "POST", "path": "/offers-until", "body": {"t": "2027-06-26T21:59:59.999Z", "last": "2027-06-26"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-06-26T10:02:00Z", "method": "POST", "path": "/offers-until", "body": {"t": "2027-06-26T22:00:00Z", "last": "2027-06-26"}, "expect": {"status": 409, "body": {"error": "outside_window", "message": "outside_window"}, "match": "exact"}},
+   {"at": "2027-06-26T10:03:00Z", "method": "POST", "path": "/offers-until", "body": {"t": "2027-06-26T22:00:00Z", "after": "2027-06-26T22:00:00Z"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-06-26T10:04:00Z", "method": "POST", "path": "/offers-until", "body": {"t": "2027-06-26T22:00:00Z", "after": "2027-06-26T22:00:00.001Z"}, "expect": {"status": 409, "body": {"error": "outside_window", "message": "outside_window"}, "match": "exact"}}
+  ]},
+{"id": "time-window/step/b", "mechanism": "Time window", "level": 2, "says": "§9.8 «counted on the clock face from 00:00, is a whole multiple of it, with seconds and milliseconds 0»", "sheet": "salon", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/grid", "body": {"starts": "2027-10-31T16:30:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/grid", "body": {"starts": "2027-10-31T09:45:00+01:00"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/grid", "body": {"starts": "2027-10-31T10:00:00+01:00"}, "expect": {"status": 400, "body": {"error": "outside_window", "message": "outside_window"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/grid", "body": {"starts": "2027-10-31T09:00:00.001+01:00"}, "expect": {"status": 400, "body": {"error": "outside_window", "message": "outside_window"}, "match": "exact"}}
+  ]},
+{"id": "time-window/days/b", "mechanism": "Time window", "level": 2, "says": "§9.8 «a `day` must be an open day (§9.9)» | §9.8 «or for days every day of it»", "sheet": "salon", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/trips", "body": {"d": "2027-03-19", "until": "2027-03-21"}, "expect": {"status": 201, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/trips", "body": {"d": "2027-03-19", "until": "2027-03-22"}, "expect": {"status": 423, "body": {"error": "shut", "message": "shut"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/trips", "body": {"d": "2027-03-17", "until": "2027-03-17"}, "expect": {"status": 423, "body": {"error": "shut", "message": "shut"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/trips", "body": {"d": "2027-03-21"}, "expect": {"status": 423, "body": {"error": "shut", "message": "shut"}, "match": "exact"}}
+  ]},
+{"id": "time-window/whole-without-calendar", "mechanism": "Time window", "level": 1, "says": "§9.8 «(needs `calendar`, else load `bad_pair`»", "sheet": "salon", "refused": {"exit": 2, "code": "bad_pair"}, "change": [{"at": "/windows/3/whole_until", "value": "now"}]}
+]

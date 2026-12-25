@@ -1,0 +1,74 @@
+[
+{"id": "json-and-transport/repeated-key/a", "mechanism": "JSON and transport", "level": 1, "says": "§3.2 «has the same key twice in one object at any depth (keys compared after resolving escapes)»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things", "text": "{\"n\": 2, \"n\": 2}", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/things", "text": "{\"label\": \"x\", \"l\\u0061bel\": \"y\"}", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/things", "text": "{\"zz\": [{\"a\": 1}, {\"a\": 2}], \"n\": 4}", "expect": {"status": 201, "body": {"n": 4}, "match": "subset"}}
+  ]},
+{"id": "json-and-transport/not-json/b", "mechanism": "JSON and transport", "level": 1, "says": "§3.2 «is not one JSON value by RFC 8259»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things", "text": "{\"n\": 1,}", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/things", "text": "{\"n\": +1}", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/things", "text": "{\"label\": \"a\nb\"}", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/things", "text": "{\"n\": .5}", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/things", "text": " ", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}}
+  ]},
+{"id": "json-and-transport/bytes/b", "mechanism": "JSON and transport", "level": 2, "says": "§3.2 «is not valid UTF-8, begins with a byte order mark»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things", "base64": "eyJsYWJlbCI6ICLDIn0=", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/things", "base64": "eyJsYWJlbCI6ICLAryJ9", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/things", "base64": "77u/eyJuIjogMn0=", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}}
+  ]},
+{"id": "json-and-transport/zero-and-surrogates/b", "mechanism": "JSON and transport", "level": 2, "says": "§3.2 «has the escape or the character U+0000 or an escaped surrogate without its pair in any string or key»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things", "text": "{\"zz\": \"\\u0000\"}", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/things", "text": "{\"label\": \"\\ude00\\ud83d\"}", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/things", "text": "{\"\\udfff\": 1}", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/things", "text": "{\"label\": \"\\ud83d\\ude00\"}", "expect": {"status": 201, "body": {"label": "😀"}, "match": "subset"}}
+  ]},
+{"id": "json-and-transport/depth/a", "mechanism": "JSON and transport", "level": 1, "says": "§3.2 «nests deeper than 32»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things", "text": "{\"zz\": {\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}}", "expect": {"status": 400, "body": {"error": "bad_json", "message": "bad_json"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/things", "text": "{\"n\": 5, \"zz\": {\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":{\"a\":1}}}}}}}}}}}}}", "expect": {"status": 201, "body": {"n": 5}, "match": "subset"}}
+  ]},
+{"id": "json-and-transport/empty-and-other/a", "mechanism": "JSON and transport", "level": 1, "says": "§3.2 «A body of zero bytes is `{}`. A valid body that is not an object is `bad_input`.»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things", "expect": {"status": 201, "body": {"n": null, "level": 3}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/things", "text": "[]", "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/things", "text": "null", "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}}
+  ]},
+{"id": "json-and-transport/huge-ignored/b", "mechanism": "JSON and transport", "level": 2, "says": "§3.2 «Numbers of any length are valid JSON; they become `bad_input` only when a declared field gets them.»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things", "text": "{\"zz\": 9333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333, \"n\": 2, \"yy\": 1e99999}", "expect": {"status": 201, "body": {"n": 2}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/things", "text": "{\"n\": 9333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333333}", "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}}
+  ]},
+{"id": "json-and-transport/percent/b", "mechanism": "JSON and transport", "level": 1, "says": "§2 «An invalid percent sequence, or bytes that are not UTF-8 after decoding: `bad_request`.» | §3.3 «U+0000 in a path or a query: `bad_request`.»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "GET", "path": "/names/%4", "expect": {"status": 400, "body": {"error": "bad_request", "message": "bad_request"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/names/%c3%28", "expect": {"status": 400, "body": {"error": "bad_request", "message": "bad_request"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/things?label=%00", "expect": {"status": 400, "body": {"error": "bad_request", "message": "bad_request"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/things", "body": {"label": "ü/x421", "n": 10}, "expect": {"status": 201, "body": {"label": "ü/x421", "n": 10}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/names/%C3%BC%2Fx421", "expect": {"status": 200, "body": [10], "match": "exact"}}
+  ]},
+{"id": "json-and-transport/no-route/b", "mechanism": "JSON and transport", "level": 1, "says": "§2 «No route has this path: `no_route`. The path exists only with other methods: `no_method`.» | §2 «A final `/` is an empty segment, and an empty segment matches nothing»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "GET", "path": "/", "expect": {"status": 404, "body": {"error": "no_route", "message": "no_route"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/names//", "expect": {"status": 404, "body": {"error": "no_route", "message": "no_route"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "DELETE", "path": "/thing", "expect": {"status": 404, "body": {"error": "no_route", "message": "no_route"}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/names/x", "expect": {"status": 405, "body": {"error": "no_method", "message": "no_method"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "GET", "path": "/boxes", "expect": {"status": 405, "body": {"error": "no_method", "message": "no_method"}, "match": "exact"}}
+  ]},
+{"id": "json-and-transport/plus/b", "mechanism": "JSON and transport", "level": 1, "says": "§2 «In a query, `+` is a space, and names and values are percent-decoded as above.»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things", "body": {"label": "a b+49", "n": 99}, "expect": {"status": 201, "body": {"label": "a b+49", "n": 99}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/things?l%61bel=a+b%2B49", "expect": {"status": 200, "body": [99], "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "GET", "path": "/names/a%20b+49", "expect": {"status": 200, "body": [99], "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "GET", "path": "/names/a+b+49", "expect": {"status": 200, "body": [], "match": "exact"}}
+  ]},
+{"id": "json-and-transport/content-type/a", "mechanism": "JSON and transport", "level": 1, "says": "§1.4 «`Content-Type` of the request is not looked at. Every answer with a body has `Content-Type: application/json; charset=utf-8`.»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things", "headers": {"Content-Type": "text/plain"}, "body": {"n": 57}, "expect": {"status": 201, "body": {"n": 57}, "match": "subset", "headers": {"content-type": "application/json; charset=utf-8"}}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/zz", "expect": {"status": 404, "body": {"error": "no_route", "message": "no_route"}, "match": "exact", "headers": {"content-type": "application/json; charset=utf-8"}}}
+  ]},
+{"id": "json-and-transport/query-names/b", "mechanism": "JSON and transport", "level": 1, "says": "§9.23 «A name sent twice in the query: `bad_input`.»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "GET", "path": "/things?label=a&n=2&label=b", "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}}
+  ]},
+{"id": "json-and-transport/query-ignored", "mechanism": "JSON and transport", "level": 1, "says": "§2 «A query string is read only by Views; Actions ignore it.» | §2 «The body of a `GET` is ignored.»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things?n=77&label=%20x", "body": {"n": 15, "label": "qi15"}, "expect": {"status": 201, "body": {"n": 15, "label": "qi15"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/names/qi15", "text": "{\"broken", "expect": {"status": 200, "body": [15], "match": "exact"}}
+  ]},
+{"id": "json-and-transport/too-large", "mechanism": "JSON and transport", "level": 2, "says": "§1.4 «body over 1 048 576 bytes»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/things", "fill": {"head": "{\"n\": 8, \"zz\": \"", "char": "a", "size": 1048576, "tail": "\"}"}, "expect": {"status": 201, "body": {"n": 8}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/things", "fill": {"head": "{\"n\": 8, \"zz\": \"", "char": "a", "size": 1048577, "tail": "\"}"}, "expect": {"status": 413, "body": {"error": "too_large", "message": "too_large"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/things", "fill": {"head": "{\"n\": 8, \"zz\": \"", "char": "a", "size": 1167769, "tail": "\"}"}, "expect": {"status": 413, "body": {"error": "too_large", "message": "too_large"}, "match": "exact"}}
+  ]}
+]

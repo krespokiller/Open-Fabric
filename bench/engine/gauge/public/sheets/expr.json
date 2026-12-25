@@ -1,0 +1,511 @@
+{
+ "norm": 1,
+ "name": "Expressions",
+ "timezone": "Europe/Madrid",
+ "records": {
+  "Arith": {
+   "fields": {
+    "p1": {
+     "type": "int"
+    },
+    "p2": {
+     "type": "int"
+    },
+    "p3": {
+     "type": "int"
+    },
+    "p4": {
+     "type": "decimal"
+    },
+    "p5": {
+     "type": "decimal"
+    },
+    "p6": {
+     "type": "bool"
+    },
+    "p7": {
+     "type": "bool"
+    },
+    "p8": {
+     "type": "decimal"
+    },
+    "p9": {
+     "type": "decimal"
+    },
+    "p10": {
+     "type": "int"
+    },
+    "p11": {
+     "type": "int"
+    },
+    "p12": {
+     "type": "bool"
+    },
+    "p13": {
+     "type": "bool"
+    },
+    "p14": {
+     "type": "int"
+    }
+   }
+  },
+  "Nulls": {
+   "fields": {
+    "eq": {
+     "type": "bool"
+    },
+    "ne": {
+     "type": "bool"
+    },
+    "lt": {
+     "type": "bool"
+    },
+    "nlt": {
+     "type": "bool"
+    },
+    "isn": {
+     "type": "bool"
+    },
+    "isnn": {
+     "type": "bool"
+    },
+    "sum": {
+     "type": "int"
+    },
+    "coal": {
+     "type": "int"
+    },
+    "low": {
+     "type": "int"
+    },
+    "pick": {
+     "type": "int"
+    },
+    "among": {
+     "type": "bool"
+    },
+    "both": {
+     "type": "bool"
+    },
+    "either": {
+     "type": "bool"
+    },
+    "notf": {
+     "type": "bool"
+    }
+   }
+  },
+  "Parts": {
+   "fields": {
+    "day_t": {
+     "type": "day"
+    },
+    "month_t": {
+     "type": "month"
+    },
+    "year_t": {
+     "type": "int"
+    },
+    "wd": {
+     "type": "choice",
+     "options": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    "wd_d": {
+     "type": "choice",
+     "options": [
+      "mon",
+      "tue",
+      "wed",
+      "thu",
+      "fri",
+      "sat",
+      "sun"
+     ]
+    },
+    "week": {
+     "type": "day"
+    },
+    "mon": {
+     "type": "day"
+    },
+    "yr": {
+     "type": "day"
+    },
+    "yr_n": {
+     "type": "day"
+    }
+   }
+  },
+  "Adds": {
+   "fields": {
+    "t_days": {
+     "type": "time"
+    },
+    "t_hours": {
+     "type": "time"
+    },
+    "t_months": {
+     "type": "time"
+    },
+    "t_zero": {
+     "type": "time"
+    },
+    "t_week": {
+     "type": "time"
+    },
+    "d_plus": {
+     "type": "day"
+    },
+    "d_minus": {
+     "type": "day"
+    },
+    "d_year": {
+     "type": "day"
+    },
+    "t_minus": {
+     "type": "time"
+    }
+   }
+  },
+  "Spans": {
+   "fields": {
+    "hd": {
+     "type": "int"
+    },
+    "hu": {
+     "type": "int"
+    },
+    "dd": {
+     "type": "int"
+    },
+    "du": {
+     "type": "int"
+    },
+    "wd": {
+     "type": "int"
+    },
+    "md": {
+     "type": "int"
+    },
+    "mu": {
+     "type": "int"
+    },
+    "yd": {
+     "type": "int"
+    },
+    "mind": {
+     "type": "int"
+    }
+   }
+  },
+  "Sets": {
+   "fields": {
+    "any": {
+     "type": "bool"
+    },
+    "all": {
+     "type": "bool"
+    },
+    "n": {
+     "type": "int"
+    },
+    "rank": {
+     "type": "bool"
+    },
+    "k_in": {
+     "type": "bool"
+    },
+    "k_eq": {
+     "type": "bool"
+    },
+    "quote": {
+     "type": "bool"
+    },
+    "dur_ge": {
+     "type": "bool"
+    },
+    "dur_eq": {
+     "type": "bool"
+    },
+    "dur_mo": {
+     "type": "bool"
+    }
+   }
+  },
+  "Lazy": {
+   "fields": {
+    "r": {
+     "type": "int"
+    },
+    "ok": {
+     "type": "bool"
+    },
+    "c": {
+     "type": "int"
+    }
+   }
+  }
+ },
+ "actions": {
+  "arith": {
+   "route": "POST /arith",
+   "target": {
+    "type": "Arith",
+    "mode": "create"
+   },
+   "input": {
+    "a": {
+     "type": "int",
+     "required": true
+    },
+    "b": {
+     "type": "int",
+     "required": true
+    },
+    "x": {
+     "type": "decimal",
+     "required": true
+    }
+   },
+   "set": {
+    "p1": "input.a + input.b * 2",
+    "p2": "input.a - input.b - 3",
+    "p3": "(input.a + input.b) * 2",
+    "p4": "input.a / 3",
+    "p5": "input.x * input.b",
+    "p6": "input.a > input.b or input.a = 1 and input.b = 2",
+    "p7": "not input.a = input.b",
+    "p8": "input.x + 0.1",
+    "p9": "input.a / 3 * 3",
+    "p10": "min(input.a, input.b, 40)",
+    "p11": "max(input.a, input.b)",
+    "p12": "input.a / 7 * 7 = input.a",
+    "p13": "input.x + 0.2 = 0.3",
+    "p14": "input.a * 9007199254740991 - input.a * 9007199254740990"
+   }
+  },
+  "nulls": {
+   "route": "POST /nulls",
+   "target": {
+    "type": "Nulls",
+    "mode": "create"
+   },
+   "input": {
+    "a": {
+     "type": "int"
+    },
+    "b": {
+     "type": "int"
+    },
+    "f": {
+     "type": "bool"
+    }
+   },
+   "set": {
+    "eq": "input.a = input.b",
+    "ne": "input.a != input.b",
+    "lt": "input.a < input.b",
+    "nlt": "not input.a < input.b",
+    "isn": "input.a is null",
+    "isnn": "input.a is not null",
+    "sum": "input.a + input.b",
+    "coal": "coalesce(input.a, input.b, 7)",
+    "low": "min(input.a, input.b)",
+    "pick": "if(input.f, 1, 2)",
+    "among": "input.a in (1, 2, 3)",
+    "both": "input.f and input.a = input.a",
+    "either": "input.f or input.a is null",
+    "notf": "not input.f"
+   }
+  },
+  "parts": {
+   "route": "POST /parts",
+   "target": {
+    "type": "Parts",
+    "mode": "create"
+   },
+   "input": {
+    "t": {
+     "type": "time"
+    },
+    "d": {
+     "type": "day"
+    },
+    "n": {
+     "type": "int"
+    }
+   },
+   "set": {
+    "day_t": "day(input.t)",
+    "month_t": "month(input.t)",
+    "year_t": "year(input.t)",
+    "wd": "weekday(input.t)",
+    "wd_d": "weekday(input.d)",
+    "week": "start_of('week', input.d)",
+    "mon": "start_of('month', input.t)",
+    "yr": "start_of('year', input.d)",
+    "yr_n": "start_of('year', input.n)"
+   }
+  },
+  "adds": {
+   "route": "POST /adds",
+   "target": {
+    "type": "Adds",
+    "mode": "create"
+   },
+   "input": {
+    "t": {
+     "type": "time"
+    },
+    "d": {
+     "type": "day"
+    },
+    "n": {
+     "type": "int"
+    }
+   },
+   "set": {
+    "t_days": "input.t + days(input.n)",
+    "t_hours": "input.t + hours(24)",
+    "t_months": "input.t + 1mo",
+    "t_zero": "input.t + 0d",
+    "t_week": "input.t + 1w",
+    "d_plus": "input.d + months(input.n)",
+    "d_minus": "input.d - 1mo",
+    "d_year": "input.d + 1y",
+    "t_minus": "input.t - 90min"
+   }
+  },
+  "spans": {
+   "route": "POST /spans",
+   "target": {
+    "type": "Spans",
+    "mode": "create"
+   },
+   "input": {
+    "t": {
+     "type": "time"
+    },
+    "u": {
+     "type": "time"
+    },
+    "d": {
+     "type": "day"
+    },
+    "e": {
+     "type": "day"
+    }
+   },
+   "set": {
+    "hd": "elapsed(input.t, input.u, 'hour', 'down')",
+    "hu": "elapsed(input.t, input.u, 'hour', 'up')",
+    "dd": "elapsed(input.t, input.u, 'day', 'down')",
+    "du": "elapsed(input.t, input.u, 'day', 'up')",
+    "mind": "elapsed(input.t, input.u, 'minute', 'up')",
+    "wd": "elapsed(input.d, input.e, 'week', 'down')",
+    "md": "elapsed(input.d, input.e, 'month', 'down')",
+    "mu": "elapsed(input.d, input.e, 'month', 'up')",
+    "yd": "elapsed(input.d, input.e, 'year', 'down')"
+   }
+  },
+  "sets": {
+   "route": "POST /sets",
+   "target": {
+    "type": "Sets",
+    "mode": "create"
+   },
+   "input": {
+    "s": {
+     "type": "choices",
+     "options": [
+      "red",
+      "green",
+      "blue"
+     ]
+    },
+    "u": {
+     "type": "choices",
+     "options": [
+      "red",
+      "green",
+      "blue"
+     ]
+    },
+    "k": {
+     "type": "choice",
+     "options": [
+      "low",
+      "mid",
+      "high"
+     ]
+    },
+    "txt": {
+     "type": "text"
+    },
+    "q": {
+     "type": "duration"
+    }
+   },
+   "set": {
+    "any": "has_any(input.s, input.u)",
+    "all": "has_all(input.s, input.u)",
+    "n": "size(input.s)",
+    "rank": "input.k >= 'mid'",
+    "k_in": "input.k in ('low', 'high')",
+    "k_eq": "input.k = 'mid'",
+    "quote": "input.txt = 'it''s'",
+    "dur_ge": "input.q >= 24h",
+    "dur_eq": "input.q = 1d",
+    "dur_mo": "input.q = 1mo"
+   }
+  },
+  "lazy": {
+   "route": "POST /lazy",
+   "target": {
+    "type": "Lazy",
+    "mode": "create"
+   },
+   "input": {
+    "a": {
+     "type": "int"
+    },
+    "k": {
+     "type": "text"
+    }
+   },
+   "set": {
+    "r": "if(input.a = 0, 5, rate.known)",
+    "ok": "input.a = 0 or rate.known > 1",
+    "c": "coalesce(input.a, rate.known)"
+   }
+  }
+ },
+ "rates": {
+  "known": {
+   "gives": "int",
+   "keys": [
+    {
+     "read": "input.k"
+    }
+   ],
+   "rows": [
+    {
+     "keys": [
+      "yes"
+     ],
+     "value": 9
+    }
+   ],
+   "missing": "refuse",
+   "code": "no_rate"
+  }
+ }
+}

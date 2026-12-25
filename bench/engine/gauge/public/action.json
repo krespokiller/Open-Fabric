@@ -1,0 +1,60 @@
+[
+{"id": "action/replace/a", "mechanism": "Action", "level": 2, "says": "§9.4 «a field that was not sent and has no input default takes the default of the field, or `null`» | §9.4 «A field that is neither an input nor in `set` keeps its value, also in `replace`.»", "sheet": "catalog", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/products", "body": {"sku": "s-67127", "name": "A", "price": 302, "note": "n", "rank": 7}, "expect": {"status": 200, "body": {"id": {"$save": "p"}, "sku": "S-67127", "rank": 7}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "PUT", "path": "/products/s-67127", "body": {"name": "B"}, "expect": {"status": 200, "body": {"id": {"$is": "p"}, "sku": "S-67127", "name": "B", "price": 100, "note": null, "rank": 7}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "PUT", "path": "/products/s-67127", "body": {"price": 3}, "expect": {"status": 422, "body": {"fault": {"id": "INVALID", "text": "Check the form", "http": 422}, "v": [1, "INVALID"]}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "PUT", "path": "/products/news-67127", "body": {"name": "C", "price": 302}, "expect": {"status": 200, "body": {"id": {"$save": "p2"}, "sku": "NEWS-67127", "name": "C", "price": 302, "note": null, "rank": null}, "match": "exact"}}
+  ]},
+{"id": "action/upsert/b", "mechanism": "Action", "level": 2, "says": "§9.4 «In `change` and `upsert` it is copied only if it was sent or has an input default; if an `upsert` creates the record and a required field has no value, `bad_input` at step 5.»", "sheet": "catalog", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/products/s-74807/merge", "body": {"price": 325}, "expect": {"status": 422, "body": {"fault": {"id": "INVALID", "text": "Check the form", "http": 422}, "v": [1, "INVALID"]}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/products/%20s-74807/merge", "body": {"name": "A", "note": "n"}, "expect": {"status": 200, "body": {"id": {"$save": "p"}, "sku": "S-74807", "name": "A", "price": 100, "note": "n", "rank": 5}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/products/s-74807/merge", "body": {"price": 325, "rank": 8}, "expect": {"status": 200, "body": {"id": {"$is": "p"}, "sku": "S-74807", "name": "A", "price": 325, "note": "n", "rank": 8}, "match": "exact"}}
+  ]},
+{"id": "action/upsert-together/a", "mechanism": "Action", "level": 3, "says": "§9.4 «If the record does not exist, it is created with these values.» | §8.4 «The result is always one that some order of the calls, one after the other, could give.»", "sheet": "catalog", "moment": true, "calls": [
+   {"together": true, "calls": [{"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/products/s-69855/merge", "body": {"name": "X", "price": 5}, "times": 6}], "expect": {"answers": [{"status": 200, "body": {"id": {"$same": "p"}, "sku": "S-69855", "name": "X", "price": 5, "note": null, "rank": 5}, "match": "exact", "times": 6}]}},
+   {"at": "2027-03-01T10:02:00Z", "method": "GET", "path": "/products/<p>", "expect": {"status": 200, "body": {"name": "X"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/products", "body": {"sku": "s-69855", "name": "Y"}, "expect": {"status": 409, "body": {"fault": {"id": "SKU_TAKEN", "text": "SKU_TAKEN", "http": 409}, "v": [1, "SKU_TAKEN"]}, "match": "exact"}}
+  ]},
+{"id": "action/change/a", "mechanism": "Action", "level": 1, "says": "§9.4 «A field that is neither an input nor in `set` keeps its value» | §7 «the first that gives it wins»", "sheet": "catalog", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/products", "body": {"sku": "s-31774", "name": "A", "price": 795, "note": "n", "rank": 3}, "expect": {"status": 200, "body": {"id": {"$save": "p"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "PATCH", "path": "/products/<p>", "body": {"note": "m"}, "expect": {"status": 200, "body": {"id": {"$is": "p"}, "sku": "S-31774", "name": "A", "price": 795, "note": "m", "rank": 3}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "PATCH", "path": "/products/<p>", "body": {"name": null}, "expect": {"status": 422, "body": {"fault": {"id": "INVALID", "text": "Check the form", "http": 422}, "v": [1, "INVALID"]}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "PATCH", "path": "/products/987654321", "body": {"note": "z"}, "expect": {"status": 410, "body": {"fault": {"id": "GONE", "text": "Nothing here", "http": 410}, "v": [1, "GONE"]}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "DELETE", "path": "/products/<p>", "expect": {"status": 200, "body": {"note": null, "rank": -1}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "DELETE", "path": "/products/987654321", "expect": {"status": 404, "body": {"fault": {"id": "not_found", "text": "Nothing here", "http": 404}, "v": [1, "not_found"]}, "match": "exact"}}
+  ]},
+{"id": "action/by-and-wire/b", "mechanism": "Action", "level": 2, "says": "§9.4 «The caller sends the value of that field and not the `id`.» | §9.4 «the name of the field in the JSON of the body, if it is not the same» | §9.4 «fields of the body, at any depth, that are not declared»", "sheet": "catalog", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/products", "body": {"sku": "s-94229", "name": "A"}, "expect": {"status": 200, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/links", "body": {"productSku": " s-94229 ", "quantity": 1}, "expect": {"status": 201, "body": {"id": {"$save": "l"}, "sku": "S-94229", "qty": 1}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/links", "body": {"productSku": "s-94229z", "quantity": 1}, "expect": {"status": 404, "body": {"fault": {"id": "NO_SUCH", "text": "NO_SUCH", "http": 404}, "v": [1, "NO_SUCH"]}, "match": "exact"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/links", "body": {"productSku": "s-94229", "qty": 1, "quantity": 1}, "expect": {"status": 422, "body": {"fault": {"id": "INVALID", "text": "Check the form", "http": 422}, "v": [1, "INVALID"]}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/links", "body": {"productSku": 7, "quantity": 1}, "expect": {"status": 422, "body": {"fault": {"id": "INVALID", "text": "Check the form", "http": 422}, "v": [1, "INVALID"]}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/links", "body": {"productSku": "s-94229"}, "expect": {"status": 422, "body": {"fault": {"id": "INVALID", "text": "Check the form", "http": 422}, "v": [1, "INVALID"]}, "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/products/s-94229/links", "body": {"qty": 1}, "expect": {"status": 201, "body": {"sku": "S-94229", "qty": 1}, "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "method": "POST", "path": "/products/none-such/links", "body": {"qty": 1}, "expect": {"status": 404, "body": {"fault": {"id": "NO_SUCH", "text": "NO_SUCH", "http": 404}, "v": [1, "NO_SUCH"]}, "match": "exact"}}
+  ]},
+{"id": "action/unknown-fields/b", "mechanism": "Action", "level": 1, "says": "§9.4 «`ignore` (default) or `refuse`: fields of the body, at any depth, that are not declared»", "sheet": "things", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/boxes", "body": {"label": "b", "rows": [{"name": "x", "qty": 1}]}, "expect": {"status": 201, "body": {"rows": [{"name": "x", "qty": 1}]}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/boxes", "body": {"label": "b", "rows": [{"name": "x", "size": 2}]}, "expect": {"status": 400, "body": {"error": "bad_input", "message": "bad_input"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/things", "body": {"n": 3, "extra": {"a": 1}, "id": 5}, "expect": {"status": 201, "body": {"n": 3}, "match": "subset"}}
+  ]},
+{"id": "action/error-words/b", "mechanism": "Action", "level": 2, "says": "§7 «an entry in which `error` is written gives the status of that word: `invalid` 400, `forbidden` 403» | §7 «any JSON value in which each string that is exactly `$code`, `$message` or `$status` is replaced»", "sheet": "catalog", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/products", "body": {"sku": "s-15661", "name": "A"}, "expect": {"status": 200, "body": {}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/links", "body": {"productSku": "s-15661", "quantity": 13}, "expect": {"status": 418, "body": {"fault": {"id": "odd_one", "text": "odd_one", "http": 418}, "v": [1, "odd_one"]}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/links", "body": {"productSku": "s-15661", "quantity": 50}, "expect": {"status": 400, "body": {"fault": {"id": "E1", "text": "Too many", "http": 400}, "v": [1, "E1"]}, "match": "exact"}}
+  ]},
+{"id": "action/clock/b", "mechanism": "Action", "level": 2, "says": "§9.4 «From step 5 on, `now` is that value, or the first instant of that day, and `today` its day.» | §9.4 «if the value is earlier than the last one accepted for the same target by any action with `clock.input`; equal is accepted»", "sheet": "chile", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/meters", "body": {"name": "m"}, "expect": {"status": 201, "body": {"id": {"$save": "m"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/meters", "body": {"name": "k"}, "expect": {"status": 201, "body": {"id": {"$save": "k"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/meters/<m>/readings", "body": {"on": "2026-01-18", "value": 5}, "expect": {"status": 200, "body": {"value": 5, "read_on": "2026-01-18", "stamp": "2026-01-18T03:00:00Z"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/meters/<m>/readings", "body": {"on": "2026-01-17", "value": 1}, "expect": {"status": 409, "body": {"error": "older_reading", "message": "older_reading"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "method": "POST", "path": "/meters/<m>/readings", "body": {"on": "2026-01-18", "value": 6}, "expect": {"status": 200, "body": {"value": 6}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "method": "POST", "path": "/meters/<k>/readings", "body": {"on": "2026-01-16", "value": 2}, "expect": {"status": 200, "body": {"read_on": "2026-01-16"}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "method": "POST", "path": "/meters/<m>/readings", "body": {"on": "2026-01-19", "value": 7}, "expect": {"status": 200, "body": {"value": 7}, "match": "subset"}}
+  ]},
+{"id": "action/path-name-in-body", "mechanism": "Action", "level": 2, "says": "§9.4 «a field of the body that has the name of a path parameter is unknown»", "sheet": "catalog", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "PUT", "path": "/products/s-97000", "body": {"sku": "other", "name": "A"}, "expect": {"status": 200, "body": {"sku": "S-97000"}, "match": "subset"}}
+  ]},
+{"id": "action/find-without-key", "mechanism": "Action", "level": 1, "says": "§9.4 «or have exactly the fields of a Unique key without `while` (load `bad_key`)»", "sheet": "catalog", "refused": {"exit": 2, "code": "bad_key"}, "change": [{"at": "/uniques/0/while", "value": "row.price > 0"}, {"at": "/actions/link/input/product/by"}, {"at": "/actions/link_path/input/product/by"}]},
+{"id": "action/by-without-key", "mechanism": "Action", "level": 1, "says": "§9.4 «It must be the only field of a Unique key without `while` (load `bad_key`).»", "sheet": "catalog", "refused": {"exit": 2, "code": "bad_key"}, "change": [{"at": "/actions/link/input/product/by", "value": "name"}]}
+]

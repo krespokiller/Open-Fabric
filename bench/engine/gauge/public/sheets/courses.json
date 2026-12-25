@@ -1,0 +1,492 @@
+{
+ "norm": 1,
+ "name": "Series of lessons",
+ "timezone": "Europe/Madrid",
+ "records": {
+  "Course": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "first": {
+     "type": "day"
+    },
+    "times": {
+     "type": "int"
+    },
+    "until": {
+     "type": "day"
+    },
+    "price": {
+     "type": "money"
+    },
+    "room": {
+     "type": "text"
+    }
+   }
+  },
+  "Lesson": {
+   "fields": {
+    "course": {
+     "type": "ref",
+     "to": "Course",
+     "required": true
+    },
+    "on_day": {
+     "type": "day",
+     "required": true
+    },
+    "room": {
+     "type": "text"
+    },
+    "cents": {
+     "type": "money"
+    }
+   }
+  },
+  "Holiday": {
+   "fields": {
+    "on_day": {
+     "type": "day",
+     "required": true
+    },
+    "opens": {
+     "type": "time"
+    },
+    "closes": {
+     "type": "time"
+    }
+   }
+  },
+  "Student": {
+   "fields": {
+    "course": {
+     "type": "ref",
+     "to": "Course",
+     "required": true
+    },
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "left": {
+     "type": "money"
+    }
+   }
+  },
+  "Fee": {
+   "fields": {
+    "course": {
+     "type": "ref",
+     "to": "Course",
+     "required": true
+    },
+    "student": {
+     "type": "ref",
+     "to": "Student",
+     "required": true
+    },
+    "on_day": {
+     "type": "day",
+     "required": true
+    },
+    "cents": {
+     "type": "money",
+     "required": true
+    }
+   }
+  }
+ },
+ "calendars": {
+  "school": {
+   "week": {
+    "mon-fri": [
+     "08:00-15:00"
+    ]
+   },
+   "exceptions": {
+    "type": "Holiday",
+    "day": "on_day",
+    "open": "opens",
+    "close": "closes"
+   }
+  }
+ },
+ "actions": {
+  "monthly": {
+   "route": "POST /monthly",
+   "target": {
+    "type": "Course",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "first": {},
+    "times": {},
+    "room": {}
+   }
+  },
+  "weekly": {
+   "route": "POST /weekly",
+   "target": {
+    "type": "Course",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "first": {},
+    "until": {},
+    "room": {}
+   }
+  },
+  "daily": {
+   "route": "POST /daily",
+   "target": {
+    "type": "Course",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "first": {},
+    "times": {},
+    "room": {}
+   }
+  },
+  "strict_daily": {
+   "route": "POST /strict-daily",
+   "target": {
+    "type": "Course",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "first": {},
+    "times": {},
+    "room": {}
+   }
+  },
+  "paid": {
+   "route": "POST /paid",
+   "target": {
+    "type": "Course",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "first": {},
+    "times": {},
+    "price": {}
+   }
+  },
+  "plain": {
+   "route": "POST /courses",
+   "target": {
+    "type": "Course",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "price": {}
+   }
+  },
+  "late": {
+   "route": "POST /late",
+   "target": {
+    "type": "Course",
+    "mode": "create"
+   },
+   "input": {
+    "name": {},
+    "first": {},
+    "times": {}
+   }
+  },
+  "enrol": {
+   "route": "POST /courses/{course}/students",
+   "target": {
+    "type": "Student",
+    "mode": "create"
+   },
+   "input": {
+    "course": {},
+    "name": {}
+   }
+  },
+  "charge_all": {
+   "route": "POST /courses/{id}/fees",
+   "target": {
+    "type": "Course",
+    "mode": "change"
+   },
+   "input": {
+    "on": {
+     "type": "day",
+     "required": true
+    }
+   }
+  },
+  "holiday": {
+   "route": "POST /holidays",
+   "target": {
+    "type": "Holiday",
+    "mode": "create"
+   },
+   "input": {
+    "on_day": {},
+    "opens": {},
+    "closes": {}
+   }
+  }
+ },
+ "series": [
+  {
+   "on": "monthly",
+   "every": {
+    "unit": "month"
+   },
+   "first": "input.first",
+   "count": "input.times",
+   "creates": {
+    "type": "Lesson",
+    "fields": {
+     "course": "new.id",
+     "on_day": "period"
+    }
+   }
+  },
+  {
+   "on": "weekly",
+   "every": {
+    "unit": "week",
+    "n": 2,
+    "weekdays": [
+     "thu",
+     "tue"
+    ]
+   },
+   "first": "input.first",
+   "until": "input.until",
+   "creates": {
+    "type": "Lesson",
+    "fields": {
+     "course": "new.id",
+     "on_day": "period"
+    }
+   }
+  },
+  {
+   "on": "daily",
+   "every": {
+    "unit": "day"
+   },
+   "first": "input.first",
+   "count": "input.times",
+   "calendar": "school",
+   "creates": {
+    "type": "Lesson",
+    "fields": {
+     "course": "new.id",
+     "on_day": "period",
+     "room": "new.room"
+    }
+   },
+   "on_conflict": "skip"
+  },
+  {
+   "on": "strict_daily",
+   "every": {
+    "unit": "day"
+   },
+   "first": "input.first",
+   "count": "input.times",
+   "calendar": "school",
+   "creates": {
+    "type": "Lesson",
+    "fields": {
+     "course": "new.id",
+     "on_day": "period",
+     "room": "new.room"
+    }
+   }
+  },
+  {
+   "on": "paid",
+   "every": {
+    "unit": "week"
+   },
+   "first": "input.first",
+   "count": "input.times",
+   "creates": {
+    "type": "Lesson",
+    "fields": {
+     "course": "new.id",
+     "on_day": "period"
+    }
+   },
+   "amount": {
+    "split": "price",
+    "into": "cents"
+   },
+   "leftover_to": "first"
+  },
+  {
+   "on": "late",
+   "every": {
+    "unit": "month",
+    "n": 2
+   },
+   "first": "input.first",
+   "count": "input.times",
+   "past": "skip",
+   "creates": {
+    "type": "Lesson",
+    "fields": {
+     "course": "new.id",
+     "on_day": "period"
+    }
+   }
+  },
+  {
+   "on": "charge_all",
+   "for_each": {
+    "type": "Student",
+    "where": "row.course = rec.id"
+   },
+   "every": {
+    "unit": "day"
+   },
+   "first": "input.on",
+   "count": "1",
+   "creates": {
+    "type": "Fee",
+    "fields": {
+     "course": "rec.id",
+     "student": "row.id",
+     "on_day": "period"
+    }
+   },
+   "amount": {
+    "same": "fee",
+    "into": "cents"
+   },
+   "code": "charged_before"
+  }
+ ],
+ "calcs": [
+  {
+   "name": "price",
+   "steps": [
+    {
+     "start": "input.price"
+    },
+    {
+     "round": "down"
+    }
+   ]
+  },
+  {
+   "name": "fee",
+   "steps": [
+    {
+     "start": "rec.price"
+    },
+    {
+     "round": "down"
+    }
+   ]
+  }
+ ],
+ "uniques": [
+  {
+   "type": "Lesson",
+   "fields": [
+    "room",
+    "on_day"
+   ],
+   "code": "room_taken"
+  }
+ ],
+ "views": {
+  "lessons": {
+   "route": "GET /courses/{id}/lessons",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Course",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Lesson",
+     "where": "row.course = input.id",
+     "sort": [
+      "on_day"
+     ],
+     "fields": "on_day"
+    }
+   }
+  },
+  "parts": {
+   "route": "GET /courses/{id}/parts",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Course",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Lesson",
+     "where": "row.course = input.id",
+     "sort": [
+      "on_day"
+     ],
+     "fields": "cents"
+    }
+   }
+  },
+  "fees": {
+   "route": "GET /courses/{id}/fees",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Course",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "Fee",
+     "where": "row.course = input.id",
+     "sort": [
+      "id"
+     ],
+     "fields": {
+      "who": "student.name",
+      "cents": "cents",
+      "on": "on_day"
+     }
+    }
+   }
+  },
+  "count": {
+   "route": "GET /courses",
+   "params": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   },
+   "part": {
+    "total": {
+     "over": "Course",
+     "where": "row.name = input.name",
+     "fn": "count"
+    }
+   }
+  }
+ }
+}

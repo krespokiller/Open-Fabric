@@ -1,0 +1,271 @@
+{
+ "norm": 1,
+ "name": "A catalogue with its own errors",
+ "timezone": "America/New_York",
+ "error_body": {
+  "fault": {
+   "id": "$code",
+   "text": "$message",
+   "http": "$status"
+  },
+  "v": [
+   1,
+   "$code"
+  ]
+ },
+ "errors": {
+  "bad_input": {
+   "status": 422,
+   "code": "INVALID",
+   "message": "Check the form"
+  },
+  "unknown_ref": {
+   "code": "NO_SUCH"
+  },
+  "not_found": {
+   "message": "Nothing here"
+  }
+ },
+ "records": {
+  "Product": {
+   "fields": {
+    "sku": {
+     "type": "text",
+     "required": true,
+     "clean": [
+      "trim",
+      "upper"
+     ],
+     "length": {
+      "min": 1,
+      "max": 24
+     }
+    },
+    "name": {
+     "type": "text",
+     "required": true,
+     "length": {
+      "min": 1
+     }
+    },
+    "price": {
+     "type": "money",
+     "default": 100,
+     "min": 0
+    },
+    "note": {
+     "type": "text"
+    },
+    "rank": {
+     "type": "int"
+    }
+   }
+  },
+  "Link": {
+   "fields": {
+    "product": {
+     "type": "ref",
+     "to": "Product",
+     "required": true
+    },
+    "qty": {
+     "type": "int",
+     "required": true
+    },
+    "memo": {
+     "type": "text"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add": {
+   "route": "POST /products",
+   "target": {
+    "type": "Product",
+    "mode": "create"
+   },
+   "input": {
+    "sku": {},
+    "name": {},
+    "price": {},
+    "note": {},
+    "rank": {}
+   },
+   "status": 200
+  },
+  "put": {
+   "route": "PUT /products/{sku}",
+   "target": {
+    "type": "Product",
+    "mode": "replace",
+    "find": {
+     "sku": "input.sku"
+    }
+   },
+   "input": {
+    "sku": {},
+    "name": {},
+    "price": {},
+    "note": {}
+   }
+  },
+  "merge": {
+   "route": "POST /products/{sku}/merge",
+   "target": {
+    "type": "Product",
+    "mode": "upsert",
+    "find": {
+     "sku": "input.sku"
+    }
+   },
+   "input": {
+    "sku": {},
+    "name": {},
+    "price": {},
+    "note": {},
+    "rank": {
+     "type": "int",
+     "default": 5
+    }
+   },
+   "status": 200
+  },
+  "patch": {
+   "route": "PATCH /products/{id}",
+   "target": {
+    "type": "Product",
+    "mode": "change"
+   },
+   "input": {
+    "name": {},
+    "price": {},
+    "note": {}
+   },
+   "errors": {
+    "not_found": {
+     "status": 410,
+     "code": "GONE"
+    }
+   }
+  },
+  "wipe": {
+   "route": "DELETE /products/{id}",
+   "target": {
+    "type": "Product",
+    "mode": "change"
+   },
+   "set": {
+    "note": "null",
+    "rank": "0 - 1"
+   }
+  },
+  "link": {
+   "route": "POST /links",
+   "target": {
+    "type": "Link",
+    "mode": "create"
+   },
+   "input": {
+    "product": {
+     "type": "ref",
+     "to": "Product",
+     "by": "sku",
+     "wire": "productSku",
+     "required": true
+    },
+    "qty": {
+     "wire": "quantity"
+    },
+    "memo": {}
+   },
+   "unknown": "refuse",
+   "answer": {
+    "id": "id",
+    "sku": "product.sku",
+    "qty": "qty"
+   },
+   "errors": {
+    "invalid": {
+     "status": 499,
+     "code": "E1",
+     "message": "not used"
+    }
+   }
+  },
+  "link_path": {
+   "route": "POST /products/{product}/links",
+   "target": {
+    "type": "Link",
+    "mode": "create"
+   },
+   "input": {
+    "product": {
+     "type": "ref",
+     "to": "Product",
+     "by": "sku",
+     "required": true
+    },
+    "qty": {}
+   },
+   "answer": {
+    "sku": "product.sku",
+    "qty": "qty"
+   }
+  }
+ },
+ "guards": [
+  {
+   "actions": [
+    "link"
+   ],
+   "require": "input.qty < 50",
+   "error": "invalid",
+   "message": "Too many"
+  },
+  {
+   "actions": [
+    "link"
+   ],
+   "require": "input.qty != 13",
+   "status": 418,
+   "code": "odd_one"
+  },
+  {
+   "actions": [
+    "link"
+   ],
+   "require": "input.qty != 14",
+   "error": "forbidden"
+  }
+ ],
+ "uniques": [
+  {
+   "type": "Product",
+   "fields": [
+    "sku"
+   ],
+   "code": "SKU_TAKEN"
+  }
+ ],
+ "views": {
+  "product": {
+   "route": "GET /products/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Product",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Product",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  }
+ }
+}

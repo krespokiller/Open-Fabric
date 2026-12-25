@@ -1,0 +1,76 @@
+[
+{"id": "expressions/arithmetic/b", "mechanism": "Expressions", "level": 2, "says": "§3.4 «All arithmetic is exact, on fractions of integers of any size.» | §3.4 «rounded half_up to 6 digits after the point»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/arith", "text": "{\"a\": -5, \"b\": 9, \"x\": 0.1}", "expect": {"status": 201, "body": {"id":{"$save":"i"},"p1":13,"p2":-17,"p3":8,"p4":-1.666667,"p5":0.9,"p6":false,"p7":true,"p8":0.2,"p9":-5,"p10":-5,"p11":9,"p12":true,"p13":true,"p14":-5}, "match": "exact"}}
+  ]},
+{"id": "expressions/and-before-or/a", "mechanism": "Expressions", "level": 2, "says": "§5.1 «expr     = and , { \"or\" , and } ;»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/arith", "body": {"a": 1, "b": 2, "x": 0}, "expect": {"status": 201, "body": {"p6": true}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/arith", "body": {"a": 1, "b": 1, "x": 0}, "expect": {"status": 201, "body": {"p6": false, "p7": false}, "match": "subset"}}
+  ]},
+{"id": "expressions/six-digits/a", "mechanism": "Expressions", "level": 2, "says": "§3.4 «which is rounded half_up to 6 digits after the point»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/arith", "text": "{\"a\": 3, \"b\": 1, \"x\": 0.333333}", "expect": {"status": 201, "body": {"p4": 1, "p5": 0.333333, "p8": 0.433333}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/arith", "body": {"a": 2, "b": 1, "x": 0}, "expect": {"status": 201, "body": {"p4": 0.666667}, "match": "subset"}}
+  ]},
+{"id": "expressions/null/a", "mechanism": "Expressions", "level": 2, "says": "§5.3 «Any comparison with a `null` is false (`null = null` too), except `!=`, which is true when exactly one side is `null`.» | §5.3 «so `not x` with `x` `null` is true»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/nulls", "body": {"a": null, "b": 9}, "expect": {"status": 201, "body": {"id": {"$save": "i"}, "eq": false, "ne": true, "lt": false, "nlt": true, "isn": true, "isnn": false, "sum": null, "coal": 9, "low": null, "pick": 2, "among": false, "both": false, "either": true, "notf": true}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/nulls", "body": {"a": 1, "f": true}, "expect": {"status": 201, "body": {"id": {"$save": "i"}, "eq": false, "ne": true, "lt": false, "nlt": true, "isn": false, "isnn": true, "sum": null, "coal": 1, "low": null, "pick": 1, "among": true, "both": true, "either": true, "notf": false}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/nulls", "body": {"a": 9, "b": 1, "f": false}, "expect": {"status": 201, "body": {"id": {"$save": "i"}, "eq": false, "ne": true, "lt": false, "nlt": true, "isn": false, "isnn": true, "sum": 10, "coal": 9, "low": 1, "pick": 2, "among": false, "both": false, "either": false, "notf": true}, "match": "exact"}}
+  ]},
+{"id": "expressions/parts-of-time/a", "mechanism": "Expressions", "level": 2, "says": "§4.2 «The local day, month, weekday and time of day of an instant are those of this zone.» | §5.4 «the first day of the `'week'` (Monday), `'month'` or `'year'` of `t`»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/parts", "body": {"t": "2027-06-30T22:30:00Z", "d": "2027-08-01", "n": 2031}, "expect": {"status": 201, "body": {"id": {"$save": "i"}, "day_t": "2027-07-01", "month_t": "2027-07", "year_t": 2027, "wd": "thu", "wd_d": "sun", "week": "2027-07-26", "mon": "2027-07-01", "yr": "2027-01-01", "yr_n": "2031-01-01"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/parts", "body": {"t": "2027-12-31T22:59:59Z", "d": "2027-01-02", "n": 1999}, "expect": {"status": 201, "body": {"id": {"$save": "i"}, "day_t": "2027-12-31", "month_t": "2027-12", "year_t": 2027, "wd": "fri", "wd_d": "sat", "week": "2026-12-28", "mon": "2027-12-01", "yr": "2027-01-01", "yr_n": "1999-01-01"}, "match": "exact"}}
+  ]},
+{"id": "expressions/add-across-dst/b", "mechanism": "Expressions", "level": 3, "says": "§4.3 «On a `time`, move the local date so and keep the local time of day, then §4.2.» | §4.3 «`min`, `h`: exact time.»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/adds", "body": {"t": "2027-10-30T07:40:00Z", "n": 2}, "expect": {"status": 201, "body": {"t_days": "2027-11-01T08:40:00Z", "t_hours": "2027-10-31T07:40:00Z", "t_months": "2027-11-30T08:40:00Z", "t_zero": "2027-10-30T07:40:00Z", "t_week": "2027-11-06T08:40:00Z", "t_minus": "2027-10-30T06:10:00Z"}, "match": "subset"}}
+  ]},
+{"id": "expressions/jump-of-the-clock/b", "mechanism": "Expressions", "level": 3, "says": "§4.2 «it is moved forward by the length of the jump, so 02:30 becomes 03:30 in a jump of one hour» | §4.2 «it happens twice: the first of the two» | §4.3 «With a length of 0 the result is the same instant.»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/adds", "body": {"t": "2027-10-30T00:30:00Z", "n": 1}, "expect": {"status": 201, "body": {"t_days": "2027-10-31T00:30:00Z", "t_hours": "2027-10-31T00:30:00Z"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/adds", "body": {"t": "2027-10-31T01:30:00Z", "n": 0}, "expect": {"status": 201, "body": {"t_days": "2027-10-31T01:30:00Z", "t_zero": "2027-10-31T01:30:00Z"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/adds", "body": {"t": "2027-11-01T01:45:00Z", "n": -1}, "expect": {"status": 201, "body": {"t_days": "2027-10-31T00:45:00Z"}, "match": "subset"}}
+  ]},
+{"id": "expressions/months-of-days/a", "mechanism": "Expressions", "level": 2, "says": "§4.3 «`mo` and `y` keep the number of the day or take the last day of the month if there is no such day»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/adds", "body": {"d": "2027-01-31", "n": 1}, "expect": {"status": 201, "body": {"d_plus": "2027-02-28", "d_minus": "2026-12-31", "d_year": "2028-01-31"}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/adds", "body": {"d": "2028-02-29", "n": 12}, "expect": {"status": 201, "body": {"d_plus": "2029-02-28", "d_minus": "2028-01-29", "d_year": "2029-02-28"}, "match": "subset"}}
+  ]},
+{"id": "expressions/elapsed/b", "mechanism": "Expressions", "level": 3, "says": "§5.4 «the largest `n` with `a` + `n` units ≤ `b`, adding by §4.3» | §5.4 «If `b` is not later than `a`: 0.»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/spans", "body": {"t": "2027-10-30T22:00:00Z", "u": "2027-10-31T22:00:00Z", "d": "2027-01-31", "e": "2027-02-28"}, "expect": {"status": 201, "body": {"hd": 24, "hu": 24, "dd": 0, "du": 1, "mind": 1440, "wd": 4, "md": 1, "mu": 1, "yd": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/spans", "body": {"t": "2027-05-02T10:00:00Z", "u": "2027-05-02T10:00:00Z", "d": "2027-05-10", "e": "2027-05-09"}, "expect": {"status": 201, "body": {"hd": 0, "hu": 0, "dd": 0, "du": 0, "mind": 0, "wd": 0, "md": 0, "mu": 0, "yd": 0}, "match": "subset"}}
+  ]},
+{"id": "expressions/sets-and-ranks/a", "mechanism": "Expressions", "level": 2, "says": "§5.4 «An empty `t` gives false, true» | §5.3 «`choice` by rank»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/sets", "body": {"s": ["green", "blue"], "u": ["blue", "red"], "k": "mid", "txt": "it''s"}, "expect": {"status": 201, "body": {"any": true, "all": false, "n": 2, "rank": true, "k_in": false, "k_eq": true, "quote": false}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/sets", "body": {"s": [], "u": ["red"]}, "expect": {"status": 201, "body": {"any": false, "all": false, "n": 0, "rank": false, "k_in": false}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/sets", "body": {"u": []}, "expect": {"status": 201, "body": {"any": false, "all": false, "n": null}, "match": "subset"}}
+  ]},
+{"id": "expressions/durations/a", "mechanism": "Expressions", "level": 2, "says": "§4.3 «Two durations compare, also with `=`, by nominal length: 1 d = 24 h, 1 mo = 30 d, 1 y = 360 d.»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/sets", "body": {"q": "24h"}, "expect": {"status": 201, "body": {"dur_ge": true, "dur_eq": true, "dur_mo": false}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/sets", "body": {"q": "1439min"}, "expect": {"status": 201, "body": {"dur_ge": false, "dur_eq": false, "dur_mo": false}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/sets", "body": {"q": "30d"}, "expect": {"status": 201, "body": {"dur_ge": true, "dur_eq": false, "dur_mo": true}, "match": "subset"}}
+  ]},
+{"id": "expressions/lazy/a", "mechanism": "Expressions", "level": 3, "says": "§5.3 «`and`, `or`, `if` and `coalesce` do not evaluate what they do not need.» | §5.3 «a refusal inside it (`rate_missing`, `overflow`, `too_many`) refuses the call at that moment»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/lazy", "body": {"a": 0, "k": "no"}, "expect": {"status": 201, "body": {"r": 5, "ok": true, "c": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/lazy", "body": {"a": 1, "k": "no"}, "expect": {"status": 409, "body": {"error": "no_rate", "message": "no_rate"}, "match": "exact"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/lazy", "body": {"k": "yes"}, "expect": {"status": 201, "body": {"r": 9, "ok": true, "c": 9}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "method": "POST", "path": "/lazy", "body": {}, "expect": {"status": 409, "body": {"error": "no_rate", "message": "no_rate"}, "match": "exact"}}
+  ]},
+{"id": "expressions/overflow-of-dates/b", "mechanism": "Expressions", "level": 2, "says": "§3.4 «a `day`, `time` or `month` outside its range at any point of an expression» | §3.4 «the argument of `minutes`, `hours`, `days`, `months` beyond ±999999999»", "sheet": "expr", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/adds", "body": {"d": "1900-01-31", "n": 0}, "expect": {"status": 409, "body": {"error": "overflow", "message": "overflow"}, "match": "exact"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/adds", "body": {"t": "2999-12-31T10:00:00Z", "n": 0}, "expect": {"status": 409, "body": {"error": "overflow", "message": "overflow"}, "match": "exact"}}
+  ]},
+{"id": "expressions/day-without-midnight/b", "mechanism": "Expressions", "level": 3, "says": "§4.2 «A day begins at the instant of its local 00:00 by this rule.»", "sheet": "chile", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/meters", "body": {"name": "m"}, "expect": {"status": 201, "body": {"id": {"$save": "m"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/meters/<m>/later", "body": {"from": "2024-09-07T04:20:00Z", "n": 1}, "expect": {"status": 200, "body": {"next": "2024-09-08T04:20:00Z"}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/meters/<m>/later", "body": {"from": "2024-09-09T03:30:00Z", "n": -1}, "expect": {"status": 200, "body": {"next": "2024-09-08T04:30:00Z"}, "match": "subset"}}
+  ]},
+{"id": "expressions/size-limits", "mechanism": "Expressions", "level": 2, "says": "§5.1 «At most 12 operators» | §5.1 «At most 2 levels of `if` inside one another.»", "sheet": "tiny", "change": [{"at": "/actions/up/set/n", "value": "if(rec.n > 9, if(rec.n > 90, 1, 0), rec.n + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3)"}], "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/counters", "body": {"name": "x", "n": 5}, "expect": {"status": 201, "body": {"id": {"$save": "c"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/counters/<c>/up", "expect": {"status": 200, "body": {"n": 17}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "method": "POST", "path": "/counters/<c>/up", "expect": {"status": 200, "body": {"n": 0}, "match": "subset"}}
+  ]},
+{"id": "expressions/divide-by-zero", "mechanism": "Expressions", "level": 1, "says": "§5.1 «The divisor is a `number` that is not 0.»", "sheet": "tiny", "refused": {"exit": 2, "code": "bad_expression"}, "change": [{"at": "/actions/up/set/n", "value": "rec.n / 0"}]},
+{"id": "expressions/unknown-function", "mechanism": "Expressions", "level": 1, "says": "§5.4 «A wrong number of arguments or an unknown function: load `bad_expression`.»", "sheet": "tiny", "refused": {"exit": 2, "code": "bad_expression"}, "change": [{"at": "/actions/up/set/n", "value": "abs(rec.n)"}]},
+{"id": "expressions/divide-by-field", "mechanism": "Expressions", "level": 1, "says": "§5.1 «\"/\" , number»", "sheet": "tiny", "refused": {"exit": 2, "code": "bad_expression"}, "change": [{"at": "/actions/up/set/n", "value": "rec.n / rec.n"}]},
+{"id": "expressions/capital-word", "mechanism": "Expressions", "level": 1, "says": "§5.1 «These words and the names of functions are written in small letters.»", "sheet": "tiny", "refused": {"exit": 2, "code": "bad_expression"}, "change": [{"at": "/actions/up/set/n", "value": "if(rec.n > 1 AND rec.n < 5, 1, 2)"}]},
+{"id": "expressions/hours-on-a-day", "mechanism": "Expressions", "level": 1, "says": "§4.3 «adding them to a `day` is load `bad_type`»", "sheet": "expr", "refused": {"exit": 2, "code": "bad_type"}, "change": [{"at": "/actions/adds/set/d_minus", "value": "input.d + 3h"}]},
+{"id": "expressions/day-with-time", "mechanism": "Expressions", "level": 1, "says": "§5.3 «A `day` and a `time` are never compared with each other.»", "sheet": "expr", "refused": {"exit": 2, "code": "bad_type"}, "change": [{"at": "/actions/lazy/set/ok", "value": "today = now"}]},
+{"id": "expressions/word-not-an-option", "mechanism": "Expressions", "level": 1, "says": "§5.3 «or with a text literal that must be one of its options»", "sheet": "tiny", "refused": {"exit": 2, "code": "bad_type"}, "change": [{"at": "/actions/up/set/n", "value": "if(rec.k = 'c', 1, 2)"}]},
+{"id": "expressions/negative-literal", "mechanism": "Expressions", "level": 1, "says": "§5.1 «There is no negative literal»", "sheet": "tiny", "refused": {"exit": 2, "code": "bad_expression"}, "change": [{"at": "/actions/up/set/n", "value": "-1"}]}
+]

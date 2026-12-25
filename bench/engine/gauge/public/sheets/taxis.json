@@ -1,0 +1,281 @@
+{
+ "norm": 1,
+ "name": "Taxis and lockers",
+ "timezone": "Europe/Madrid",
+ "records": {
+  "Cab": {
+   "fields": {
+    "zone": {
+     "type": "text",
+     "required": true
+    },
+    "plate": {
+     "type": "text",
+     "required": true
+    },
+    "seats": {
+     "type": "int",
+     "required": true
+    }
+   }
+  },
+  "Ride": {
+   "fields": {
+    "zone": {
+     "type": "text",
+     "required": true
+    },
+    "people": {
+     "type": "int",
+     "required": true
+    },
+    "starts": {
+     "type": "time",
+     "required": true
+    },
+    "ends": {
+     "type": "time"
+    },
+    "cab": {
+     "type": "ref",
+     "to": "Cab",
+     "required": true
+    }
+   }
+  },
+  "Locker": {
+   "fields": {
+    "zone": {
+     "type": "text",
+     "required": true
+    },
+    "size": {
+     "type": "int",
+     "required": true
+    },
+    "left": {
+     "type": "int"
+    },
+    "note": {
+     "type": "text"
+    }
+   }
+  },
+  "Parcel": {
+   "fields": {
+    "zone": {
+     "type": "text",
+     "required": true
+    },
+    "size": {
+     "type": "int",
+     "required": true
+    },
+    "locker": {
+     "type": "ref",
+     "to": "Locker"
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_cab": {
+   "route": "POST /cabs",
+   "target": {
+    "type": "Cab",
+    "mode": "create"
+   },
+   "input": {
+    "zone": {},
+    "plate": {},
+    "seats": {}
+   }
+  },
+  "book": {
+   "route": "POST /rides",
+   "target": {
+    "type": "Ride",
+    "mode": "create"
+   },
+   "input": {
+    "zone": {},
+    "people": {},
+    "starts": {},
+    "ends": {}
+   },
+   "answer": {
+    "id": "id",
+    "plate": "cab.plate",
+    "status": "status"
+   }
+  },
+  "cancel": {
+   "route": "POST /rides/{id}/cancel",
+   "target": {
+    "type": "Ride",
+    "mode": "change"
+   },
+   "answer": {
+    "id": "id",
+    "plate": "cab.plate",
+    "status": "status"
+   }
+  },
+  "again": {
+   "route": "POST /rides/{id}/again",
+   "target": {
+    "type": "Ride",
+    "mode": "change"
+   },
+   "answer": {
+    "id": "id",
+    "plate": "cab.plate",
+    "status": "status"
+   }
+  },
+  "stretch": {
+   "route": "POST /rides/{id}/stretch",
+   "target": {
+    "type": "Ride",
+    "mode": "change"
+   },
+   "input": {
+    "ends": {}
+   },
+   "answer": {
+    "id": "id",
+    "plate": "cab.plate",
+    "status": "status"
+   }
+  },
+  "add_locker": {
+   "route": "POST /lockers",
+   "target": {
+    "type": "Locker",
+    "mode": "create"
+   },
+   "input": {
+    "zone": {},
+    "size": {}
+   }
+  },
+  "leave": {
+   "route": "POST /parcels",
+   "target": {
+    "type": "Parcel",
+    "mode": "create"
+   },
+   "input": {
+    "zone": {},
+    "size": {}
+   },
+   "answer": {
+    "id": "id",
+    "locker": "locker.size"
+   }
+  },
+  "fetch": {
+   "route": "POST /parcels/{id}/fetch",
+   "target": {
+    "type": "Parcel",
+    "mode": "change"
+   },
+   "answer": {
+    "id": "id",
+    "locker": "locker.size",
+    "status": "status"
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Ride.status",
+   "states": [
+    "on",
+    "off"
+   ],
+   "initial": "on",
+   "moves": [
+    {
+     "action": "cancel",
+     "from": [
+      "on"
+     ],
+     "to": "off"
+    },
+    {
+     "action": "again",
+     "from": [
+      "off"
+     ],
+     "to": "on"
+    }
+   ]
+  },
+  {
+   "field": "Parcel.status",
+   "states": [
+    "in",
+    "out"
+   ],
+   "initial": "in",
+   "moves": [
+    {
+     "action": "fetch",
+     "from": [
+      "in"
+     ],
+     "to": "out"
+    }
+   ]
+  }
+ ],
+ "assigns": [
+  {
+   "type": "Ride",
+   "into": "cab",
+   "pool": {
+    "type": "Cab",
+    "where": "row.zone = new.zone and row.seats >= new.people"
+   },
+   "order": [
+    "seats asc",
+    "plate desc"
+   ],
+   "keep": {
+    "states": [
+     "on"
+    ],
+    "from": "starts",
+    "to": "ends"
+   },
+   "actions": [
+    "book",
+    "again",
+    "stretch"
+   ],
+   "none_free": "refuse",
+   "code": "no_cab"
+  },
+  {
+   "type": "Parcel",
+   "into": "locker",
+   "pool": {
+    "type": "Locker",
+    "where": "row.zone = new.zone and row.size >= new.size"
+   },
+   "order": [
+    "size"
+   ],
+   "keep": {
+    "states": [
+     "in"
+    ]
+   },
+   "actions": [
+    "leave"
+   ],
+   "none_free": "leave_null"
+  }
+ ]
+}

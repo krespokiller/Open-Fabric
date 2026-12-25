@@ -1,0 +1,51 @@
+[
+{"id": "visibility/out-of-reach/b", "mechanism": "Visibility", "level": 1, "says": "§9.3 «it is not in any list or total of a View, it is `not_found` as a target and `unknown_ref` in the input»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": "ann"}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "level": "basic", "key": {"$save": "ann"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/members", "body": {"name": "bob"}, "expect": {"status": 201, "body": {"id": {"$save": "bob_id"}, "level": "basic", "key": {"$save": "bob"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "ann", "method": "POST", "path": "/notes", "body": {"title": "or4508"}, "expect": {"status": 201, "body": {"id": {"$save": "or4508"}, "title": "or4508"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "bob", "method": "GET", "path": "/notes?title=or4508", "expect": {"status": 200, "body": {"notes": [], "total": 0}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "bob", "method": "PATCH", "path": "/notes/<or4508>", "body": {"title": "x"}, "expect": {"status": 404, "body": {"error": "not_found", "message": "not_found"}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "as": "bob", "method": "POST", "path": "/replies", "body": {"note": {"$is": "or4508"}, "words": "w"}, "expect": {"status": 404, "body": {"error": "unknown_ref", "message": "unknown_ref"}, "match": "exact"}},
+   {"at": "2027-03-01T10:07:00Z", "as": "bob", "method": "GET", "path": "/notes/<or4508>", "expect": {"status": 404}},
+   {"at": "2027-03-01T10:08:00Z", "as": "ann", "method": "PATCH", "path": "/notes/<or4508>", "body": {"open": true}, "expect": {"status": 200, "body": {"open": true}, "match": "subset"}},
+   {"at": "2027-03-01T10:09:00Z", "as": "bob", "method": "GET", "path": "/notes?title=or4508", "expect": {"status": 200, "body": {"total": 1}, "match": "subset"}},
+   {"at": "2027-03-01T10:10:00Z", "method": "GET", "path": "/notes?title=or4508", "expect": {"status": 200, "body": {"total": 1}, "match": "subset"}}
+  ]},
+{"id": "visibility/hidden-field/b", "mechanism": "Visibility", "level": 2, "says": "§9.3 «A field in `hide` is given as `null` when the caller has one of `roles`» | §9.3 «If the field is a `list`, it is given as `[]`.»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": "ann"}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "level": "basic", "key": {"$save": "ann"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/members", "body": {"name": "gil"}, "expect": {"status": 201, "body": {"id": {"$save": "gil_id"}, "level": "basic", "key": {"$save": "gil"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/members/<gil_id>/level", "body": {"level": "gold"}, "expect": {"status": 200, "body": {"level": "gold"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "ann", "method": "POST", "path": "/notes", "body": {"title": "hf8097", "body": "B", "pin": "P", "marks": [{"mark": "m"}]}, "expect": {"status": 201, "body": {"id": {"$save": "hf8097"}, "title": "hf8097"}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "ann", "method": "GET", "path": "/notes/<hf8097>", "expect": {"status": 200, "body": {"body": "B", "pin": null, "marks": [{"mark": "m"}]}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "as": "gil", "method": "GET", "path": "/notes/<hf8097>", "expect": {"status": 200, "body": {"body": null, "pin": "P", "marks": []}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "as": "admin", "method": "GET", "path": "/notes/<hf8097>", "expect": {"status": 200, "body": {"body": "B", "pin": "P", "marks": [{"mark": "m"}]}, "match": "subset"}},
+   {"at": "2027-03-01T10:08:00Z", "as": "gil", "method": "PATCH", "path": "/notes/<hf8097>", "body": {"open": true}, "expect": {"status": 200, "body": {"body": "B", "pin": "P", "marks": [{"mark": "m"}]}, "match": "subset"}},
+   {"at": "2027-03-01T10:09:00Z", "method": "GET", "path": "/notes/<hf8097>", "expect": {"status": 200, "body": {"body": "B", "pin": null, "marks": [{"mark": "m"}]}, "match": "subset"}}
+  ]},
+{"id": "visibility/through-reference/b", "mechanism": "Visibility", "level": 2, "says": "§9.3 «a path in an answer that goes through it is `null` (the reference itself is still shown)» | §9.3 «also when the field is reached through a reference»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": "ann"}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "level": "basic", "key": {"$save": "ann"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/members", "body": {"name": "bob"}, "expect": {"status": 201, "body": {"id": {"$save": "bob_id"}, "level": "basic", "key": {"$save": "bob"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "admin", "method": "POST", "path": "/members/<bob_id>/level", "body": {"level": "gold"}, "expect": {"status": 200, "body": {"level": "gold"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "ann", "method": "POST", "path": "/notes", "body": {"title": "tr8517", "open": true, "pin": "P1"}, "expect": {"status": 201, "body": {"id": {"$save": "tr8517"}, "title": "tr8517"}, "match": "subset"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "bob", "method": "POST", "path": "/replies", "body": {"note": {"$is": "tr8517"}, "words": "tr8517"}, "expect": {"status": 201, "body": {"id": {"$save": "rp"}, "note": {"$is": "tr8517"}, "title": "tr8517", "pin": "P1", "owner": {"$is": "ann_id"}, "owner_name": null}, "match": "exact"}},
+   {"at": "2027-03-01T10:06:00Z", "as": "ann", "method": "PATCH", "path": "/notes/<tr8517>", "body": {"open": false}, "expect": {"status": 200, "body": {"open": false}, "match": "subset"}},
+   {"at": "2027-03-01T10:07:00Z", "as": "bob", "method": "GET", "path": "/replies?words=tr8517", "expect": {"status": 200, "body": [{"title": "tr8517", "note": {"$is": "tr8517"}}], "match": "exact"}},
+   {"at": "2027-03-01T10:08:00Z", "as": "admin", "method": "GET", "path": "/replies?words=tr8517", "expect": {"status": 200, "body": [{"title": "tr8517", "note": {"$is": "tr8517"}}], "match": "exact"}}
+  ]},
+{"id": "visibility/shown-after-write/b", "mechanism": "Visibility", "level": 3, "says": "§9.3 «Rows and masks are worked out at the moment of the answer, with the state of the end of the call.» | §8.1 «The target of an accepted write is shown to its caller even if Visibility gives them no such row.»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": "ann"}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "level": "basic", "key": {"$save": "ann"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/members", "body": {"name": "bob"}, "expect": {"status": 201, "body": {"id": {"$save": "bob_id"}, "level": "basic", "key": {"$save": "bob"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "ann", "method": "POST", "path": "/notes", "body": {"title": "sw8343", "pin": "S", "body": "old"}, "expect": {"status": 201, "body": {"id": {"$save": "sw8343"}, "title": "sw8343"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "bob", "method": "POST", "path": "/notes/<sw8343>/stamp", "body": {"word": "seen"}, "expect": {"status": 200, "body": {"id": {"$is": "sw8343"}, "body": "seen", "pin": null}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "bob", "method": "PATCH", "path": "/notes/<sw8343>", "body": {"open": true}, "expect": {"status": 404, "body": {"error": "not_found", "message": "not_found"}, "match": "exact"}}
+  ]},
+{"id": "visibility/input-reference", "mechanism": "Visibility", "level": 2, "says": "§9.4 «Every other `ref` in the input that is not `null`, also inside lists, must exist and be in reach (`unknown_ref`).»", "sheet": "club", "calls": [
+   {"at": "2027-03-01T10:01:00Z", "method": "POST", "path": "/members", "body": {"name": "ann"}, "expect": {"status": 201, "body": {"id": {"$save": "ann_id"}, "level": "basic", "key": {"$save": "ann"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:02:00Z", "method": "POST", "path": "/members", "body": {"name": "bob"}, "expect": {"status": 201, "body": {"id": {"$save": "bob_id"}, "level": "basic", "key": {"$save": "bob"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:03:00Z", "as": "ann", "method": "POST", "path": "/notes", "body": {"title": "ir1441"}, "expect": {"status": 201, "body": {"id": {"$save": "ir1441"}, "title": "ir1441"}, "match": "subset"}},
+   {"at": "2027-03-01T10:04:00Z", "as": "ann", "method": "POST", "path": "/notes/<ir1441>/give", "body": {"to": {"$is": "bob_id"}}, "expect": {"status": 404, "body": {"error": "unknown_ref", "message": "unknown_ref"}, "match": "exact"}},
+   {"at": "2027-03-01T10:05:00Z", "as": "admin", "method": "POST", "path": "/notes/<ir1441>/give", "body": {"to": {"$is": "bob_id"}}, "expect": {"status": 200, "body": {"owner": {"$is": "bob_id"}}, "match": "subset"}},
+   {"at": "2027-03-01T10:06:00Z", "as": "ann", "method": "PATCH", "path": "/notes/<ir1441>", "body": {"title": "q"}, "expect": {"status": 404, "body": {"error": "not_found", "message": "not_found"}, "match": "exact"}}
+  ]},
+{"id": "visibility/type-twice", "mechanism": "Visibility", "level": 1, "says": "§9.3 «at most one for each type (load `duplicate_name`)»", "sheet": "club", "refused": {"exit": 2, "code": "duplicate_name"}, "change": [{"at": "/visibility/2/type", "value": "Note"}]}
+]

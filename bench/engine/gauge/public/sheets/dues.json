@@ -1,0 +1,560 @@
+{
+ "norm": 1,
+ "name": "What tenants owe",
+ "timezone": "Europe/Madrid",
+ "records": {
+  "Tenant": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "owed": {
+     "type": "money"
+    },
+    "total_open": {
+     "type": "money"
+    },
+    "credit": {
+     "type": "money"
+    },
+    "open_n": {
+     "type": "int"
+    }
+   }
+  },
+  "Payment": {
+   "fields": {
+    "tenant": {
+     "type": "ref",
+     "to": "Tenant",
+     "required": true
+    },
+    "cents": {
+     "type": "money",
+     "required": true
+    },
+    "on_day": {
+     "type": "day",
+     "required": true
+    }
+   }
+  },
+  "Saver": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "owed": {
+     "type": "money"
+    },
+    "credit": {
+     "type": "money"
+    }
+   }
+  },
+  "Saving": {
+   "fields": {
+    "saver": {
+     "type": "ref",
+     "to": "Saver",
+     "required": true
+    },
+    "cents": {
+     "type": "money",
+     "required": true
+    },
+    "on_day": {
+     "type": "day",
+     "required": true
+    }
+   }
+  },
+  "Client": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    },
+    "owed": {
+     "type": "money"
+    },
+    "credit": {
+     "type": "money"
+    }
+   }
+  },
+  "Settle": {
+   "fields": {
+    "bill": {
+     "type": "ref",
+     "to": "bills.charge",
+     "required": true
+    },
+    "cents": {
+     "type": "money",
+     "required": true
+    },
+    "on_day": {
+     "type": "day",
+     "required": true
+    }
+   }
+  }
+ },
+ "actions": {
+  "add_tenant": {
+   "route": "POST /tenants",
+   "target": {
+    "type": "Tenant",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "bill": {
+   "route": "POST /tenants/{id}/charges",
+   "target": {
+    "type": "Tenant",
+    "mode": "change"
+   },
+   "input": {
+    "cents": {
+     "type": "money"
+    },
+    "due": {
+     "type": "day"
+    },
+    "what": {
+     "type": "choice",
+     "options": [
+      "rent",
+      "water"
+     ],
+     "required": true
+    }
+   }
+  },
+  "pay": {
+   "route": "POST /payments",
+   "target": {
+    "type": "Payment",
+    "mode": "create"
+   },
+   "input": {
+    "tenant": {},
+    "cents": {},
+    "on_day": {}
+   },
+   "answer": {
+    "id": "id",
+    "owed": "tenant.owed",
+    "status": "status"
+   }
+  },
+  "undo": {
+   "route": "POST /payments/{id}/undo",
+   "target": {
+    "type": "Payment",
+    "mode": "change"
+   },
+   "answer": {
+    "id": "id",
+    "owed": "tenant.owed",
+    "status": "status"
+   }
+  },
+  "add_saver": {
+   "route": "POST /savers",
+   "target": {
+    "type": "Saver",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "bill_saver": {
+   "route": "POST /savers/{id}/charges",
+   "target": {
+    "type": "Saver",
+    "mode": "change"
+   },
+   "input": {
+    "cents": {
+     "type": "money",
+     "required": true
+    },
+    "due": {
+     "type": "day",
+     "required": true
+    }
+   }
+  },
+  "save": {
+   "route": "POST /savings",
+   "target": {
+    "type": "Saving",
+    "mode": "create"
+   },
+   "input": {
+    "saver": {},
+    "cents": {},
+    "on_day": {}
+   },
+   "answer": {
+    "id": "id",
+    "owed": "saver.owed",
+    "credit": "saver.credit"
+   }
+  },
+  "add_client": {
+   "route": "POST /clients",
+   "target": {
+    "type": "Client",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   }
+  },
+  "bill_client": {
+   "route": "POST /clients/{id}/bills",
+   "target": {
+    "type": "Client",
+    "mode": "change"
+   },
+   "input": {
+    "cents": {
+     "type": "money",
+     "required": true
+    },
+    "due": {
+     "type": "day",
+     "required": true
+    },
+    "fee": {
+     "type": "money",
+     "default": 0
+    }
+   }
+  },
+  "settle": {
+   "route": "POST /settles",
+   "target": {
+    "type": "Settle",
+    "mode": "create"
+   },
+   "input": {
+    "bill": {},
+    "cents": {},
+    "on_day": {}
+   },
+   "answer": {
+    "id": "id",
+    "left": "bill.left",
+    "paid": "bill.paid",
+    "status": "bill.status"
+   }
+  }
+ },
+ "lifecycles": [
+  {
+   "field": "Payment.status",
+   "states": [
+    "valid",
+    "void"
+   ],
+   "initial": "valid",
+   "moves": [
+    {
+     "action": "undo",
+     "from": [
+      "valid"
+     ],
+     "to": "void"
+    }
+   ]
+  }
+ ],
+ "receivables": [
+  {
+   "name": "dues",
+   "of": "Tenant",
+   "kinds": [
+    "rent",
+    "water"
+   ],
+   "apply": "oldest_first",
+   "charges": [
+    {
+     "on": {
+      "action": "bill"
+     },
+     "when": "input.what = 'rent'",
+     "debtor": "rec.id",
+     "amount": "input.cents",
+     "due": "input.due",
+     "kind": "rent"
+    },
+    {
+     "on": {
+      "action": "bill"
+     },
+     "when": "input.what = 'water'",
+     "debtor": "rec.id",
+     "amount": "input.cents",
+     "due": "input.due",
+     "kind": "water"
+    }
+   ],
+   "payments": {
+    "on": "pay",
+    "debtor": "new.tenant",
+    "amount": "new.cents",
+    "date": "new.on_day",
+    "counts_while": "row.status = 'valid'",
+    "code": "too_much"
+   }
+  },
+  {
+   "name": "plan",
+   "of": "Saver",
+   "apply": "oldest_first",
+   "excess": "credit",
+   "order": [
+    "amount"
+   ],
+   "charges": [
+    {
+     "on": {
+      "action": "bill_saver"
+     },
+     "debtor": "rec.id",
+     "amount": "input.cents",
+     "due": "input.due"
+    }
+   ],
+   "payments": {
+    "on": "save",
+    "debtor": "new.saver",
+    "amount": "new.cents",
+    "date": "new.on_day"
+   }
+  },
+  {
+   "name": "bills",
+   "of": "Client",
+   "apply": "named",
+   "charges": [
+    {
+     "on": {
+      "action": "bill_client"
+     },
+     "debtor": "rec.id",
+     "amount": "input.cents + input.fee",
+     "due": "input.due",
+     "lines": [
+      {
+       "label": "work",
+       "amount": "input.cents"
+      },
+      {
+       "label": "fee",
+       "amount": "input.fee"
+      }
+     ]
+    }
+   ],
+   "payments": {
+    "on": "settle",
+    "charge": "new.bill",
+    "amount": "new.cents",
+    "date": "new.on_day"
+   }
+  }
+ ],
+ "derived": [
+  {
+   "field": "Tenant.owed",
+   "value": "account.dues(row.id).owed",
+   "worked_out": "live"
+  },
+  {
+   "field": "Tenant.total_open",
+   "value": "account.dues(row.id).total_open",
+   "worked_out": "live"
+  },
+  {
+   "field": "Tenant.credit",
+   "value": "account.dues(row.id).credit",
+   "worked_out": "live"
+  },
+  {
+   "field": "Tenant.open_n",
+   "value": "account.dues(row.id).open_due_count",
+   "worked_out": "live"
+  },
+  {
+   "field": "Saver.owed",
+   "value": "account.plan(row.id).owed",
+   "worked_out": "live"
+  },
+  {
+   "field": "Saver.credit",
+   "value": "account.plan(row.id).credit",
+   "worked_out": "live"
+  },
+  {
+   "field": "Client.owed",
+   "value": "account.bills(row.id).owed",
+   "worked_out": "live"
+  },
+  {
+   "field": "Client.credit",
+   "value": "account.bills(row.id).credit",
+   "worked_out": "live"
+  }
+ ],
+ "views": {
+  "tenant": {
+   "route": "GET /tenants/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Tenant",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Tenant",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "saver": {
+   "route": "GET /savers/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Saver",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Saver",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "client": {
+   "route": "GET /clients/{id}",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Client",
+     "required": true
+    }
+   },
+   "part": {
+    "one": {
+     "type": "Client",
+     "find": {
+      "id": "input.id"
+     }
+    }
+   }
+  },
+  "charges": {
+   "route": "GET /tenants/{id}/charges",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Tenant",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "dues.charge",
+     "where": "row.debtor = input.id",
+     "sort": [
+      "due",
+      "kind"
+     ],
+     "fields": {
+      "due": "due",
+      "amount": "amount",
+      "paid": "paid",
+      "left": "left",
+      "status": "status",
+      "kind": "kind"
+     }
+    }
+   }
+  },
+  "plan": {
+   "route": "GET /savers/{id}/charges",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Saver",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "plan.charge",
+     "where": "row.debtor = input.id",
+     "sort": [
+      "due",
+      "id"
+     ],
+     "fields": {
+      "due": "due",
+      "amount": "amount",
+      "paid": "paid",
+      "left": "left",
+      "status": "status",
+      "kind": "kind"
+     }
+    }
+   }
+  },
+  "bills": {
+   "route": "GET /clients/{id}/bills",
+   "params": {
+    "id": {
+     "type": "ref",
+     "to": "Client",
+     "required": true
+    }
+   },
+   "part": {
+    "list": {
+     "over": "bills.charge",
+     "where": "row.debtor = input.id",
+     "sort": [
+      "id"
+     ],
+     "fields": {
+      "id": "id",
+      "amount": "amount",
+      "month": "month",
+      "lines": "lines",
+      "kind": "kind",
+      "period": "period"
+     }
+    }
+   }
+  }
+ }
+}
