@@ -1,0 +1,200 @@
+{
+  "norm": 1,
+  "name": "School canteen",
+  "timezone": "UTC",
+  "language": "en",
+  "records": {
+    "Account": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 200}},
+      "role": {"type": "choice", "options": ["family", "cook"], "required": true},
+      "discount_percent": {"type": "int", "min": 0, "max": 75},
+      "balance_minor": {"type": "money"}
+    }},
+    "Payment": {"fields": {
+      "account_id": {"type": "ref", "to": "Account", "required": true},
+      "amount_minor": {"type": "money", "required": true, "min": 500, "max": 50000}
+    }},
+    "Child": {"fields": {
+      "family_id": {"type": "ref", "to": "Account", "required": true},
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 200}},
+      "class": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 50}},
+      "vegetarian": {"type": "bool", "required": true},
+      "allergens": {"type": "choices", "options": ["gluten", "milk", "eggs", "fish", "nuts", "peanuts", "soy"], "required": true}
+    }},
+    "Menu": {"fields": {
+      "day": {"type": "day", "required": true},
+      "status": {"type": "choice", "options": ["draft", "published", "cancelled"], "required": true},
+      "dishes": {"type": "list", "items_type": "Dish", "parent": "menu_id", "min_items": 1, "max_items": 4}
+    }},
+    "Dish": {"fields": {
+      "menu_id": {"type": "ref", "to": "Menu", "required": true},
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 200}},
+      "vegetarian": {"type": "bool", "required": true},
+      "allergens": {"type": "choices", "options": ["gluten", "milk", "eggs", "fish", "nuts", "peanuts", "soy"], "required": true},
+      "price_minor": {"type": "money", "required": true, "min": 0},
+      "portions": {"type": "int", "required": true, "min": 1},
+      "portions_left": {"type": "int"}
+    }},
+    "MenuDay": {"fields": {
+      "day": {"type": "day", "required": true},
+      "current": {"type": "ref", "to": "Menu", "required": true}
+    }},
+    "Meal": {"fields": {
+      "child_id": {"type": "ref", "to": "Child", "required": true},
+      "dish_id": {"type": "ref", "to": "Dish", "required": true},
+      "family_id": {"type": "ref", "to": "Account", "required": true},
+      "day": {"type": "day", "required": true},
+      "by_office": {"type": "bool", "required": true},
+      "price_minor": {"type": "money", "required": true},
+      "kept_minor": {"type": "money", "required": true}
+    }},
+    "Month": {"fields": {
+      "month": {"type": "month", "required": true}
+    }}
+  },
+  "actor": {"type": "Account", "role_field": "role", "admin_key": "ADMIN_KEY"},
+  "visibility": [
+    {"type": "Account", "rows": [{"roles": ["family", "cook"], "where": "row.id = actor.id"}]},
+    {"type": "Payment", "rows": [{"roles": ["family"], "where": "row.account_id = actor.id"}]},
+    {"type": "Child", "rows": [{"roles": ["family"], "where": "row.family_id = actor.id"}, {"roles": ["cook"]}]},
+    {"type": "Menu", "rows": [{"roles": ["family"], "where": "row.status != 'draft'"}, {"roles": ["cook"]}]},
+    {"type": "Dish", "rows": [{"roles": ["family"], "where": "row.menu_id.status != 'draft'"}, {"roles": ["cook"]}]},
+    {"type": "MenuDay", "rows": [{"roles": ["family"], "where": "row.current.status != 'draft'"}, {"roles": ["cook"]}]},
+    {"type": "Meal", "rows": [{"roles": ["family"], "where": "row.family_id = actor.id"}, {"roles": ["cook"]}]},
+    {"type": "Month", "rows": [{"roles": ["family"]}]}
+  ],
+  "actions": {
+    "add_account": {"route": "POST /accounts", "roles": ["admin"], "target": {"type": "Account", "mode": "create"},
+      "input": {"name": {}, "role": {}, "discount_percent": {"default": 0}},
+      "set": {"discount_percent": "if(input.role = 'family', input.discount_percent, null)"},
+      "answer": {"id": "id", "name": "name", "role": "role", "discount_percent": "discount_percent", "balance_minor": "balance_minor", "api_key": "key"}},
+    "add_payment": {"route": "POST /accounts/{account_id}/payments", "roles": ["admin"], "target": {"type": "Payment", "mode": "create"},
+      "input": {"account_id": {}, "amount_minor": {}},
+      "answer": {"id": "account_id.id", "name": "account_id.name", "role": "account_id.role", "discount_percent": "account_id.discount_percent", "balance_minor": "account_id.balance_minor"}},
+    "add_child": {"route": "POST /children", "roles": ["family"], "target": {"type": "Child", "mode": "create"},
+      "input": {"name": {}, "class": {}, "vegetarian": {}, "allergens": {}},
+      "set": {"family_id": "actor.id"},
+      "answer": {"id": "id", "family_id": "family_id", "name": "name", "class": "class", "vegetarian": "vegetarian", "allergens": "allergens"}},
+    "change_child": {"route": "PUT /children/{id}", "roles": ["family"], "target": {"type": "Child", "mode": "change"},
+      "input": {"name": {}, "class": {}, "vegetarian": {}, "allergens": {}},
+      "answer": {"id": "id", "family_id": "family_id", "name": "name", "class": "class", "vegetarian": "vegetarian", "allergens": "allergens"}},
+    "write_menu": {"route": "PUT /menus/{day}", "roles": ["cook"], "status": 200, "target": {"type": "Menu", "mode": "create"},
+      "input": {
+        "day": {},
+        "status": {"type": "choice", "options": ["draft", "published"], "required": true},
+        "dishes": {"at_least": {"where": "item.vegetarian = true", "n": 1, "when": "input.status = 'published'"}}},
+      "answer": {"day": "day", "status": "status", "dishes": {"$list": "dishes", "$fields":
+        {"id": "id", "name": "name", "vegetarian": "vegetarian", "allergens": "allergens", "price_minor": "price_minor", "portions": "portions", "portions_left": "portions_left"}}}},
+    "cancel_menu": {"route": "POST /menus/{day}/cancel", "roles": ["admin"],
+      "target": {"type": "MenuDay", "mode": "change", "find": {"day": "input.day"}},
+      "input": {"day": {"type": "day", "required": true}},
+      "answer": {"day": "day", "status": "current.status", "dishes": {"$list": "current.dishes", "$fields":
+        {"id": "id", "name": "name", "vegetarian": "vegetarian", "allergens": "allergens", "price_minor": "price_minor", "portions": "portions", "portions_left": "portions_left"}}}},
+    "order_meal": {"route": "POST /meals", "roles": ["family", "admin"], "target": {"type": "Meal", "mode": "create"},
+      "input": {"child_id": {}, "dish_id": {}},
+      "set": {
+        "family_id": "input.child_id.family_id",
+        "day": "input.dish_id.menu_id.day",
+        "by_office": "actor.role = 'admin'",
+        "price_minor": "calc.meal_price",
+        "kept_minor": "calc.meal_price"},
+      "answer": {"id": "id", "child_id": "child_id", "dish_id": "dish_id", "day": "day", "status": "status", "price_minor": "price_minor"}},
+    "cancel_meal": {"route": "POST /meals/{id}/cancel", "roles": ["family", "admin"], "target": {"type": "Meal", "mode": "change"},
+      "set": {"kept_minor": "if(today < rec.day, 0, rec.kept_minor)"},
+      "answer": {"id": "id", "child_id": "child_id", "dish_id": "dish_id", "day": "day", "status": "status", "price_minor": "price_minor"}},
+    "serve_meal": {"route": "POST /meals/{id}/serve", "roles": ["cook"], "target": {"type": "Meal", "mode": "change"},
+      "answer": {"id": "id", "child_id": "child_id", "dish_id": "dish_id", "day": "day", "status": "status", "price_minor": "price_minor"}}
+  },
+  "repeat_keys": [{"actions": ["add_payment", "order_meal"], "header": "Idempotency-Key", "scope": "all", "on_difference": "refuse"}],
+  "lifecycles": [
+    {"field": "Meal.status", "states": ["ordered", "served", "cancelled"], "initial": "ordered",
+     "moves": [
+       {"action": "cancel_meal", "from": ["ordered"], "to": "cancelled"},
+       {"action": "serve_meal", "from": ["ordered"], "to": "served"}]}
+  ],
+  "windows": [
+    {"actions": ["write_menu"], "value": "input.day", "from": "today", "code": "day_has_passed"},
+    {"actions": ["cancel_menu"], "value": "today", "to": "rec.day", "code": "day_has_passed"},
+    {"actions": ["order_meal"], "roles": ["family"], "value": "today", "to": "input.dish_id.menu_id.day - 2d", "code": "too_late_to_order"},
+    {"actions": ["order_meal"], "roles": ["admin"], "value": "today", "to": "input.dish_id.menu_id.day", "code": "too_late_to_order"},
+    {"actions": ["order_meal"], "value": "input.dish_id.menu_id.day", "to": "today + 60d", "code": "too_early_to_order"},
+    {"actions": ["cancel_meal"], "value": "today", "to": "rec.day", "code": "too_late_to_cancel"},
+    {"actions": ["serve_meal"], "value": "today", "from": "rec.day", "to": "rec.day", "code": "not_the_day_of_the_meal"}
+  ],
+  "guards": [
+    {"actions": ["add_account"], "require": "input.role = 'cook' or input.discount_percent is not null", "error": "invalid", "code": "discount_needed"},
+    {"actions": ["add_payment"], "require": "input.account_id.role = 'family'", "error": "conflict", "code": "not_a_family"},
+    {"actions": ["write_menu"], "require": "tally.closed_menus = 0", "error": "conflict", "code": "menu_is_final"},
+    {"actions": ["cancel_menu"], "require": "rec.current.status = 'published'", "error": "conflict", "code": "menu_not_published"},
+    {"actions": ["cancel_menu"], "require": "tally.served_that_day = 0", "error": "conflict", "code": "meals_already_served"},
+    {"actions": ["order_meal"], "require": "input.dish_id.menu_id.status = 'published'", "error": "conflict", "code": "menu_not_published"},
+    {"actions": ["order_meal"], "require": "not has_any(input.dish_id.allergens, input.child_id.allergens)", "error": "conflict", "code": "allergen_in_dish"},
+    {"actions": ["order_meal"], "require": "not input.child_id.vegetarian or input.dish_id.vegetarian", "error": "conflict", "code": "dish_not_vegetarian"},
+    {"actions": ["cancel_meal"], "roles": ["family"], "require": "not rec.by_office", "error": "forbidden", "code": "ordered_by_the_office"}
+  ],
+  "uniques": [
+    {"type": "MenuDay", "fields": ["day"]},
+    {"type": "Meal", "fields": ["child_id", "day"], "while": "row.status != 'cancelled'", "code": "one_meal_a_day"}
+  ],
+  "tallies": [
+    {"name": "children_of_family", "over": "Child", "fn": "count", "where": "row.family_id = actor.id",
+     "limit": {"max": "6", "actions": ["add_child"], "code": "too_many_children"}},
+    {"name": "portions_ordered", "over": "Meal", "fn": "count", "where": "row.dish_id = input.dish_id and row.status != 'cancelled'",
+     "limit": {"max": "input.dish_id.portions", "actions": ["order_meal"], "code": "no_portions_left"}},
+    {"name": "portions_taken", "over": "Meal", "fn": "count", "where": "row.dish_id = outer.id and row.status != 'cancelled'"},
+    {"name": "closed_menus", "over": "MenuDay", "fn": "count", "where": "row.day = input.day and row.current.status != 'draft'"},
+    {"name": "days_with_menu", "over": "MenuDay", "fn": "count", "where": "row.day = input.day"},
+    {"name": "served_that_day", "over": "Meal", "fn": "count", "where": "row.day = rec.day and row.status = 'served'"},
+    {"name": "meals_of_family_that_day", "over": "Meal", "fn": "count",
+     "where": "row.family_id = input.child_id.family_id and row.day = input.dish_id.menu_id.day and row.status != 'cancelled'"},
+    {"name": "months_known", "over": "Month", "fn": "count"}
+  ],
+  "balances": [
+    {"name": "purse", "of": "Account", "unit": "money", "entries": [
+      {"on": {"action": "add_payment"}, "holder": "new.account_id", "amount": "new.amount_minor"},
+      {"on": {"action": "order_meal"}, "holder": "new.family_id", "amount": "0 - new.price_minor", "floor": -1000, "code": "balance_too_low"},
+      {"on": {"move": "Meal.status", "from": ["ordered"], "to": ["cancelled"]}, "holder": "new.family_id", "amount": "rec.kept_minor - new.kept_minor"}]}
+  ],
+  "calcs": [
+    {"name": "meal_price", "steps": [
+      {"start": "input.dish_id.price_minor"},
+      {"percent": "0 - input.child_id.family_id.discount_percent"},
+      {"times": "1/2", "when": "tally.meals_of_family_that_day >= 2"},
+      {"round": "half_up"}]}
+  ],
+  "series": [
+    {"on": "add_account", "when": "tally.months_known = 0", "every": {"unit": "month"}, "first": "start_of('year', 2020)", "count": "360",
+     "creates": {"type": "Month", "fields": {"month": "month(period)"}}}
+  ],
+  "derived": [
+    {"field": "Account.balance_minor", "value": "if(row.role = 'family', balance.purse(row.id), null)", "worked_out": "live"},
+    {"field": "Dish.portions_left", "value": "row.portions - tally.portions_taken", "worked_out": "live"}
+  ],
+  "follow_ons": [
+    {"after": {"action": "write_menu"}, "each": {"type": "MenuDay", "where": "row.day = input.day"}, "do": [{"set": {"current": "new.id"}}]},
+    {"after": {"action": "write_menu"}, "when": "tally.days_with_menu = 0", "do": [{"create": {"type": "MenuDay", "fields": {"day": "new.day", "current": "new.id"}}}]},
+    {"after": {"action": "cancel_menu"}, "each": {"type": "Menu", "where": "row.id = rec.current"}, "do": [{"set": {"status": "'cancelled'"}}]},
+    {"after": {"action": "cancel_menu"}, "each": {"type": "Meal", "where": "row.day = rec.day and row.status = 'ordered'"},
+     "do": [{"move": {"to": "cancelled"}}, {"set": {"kept_minor": "0"}}]}
+  ],
+  "views": {
+    "account": {"route": "GET /accounts/{id}", "roles": ["family", "cook", "admin"], "params": {"id": {"type": "ref", "to": "Account", "required": true}},
+      "part": {"one": {"type": "Account", "find": {"id": "input.id"},
+        "fields": {"id": "id", "name": "name", "role": "role", "discount_percent": "discount_percent", "balance_minor": "balance_minor"}}}},
+    "menu": {"route": "GET /menus/{day}", "roles": ["family", "cook", "admin"], "params": {"day": {"type": "day", "required": true}},
+      "part": {"one": {"type": "MenuDay", "find": {"day": "input.day"},
+        "fields": {"day": "day", "status": "current.status", "dishes": {"$list": "current.dishes", "$fields":
+          {"id": "id", "name": "name", "vegetarian": "vegetarian", "allergens": "allergens", "price_minor": "price_minor", "portions": "portions", "portions_left": "portions_left"}}}}}},
+    "kitchen": {"route": "GET /kitchen/{day}", "roles": ["cook", "admin"], "params": {"day": {"type": "day", "required": true}}, "parts": {
+      "day": {"total": {"over": "MenuDay", "where": "row.day = input.day", "fn": "min", "field": "day"}},
+      "meals": {"list": {"over": "Meal", "where": "row.day = input.day and row.status != 'cancelled'", "sort": ["child_id.class", "child_id.name"],
+        "fields": {"meal_id": "id", "child_name": "child_id.name", "class": "child_id.class", "dish_name": "dish_id.name", "allergens": "child_id.allergens", "status": "status"}}}}},
+    "statement": {"route": "GET /accounts/{id}/statement", "roles": ["family", "admin"],
+      "params": {"id": {"type": "ref", "to": "Account", "required": true}, "month": {"type": "month", "required": true}}, "parts": {
+      "month": {"total": {"over": "Month", "where": "row.month = input.month", "fn": "min", "field": "month"}},
+      "meals": {"list": {"over": "Meal", "where": "row.family_id = input.id and month(row.day) = input.month", "sort": ["day", "created"],
+        "fields": {"id": "id", "child_id": "child_id", "dish_id": "dish_id", "day": "day", "status": "status", "price_minor": "price_minor"}}},
+      "spent_minor": {"total": {"over": "Meal", "where": "row.family_id = input.id and month(row.day) = input.month", "fn": "sum", "field": "kept_minor"}},
+      "payments_minor": {"total": {"over": "Payment", "where": "row.account_id = input.id and month(row.created) = input.month", "fn": "sum", "field": "amount_minor"}}}}
+  }
+}

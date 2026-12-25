@@ -1,0 +1,196 @@
+{
+  "norm": "1.1",
+  "name": "Veterinary clinic",
+  "timezone": "UTC",
+  "language": "en",
+  "records": {
+    "Person": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 200}},
+      "role": {"type": "choice", "options": ["owner", "vet"], "required": true},
+      "visit_minor": {"type": "money", "min": 0}
+    }},
+    "Pet": {"fields": {
+      "owner_id": {"type": "ref", "to": "Person", "required": true},
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 200}},
+      "species": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 200}}
+    }},
+    "Medicine": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 200}},
+      "price_minor": {"type": "money", "required": true, "min": 0},
+      "stock": {"type": "int", "required": true, "min": 0},
+      "repeat_days": {"type": "int", "min": 1}
+    }},
+    "Appointment": {"fields": {
+      "pet_id": {"type": "ref", "to": "Pet", "required": true},
+      "owner_id": {"type": "ref", "to": "Person", "required": true},
+      "vet_id": {"type": "ref", "to": "Person", "required": true},
+      "start": {"type": "time", "required": true},
+      "end": {"type": "time", "required": true},
+      "vaccine_id": {"type": "ref", "to": "Medicine"},
+      "note": {"type": "text"},
+      "medicines": {"type": "list", "unique_by": "medicine_id", "items": {
+        "medicine_id": {"type": "ref", "to": "Medicine", "required": true},
+        "quantity": {"type": "int", "required": true, "min": 1},
+        "unit_minor": {"type": "money"}},
+        "copy": {"unit_minor": "medicine_id.price_minor"}},
+      "bill_id": {"type": "ref", "to": "Bill"}
+    }},
+    "Dose": {"fields": {
+      "pet_id": {"type": "ref", "to": "Pet", "required": true},
+      "medicine_id": {"type": "ref", "to": "Medicine", "required": true},
+      "given_on": {"type": "day", "required": true},
+      "due_on": {"type": "day", "required": true}
+    }},
+    "Bill": {"fields": {
+      "owner_id": {"type": "ref", "to": "Person", "required": true},
+      "appointment_id": {"type": "ref", "to": "Appointment", "required": true},
+      "visit_minor": {"type": "money", "required": true},
+      "net_minor": {"type": "money", "required": true},
+      "vat_minor": {"type": "money", "required": true},
+      "total_minor": {"type": "money", "required": true},
+      "paid_minor": {"type": "money", "required": true, "default": 0},
+      "left_minor": {"type": "money"},
+      "status": {"type": "text"}
+    }}
+  },
+  "actor": {"type": "Person", "role_field": "role", "admin_key": "ADMIN_KEY"},
+  "visibility": [
+    {"type": "Person", "rows": [{"roles": ["owner", "vet"], "where": "row.role = 'vet'"}]},
+    {"type": "Pet", "rows": [{"roles": ["owner"], "where": "row.owner_id = actor.id"}, {"roles": ["vet"]}]},
+    {"type": "Medicine", "rows": [{"roles": ["owner", "vet"]}]},
+    {"type": "Appointment",
+     "rows": [{"roles": ["owner"], "where": "row.owner_id = actor.id"}, {"roles": ["vet"], "where": "row.vet_id = actor.id"}],
+     "hide": [{"fields": ["note"], "roles": ["owner"]}]},
+    {"type": "Dose", "rows": [{"roles": ["owner"], "where": "row.pet_id.owner_id = actor.id"}, {"roles": ["vet"]}]},
+    {"type": "Bill", "rows": [{"roles": ["owner"], "where": "row.owner_id = actor.id"}]}
+  ],
+  "actions": {
+    "add_person": {"route": "POST /people", "roles": ["admin"], "target": {"type": "Person", "mode": "create"},
+      "input": {"name": {}, "role": {}, "visit_minor": {}},
+      "set": {"visit_minor": "if(input.role = 'vet', input.visit_minor, null)"},
+      "answer": {"id": "id", "name": "name", "role": "role", "visit_minor": "visit_minor", "api_key": "key"}},
+    "add_pet": {"route": "POST /pets", "roles": ["owner"], "target": {"type": "Pet", "mode": "create"},
+      "input": {"name": {}, "species": {}}, "set": {"owner_id": "actor.id"},
+      "answer": {"id": "id", "owner_id": "owner_id", "name": "name", "species": "species", "vaccines": {"$records": {"over": "Dose", "by": "pet_id", "sort": ["given_on desc", "created desc"]}, "$fields": {"medicine_id": "medicine_id", "given_on": "given_on", "due_on": "due_on"}}}},
+    "add_medicine": {"route": "POST /medicines", "roles": ["admin"], "target": {"type": "Medicine", "mode": "create"},
+      "input": {"name": {}, "price_minor": {}, "stock": {}, "repeat_days": {}},
+      "answer": {"id": "id", "name": "name", "price_minor": "price_minor", "stock": "stock", "repeat_days": "repeat_days"}},
+    "deliver": {"route": "POST /medicines/{id}/deliveries", "roles": ["admin"], "status": 201, "target": {"type": "Medicine", "mode": "change"},
+      "input": {"units": {"type": "int", "required": true, "min": 1}, "price_minor": {"required": true}},
+      "answer": {"id": "id", "name": "name", "price_minor": "price_minor", "stock": "stock", "repeat_days": "repeat_days"}},
+    "book": {"route": "POST /appointments", "roles": ["owner", "vet"], "target": {"type": "Appointment", "mode": "create"},
+      "input": {"pet_id": {}, "vet_id": {}, "start": {}, "vaccine_id": {}},
+      "set": {"owner_id": "input.pet_id.owner_id", "end": "input.start + 30min"},
+      "answer": {"id": "id", "pet_id": "pet_id", "vet_id": "vet_id", "status": "status", "start": "start", "end": "end", "vaccine_id": "vaccine_id", "note": "note", "bill_id": "bill_id"}},
+    "cancel": {"route": "POST /appointments/{id}/cancel", "roles": ["owner", "vet"], "target": {"type": "Appointment", "mode": "change"},
+      "answer": {"id": "id", "pet_id": "pet_id", "vet_id": "vet_id", "status": "status", "start": "start", "end": "end", "vaccine_id": "vaccine_id", "note": "note", "bill_id": "bill_id"}},
+    "finish": {"route": "POST /appointments/{id}/finish", "roles": ["vet"], "target": {"type": "Appointment", "mode": "change"},
+      "input": {"result": {"type": "choice", "options": ["done", "missed"], "required": true}, "note": {}, "medicines": {}},
+      "answer": {"id": "id", "pet_id": "pet_id", "vet_id": "vet_id", "status": "status", "start": "start", "end": "end", "vaccine_id": "vaccine_id", "note": "note", "bill_id": "bill_id"}},
+    "pay_bill": {"route": "POST /bills/{id}/payments", "roles": ["admin"], "status": 201, "target": {"type": "Bill", "mode": "change"},
+      "input": {"amount_minor": {"type": "money", "required": true, "min": 1}},
+      "set": {"paid_minor": "rec.paid_minor + input.amount_minor"},
+      "answer": {"id": "id", "owner_id": "owner_id", "appointment_id": "appointment_id", "status": "status", "visit_minor": "visit_minor",
+        "lines": {"$list": "appointment_id.medicines", "$fields": {"medicine_id": "medicine_id", "quantity": "quantity", "unit_minor": "unit_minor"}},
+        "net_minor": "net_minor", "vat_minor": "vat_minor", "total_minor": "total_minor", "paid_minor": "paid_minor"}}
+  },
+  "repeat_keys": [{"actions": ["book", "deliver", "pay_bill"], "header": "Idempotency-Key", "scope": "all", "on_difference": "refuse"}],
+  "lifecycles": [
+    {"field": "Appointment.status", "states": ["booked", "done", "missed", "cancelled"], "initial": "booked",
+     "moves": [
+       {"action": "cancel", "from": ["booked"], "to": "cancelled"},
+       {"action": "finish", "from": ["booked"], "to": "done", "when": "input.result = 'done'"},
+       {"action": "finish", "from": ["booked"], "to": "missed", "when": "input.result = 'missed'"}]}
+  ],
+  "calendars": {"clinic": {"week": {"mon-fri": ["09:00-18:00"]}}},
+  "windows": [
+    {"actions": ["book"], "roles": ["owner"], "value": "input.start", "step": "30min", "error": "invalid", "code": "bad_start"},
+    {"actions": ["book"], "roles": ["owner"], "value": "input.start", "calendar": "clinic", "whole_until": "input.start + 30min", "code": "clinic_closed"},
+    {"actions": ["book"], "roles": ["owner"], "value": "input.start", "from": "now + 2h", "code": "too_late_to_book"},
+    {"actions": ["book"], "roles": ["owner"], "value": "input.start", "to": "now + 90d", "code": "too_far_ahead"},
+    {"actions": ["book"], "value": "day(input.start)", "from": "tally.latest_dose.due_on - 14d", "code": "vaccine_too_early"},
+    {"actions": ["cancel"], "value": "now", "to": "rec.start", "to_included": false, "code": "too_late_to_cancel"},
+    {"actions": ["finish"], "value": "now", "from": "rec.start", "code": "not_started_yet"}
+  ],
+  "guards": [
+    {"actions": ["add_person"], "require": "input.role = 'owner' or input.visit_minor is not null", "error": "invalid", "code": "visit_minor_needed"},
+    {"actions": ["book"], "roles": ["vet"], "require": "input.vet_id = actor.id", "error": "forbidden", "code": "not_your_diary"},
+    {"actions": ["book"], "require": "input.vaccine_id is null or input.vaccine_id.repeat_days is not null", "error": "invalid", "code": "not_a_vaccine"},
+    {"actions": ["book"], "roles": ["owner"], "require": "tally.owed_by_me <= 20000", "error": "conflict", "code": "owner_owes_money"},
+    {"actions": ["finish"], "require": "input.result = 'done' or calc.units_used = 0", "error": "invalid", "code": "nothing_used_when_missed"},
+    {"actions": ["finish"], "require": "calc.vaccines_listed = 0", "error": "invalid", "code": "vaccine_in_medicines"},
+    {"actions": ["pay_bill"], "require": "input.amount_minor <= rec.total_minor - rec.paid_minor", "error": "conflict", "code": "more_than_what_is_left"}
+  ],
+  "uniques": [
+    {"type": "Appointment", "fields": ["pet_id", "vaccine_id"], "while": "row.status = 'booked'", "code": "vaccine_already_booked"}
+  ],
+  "tallies": [
+    {"name": "booked_by_owner", "over": "Appointment", "fn": "count", "where": "row.owner_id = actor.id and row.status = 'booked'",
+     "limit": {"max": "3", "actions": ["book"], "roles": ["owner"], "code": "too_many_booked"}},
+    {"name": "owed_by_me", "over": "Bill", "fn": "sum", "field": "left_minor", "where": "row.owner_id = actor.id"},
+    {"name": "latest_dose", "over": "Dose", "fn": "last", "order": ["given_on", "created"], "where": "row.pet_id = input.pet_id and row.medicine_id = input.vaccine_id"},
+    {"name": "doses_before", "over": "Dose", "fn": "count", "where": "row.pet_id = new.pet_id and row.medicine_id = new.vaccine_id and row.given_on <= day(new.start)"},
+    {"name": "paid_visits_before", "over": "Bill", "fn": "count",
+     "where": "row.appointment_id.pet_id = new.pet_id and row.appointment_id.status = 'done' and row.visit_minor > 0 and row.appointment_id.start <= new.start and row.appointment_id.start + 10d >= new.start"},
+    {"name": "bill_of_appointment", "over": "Bill", "fn": "first", "where": "row.appointment_id = outer.id"}
+  ],
+  "intervals": [
+    {"type": "Appointment", "resource": "vet_id", "from": "start", "to": "end", "counts_in": ["booked", "done", "missed"], "code": "vet_is_busy"},
+    {"type": "Appointment", "resource": "pet_id", "from": "start", "to": "end", "counts_in": ["booked", "done", "missed"], "code": "pet_is_busy"}
+  ],
+  "stocks": [
+    {"level": "Medicine.stock",
+     "claims": [
+       {"type": "Appointment", "states": ["booked", "done"], "items": "rec.vaccine_id"},
+       {"type": "Appointment", "states": ["done"], "items": "rec.medicines", "item": "medicine_id", "quantity": "if(item.medicine_id = rec.vaccine_id, 0, item.quantity)"}],
+     "add": [{"action": "deliver", "item": "rec.id", "quantity": "input.units"}],
+     "code": "not_enough_stock"}
+  ],
+  "calcs": [
+    {"name": "units_used", "steps": [
+      {"lines": {"items": "input.medicines", "quantity": "item.quantity", "unit_price": ["1"]}},
+      {"round": "down"}]},
+    {"name": "vaccines_listed", "steps": [
+      {"lines": {"items": "input.medicines", "quantity": "if(item.medicine_id.repeat_days is null, 0, 1)", "unit_price": ["1"]}},
+      {"round": "down"}]},
+    {"name": "bill_visit", "steps": [
+      {"start": "new.vet_id.visit_minor"},
+      {"times": "1/2", "when": "new.status = 'cancelled'"},
+      {"at_most": "0", "when": "new.status = 'done' and tally.paid_visits_before > 0"},
+      {"round": "half_up"}]},
+    {"name": "bill_net", "steps": [
+      {"start": "calc.bill_visit"},
+      {"lines": {"items": "new.medicines", "quantity": "item.quantity", "unit_price": ["item.medicine_id.price_minor"]}, "when": "new.status = 'done'"},
+      {"lines": {"items": "new.vaccine_id", "quantity": "1", "unit_price": ["item.price_minor"]}, "when": "new.status = 'done'"},
+      {"round": "half_up"}]},
+    {"name": "bill_vat", "steps": [{"start": "calc.bill_net * 21 / 100"}, {"round": "half_up"}]}
+  ],
+  "derived": [
+    {"field": "Appointment.bill_id", "value": "tally.bill_of_appointment", "worked_out": "live"},
+    {"field": "Bill.left_minor", "value": "row.total_minor - row.paid_minor", "worked_out": "live"},
+    {"field": "Bill.status", "value": "if(row.paid_minor >= row.total_minor, 'paid', 'open')", "worked_out": "live"}
+  ],
+  "follow_ons": [
+    {"after": {"action": "finish"}, "when": "new.status = 'done' and new.vaccine_id is not null", "each": {"type": "Appointment", "where": "row.id = new.id"},
+     "do": [{"add_items": {"list": "medicines", "max": 1, "fields": {"medicine_id": "new.vaccine_id", "quantity": "1"}}}]},
+    {"after": {"action": "finish"}, "do": [{"create": {"type": "Bill", "fields": {"owner_id": "new.owner_id", "appointment_id": "new.id", "visit_minor": "calc.bill_visit", "net_minor": "calc.bill_net", "vat_minor": "calc.bill_vat", "total_minor": "calc.bill_net + calc.bill_vat"}}}]},
+    {"after": {"action": "cancel"}, "roles": ["owner"], "when": "now > rec.start - 24h", "do": [{"create": {"type": "Bill", "fields": {"owner_id": "new.owner_id", "appointment_id": "new.id", "visit_minor": "calc.bill_visit", "net_minor": "calc.bill_net", "vat_minor": "calc.bill_vat", "total_minor": "calc.bill_net + calc.bill_vat"}}}]},
+    {"after": {"action": "finish"}, "when": "new.status = 'done' and new.vaccine_id is not null", "do": [{"create": {"type": "Dose", "fields": {
+      "pet_id": "new.pet_id", "medicine_id": "new.vaccine_id", "given_on": "day(new.start)",
+      "due_on": "if(tally.doses_before = 0, day(new.start) + 28d, day(new.start) + days(new.vaccine_id.repeat_days))"}}}]}
+  ],
+  "views": {
+    "pet": {"route": "GET /pets/{id}", "roles": ["owner", "vet", "admin"], "params": {"id": {"type": "ref", "to": "Pet", "required": true}},
+      "part": {"one": {"type": "Pet", "find": {"id": "input.id"}, "fields": {"id": "id", "owner_id": "owner_id", "name": "name", "species": "species", "vaccines": {"$records": {"over": "Dose", "by": "pet_id", "sort": ["given_on desc", "created desc"]}, "$fields": {"medicine_id": "medicine_id", "given_on": "given_on", "due_on": "due_on"}}}}}},
+    "medicines": {"route": "GET /medicines", "roles": ["owner", "vet", "admin"], "parts": {"medicines": {"list": {"over": "Medicine", "sort": ["name"], "fields": {"id": "id", "name": "name", "price_minor": "price_minor", "stock": "stock", "repeat_days": "repeat_days"}}}}},
+    "appointments": {"route": "GET /appointments", "roles": ["owner", "vet", "admin"], "params": {"day": {"type": "day"}},
+      "parts": {"appointments": {"list": {"over": "Appointment", "where": "day(row.start) = input.day", "sort": ["start", "created"], "fields": {"id": "id", "pet_id": "pet_id", "vet_id": "vet_id", "status": "status", "start": "start", "end": "end", "vaccine_id": "vaccine_id", "note": "note", "bill_id": "bill_id"}}}}},
+    "vaccines_due": {"route": "GET /vaccines/due", "roles": ["vet", "admin"], "params": {"until": {"type": "day", "required": true}},
+      "parts": {"vaccines": {"list": {"over": "Dose", "latest_per": {"by": ["pet_id", "medicine_id"], "order": ["given_on", "created"]},
+        "where": "row.due_on <= input.until", "sort": ["due_on", "pet_id.name"],
+        "fields": {"pet_id": "pet_id", "pet_name": "pet_id.name", "owner_id": "pet_id.owner_id", "medicine_id": "medicine_id", "due_on": "due_on"}}}}},
+    "bills": {"route": "GET /bills", "roles": ["owner", "admin"], "parts": {"bills": {"list": {"over": "Bill", "sort": ["created desc"], "fields": {"id": "id", "owner_id": "owner_id", "appointment_id": "appointment_id", "status": "status", "visit_minor": "visit_minor",
+        "lines": {"$list": "appointment_id.medicines", "$fields": {"medicine_id": "medicine_id", "quantity": "quantity", "unit_minor": "unit_minor"}},
+        "net_minor": "net_minor", "vat_minor": "vat_minor", "total_minor": "total_minor", "paid_minor": "paid_minor"}}}}}
+  }
+}
