@@ -177,7 +177,7 @@ The bar is high and it is known: with every rule told, Haiku from scratch passed
 | Planted hazards that they see | 39 of 39 | 40 of 40 | 40 of 40 | 40 of 40 | 40 of 40 | 40 of 40 |
 | Correct designs, different from the reference, that they accept | 14 of 14 | 14 of 14 | 14 of 14 | 14 of 14 | 14 of 14 | 14 of 14 |
 
-Nine of the ten rules without a test of their own need a clock that nobody can move from outside. The hazards were proved on a service in memory; on a real database a narrow race shows less often, for both arms the same.
+One correct design of the campsite failed the first time, while the machine was busy, and none in the 84 runs that followed. Nine of the ten rules without a test of their own need a clock that nobody can move from outside. The hazards were proved on a service in memory; on a real database a narrow race shows less often, for both arms the same.
 
 **What the assistant expects:** 80% in the first question, in between; yes in the second, about 14 of 18 against 3 of 18; **no in the third.** Stage 0 found that five of the six businesses have at least one rule that the norm cannot do, so at most the three services of the campsite can pass whole, and `scratch` can do better than that. The gaps are not excused: a person who buys a service does not care whose fault it is.
 
