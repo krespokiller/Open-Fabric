@@ -137,6 +137,10 @@ Stage 0 holds, so it is built. It is a prototype inside the bench, not the produ
 
 **What the assistant expected before that:** both over 95% in the end, 3 of 5 businesses whole at the first try and 5 after repairs, and no difference in speed that matters, because the work is in the database.
 
+### Stage 1b: the norm 1.1
+
+Added on 2026-12-25, after the result of stage 1. The norm gets the four abilities that the five businesses showed to be missing, in a general form, **and nothing that was learned from the six unseen ones**: their batches with an expiry date and their repeat keys stay out, although they are known, so that stage 2 is a fair test. The engine that is chosen gets them, the gauge gets their cases, and the five exams run again. **What is asked for:** the five whole. It is material already used, so it only says that the norm can be repaired.
+
 ### Stage 2: an unseen business
 
 Haiku gets the finished order in words, and fills in the sheet of the machine for the six businesses that the engine was not made for. The exams already exist. Against it: Haiku from scratch with the same words and the same gauge. **The criterion is fixed before the first run**, on correct services, dollars, and rules met.
@@ -291,6 +295,9 @@ The data are in `data/parts-1.csv`, `parts-1.json`, `parts-2.csv` and `parts-2.j
 
 - **It is what the gaps of the orders announced:** the three with a medium or heavy gap fail and the two with light ones pass. The causes are being separated into engine, order, norm and exam.
 - **The engine** has 14,567 lines of Go and one direct dependency, the driver of PostgreSQL. It passes the 30 calls of the examples and 279 of 281 cases of the public half of the gauge. The hidden half comes next.
+- **Whose fault is each of the 29 failures** (another agent, that could read the exams): none of the engine, none of an exam, 1 of an order and **28 of the norm**. Four abilities are missing: a list of plain values that can repeat (23 tests, all in the lockers), an object of an answer that is empty as a whole, a list that the engine makes itself inside an answer, and a lock after wrong codes that counts with the clock of the call. With a translator that plays only those four, the three businesses pass whole. It is a probe and does not count.
+- **So stage 1 stays between its two readings:** 2 businesses whole, where 4 were asked for, and fewer than 2 meant that the engine does not exist. The rounds of repair could touch the engine and the orders, and not the abilities, so more rounds would not change it. With the order of the garage corrected it goes from 70 to 71 of 73.
+- **The paper of stage 0 was too kind.** Its author said that the 178 rules of these five fitted whole. Rule by rule it was nearly true, 154 of the 175 rules with a test of their own are met. What does not fit is the exact form of what goes in and out.
 - **These are the five businesses that the list of mechanisms was made from.** It is the easy side. The test is stage 2.
 
 ## 5. Deviations

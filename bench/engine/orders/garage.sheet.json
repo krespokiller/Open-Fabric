@@ -71,8 +71,8 @@
       "input": {"car_id": {}, "day": {}, "problem": {}},
       "set": {"customer_id": "input.car_id.customer_id"},
       "answer": {"id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id", "day": "day", "problem": "problem", "status": "status",
-        "estimate": {"labour_minutes": "estimate_minutes", "parts": {"$list": "estimate_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}}, "price_minor": "estimate_price", "valid_until": "valid_until"},
-        "work": {"labour_minutes": "work_minutes", "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}}, "price_minor": "work_price"},
+        "estimate": "estimate_price",
+        "work": "work_price",
         "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}},
     "send_estimate": {"route": "POST /jobs/{id}/estimate", "roles": ["mechanic"], "target": {"type": "Job", "mode": "change"},
       "input": {
@@ -86,7 +86,7 @@
         "decision": "null"},
       "answer": {"id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id", "day": "day", "problem": "problem", "status": "status",
         "estimate": {"labour_minutes": "estimate_minutes", "parts": {"$list": "estimate_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}}, "price_minor": "estimate_price", "valid_until": "valid_until"},
-        "work": {"labour_minutes": "work_minutes", "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}}, "price_minor": "work_price"},
+        "work": "work_price",
         "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}},
     "answer_estimate": {"route": "POST /jobs/{id}/answer", "roles": ["customer"], "target": {"type": "Job", "mode": "change"},
       "input": {"decision": {"required": true}, "price_minor": {"type": "money", "required": true}},
@@ -116,7 +116,7 @@
       "set": {"charged_minor": "if(actor.role = 'customer' and today >= rec.day, 2000, rec.charged_minor)"},
       "answer": {"id": "id", "car_id": "car_id", "customer_id": "customer_id", "mechanic_id": "mechanic_id", "day": "day", "problem": "problem", "status": "status",
         "estimate": {"labour_minutes": "estimate_minutes", "parts": {"$list": "estimate_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}}, "price_minor": "estimate_price", "valid_until": "valid_until"},
-        "work": {"labour_minutes": "work_minutes", "parts": {"$list": "work_parts", "$fields": {"part_id": "part_id", "quantity": "quantity"}}, "price_minor": "work_price"},
+        "work": "work_price",
         "finished_on": "finished_on", "handed_back_on": "handed_back_on", "charged_minor": "charged_minor"}}
   },
   "repeat_keys": [{"actions": ["book"], "header": "Idempotency-Key", "on_difference": "first_answer"}],
