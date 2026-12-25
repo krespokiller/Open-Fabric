@@ -57,7 +57,7 @@ None yet.
 
 ## 5. Deviations
 
-None yet.
+**2026-12-25, before the first build.** It waits also for the arm `scratch` of [E29](../E29-idea-to-application/README.md), and not only for E27. The design, the order of the builds and the cap do not change.
 
 ## 6. Limits
 

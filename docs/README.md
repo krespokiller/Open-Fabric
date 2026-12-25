@@ -57,7 +57,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E26 one by one](../experiments/E26-one-by-one/README.md) | Exploratory, stage 1 | None | The same rules in many small changes, each by an agent that does not remember: 3 of 8 services lose something |
 | [E27 the text that got old](../experiments/E27-old-text/README.md) | Not run | None | Designed: does an agent take out what the first text does not say, and what prevents it |
 | [E28 the same tests with Sonnet](../experiments/E28-larger-model/README.md) | Not run | None | Designed: do the findings with Haiku hold with a larger model |
-| [E29 idea to application](../experiments/E29-idea-to-application/README.md) | Exploratory, in stages | T33, T28 | On paper, 93% of the rules of six unseen businesses fit in 24 mechanisms. Whole flows do not run out. Next, the engine |
+| [E29 idea to application](../experiments/E29-idea-to-application/README.md) | Exploratory, in stages | T33, T28 | On paper, 93% of the rules of six unseen businesses fit in 24 mechanisms. Whole flows do not run out. The engine exists: from order sheets and with no code, four of the five businesses it was made with pass their whole exam, and the fifth 53 of 54 tests. Six unseen businesses are running |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |
