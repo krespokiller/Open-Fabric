@@ -17,9 +17,27 @@ From that, one test for every station: **if an agent is writing common code ther
 | An expert who adapted the parts kept 72% and 55% of their lines | E18 | The parts were being filed to fit, which is what interchangeable parts came to end |
 | In published data, a part used without changes costs about 5% to 20% of a new one, and one changed by a quarter costs about 70% | [Reuse study](../research/2026-12-reuse-and-agents/README.md), snippets not read | The gain is lost in the filing |
 | 7 of 10 parts had a serious or medium defect that the tests of their author did not see | E18 | A part needs an inspector who is not its maker. A shared part is also a shared fault |
+| **With an engine that does everything from an order sheet, 0 of 18 services whole against 10 of 18 from scratch, at 3.3 times the cost.** The engine had no fault. The sheet did: the operator renames, or does not find how to say it | [E29, stage 2](../experiments/E29-idea-to-application/README.md) | The order language is the wrong part to seal. See the correction below |
 | What the client does not say is not built | [E23](../experiments/E23-what-to-ask/README.md) | A perfect line makes the wrong car if the order is incomplete |
 
 **The conclusion that this design rests on, to be tested:** the parts were right and the assembly was wrong. An agent must not receive code to edit. It must fill in an order, and a machine must do the rest.
+
+## Correction of 2026-12-25: seal the chassis, not the business
+
+**Proposed by the assistant, not confirmed by the owner.** The conclusion above was tested and is false in that form. An agent that fills in a sheet for the whole business loses against the same agent writing code. The two rows of the last table of this page that foresaw it have happened: the order was filled in badly, and it cost more.
+
+What stays is the philosophy: what is common is not written from scratch. What changes is where the cut goes.
+
+| | First design | Proposed now |
+| --- | --- | --- |
+| **Sealed** | The whole server, with the business described in a sheet | The chassis: the way in of data, keys and permissions, repeated calls, money, transactions, events, files, look, start-up |
+| **Written by the agent** | A sheet in a language that it does not know | The business, in code, on top of the chassis: small, disposable, free in its names and shapes |
+| **What is kept** | The sheet | What the client said, in their words and up to date, and the tests that come from it. The code can be made again |
+| **What a failure looks like** | Something cannot be said, and the line stops | A rule is written wrong, and a test sees it |
+
+The test at the top of this page stays as it is: if an agent is writing common code there, the station is wrong. [E30](../experiments/E30-chassis/README.md) tries it against writing from scratch, and against one page of advice with no code at all, which is the cheap explanation. If one page does the same, the chassis is not worth making for this, and it is said.
+
+The engine is not thrown away. It passes its gauge and an attacker, and its mechanisms are what a chassis is made of. No more is built on its sheet for now.
 
 ## The platform and the order
 

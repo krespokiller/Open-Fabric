@@ -4,7 +4,7 @@
 
 | Field | Value |
 | --- | --- |
-| Status | Stages 0 to 0e (2026-12-24), 1, 1b and 2 (2026-12-25) `reported`. The causes of stage 2 are being looked for. Stage 3 `proposed` |
+| Status | Stages 0 to 0e (2026-12-24), 1, 1b and 2 (2026-12-25) `reported`. Stage 3 stopped: the assistant proposes [E30](../E30-chassis/README.md) in its place |
 | Kind | exploratory, in stages |
 | Dates | 2026-12-24 and 25 |
 | Theses | T33 (proposed), and T28, defined in [`docs/theses.md`](../../docs/theses.md) |
@@ -434,13 +434,33 @@ The 18 orders exist, each with its list of gaps. Together they cost US$11.51: US
 | Can the cheapest operator run the machine? | At least 90% of the rules that stage 0 judged as `order`; under 70%, no | **In between: 76%** (446 of 588) |
 | Does the assembled service hold better? | More services pass all the hazards, p < 0.05 | **No:** 7 against 10, p = 0.51 |
 | Is it better today, with its gaps? | More services pass both, p < 0.05, and at most twice the cost. No if `scratch` has as many or more | **No:** 0 against 10, p = 0.0003 the other way, and 3.3 times the cost |
-| Does it say what it cannot do? | Reported | Pending: it needs somebody who may read the exams |
+| Does it say what it cannot do? | Reported | Of the failed rules, 49% were announced (83 of 171). `scratch` failed none |
 
 **What the assistant expected:** 80%, 14 against 3, and no. The first was near. **The second was wrong, and it was the one that mattered:** the sealed machine had to be sounder than code from scratch in what nobody asks for, and it was not. `scratch` was expected to hold 3 of 18 and held 10.
 
-**Two different things happen in `order`,** seen in the counts only. Thirteen services are near: they miss between 0 and 8 rules. Five fall down together, with 4, 4, 5, 5 and 14 rules, as the canteen did in a trial because of one word. Why, is for somebody who may read the exams. No explanation will change this table.
+**Two different things happen in `order`,** seen in the counts only. Thirteen services are near: they miss between 0 and 8 rules. Five fall down together, with 4, 4, 5, 5 and 14 rules, as the canteen did in a trial because of one word. The next section says why.
 
 Data: [`data/stage2-exams.csv`](data/stage2-exams.csv).
+
+### Why stage 2 went that way (2026-12-25)
+
+Another agent, that may read the exams, looked for the causes. It corrected each one in a copy of the sheet and ran both exams again. In general terms: [`data/stage2-causes.md`](data/stage2-causes.md) and [`data/stage2-causes.csv`](data/stage2-causes.csv). It does not change the table above.
+
+| Class of the 66 causes | Causes | Failed tests |
+| --- | --- | --- |
+| The operator misread the brief | 11 | 176 |
+| The operator misused the norm | 10 | 44 |
+| The norm says it only by a detour that a cheap operator does not find | 33 | 166 |
+| The norm cannot say it | 12 | 17 |
+| The engine or the exam is wrong | **0** | 0 |
+
+- **The engine is sound. The order is the problem.** Every corrected service passes 28 of 28 hazards, and no fault of the engine showed up. Of the 105 failed hazards, 99 are consequences of an order that is wrong for another reason. So the "no" of the second question is true of the services, and says little of the engine.
+- **The six low services fall by the form of the interface and not by a rule of the business:** a renamed field, a name of two parts, a call refused for a parameter. Three operators tried their sheet with their own wrong name, so the trial repeated the mistake.
+- **Correcting every fault of the operator is not enough:** 0 of 18 whole. With all the detours as well, 12 of 18. Two businesses need abilities that do not exist.
+- **The list of gaps cannot be trusted.** It announced 49% of the failed rules, and 77% without the six low services. Of 75 gaps announced, 57 were not real. It never announced a misreading. That answers the fourth question of the design.
+- **From scratch it failed by little things:** eight services accept an impossible date and change it in silence, and one gives an internal error with a number out of range. It is bad data, as in [E21](../E21-building-an-unseen-business/README.md): common code, and not business.
+
+**What the assistant reads in it.** Stage 0 asked if the rules fit, and they do. It did not ask what it costs to write them in that language, nor what happens to all that is not a rule: the names, the shapes, the answers. An agent already has a language for that, which is code, and writes it well when it is told everything. What it forgets is what is the same in every business. The norm had it the wrong way round: it sealed what changes and left the operator to describe it.
 
 ### The gauge with the norm 1.1 (2026-12-25)
 

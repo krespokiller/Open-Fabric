@@ -1,0 +1,65 @@
+# E30: Seal the chassis, not the business
+
+**Designed, not run.** In [E29](../E29-idea-to-application/README.md) an agent that described a whole business in a sheet for a sealed engine lost against the same agent writing code: 0 of 18 services whole against 10 of 18. The code met every rule and failed in bad data, which is the same in every business. This experiment seals only that common part and lets the agent write the business.
+
+| Field | Value |
+| --- | --- |
+| Status | `designed`. Proposed by the assistant on 2026-12-25, before anything was built |
+| Kind | exploratory |
+| Theses | None yet. If it holds, a thesis is written for the owner |
+| Research questions | RQ2 Assembly |
+| Scope | Claude Code with Haiku, Next.js, the six businesses of E29 stage 2 |
+
+## 1. Verdict per thesis
+
+None: exploratory.
+
+## 2. Design
+
+| Arm | What the agent gets |
+| --- | --- |
+| `scratch` | The complete brief and the Next.js skeleton. The arm `workshop` of E29, run again |
+| `advice` | The same, and one page: what any sound service does without being told. No code |
+| `chassis` | The same, and a small sealed library that does what the page says, with one page on how to use it. The agent cannot change the library and is free in everything else |
+
+Six businesses by 3 runs by 3 arms: 54 builds, the arms alternating within each business. The cap of the harness, US$3 for each build. The exams are those of E29: the rules, and the hazards.
+
+| Question | Rule, fixed now |
+| --- | --- |
+| **Does the chassis help?** | Yes if more of its 18 services pass both exams whole than those of `scratch`, p < 0.05 (Fisher, two-sided). No if it has as many or fewer |
+| **Is it the code and not the words?** | Yes if it also has more than `advice`, p < 0.05. If `advice` is within 2 services of it or above, the page is enough for this |
+| **Does it cost what it gives?** | Median cost at most 1.5 times that of `scratch` |
+| **Does it get in the way?** | It does if fewer of its services pass the exam of the rules whole than those of `scratch`, by 3 or more |
+
+**What the assistant expects:** `scratch` 10 of 18, `advice` 14, `chassis` 15. So yes to the first only by luck of the size, and no to the second. If that is what happens, the next step is not more chassis but what comes before the code and after it: what the client does not say, the screens, and the application running somewhere.
+
+## 3. Controls
+
+| Control | How |
+| --- | --- |
+| The author of the chassis and of the page is blind | Another agent, that sees no exam, no brief of the six and no result of E29. It is told what a chassis is for, and not what failed |
+| **The assistant is not blind in one thing** | It knows from the diagnosis of E29 the two kinds of bad data that failed. It does not tell the author, and the request to the author is published with the results |
+| The page and the library say the same | One author, one list. Each line of the page is something that the library does |
+| The library works | Its own tests, and an inspector who is not its author, before any build |
+| It is tried on used material | The building and the canteen. Those runs count for nothing |
+| The builder does not see the exams | The sandbox hides every checkout of the repository since 2026-12-25 |
+
+## 4. Results
+
+None yet.
+
+## 5. Deviations
+
+None yet.
+
+## 6. Limits
+
+- The exams of the six businesses are used for the second time. Their authors knew of no engine and of no chassis.
+- 18 services per arm: it sees a difference of 7 or 8 and nothing finer.
+- The brief is complete. No client is like that, and it is said in E23.
+- There are no screens.
+- Haiku only.
+
+## 7. What changes
+
+Nothing yet.
