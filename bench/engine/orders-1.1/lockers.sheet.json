@@ -162,7 +162,7 @@
   ],
   "codes": [
     {"field": "Parcel.code", "make_on": ["leave"], "length": 6, "alphabet": "digits", "valid_while": "rec.status = 'waiting'",
-     "check": {"action": "pick_up", "input": "code"}, "max_wrong": 3, "in_a_row": true, "lock": "30min", "lock_clock": "call", "code": "wrong_code"}
+     "check": {"action": "pick_up", "input": "code"}, "max_wrong": 3, "in_a_row": true, "lock": "30min", "code": "wrong_code"}
   ],
   "views": {
     "person": {"route": "GET /people/{id}", "roles": ["courier", "neighbour", "admin"], "params": {"id": {"type": "ref", "to": "Person", "required": true}},

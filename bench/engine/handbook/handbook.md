@@ -297,7 +297,8 @@ A Calc, Rate or Tally has the names of the place that uses it. If two actions us
 18. **One entry for each type** in `visibility`, one Lifecycle for each state field, one action in one Repeat key.
 19. **A type with `timed`** cannot be the target of an action with `clock.input`.
 20. **`change` does not require anything** by `{}`: write `{"required": true}` if the field must be sent.
-21. **An action makes one record.** Others come from a Follow-on `create`, a Series or a list.
+21. **`lock_clock`: leave it out.** With `call`, whoever sends the time ends the lock and guesses on. The engine takes it only in actions of the office alone (`"roles": ["admin"]`).
+22. **An action makes one record.** Others come from a Follow-on `create`, a Series or a list.
 
 ## 8. What cannot be done → gaps.md
 

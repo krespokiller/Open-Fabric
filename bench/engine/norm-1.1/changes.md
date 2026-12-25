@@ -63,3 +63,7 @@ A sheet with `"norm": 1` loads and answers as before; the schema checks it with 
 
 - All sent the next morning: wrong pin with `at` 20:00Z gives 409 `wrong_code`; the right one with 20:10Z gives 409 `code_locked`; with 20:30Z it gives 200.
 - To do: keep the later of the two times as the last wrong try. The default `server` is the behaviour of 1.0. **Who chooses the time can end the lock, or lock the record far into the future: only for callers trusted with the clock.**
+
+## Correction of 2026-12-25
+
+`lock_clock: "call"` loads only if the `roles` of the checked action are exactly `["admin"]`; else `bad_pair`. An inspector showed that a customer who sends the time can guess at a code without end.

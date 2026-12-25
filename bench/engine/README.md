@@ -12,6 +12,7 @@ A sealed program that runs the server of a small business from an order sheet, w
 | [`go/`](go/) | The engine in Go, by an agent that had only the norm and the public half of the gauge |
 | [`rust/`](rust/) | The engine in Rust, by another agent that had the same and never saw the one in Go |
 | [`gauge/`](gauge/) | The public half of the cases that judge an engine, and the runner. The hidden half is not published while engines are being repaired |
+| [`inspection/`](inspection/) | What an inspector found in the engine, by date |
 | `operate.mjs` | A coding agent fills in the order of a business for a finished engine (stage 2) |
 | `speed.mjs` | Compares the time of two engines |
 | `exam.mjs` | Runs an engine with the order of a business and gives it the exam of that business. Counts only |

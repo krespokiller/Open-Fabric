@@ -365,6 +365,19 @@ The time is the median of 5 rounds of 800 calls, one engine after the other, on 
 - **The verdict of stage 1 does not change:** with the abilities fixed before the run, 2 of 5.
 - **A 1.0 order behaves the same:** 625 equal calls to both versions gave the same answers, says the builder. The public half of the gauge, 334 cases with the new ones: 334.
 
+**Correction, 2026-12-25: with the hole of the next section closed it is four businesses whole, and the lockers 53 of 54.** The fourth ability, the lock that counts with the clock of the call, was there to pass one test of the lockers, and it was a security hole. The norm no longer allows it to a customer. The brief of the lockers asks for something that is not safe, and the service does not do it.
+
+### Inspection of the engine (2026-12-25)
+
+Another agent, that had not written the engine, read its 15,800 lines and attacked it as a stranger, as a customer, as the author of a sheet and as somebody with the machine. Its report: [`bench/engine/inspection/2026-12-25.md`](../../bench/engine/inspection/2026-12-25.md).
+
+- **One critical hole, of the norm and not of the code.** With `lock_clock: "call"`, a customer who sends the time of the call moves it forward and guesses at a code without end: 40 wrong tries and none blocked. In the lockers that opens the parcel of a neighbour. **The assistant had asked for that ability** so that the norm could do what the exam wanted, with a written warning. A warning is not a control. Now the engine refuses such a sheet unless only the back office can make that call.
+- **What held:** data of others by list, filter and id; SQL through any value or sheet; limits and balances with calls at the same moment; keys; strict JSON; money.
+- **Minor:** no TLS and no limit on connections (it needs a proxy in front), history that grows without end, secrets in the environment of the process, and an answer that tells an id that exists from one that does not where the sheet lets anybody act.
+- **Dependencies:** the inspector could not reach the database of Go. The assistant took the public one of OSV (10,292 notices for Go): every notice about the six dependencies or about Go 1.27 with a version that repairs it is repaired in the versions used.
+- **Its answer to "would you put a real business with real money on it today?"** No. The core, yes; first the hole closed, then a proxy with TLS and limits, a database role with few rights, and a rule for what is kept.
+- **It is one inspector and the same model that wrote the code.** A person who does this for a living has to look before any real use.
+
 ### Trials of stage 2 (they count for nothing)
 
 Haiku filled in two orders of used businesses with the norm 1.0, alone, from the complete brief.
