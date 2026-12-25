@@ -54,7 +54,7 @@ A library of 746 lines in 8 files, with no new dependency: [`bench/arms/chassis/
 
 **What it does not do:** it cannot see that the agent forgot to ask whose a thing is, which is the first line of its own list. Many customers at the same moment on one table go one by one unless the agent steps past a piece.
 
-**Frozen before the builds.** First, two trials on used material, the building and the canteen, for each of the two new arms. They count for nothing. The campaign goes on by itself if the four services build and pass at least 80% of the exam of the rules; if not, it stops and somebody looks.
+**Frozen before the builds.** First, two trials on used material, the building and the canteen, for each of the two new arms. They count for nothing. The campaign goes on by itself if the four services build and pass at least 70% of the tests of their exam; if not, it stops and somebody looks. (The first text of this same day, before any build, said 80%. The briefs of those two businesses lack rules on purpose, and earlier services from scratch passed 79% to 84%.)
 
 ## 5. Deviations
 
