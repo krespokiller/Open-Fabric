@@ -36,15 +36,6 @@ const (
 	drain     = 64 << 20 // and how much
 )
 
-// What a flood of calls can take. A small body needs no place, so slow clients
-// with large ones only keep each other waiting.
-const (
-	maxConns  = 1000
-	maxLarge  = 64       // bodies over smallBody at a time
-	smallBody = 16 << 10 // a body with a length that is not declared counts as large
-	placeIn   = 5 * time.Second
-)
-
 const clockHeader = "X-Engine-Now"
 
 // Server serves an engine.
@@ -55,7 +46,7 @@ type Server struct {
 	Healthy   func(context.Context) error
 	Log       *log.Logger
 
-	large chan struct{} // one in it for each large body that is read or worked on
+	large *bodies
 }
 
 // Serve answers calls until ctx ends, then finishes those in progress.
@@ -69,9 +60,13 @@ func (s *Server) Serve(ctx context.Context, l net.Listener) error {
 		MaxHeaderBytes:      2 * maxHead,
 		MaxHeaderValueCount: maxHead,
 		ErrorLog:            s.Log,
+		ConnContext: func(ctx context.Context, c net.Conn) context.Context {
+			return context.WithValue(ctx, frontKey{}, c)
+		},
 	}
 	in := newFronts(l, maxConns)
-	s.large = make(chan struct{}, maxLarge)
+	in.log = s.Log
+	s.large = newBodies()
 	failed := make(chan error, 1)
 	go func() { failed <- srv.Serve(in) }()
 	select {
@@ -88,14 +83,22 @@ func (s *Server) Serve(ctx context.Context, l net.Listener) error {
 	return nil
 }
 
+// frontKey is where the context of a request has its front.
+type frontKey struct{}
+
 // ServeHTTP answers one call.
 func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	now := time.Now()
 	ctx, cancel := context.WithDeadline(context.WithoutCancel(r.Context()), now.Add(finishIn))
 	defer cancel()
+	f := r.Context().Value(frontKey{}).(*front)
+	f.begins()
+	defer f.ends()
 	var route *plan.Route
 	defer func() {
-		switch p := recover(); p {
+		p := recover()
+		f.works(false)
+		switch p {
 		case nil:
 		case http.ErrAbortHandler:
 			panic(p)
@@ -105,6 +108,14 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 	}()
 	refuse := func(reason string) { s.send(w)(s.Engine.Refused(route, reason, nil)) }
+	answer := func(work func() (int, any)) {
+		if !f.works(true) {
+			panic(http.ErrAbortHandler)
+		}
+		status, body := work()
+		f.works(false)
+		s.send(w)(status, body)
+	}
 
 	req := &engine.Request{Header: r.Header, Now: value.Time(now.UnixMilli())}
 	if reason := s.clock(r.Header, &req.Now); reason != "" {
@@ -123,7 +134,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if path == "/health" {
-		s.health(ctx, w, r)
+		answer(func() (int, any) { return s.health(ctx, r) })
 		return
 	}
 	found, params := match(s.Plan.Routes, segments)
@@ -141,6 +152,7 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	req.Route, req.Params = route, params(route)
+	leave := func() {}
 	if route.View != nil {
 		if req.Query, ok = readQuery(query); !ok {
 			refuse("bad_request")
@@ -148,53 +160,78 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 	} else {
 		var reason string
-		var done func()
-		req.Body, done, reason = s.readBody(r)
-		defer done()
-		if reason != "" {
+		if leave, reason = s.readBody(ctx, r.Body, r.ContentLength, req); reason != "" {
 			refuse(reason)
 			return
 		}
+		defer leave()
 	}
-	s.send(w)(s.Engine.Answer(ctx, req))
+	answer(func() (int, any) {
+		defer leave() // before the answer is sent: its reader can be slow
+		return s.Engine.Answer(ctx, req)
+	})
 }
 
-// readBody gives the body, or the reason of a refusal. A declared length that is
-// too large is refused without reading. done gives the place of a large body
-// back, when the call is over. Who gets none in time is told `busy`, and his body
-// was not read.
-func (s *Server) readBody(r *http.Request) (body []byte, done func(), reason string) {
-	done = func() {}
-	if r.ContentLength > maxBody {
-		return nil, done, "too_large"
+// readBody reads the body of an action into req, or gives the reason of a
+// refusal. What goes beyond smallBody is kept only for a caller with a right to
+// the route, and only with a place, which leave gives back. If he has none, the
+// rest is only counted, and the engine refuses the call in its turn. If he gets
+// no place in time he is told `busy`, and the rest was not read.
+func (s *Server) readBody(ctx context.Context, from io.Reader, length int64, req *engine.Request) (leave func(), reason string) {
+	leave = func() {}
+	if length > maxBody {
+		return leave, "too_large"
 	}
-	if r.ContentLength < 0 || r.ContentLength > smallBody {
-		wait := time.NewTimer(placeIn)
-		defer wait.Stop()
-		select {
-		case s.large <- struct{}{}:
-			done = func() { <-s.large }
-		case <-wait.C:
-			return nil, done, "busy"
-		}
+	first, err := io.ReadAll(io.LimitReader(from, smallBody+1))
+	if err != nil {
+		return leave, unread(err)
 	}
-	defer func() {
-		if p := recover(); p != nil { // the caller does not get done
-			done()
-			panic(p)
+	if len(first) <= smallBody {
+		req.Body = first
+		return leave, ""
+	}
+	name, public, ok := s.Engine.Caller(ctx, req)
+	if ok {
+		some := maxOfOne
+		if public {
+			some = maxOfNone
 		}
-	}()
-	body, err := io.ReadAll(io.LimitReader(r.Body, maxBody+1))
-	var late net.Error
+		if leave, ok = s.large.enter(name, some, placeIn); !ok {
+			return leave, "busy"
+		}
+		defer func() {
+			if req.Body == nil {
+				leave()
+			}
+		}()
+	}
+	body := bytes.NewBuffer(first)
+	var to io.Writer = body
+	if !ok {
+		to = io.Discard
+	}
+	n, err := io.Copy(to, io.LimitReader(from, maxBody+1-int64(len(first))))
 	switch {
-	case len(body) > maxBody:
-		return nil, done, "too_large"
-	case errors.Is(err, io.ErrUnexpectedEOF) || errors.As(err, &late):
-		panic(http.ErrAbortHandler) // it did not arrive whole
 	case err != nil:
-		return nil, done, "bad_request" // its chunks are malformed
+		return leave, unread(err)
+	case int64(len(first))+n > maxBody:
+		return leave, "too_large"
+	case ok:
+		req.Body = body.Bytes()
+	default:
+		req.Dropped = true
 	}
-	return body, done, ""
+	return leave, ""
+}
+
+// unread gives the reason of a refusal for a body with malformed chunks. One
+// that did not arrive whole gets no answer.
+func unread(err error) string {
+	var late net.Error
+	if errors.Is(err, io.ErrUnexpectedEOF) || errors.As(err, &late) {
+		panic(http.ErrAbortHandler)
+	}
+	return "bad_request"
 }
 
 // clock reads the test clock (§4.4). It gives the reason of a refusal, or "".
@@ -214,10 +251,9 @@ func (s *Server) clock(h http.Header, now *value.Time) string {
 	return ""
 }
 
-func (s *Server) health(ctx context.Context, w http.ResponseWriter, r *http.Request) {
+func (s *Server) health(ctx context.Context, r *http.Request) (int, any) {
 	if r.Method != http.MethodGet {
-		s.send(w)(s.Engine.Refused(nil, "no_method", nil))
-		return
+		return s.Engine.Refused(nil, "no_method", nil)
 	}
 	ctx, cancel := context.WithTimeout(ctx, 2*time.Second)
 	defer cancel()
@@ -227,7 +263,7 @@ func (s *Server) health(ctx context.Context, w http.ResponseWriter, r *http.Requ
 	}
 	body := jsonx.NewObject()
 	body.Set("status", word)
-	s.send(w)(status, body)
+	return status, body
 }
 
 func (s *Server) send(w http.ResponseWriter) func(int, any) {

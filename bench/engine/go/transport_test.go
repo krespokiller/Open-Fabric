@@ -2,6 +2,7 @@ package main
 
 import (
 	"bufio"
+	"context"
 	"fmt"
 	"io"
 	"net"
@@ -11,6 +12,8 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/jackc/pgx/v5"
 )
 
 func (s *server) dial() net.Conn {
@@ -80,6 +83,9 @@ func TestStepZero(t *testing.T) {
 		// The line of the request.
 		{"GET /models HTTP/1.1", h, "", "200"},
 		{"nonsense", h, "", "400 bad_request, closed"},
+		{"\r\n\n\r\nGET /models HTTP/1.1", h, "", "200"},
+		{"\rGET /models HTTP/1.1", h, "", "400 bad_request, closed"},
+		{"\r\n\r\rGET /models HTTP/1.1", h, "", "400 bad_request, closed"},
 		{"GET /models", h, "", "400 bad_request, closed"},
 		{"GET  /models HTTP/1.1", h, "", "400 bad_request, closed"},
 		{"GET /models HTTP/1.1 ", h, "", "400 bad_request, closed"},
@@ -131,6 +137,7 @@ func TestStepZero(t *testing.T) {
 		{"GET /models HTTP/1.1", "", "", "400 bad_request, closed"},
 		{"GET /models HTTP/1.0", "", "", "200, closed"},
 		{"GET /models HTTP/1.0", "Connection: keep-alive\r\n", "", "200"},
+		{"POST /orders HTTP/1.0", "Connection: keep-alive\r\nContent-Length: 1048577\r\n", "", "413 too_large, closed"},
 		{"GET /models HTTP/1.1", h + h, "", "400 bad_request, closed"},
 		{"GET /models HTTP/1.1", "Host: a/b\r\n", "", "400 bad_request, closed"},
 		{"GET /models HTTP/1.1", h + "none\r\n", "", "400 bad_request, closed"},
@@ -140,6 +147,9 @@ func TestStepZero(t *testing.T) {
 		{"GET /models HTTP/1.1", " A: 1\r\n" + h, "", "400 bad_request, closed"},
 		{"GET /models HTTP/1.1", h + "A: 1\r\n 2\r\n", "", "200"},
 		{"GET /models HTTP/1.1", h + strings.Repeat("A: 1\r\n", 2000), "", "200"},
+		{"GET /models HTTP/1.1", h + strings.Repeat("A: 1\r\n", 2046), "", "200"},
+		{"GET /models HTTP/1.1", h + strings.Repeat("A: 1\r\n", 2048), "", "400 bad_request, closed"},
+		{"GET /models HTTP/1.1", h + strings.Repeat("a:\n", 21_000), "", "400 bad_request, closed"},
 		{"GET /models HTTP/1.1", h + "A: " + strings.Repeat("a", 100_000) + "\r\n", "", "400 bad_request, closed"},
 		{"GET /models HTTP/1.1", h + "Upgrade: h2c\r\nConnection: Upgrade\r\n", "", "200"},
 		{"GET /models HTTP/1.1", h + "Connection: close\r\n", "", "200, closed"},
@@ -148,6 +158,7 @@ func TestStepZero(t *testing.T) {
 		{"POST /orders HTTP/1.1", h + "Content-Length: 2\r\n", "{}", "400 bad_input"},
 		{"POST /orders HTTP/1.1", h + "Content-Length: 02\r\nContent-Length: 02\r\n", "{}", "400 bad_input"},
 		{"POST /orders HTTP/1.1", h + "Content-Length: 2\r\nContent-Length: 3\r\n", "{}", "400 bad_request, closed"},
+		{"POST /orders HTTP/1.1", h + "Content-Length: 2\r\nContent-Length: 02\r\n", "{}", "400 bad_request, closed"},
 		{"POST /orders HTTP/1.1", h + "Content-Length: -2\r\n", "{}", "400 bad_request, closed"},
 		{"POST /orders HTTP/1.1", h + "Content-Length: +2\r\n", "{}", "400 bad_request, closed"},
 		{"POST /orders HTTP/1.1", h + "Content-Length:\r\n", "{}", "400 bad_request, closed"},
@@ -205,7 +216,7 @@ func TestStepZero(t *testing.T) {
 		all.Go(func() { clocked(normal, "X-Engine-Now: "+noon+"\r\n", "400 test_clock_off") })
 	}
 	all.Wait()
-	for _, value := range []string{"X-Engine-Now: \x01\r\n", "X-Engine-Now:\r\n", "X-Engine-Now: " + noon + "\r\nX-ENGINE-NOW: " + noon + "\r\n", "X-Engine-Now: " + noon + "\r\n 1\r\n", "X-Engine-Now: " + strings.Repeat("2", 9000) + "\r\n"} {
+	for _, value := range []string{"X-Engine-Now: \x01\r\n", "X-Engine-Now:\r\n", "X-Engine-Now: " + noon + "\r\nX-ENGINE-NOW: " + noon + "\r\n", "X-Engine-Now: " + noon + "\r\n 1\r\n", "X-Engine-Now: " + strings.Repeat("2", 9000) + "\r\n", strings.Repeat("X-Engine-Now:\n", 9000), strings.Repeat("a:\n", 21_000) + "X-Engine-Now: 1\r\n"} {
 		if got := s.answers("GET /%zz HTTP/1.1\r\n" + h + value + "\r\n"); !strings.HasPrefix(got, "400 bad_clock") {
 			t.Errorf("%.60q: %s", value, got)
 		}
@@ -248,72 +259,187 @@ func TestConnections(t *testing.T) {
 	}
 }
 
-// TestFlood opens more connections and sends more large bodies than the engine
-// takes at a time.
+// status reads one answer and gives its status, or 0 if none comes.
+func status(c net.Conn, wait time.Duration) int {
+	_ = c.SetReadDeadline(time.Now().Add(wait))
+	a, err := http.ReadResponse(bufio.NewReader(c), nil)
+	if err != nil {
+		return 0
+	}
+	_ = a.Body.Close()
+	return a.StatusCode
+}
+
+// hold keeps all write calls waiting, until freed is called.
+func (s *server) hold() (freed func()) {
+	s.t.Helper()
+	ctx := context.Background()
+	c, err := pgx.Connect(ctx, s.db)
+	if err != nil {
+		s.t.Fatal(err)
+	}
+	if _, err := c.Exec(ctx, "BEGIN; LOCK TABLE engine.gate IN EXCLUSIVE MODE"); err != nil {
+		s.t.Fatal(err)
+	}
+	return func() { _ = c.Close(ctx) }
+}
+
+// say opens a connection and sends some bytes.
+func (s *server) say(text string, a ...any) net.Conn {
+	c := s.dial()
+	_, _ = fmt.Fprintf(c, text, a...)
+	return c
+}
+
+// isOpen says whether the engine has left a connection open, on which it has
+// nothing to say.
+func isOpen(c net.Conn) bool {
+	_ = c.SetReadDeadline(time.Now().Add(time.Millisecond))
+	_, err := c.Read(make([]byte, 1))
+	return os.IsTimeout(err)
+}
+
+// TestLargeBodies sends more large bodies than the engine takes at a time.
+func TestLargeBodies(t *testing.T) {
+	s := start(t, bikes)
+	blank := strings.Repeat(" ", 20_000)
+	line := func(path, key string) string {
+		if key != "" {
+			key = "Authorization: Bearer " + key + "\r\n"
+		}
+		return "POST " + path + " HTTP/1.1\r\nHost: x\r\n" + key
+	}
+	chunked := func(path, key, body string) net.Conn {
+		return s.say("%sTransfer-Encoding: chunked\r\n\r\n%s", line(path, key), body)
+	}
+	small := func(path, key string) net.Conn { return chunked(path, key, "2\r\n{}\r\n0\r\n\r\n") }
+	large := func(path, key string) net.Conn {
+		return s.say("%sContent-Length: 20000\r\n\r\n%s", line(path, key), blank)
+	}
+	begun := func(path, key string) net.Conn { return chunked(path, key, "100000\r\n"+blank) } // it does not end
+	want := func(what string, c net.Conn, wait time.Duration, code int) {
+		t.Helper()
+		if got := status(c, wait); got != code {
+			t.Errorf("%s: %d, not %d", what, got, code)
+		}
+		_ = c.Close()
+	}
+	key := func(name string) string {
+		return str(s.must(adminKey, "POST", "/members", `{"name":"`+name+`"}`), "key")
+	}
+	one, two := key("One"), key("Two")
+
+	var slow []net.Conn
+	hold := func(n int, open func() net.Conn) {
+		for range n {
+			slow = append(slow, open())
+		}
+		time.Sleep(500 * time.Millisecond)
+	}
+	letGo := func() {
+		for _, c := range slow {
+			_ = c.Close()
+		}
+		slow = nil
+		time.Sleep(300 * time.Millisecond)
+	}
+
+	// Without a byte, with a wrong key, without a key, with a key that may not:
+	// none of these takes a place.
+	hold(70, func() net.Conn { return chunked("/orders", one, "") })
+	hold(70, func() net.Conn { return begun("/orders", "wrong") })
+	hold(70, func() net.Conn { return begun("/bikes", "") })
+	hold(70, func() net.Conn { return begun("/bikes", one) })
+	want("a small chunked body", small("/orders", one), 2*time.Second, 400)
+	want("a large body", large("/orders", one), 2*time.Second, 400)
+	want("a large body without a key", large("/orders", ""), 2*time.Second, 400)
+	want("a large body with a wrong key", large("/orders", "wrong"), 2*time.Second, 401)
+	want("a large body with a key that may not", large("/bikes", one), 2*time.Second, 403)
+	letGo()
+
+	// One caller has eight places, and fills only those.
+	hold(20, func() net.Conn { return begun("/orders", one) })
+	others := []net.Conn{large("/orders", two), large("/orders", adminKey), large("/orders", ""), small("/orders", one)}
+	mine := large("/orders", one)
+	for _, c := range others {
+		want("beside a caller with 20 bodies", c, 2*time.Second, 400)
+	}
+	want("a body more of the caller with 20", mine, 7*time.Second, 503)
+	letGo()
+
+	// So do all without a key together.
+	hold(40, func() net.Conn { return begun("/orders", "") })
+	mine = large("/orders", "")
+	want("a large body with a key", large("/orders", one), 2*time.Second, 400)
+	want("a large body without a key", mine, 7*time.Second, 503)
+	letGo()
+	want("a large body afterwards", large("/orders", ""), 2*time.Second, 400)
+
+	// The order of §8.1 is the same without a place: first the size, then the key.
+	want("over the limit without a right", chunked("/bikes", "wrong", "100001\r\n"+strings.Repeat(" ", 0x100001)+"\r\n0\r\n\r\n"), 3*time.Second, 413)
+	want("malformed without a right", chunked("/bikes", "wrong", "8000\r\n"+strings.Repeat(" ", 0x8000)+"zz"), 3*time.Second, 400)
+}
+
+// TestFlood opens more connections than the engine holds. A new one gets the
+// place of the one that has waited longest for its client.
 func TestFlood(t *testing.T) {
 	s := start(t, bikes)
 	const get = "GET /models HTTP/1.1\r\nHost: x\r\n\r\n"
-	const head = "POST /orders HTTP/1.1\r\nHost: x\r\nContent-Length: %d\r\n\r\n"
-	status := func(c net.Conn, wait time.Duration) int {
-		_ = c.SetReadDeadline(time.Now().Add(wait))
-		a, err := http.ReadResponse(bufio.NewReader(c), nil)
-		if err != nil {
-			return 0
-		}
-		return a.StatusCode
-	}
-
-	// 64 large bodies that do not come to an end.
-	var slow []net.Conn
-	for range 64 {
-		c := s.dial()
-		_, _ = fmt.Fprintf(c, head+"{", 100_000)
-		slow = append(slow, c)
-	}
-	time.Sleep(300 * time.Millisecond)
-	small, large, chunks := s.dial(), s.dial(), s.dial()
-	_, _ = fmt.Fprintf(small, head+"{}", 2)
-	_, _ = fmt.Fprintf(large, head+"%s", 100_000, strings.Repeat(" ", 100_000))
-	_, _ = io.WriteString(chunks, "POST /orders HTTP/1.1\r\nHost: x\r\nTransfer-Encoding: chunked\r\n\r\n2\r\n{}\r\n0\r\n\r\n")
-	if got := status(small, 2*time.Second); got != 400 {
-		t.Errorf("a small body: %d", got)
-	}
-	if a, b := status(large, 7*time.Second), status(chunks, 7*time.Second); a != 503 || b != 503 {
-		t.Errorf("large bodies without a place: %d and %d", a, b)
-	}
-	for _, c := range slow {
-		_ = c.Close()
-	}
-	next := s.dial() // their places are free again
-	_, _ = fmt.Fprintf(next, head+"%s", 100_000, strings.Repeat(" ", 100_000))
-	if got := status(next, 3*time.Second); got != 400 {
-		t.Errorf("a large body afterwards: %d", got)
-	}
-	for _, c := range []net.Conn{small, large, chunks, next} {
-		_ = c.Close()
-	}
 	http.DefaultClient.CloseIdleConnections() // of the question for /health
-	time.Sleep(time.Second)
+	time.Sleep(100 * time.Millisecond)
 
-	open := make([]net.Conn, 1000)
-	for i := range open {
-		open[i] = s.dial()
+	// While a transaction holds the queue of write calls, one is worked on.
+	freed := s.hold()
+	defer freed()
+	busy := s.say("POST /orders HTTP/1.1\r\nHost: x\r\nContent-Length: 2\r\n\r\n{}")
+	texts := map[string]string{
+		"silent": "", "one byte": "G", "half a head": "GET /models HTTP/1.1\r\nHost: x\r\n",
+		"half a body":        "POST /orders HTTP/1.1\r\nHost: x\r\nContent-Length: 9\r\n\r\n{",
+		"a body not read":    "GET /none HTTP/1.1\r\nHost: x\r\nContent-Length: 9\r\n\r\n{",
+		"half a large body":  "POST /orders HTTP/1.1\r\nHost: x\r\nContent-Length: 90000\r\n\r\n" + strings.Repeat(" ", 20_000),
+		"half a second head": get + "GET /models",
 	}
-	_, _ = io.WriteString(open[999], get)
-	if got := status(open[999], 5*time.Second); got != 200 {
-		t.Errorf("connection 1000: %d", got)
+	odd := map[string]net.Conn{}
+	for name, text := range texts {
+		odd[name] = s.say("%s", text)
 	}
-	more := s.dial()
-	_, _ = io.WriteString(more, get)
-	_ = more.SetReadDeadline(time.Now().Add(500 * time.Millisecond))
-	r := bufio.NewReader(more)
-	if _, err := r.Peek(1); !os.IsTimeout(err) {
-		t.Errorf("connection 1001 does not wait: %v", err)
+	_ = status(odd["half a second head"], time.Second)
+	time.Sleep(200 * time.Millisecond)
+	silent := make([]net.Conn, 1000-1-len(odd))
+	for i := range silent {
+		silent[i] = s.dial()
 	}
-	_ = open[0].Close()
-	_ = more.SetReadDeadline(time.Now().Add(5 * time.Second))
-	if _, err := r.Peek(1); err != nil {
-		t.Errorf("connection 1001 after a place was free: %v", err)
+	time.Sleep(time.Second)
+	for name, c := range odd {
+		if !isOpen(c) {
+			t.Errorf("%s: closed although there is a place", name)
+		}
+	}
+	for i := range odd {
+		if got := status(s.say(get), 2*time.Second); got != 200 {
+			t.Errorf("%s: a new connection gets %d", i, got)
+		}
+	}
+	for name, c := range odd {
+		if isOpen(c) {
+			t.Errorf("%s: still open", name)
+		}
+	}
+	if !isOpen(silent[len(silent)-1]) || !isOpen(busy) {
+		t.Error("closed too early")
+	}
+	// Many more, all at once.
+	more := make([]net.Conn, 1500)
+	for i := range more {
+		more[i] = s.dial()
+	}
+	last := s.say(get)
+	if got := status(last, 5*time.Second); got != 200 {
+		t.Errorf("after 1500 more: %d", got)
+	}
+	freed()
+	if got := status(busy, 5*time.Second); got != 400 && got != 503 {
+		t.Errorf("the call that was worked on: %d", got)
 	}
 	// The program ends with all places taken.
 	if code := s.stop(); code != 0 {
@@ -354,12 +480,22 @@ func TestArrival(t *testing.T) {
 	}()
 	cut["drop by drop"] = ends(drip)
 
+	// A request that is there, but had to wait for the call before it.
+	freed := s.hold()
+	defer freed()
+	const post = "POST /orders HTTP/1.1\r\nHost: x\r\nContent-Length: %d\r\n%s\r\n%s"
+	behind := ends(s.say(post+post, 2, "", "{}", 1<<20, "Connection: close\r\n", strings.Repeat(" ", 1<<20)))
+
 	// The time runs from the first byte and not from the connection.
 	idle := s.dial()
 	time.Sleep(10500 * time.Millisecond)
 	_, _ = io.WriteString(idle, get)
 	if a, err := http.ReadResponse(bufio.NewReader(idle), nil); err != nil || a.StatusCode != 200 {
 		t.Errorf("after ten idle seconds: %v", err)
+	}
+	freed()
+	if _, text := behind(); !strings.HasPrefix(text, "HTTP/1.1 503") || !strings.Contains(text, "HTTP/1.1 400") {
+		t.Errorf("a request behind a slow one: %q", text)
 	}
 	for name, end := range cut {
 		took, text := end()

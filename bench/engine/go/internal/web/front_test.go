@@ -4,11 +4,11 @@ import (
 	"bufio"
 	"bytes"
 	"io"
+	"log"
 	"math/rand/v2"
 	"net"
 	"net/http"
 	"strings"
-	"sync/atomic"
 	"testing"
 	"time"
 )
@@ -32,7 +32,7 @@ func (p *pieces) Read(b []byte) (int, error) {
 func (p *pieces) SetReadDeadline(time.Time) error { return nil }
 
 func through(text string, rnd *rand.Rand) string {
-	out, _ := io.ReadAll(&front{Conn: &pieces{rest: []byte(text), rnd: rnd}, stopping: new(atomic.Bool), leave: func() {}})
+	out, _ := io.ReadAll(&front{Conn: &pieces{rest: []byte(text), rnd: rnd}, all: newFronts(nil, 1)})
 	return string(out)
 }
 
@@ -78,4 +78,66 @@ func TestFrontHeads(t *testing.T) {
 		}
 	}
 	t.Logf("%d of 20000 heads are right", good)
+}
+
+// faulty is a connection that panics when it is read for the second time.
+type faulty struct {
+	net.Conn
+	reads int
+}
+
+func (c *faulty) Read(b []byte) (int, error) {
+	if c.reads++; c.reads == 2 {
+		panic("a fault")
+	}
+	return c.Conn.Read(b)
+}
+
+type faultyListener struct{ net.Listener }
+
+func (l faultyListener) Accept() (net.Conn, error) {
+	c, err := l.Listener.Accept()
+	if err != nil {
+		return nil, err
+	}
+	return &faulty{Conn: c}, nil
+}
+
+// TestPanicInBackground panics where the library reads in a goroutine of its own
+// while a handler works. If the panic went through, this test would end.
+func TestPanicInBackground(t *testing.T) {
+	l, err := net.Listen("tcp", "127.0.0.1:0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	gone := make(chan bool, 1)
+	srv := &http.Server{Handler: http.HandlerFunc(func(_ http.ResponseWriter, r *http.Request) {
+		select {
+		case <-r.Context().Done():
+			gone <- true
+		case <-time.After(5 * time.Second):
+			gone <- false
+		}
+	})}
+	in := newFronts(faultyListener{l}, 1)
+	var said bytes.Buffer
+	in.log = log.New(&said, "", 0)
+	go func() { _ = srv.Serve(in) }()
+	defer srv.Close()
+	for range 2 { // the first gives its place back
+		c, err := net.Dial("tcp", l.Addr().String())
+		if err != nil {
+			t.Fatal(err)
+		}
+		_, _ = io.WriteString(c, "GET / HTTP/1.1\r\nHost: h\r\n\r\n")
+		if !<-gone {
+			t.Error("the handler was not told")
+		}
+		if b, _ := io.ReadAll(c); len(b) > 0 {
+			t.Errorf("%q", b)
+		}
+	}
+	if n := strings.Count(said.String(), "internal: a fault\n"); n != 2 {
+		t.Errorf("%d faults in the log", n)
+	}
 }

@@ -4,10 +4,10 @@ import (
 	"bytes"
 	"errors"
 	"net"
+	"runtime/debug"
 	"strconv"
 	"strings"
 	"sync"
-	"sync/atomic"
 	"time"
 )
 
@@ -28,8 +28,8 @@ import (
 // the two can never disagree about where the next request begins.
 type front struct {
 	net.Conn
-	stopping *atomic.Bool
-	leave    func() // gives the place of the connection back
+	all *fronts
+	turn
 
 	in      []byte // has arrived and was not given to the library
 	scanned int    // how much of it cannot be the end of a head
@@ -40,6 +40,7 @@ type front struct {
 	mu      sync.Mutex
 	asked   time.Time // the read deadline of the library
 	arrives time.Time // when the first byte of a request came that is not here yet
+	early   bool      // its head came while the request before was worked on
 }
 
 // The headers of a front. The sheet cannot name such a header either.
@@ -50,43 +51,25 @@ const (
 
 const (
 	maxHead    = 64 << 10  // of the headers together
+	maxLines   = 2048      // of the headers
 	maxArrival = 128 << 10 // of the whole head; what comes later is not looked at
 )
 
-// fronts accepts connections with a front, and no more than some at a time: the
-// others wait in the queue of the system, where they cost nothing.
-type fronts struct {
-	net.Listener
-	places   chan struct{} // one in it for each open connection
-	stopping atomic.Bool
-	ended    chan struct{}
-	end      sync.Once
+// Read gives the library the next bytes. The library also calls it in a goroutine
+// of its own, to see whether the client has gone. Nobody recovers there: a panic
+// would end the program, so it ends only the connection.
+func (f *front) Read(p []byte) (n int, err error) {
+	defer func() {
+		if x := recover(); x != nil {
+			f.all.log.Printf("internal: %v\n%s", x, debug.Stack())
+			_ = f.Conn.Close()
+			n, err = 0, net.ErrClosed
+		}
+	}()
+	return f.read(p)
 }
 
-func newFronts(l net.Listener, most int) *fronts {
-	return &fronts{Listener: l, places: make(chan struct{}, most), ended: make(chan struct{})}
-}
-
-func (l *fronts) Accept() (net.Conn, error) {
-	select {
-	case l.places <- struct{}{}:
-	case <-l.ended:
-		return nil, net.ErrClosed
-	}
-	c, err := l.Listener.Accept()
-	if err != nil {
-		<-l.places
-		return nil, err
-	}
-	return &front{Conn: c, stopping: &l.stopping, leave: sync.OnceFunc(func() { <-l.places })}, nil
-}
-
-func (l *fronts) Close() error {
-	l.end.Do(func() { close(l.ended) })
-	return l.Listener.Close()
-}
-
-func (f *front) Read(p []byte) (int, error) {
+func (f *front) read(p []byte) (int, error) {
 	if len(p) == 0 {
 		return 0, nil
 	}
@@ -124,13 +107,16 @@ func (f *front) Read(p []byte) (int, error) {
 // with what is there.
 func (f *front) readHead() error {
 	for {
-		for len(f.in) > 0 && f.scanned == 0 && (f.in[0] == '\r' || f.in[0] == '\n') {
-			f.in = f.in[1:] // empty lines before a request
+		if f.scanned == 0 { // empty lines before a request
+			for bytes.HasPrefix(f.in, []byte("\n")) || bytes.HasPrefix(f.in, []byte("\r\n")) {
+				f.in = f.in[bytes.IndexByte(f.in, '\n')+1:]
+			}
 		}
-		if len(f.in) > 0 {
-			f.arriving(true)
+		f.arriving(len(f.in) > 0)
+		end := -1
+		if !bytes.Equal(f.in, []byte("\r")) { // perhaps one more of them
+			end = f.endOfHead()
 		}
-		end := f.endOfHead()
 		if end >= 0 || len(f.in) >= maxArrival {
 			whole := end >= 0
 			if !whole {
@@ -142,7 +128,7 @@ func (f *front) readHead() error {
 			if f.body == 0 && !f.open {
 				f.arriving(false)
 			}
-			return nil
+			return f.comes()
 		}
 		if cap(f.in)-len(f.in) < 1024 {
 			f.in = append(make([]byte, 0, 2*len(f.in)+4096), f.in...)
@@ -174,6 +160,52 @@ func (f *front) endOfHead() int {
 			return -1
 		}
 	}
+}
+
+// comes says that a head is whole. From here on the connection is not closed for
+// another one, until a handler has the request.
+func (f *front) comes() error {
+	var early bool
+	if !f.all.turn(f, func(t *turn) { t.ready, early = true, t.serving }) {
+		return net.ErrClosed
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	f.early = early
+	return nil
+}
+
+// begins says that a handler has the request, and ends that it has let go. If
+// the head came while the call before was worked on, the body has waited for the
+// engine: the time for it to arrive begins now.
+func (f *front) begins() {
+	f.all.turn(f, func(t *turn) { t.ready, t.serving = false, true })
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if f.early && !f.arrives.IsZero() {
+		f.arrives = time.Now()
+		_ = f.setDeadline()
+	}
+	f.early = false
+}
+
+func (f *front) ends() {
+	f.all.turn(f, func(t *turn) { t.serving, t.working = false, false })
+}
+
+// works says whether the engine works on a request, of which it needs nothing
+// more. It gives false if the connection was closed before for another one.
+func (f *front) works(on bool) bool {
+	return f.all.turn(f, func(t *turn) { t.working = on })
+}
+
+// Write can last until the client takes what was written before.
+func (f *front) Write(p []byte) (int, error) {
+	if !f.all.turn(f, func(t *turn) { t.writing = true }) {
+		return 0, net.ErrClosed
+	}
+	defer f.all.turn(f, func(t *turn) { t.writing = false })
+	return f.Conn.Write(p)
 }
 
 // arriving starts or stops the time in which a request has to arrive (§1.4). It
@@ -222,8 +254,8 @@ func (f *front) CloseWrite() error {
 // only the direction to the client and reads on for a moment: a connection that
 // is closed with something unread takes the answer away from the client.
 func (f *front) Close() error {
-	defer f.leave()
-	if !f.stopping.Load() && (f.open || f.body > 0 || len(f.in) > 0) && f.CloseWrite() == nil {
+	defer f.all.leave(f)
+	if !f.all.stopping.Load() && (f.open || f.body > 0 || len(f.in) > 0) && f.CloseWrite() == nil {
 		buf := make([]byte, 16<<10)
 		end := time.Now().Add(lingerFor)
 		for n := 0; n < drain && time.Now().Before(end); {
@@ -261,7 +293,11 @@ func judge(text string, whole bool) head {
 		good = false
 	}
 
-	var hosts, lengths, encodings, clocks, others []string
+	clock := strings.ToLower(clockHeader)
+	var hosts, lengths, encodings, clocks, connections, others []string
+	if len(lines) > maxLines+3 { // with the first and two empty ones
+		good = false
+	}
 	for _, l := range unfold(lines[1:]) {
 		name, val, colon := strings.Cut(l, ":")
 		if !colon || !isToken(name) {
@@ -278,19 +314,25 @@ func judge(text string, whole bool) head {
 			lengths = append(lengths, val)
 		case "transfer-encoding":
 			encodings = append(encodings, val)
-		case strings.ToLower(clockHeader):
+		case clock:
 			if !legal || len(val) > 100 {
 				val = "?" // no time either
 			}
-			clocks = append(clocks, clockHeader+": "+val)
+			if len(clocks) < 2 { // two are as wrong as many
+				clocks = append(clocks, clockHeader+": "+val)
+			}
 		case "expect":
 			// The norm knows no refusal for an expectation: others are not heard.
 			if strings.EqualFold(val, "100-continue") {
 				others = append(others, "Expect: 100-continue")
 			}
+		case "connection":
+			connections = append(connections, "Connection: "+val)
 		case "trailer", targetHeader, refuseHeader:
 		default:
-			others = append(others, name+": "+val)
+			if good { // else nobody asks for it
+				others = append(others, name+": "+val)
+			}
 		}
 	}
 	if len(hosts) > 1 || len(hosts) == 0 && !old || len(hosts) == 1 && !isHost(hosts[0]) {
@@ -315,6 +357,7 @@ func judge(text string, whole bool) head {
 		all = append(all, "Content-Length: "+strconv.FormatInt(length, 10), "Connection: close")
 	default:
 		h.body, h.last = length, false
+		all = append(all, connections...) // otherwise the client has no say in it
 		if lengths != nil {
 			all = append(all, "Content-Length: "+strconv.FormatInt(length, 10))
 		}
@@ -342,16 +385,21 @@ func write(line string, headers []string) []byte {
 // no legal name.
 func unfold(lines []string) []string {
 	var out []string
-	var long strings.Builder
+	folded := func(i int) bool {
+		return i < len(lines) && lines[i] != "" && (lines[i][0] == ' ' || lines[i][0] == '\t')
+	}
 	for i := 0; i < len(lines); i++ {
 		if lines[i] == "" {
 			continue // the end of the head
 		}
-		long.Reset()
+		if !folded(i + 1) {
+			out = append(out, lines[i])
+			continue
+		}
+		var long strings.Builder
 		long.WriteString(lines[i])
-		for i+1 < len(lines) && lines[i+1] != "" && (lines[i+1][0] == ' ' || lines[i+1][0] == '\t') {
-			i++
-			long.WriteString(" " + strings.Trim(lines[i], " \t"))
+		for ; folded(i + 1); i++ {
+			long.WriteString(" " + strings.Trim(lines[i+1], " \t"))
 		}
 		out = append(out, long.String())
 	}
@@ -381,25 +429,22 @@ func originForm(target string) string {
 	return target
 }
 
-// contentLength reads the values of Content-Length: digits, and always the same.
+// contentLength reads the values of Content-Length: digits, always the same ones.
 // A length that no computer could send is still a length.
 func contentLength(all []string) (int64, bool) {
-	var length int64
-	for i, text := range all {
-		if text == "" || strings.Trim(text, "0123456789") != "" {
-			return 0, false
-		}
-		n, err := strconv.ParseInt(text, 10, 64)
-		if err != nil {
-			n = 1 << 62
-		}
-		n = min(n, 1<<62)
-		if i > 0 && n != length {
-			return 0, false
-		}
-		length = n
+	if len(all) == 0 {
+		return 0, true
 	}
-	return length, true
+	for _, text := range all {
+		if text == "" || strings.Trim(text, "0123456789") != "" || text != all[0] {
+			return 0, false
+		}
+	}
+	n, err := strconv.ParseInt(all[0], 10, 64)
+	if err != nil {
+		n = 1 << 62
+	}
+	return min(n, 1<<62), true
 }
 
 // isToken is the rule of HTTP for methods and names of headers.
