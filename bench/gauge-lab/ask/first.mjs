@@ -119,6 +119,7 @@ async function session({ out, text, file, give = () => {}, only = 'Read,Write,Ed
     const argv = claudeCode.command({ model: 'haiku', maxCostUsd: cost }); argv[argv.indexOf('--tools') + 1] = only.replace(/\(.*?\)/g, ''); argv[argv.indexOf('--allowedTools') + 1] = only;
     const r = await runSandboxed(argv, { cwd: dir, env, input: text, timeoutMs: 40 * 60_000, hide: [...repoFolders(), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions')] });
     const events = r.stdout.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }); const res = claudeCode.readResult(events);
+    const wrong = path.join(dir, 'service', file); if (!has(path.join(dir, file)) && has(wrong)) fs.copyFileSync(wrong, path.join(dir, file)); // written next to the code that it read, as an author of E23 did
     const made = has(path.join(dir, file)); put(path.join(out, 'transcript.json'), JSON.stringify({ prompt: text, events })); if (made) fs.copyFileSync(path.join(dir, file), path.join(out, file));
     const m = { made, seconds: Math.round(r.ms / 1000), timedOut: r.timedOut, ended: res?.finishReason ?? 'timeout', costUsd: res?.costUsd ?? null, turns: res?.turns ?? null, models: res?.models ?? [], commands: claudeCode.toolInputs(events).length };
     put(path.join(out, 'metrics.json'), JSON.stringify(m, null, 1)); return m;
