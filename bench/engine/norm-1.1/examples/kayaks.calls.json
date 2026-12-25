@@ -1,0 +1,40 @@
+{
+  "admin_key": "kayak-office-key-0001",
+  "calls": [
+    {"about": "spaces and capitals of the code are cleaned", "now": "2027-07-01T08:00:00Z", "as": "admin", "method": "POST", "path": "/kayaks",
+     "body": {"code": " k 1 ", "seats": "single"},
+     "status": 201, "answer": {"id": {"$save": "kayak"}, "code": "K1", "seats": "single"}},
+    {"about": "a caller without a key makes an account and gets the key once", "now": "2027-07-01T08:01:00Z", "method": "POST", "path": "/paddlers",
+     "body": {"name": "  Noor "},
+     "status": 201, "answer": {"id": {"$save": "noor_id"}, "name": "Noor", "key": {"$save": "noor"}}},
+    {"about": "10:00 to 12:30 local time: 2.5 hours count as 3; 3 x 900", "now": "2027-07-01T08:02:00Z", "as": "noor", "method": "POST", "path": "/hires",
+     "headers": {"Idempotency-Key": "a1"},
+     "body": {"kayak": "k1", "starts": "2027-07-10T10:00:00+02:00", "ends": "2027-07-10T12:30:00+02:00"},
+     "status": 201, "answer": {"id": {"$save": "hire"}, "kayak": "K1", "starts": "2027-07-10T08:00:00Z", "ends": "2027-07-10T10:30:00Z", "priceCents": 2700, "status": "booked"}},
+    {"about": "the same key and the same body in another order: the first answer with its status", "now": "2027-07-02T08:00:00Z", "as": "noor", "method": "POST", "path": "/hires",
+     "headers": {"Idempotency-Key": "a1"},
+     "body": {"ends": "2027-07-10T12:30:00+02:00", "starts": "2027-07-10T10:00:00+02:00", "kayak": "k1"},
+     "status": 201, "answer": {"id": {"$is": "hire"}, "kayak": "K1", "starts": "2027-07-10T08:00:00Z", "ends": "2027-07-10T10:30:00Z", "priceCents": 2700, "status": "booked"}},
+    {"about": "the same key with another body (the same instant written in another way is another body)", "now": "2027-07-02T08:01:00Z", "as": "noor", "method": "POST", "path": "/hires",
+     "headers": {"Idempotency-Key": "a1"},
+     "body": {"kayak": "k1", "starts": "2027-07-10T08:00:00Z", "ends": "2027-07-10T10:30:00Z"},
+     "status": 409, "answer": {"error": {"code": "repeat_differs", "message": "repeat_differs"}}},
+    {"about": "the kayak is kept 30 minutes after 12:30", "now": "2027-07-02T08:02:00Z", "as": "noor", "method": "POST", "path": "/hires",
+     "body": {"kayak": "K1", "starts": "2027-07-10T10:30:00Z", "ends": "2027-07-10T11:30:00Z"},
+     "status": 409, "answer": {"error": {"code": "KAYAK_TAKEN", "message": "KAYAK_TAKEN"}}},
+    {"about": "13:00 to 19:00, ends exactly at closing time: 6 x 900 = 5400, less 10%", "now": "2027-07-02T08:03:00Z", "as": "noor", "method": "POST", "path": "/hires",
+     "body": {"kayak": "K1", "starts": "2027-07-10T11:00:00Z", "ends": "2027-07-10T17:00:00Z"},
+     "status": 201, "answer": {"id": {"$save": "hire2"}, "kayak": "K1", "starts": "2027-07-10T11:00:00Z", "ends": "2027-07-10T17:00:00Z", "priceCents": 4860, "status": "booked"}},
+    {"about": "on the day the clock goes back 07:30Z is 08:30 local time, before opening", "now": "2027-07-02T08:04:00Z", "as": "noor", "method": "POST", "path": "/hires",
+     "body": {"kayak": "K1", "starts": "2027-10-31T07:30:00Z", "ends": "2027-10-31T09:00:00Z"},
+     "status": 409, "answer": {"error": {"code": "CLOSED", "message": "The quay is closed then"}}},
+    {"about": "exactly 24 hours before the start is still in time", "now": "2027-07-09T08:00:00Z", "as": "noor", "method": "POST", "path": "/hires/<hire>/cancel",
+     "status": 200, "answer": {"id": {"$is": "hire"}, "status": "cancelled"}},
+    {"about": "the filter is not sent and does not filter; the total counts only the hire that stands", "now": "2027-07-09T08:01:00Z", "as": "noor", "method": "GET", "path": "/hires",
+     "status": 200, "answer": {
+       "hires": [
+         {"kayak": "K1", "starts": "2027-07-10T08:00:00Z", "priceCents": 2700, "status": "cancelled"},
+         {"kayak": "K1", "starts": "2027-07-10T11:00:00Z", "priceCents": 4860, "status": "booked"}],
+       "totalCents": 4860}}
+  ]
+}

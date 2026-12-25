@@ -1,0 +1,95 @@
+{
+  "norm": 1,
+  "name": "Riverside allotments",
+  "timezone": "Europe/London",
+  "records": {
+    "Plot": {"fields": {
+      "number": {"type": "text", "required": true, "clean": ["trim", "upper"], "length": {"min": 1, "max": 10}},
+      "square_metres": {"type": "int", "required": true, "min": 1, "max": 1000}
+    }},
+    "Lease": {"fields": {
+      "plot_id": {"type": "ref", "to": "Plot", "required": true},
+      "holder_name": {"type": "text", "required": true, "length": {"min": 1, "max": 100}},
+      "year": {"type": "int", "required": true, "min": 2000, "max": 2100},
+      "rent_cents": {"type": "money", "required": true},
+      "owed_cents": {"type": "money"}
+    }},
+    "Payment": {"fields": {
+      "lease_id": {"type": "ref", "to": "Lease", "required": true},
+      "amount_cents": {"type": "money", "required": true, "min": 1},
+      "paid_on": {"type": "day", "required": true}
+    }},
+    "Compost": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim", "lower"], "length": {"min": 1, "max": 40}},
+      "bags": {"type": "int", "required": true, "min": 0}
+    }},
+    "Reservation": {"fields": {
+      "compost_id": {"type": "ref", "to": "Compost", "required": true},
+      "bags": {"type": "int", "required": true, "min": 1, "max": 10},
+      "code": {"type": "text"}
+    }}
+  },
+  "actions": {
+    "add_plot": {"route": "POST /plots", "target": {"type": "Plot", "mode": "create"}, "input": {"number": {}, "square_metres": {}}},
+    "start_lease": {"route": "POST /leases", "target": {"type": "Lease", "mode": "create"},
+                    "input": {"plot": {"type": "ref", "to": "Plot", "by": "number", "required": true}, "holder_name": {}, "year": {}},
+                    "set": {"plot_id": "input.plot"},
+                    "answer": {"id": "id", "plot": "plot_id.number", "rent_cents": "rent_cents", "owed_cents": "owed_cents"}},
+    "pay": {"route": "POST /leases/{lease_id}/payments", "target": {"type": "Payment", "mode": "create"},
+            "input": {"lease_id": {}, "amount_cents": {}, "paid_on": {}},
+            "clock": {"input": "paid_on"},
+            "answer": {"id": "id", "amount_cents": "amount_cents", "still_owed_cents": "lease_id.owed_cents"}},
+    "add_compost": {"route": "POST /compost", "target": {"type": "Compost", "mode": "create"}, "input": {"name": {}, "bags": {}}},
+    "reserve": {"route": "POST /compost/{compost}/reservations", "target": {"type": "Reservation", "mode": "create"},
+                "input": {"compost": {"type": "ref", "to": "Compost", "by": "name", "required": true}, "bags": {}},
+                "set": {"compost_id": "input.compost"},
+                "answer": {"id": "id", "bags": "bags", "bags_left": "compost_id.bags", "code": "code", "status": "status"}},
+    "collect": {"route": "POST /reservations/{id}/collect", "target": {"type": "Reservation", "mode": "change"},
+                "input": {"code": {"type": "text", "required": true}},
+                "answer": {"id": "id", "status": "status"},
+                "errors": {"bad_state": {"code": "not_waiting"}}}
+  },
+  "lifecycles": [
+    {"field": "Reservation.status", "states": ["reserved", "collected", "expired"], "initial": "reserved",
+     "moves": [{"action": "collect", "from": ["reserved"], "to": "collected"}],
+     "timed": [{"from": ["reserved"], "at": "row.created + 48h", "to": "expired"}]}
+  ],
+  "uniques": [
+    {"type": "Plot", "fields": ["number"]},
+    {"type": "Lease", "fields": ["plot_id", "year"], "code": "plot_let"},
+    {"type": "Compost", "fields": ["name"]}
+  ],
+  "stocks": [
+    {"level": "Compost.bags",
+     "claims": [{"type": "Reservation", "states": ["reserved", "collected"], "items": "rec.compost_id", "quantity": "rec.bags"}]}
+  ],
+  "receivables": [
+    {"name": "rent", "of": "Lease", "apply": "oldest_first", "excess": "refuse",
+     "payments": {"on": "pay", "debtor": "new.lease_id", "amount": "new.amount_cents", "date": "new.paid_on", "code": "too_much"}}
+  ],
+  "rates": {
+    "rent": {"gives": "money", "mode": "graduated", "keys": [{"read": "input.plot.square_metres", "match": "band"}],
+             "rows": [{"keys": [{"from": 0, "to": 100}], "value": 50}, {"keys": [{"from": 100, "to": null}], "value": 30}]}
+  },
+  "calcs": [{"name": "year_rent", "steps": [{"start": "rate.rent"}, {"round": "half_up"}]}],
+  "series": [
+    {"on": "start_lease", "every": {"unit": "month", "n": 3}, "first": "start_of('year', input.year)", "count": "4",
+     "creates": {"charge": "rent", "debtor": "new.id", "due": "period"},
+     "amount": {"split": "year_rent"}, "leftover_to": "last"}
+  ],
+  "derived": [
+    {"field": "Lease.rent_cents", "value": "calc.year_rent", "worked_out": {"on": [{"action": "start_lease"}]}},
+    {"field": "Lease.owed_cents", "value": "account.rent(row.id).owed", "worked_out": "live"}
+  ],
+  "codes": [
+    {"field": "Reservation.code", "make_on": ["reserve"], "length": 6, "alphabet": "digits", "valid_while": "rec.status = 'reserved'",
+     "check": {"action": "collect", "input": "code"}, "max_wrong": 3, "in_a_row": true, "lock": "30min"}
+  ],
+  "views": {
+    "lease": {"route": "GET /leases/{id}", "params": {"id": {"type": "ref", "to": "Lease", "required": true}}, "parts": {
+      "lease": {"one": {"type": "Lease", "find": {"id": "input.id"}, "fields": {"holder": "holder_name", "owed_cents": "owed_cents"}}},
+      "charges": {"list": {"over": "rent.charge", "where": "row.debtor = input.id", "sort": ["due"],
+                           "fields": {"due": "due", "amount": "amount", "paid": "paid", "status": "status"}}}}},
+    "compost": {"route": "GET /compost", "part": {"list": {"over": "Compost", "sort": ["name"], "fields": {"name": "name", "bags": "bags"}}}}
+  }
+}

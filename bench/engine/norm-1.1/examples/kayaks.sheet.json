@@ -1,0 +1,81 @@
+{
+  "norm": 1,
+  "name": "Canal kayaks",
+  "timezone": "Europe/Amsterdam",
+  "language": "nl",
+  "error_body": {"error": {"code": "$code", "message": "$message"}},
+  "errors": {
+    "bad_input": {"status": 422, "code": "INVALID_BODY"},
+    "not_found": {"code": "NOT_FOUND"},
+    "unknown_ref": {"code": "NOT_FOUND"}
+  },
+  "records": {
+    "Paddler": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 80}}
+    }},
+    "Kayak": {"fields": {
+      "code": {"type": "text", "required": true, "clean": ["upper", "no_spaces"], "length": {"min": 1, "max": 10}},
+      "seats": {"type": "choice", "options": ["single", "double"], "required": true}
+    }},
+    "Hire": {"fields": {
+      "kayak_id": {"type": "ref", "to": "Kayak", "required": true},
+      "paddler_id": {"type": "ref", "to": "Paddler", "required": true},
+      "starts": {"type": "time", "required": true},
+      "ends": {"type": "time", "required": true},
+      "price_cents": {"type": "money", "required": true}
+    }}
+  },
+  "actor": {"type": "Paddler", "role": "paddler", "admin_key": "KAYAK_ADMIN_KEY"},
+  "visibility": [
+    {"type": "Paddler", "rows": [{"roles": ["paddler"], "where": "row.id = actor.id"}]},
+    {"type": "Kayak", "rows": [{"roles": ["paddler", "public"]}]},
+    {"type": "Hire", "rows": [{"roles": ["paddler"], "where": "row.paddler_id = actor.id"}]}
+  ],
+  "actions": {
+    "add_kayak": {"route": "POST /kayaks", "roles": ["admin"], "target": {"type": "Kayak", "mode": "create"},
+                  "input": {"code": {}, "seats": {}}},
+    "sign_up": {"route": "POST /paddlers", "roles": ["public"], "target": {"type": "Paddler", "mode": "create"},
+                "input": {"name": {}}},
+    "book": {"route": "POST /hires", "roles": ["paddler"], "target": {"type": "Hire", "mode": "create"},
+             "input": {"kayak": {"type": "ref", "to": "Kayak", "by": "code", "required": true}, "starts": {}, "ends": {}},
+             "set": {"kayak_id": "input.kayak", "paddler_id": "actor.id"},
+             "answer": {"id": "id", "kayak": "kayak_id.code", "starts": "starts", "ends": "ends", "priceCents": "price_cents", "status": "status"}},
+    "cancel": {"route": "POST /hires/{id}/cancel", "roles": ["paddler"], "target": {"type": "Hire", "mode": "change"},
+               "answer": {"id": "id", "status": "status"}}
+  },
+  "repeat_keys": [{"actions": ["book"], "header": "Idempotency-Key"}],
+  "lifecycles": [
+    {"field": "Hire.status", "states": ["booked", "cancelled"], "initial": "booked",
+     "moves": [{"action": "cancel", "from": ["booked"], "to": "cancelled", "as_is": "rec.status = 'cancelled'"}]}
+  ],
+  "calendars": {"quay": {"week": {"mon-sun": ["09:00-19:00"]}}},
+  "windows": [
+    {"actions": ["book"], "value": "input.starts", "from": "now", "step": "30min", "error": "invalid", "code": "BAD_START"},
+    {"actions": ["book"], "value": "input.starts", "calendar": "quay", "whole_until": "input.ends", "code": "CLOSED", "message": "The quay is closed then"},
+    {"actions": ["cancel"], "value": "now", "to": "rec.starts - 24h", "code": "TOO_LATE"}
+  ],
+  "uniques": [{"type": "Kayak", "fields": ["code"], "code": "CODE_IN_USE"}],
+  "intervals": [
+    {"type": "Hire", "resource": "kayak_id", "from": "starts", "to": "ends", "after": "30min", "counts_in": ["booked"], "code": "KAYAK_TAKEN"}
+  ],
+  "rates": {
+    "hourly": {"gives": "money", "keys": [{"read": "input.kayak.seats", "match": "exact"}],
+               "rows": [{"keys": ["single"], "value": 900}, {"keys": ["double"], "value": 1400}], "missing": "refuse"}
+  },
+  "calcs": [
+    {"name": "price", "steps": [
+      {"time": {"from": "input.starts", "to": "input.ends", "unit": "hour", "round": "up", "rate": "rate.hourly"}},
+      {"percent": "0 - 10", "when": "elapsed(input.starts, input.ends, 'hour', 'up') >= 6"},
+      {"round": "half_up"}]}
+  ],
+  "derived": [{"field": "Hire.price_cents", "value": "calc.price", "worked_out": {"on": [{"action": "book"}]}}],
+  "views": {
+    "my_hires": {"route": "GET /hires", "roles": ["paddler", "admin"],
+      "params": {"status": {"type": "choice", "options": ["booked", "cancelled"]}},
+      "parts": {
+        "hires": {"list": {"over": "Hire", "where": "row.status = input.status", "sort": ["starts asc"],
+                           "fields": {"kayak": "kayak_id.code", "starts": "starts", "priceCents": "price_cents", "status": "status"}}},
+        "totalCents": {"total": {"over": "Hire", "where": "row.status = 'booked'", "fn": "sum", "field": "price_cents"}}
+      }}
+  }
+}

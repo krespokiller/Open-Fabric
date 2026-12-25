@@ -1,0 +1,29 @@
+{
+  "admin_key": "pottery-office-key-01",
+  "calls": [
+    {"about": "no seat is taken: free = seats", "now": "2027-03-01T15:00:00Z", "as": "admin", "method": "POST", "path": "/evenings",
+     "body": {"title": "Raku", "starts": "2027-03-12T18:30:00-05:00", "seats": 1},
+     "status": 201, "answer": {"id": {"$save": "evening"}, "title": "Raku", "starts": "2027-03-12T23:30:00Z", "seats": 1, "free": 1, "status": "open"}},
+    {"about": "the opening credit is there at once", "now": "2027-03-01T15:01:00Z", "as": "admin", "method": "POST", "path": "/potters",
+     "body": {"name": "Ana"},
+     "status": 201, "answer": {"id": {"$save": "ana_id"}, "name": "Ana", "credits": 1, "key": {"$save": "ana"}}},
+    {"about": "", "now": "2027-03-01T15:02:00Z", "as": "admin", "method": "POST", "path": "/potters",
+     "body": {"name": "Bea"},
+     "status": 201, "answer": {"id": {"$save": "bea_id"}, "name": "Bea", "credits": 1, "key": {"$save": "bea"}}},
+    {"about": "1 + 2", "now": "2027-03-01T15:03:00Z", "as": "admin", "method": "POST", "path": "/potters/<ana_id>/credits",
+     "body": {"amount": 2},
+     "status": 200, "answer": {"id": {"$is": "ana_id"}, "name": "Ana", "credits": 3}},
+    {"about": "the first of one seat; 3 - 1", "now": "2027-03-01T15:04:00Z", "as": "ana", "method": "POST", "path": "/evenings/<evening>/seats",
+     "status": 201, "answer": {"id": {"$save": "seat"}, "evening": "Raku", "status": "taken", "credits_left": 2}},
+    {"about": "full: Bea goes to the waiting list and pays nothing", "now": "2027-03-01T15:05:00Z", "as": "bea", "method": "POST", "path": "/evenings/<evening>/seats",
+     "status": 202, "answer": {"place": {"$save": "place"}, "evening_id": {"$is": "evening"}, "state": "waiting"}},
+    {"about": "2 + 1; in the same transaction the seat goes to Bea", "now": "2027-03-01T15:06:00Z", "as": "ana", "method": "POST", "path": "/seats/<seat>/give-back",
+     "status": 200, "answer": {"id": {"$is": "seat"}, "evening": "Raku", "status": "given_back", "credits_left": 3}},
+    {"about": "Bea has the seat and has paid: 1 - 1", "now": "2027-03-01T15:07:00Z", "as": "bea", "method": "GET", "path": "/me",
+     "status": 200, "answer": {"me": {"name": "Bea", "credits": 0}, "seats": [{"evening": "Raku", "status": "taken"}]}},
+    {"about": "the Follow-on moves Bea's seat", "now": "2027-03-02T15:00:00Z", "as": "admin", "method": "POST", "path": "/evenings/<evening>/call-off",
+     "status": 200, "answer": {"id": {"$is": "evening"}, "title": "Raku", "starts": "2027-03-12T23:30:00Z", "seats": 1, "free": 1, "status": "called_off"}},
+    {"about": "the entry of that move read the seat, not the evening, and gave the credit back to Bea: 0 + 1", "now": "2027-03-02T15:01:00Z", "as": "bea", "method": "GET", "path": "/me",
+     "status": 200, "answer": {"me": {"name": "Bea", "credits": 1}, "seats": [{"evening": "Raku", "status": "called_off"}]}}
+  ]
+}

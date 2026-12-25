@@ -1,0 +1,88 @@
+{
+  "norm": "1.1",
+  "name": "Lantern trails",
+  "timezone": "Europe/Oslo",
+  "language": "nb",
+  "records": {
+    "Walker": {"fields": {"name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 80}}}},
+    "Trail": {"fields": {
+      "name": {"type": "text", "required": true, "length": {"min": 1, "max": 80}},
+      "posts": {"type": "list", "items_type": "Post", "parent": "trail_id", "position": "place", "min_items": 1, "max_items": 10},
+      "winner_id": {"type": "ref", "to": "Team"},
+      "honours": {"type": "list", "position": "place", "items": {"place": {"type": "int"}, "team": {"type": "ref", "to": "Team", "required": true}}}
+    }},
+    "Post": {"fields": {
+      "trail_id": {"type": "ref", "to": "Trail", "required": true},
+      "place": {"type": "int"},
+      "name": {"type": "text", "required": true}
+    }},
+    "Team": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"], "length": {"min": 1, "max": 40}},
+      "trail_id": {"type": "ref", "to": "Trail", "required": true},
+      "leader_id": {"type": "ref", "to": "Walker"},
+      "members": {"type": "list", "min_items": 1, "max_items": 6, "items": {"name": {"type": "text", "required": true}}},
+      "card": {"type": "list", "position": "box", "max_items": 10, "items": {"box": {"type": "int"}, "post": {"type": "text", "required": true}}},
+      "pin": {"type": "text"},
+      "finished_at": {"type": "time"}
+    }},
+    "Cheer": {"fields": {
+      "team_id": {"type": "ref", "to": "Team", "required": true},
+      "words": {"type": "text", "required": true, "length": {"min": 1, "max": 200}}
+    }}
+  },
+  "actor": {"type": "Walker", "role": "walker", "admin_key": "TRAILS_ADMIN_KEY"},
+  "visibility": [
+    {"type": "Walker", "rows": [{"roles": ["walker"], "where": "row.id = actor.id"}]},
+    {"type": "Trail", "rows": [{"roles": ["walker"]}]},
+    {"type": "Team", "rows": [{"roles": ["walker"], "where": "row.leader_id = actor.id"}]},
+    {"type": "Cheer", "rows": [{"roles": ["walker"], "where": "row.team_id.leader_id = actor.id"}]}
+  ],
+  "actions": {
+    "add_trail": {"route": "POST /trails", "roles": ["admin"], "target": {"type": "Trail", "mode": "create"},
+      "input": {
+        "name": {},
+        "posts": {"type": "list", "of": {"type": "text", "clean": ["trim"], "length": {"min": 1, "max": 60}}, "repeats": "keep", "min_items": 1, "max_items": 10,
+                  "as_items": {"list": "posts", "field": "name"}}},
+      "answer": {"id": "id", "name": "name", "posts": {"$list": "posts", "$fields": "name"}}},
+    "add_walker": {"route": "POST /walkers", "roles": ["admin"], "target": {"type": "Walker", "mode": "create"}, "input": {"name": {}}},
+    "add_team": {"route": "POST /teams", "roles": ["admin"], "target": {"type": "Team", "mode": "create"},
+      "input": {
+        "name": {}, "trail_id": {}, "leader_id": {},
+        "members": {"type": "list", "of": {"type": "text", "clean": ["trim"], "length": {"min": 1, "max": 40}}, "repeats": "refuse", "min_items": 1, "max_items": 6,
+                    "as_items": {"list": "members", "field": "name"}}},
+      "make_items": [{"list": "card", "for_each": {"type": "Post", "where": "row.trail_id = input.trail_id", "order": ["place"]}, "max": 10, "fields": {"post": "each.name"}}],
+      "answer": {"id": "id", "pin": "pin", "members": {"$list": "members", "$fields": "name"}, "card": "card",
+                 "leader": {"$of": "leader_id", "$fields": {"name": "name"}},
+                 "finished": {"$when": "row.status = 'finished'", "$fields": {"at": "finished_at"}}}},
+    "cheer": {"route": "POST /teams/{team_id}/cheers", "roles": ["walker"], "target": {"type": "Cheer", "mode": "create"}, "input": {"team_id": {}, "words": {}}},
+    "finish": {"route": "POST /teams/{id}/finish", "roles": ["admin"], "target": {"type": "Team", "mode": "change"},
+      "input": {"pin": {"type": "text", "required": true}, "at": {"type": "time", "required": true}},
+      "clock": {"input": "at"},
+      "answer": {"id": "id", "status": "status", "finished": {"$when": "row.status = 'finished'", "$fields": {"at": "finished_at"}}}}
+  },
+  "lifecycles": [
+    {"field": "Team.status", "states": ["walking", "finished"], "initial": "walking", "moves": [{"action": "finish", "from": ["walking"], "to": "finished"}]}
+  ],
+  "guards": [{"actions": ["add_trail"], "require": "count_distinct(input.posts) >= 2", "error": "invalid", "code": "trail_too_short"}],
+  "derived": [{"field": "Team.finished_at", "value": "now", "worked_out": {"on": [{"action": "finish"}]}}],
+  "follow_ons": [
+    {"after": {"action": "finish"}, "each": {"type": "Trail", "where": "row.id = rec.trail_id"},
+     "do": [{"set": {"winner_id": "coalesce(row.winner_id, rec.id)"}}, {"add_items": {"list": "honours", "max": 1, "fields": {"team": "rec.id"}}}]}
+  ],
+  "codes": [
+    {"field": "Team.pin", "make_on": ["add_team"], "length": 4, "alphabet": "digits", "valid_while": "rec.status = 'walking'",
+     "check": {"action": "finish", "input": "pin"}, "max_wrong": 1, "lock": "30min", "lock_clock": "call"}
+  ],
+  "views": {
+    "trail": {"route": "GET /trails/{id}", "roles": ["admin", "walker"], "params": {"id": {"type": "ref", "to": "Trail", "required": true}},
+      "part": {"one": {"type": "Trail", "find": {"id": "input.id"}, "fields": {
+        "name": "name",
+        "posts": {"$list": "posts", "$fields": "name"},
+        "winner": {"$of": "winner_id", "$fields": {"name": "name"}},
+        "honours": {"$list": "honours", "$fields": {"place": "place", "team": "team.name"}},
+        "teams": {"$records": {"over": "Team", "by": "trail_id", "where": "row.created > now - 1y", "sort": ["name"]}, "$fields": {
+          "name": "name",
+          "leader": {"$of": "leader_id", "$fields": {"name": "name"}},
+          "cheers": {"$records": {"over": "Cheer", "by": "team_id", "sort": ["created desc"], "max": 3}, "$fields": "words"}}}}}}}
+  }
+}
