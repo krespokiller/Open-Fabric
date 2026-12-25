@@ -143,7 +143,9 @@ Added on 2026-12-25, after the result of stage 1. The norm gets the four abiliti
 
 ### Stage 2: an unseen business
 
-Haiku gets the finished order in words, and fills in the sheet of the machine for the six businesses that the engine was not made for. The exams already exist. Against it: Haiku from scratch with the same words and the same gauge. **The criterion is fixed before the first run**, on correct services, dollars, and rules met.
+Haiku gets the finished order in words, and fills in the sheet of the machine for the six businesses that the engine was not made for. The exams of the library and the campsite already exist. Against it: Haiku from scratch with the same words and the same gauge. **The criterion is fixed before the first run**, on correct services, dollars, and rules met.
+
+**Correction, 2026-12-25.** This paragraph said that all the exams existed. Four did not: driving school, laundry, theatre and food bank. Four authors write them now, each alone, with the assignment of E23, before any order of these businesses is filled in. They do not know of the engine or of its machines.
 
 ### Stage 3: the whole line
 
@@ -295,12 +297,15 @@ The data are in `data/parts-1.csv`, `parts-1.json`, `parts-2.csv` and `parts-2.j
 
 - **It is what the gaps of the orders announced:** the three with a medium or heavy gap fail and the two with light ones pass. The causes are being separated into engine, order, norm and exam.
 - **The engine** has 14,567 lines of Go and one direct dependency, the driver of PostgreSQL. It passes the 30 calls of the examples and 279 of 281 cases of the public half of the gauge. The hidden half comes next.
+- **The engine in Rust gives the same result, test by test** (round 0, the same orders). Another agent built it alone, from the same norm: 12,888 lines, 15 direct dependencies and 87 crates in all, 279 of 281 cases of the public half, the same two that the engine in Go fails, and both teams say that those two are faults of the gauge. In the exams both fail the same 29 tests and no other. So the norm is read in one way by two builders who did not speak to each other.
 - **Whose fault is each of the 29 failures** (another agent, that could read the exams): none of the engine, none of an exam, 1 of an order and **28 of the norm**. Four abilities are missing: a list of plain values that can repeat (23 tests, all in the lockers), an object of an answer that is empty as a whole, a list that the engine makes itself inside an answer, and a lock after wrong codes that counts with the clock of the call. With a translator that plays only those four, the three businesses pass whole. It is a probe and does not count.
 - **So stage 1 stays between its two readings:** 2 businesses whole, where 4 were asked for, and fewer than 2 meant that the engine does not exist. The rounds of repair could touch the engine and the orders, and not the abilities, so more rounds would not change it. With the order of the garage corrected it goes from 70 to 71 of 73.
 - **The paper of stage 0 was too kind.** Its author said that the 178 rules of these five fitted whole. Rule by rule it was nearly true, 155 of the 175 rules with a test of their own are met. What does not fit is the exact form of what goes in and out.
 - **These are the five businesses that the list of mechanisms was made from.** It is the easy side. The test is stage 2.
 
 ## 5. Deviations
+
+**2026-12-25, stage 1b.** The team of Go was sent to build the norm 1.1 while Rust was still being built, so before the choice between the two. The choice still uses the two engines of the norm 1.0, kept apart as they were at round 0. If it falls on Rust, Rust gets the 1.1 as well.
 
 **2026-12-25, stage 1.** While the engine in Go ran its own tests, `/dev/null` of the machine was replaced by an ordinary file for some minutes, probably by its compiler running as root. It was put back. The two sessions of E27 that touch those minutes passed their whole exam, 73 of 73. The teams of the engine work at low priority on the machine where E27 runs, so its minutes from 23:15 UTC on are an upper bound.
 

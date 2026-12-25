@@ -1,0 +1,72 @@
+{
+  "norm": 1, "name": "Cars", "timezone": "Europe/Amsterdam", "language": "nl",
+  "records": {
+    "Person": {"fields": {
+      "name": {"type": "text", "required": true, "clean": ["trim"]},
+      "points": {"type": "int"}
+    }},
+    "Car": {"fields": {
+      "plate": {"type": "text", "required": true, "clean": ["upper"]},
+      "size": {"type": "choice", "options": ["small", "large"], "required": true},
+      "price": {"type": "money", "required": true, "min": 0},
+      "extras": {"type": "choices", "options": ["roof", "seat"]}
+    }},
+    "Spot": {"fields": {"name": {"type": "text", "required": true}}},
+    "Part": {"fields": {"level": {"type": "int", "required": true}}},
+    "Closed": {"fields": {"day": {"type": "day", "required": true}, "open": {"type": "time"}, "close": {"type": "time"}}},
+    "Hire": {"fields": {
+      "car": {"type": "ref", "to": "Car", "required": true},
+      "person": {"type": "ref", "to": "Person", "required": true},
+      "spot": {"type": "ref", "to": "Spot", "required": true},
+      "day": {"type": "day", "required": true},
+      "end": {"type": "day"},
+      "total": {"type": "money", "required": true},
+      "nr": {"type": "int", "number": {"per": ["car"]}},
+      "parts": {"type": "list", "items": {"part": {"type": "ref", "to": "Part", "required": true}, "spare": {"type": "ref", "to": "Part"}, "n": {"type": "int"}}},
+      "pin": {"type": "text"}
+    }}
+  },
+  "actor": {"type": "Person", "role": "person", "admin_key": "CARS_KEY"},
+  "visibility": [
+    {"type": "Car", "rows": [{"roles": ["person", "public"]}]},
+    {"type": "Hire", "rows": [{"roles": ["person"], "where": "row.person = actor.id"}], "hide": [{"fields": ["total"], "roles": ["person"], "when": "row.state = 'off'"}]}
+  ],
+  "actions": {
+    "sign_up": {"route": "POST /people", "roles": ["public"], "target": {"type": "Person", "mode": "create"}, "input": {"name": {}}},
+    "add_car": {"route": "POST /cars", "roles": ["admin"], "target": {"type": "Car", "mode": "create"}, "input": {"plate": {}, "size": {}, "price": {}, "extras": {}}},
+    "hire": {"route": "POST /hires", "roles": ["person"], "target": {"type": "Hire", "mode": "create"},
+      "input": {"car": {"type": "ref", "to": "Car", "by": "plate", "required": true}, "day": {}, "end": {}, "parts": {}}, "set": {"person": "actor.id"}},
+    "end": {"route": "POST /hires/{id}/end", "roles": ["person"], "target": {"type": "Hire", "mode": "change"}, "input": {"pin": {"type": "text", "required": true}}},
+    "restock": {"route": "POST /parts/{id}", "roles": ["admin"], "target": {"type": "Part", "mode": "change"}, "input": {"n": {"type": "int", "required": true}}}
+  },
+  "repeat_keys": [{"actions": ["hire"]}],
+  "lifecycles": [{"field": "Hire.state", "states": ["on", "off"], "initial": "on", "moves": [{"action": "end", "from": ["on"], "to": "off", "as_is": "rec.state = 'off' and code_matches"}]}],
+  "calendars": {"office": {"week": {"mon-fri": ["09:00-18:00"]}, "exceptions": {"type": "Closed", "day": "day", "open": "open", "close": "close"}}},
+  "windows": [{"actions": ["hire"], "value": "now", "calendar": "office", "whole_until": "now + 1h", "step": "30min"}],
+  "guards": [{"actions": ["hire"], "require": "input.car.price > 0 and input.day >= today"}],
+  "uniques": [{"type": "Car", "fields": ["plate"]}],
+  "tallies": [{"name": "hires", "over": "Hire", "where": "row.person = actor.id", "fn": "count", "limit": {"max": "5", "actions": ["hire"]}}],
+  "intervals": [{"type": "Hire", "resource": "car", "from": "day", "to": "end", "counts_in": ["on"]}],
+  "assigns": [{"type": "Hire", "into": "spot", "pool": {"type": "Spot"}, "keep": {"states": ["on"], "from": "day", "to": "end"}, "actions": ["hire"], "none_free": "refuse"}],
+  "stocks": [{"level": "Part.level", "claims": [{"type": "Hire", "states": ["on"], "items": "rec.parts", "item": "part", "quantity": "item.n"}],
+    "add": [{"action": "restock", "item": "rec.id", "quantity": "input.n"}]}],
+  "balances": [{"name": "points", "of": "Person", "unit": "count", "opening": "10", "expires": "now + 1y",
+    "entries": [{"on": {"move": "Hire.state", "from": ["none"]}, "holder": "new.person", "amount": "0 - 1"}]}],
+  "receivables": [{"name": "rent", "of": "Person", "kinds": ["hire"], "apply": "oldest_first", "charges": [
+    {"on": {"action": "hire"}, "debtor": "new.person", "amount": "calc.cost", "due": "new.day", "kind": "hire", "lines": [{"label": "cost", "amount": "calc.cost"}]}]}],
+  "rates": {"price": {"gives": "money", "keys": [{"read": "input.car.size"}], "rows": [{"keys": ["small"], "value": 100}, {"keys": ["large"], "value": 200}]}},
+  "calcs": [{"name": "cost", "steps": [{"start": "input.car.price"}, {"add": "rate.price"}, {"round": "half_up"}]}],
+  "series": [{"on": "hire", "every": {"unit": "month"}, "first": "new.day", "count": "2", "creates": {"charge": "rent", "debtor": "new.person"}, "amount": {"same": "cost"}}],
+  "derived": [
+    {"field": "Person.points", "value": "balance.points(row.id)", "worked_out": "live"},
+    {"field": "Hire.total", "value": "calc.cost", "worked_out": {"on": [{"action": "hire"}]}}
+  ],
+  "follow_ons": [{"after": {"action": "end"}, "each": {"type": "Hire", "where": "row.car = rec.car and row.state = 'on'"}, "do": [{"move": {"to": "off"}}]}],
+  "codes": [{"field": "Hire.pin", "make_on": ["hire"], "length": 4, "alphabet": "digits", "check": {"action": "end", "input": "pin"}, "max_wrong": 3, "lock": "1h"}],
+  "waitings": [{"name": "queue", "for": "hire", "group": "input.car", "give": "at_once"}],
+  "views": {
+    "cars": {"route": "GET /cars", "roles": ["public", "person"], "params": {"size": {"type": "choice", "options": ["small", "large"]}},
+      "part": {"list": {"over": "Car", "where": "row.size = input.size", "sort": ["plate desc"], "page": {"size": 10}}}},
+    "car": {"route": "GET /cars/{id}", "params": {"id": {"type": "ref", "to": "Car", "required": true}}, "part": {"one": {"type": "Car", "find": {"id": "input.id"}}}}
+  }
+}

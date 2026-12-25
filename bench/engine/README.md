@@ -8,6 +8,7 @@ A sealed program that runs the server of a small business from an order sheet, w
 | [`norm-1.1/`](norm-1.1/) | The norm with the four abilities that stage 1 showed to be missing. `changes.md` has them on one page |
 | [`orders/`](orders/) | The orders of five businesses, written from their briefs before any engine existed, with the walk of each rule and the gaps |
 | [`go/`](go/) | The engine in Go, by an agent that had only the norm and the public half of the gauge |
+| [`rust/`](rust/) | The engine in Rust, by another agent that had the same and never saw the one in Go |
 | `exam.mjs` | Runs an engine with the order of a business and gives it the exam of that business. Counts only |
 
 This folder does not enter the hash of the experiments: no campaign uses it yet.

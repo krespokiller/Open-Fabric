@@ -1,0 +1,45 @@
+[package]
+name = "engine"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+description = "Runs the server of a business from an order sheet (norm 1)"
+
+[lints.rust]
+unsafe_code = "forbid"
+
+[lints.clippy]
+# A tuple that one function gives to one other needs no name.
+type_complexity = "allow"
+
+[dependencies]
+# Runtime of the HTTP server and of the PostgreSQL driver.
+tokio = { version = "1", features = ["rt-multi-thread", "net", "time", "signal", "sync", "macros"] }
+# HTTP/1.1.
+hyper = { version = "1", features = ["http1", "server"] }
+hyper-util = { version = "0.1", features = ["tokio"] }
+http-body-util = "0.1"
+# PostgreSQL driver.
+tokio-postgres = "0.7"
+bytes = "1"
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+# Exact fractions of whole numbers of any size.
+num-bigint = "0.4"
+num-rational = "0.4"
+num-integer = "0.1"
+num-traits = "0.2"
+# Time zones; the IANA database is compiled into the binary.
+jiff = { version = "0.2", default-features = false, features = ["std", "tzdb-bundle-always"] }
+# Digests of keys, random bytes for keys and codes.
+sha2 = "0.10"
+getrandom = "0.3"
+# The patterns of norm.schema.json.
+regex = { version = "1", default-features = false, features = ["std", "unicode-perl"] }
+
+[profile.dev]
+debug = 1
+
+[profile.release]
+strip = true
+# An overflow is a fault to see (`internal`), never a wrong number.
+overflow-checks = true
