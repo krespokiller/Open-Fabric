@@ -104,7 +104,7 @@ The rule: **the more expensive the worker, the farther from the line.** What a t
 | Post | Who | Does | Does not |
 | --- | --- | --- | --- |
 | Client | The person with the idea | Says what they want, answers, chooses the look by seeing it, approves the order | Read code |
-| Order taker | Haiku, or Sonnet if [E28](../experiments/E28-larger-model/README.md) shows that it asks or guesses better | Talks with the client and fills in the order | Write code |
+| Order taker | Haiku. [E28](../experiments/E28-larger-model/README.md) shows that Sonnet guesses little more; whether it asks better is not measured | Talks with the client and fills in the order | Write code |
 | Fitter | Sonnet | Writes a slot when the order needs one | Touch a machine or a gauge |
 | Toolmaker | Opus and a person | Designs and repairs the machines, outside the line | Work on a client's application |
 | Inspector | Another agent than the maker, and a person for what touches money or access | Admits each version of a machine, tries to break into it | Correct what they inspect |
