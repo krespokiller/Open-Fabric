@@ -37,6 +37,8 @@ What stays is the philosophy: what is common is not written from scratch. What c
 
 The test at the top of this page stays as it is: if an agent is writing common code there, the station is wrong. [E30](../experiments/E30-chassis/README.md) tries it against writing from scratch, and against one page of advice with no code at all, which is the cheap explanation. If one page does the same, the chassis is not worth making for this, and it is said.
 
+**Result, 2026-12-25:** the page does not do the same. 18 of 18 services pass both exams whole on the chassis, 9 from scratch and 11 with the page, and the chassis costs 1.24 times what from scratch does. The correction holds for the server, with a complete brief, Haiku and Next.js. It is exploratory, and it says nothing of screens, files or start-up, which the chassis does not have yet.
+
 The engine is not thrown away. It passes its gauge and an attacker, and its mechanisms are what a chassis is made of. No more is built on its sheet for now.
 
 ## The platform and the order

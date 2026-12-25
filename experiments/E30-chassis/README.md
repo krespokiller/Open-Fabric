@@ -1,12 +1,14 @@
 # E30: Seal the chassis, not the business
 
-**The chassis is built and no service is yet.** In [E29](../E29-idea-to-application/README.md) an agent that described a whole business in a sheet for a sealed engine lost against the same agent writing code: 0 of 18 services whole against 10 of 18. The code met every rule and failed in bad data, which is the same in every business. This experiment seals only that common part and lets the agent write the business.
+**The chassis works, by the rules written before the builds. With it, 18 of 18 services pass both exams whole. From scratch 9 of 18 do, and with one page that says the same and gives no code, 11 of 18.** Of 1,638 tests, the services of the chassis fail none. It costs 1.24 times as much as from scratch, 0.245 dollars against 0.197 in the median, and the page costs 2.2 times as much.
+
+In [E29](../E29-idea-to-application/README.md) an agent that described a whole business in a sheet for a sealed engine lost against the same agent writing code: 0 of 18 services whole against 10 of 18. This experiment seals only what is the same in every business, 746 lines, and lets the agent write the business in code. **It is the first time in this project that sealed parts beat an agent that writes from scratch with a complete brief.** It is one model, one stack and six small businesses, with exams that are used for the second time.
 
 | Field | Value |
 | --- | --- |
-| Status | The chassis is built, inspected and frozen (2026-12-25). The builds wait for the machine. Proposed by the assistant on 2026-12-25 |
+| Status | `reported` (2026-12-25), exploratory. Proposed by the assistant on 2026-12-25, with its rules published before any build |
 | Kind | exploratory |
-| Theses | None yet. If it holds, a thesis is written for the owner |
+| Theses | None of the registry. A thesis is proposed in section 7 |
 | Research questions | RQ2 Assembly |
 | Scope | Claude Code with Haiku, Next.js, the six businesses of E29 stage 2 |
 
@@ -56,6 +58,44 @@ A library of 746 lines in 8 files, with no new dependency: [`bench/arms/chassis/
 
 **Frozen before the builds.** First, two trials on used material, the building and the canteen, for each of the two new arms. They count for nothing. The campaign goes on by itself if the four services build and pass at least 70% of the tests of their exam; if not, it stops and somebody looks. (The first text of this same day, before any build, said 80%. The briefs of those two businesses lack rules on purpose, and earlier services from scratch passed 79% to 84%.)
 
+### The trials (2026-12-25)
+
+The four services built and passed 79% to 86% of the tests of their exams, whose briefs lack rules. They count for nothing. [`data/trials.csv`](data/trials.csv).
+
+### The builds (2026-12-25)
+
+54 builds in under 9 hours, 17.21 dollars, all built and none left out or repeated. [`data/builds.csv`](data/builds.csv).
+
+| | `scratch` | `advice` | `chassis` |
+| --- | --- | --- | --- |
+| **Both exams whole** | **9 of 18** | **11 of 18** | **18 of 18** |
+| Exam of the rules whole | 17 | 11 | 18 |
+| Exam of the hazards whole | 9 | 17 | 18 |
+| Tests of the rules | 1,133 of 1,134 | 1,126 of 1,134 | 1,134 of 1,134 |
+| Tests of the hazards | 495 of 504 | 503 of 504 | 504 of 504 |
+| Dollars, median and mean | 0.197, 0.205 | 0.434, 0.499 | 0.245, 0.252 |
+| Minutes, median | 8.2 | 11.6 | 7.8 |
+
+| Both exams whole, of 3 | Driving school | Library | Campsite | Laundry | Theatre | Food bank |
+| --- | --- | --- | --- | --- | --- | --- |
+| `scratch` | 2 | 2 | 2 | 3 | 0 | 0 |
+| `advice` | 3 | 0 | 3 | 2 | 1 | 2 |
+| `chassis` | 3 | 3 | 3 | 3 | 3 | 3 |
+
+| Question | Rule | Result | Answer |
+| --- | --- | --- | --- |
+| Does the chassis help? | More whole services than `scratch`, p < 0.05 | 18 against 9, p = 0.001 | **Yes** |
+| Is it the code and not the words? | More than `advice`, p < 0.05 | 18 against 11, p = 0.008 | **Yes** |
+| Does it cost what it gives? | At most 1.5 times the median of `scratch` | 1.24 times | **Yes** |
+| Does it get in the way? | 3 or more fewer services with the rules whole | 18 against 17 | **No** |
+
+- **The words and the code do not do the same.** The page nearly ends the failures of hazards, 17 whole against 9, and brings others: 7 of its 18 services fail a rule of the business, against 1 from scratch. It also makes the agent work more. The code gives the first without the second.
+- **From scratch the agent repeats itself:** 9 of 18 here and 10 of 18 in E29, with nearly every rule right and one hazard failed.
+- **How sure.** The three services of one business share brief and exam, so they are not 18 independent tries. By business, the chassis is ahead in 5 and level in 1, and behind in none: with only six, that alone gives p = 0.06. Six of the nine services that it gains come from two businesses, the theatre and the food bank, where from scratch fails every time.
+- **The assistant expected** 10, 14 and 15, and a yes only by luck. It was wrong about the chassis and about the page.
+
+**Checks, because the result is so round.** All 54 sessions ran the same model, `claude-haiku-5-5`. The audit of the harness has no hit, and in 2,167 calls to tools none names a folder of the repository, of the exams or of another run. The library is the same byte by byte in the 18 services, and they use it in 11 to 15 of their 14 to 19 files. A reviewer who is not blind is reading the failures and the code of the services that passed; what they find is added here.
+
 ## 5. Deviations
 
 - **Two numbers of the library were written in another way,** a limit in bytes and a time in milliseconds, because the leak check of the harness refuses, by coincidence, some numbers of old exams. Their values are the same but for the limit, that went from 1,000,000 to 1,048,576.
@@ -71,4 +111,6 @@ A library of 746 lines in 8 files, with no new dependency: [`bench/arms/chassis/
 
 ## 7. What changes
 
-Nothing yet.
+- **By the rules written before the builds,** the common part goes in sealed code and the business is written by the agent on top of it. It confirms the correction of [`docs/factory.md`](../../docs/factory.md) in this scope.
+- **It does not open a gate.** It is exploratory. **Proposed as a thesis:** with a complete brief, an agent that builds on a sealed chassis delivers more whole services than the same agent from scratch, at no more than 1.5 times the cost. To confirm it: businesses and exams that nobody has used, written by authors who do not know the chassis, with the size and the rule fixed before.
+- **It says nothing of what the client does not say,** which is still where most is lost ([E23](../E23-what-to-ask/README.md), [E28](../E28-larger-model/README.md)), nor of the screens.

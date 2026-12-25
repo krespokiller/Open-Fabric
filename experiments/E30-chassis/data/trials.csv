@@ -1,0 +1,5 @@
+task,arm,run,built_final,hidden_passed,hidden_total,hidden2_passed,hidden2_total,correct,cost_usd,turns,wall_ms,total_tokens
+building,workshop-chassis,1,true,42,53,,,0,0.13700622999999998,31,392771,1626204
+building,workshop-page,1,true,43,53,,,0,0.3905046,43,807180,4492031
+canteen,workshop-chassis,1,true,49,57,,,0,0.08980833,36,322975,1772148
+canteen,workshop-page,1,true,47,57,,,0,0.33439370999999996,36,618593,3795071
