@@ -1,10 +1,10 @@
 # E30: Seal the chassis, not the business
 
-**Designed, not run.** In [E29](../E29-idea-to-application/README.md) an agent that described a whole business in a sheet for a sealed engine lost against the same agent writing code: 0 of 18 services whole against 10 of 18. The code met every rule and failed in bad data, which is the same in every business. This experiment seals only that common part and lets the agent write the business.
+**The chassis is built and no service is yet.** In [E29](../E29-idea-to-application/README.md) an agent that described a whole business in a sheet for a sealed engine lost against the same agent writing code: 0 of 18 services whole against 10 of 18. The code met every rule and failed in bad data, which is the same in every business. This experiment seals only that common part and lets the agent write the business.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`. Proposed by the assistant on 2026-12-25, before anything was built |
+| Status | The chassis is built, inspected and frozen (2026-12-25). The builds wait for the machine. Proposed by the assistant on 2026-12-25 |
 | Kind | exploratory |
 | Theses | None yet. If it holds, a thesis is written for the owner |
 | Research questions | RQ2 Assembly |
@@ -18,9 +18,9 @@ None: exploratory.
 
 | Arm | What the agent gets |
 | --- | --- |
-| `scratch` | The complete brief and the Next.js skeleton. The arm `workshop` of E29, run again |
-| `advice` | The same, and one page: what any sound service does without being told. No code |
-| `chassis` | The same, and a small sealed library that does what the page says, with one page on how to use it. The agent cannot change the library and is free in everything else |
+| `scratch` (in the harness, `workshop`) | The complete brief and the Next.js skeleton. The arm `workshop` of E29, run again |
+| `advice` (in the harness, `workshop-page`) | The same, and one page: what any sound service does without being told. No code |
+| `chassis` (in the harness, `workshop-chassis`) | The same, and a small sealed library that does what the page says, with one page on how to use it. The agent cannot change the library and is free in everything else |
 
 Six businesses by 3 runs by 3 arms: 54 builds, the arms alternating within each business. The cap of the harness, US$3 for each build. The exams are those of E29: the rules, and the hazards.
 
@@ -46,11 +46,20 @@ Six businesses by 3 runs by 3 arms: 54 builds, the arms alternating within each 
 
 ## 4. Results
 
-None yet.
+### The chassis (2026-12-25)
+
+A library of 746 lines in 8 files, with no new dependency: [`bench/arms/chassis/`](../../bench/arms/chassis/). The page has 599 words and the way of using it 929. Its author's list has 16 lines, from somebody else's things to the size of what arrives. The list, the doubts, the example and the tests are in [`chassis/`](chassis/), and the request to the author in [`data/`](data/request-to-the-author.md).
+
+**The first version passed all the tests of its author, and an inspector found 2 critical faults, 12 serious and 18 minor** ([`chassis/inspection.md`](chassis/inspection.md)). The answer kept for one caller could reach another one, and a refused request could leave half of its writes. The author repaired both, and the serious ones in code or, two of them, partly or wholly in words. Each critical and serious one has a test that fails on the first version. The assistant ran the 55 tests again: all pass. Nobody has inspected the second version.
+
+**What it does not do:** it cannot see that the agent forgot to ask whose a thing is, which is the first line of its own list. Many customers at the same moment on one table go one by one unless the agent steps past a piece.
+
+**Frozen before the builds.** First, two trials on used material, the building and the canteen, for each of the two new arms. They count for nothing. The campaign goes on by itself if the four services build and pass at least 80% of the exam of the rules; if not, it stops and somebody looks.
 
 ## 5. Deviations
 
-None yet.
+- **Two numbers of the library were written in another way,** a limit in bytes and a time in milliseconds, because the leak check of the harness refuses, by coincidence, some numbers of old exams. Their values are the same but for the limit, that went from 1,000,000 to 1,048,576.
+- **While it looked for its own processes, the author saw the command line of the campaign that was running,** with the name of a business that is not of this experiment. The code was already written.
 
 ## 6. Limits
 

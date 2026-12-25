@@ -32,7 +32,10 @@ export const KIT_ARMS = ['kit-bare', 'kit-tests'];
 // `workshop-chosen` (E23) has the answers to the questions that somebody chose among many.
 // `workshop-late` (E25) does not start from the empty project but from a service that another run built, and the client, who has used it,
 // says what is missing. `workshop-nobrief-late` (E27) is the same without the text that the service was built from.
-export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge', 'workshop-contract', 'line-contract', 'workshop-list', 'workshop-mixed', 'workshop-answers', 'workshop-chosen', 'workshop-told', 'workshop-late', 'workshop-nobrief-late'];
+// `workshop-chassis` (E30) starts with a sealed library that does what is the same in every business, and `workshop-page` has the page
+// that says those same things, and no code. One author wrote both from one list.
+export const AGENT_ARMS = ['workshop', 'checklist', 'line', 'workshop-gauge', 'line-gauge', 'workshop-contract', 'line-contract', 'workshop-list', 'workshop-mixed', 'workshop-answers', 'workshop-chosen', 'workshop-told', 'workshop-late', 'workshop-nobrief-late', 'workshop-page', 'workshop-chassis'];
+export const usesChassis = (arm) => arm.endsWith('-chassis');
 export const usesCatalog = (arm) => arm.startsWith('line');
 export const usesGauge = (arm) => arm.endsWith('-gauge');
 export const usesContract = (arm) => arm.endsWith('-contract') || arm.endsWith('-mixed');
@@ -51,6 +54,8 @@ const EXTRA = {
   'line-contract': `${CATALOG_TEXT}\n\n${CONTRACT_TEXT}`,
   'workshop-mixed': CONTRACT_TEXT.replace('Its checks come from the business rules that somebody else wrote from this same task, so the rules can hold a mistake', 'Its checks come from this same task: some from the business rules that somebody else wrote, some written by hand. They can hold a mistake'),
   'workshop-list': () => `Services like this one fail in production in known ways. Whatever the task says or leaves out, try each of these on your running service before you finish, and correct what fails:\n\n${read('arms/hazards.md').trim()}`,
+  'workshop-page': () => read('arms/chassis/page.md').trim(),
+  'workshop-chassis': () => `This project comes with a verified library, \`lib/chassis/\`, that does what every sound service does without being told. Build on it. It cannot be changed: what you change in it is thrown away.\n\n${read('arms/chassis/usage.md').trim()}`,
   checklist: () => `Services like this one fail in production in known ways. Whatever the task says or leaves out, the result must hold against these risks:\n\n${read('arms/checklist.md').trim()}`,
 };
 

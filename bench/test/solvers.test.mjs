@@ -9,10 +9,11 @@ import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
 import { ROOT, copyDir } from '../src/util.mjs';
-import { loadStack, listFiles } from '../src/workspace.mjs';
+import { createWorkspace, loadStack, listFiles } from '../src/workspace.mjs';
 import { TASK_NAMES, loadTask } from '../src/tasks.mjs';
 import { SUITES } from '../src/judge.mjs';
 import { bothSuitesPerfect } from '../src/report.mjs';
+import { readOnlyFor } from '../src/matrix.mjs';
 import { AGENT_ARMS, buildAgentPrompt, usesClient, usesBrief, usesStart } from '../src/prompts.mjs';
 import { installContract, installGauge } from '../src/gauge/install.mjs';
 import { startPsp } from '../src/psp.mjs';
@@ -254,4 +255,16 @@ test('the sandbox covers every checkout of the repository, not only the one that
   const base = fs.mkdtempSync(path.join(os.tmpdir(), 'repo-')); const git = (...a) => execFileSync('git', ['-C', path.join(base, 'main'), '-c', 'user.name=t', '-c', 'user.email=t@example.com', ...a], { stdio: 'pipe' });
   fs.mkdirSync(path.join(base, 'main')); git('init', '-q'); git('commit', '-q', '--allow-empty', '-m', 'x'); git('worktree', 'add', '-q', '--detach', path.join(base, 'other'));
   try { for (const from of ['main', 'other']) assert.deepEqual(repoFolders(path.join(base, from)).map((d) => path.basename(d)).sort(), ['main', 'other']); } finally { fs.rmSync(base, { recursive: true, force: true }); }
+});
+
+test('the chassis is installed whole, the agent cannot change it, and only its arm speaks of it', (t) => {
+  const from = path.join(ROOT, 'arms', 'chassis', 'nextjs'); const files = listFiles(from); assert.ok(files.length >= 8 && files.every((f) => f.startsWith('lib/chassis/')));
+  const workspace = path.join(tmp(t), 'w'); createWorkspace(stack, workspace, { overlay: from }); const project = path.join(tmp(t), 'p'); copyDir(workspace, project);
+  fs.appendFileSync(path.join(project, files[0]), '// mine'); fs.writeFileSync(path.join(project, 'lib', 'mine.ts'), 'export const a = 1;\n');
+  const applied = collectChanges(project, workspace, readOnlyFor(stack, 'workshop-chassis'));
+  assert.deepEqual(applied.written, ['lib/mine.ts']); assert.deepEqual(applied.rejected.map((r) => r.path), [files[0]]);
+  for (const f of files) assert.ok(fs.readFileSync(path.join(workspace, f)).equals(fs.readFileSync(path.join(from, f))));
+  const of = (arm) => buildAgentPrompt({ stack, arm, task: loadTask('booking'), feedback: '' });
+  assert.match(of('workshop-chassis'), /lib\/chassis/); for (const arm of ['workshop', 'workshop-page']) assert.doesNotMatch(of(arm), /chassis/);
+  assert.deepEqual(readOnlyFor(stack, 'workshop'), stack.readOnly);
 });

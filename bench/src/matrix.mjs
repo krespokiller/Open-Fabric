@@ -10,7 +10,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { InfraError, ROOT, copyDir, readJson, sh, tail, writeJson } from './util.mjs';
 import { loadStack, createWorkspace, listFiles } from './workspace.mjs';
-import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm, usesClient, usesStart, usesContract, usesGauge, usesHand } from './prompts.mjs';
+import { AGENT_ARMS, DEFAULT_ARMS, armApplies, armSeesPublicTests, expandArm, isKnownArm, kitFeedbackText, kitSelectionProblem, parseArm, usesChassis, usesClient, usesStart, usesContract, usesGauge, usesHand } from './prompts.mjs';
 import { createSolver } from './solvers/index.mjs';
 import { clientFile, contractFiles, folderHash, handFiles, startFolder } from './solvers/agent.mjs';
 import { loadTask } from './tasks.mjs';
@@ -51,12 +51,14 @@ export function formatFeedback({ applied, parsed, app, visible, logs, repeated }
   return out.join('\n');
 }
 
-function readOnlyFor(stack, arm) {
+const chassisDir = (stack) => path.join(ROOT, 'arms', 'chassis', stack.name);
+export function readOnlyFor(stack, arm) {
   const ro = [...(stack.readOnly || [])];
   if (arm === 'of-code') {
     // The installed piece is verified code: the agent may only fill the slot.
     for (const f of listFiles(path.join(ROOT, stack.codePiece.dir))) if (f !== stack.codePiece.slotFile) ro.push(f);
   }
+  if (usesChassis(arm)) ro.push(...listFiles(chassisDir(stack)));
   return ro;
 }
 
@@ -64,7 +66,7 @@ async function runOne({ stack, arm, runIndex, opts, solver, task, localPsp, runD
   fs.rmSync(runDir, { recursive: true, force: true });
   const workspace = path.join(runDir, 'workspace');
   const kit = parseArm(arm);
-  const overlay = arm === 'of-code' ? path.join(ROOT, stack.codePiece.dir) : kit.kit ? 'gold' : null;
+  const overlay = arm === 'of-code' ? path.join(ROOT, stack.codePiece.dir) : usesChassis(arm) ? chassisDir(stack) : kit.kit ? 'gold' : null;
   createWorkspace(stack, workspace, { overlay });
   // The service of another run takes the place of the starting project, also where that run took files out.
   if (usesStart(arm)) { fs.rmSync(workspace, { recursive: true, force: true }); copyDir(startFolder(opts.contracts, task.name, runIndex), workspace); }
