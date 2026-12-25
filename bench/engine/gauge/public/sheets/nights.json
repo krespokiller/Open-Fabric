@@ -3,6 +3,14 @@
  "name": "Typed in the next morning",
  "timezone": "Europe/Oslo",
  "records": {
+  "Clerk": {
+   "fields": {
+    "name": {
+     "type": "text",
+     "required": true
+    }
+   }
+  },
   "Team": {
    "fields": {
     "pin": {
@@ -59,41 +67,97 @@
    }
   }
  },
+ "actor": {
+  "type": "Clerk",
+  "role": "staff",
+  "admin_key": "NIGHTS_KEY"
+ },
+ "visibility": [
+  {
+   "type": "Clerk",
+   "rows": [
+    {
+     "roles": [
+      "staff"
+     ],
+     "where": "row.id = actor.id"
+    }
+   ]
+  },
+  {
+   "type": "Crate",
+   "rows": [
+    {
+     "roles": [
+      "staff"
+     ]
+    }
+   ]
+  }
+ ],
  "actions": {
+  "add_clerks": {
+   "route": "POST /clerks",
+   "target": {
+    "type": "Clerk",
+    "mode": "create"
+   },
+   "input": {
+    "name": {}
+   },
+   "roles": [
+    "admin"
+   ]
+  },
   "add_teams": {
    "route": "POST /teams",
    "target": {
     "type": "Team",
     "mode": "create"
-   }
+   },
+   "roles": [
+    "admin"
+   ]
   },
   "add_crates": {
    "route": "POST /crates",
    "target": {
     "type": "Crate",
     "mode": "create"
-   }
+   },
+   "roles": [
+    "admin"
+   ]
   },
   "add_boxes": {
    "route": "POST /boxes",
    "target": {
     "type": "Box",
     "mode": "create"
-   }
+   },
+   "roles": [
+    "admin"
+   ]
   },
   "add_gates": {
    "route": "POST /gates",
    "target": {
     "type": "Gate",
     "mode": "create"
-   }
+   },
+   "roles": [
+    "admin"
+   ]
   },
   "add_safes": {
    "route": "POST /safes",
    "target": {
     "type": "Safe",
     "mode": "create"
-   }
+   },
+   "roles": [
+    "admin"
+   ]
   },
   "try_teams": {
    "route": "POST /teams/{id}/enter",
@@ -122,7 +186,10 @@
    },
    "answer": {
     "visits": "visits"
-   }
+   },
+   "roles": [
+    "admin"
+   ]
   },
   "try_crates": {
    "route": "POST /crates/{id}/enter",
@@ -177,7 +244,10 @@
    },
    "answer": {
     "visits": "visits"
-   }
+   },
+   "roles": [
+    "admin"
+   ]
   },
   "try_gates": {
    "route": "POST /gates/{id}/enter",
@@ -206,7 +276,10 @@
    },
    "answer": {
     "visits": "visits"
-   }
+   },
+   "roles": [
+    "admin"
+   ]
   },
   "try_safes": {
    "route": "POST /safes/{id}/enter",
@@ -235,14 +308,20 @@
    },
    "answer": {
     "visits": "visits"
-   }
+   },
+   "roles": [
+    "admin"
+   ]
   },
   "force": {
    "route": "POST /gates/{id}/force",
    "target": {
     "type": "Gate",
     "mode": "change"
-   }
+   },
+   "roles": [
+    "admin"
+   ]
   }
  },
  "lifecycles": [
