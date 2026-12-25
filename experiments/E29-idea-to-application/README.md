@@ -147,6 +147,29 @@ Haiku gets the finished order in words, and fills in the sheet of the machine fo
 
 **Correction, 2026-12-25.** This paragraph said that all the exams existed. Four did not: driving school, laundry, theatre and food bank. Four authors write them now, each alone, with the assignment of E23, before any order of these businesses is filled in. They do not know of the engine or of its machines.
 
+**Design, 2026-12-25, before any order of these businesses is filled in and before their exams are finished.** Proposed by the assistant.
+
+The bar is high and it is known: with every rule told, Haiku from scratch passed the whole exam in **7 of 10** services of E06 and E23, for US$0.07 to 0.20 each. Those exams ask only for the rules. Where the exam also asked for what nobody says (calls at the same moment, repeated calls, other people's data, bad input), Haiku from scratch passed **0 of 8** (E21). So a factory that only gives the right rules is worth little. It has to give the rest too.
+
+| Element | Choice |
+| --- | --- |
+| Businesses | The six of stage 0: library, campsite, driving school, laundry, theatre, food bank |
+| Arm `order` | Haiku in Claude Code, with the complete brief, the norm 1.1 with its examples, and the engine that was chosen, which it can start and call. It gives an order and a list of what the norm cannot do |
+| Arm `scratch` | Haiku in Claude Code, with the same complete brief and the Next.js skeleton, as in `workshop` |
+| Runs | 3 of each arm and business: 18 against 18. The cap of the harness, US$3 for each run |
+| Judge 1: the rules | The exam of each business. Its author knows of no engine |
+| Judge 2: the hazards | At least 20 tests for each business, by another author from the complete brief, of what any sound service does without being told. Proved against the reference of the exam, with each hazard planted once. Its author knows of no engine either |
+| Trial of the arm | On the building and the canteen, which are used material. Those runs count for nothing |
+
+| Question | Rule, fixed now |
+| --- | --- |
+| **Can the cheapest operator run the machine?** | Yes if `order` meets at least 90% of the rules that stage 0 judged as `order`. No under 70% |
+| **Does the assembled service hold better?** | Yes if more of the 18 services of `order` pass all the hazards, with p < 0.05 (Fisher, two-sided) |
+| **Is it better today, with its gaps?** | Yes if more services of `order` pass both exams whole, with p < 0.05, and their median cost is at most twice that of `scratch`. No if `scratch` has as many or more |
+| **Does it say what it cannot do?** | Of the rules that a service of `order` fails, the share that its list had announced. No threshold: it is reported, beside the same share in what `scratch` says at the end |
+
+**What the assistant expects:** 80% in the first question, in between; yes in the second, about 14 of 18 against 3 of 18; **no in the third.** Stage 0 found that five of the six businesses have at least one rule that the norm cannot do, so at most the three services of the campsite can pass whole, and `scratch` can do better than that. The gaps are not excused: a person who buys a service does not care whose fault it is.
+
 ### Stage 3: the whole line
 
 Idea, conversation, order, look, screens, box and handover, as in the stations of [`docs/factory.md`](../../docs/factory.md#the-stations). A person does it at least once: whether it is pleasant is not something that an agent can say.
