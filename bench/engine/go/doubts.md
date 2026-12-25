@@ -46,6 +46,16 @@ What the norm does not say, or says in two ways, and the reading taken.
 
 31. A claim of a Stock on a list without `quantity` claims one for each item. The norm gives the default 1 only for one reference, and no load code for a list without it.
 
+## Transport
+
+41. A malformed head is `bad_request` in the place of "length and decoding of path and query": after the test clock, before the route. A body with malformed chunks is `bad_request` in the place of its size. A length of more digits than a computer has is still a length: `too_large`, after route and method.
+42. The norm gives no limit for headers. All together over 64 KB are `bad_request`. Of a head over 128 KB only that much is read, so a test clock behind it is not seen.
+43. HTTP has two answers that the norm does not know: 417 for an unknown `Expect`, which is ignored here, and 501 for an unknown transfer encoding, which is `bad_request`. So is another version than HTTP/1.x (505).
+44. The path of a whole address (`GET http://host/path`) is what follows the host; the host is not compared with anything. `*` and `host:port` are no paths: `bad_request`.
+45. An answer to `HEAD` has status and headers and no body, as HTTP wants.
+46. "The request does not arrive whole within 10 seconds" is counted from its first byte. If the body is not needed (`no_route`), the library still waits for a small one before it sends the answer.
+47. `actor.header` can be `Host`, `Expect`, `Trailer`, `Content-Length` or `Transfer-Encoding` by the schema. These belong to the transport: a key in them is not seen (`no_key`).
+
 ## Version 1.1
 
 32. A field of an item that is the `level` of a Stock can be given by `make_items`, but not by `add_items` (`not_writable`): the parent is not created there.

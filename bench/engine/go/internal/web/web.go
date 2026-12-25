@@ -5,6 +5,7 @@ package web
 import (
 	"bytes"
 	"context"
+	"errors"
 	"io"
 	"log"
 	"net"
@@ -29,7 +30,19 @@ const (
 	finishIn  = 10 * time.Second
 	stopIn    = 10 * time.Second
 	sendIn    = 2 * time.Minute // for the whole call, so that who does not read his answer lets go
-	drain     = 64 << 20        // how much of a body that is too large is read before the connection is closed
+	idleFor   = 2 * time.Minute // how long a connection may wait for its next request
+	lingerFor = 5 * time.Second // how long a connection is read after its last answer,
+	quietFor  = 500 * time.Millisecond
+	drain     = 64 << 20 // and how much
+)
+
+// What a flood of calls can take. A small body needs no place, so slow clients
+// with large ones only keep each other waiting.
+const (
+	maxConns  = 1000
+	maxLarge  = 64       // bodies over smallBody at a time
+	smallBody = 16 << 10 // a body with a length that is not declared counts as large
+	placeIn   = 5 * time.Second
 )
 
 const clockHeader = "X-Engine-Now"
@@ -41,27 +54,32 @@ type Server struct {
 	TestClock bool
 	Healthy   func(context.Context) error
 	Log       *log.Logger
+
+	large chan struct{} // one in it for each large body that is read or worked on
 }
 
 // Serve answers calls until ctx ends, then finishes those in progress.
 func (s *Server) Serve(ctx context.Context, l net.Listener) error {
-	status, body := s.Engine.Refused(nil, "bad_request", nil)
 	srv := &http.Server{
 		Handler:           s,
-		ReadHeaderTimeout: arriveIn,
-		ReadTimeout:       arriveIn,
+		ReadHeaderTimeout: idleFor, // the front looks after arriveIn
+		IdleTimeout:       idleFor,
 		WriteTimeout:      sendIn,
-		IdleTimeout:       2 * time.Minute,
-		MaxHeaderBytes:    64 << 10,
-		ErrorLog:          s.Log,
+		// More than a front lets through, so that the library refuses nothing.
+		MaxHeaderBytes:      2 * maxHead,
+		MaxHeaderValueCount: maxHead,
+		ErrorLog:            s.Log,
 	}
+	in := newFronts(l, maxConns)
+	s.large = make(chan struct{}, maxLarge)
 	failed := make(chan error, 1)
-	go func() { failed <- srv.Serve(&listener{l, message(status, body)}) }()
+	go func() { failed <- srv.Serve(in) }()
 	select {
 	case err := <-failed:
 		return err
 	case <-ctx.Done():
 	}
+	in.stopping.Store(true)
 	end, cancel := context.WithTimeout(context.Background(), stopIn)
 	defer cancel()
 	if err := srv.Shutdown(end); err != nil {
@@ -93,7 +111,11 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		refuse(reason)
 		return
 	}
-	target := r.RequestURI
+	if len(r.Header[refuseHeader]) > 0 {
+		refuse("bad_request")
+		return
+	}
+	target := r.Header.Get(targetHeader)
 	path, query, _ := strings.Cut(target, "?")
 	segments, ok := split(path)
 	if !ok || len(target) > maxTarget {
@@ -125,21 +147,54 @@ func (s *Server) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	} else {
-		body, err := io.ReadAll(io.LimitReader(r.Body, maxBody+1))
-		if err != nil { // it did not arrive whole
-			panic(http.ErrAbortHandler)
-		}
-		if len(body) > maxBody {
-			// Most clients read the answer only after they have sent everything.
-			if n, err := io.CopyN(io.Discard, r.Body, drain); err != io.EOF || n == drain {
-				w.Header().Set("Connection", "close")
-			}
-			refuse("too_large")
+		var reason string
+		var done func()
+		req.Body, done, reason = s.readBody(r)
+		defer done()
+		if reason != "" {
+			refuse(reason)
 			return
 		}
-		req.Body = body
 	}
 	s.send(w)(s.Engine.Answer(ctx, req))
+}
+
+// readBody gives the body, or the reason of a refusal. A declared length that is
+// too large is refused without reading. done gives the place of a large body
+// back, when the call is over. Who gets none in time is told `busy`, and his body
+// was not read.
+func (s *Server) readBody(r *http.Request) (body []byte, done func(), reason string) {
+	done = func() {}
+	if r.ContentLength > maxBody {
+		return nil, done, "too_large"
+	}
+	if r.ContentLength < 0 || r.ContentLength > smallBody {
+		wait := time.NewTimer(placeIn)
+		defer wait.Stop()
+		select {
+		case s.large <- struct{}{}:
+			done = func() { <-s.large }
+		case <-wait.C:
+			return nil, done, "busy"
+		}
+	}
+	defer func() {
+		if p := recover(); p != nil { // the caller does not get done
+			done()
+			panic(p)
+		}
+	}()
+	body, err := io.ReadAll(io.LimitReader(r.Body, maxBody+1))
+	var late net.Error
+	switch {
+	case len(body) > maxBody:
+		return nil, done, "too_large"
+	case errors.Is(err, io.ErrUnexpectedEOF) || errors.As(err, &late):
+		panic(http.ErrAbortHandler) // it did not arrive whole
+	case err != nil:
+		return nil, done, "bad_request" // its chunks are malformed
+	}
+	return body, done, ""
 }
 
 // clock reads the test clock (§4.4). It gives the reason of a refusal, or "".
@@ -299,47 +354,4 @@ func moreLiteral(a, b *plan.Route) bool {
 		}
 	}
 	return false
-}
-
-// The HTTP library of Go answers a malformed request itself, in plain text and
-// before the handler is called. listener gives these answers the body of a
-// refusal with the reason bad_request.
-type listener struct {
-	net.Listener
-	refusal []byte
-}
-
-func (l *listener) Accept() (net.Conn, error) {
-	c, err := l.Listener.Accept()
-	if err != nil {
-		return nil, err
-	}
-	return &conn{Conn: c, refusal: l.refusal}, nil
-}
-
-type conn struct {
-	net.Conn
-	refusal []byte
-}
-
-// libraryRefusal is how the answers of the library to a bad request begin. No
-// answer of the engine has this Content-Type.
-var libraryRefusal = []byte("Content-Type: text/plain; charset=utf-8\r\nConnection: close\r\n\r\n")
-
-func (c *conn) Write(b []byte) (int, error) {
-	if bytes.HasPrefix(b, []byte("HTTP/1.1 ")) && bytes.Contains(b[:min(len(b), 200)], libraryRefusal) {
-		if _, err := c.Conn.Write(c.refusal); err != nil {
-			return 0, err
-		}
-		return len(b), nil
-	}
-	return c.Conn.Write(b)
-}
-
-// message writes a whole HTTP answer.
-func message(status int, body any) []byte {
-	b := jsonx.Append(nil, body)
-	head := "HTTP/1.1 " + strconv.Itoa(status) + " " + http.StatusText(status) +
-		"\r\nContent-Type: application/json; charset=utf-8\r\nConnection: close\r\nContent-Length: " + strconv.Itoa(len(b)) + "\r\n\r\n"
-	return append([]byte(head), b...)
 }

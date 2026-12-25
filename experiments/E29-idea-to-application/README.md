@@ -181,6 +181,8 @@ One correct design of the campsite failed the first time, while the machine was 
 
 **What the assistant expects:** 80% in the first question, in between; yes in the second, about 14 of 18 against 3 of 18; **no in the third.** Stage 0 found that five of the six businesses have at least one rule that the norm cannot do, so at most the three services of the campsite can pass whole, and `scratch` can do better than that. The gaps are not excused: a person who buys a service does not care whose fault it is.
 
+**Frozen before the first run, 2026-12-25:** the engine `48562e7d2651de31`, the norm `bd95e413480b8d29`, the work sheet `aba5498e3ba579e5` (first 16 characters of the SHA-256 of the binary, of `norm.md` and of `handbook.md`). The arm `order` starts now and `scratch` waits, because it needs the port that E27 and E28 use. The two arms will not run at the same hours. The exams run when both have finished, so that nothing that the assistant sees in one can change the other.
+
 ### Stage 3: the whole line
 
 Idea, conversation, order, look, screens, box and handover, as in the stations of [`docs/factory.md`](../../docs/factory.md#the-stations). A person does it at least once: whether it is pleasant is not something that an agent can say.
@@ -377,6 +379,8 @@ Another agent, that had not written the engine, read its 15,800 lines and attack
 - **Dependencies:** the inspector could not reach the database of Go. The assistant took the public one of OSV (10,292 notices for Go): every notice about the six dependencies or about Go 1.27 with a version that repairs it is repaired in the versions used.
 - **Its answer to "would you put a real business with real money on it today?"** No. The core, yes; first the hole closed, then a proxy with TLS and limits, a database role with few rights, and a rule for what is kept.
 - **It is one inspector and the same model that wrote the code.** A person who does this for a living has to look before any real use.
+
+**Repaired the same day.** The engine refuses such a sheet. It also reads the head of each request before the HTTP library does, in 440 new lines, and holds at most 1,000 connections. It passes **671 of 671 cases of the gauge, 336 of them hidden**, and the five businesses give 53, 57, 73, 53 of 54 and 59. The new lines stand where a request is cut from the next one, a place where servers are attacked, so they get an inspection of their own.
 
 ### Trials of stage 2 (they count for nothing)
 

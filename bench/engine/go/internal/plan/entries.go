@@ -531,8 +531,14 @@ func (b *builder) code(c *Code, d sheet.Code) {
 		if c.Input = a.Input.must(d.Check.Input); c.Input.Type.Kind != value.KText {
 			fail("bad_type", d.Check.Input)
 		}
-		if c.CallClock = d.LockClock == "call"; c.CallClock && b.s.Actions[a.Name].Clock == nil {
-			fail("bad_pair", a.Name+" has no clock of its own for the lock")
+		if c.CallClock = d.LockClock == "call"; c.CallClock {
+			if b.s.Actions[a.Name].Clock == nil {
+				fail("bad_pair", a.Name+" has no clock of its own for the lock")
+			}
+			// Who says the time says when the lock ends, and could guess without end.
+			if !slices.Equal(b.s.Actions[a.Name].Roles, []string{Admin}) {
+				fail("bad_pair", "with the clock of the call as the clock of the lock, "+a.Name+" must be for admin only")
+			}
 		}
 		a.Code = c
 	})

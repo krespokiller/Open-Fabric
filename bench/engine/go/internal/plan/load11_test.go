@@ -37,6 +37,10 @@ func with11(t *testing.T, changes ...string) string {
 	return with(t, append(slices.Clone(parts11), changes...)...)
 }
 
+// callClock ties the lock of a code to the clock of the call.
+var callClock = []string{"/codes/0/lock_clock", `"call"`, "/actions/leave/input/when", `{"type": "time", "required": true}`, "/actions/leave/clock", `{"input": "when"}`,
+	"/actions/leave/roles", `["admin"]`, "/lifecycles/0/timed", ""}
+
 const (
 	travel = "/actions/travel"
 	made   = travel + "/make_items/0"
@@ -150,6 +154,11 @@ func TestLoadFaults11(t *testing.T) {
 		// The clock of a lock.
 		{"bad_pair", []string{"/codes/0/lock_clock", `"call"`}},
 		{"sheet_shape", []string{"/codes/0/lock_clock", `"mine"`}},
+		{"bad_pair", append(slices.Clone(callClock), "/actions/leave/roles", "")},
+		{"bad_pair", append(slices.Clone(callClock), "/actions/leave/roles", `["guest"]`)},
+		{"bad_pair", append(slices.Clone(callClock), "/actions/leave/roles", `["public"]`)},
+		{"bad_pair", append(slices.Clone(callClock), "/actions/leave/roles", `["admin", "clerk"]`)},
+		{"bad_pair", append(slices.Clone(callClock), "/actions/leave/clock", "")},
 	}
 	for _, c := range cases {
 		name := c.code + " " + strings.Join(c.changes, " ")
@@ -177,7 +186,8 @@ func TestLoads11(t *testing.T) {
 		{travel + "/answer/$other", `"title"`},
 		{"/codes/0/lock_clock", `"server"`},
 		{"/stocks/0/claims/0/quantity", ""}, // the default is 1
-		{"/codes/0/lock_clock", `"call"`, "/actions/leave/input/when", `{"type": "time", "required": true}`, "/actions/leave/clock", `{"input": "when"}`, "/lifecycles/0/timed", ""},
+		callClock,
+		append(slices.Clone(callClock), "/actions/leave/roles", `["guest", "admin"]`, "/codes/0/lock_clock", `"server"`),
 	} {
 		if f := faultsOf(with11(t, changes...)); f != nil {
 			t.Errorf("%s: %+v", strings.Join(changes, " "), f)
