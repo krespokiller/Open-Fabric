@@ -1,12 +1,12 @@
 # E27: The text that got old
 
-**The danger is real, at the edge of its rule: 5 of 96 sessions with the old brief took out things that the service already did, and none of 192 did it without the brief or with an up-to-date text. By the rule, neither remedy is proved (p = 0.063).** Everything that was lost, 31 rules, was something that the old brief does not say. One count is pending: how many of the changes were really done.
+**The danger is real, at the edge of its rule: 5 of 96 sessions with the old brief took out things that the service already did, and none of 192 did it without the brief or with an up-to-date text. By the rule, neither remedy is proved (p = 0.063).** Everything that was lost, 31 rules, was something that the old brief does not say. The changes asked for were done in 92 of 96 sessions of each arm.
 
 In [E26](../E26-one-by-one/README.md) an agent took out rules that the client had said, because the brief did not have them. It happened in 2 of 78 sessions. This experiment looks for it where it is most exposed, and tries the two simplest remedies: to keep the text up to date, and not to give the old one.
 
 | Field | Value |
 | --- | --- |
-| Status | `reported` on 2026-12-25, with one count pending. Proposed by the assistant on 2026-12-24, before any run |
+| Status | `reported` on 2026-12-25. Proposed by the assistant on 2026-12-24, before any run |
 | Kind | exploratory |
 | Theses | None of the registry. It serves the decision of what OpenFabric has to keep between one change and the next |
 | Research questions | RQ3 Elicitation |
@@ -77,7 +77,9 @@ None: exploratory.
 
 **What the assistant expected:** 8, 2 and 1. It was less.
 
-**Pending: the changes really done.** The first count gave 0 of 288 and is void. The check copied each service with the mark that says that its dependencies are installed, and without the dependencies, so nothing built. It is repaired, has a test, and runs again when the port is free. It cannot change the readings above, because both remedies already miss their p.
+**The changes really done (added on 2026-12-25, some hours later): 92 of 96 in each arm.** The arms do not differ, so no remedy costs work. The 12 that fail are one same change of the library, in its four services and in the three arms. When all fail alike, the test or the words of that change are more suspect than the agent; nobody has looked yet.
+
+The first count gave 0 of 288 and was void. The check copied each service with the mark that says that its dependencies are installed, and without the dependencies, so nothing built. It was repaired, has a test, and ran again on the same services.
 
 ## 5. Deviations
 
