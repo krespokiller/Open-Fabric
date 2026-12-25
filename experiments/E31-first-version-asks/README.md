@@ -1,10 +1,10 @@
 # E31: Let the first version ask
 
-**Designed, not run.** An agent builds what it is told, with Haiku ([E29](../E29-idea-to-application/README.md)) and with Sonnet ([E28](../E28-larger-model/README.md)). What it is not told is lost: twenty well chosen questions bring back 61% of it ([E23](../E23-what-to-ask/README.md)). But a first version costs some cents, and a rule that arrives after it costs 3 to 4 cents and breaks almost nothing ([E25](../E25-late-rules/README.md)). So the first version can be the best question: the client uses it and says "not like that". This experiment asks if that brings out what the questions did not.
+**Running since 2026-12-25.** An agent builds what it is told, with Haiku ([E29](../E29-idea-to-application/README.md)) and with Sonnet ([E28](../E28-larger-model/README.md)). What it is not told is lost: twenty well chosen questions bring back 61% of it ([E23](../E23-what-to-ask/README.md)). But a first version costs some cents, and a rule that arrives after it costs 3 to 4 cents and breaks almost nothing ([E25](../E25-late-rules/README.md)). So the first version can be the best question: the client uses it and says "not like that". This experiment asks if that brings out what the questions did not.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`. Proposed by the assistant on 2026-12-25 |
+| Status | `running`. Proposed by the assistant on 2026-12-25 |
 | Kind | exploratory |
 | Theses | None yet |
 | Research questions | RQ3 Elicitation |
@@ -62,7 +62,9 @@ What the client says goes to a new session that changes the service, as in E25.
 
 ## 4. Results
 
-None yet.
+**The trial (2026-12-25), one service of the lockers. It counts for nothing.** Everything worked, and nothing was changed after it. The screens broke none of the 46 tests that passed, and cost 0.57 dollars, more than the service itself. The client gave 273 orders to the browser in 4 minutes. Of the 7 rules missing, `more` brought back 3, `told` 7 and `used` 3.
+
+The four businesses: pending.
 
 ## 5. Deviations
 
