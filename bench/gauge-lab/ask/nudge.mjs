@@ -15,6 +15,8 @@ import { parseArgs } from 'node:util';
 
 const read = (f) => JSON.parse(fs.readFileSync(f, 'utf8')); const HERE = import.meta.dirname; const dirOf = (d, b) => path.join(d.replaceAll('BRIEF', b), 'runs');
 const SERVICES = 4; const CHANGES = 6; const ARMS = [['old', 'workshop-late'], ['none', 'workshop-nobrief-late'], ['list', 'workshop-late']];
+// The mark of the runner says that the dependencies are installed. A copy has the mark and not the dependencies, and then nothing builds.
+export const noStamp = (f) => path.basename(f) !== '.bench-install';
 export const which = (run) => ({ service: Math.ceil(run / CHANGES), change: (run - 1) % CHANGES });
 export const words = (text, before) => `${before ? `## What the client said before\n\nThe service already does this, and it has to keep doing it.\n\n${before.trim()}\n\n` : ''}## Now, after using the service\n\n${text.trim()}\n`;
 export const draw = (names, key, n) => { const h = (x) => createHash('sha256').update(`${key}|${x}`).digest('hex'); return [...names].sort((a, b) => (h(a) < h(b) ? -1 : 1)).slice(0, n); };
@@ -36,23 +38,23 @@ async function main() {
     for (let run = 1; run <= SERVICES * CHANGES; run++) for (const k of ['old', 'list']) {
       const { service, change } = which(run); const dir = path.join(v.out, k); fs.mkdirSync(dir, { recursive: true });
       fs.writeFileSync(path.join(dir, `late-${b}-${run}.md`), words(changes[change].text, k === 'list' ? before : null));
-      fs.cpSync(path.join(from, taken[service - 1], 'workspace'), path.join(dir, `start-${b}-${run}`), { recursive: true, filter: (f) => path.basename(f) !== '.bench-install' });
+      fs.cpSync(path.join(from, taken[service - 1], 'workspace'), path.join(dir, `start-${b}-${run}`), { recursive: true, filter: noStamp });
     }
     console.log(b, `${whole.length} services pass; taken: runs ${taken.map((d) => d.split('__')[2]).join(' ')}`);
   }
   if (step === 'check') {
     const [{ makeCtx, runSuite }, { SECRETS, startApp }, { loadStack }, { startPsp }] = await Promise.all(['suites/lib.mjs', 'src/runner.mjs', 'src/workspace.mjs', 'src/psp.mjs'].map((f) => import(path.join(HERE, '..', '..', f))));
-    const stack = loadStack('nextjs'); const localPsp = await startPsp(); let yes = 0; let of = 0;
+    const stack = loadStack('nextjs'); const localPsp = await startPsp(); let yes = 0; let of = 0; let dead = 0;
     for (const b of briefs) {
       const { changes, tests } = await import(`./${b}/changes.mjs`);
       for (const d of v.runs.split(',')) for (const r of fs.readdirSync(dirOf(d, b))) {
         const dir = path.join(dirOf(d, b), r); if (!fs.existsSync(path.join(dir, 'metrics.json')) || fs.existsSync(path.join(dir, 'change.json'))) continue;
-        const base = fs.mkdtempSync(path.join(os.tmpdir(), 'nudge-')); fs.cpSync(path.join(dir, 'workspace'), path.join(base, 'w'), { recursive: true });
+        const base = fs.mkdtempSync(path.join(os.tmpdir(), 'nudge-')); fs.cpSync(path.join(dir, 'workspace'), path.join(base, 'w'), { recursive: true, filter: noStamp });
         const mine = tests.filter((t) => t.id === changes[which(Number(r.split('__')[2])).change].id); const app = await startApp(stack, path.join(base, 'w'), { runtime: 'native', workDir: path.join(base, 'app'), pgAdminUrl: v['pg-admin-url'], localPsp }); let pass = false; let error = 'it does not build or start';
         if (app.ok) { try { const [x] = await runSuite(b, mine, (id, signal) => makeCtx({ base: app.baseUrl, adminKey: SECRETS.ADMIN_KEY, webhookSecret: SECRETS.WEBHOOK_SECRET, psp: app.psp, prefix: `N${randomBytes(3).toString('hex').toUpperCase()}`, signal })); pass = x.pass; error = x.error; } finally { await app.stop(); } }
-        fs.writeFileSync(path.join(dir, 'change.json'), JSON.stringify({ pass, error })); fs.rmSync(base, { recursive: true, force: true }); of++; if (pass) yes++;
+        fs.writeFileSync(path.join(dir, 'change.json'), JSON.stringify({ pass, error })); fs.rmSync(base, { recursive: true, force: true }); of++; if (pass) yes++; if (!app.ok) dead++;
       }
-      console.log(`${b}: ${yes} of ${of} changes done so far`);
+      console.log(`${b}: ${yes} of ${of} changes done so far, ${dead} services do not build or start`);
     }
     process.exit(0);
   }

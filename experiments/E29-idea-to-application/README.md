@@ -415,6 +415,8 @@ The 18 orders exist, each with its list of gaps. Together they cost US$11.51: US
 
 **2026-12-25, stage 2.** The arm `scratch` was going to wait for E27 and E28. The assistant put it before E28, because this comparison decides more. No exam of either arm had run; only the cost and the minutes of seven orders were known. While the arm `order` ran, the engine was inspected and repaired on the same machine: the minutes of the operators carry that load.
 
+**2026-12-25, stage 2, one attempt thrown away.** The first service of `scratch`, a library, started at 04:08 UTC. At the same time the assistant was trying a repair of E27, and its trial put another service on the port that the agent uses to try its own. The attempt was stopped before its end and before any exam, set apart and started again from zero. The rest runs in one queue, one thing at a time. The driving school goes last in that queue, because its exam sees less before 05:00 UTC.
+
 **2026-12-25, stage 1b.** The team of Go was sent to build the norm 1.1 while Rust was still being built, so before the choice between the two. The choice still uses the two engines of the norm 1.0, kept apart as they were at round 0. If it falls on Rust, Rust gets the 1.1 as well.
 
 **2026-12-25, stage 1.** While the engine in Go ran its own tests, `/dev/null` of the machine was replaced by an ordinary file for some minutes, probably by its compiler running as root. It was put back. The two sessions of E27 that touch those minutes passed their whole exam, 73 of 73. The teams of the engine work at low priority on the machine where E27 runs, so its minutes from 23:15 UTC on are an upper bound.

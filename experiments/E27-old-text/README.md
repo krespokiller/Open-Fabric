@@ -1,10 +1,12 @@
 # E27: The text that got old
 
-**Designed, not run.** In [E26](../E26-one-by-one/README.md) an agent took out rules that the client had said, because the brief did not have them. It happened in 2 of 78 sessions. This experiment looks for it where it is most exposed, and tries the two simplest remedies: to keep the text up to date, and not to give the old one.
+**The danger is real, at the edge of its rule: 5 of 96 sessions with the old brief took out things that the service already did, and none of 192 did it without the brief or with an up-to-date text. By the rule, neither remedy is proved (p = 0.063).** Everything that was lost, 31 rules, was something that the old brief does not say. One count is pending: how many of the changes were really done.
+
+In [E26](../E26-one-by-one/README.md) an agent took out rules that the client had said, because the brief did not have them. It happened in 2 of 78 sessions. This experiment looks for it where it is most exposed, and tries the two simplest remedies: to keep the text up to date, and not to give the old one.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`. Proposed by the assistant on 2026-12-24, before any run |
+| Status | `reported` on 2026-12-25, with one count pending. Proposed by the assistant on 2026-12-24, before any run |
 | Kind | exploratory |
 | Theses | None of the registry. It serves the decision of what OpenFabric has to keep between one change and the next |
 | Research questions | RQ3 Elicitation |
@@ -52,11 +54,36 @@ None: exploratory.
 
 ## 4. Results
 
-None yet.
+288 sessions, 2026-12-24 and 25. All the services built at the end. Data: [`data/sessions.csv`](data/sessions.csv) and [`data/rules.csv`](data/rules.csv).
+
+| | `old`: first brief and the change | `none`: only the change | `list`: brief, all that was said later, and the change |
+| --- | --- | --- | --- |
+| **Sessions that lose something** | **5 of 96** | **0 of 96** | **0 of 96** |
+| Canteen, library, car workshop, campsite | 1, 0, 3, 1 | 0, 0, 0, 0 | 0, 0, 0, 0 |
+| Tests lost | 55 of 6,384 | 0 | 0 |
+| Dollars per session, mean | 0.014 | 0.011 | 0.018 |
+| Minutes, mean | 1.7 | 1.5 | 1.9 |
+
+| Reading | Rule | Result |
+| --- | --- | --- |
+| The danger is real | At least 5 of 96 | **Yes, with exactly 5** |
+| It is too rare to act on | At most 2 | No |
+| `list` works | p under 0.05 against `old` | **Not proved:** 5 against 0, p = 0.063 |
+| `none` works | p under 0.05 against `old` | **Not proved:** 5 against 0, p = 0.063 |
+
+**What was lost has one shape.** The five sessions lost 31 rules, between 3 and 8 each. All of them are rules that the first brief does not have. Of the rules that it does have, none was lost in 288 sessions. So these sessions do not break things by carelessness: it looks as if the agent reads the old text as the truth and puts the service back to it, several rules at once. That last sentence is a reading of the counts. Nobody asked the agents.
+
+**The test was too small for its own rule.** With 5 losses against 0 the sign test cannot go under 0.05; it needs 6. The assistant fixed both numbers and did not see that a danger just large enough to count could never prove a remedy.
+
+**What the assistant expected:** 8, 2 and 1. It was less.
+
+**Pending: the changes really done.** The first count gave 0 of 288 and is void. The check copied each service with the mark that says that its dependencies are installed, and without the dependencies, so nothing built. It is repaired, has a test, and runs again when the port is free. It cannot change the readings above, because both remedies already miss their p.
 
 ## 5. Deviations
 
-None yet.
+- **The void count of the changes,** told above.
+- **Load.** From 23:15 UTC of 2026-12-24 the teams that built the engine of E29 worked on the same machine. The minutes carry that load.
+- **`/dev/null`** was an ordinary file for some minutes, by a fault of one of those teams ([E29](../E29-idea-to-application/README.md)). The two sessions of those minutes passed their whole exam.
 
 ## 6. Limits
 
@@ -67,4 +94,5 @@ None yet.
 
 ## 7. What changes
 
-Nothing yet.
+- **By the plan written before, the checks are next:** the danger is real and no remedy is proved. The assistant proposes not to spend on them now. In the factory the text cannot get old, because the application is made from the order, and stage 2 of E29 is measuring that road.
+- **For whoever uses Claude Code today:** an old brief beside the code is not neutral. Bringing it up to date or taking it away gave 0 losses in 192 sessions. It is an observation, not a verdict.
