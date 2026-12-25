@@ -26,6 +26,21 @@ None: exploratory.
 
 What the client says goes to a new session that changes the service, as in E25.
 
+**Details, written on 2026-12-25 before any session of the four businesses** (`bench/gauge-lab/ask/first.mjs`, `browser.mjs`):
+
+| Item | Value |
+| --- | --- |
+| Services | The 16 of `workshop-chosen` of E23: canteen, library, car workshop and campsite, 4 of each. They miss 74 of 188 omitted rules, and those 74 are the measure |
+| `more` | Three authors read the brief and the first answers, another one chooses 20 of their questions, and the client answers. One list for each two services, because each two had the same first answers: 8 lists |
+| `told` | One agent reads the code and writes the page, 800 words at most. It sees neither the brief nor the answers. The client reads the page and writes what has to change |
+| `used` | One agent adds the screens, without changing the API. The client uses them with a browser that shows the page as text, and writes what has to change |
+| Client | Haiku, a new session each time, with the whole text of its business. At most 0.50 dollars |
+| What the change starts from | **The same service in the three arms, without screens.** So the arms differ only in what the client says |
+| A session that leaves no file | It says nothing, and the change is made with nothing. It is not repeated |
+| Screens, checked apart | The service with screens passes the same exam: tests that passed and fail with the screens |
+| Sessions | 16 screens, 40 of the client, 24 authors, 8 choices, 16 pages and 48 changes |
+| Trial | One service of the lockers of E06, through everything. If it shows that the browser or the screens do not work, they are corrected before the first session of `used` |
+
 | Question | Rule, fixed now |
 | --- | --- |
 | **Does using it bring out what was missing?** | Yes if `used` brings back at least 40% of the rules still missing. No under 20% |
