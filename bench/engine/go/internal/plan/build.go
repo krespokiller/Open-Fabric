@@ -39,7 +39,7 @@ type builder struct {
 // faults of the environment (§1.1), which are reported together with the second
 // group of checks. If there are faults the plan is nil.
 func Build(s *sheet.Sheet, env []sheet.Fault) (*Plan, []sheet.Fault) {
-	b := &builder{s: s, p: &Plan{Language: s.Language}, faults: env,
+	b := &builder{s: s, p: &Plan{V11: s.New(), Language: s.Language}, faults: env,
 		records: map[string]*Record{}, calendars: map[string]*Calendar{}, rates: map[string]*Rate{}, calcs: map[string]int{},
 		calcMemo: map[calcKey]*CalcUse{}, tallies: map[string]*Tally{}, tallySource: map[string]string{},
 		balances: map[string]*Balance{}, receivables: map[string]*Receivable{}, lifecycles: map[string]*Lifecycle{},
@@ -253,6 +253,10 @@ func (b *builder) field(name string, d *sheet.Field) *Field {
 	if k != value.KList {
 		return f
 	}
+	if d.Of != nil {
+		b.valueList(f, d)
+		return f
+	}
 	b.ruleSource[f] = d
 	f.List = &List{Max: 1000}
 	if d.MinItems != nil {
@@ -279,6 +283,10 @@ func (b *builder) field(name string, d *sheet.Field) *Field {
 // listRules resolves the names in the rules of a list, except at_least.
 func (b *builder) listRules(f *Field, d *sheet.Field) {
 	l := f.List
+	if d.Position != "" {
+		l.Position = l.Items.must(d.Position)
+		b.position(l.Position)
+	}
 	if d.UniqueBy != "" {
 		l.UniqueBy = l.Items.must(d.UniqueBy)
 	}
@@ -305,6 +313,9 @@ func (b *builder) listRules(f *Field, d *sheet.Field) {
 			fail("bad_type", d.Copy[to])
 		}
 		mustFit(n.Type, c.To.Type, nil, to)
+		if c.To.Source == ByPosition {
+			fail("not_writable", to+" is the place in the list")
+		}
 		c.Path = n.Path
 		c.To.Source = ByCopy
 		l.Copies = append(l.Copies, c)
@@ -318,7 +329,7 @@ func refuse(r sheet.Refusal) *Refuse {
 func (b *builder) errors(m map[string]sheet.Refusal, at string) Errors {
 	e := Errors{}
 	for _, reason := range sorted(m) {
-		if _, known := Reasons[reason]; !known {
+		if _, known := Reasons[reason]; !known || reason == "repeated_value" && !b.p.V11 {
 			b.report("bad_name", at+"/errors/"+reason, reason)
 		}
 		e[reason] = refuse(m[reason])
@@ -744,7 +755,7 @@ func (b *builder) input(fields map[string]sheet.Field, path []Segment, target *R
 			fail("bad_type", name+" cannot be in a query")
 		}
 		b.by(f, d.By)
-		if f.List != nil {
+		if f.List != nil && f.List.Value == nil {
 			b.inputList(f, &d)
 		}
 		in.add(f)
@@ -790,7 +801,7 @@ func (b *builder) inheritField(origin *Field, own sheet.Field, partial bool) she
 	set(own.UniqueBy != "", func() { d.UniqueBy = own.UniqueBy })
 	set(own.Total != nil, func() { d.Total = own.Total })
 	set(own.AtLeast != nil, func() { d.AtLeast = own.AtLeast })
-	set(own.Items != nil, func() { d.Items, d.ItemsType, d.Parent, d.Copy = own.Items, "", "", nil })
+	set(own.Items != nil, func() { d.Items, d.ItemsType, d.Parent, d.Copy = own.Items, "", "", nil; d.Position = "" })
 	d.Wire, d.By = own.Wire, own.By
 	return d
 }
@@ -811,12 +822,12 @@ func (b *builder) by(f *Field, name string) {
 
 // inputList makes the items of a list in an input. If the declaration was taken
 // from a field of the target, the fields that the engine fills are not sent; the
-// copied ones are still there for the list checks, which can read them.
+// copies and the place are still there for the list checks, which can read them.
 func (b *builder) inputList(f *Field, d *sheet.Field) {
 	if d.ItemsType != "" {
 		items := newRecord("")
 		for _, of := range f.List.Items.Fields {
-			if of.Source == Caller || of.Source == ByStock || of.Source == ByCopy {
+			if of.Source == Caller || of.Source == ByStock || of.Source == ByCopy || of.Source == ByPosition {
 				c := *of
 				c.Wire = c.Name
 				items.add(&c)

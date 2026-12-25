@@ -58,7 +58,11 @@ var arity = map[string][2]int{
 	"day": {1, 1}, "month": {1, 1}, "year": {1, 1}, "weekday": {1, 1}, "start_of": {2, 2},
 	"minutes": {1, 1}, "hours": {1, 1}, "days": {1, 1}, "months": {1, 1}, "elapsed": {4, 4},
 	"next_open": {2, 2}, "open_days": {3, 3}, "prior": {2, 2}, "balance": {1, 1}, "account": {1, 1},
+	"count": {1, 1}, "count_distinct": {1, 1}, "has": {2, 2},
 }
+
+// newer are the functions of version 1.1; a sheet of version 1.0 does not know them.
+var newer = map[string]bool{"count": true, "count_distinct": true, "has": true}
 
 var reserved = map[string]bool{"and": true, "or": true, "not": true, "is": true, "in": true, "null": true, "true": true, "false": true}
 
@@ -79,28 +83,30 @@ type token struct {
 }
 
 type parser struct {
+	v11       bool
 	toks      []token
 	i         int
 	operators int
 	depth     int
 }
 
-// Parse reads a whole expression.
-func Parse(src string) (*Node, error) {
-	return parse(src, (*parser).or)
+// Parse reads a whole expression. v11 says whether it stands in a sheet of
+// version 1.1.
+func Parse(src string, v11 bool) (*Node, error) {
+	return parse(src, v11, (*parser).or)
 }
 
 // ParseCalendar reads the use of a calendar: `name` or `name(expr)`.
-func ParseCalendar(src string) (*Node, error) {
-	return parse(src, (*parser).calendar)
+func ParseCalendar(src string, v11 bool) (*Node, error) {
+	return parse(src, v11, (*parser).calendar)
 }
 
-func parse(src string, rule func(*parser) (*Node, error)) (*Node, error) {
+func parse(src string, v11 bool, rule func(*parser) (*Node, error)) (*Node, error) {
 	toks, err := scan(src)
 	if err != nil {
 		return nil, err
 	}
-	p := &parser{toks: toks}
+	p := &parser{v11: v11, toks: toks}
 	n, err := rule(p)
 	if err != nil {
 		return nil, err
@@ -389,6 +395,7 @@ func (p *parser) call(names []string) (*Node, error) {
 	}
 	f := names[0]
 	limits, known := arity[f]
+	known = known && (p.v11 || !newer[f])
 	if twoNames := f == "balance" || f == "account"; !known || twoNames != (len(names) == 2) || len(names) > 2 {
 		return nil, ErrGrammar
 	}

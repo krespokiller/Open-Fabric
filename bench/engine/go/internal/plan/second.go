@@ -81,6 +81,9 @@ func (b *builder) options(d sheet.Field, at string) {
 	for _, o := range d.Options {
 		seen.once(o, at+"/options")
 	}
+	if d.Of != nil {
+		b.options(*d.Of, at+"/of")
+	}
 	for name, item := range d.Items {
 		b.options(item, at+"/items/"+name)
 	}

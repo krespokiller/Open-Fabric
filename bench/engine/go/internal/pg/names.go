@@ -198,6 +198,15 @@ func Same(f *plan.Field, place string) string {
 	return key(f, Column(f)) + " = " + key(f, place)
 }
 
+// Among is Same for several parameters: the field is equal to one of them.
+func Among(f *plan.Field, places []string) string {
+	keys := make([]string, len(places))
+	for i, p := range places {
+		keys[i] = key(f, p)
+	}
+	return key(f, Column(f)) + " IN (" + strings.Join(keys, ", ") + ")"
+}
+
 // Rank gives the position of a choice in its options, to sort by.
 func Rank(f *plan.Field) string {
 	return "array_position(ARRAY[" + texts(f.Type.Options) + "]::text[], " + Column(f) + ")"

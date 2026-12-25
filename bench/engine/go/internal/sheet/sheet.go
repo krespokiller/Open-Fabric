@@ -37,6 +37,7 @@ type Raw = json.RawMessage
 
 // Sheet is the whole document.
 type Sheet struct {
+	Norm        any // 1 or "1.1"
 	Name        string
 	Timezone    string
 	Language    string
@@ -67,6 +68,10 @@ type Sheet struct {
 	Codes       []Code
 	Waitings    []Waiting
 }
+
+// New says whether the sheet is of version 1.1 of the norm. What version 1.0 does
+// not know and the schema cannot see is refused by its help.
+func (s *Sheet) New() bool { return s.Norm == "1.1" }
 
 // Refusal holds the keys with which an entry changes its answer when it refuses (§7).
 type Refusal struct {
@@ -111,9 +116,27 @@ type Field struct {
 		N     Whole
 		When  string
 	} `json:"at_least"`
-	Copy map[string]string
-	Wire string
-	By   string
+	Copy     map[string]string
+	Position string
+	Wire     string
+	By       string
+
+	// Only of a list of plain values, which has no items:
+	Of      *Field
+	Repeats string
+	AsItems *struct{ List, Field string } `json:"as_items"`
+}
+
+// Maker is what makes items of a list (§9.1).
+type Maker struct {
+	List, Times string
+	ForEach     *struct {
+		Type, Where string
+		Order       []string
+	} `json:"for_each"`
+	Max    Whole
+	Fields map[string]string
+	When   string
 }
 
 // Record is a type of records.
@@ -159,9 +182,10 @@ type Action struct {
 		Input   string
 		InOrder bool `json:"in_order"`
 	}
-	Status Whole
-	Answer Raw
-	Errors map[string]Refusal
+	MakeItems []Maker `json:"make_items"`
+	Status    Whole
+	Answer    Raw
+	Errors    map[string]Refusal
 }
 
 // RepeatKey is §9.5.
@@ -412,11 +436,13 @@ type FollowOn struct {
 	After Trigger
 	Each  *struct{ Type, Where string }
 	Do    []struct {
-		Move   *struct{ Field, To string }
-		Set    map[string]string
-		Create *struct {
-			Type   string
-			Fields map[string]string
+		Move     *struct{ Field, To string }
+		Set      map[string]string
+		AddItems *Maker `json:"add_items"`
+		Create   *struct {
+			Type      string
+			Fields    map[string]string
+			MakeItems []Maker `json:"make_items"`
 		}
 		Entry *struct {
 			Balance, Holder, Amount string
@@ -438,6 +464,7 @@ type Code struct {
 	MaxWrong   Whole `json:"max_wrong"`
 	InARow     *bool `json:"in_a_row"`
 	Lock       string
+	LockClock  string `json:"lock_clock"`
 	Refusal
 }
 

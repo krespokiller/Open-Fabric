@@ -1,5 +1,5 @@
 #!/bin/sh
-# Runs the 30 calls of ../norm/examples against the engine: a process and an
+# Runs the 40 calls of ../norm11/examples against the engine: a process and an
 # empty database for each sheet. TEST_DATABASE_URL names the PostgreSQL to use.
 set -eu
 cd "$(dirname "$0")"

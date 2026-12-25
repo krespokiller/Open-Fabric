@@ -91,6 +91,10 @@ func narrow(n *plan.Node, b Binder) (cond string, exact bool) {
 			some = append(some, c)
 		}
 		return "(" + strings.Join(some, " OR ") + ")", true
+	case expr.Call:
+		if n.Fn == "has" {
+			return has(n, b)
+		}
 	case "=", "!=", "<", "<=", ">", ">=":
 		op, left, right := string(n.Op), n.Args[0], n.Args[1]
 		if left.UsesRow && right.UsesRow {
@@ -107,6 +111,27 @@ func narrow(n *plan.Node, b Binder) (cond string, exact bool) {
 		}
 	}
 	return "", false
+}
+
+// Several are the values of a list that a Binder gives for a path to it.
+type Several interface{ Each() []value.Value }
+
+// has translates has(l, row.f).
+func has(n *plan.Node, b Binder) (string, bool) {
+	f := column(n.Args[1])
+	l, ok := b.Value(n.Args[0])
+	some, isList := l.(Several)
+	if f == nil || !ok || !isList {
+		return "", false
+	}
+	var places []string
+	for _, v := range some.Each() {
+		places = append(places, b.Param(v))
+	}
+	if places == nil {
+		return "FALSE", true
+	}
+	return Column(f) + " IN (" + strings.Join(places, ", ") + ")", true
 }
 
 // column gives the field if the node is a stored field of the row itself.

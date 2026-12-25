@@ -80,6 +80,40 @@ func TestRestart(t *testing.T) {
 	c.want(409, "", adminKey, "POST", "/bikes", `{"plate":"B"}`)
 }
 
+// TestOldDatabase starts on the tables of version 1.0 of this engine, which had
+// one column less.
+func TestOldDatabase(t *testing.T) {
+	a := start(t, bikes)
+	key := str(a.must(adminKey, "POST", "/members", `{"name":"m"}`), "key")
+	a.must(adminKey, "POST", "/models", `{"name":"road","level":6}`)
+	ride := a.must(key, "POST", "/rides", `{"model":1,"from":"2027-03-02T10:00:00Z","to":"2027-03-02T11:00:00Z"}`)
+	unlock := func(s *server, code string) string {
+		_, x := s.do(key, "POST", "/rides/1/unlock", `{"code":"`+code+`"}`)
+		return str(x, "error")
+	}
+	for range 5 {
+		unlock(a, "x")
+	}
+	a.stop()
+	inDatabase(t, a.db, "ALTER TABLE engine.wrong_try DROP COLUMN last")
+	b, c := launch(t, bikes, a.db), launch(t, bikes, a.db)
+	b.ready()
+	c.ready()
+	if got := unlock(b, str(ride, "code")); got != "code_locked" {
+		t.Errorf("the lock of before: %s", got)
+	}
+	b.stop()
+	c.stop()
+
+	// The other version of the norm is another sheet.
+	text, err := os.ReadFile(bikes)
+	if err != nil {
+		t.Fatal(err)
+	}
+	newer := strings.Replace(string(text), `"norm": 1,`, `"norm": "1.1",`, 1)
+	launch(t, writeSheet(t, newer), a.db).ends(3, 10*time.Second)
+}
+
 func TestForeignSchema(t *testing.T) {
 	for _, sql := range []string{"CREATE SCHEMA engine", "CREATE SCHEMA engine; CREATE TABLE engine.sheet (x int)"} {
 		db := newDatabase(t)

@@ -338,6 +338,33 @@ The time is the median of 5 rounds of 800 calls, one engine after the other, on 
 - **The paper of stage 0 was too kind.** Its author said that the 178 rules of these five fitted whole. Rule by rule it was nearly true, 155 of the 175 rules with a test of their own are met. What does not fit is the exact form of what goes in and out.
 - **These are the five businesses that the list of mechanisms was made from.** It is the easy side. The test is stage 2.
 
+### Stage 1b (2026-12-25): the norm 1.1
+
+**The five businesses pass their exam whole: 296 of 296 tests and 175 of 175 rules, from five orders and with no code for any of them.** It is what stage 1b asked for. The engine in Go got the four abilities in 1,709 new lines; three orders were written again; the first run was the last one.
+
+| Business | Norm 1.0 | Norm 1.1 |
+| --- | --- | --- |
+| Building | 53 of 53 | 53 of 53 |
+| Canteen | 57 of 57 | 57 of 57 |
+| Garage | 70 of 73 | **73 of 73** |
+| Clinic | 57 of 59 | **59 of 59** |
+| Lockers | 30 of 54 | **54 of 54** |
+
+- **It is material already used.** The list, the norm 1.1 and the orders were made or repaired with these five in view. It shows that a gap of the norm can be closed once for everybody, and nothing about a business that nobody has seen.
+- **The verdict of stage 1 does not change:** with the abilities fixed before the run, 2 of 5.
+- **A 1.0 order behaves the same:** 625 equal calls to both versions gave the same answers, says the builder. The public half of the gauge, 334 cases with the new ones: 334.
+
+### Trials of stage 2 (they count for nothing)
+
+Haiku filled in two orders of used businesses with the norm 1.0, alone, from the complete brief.
+
+| Business | Tests | Rules | US$ | Minutes |
+| --- | --- | --- | --- | --- |
+| Canteen | 56 of 57 | 36 of 36 | 0.57 | 11 |
+| Building | 53 of 53 | 34 of 34 | 0.53 | 10 |
+
+The cheapest operator can run the machine. It is dear: the same model writes such a service from scratch for 0.07 to 0.20. Of the 137,000 tokens that it wrote for the canteen, 108,000 were thought, most of them about the form. So the author of the norm wrote a work sheet of 5,000 words, [`handbook.md`](../../bench/engine/handbook/handbook.md), and it is tried on used businesses before stage 2 starts.
+
 ## 5. Deviations
 
 **2026-12-25, stage 1b.** The team of Go was sent to build the norm 1.1 while Rust was still being built, so before the choice between the two. The choice still uses the two engines of the norm 1.0, kept apart as they were at round 0. If it falls on Rust, Rust gets the 1.1 as well.

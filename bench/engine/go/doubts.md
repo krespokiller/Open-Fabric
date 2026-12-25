@@ -21,7 +21,7 @@ What the norm does not say, or says in two ways, and the reading taken.
 ## Values and expressions
 
 14. A field of type `duration` can hold minutes or hours, which cannot be added to a `day`. A literal is refused at the start; a value found at run time is `overflow`.
-15. A path through a reference that the caller may not see gives `null` in an answer. Rules of the sheet see the true value.
+15. A path that goes through a hidden reference shows its last field, if that is not hidden and all records on the way are in reach. Version 1.1 says that this was so in 1.0; the first form of this engine gave `null`.
 16. A day used as input clock whose first instant is before 1970 is `overflow`.
 17. A timed `at` that overflows never comes due; it does not refuse the call.
 
@@ -44,9 +44,20 @@ What the norm does not say, or says in two ways, and the reading taken.
 29. An offer made to the caller himself does not count as an offer to others when his own call is checked.
 30. An actor type that is also the `items_type` of a list: its records would get no key, because the answer has no place for it. The norm does not speak about it.
 
+31. A claim of a Stock on a list without `quantity` claims one for each item. The norm gives the default 1 only for one reference, and no load code for a list without it.
+
+## Version 1.1
+
+32. A field of an item that is the `level` of a Stock can be given by `make_items`, but not by `add_items` (`not_writable`): the parent is not created there.
+33. In `$when` of a plain item inside `$list`, `row` is the item, like `item`: "the record at that place" is where the paths begin.
+34. A list of values without `as_items` that has the name of a writable field is `bad_type`, also if `set` writes that field.
+35. The 10 000 records also count what a repeat key keeps behind a `$of` that is `null` for the caller: it is worked out and stored, since he may see it later.
+36. `id` and `created` of the items are `null` at step 10 only in sheets of version 1.1. Version 1.0 did not speak about it, and there they stay as they were.
+37. `at_least` of a list reads `input`; a list that a Follow-on fills after a move without an action has none, so such a check is `bad_name`.
+38. `$records` with `max` over a filter that cannot be said in SQL still counts only what it gives, not what it had to read.
+39. `repeats: refuse` with `by` compares the cleaned keys, before anybody knows whether they name a record; so `repeated_value` goes before `unknown_ref`.
+40. "In one call at most 1000 items": a refused call that gets a place in a Waiting list, and each later try, count from 0.
+
 ## The public half of the gauge
 
-Two of its 281 cases fail, and the norm is followed:
-
-- `process-and-clock/clock-wrong-mode` wants `sheet_env` for a wrong `ENGINE_TEST_CLOCK`, but the case has no `env`, so the engine gets a legal one and starts. With a wrong value it does exit with 2 and `sheet_env` (`TestEnvironment`).
-- `rate-table/value-may-be-null` fails only after the case above, which leaves a schema in the database that all refused sheets share. Alone it passes (`--only rate-table/value-may-be-null`).
+All its cases pass. A case about `quantity` on a list claim changed the reading in 31.

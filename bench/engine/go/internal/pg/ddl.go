@@ -104,6 +104,7 @@ CREATE TABLE engine.wrong_try (
   code   int NOT NULL,
   record bigint NOT NULL,
   count  int NOT NULL,
+  last   timestamptz, -- only with lock_clock: call (1.1)
   locked timestamptz,
   PRIMARY KEY (code, record)
 );

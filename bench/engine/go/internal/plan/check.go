@@ -11,12 +11,13 @@ import (
 
 // scope says which names an expression can use in its place: the table of §5.2.
 type scope struct {
-	input, rec, new, row, outer, item *Record
+	input, rec, new, row, outer, item, each *Record
 
 	now, actor        bool
 	calc, rate, tally bool
 	balance, account  bool
 	period            bool
+	turn              bool // in the fields of items that the engine makes
 	codeMatches       bool
 	filter            bool     // a Tally in it can call the row `outer`
 	own               bool     // only stored fields of the record itself
@@ -35,8 +36,8 @@ func fail(load, why string) { panic(fault{load, why}) }
 
 func isNumber(k value.Kind) bool { return k == value.KInt || k == value.KDecimal }
 
-func (b *builder) parse(src string, rule func(string) (*expr.Node, error)) *expr.Node {
-	n, err := rule(src)
+func (b *builder) parse(src string, rule func(string, bool) (*expr.Node, error)) *expr.Node {
+	n, err := rule(src, b.s.New())
 	switch {
 	case errors.Is(err, expr.ErrComplex):
 		fail("too_complex", src)
@@ -283,6 +284,9 @@ func arithmetic(op expr.Op, x Type, right *Node) Type {
 	return tInt
 }
 
+// maxRefs is how many references a path can follow (§5.2).
+const maxRefs = 3
+
 // steps follows names from a type of record.
 func (b *builder) steps(n *Node, from *Record, names []string, sc *scope) {
 	followed := 0
@@ -300,7 +304,7 @@ func (b *builder) steps(n *Node, from *Record, names []string, sc *scope) {
 		if i > 0 {
 			followed++
 		}
-		if followed > 3 {
+		if followed > maxRefs {
 			fail("too_complex", "more than 3 references")
 		}
 		if sc != nil && sc.own {
@@ -341,7 +345,7 @@ func (b *builder) anyPath(n *Node, names []string, sc *scope) {
 	records := map[string]struct {
 		root Root
 		rec  *Record
-	}{"input": {Input, sc.input}, "rec": {Rec, sc.rec}, "new": {New, sc.new}, "row": {Row, sc.row}, "outer": {Outer, sc.outer}, "item": {Item, sc.item}}
+	}{"input": {Input, sc.input}, "rec": {Rec, sc.rec}, "new": {New, sc.new}, "row": {Row, sc.row}, "outer": {Outer, sc.outer}, "item": {Item, sc.item}, "each": {Each, sc.each}}
 	if r, ok := records[names[0]]; ok {
 		if r.rec == nil || len(names) < 2 {
 			fail("bad_name", names[0])
@@ -376,6 +380,8 @@ func (b *builder) anyPath(n *Node, names []string, sc *scope) {
 		single(sc.now, Today, tDay)
 	case "period":
 		single(sc.period, Period, tDay)
+	case "turn":
+		single(sc.turn, Turn, tInt)
 	case "code_matches":
 		single(sc.codeMatches, CodeMatches, tBool)
 	case "actor":
@@ -406,7 +412,7 @@ func (b *builder) anyPath(n *Node, names []string, sc *scope) {
 	case "tally":
 		n.Tally = b.tallyUse(second(sc.tally), sc)
 		n.Root, n.Type, n.needs = TallyRoot, n.Tally.Type, true
-		n.UsesRow = n.Tally.Where != nil && usesOuter(n.Tally.Where)
+		n.UsesRow = n.Tally.Where != nil && UsesOuter(n.Tally.Where)
 		if len(names) > 2 {
 			if n.Type.Kind != value.KRef {
 				fail("bad_name", names[2])
@@ -424,9 +430,9 @@ func (n *Node) inheritRate() {
 	}
 }
 
-// usesOuter says whether a filter of a Tally reads the row of the place that asks.
-func usesOuter(n *Node) bool {
-	return n.Root == Outer || slices.ContainsFunc(n.Args, usesOuter) || n.Calendar != nil && n.Calendar.Of != nil && usesOuter(n.Calendar.Of)
+// UsesOuter says whether a filter reads the row of the place that asks.
+func UsesOuter(n *Node) bool {
+	return n.Root == Outer || slices.ContainsFunc(n.Args, UsesOuter) || n.Calendar != nil && n.Calendar.Of != nil && UsesOuter(n.Calendar.Of)
 }
 
 func (b *builder) call(n *Node, e *expr.Node, sc *scope) {
@@ -439,8 +445,12 @@ func (b *builder) call(n *Node, e *expr.Node, sc *scope) {
 		}
 		args = args[1:]
 	}
-	if n.Fn == "prior" {
+	switch n.Fn {
+	case "prior":
 		b.prior(n, e, sc)
+		return
+	case "count", "count_distinct", "has":
+		b.ofValues(n, args, sc)
 		return
 	}
 	for _, a := range args {
@@ -560,7 +570,7 @@ func (b *builder) prior(n *Node, e *expr.Node, sc *scope) {
 	l := &Node{}
 	b.anyPath(l, list.Names, sc)
 	key := b.check(item, sc)
-	if l.Type.Kind != value.KList || key.Type.Kind != value.KRef {
+	if l.Type.Kind != value.KList || l.Path[len(l.Path)-1].List.Value != nil || key.Type.Kind != value.KRef {
 		fail("bad_type", "prior")
 	}
 	same := l.Type.To.Field(item.Names[1])

@@ -224,9 +224,9 @@ func (s *server) send(r request) (int, any, error) {
 	return a.StatusCode, j, err
 }
 
-// TestExamples sends the calls of ../norm/examples and compares every answer.
+// TestExamples sends the calls of ../norm11/examples and compares every answer.
 func TestExamples(t *testing.T) {
-	files, _ := filepath.Glob("../norm/examples/*.calls.json")
+	files, _ := filepath.Glob("../norm11/examples/*.calls.json")
 	if len(files) == 0 {
 		t.Skip("the examples of the norm are not here")
 	}

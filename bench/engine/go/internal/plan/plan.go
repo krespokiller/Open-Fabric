@@ -22,6 +22,7 @@ const None = "none"
 
 // Plan is the whole business.
 type Plan struct {
+	V11       bool // the sheet is of version 1.1 of the norm
 	Zone      value.Zone
 	Language  string
 	Records   []*Record // stored types in code point order, then the read-only types
@@ -76,6 +77,7 @@ const (
 	ByCode
 	ByCopy
 	ByParent
+	ByPosition
 	ByStock // only a creation can give it
 	BySystem
 )
@@ -151,7 +153,15 @@ type Number struct {
 }
 
 // List holds the rules of a field of type list.
+//
+// A list of plain values, which only an input can be, is a list whose items have
+// the two fields `position` and `value`: so its references are checked and
+// followed like those of any other list.
 type List struct {
+	Value    *Field // set if the caller sends plain values: the field for one of them
+	NoRepeat bool   // of plain values: two equal ones are refused
+	Position *Field // the engine writes the place of each item here
+
 	Items    *Record
 	Parent   *Field // set if the items are records with their own id
 	Min, Max int
@@ -248,6 +258,7 @@ type Action struct {
 	Refuse   bool // unknown fields are refused
 	Copies   []Plain
 	Set      []Setter
+	Make     []*Maker
 	Clock    *Field
 	InOrder  bool
 	Status   int
@@ -274,10 +285,26 @@ type Setter struct {
 }
 
 // Plain is a plain copy of an input to a field of the target. AtLeast is the
-// list check of To, which can read the input of this action.
+// list check of To, which can read the input of this action. Into is set if From
+// is a list of plain values: the field of the items of To that gets the value.
 type Plain struct {
 	From, To *Field
 	AtLeast  *AtLeast
+	Into     *Field
+}
+
+// Maker makes items of a list (§9.1): Times of them, one for each record of the
+// type Each, or one if both are nil.
+type Maker struct {
+	List    *Field
+	When    *Node
+	Times   *Node
+	Each    *Record
+	Where   *Node
+	Order   []SortKey
+	Max     int
+	Fields  []Setter
+	AtLeast *AtLeast // the list check of List, for the place of this maker
 }
 
 // ActionLife joins an action with a Lifecycle of its target.
@@ -586,6 +613,7 @@ type FollowOn struct {
 	Where *Node
 	Move  []StateChange
 	Set   []Setter
+	Make  []*Maker // `add_items`
 	Do    []Effect // the others, in their order
 	Applies
 }
@@ -600,6 +628,7 @@ type StateChange struct {
 type Effect struct {
 	Create *Record
 	Fields []Setter
+	Make   []*Maker
 	Entry  *BalanceEntry
 	Charge *Charge
 }
@@ -615,6 +644,7 @@ type Code struct {
 	MaxWrong   int
 	InARow     bool
 	Lock       value.Duration
+	CallClock  bool // the lock looks at `now` of the call, not at the clock of the server
 	Refuse     *Refuse
 }
 
@@ -658,18 +688,38 @@ type SortKey struct {
 	Desc bool
 }
 
-// Shape says how a value of an answer looks.
+// Shape says how a value of an answer looks. It is one of these:
+//   - Path: the value at the end of a path, or an array if Items is set;
+//   - Members: an object;
+//   - Key: the key of a new actor;
+//   - When, Of, or both, with Inner: an object that can be null as a whole;
+//   - Records, with Inner: an array of other records.
 type Shape struct {
-	Path    []*Field // a value, or a list if Items is set
+	Path    []*Field
 	Items   *Shape
-	Members []Member // an object, if Path is nil and Key is false
-	Key     bool     // the key of a new actor
+	Members []Member
+	Key     bool
+
+	When    *Node    // null unless this is true
+	Of      []*Field // a path to the record that Inner shows
+	Records *Related
+	Inner   *Shape
 }
 
 // Member is a key of a Shape.
 type Member struct {
 	Name  string
 	Shape *Shape
+}
+
+// Related says which records a `$records` shows (§9.23): those of the type Over
+// whose reference By points to the record at that place.
+type Related struct {
+	Over  *Record
+	By    *Field
+	Where *Node
+	Sort  []SortKey
+	Max   int // 0 is no limit
 }
 
 // Waiting is §9.24.
@@ -707,6 +757,8 @@ const (
 	CalcRoot
 	RateRoot
 	TallyRoot
+	Turn
+	Each
 )
 
 // Node is a checked expression.
@@ -804,7 +856,7 @@ var Reasons = map[string]int{
 	"test_clock_off": 400, "bad_clock": 400, "too_large": 413, "bad_request": 400, "no_route": 404, "no_method": 405,
 	"no_key": 401, "bad_key": 401, "forbidden_role": 403,
 	"bad_json": 400, "repeat_key_missing": 400, "bad_repeat_key": 400, "repeat_differs": 409,
-	"bad_input": 400, "not_found": 404, "unknown_ref": 404,
+	"bad_input": 400, "repeated_value": 400, "not_found": 404, "unknown_ref": 404,
 	"out_of_order": 409, "bad_state": 409, "move_forbidden": 403, "too_many_times": 409,
 	"outside_window": 409, "code_locked": 409, "wrong_code": 409,
 	"rate_missing": 409, "overflow": 409, "too_many": 409,

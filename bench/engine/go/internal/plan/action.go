@@ -5,7 +5,6 @@ import (
 	"strings"
 
 	"engine/internal/expr"
-	"engine/internal/jsonx"
 	"engine/internal/sheet"
 	"engine/internal/value"
 )
@@ -30,7 +29,12 @@ func (b *builder) action(a *Action, d sheet.Action) {
 		b.writable(f, a.Mode == Create)
 		a.Set = append(a.Set, Setter{Field: f, Value: b.expr(d.Set[name], sc, f.Type)})
 	}
+	given := map[*Field]bool{} // the lists that an input writes
 	for _, in := range a.Input.Fields {
+		if in.List != nil && in.List.Value != nil {
+			b.storeValues(a, in, d, given)
+			continue
+		}
 		to := r.Field(in.Name)
 		if _, isSet := d.Set[in.Name]; isSet || to == nil || found[to] || to.Source != Caller && !(to.Source == ByStock && a.Mode == Create) {
 			continue
@@ -38,6 +42,7 @@ func (b *builder) action(a *Action, d sheet.Action) {
 		b.writable(to, a.Mode == Create)
 		plain := Plain{From: in, To: to}
 		if in.Type.Kind == value.KList && to.Type.Kind == value.KList {
+			b.once(given, to)
 			b.listFits(a, in, to)
 			if d := b.ruleSource[to]; d.AtLeast != nil {
 				plain.AtLeast = b.atLeast(d, to.List.Items, a.Input)
@@ -49,6 +54,7 @@ func (b *builder) action(a *Action, d sheet.Action) {
 		a.Copies = append(a.Copies, plain)
 	}
 	b.listChecks(a)
+	b.makeItems(a, d)
 	if d.Clock != nil {
 		f := a.Input.must(d.Clock.Input)
 		if k := f.Type.Kind; !f.Required || k != value.KTime && k != value.KDay {
@@ -141,7 +147,7 @@ func (b *builder) listFits(a *Action, in, to *Field) {
 // listChecks checks the at_least of the lists in the input.
 func (b *builder) listChecks(a *Action) {
 	for _, f := range a.Input.Fields {
-		if f.List == nil {
+		if f.List == nil || f.List.Value != nil {
 			continue
 		}
 		l := f.List
@@ -169,132 +175,11 @@ func late(n *Node) bool {
 	if n == nil {
 		return false
 	}
-	return n.follows || n.Root == Item && n.Path[0].Source == ByCopy || slices.ContainsFunc(n.Path, func(f *Field) bool { return f.By != nil }) ||
+	byKey := func(f *Field) bool {
+		return f.By != nil || f.List != nil && f.List.Value != nil && f.List.Value.By != nil
+	}
+	return n.follows || n.Root == Item && n.Path[0].Source == ByCopy || slices.ContainsFunc(n.Path, byKey) ||
 		slices.ContainsFunc(n.Args, late)
-}
-
-// answers checks the shapes, which can name every field.
-func (b *builder) answers() {
-	for _, r := range b.p.Records {
-		r.Shape = defaultShape(r)
-	}
-	for _, name := range sorted(b.actions) {
-		a := b.actions[name]
-		b.try(ptr("actions", name, "answer"), func() {
-			a.Answer = a.Target.Shape
-			if raw := b.s.Actions[name].Answer; raw != nil {
-				a.Answer = b.shape(raw, a.Target, a.NewActor)
-			} else if a.NewActor {
-				a.Answer = &Shape{Members: append(slices.Clone(a.Target.Shape.Members), Member{"key", &Shape{Key: true}})}
-			}
-		})
-	}
-	for i, w := range b.p.Waitings {
-		b.try(ptr("waitings", i, "answer"), func() {
-			if raw := b.s.Waitings[i].Answer; raw != nil {
-				w.Answer = b.shape(raw, w.Entry, false)
-				return
-			}
-			w.Answer = &Shape{}
-			for _, name := range []string{"id", "created", "group", "state"} {
-				w.Answer.Members = append(w.Answer.Members, Member{name, &Shape{Path: []*Field{w.Entry.Field(name)}}})
-			}
-		})
-	}
-	for _, r := range b.p.Routes {
-		if r.View == nil {
-			continue
-		}
-		for _, p := range r.View.Parts {
-			b.try(ptr("views", r.View.Name), func() {
-				var raw sheet.Raw
-				d := b.s.Views[r.View.Name]
-				part := d.Parts[p.Name]
-				if d.Part != nil {
-					part = *d.Part
-				}
-				switch {
-				case part.One != nil:
-					raw = part.One.Fields
-				case part.List != nil:
-					raw = part.List.Fields
-				default:
-					return
-				}
-				p.Fields = p.Over.Shape
-				if raw != nil {
-					p.Fields = b.shape(raw, p.Over, false)
-				}
-			})
-		}
-	}
-}
-
-// defaultShape has the id and all fields, not `created`.
-func defaultShape(r *Record) *Shape {
-	s := &Shape{}
-	if r.Stored {
-		s.Members = append(s.Members, Member{"id", &Shape{Path: []*Field{r.ID}}})
-	}
-	for _, f := range r.Fields {
-		m := &Shape{Path: []*Field{f}}
-		if f.List != nil {
-			m.Items = itemShape(f)
-		}
-		s.Members = append(s.Members, Member{f.Name, m})
-	}
-	return s
-}
-
-// itemShape is the default shape of the items of a list: that of their type
-// without the parent, which is the record they are shown in.
-func itemShape(list *Field) *Shape {
-	s := defaultShape(list.List.Items)
-	s.Members = slices.DeleteFunc(s.Members, func(m Member) bool { return m.Shape.Path[0].Source == ByParent })
-	return s
-}
-
-func (b *builder) shape(raw sheet.Raw, r *Record, key bool) *Shape {
-	j, err := jsonx.Parse(raw)
-	if err != nil {
-		panic(err) // the sheet was read before
-	}
-	return b.shapeOf(j, r, key)
-}
-
-func (b *builder) shapeOf(j any, r *Record, key bool) *Shape {
-	path := func(text string) *Shape {
-		n := &Node{}
-		b.steps(n, r, strings.Split(text, "."), nil)
-		return &Shape{Path: n.Path}
-	}
-	if text, ok := j.(string); ok {
-		if text == "key" && key {
-			return &Shape{Key: true}
-		}
-		s := path(text)
-		if last := s.Path[len(s.Path)-1]; last.List != nil {
-			s.Items = itemShape(last)
-		}
-		return s
-	}
-	o := j.(*jsonx.Object)
-	if list, ok := o.Get("$list"); ok {
-		s := path(list.(string))
-		last := s.Path[len(s.Path)-1]
-		if last.List == nil {
-			fail("bad_type", list.(string)+" is not a list")
-		}
-		fields, _ := o.Get("$fields")
-		s.Items = b.shapeOf(fields, last.List.Items, false)
-		return s
-	}
-	s := &Shape{}
-	for _, k := range o.Keys {
-		v, _ := o.Get(k)
-		s.Members = append(s.Members, Member{k, b.shapeOf(v, r, key)})
-	}
-	return s
 }
 
 // creations checks that every creation gives all required fields. It comes last
@@ -310,7 +195,7 @@ func (b *builder) creations() {
 				isIt := func(s Setter) bool { return s.Field == f }
 				return slices.ContainsFunc(a.Set, isIt) || slices.ContainsFunc(a.Find, isIt) || slices.ContainsFunc(a.Copies, func(c Plain) bool {
 					return c.To == f && (a.Mode == Upsert || c.From.Required || c.From.Default != nil || f.List != nil)
-				})
+				}) || always(a.Make, f)
 			})
 		})
 	}
@@ -325,13 +210,13 @@ func (b *builder) creations() {
 }
 
 // creation checks the fields that a Series or a Follow-on gives to a new record.
-func (b *builder) creation(at string, r *Record, given map[string]string) {
+func (b *builder) creation(at string, r *Record, given map[string]string, makers ...*Maker) {
 	for _, name := range sorted(given) {
 		b.writable(r.must(name), true)
 	}
 	b.later = append(b.later, func() {
 		b.try(at, func() {
-			b.mustHaveSources(r, nil, func(f *Field) bool { _, ok := given[f.Name]; return ok })
+			b.mustHaveSources(r, nil, func(f *Field) bool { _, ok := given[f.Name]; return ok || always(makers, f) })
 		})
 	})
 }

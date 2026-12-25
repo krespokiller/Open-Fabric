@@ -9,7 +9,7 @@ import (
 )
 
 func TestExamplesLoad(t *testing.T) {
-	files, _ := filepath.Glob("../../../norm/examples/*.sheet.json")
+	files, _ := filepath.Glob("../../../norm11/examples/*.sheet.json")
 	if len(files) == 0 {
 		t.Skip("the examples of the norm are not here")
 	}

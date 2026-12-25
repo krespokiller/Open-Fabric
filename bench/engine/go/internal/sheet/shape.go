@@ -25,6 +25,7 @@ var schemaText []byte
 type shape struct {
 	defs     *jsonx.Object
 	patterns map[string]*regexp.Regexp
+	first    bool // stop at the first fault
 }
 
 // checkShape gives the places where the sheet breaks the schema.
@@ -39,7 +40,14 @@ func checkShape(doc any) []Fault {
 	return s.check(r, doc, "")
 }
 
-func (s *shape) ok(schema, v any) bool { return len(s.check(schema, v, "")) == 0 }
+// ok says whether a value has a shape. It stops at the first fault: the forms of
+// an answer stand inside one another, and to try each of them to the end at each
+// depth would take a time that doubles with every step down.
+func (s *shape) ok(schema, v any) bool {
+	quick := *s
+	quick.first = true
+	return len(quick.check(schema, v, "")) == 0
+}
 
 func (s *shape) check(schema, v any, at string) []Fault {
 	if b, ok := schema.(bool); ok {
@@ -61,10 +69,13 @@ func (s *shape) check(schema, v any, at string) []Fault {
 	str, isStr := v.(string)
 	n, isNum := v.(jsonx.Number)
 	for _, key := range o.Keys {
+		if s.first && bad != nil {
+			return bad
+		}
 		arg, _ := o.Get(key)
 		why = key
-		if s := jsonx.Append(nil, arg); len(s) < 100 {
-			why += " " + string(s)
+		if text := jsonx.Append(nil, arg); !s.first && len(text) < 100 {
+			why += " " + string(text)
 		}
 		switch key {
 		case "$schema", "$id", "$defs", "title", "description", "then", "else":
@@ -88,11 +99,14 @@ func (s *shape) check(schema, v any, at string) []Fault {
 		case "anyOf", "oneOf":
 			matches := 0
 			for _, sub := range arg.([]any) {
+				if matches == 1 && key == "anyOf" {
+					break
+				}
 				if s.ok(sub, v) {
 					matches++
 				}
 			}
-			fail(matches == 1 || matches > 1 && key == "anyOf")
+			fail(matches == 1)
 		case "not":
 			fail(!s.ok(arg, v))
 		case "if":
@@ -189,6 +203,9 @@ func (s *shape) members(o, obj *jsonx.Object, key string, arg any, at string) []
 		}
 		if named == (key == "properties") {
 			bad = append(bad, s.check(sub, v, at+"/"+escape(k))...)
+		}
+		if s.first && bad != nil {
+			return bad
 		}
 	}
 	return bad

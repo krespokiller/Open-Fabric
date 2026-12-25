@@ -1,0 +1,86 @@
+{
+ "norm": "1.1", "name": "camps, for the tests of version 1.1", "timezone": "Europe/Oslo",
+ "records": {
+  "Person": {"fields": {"name": {"type": "text", "required": true}, "kind": {"type": "choice", "options": ["guide", "boss"], "required": true, "default": "guide"}}},
+  "Tool": {"fields": {"name": {"type": "text", "required": true}, "price": {"type": "money", "required": true, "default": 0}, "secret": {"type": "bool", "required": true, "default": false}, "sort": {"type": "text", "clean": ["trim", "lower"]}}},
+  "Camp": {"fields": {
+    "name": {"type": "text", "required": true}, "guide": {"type": "ref", "to": "Person"}, "closed": {"type": "bool", "required": true, "default": false}, "cost": {"type": "money"},
+    "tools": {"type": "list", "position": "at", "copy": {"label": "tool.name"}, "total": {"field": "qty", "max": 1200}, "items": {"at": {"type": "int"}, "tool": {"type": "ref", "to": "Tool", "required": true}, "label": {"type": "text"}, "qty": {"type": "int", "required": true, "default": 1}}},
+    "signs": {"type": "list", "position": "at", "unique_by": "word", "max_items": 1000, "items": {"at": {"type": "int"}, "word": {"type": "text"}}},
+    "days": {"type": "list", "items_type": "Day", "parent": "camp", "position": "nr", "max_items": 2000}}},
+  "Day": {"fields": {"camp": {"type": "ref", "to": "Camp", "required": true}, "nr": {"type": "int"}, "note": {"type": "text"}, "helper": {"type": "ref", "to": "Person"}}},
+  "Child": {"fields": {"name": {"type": "text", "required": true}, "camp": {"type": "ref", "to": "Camp", "required": true}, "age": {"type": "int"}, "by": {"type": "ref", "to": "Person"}, "hush": {"type": "bool", "required": true, "default": false}, "pin": {"type": "text"}, "back": {"type": "time"}}},
+  "Wish": {"fields": {"child": {"type": "ref", "to": "Child", "required": true}, "words": {"type": "text", "required": true}, "own": {"type": "bool", "required": true, "default": false}, "extra": {"type": "text"}}},
+  "Seat": {"fields": {"who": {"type": "ref", "to": "Person", "required": true}, "row": {"type": "int", "required": true}, "names": {"type": "list", "position": "n", "items": {"n": {"type": "int"}, "name": {"type": "text", "required": true}}}}}
+ },
+ "actor": {"type": "Person", "role_field": "kind", "admin_key": "ADMIN_KEY"},
+ "visibility": [
+  {"type": "Person", "rows": [{"roles": ["guide"], "where": "row.id = actor.id"}, {"roles": ["boss"]}]},
+  {"type": "Tool", "rows": [{"roles": ["guide"], "where": "not row.secret"}, {"roles": ["boss"]}]},
+  {"type": "Camp", "rows": [{"roles": ["guide", "boss"]}], "hide": [{"fields": ["guide"], "roles": ["boss"], "when": "row.closed"}]},
+  {"type": "Day", "rows": [{"roles": ["guide"], "where": "row.helper = actor.id"}, {"roles": ["boss"]}], "hide": [{"fields": ["note"], "roles": ["guide"]}]},
+  {"type": "Child", "rows": [{"roles": ["guide"], "where": "row.by = actor.id"}, {"roles": ["boss"]}], "hide": [{"fields": ["camp"], "roles": ["boss"], "when": "row.hush"}, {"fields": ["age"], "roles": ["guide"], "when": "row.age > 10"}]},
+  {"type": "Wish", "rows": [{"roles": ["guide"], "where": "not row.own"}, {"roles": ["boss"], "where": "not row.own"}, {"roles": ["boss"], "where": "row.child.age > 10"}]},
+  {"type": "Seat", "rows": [{"roles": ["guide"], "where": "row.who = actor.id"}]}
+ ],
+ "actions": {
+  "join": {"route": "POST /people", "roles": ["admin"], "target": {"type": "Person", "mode": "create"}, "input": {"name": {}, "kind": {}}},
+  "retitle": {"route": "POST /people/{id}/kind", "roles": ["admin"], "target": {"type": "Person", "mode": "change"}, "input": {"kind": {}}},
+  "add_tool": {"route": "POST /tools", "roles": ["admin"], "target": {"type": "Tool", "mode": "create"}, "input": {"name": {}, "price": {}, "secret": {}, "sort": {}}},
+  "open": {"route": "POST /camps", "roles": ["admin", "boss", "guide"], "target": {"type": "Camp", "mode": "create"},
+    "input": {"name": {}, "guide": {},
+     "tools": {"type": "list", "of": {"type": "ref", "to": "Tool"}, "repeats": "keep", "max_items": 1000, "as_items": {"list": "tools", "field": "tool"}},
+     "signs": {"type": "list", "of": {"type": "text", "clean": ["trim"], "length": {"min": 1, "max": 20}}, "repeats": "refuse", "max_items": 3, "wire": "the signs", "as_items": {"list": "signs", "field": "word"}},
+     "days": {"type": "list", "of": {"type": "text"}, "repeats": "keep", "as_items": {"list": "days", "field": "note"}},
+     "how_many": {"type": "int"}, "more": {"type": "int", "default": 0}},
+    "set": {"cost": "calc.cost"},
+    "make_items": [
+     {"list": "days", "times": "input.how_many", "max": 1000, "when": "input.more >= 0", "fields": {"note": "'made'"}},
+     {"list": "days", "times": "input.more", "max": 600, "fields": {}},
+     {"list": "tools", "for_each": {"type": "Tool", "where": "row.price > 100 and row.name != input.name", "order": ["price desc"]}, "max": 2, "when": "input.name = 'rich'", "fields": {"tool": "each.id", "qty": "turn * 10"}}],
+    "answer": {"id": "id", "cost": "cost", "tools": {"$list": "tools", "$fields": {"at": "at", "label": "label", "qty": "qty"}}, "signs": {"$list": "signs", "$fields": "word"}, "days": {"$list": "days", "$fields": {"nr": "nr", "note": "note"}}}},
+  "resign": {"route": "POST /camps/{id}/signs", "roles": ["admin"], "target": {"type": "Camp", "mode": "change"},
+    "input": {"signs": {"type": "list", "of": {"type": "text"}, "repeats": "refuse", "as_items": {"list": "signs", "field": "word"}}}, "answer": {"signs": "signs"}},
+  "close": {"route": "POST /camps/{id}/close", "roles": ["admin"], "target": {"type": "Camp", "mode": "change"}, "input": {"closed": {}}},
+  "note": {"route": "POST /days/{id}", "roles": ["admin"], "target": {"type": "Day", "mode": "change"}, "input": {"note": {}, "helper": {}}},
+  "pick": {"route": "POST /picks", "roles": ["admin", "guide"], "target": {"type": "Child", "mode": "create"},
+    "input": {"name": {}, "camp": {}, "age": {}, "by": {}, "hush": {}, "tools": {"type": "list", "of": {"type": "ref", "to": "Tool", "by": "name"}, "repeats": "refuse"}, "sizes": {"type": "list", "of": {"type": "int", "min": 1, "max": 9}, "repeats": "keep"}},
+    "answer": {"id": "id", "pin": "pin"}},
+  "hush": {"route": "POST /children/{id}/hush", "roles": ["admin"], "target": {"type": "Child", "mode": "change"}, "input": {"hush": {}, "by": {}, "age": {}}},
+  "wish": {"route": "POST /wishes", "roles": ["admin"], "target": {"type": "Wish", "mode": "create"}, "input": {"child": {}, "words": {}, "own": {}}},
+  "pass": {"route": "POST /camps/{id}/pass", "roles": ["admin"], "target": {"type": "Camp", "mode": "change"}, "input": {"n": {"type": "int", "required": true}, "word": {"type": "text"}}, "answer": {"days": {"$list": "days", "$fields": "nr"}, "signs": {"$list": "signs", "$fields": {"at": "at", "word": "word"}}}},
+  "show": {"route": "POST /camps/{id}/show", "roles": ["admin", "guide", "boss"], "target": {"type": "Camp", "mode": "change"},
+    "answer": {"guide": {"$of": "guide", "$fields": {"name": "name"}}, "open": {"$when": "not row.closed", "$fields": {"name": "name"}},
+     "children": {"$records": {"over": "Child", "by": "camp", "sort": ["name"]}, "$fields": {"name": "name", "wishes": {"$records": {"over": "Wish", "by": "child", "sort": ["words"]}, "$fields": "words"}}}}},
+  "back": {"route": "POST /children/{id}/back", "roles": ["admin"], "target": {"type": "Child", "mode": "change"}, "input": {"pin": {"type": "text", "required": true}, "at": {"type": "time", "required": true}}, "clock": {"input": "at"}, "set": {"back": "now"}},
+  "sit": {"route": "POST /seats", "roles": ["guide"], "target": {"type": "Seat", "mode": "create"}, "input": {"row": {}, "names": {"type": "list", "of": {"type": "text", "clean": ["trim"]}, "repeats": "refuse", "as_items": {"list": "names", "field": "name"}}}, "set": {"who": "actor.id"}},
+  "stand": {"route": "POST /seats/{id}/stand", "roles": ["guide"], "target": {"type": "Seat", "mode": "change"}}
+ },
+ "repeat_keys": [{"actions": ["show"]}],
+ "uniques": [{"type": "Tool", "fields": ["name"]}],
+ "lifecycles": [{"field": "Seat.state", "states": ["taken", "free"], "initial": "taken", "moves": [{"action": "stand", "from": ["taken"], "to": "free"}]}],
+ "tallies": [
+  {"name": "children", "over": "Child", "where": "row.camp = outer.id", "fn": "count"},
+  {"name": "cheap", "over": "Tool", "where": "has(input.tools, row.id) and row.price < 50", "fn": "count"},
+  {"name": "seats", "over": "Seat", "where": "row.row = new.row and row.state = 'taken'", "fn": "count", "limit": {"max": "1", "actions": ["sit"]}}],
+ "guards": [
+  {"actions": ["pick"], "require": "tally.cheap = count_distinct(input.tools)", "error": "invalid", "code": "too_dear"},
+  {"actions": ["pick"], "require": "count(input.sizes) - count_distinct(input.sizes) <= 1 and not has(input.sizes, input.age)", "error": "invalid", "code": "sizes"}],
+ "calcs": [{"name": "cost", "steps": [{"lines": {"items": "input.tools", "quantity": "item.position", "unit_price": ["item.value.price"]}}, {"round": "half_up"}]}],
+ "codes": [{"field": "Child.pin", "make_on": ["pick"], "length": 6, "alphabet": "digits", "check": {"action": "back", "input": "pin"}, "max_wrong": 2, "lock": "30min", "lock_clock": "call"}],
+ "waitings": [{"name": "queue", "for": "sit", "group": "input.row", "give": "at_once"}],
+ "follow_ons": [
+  {"after": {"action": "pass"}, "each": {"type": "Camp", "where": "row.id = rec.id"}, "do": [{"add_items": {"list": "days", "times": "input.n", "max": 1000, "fields": {"note": "row.name"}}}, {"add_items": {"list": "signs", "max": 1, "when": "input.word is not null", "fields": {"word": "input.word"}}}]},
+  {"after": {"action": "note"}, "each": {"type": "Camp", "where": "row.id = rec.camp and new.note = 'twin'"}, "do": [{"create": {"type": "Camp", "fields": {"name": "'twin'"}, "make_items": [{"list": "days", "for_each": {"type": "Day", "where": "row.camp = outer.id", "order": ["nr desc"]}, "max": 5, "fields": {"note": "each.note"}}]}}]}],
+ "views": {
+  "camp": {"route": "GET /camps/{id}", "roles": ["admin", "guide", "boss"], "params": {"id": {"type": "ref", "to": "Camp", "required": true}}, "part": {"one": {"type": "Camp", "find": {"id": "input.id"}, "fields": {
+    "name": "name", "guide": {"$of": "guide", "$fields": {"id": "id", "name": "name"}}, "plain": "guide.name",
+    "tools": {"$list": "tools", "$fields": {"at": "at", "tool": {"$of": "tool", "$fields": {"name": "name"}}, "dear": {"$when": "item.tool.price > 100 and row.qty > 0", "$fields": {"qty": "qty"}}}},
+    "first": {"$records": {"over": "Child", "by": "camp", "sort": ["age desc", "name"], "max": 1}, "$fields": "name"},
+    "days": {"$records": {"over": "Day", "by": "camp", "sort": ["nr"], "max": 3}},
+    "children": {"$records": {"over": "Child", "by": "camp", "where": "row.name != outer.name", "sort": ["name"]}, "$fields": {"name": "name", "age": "age", "camp": "camp", "wishes": {"$records": {"over": "Wish", "by": "child", "sort": ["words"], "max": 2}, "$fields": "words"}}}}}}},
+  "all": {"route": "GET /all", "roles": ["admin", "guide", "boss"], "part": {"list": {"over": "Camp", "sort": ["name"], "fields": {"name": "name", "children": {"$records": {"over": "Child", "by": "camp"}, "$fields": {"name": "name", "wishes": {"$records": {"over": "Wish", "by": "child"}, "$fields": {"words": "words"}}}}}}}},
+  "people": {"route": "GET /people", "roles": ["admin", "guide", "boss"], "part": {"list": {"over": "Person", "sort": ["name"], "fields": {"name": "name", "charge_of": {"$records": {"over": "Camp", "by": "guide", "where": "tally.children > 0 and outer.name != row.name", "sort": ["name"]}, "$fields": "name"}}}}},
+  "seats": {"route": "GET /seats", "roles": ["guide"], "part": {"list": {"over": "Seat", "fields": {"state": "state", "names": {"$list": "names", "$fields": {"n": "n", "name": "name"}}}}}}
+ }
+}

@@ -1,6 +1,6 @@
 # engine (Go)
 
-One static binary that reads an order sheet and serves the HTTP API of that business, with its data in PostgreSQL 16, as `../norm/norm.md` says.
+One static binary that reads an order sheet and serves the HTTP API of that business, with its data in PostgreSQL 16, as `../norm11/norm.md` says (version 1.1). A sheet of version 1.0 (`"norm": 1`) is answered as before, and a database made by version 1.0 of this engine is taken over: one of its internal tables gets one column more.
 
 ## Build and run
 
@@ -17,8 +17,8 @@ The variable of the back office key has the name that `actor.admin_key` gives. `
 ## Tests
 
 ```sh
-./examples.sh                                             # the 30 calls of ../norm/examples
-CGO_ENABLED=0 GOMAXPROCS=2 nice -n 19 go test -p 1 ./...         # all, about 75 seconds
+./examples.sh                                             # the 40 calls of ../norm11/examples
+CGO_ENABLED=0 GOMAXPROCS=2 nice -n 19 go test -p 1 ./...         # all, about 100 seconds
 CGO_ENABLED=0 GOMAXPROCS=2 nice -n 19 go test -p 1 -short ./...  # without the three that wait 10 to 30 seconds
 nice -n 19 node ../gauge/run.mjs --suite public --port 8110 --engine $PWD/engine
 ```
@@ -28,10 +28,11 @@ nice -n 19 node ../gauge/run.mjs --suite public --port 8110 --engine $PWD/engine
 | Tests | What they look at |
 | --- | --- |
 | `harness_test.go` | the examples of the norm, against the program as a black box |
-| `process_test.go` | restart on existing data, foreign schema, exit codes, signals, malformed HTTP, huge and slow bodies, `busy` |
+| `eleven_test.go` | version 1.1: each new refusal and limit, shapes for callers who see different things, repeated answers after the rights have changed, items added by many calls at once, the lock with the clock of the call, the largest answer |
+| `process_test.go` | restart on existing data, also on the tables of version 1.0, foreign schema, exit codes, signals, malformed HTTP, huge and slow bodies, `busy` |
 | `access_test.go` | data and keys of others, repeat keys of others, SQL in the texts of calls and of the sheet, order of texts |
 | `race_test.go` | calls that meet: with two processes, and with the queue of write calls switched off |
-| `internal/plan/load_test.go` | 100 sheets that must be refused, each with its code; 400 sheets broken at random that must not stop the program |
+| `internal/plan/load_test.go`, `load11_test.go` | about 190 sheets that must be refused, each with its code, among them old sheets with parts of 1.1; 700 sheets broken at random that must not stop the program |
 | `internal/engine/narrow_test.go` | 700 random filters: PostgreSQL against the evaluator in Go |
 | `internal/{value,jsonx,expr}` | arithmetic, calendar and clock changes, JSON, grammar |
 
@@ -53,15 +54,17 @@ A sheet goes from the left to the right once, at the start; a call goes through 
 | `internal/engine` | one call from beginning to end |
 | `internal/web` | HTTP: step 0, limits, routes |
 
-In `internal/engine`: `engine.go` (transaction, retries, timed moves first), `act.go` (steps 1 to 15 of an action), `view.go` (Views), `store.go` (what every write of a record does), `eval.go` and `calc.go` (expressions, calculations, rates), `keep.go` (intervals, units, stock), `money.go` (balances, receivables), and one file for each other mechanism.
+In `internal/engine`: `engine.go` (transaction, retries, timed moves first), `act.go` (steps 1 to 15 of an action), `view.go` (Views), `store.go` (what every write of a record does), `eval.go` and `calc.go` (expressions, calculations, rates), `items.go` (lists of values, items made by the engine), `answer.go` and `related.go` (answers), `keep.go` (intervals, units, stock), `money.go` (balances, receivables), and one file for each other mechanism.
 
-## Four decisions
+## Five decisions
 
 **One evaluator.** Expressions are worked out in Go only. `pg.Narrow` turns a filter into SQL that lets through at least the right rows, and says whether it is exact; if it is not, the engine applies the whole filter again. So SQL makes things fast and never decides what an expression means.
 
 **Checked twice.** The engine checks each rule in the order of the norm, to give the right refusal. The tables say the same with constraints (unique, exclusion, foreign keys, checks, row security), for calls that meet and for faults of the engine.
 
 **One queue for writes.** A write call locks `engine.gate` before its first read and waits for nothing else after, so write calls cannot deadlock with each other. Views never wait for it. The level is SERIALIZABLE, and the results are right without the queue too (`race_test.go`): the queue only avoids running calls again. The price: writes of one business go one at a time.
+
+**An answer is built level by level.** `build` takes a shape and all records that stand in its place, not one record. So a `$records` asks PostgreSQL for all its parents at once (`related.go`): two queries for a level, or one, whatever the number of rows, and references and lists of a level are read in the same way. If filter, reach and order can be said in SQL, PostgreSQL also takes the first `max` of each parent; otherwise the engine reads all candidates and chooses. Two levels with 10 000 records took 0.03 to 0.11 seconds here (`TestManyRecords`, with 100 × 99, 5 000 × 1 and 1 × 9 999 records).
 
 **Names and values.** A name of the sheet reaches SQL only through `quote`, a text of the sheet only through `text`, a value of a call only as a parameter.
 
@@ -78,5 +81,5 @@ Everything else is the standard library. The time zones are inside the binary (`
 
 - Nothing of the norm is left out on purpose. Where the norm can be read in two ways, `doubts.md` has the reading.
 - No limit on the number of connections or of bodies that arrive at once: each can hold up to 1 MB for up to 10 seconds. An engine open to the internet needs a proxy in front, also for TLS.
-- No speed test. A sort by a live field or through a reference, `latest_per`, and filters that SQL cannot say exactly read all candidate rows into memory.
+- Speed was measured only for `$records`. A sort by a live field or through a reference, `latest_per`, and filters that SQL cannot say exactly read all candidate rows into memory, also under a `$records` with `max`. A live field, a rule of Visibility or a `where` that reads a Tally, a Balance or an account costs a query for each row.
 - Answers of repeat keys whose `keep` has passed, and old lines of the history, are never deleted.

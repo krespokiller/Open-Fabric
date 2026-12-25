@@ -87,7 +87,10 @@ func Prepare(ctx context.Context, pool *pgxpool.Pool, p *plan.Plan, sheet string
 			return err
 		}
 		if there {
-			return sameSheet(ctx, tx, ours, sheet)
+			if err := sameSheet(ctx, tx, ours, sheet); err != nil {
+				return err
+			}
+			return renew(ctx, tx)
 		}
 		return create(ctx, tx, p, sheet, switchRole)
 	})
@@ -104,6 +107,18 @@ func sameSheet(ctx context.Context, tx pgx.Tx, ours bool, sheet string) error {
 	if errors.Is(err, pgx.ErrNoRows) || errors.As(err, &pgErr) || err == nil && !same {
 		return ErrOther
 	}
+	return err
+}
+
+// renew gives a schema that version 1.0 of this engine has made what the internal
+// tables have got since. The tables of the business are the same.
+func renew(ctx context.Context, tx pgx.Tx) error {
+	var has bool
+	err := tx.QueryRow(ctx, "SELECT EXISTS (SELECT FROM pg_attribute WHERE attrelid = 'engine.wrong_try'::regclass AND attname = 'last')").Scan(&has)
+	if err != nil || has { // ALTER TABLE would wait for every open transaction, also with nothing to do
+		return err
+	}
+	_, err = tx.Exec(ctx, "ALTER TABLE engine.wrong_try ADD COLUMN last timestamptz")
 	return err
 }
 

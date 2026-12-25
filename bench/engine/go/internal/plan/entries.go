@@ -270,9 +270,6 @@ func (b *builder) recordEntries() {
 				if path.Type.Kind == value.KList {
 					claim.Item = itemRef(path.Type.To, level, c.Item)
 					sc.item = path.Type.To
-					if c.Quantity == "" {
-						fail("bad_pair", "a claim on a list needs a quantity")
-					}
 				} else {
 					mustFit(path.Type, ref(level), nil, c.Items)
 					if c.Item != "" {
@@ -534,6 +531,9 @@ func (b *builder) code(c *Code, d sheet.Code) {
 		if c.Input = a.Input.must(d.Check.Input); c.Input.Type.Kind != value.KText {
 			fail("bad_type", d.Check.Input)
 		}
+		if c.CallClock = d.LockClock == "call"; c.CallClock && b.s.Actions[a.Name].Clock == nil {
+			fail("bad_pair", a.Name+" has no clock of its own for the lock")
+		}
 		a.Code = c
 	})
 }
@@ -759,18 +759,24 @@ func (b *builder) followOn(at string, d *sheet.FollowOn) {
 	sc := atTrigger(after)
 	f := &FollowOn{After: after, Applies: b.applies(d.Applies, sc)}
 	do := *sc
+	filter := *sc // of `each`, and of the `for_each` of the makers
+	filter.calc, filter.rate, filter.filter = false, false, true
 	if d.Each != nil {
 		f.Each = b.stored(d.Each.Type)
-		filter := *sc
-		filter.calc, filter.rate, filter.row, filter.filter = false, false, f.Each, true
-		f.Where = b.expr(d.Each.Where, &filter, tBool)
-		do.row = f.Each
+		reached := filter
+		reached.row = f.Each
+		f.Where = b.expr(d.Each.Where, &reached, tBool)
+		do.row, filter.outer = f.Each, f.Each
+	}
+	var input *Record // what a list check can read
+	if after.Action != nil {
+		input = after.Action.Input
 	}
 	set := map[string]string{}
 	for _, x := range d.Do {
 		switch {
-		case (x.Move != nil || x.Set != nil) && f.Each == nil:
-			fail("bad_pair", "move and set need `each`")
+		case (x.Move != nil || x.Set != nil || x.AddItems != nil) && f.Each == nil:
+			fail("bad_pair", "move, set and add_items need `each`")
 		case x.Move != nil:
 			l := lifeOf(f.Each, x.Move.Field)
 			mustStates(l, x.Move.To)
@@ -787,8 +793,11 @@ func (b *builder) followOn(at string, d *sheet.FollowOn) {
 			}
 		case x.Create != nil:
 			r := b.creatable(x.Create.Type)
-			b.creation(at, r, x.Create.Fields)
-			f.Do = append(f.Do, Effect{Create: r, Fields: b.setters(r, x.Create.Fields, &do)})
+			makers := b.makers(x.Create.MakeItems, r, &do, &filter, input, true)
+			b.creation(at, r, x.Create.Fields, makers...)
+			f.Do = append(f.Do, Effect{Create: r, Fields: b.setters(r, x.Create.Fields, &do), Make: makers})
+		case x.AddItems != nil:
+			f.Make = append(f.Make, b.makers([]sheet.Maker{*x.AddItems}, f.Each, &do, &filter, input, false)...)
 		case x.Entry != nil:
 			bal := b.balances[x.Entry.Balance]
 			if bal == nil {
