@@ -403,6 +403,10 @@ The cheapest operator can run the machine. It is dear: the same model writes suc
 
 **Third round, with the two lines:** the canteen 56 of 57 (US$0.53, 10 minutes) and the building 53 of 53 (US$0.73, 10 minutes). Two runs do not prove that the fault is gone. In all, six orders of three used businesses: three pass whole, two miss one test, the same one, that their list of gaps had announced, and one was out of reach by a word. The sheet did not make the work cheaper: US$0.49 to 0.73 with it, 0.53 and 0.57 without. **The work sheet is frozen here for stage 2,** except for a line on `lock_clock` that came from the inspection.
 
+### Stage 2, the arm `order` is filled in, not judged (2026-12-25)
+
+The 18 orders exist, each with its list of gaps. Together they cost US$11.51: US$0.60 and 10 minutes at the median, US$0.42 to US$1.07. The theatre is the dearest business. **No exam has run, so this says nothing of whether they work.** The table is [`data/stage2-orders.csv`](data/stage2-orders.csv), and [`data/stage2-orders.sha256`](data/stage2-orders.sha256) has the fingerprints of the sheets and the lists, published before the exams so that nobody can touch them afterwards without it showing.
+
 ### The gauge with the norm 1.1 (2026-12-25)
 
 669 cases now, 106 of them for the four new abilities. The engine in Go passes 334 of 334 in the public half and **333 of 335 in the hidden half, with all the new ones**. The two that fail are the same as before: the order of the first checks of a request that the HTTP library refuses by itself. Its author judged that the engine is wrong, and the builder got that in one general sentence. The two public failures of stage 1, in both engines, were faults of the gauge: one case had lost its environment, and one database was shared. With them corrected, on the norm 1.0: Go 561 of 563 and Rust 563 of 563.
