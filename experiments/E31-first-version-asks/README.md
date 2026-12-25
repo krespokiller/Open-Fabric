@@ -69,7 +69,7 @@ None yet.
 Written on 2026-12-25, before any change was built:
 
 - Two of the 16 pages (canteen 1 and car workshop 2) were written inside the folder of the service, and the runner did not find them. They were taken as they were from the record of the session, as was done once in E23, before the client read them.
-- **`more` asks fewer than twenty.** The authors, who had to write 20 at most, wrote 6 to 13 each, and the one that chooses took fewer than 20 in 6 of 8 lists: 20, 9, 15, 17, 17, 20, 14 and 15. The lists are used as they are. After twenty good answers, this model does not find many more questions.
+- **`more` asks fewer than twenty.** The authors, who had to write 20 at most, wrote 4 to 12 each, and the one that chooses took fewer than 20 in 6 of 8 lists: 20, 9, 15, 17, 17, 20, 14 and 15. The lists are used as they are. After twenty good answers, this model does not find many more questions.
 
 ## 6. Limits
 
