@@ -6,5 +6,7 @@ A sealed program that runs the server of a small business from an order sheet, w
 | --- | --- |
 | [`norm/`](norm/) | The exact form of an order and of every answer: `norm.md`, its schema, three examples, and the wishes that were left out. Written by an agent on 2026-12-24 from the 24 frozen mechanisms, with no ability added |
 | [`orders/`](orders/) | The orders of five businesses, written from their briefs before any engine existed, with the walk of each rule and the gaps |
+| [`go/`](go/) | The engine in Go, by an agent that had only the norm and the public half of the gauge |
+| `exam.mjs` | Runs an engine with the order of a business and gives it the exam of that business. Counts only |
 
 This folder does not enter the hash of the experiments: no campaign uses it yet.

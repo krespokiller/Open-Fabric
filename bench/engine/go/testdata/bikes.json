@@ -1,0 +1,60 @@
+{
+ "norm": 1, "name": "bikes, for the tests", "timezone": "Europe/Madrid",
+ "records": {
+  "Member": {"fields": {"name": {"type": "text", "required": true}, "grade": {"type": "choice", "options": ["rider", "chief"], "required": true, "default": "rider"}, "secret": {"type": "text"}, "credit": {"type": "int"}}},
+  "Model": {"fields": {"name": {"type": "text", "required": true}, "level": {"type": "int", "required": true}, "places": {"type": "int", "required": true, "default": 3}}},
+  "Bike": {"fields": {"plate": {"type": "text", "required": true, "length": {"min": 1, "max": 5000}}}},
+  "Order": {"fields": {"no": {"type": "int", "number": {}}, "who": {"type": "ref", "to": "Member"}, "lines": {"type": "list", "min_items": 1, "items": {"model": {"type": "ref", "to": "Model", "required": true}, "qty": {"type": "int", "required": true, "min": 1}}}}},
+  "Ride": {"fields": {"model": {"type": "ref", "to": "Model", "required": true}, "who": {"type": "ref", "to": "Member"}, "from": {"type": "time", "required": true}, "to": {"type": "time", "required": true}, "bike": {"type": "ref", "to": "Bike"}, "code": {"type": "text"}, "ends": {"type": "time"}}},
+  "Spot": {"fields": {"day": {"type": "day", "required": true}, "who": {"type": "ref", "to": "Member", "required": true}}},
+  "Note": {"fields": {"text": {"type": "text", "required": true}, "who": {"type": "ref", "to": "Member", "required": true}, "about": {"type": "ref", "to": "Member"}}}
+ },
+ "actor": {"type": "Member", "role_field": "grade", "admin_key": "ADMIN_KEY"},
+ "visibility": [
+  {"type": "Member", "rows": [{"roles": ["rider"], "where": "row.id = actor.id"}, {"roles": ["chief"]}], "hide": [{"fields": ["secret"], "roles": ["chief"]}]},
+  {"type": "Model", "rows": [{"roles": ["rider", "chief", "public"]}]},
+  {"type": "Bike", "rows": [{"roles": ["rider", "chief"]}]},
+  {"type": "Note", "rows": [{"roles": ["rider"], "where": "row.who = actor.id"}]},
+  {"type": "Ride", "rows": [{"roles": ["rider"], "where": "row.who = actor.id"}, {"roles": ["chief"]}]},
+  {"type": "Spot", "rows": [{"roles": ["rider", "chief"], "where": "row.who = actor.id"}]}
+ ],
+ "actions": {
+  "join": {"route": "POST /members", "roles": ["admin"], "target": {"type": "Member", "mode": "create"}, "input": {"name": {}, "grade": {}, "secret": {}}},
+  "add_model": {"route": "POST /models", "roles": ["admin"], "target": {"type": "Model", "mode": "create"}, "input": {"name": {}, "level": {}, "places": {}}},
+  "add_bike": {"route": "POST /bikes", "roles": ["admin"], "target": {"type": "Bike", "mode": "create"}, "input": {"plate": {}}},
+  "order": {"route": "POST /orders", "roles": ["public", "rider", "chief", "admin"], "target": {"type": "Order", "mode": "create"}, "input": {"lines": {}}, "set": {"who": "actor.id"}},
+  "cancel": {"route": "POST /orders/{id}/cancel", "roles": ["admin"], "target": {"type": "Order", "mode": "change"}},
+  "ride": {"route": "POST /rides", "target": {"type": "Ride", "mode": "create"}, "input": {"model": {}, "from": {}, "to": {}}, "set": {"who": "actor.id"}},
+  "unlock": {"route": "POST /rides/{id}/unlock", "target": {"type": "Ride", "mode": "change"}, "input": {"code": {"type": "text", "required": true}}},
+  "spot": {"route": "POST /spots", "target": {"type": "Spot", "mode": "create"}, "input": {"day": {}}, "set": {"who": "actor.id"}},
+  "leave": {"route": "POST /spots/{id}/leave", "target": {"type": "Spot", "mode": "change"}},
+  "spend": {"route": "POST /members/{id}/spend", "target": {"type": "Member", "mode": "change"}, "input": {"n": {"type": "int", "required": true}}},
+  "write": {"route": "POST /notes", "target": {"type": "Note", "mode": "create"}, "input": {"text": {}, "about": {}}, "set": {"who": "actor.id"}},
+  "rename": {"route": "PUT /names/{plate}", "roles": ["admin"], "target": {"type": "Bike", "mode": "upsert", "find": {"plate": "input.plate"}}, "input": {"plate": {}}}
+ },
+ "repeat_keys": [{"actions": ["order"]}],
+ "lifecycles": [
+  {"field": "Order.state", "states": ["placed", "cancelled"], "initial": "placed", "moves": [{"action": "cancel", "from": ["placed"], "to": "cancelled"}]},
+  {"field": "Ride.state", "states": ["booked", "out", "over"], "initial": "booked", "moves": [{"action": "unlock", "from": ["booked"], "to": "out"}], "timed": [{"from": ["booked", "out"], "at": "row.to", "to": "over"}]},
+  {"field": "Spot.state", "states": ["held", "left"], "initial": "held", "moves": [{"action": "leave", "from": ["held"], "to": "left"}]}
+ ],
+ "uniques": [{"type": "Bike", "fields": ["plate"]}, {"type": "Spot", "fields": ["day", "who"], "while": "row.state = 'held'"}],
+ "tallies": [{"name": "spots", "over": "Spot", "where": "row.day = new.day and row.state = 'held'", "fn": "count", "limit": {"max": "4", "actions": ["spot"]}}],
+ "intervals": [{"type": "Ride", "resource": "model", "from": "from", "to": "to", "capacity": "row.places", "counts_in": ["booked", "out"]}],
+ "assigns": [{"type": "Ride", "into": "bike", "pool": {"type": "Bike"}, "order": ["plate"], "keep": {"states": ["booked", "out"], "from": "from", "to": "to"}, "actions": ["ride"], "none_free": "leave_null"}],
+ "stocks": [{"level": "Model.level", "claims": [{"type": "Order", "states": ["placed"], "items": "rec.lines", "quantity": "item.qty"}]}],
+ "balances": [{"name": "credit", "of": "Member", "unit": "count", "opening": "10", "entries": [{"on": {"action": "spend"}, "holder": "new.id", "amount": "0 - input.n"}]}],
+ "derived": [{"field": "Member.credit", "value": "balance.credit(row.id)", "worked_out": "live"}],
+ "codes": [{"field": "Ride.code", "make_on": ["ride"], "length": 4, "alphabet": "digits", "check": {"action": "unlock", "input": "code"}, "max_wrong": 5, "lock": "10min"}],
+ "waitings": [{"name": "queue", "for": "spot", "group": "input.day", "give": "at_once"}],
+ "views": {
+  "models": {"route": "GET /models", "roles": ["public", "rider", "chief", "admin"], "part": {"list": {"over": "Model", "sort": ["name"]}}},
+  "members": {"route": "GET /members", "params": {"name": {"type": "text"}}, "part": {"list": {"over": "Member", "where": "row.name = input.name"}}},
+  "notes": {"route": "GET /notes", "params": {"text": {"type": "text"}, "about": {"type": "ref", "to": "Member"}}, "unknown": "refuse", "parts": {
+    "list": {"list": {"over": "Note", "where": "row.text = input.text and row.about = input.about", "sort": ["text desc"], "page": {"size": 2}, "fields": {"id": "id", "text": "text", "about": "about", "name": "about.name", "secret": "who.secret"}}},
+    "count": {"total": {"over": "Note", "fn": "count"}}}},
+  "orders": {"route": "GET /orders", "roles": ["admin"], "part": {"list": {"over": "Order", "fields": {"no": "no", "state": "state"}, "sort": ["no"]}}},
+  "queue": {"route": "GET /queue", "roles": ["admin"], "part": {"list": {"over": "queue.entry", "sort": ["created"]}}},
+  "rides": {"route": "GET /rides", "part": {"list": {"over": "Ride", "fields": {"id": "id", "model": "model.name", "bike": "bike.plate", "state": "state"}}}}
+ }
+}

@@ -277,7 +277,26 @@ The flows are in [`data/flows/`](data/flows/), and the types in `data/types-1.cs
 
 The data are in `data/parts-1.csv`, `parts-1.json`, `parts-2.csv` and `parts-2.json`.
 
+### Stage 1, round 0 (2026-12-25): the first engine and the five orders meet for the first time
+
+**Two of the five businesses pass their whole exam at the first try, from an order sheet and with no code.** The engine in Go had never seen these businesses, and the author of the orders had never had an engine.
+
+| Business | Tests of its exam | Rules met |
+| --- | --- | --- |
+| Building | **53 of 53** | 34 of 34 |
+| Canteen | **57 of 57** | 36 of 36 |
+| Garage | 70 of 73 | 35 of 36 |
+| Clinic | 57 of 59 | 32 of 33 |
+| Lockers | 30 of 54 | 18 of 36 |
+
+- **It is what the gaps of the orders announced:** the three with a medium or heavy gap fail and the two with light ones pass. The causes are being separated into engine, order, norm and exam.
+- **The engine** has 14,567 lines of Go and one direct dependency, the driver of PostgreSQL. It passes the 30 calls of the examples and 279 of 281 cases of the public half of the gauge. The hidden half comes next.
+- **These are the five businesses that the list of mechanisms was made from.** It is the easy side. The test is stage 2.
+
 ## 5. Deviations
+
+**2026-12-25, stage 1.** While the engine in Go ran its own tests, `/dev/null` of the machine was replaced by an ordinary file for some minutes, probably by its compiler running as root. It was put back. The two sessions of E27 that touch those minutes passed their whole exam, 73 of 73. The teams of the engine work at low priority on the machine where E27 runs, so its minutes from 23:15 UTC on are an upper bound.
+
 
 **2026-12-24, before anything ran.** A first outline of this record had an agent writing the server and the screens from scratch at two stations. The owner reminded the assistant of the philosophy and it was replaced before it was published.
 

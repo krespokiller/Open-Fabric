@@ -1,0 +1,82 @@
+# engine (Go)
+
+One static binary that reads an order sheet and serves the HTTP API of that business, with its data in PostgreSQL 16, as `../norm/norm.md` says.
+
+## Build and run
+
+```sh
+CGO_ENABLED=0 GOMAXPROCS=2 nice -n 19 go build -p 1 -trimpath -ldflags "-s -w" -o engine .
+
+DATABASE_URL=postgres://user@host/db ORDER_FILE=order.json PORT=8080 ADMIN_KEY=… ./engine
+```
+
+The variable of the back office key has the name that `actor.admin_key` gives. `ENGINE_TEST_CLOCK=on` lets calls send `X-Engine-Now`. Exit codes: 0 stopped by a signal, 2 sheet or environment refused (one line of JSON for each fault), 3 the schema `engine` belongs to another sheet or program, 4 no database within 30 seconds, 1 the port cannot be opened.
+
+`DATABASE_URL` can name a superuser or an ordinary role that may create schemas (and the trusted extension `btree_gist`, if the sheet has stretches that must not overlap). A superuser is exempt from row security, so then the engine makes the role `go_engine_reader`, without login, and reads under it what a caller names or gets. Roles belong to the whole server, so this one stays when the database is dropped. The pool has 8 connections; `pool_max_conns` in the URL changes that.
+
+## Tests
+
+```sh
+./examples.sh                                             # the 30 calls of ../norm/examples
+CGO_ENABLED=0 GOMAXPROCS=2 nice -n 19 go test -p 1 ./...         # all, about 75 seconds
+CGO_ENABLED=0 GOMAXPROCS=2 nice -n 19 go test -p 1 -short ./...  # without the three that wait 10 to 30 seconds
+nice -n 19 node ../gauge/run.mjs --suite public --port 8110 --engine $PWD/engine
+```
+
+`TEST_DATABASE_URL` names a PostgreSQL where the tests may create databases (`go_test_…`, `go_unit_…`, dropped at the end); the default is the one of this work place. They use the ports 8101 to 8119. Keep `CGO_ENABLED=0`: with cgo, the Go tool runs `gcc -o /dev/null`, and as root that can replace the device by a file.
+
+| Tests | What they look at |
+| --- | --- |
+| `harness_test.go` | the examples of the norm, against the program as a black box |
+| `process_test.go` | restart on existing data, foreign schema, exit codes, signals, malformed HTTP, huge and slow bodies, `busy` |
+| `access_test.go` | data and keys of others, repeat keys of others, SQL in the texts of calls and of the sheet, order of texts |
+| `race_test.go` | calls that meet: with two processes, and with the queue of write calls switched off |
+| `internal/plan/load_test.go` | 100 sheets that must be refused, each with its code; 400 sheets broken at random that must not stop the program |
+| `internal/engine/narrow_test.go` | 700 random filters: PostgreSQL against the evaluator in Go |
+| `internal/{value,jsonx,expr}` | arithmetic, calendar and clock changes, JSON, grammar |
+
+## Map
+
+A sheet goes from the left to the right once, at the start; a call goes through the last two.
+
+`sheet` → `plan` → `pg` (tables) → `web` → `engine`
+
+| Package | Does |
+| --- | --- |
+| `main.go` | environment, start, exit codes |
+| `internal/sheet` | reads the file, checks it against the embedded `norm.schema.json`, gives Go types |
+| `internal/expr` | the grammar of expressions |
+| `internal/plan` | resolves names and types and gives all other load errors. The result, `Plan`, has no names left to look up: a call never meets a fault of the sheet |
+| `internal/value` | the types of the norm: exact numbers (`big.Rat`), days, instants, durations, time zones |
+| `internal/jsonx` | strict JSON that keeps numbers as text and the order of keys |
+| `internal/pg` | connection, tables with their constraints, row security, filters in SQL |
+| `internal/engine` | one call from beginning to end |
+| `internal/web` | HTTP: step 0, limits, routes |
+
+In `internal/engine`: `engine.go` (transaction, retries, timed moves first), `act.go` (steps 1 to 15 of an action), `view.go` (Views), `store.go` (what every write of a record does), `eval.go` and `calc.go` (expressions, calculations, rates), `keep.go` (intervals, units, stock), `money.go` (balances, receivables), and one file for each other mechanism.
+
+## Four decisions
+
+**One evaluator.** Expressions are worked out in Go only. `pg.Narrow` turns a filter into SQL that lets through at least the right rows, and says whether it is exact; if it is not, the engine applies the whole filter again. So SQL makes things fast and never decides what an expression means.
+
+**Checked twice.** The engine checks each rule in the order of the norm, to give the right refusal. The tables say the same with constraints (unique, exclusion, foreign keys, checks, row security), for calls that meet and for faults of the engine.
+
+**One queue for writes.** A write call locks `engine.gate` before its first read and waits for nothing else after, so write calls cannot deadlock with each other. Views never wait for it. The level is SERIALIZABLE, and the results are right without the queue too (`race_test.go`): the queue only avoids running calls again. The price: writes of one business go one at a time.
+
+**Names and values.** A name of the sheet reaches SQL only through `quote`, a text of the sheet only through `text`, a value of a call only as a parameter.
+
+## Dependencies
+
+| Module | Reason |
+| --- | --- |
+| `github.com/jackc/pgx/v5` | the PostgreSQL driver |
+| `pgpassfile`, `pgservicefile`, `puddle`, `golang.org/x/sync`, `golang.org/x/text` | needed by pgx |
+
+Everything else is the standard library. The time zones are inside the binary (`time/tzdata`).
+
+## Not done
+
+- Nothing of the norm is left out on purpose. Where the norm can be read in two ways, `doubts.md` has the reading.
+- No limit on the number of connections or of bodies that arrive at once: each can hold up to 1 MB for up to 10 seconds. An engine open to the internet needs a proxy in front, also for TLS.
+- No speed test. A sort by a live field or through a reference, `latest_per`, and filters that SQL cannot say exactly read all candidate rows into memory.
+- Answers of repeat keys whose `keep` has passed, and old lines of the history, are never deleted.
