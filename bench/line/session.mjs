@@ -1,0 +1,53 @@
+// One station of the line that a coding agent works at: a copy of a project, a request, one session, and what it leaves.
+//   node session.mjs --project DIR --request FILE --out DIR --pg-admin-url URL [--add NAME=FILE,...] [--model haiku] [--max-cost-usd 1] [--timeout-min 40]
+// The agent runs in the sandbox of the harness: it sees neither this repository nor another session. --add puts files in the project first.
+// OUT must be new and outside /tmp, which the sandbox replaces: the agent works in OUT/project, and nothing is deleted at the end.
+// It also leaves OUT/session.json (cost, turns, tokens, the largest context, what the audit found), OUT/transcript.jsonl and its database.
+import { spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { parseArgs } from 'node:util';
+import { repoFolders } from '../src/solvers/agent.mjs';
+import { claudeCode as cli } from '../src/solvers/claude-code.mjs';
+import { runSandboxed } from '../src/solvers/sandbox.mjs';
+
+const { values: v } = parseArgs({ options: {
+  project: { type: 'string' }, request: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, add: { type: 'string', default: '' },
+  model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '1' }, 'timeout-min': { type: 'string', default: '40' },
+} });
+if (!v.project || !v.request || !v.out || !v['pg-admin-url']) { console.error('usage: node session.mjs --project DIR --request FILE --out DIR --pg-admin-url URL'); process.exit(2); }
+const out = path.resolve(v.out), project = path.join(out, 'project'), from = path.resolve(v.project);
+if (out.startsWith('/tmp/')) { console.error('--out cannot be inside /tmp'); process.exit(2); }
+if (fs.existsSync(out)) { console.error(`${out} exists: a session never starts over another`); process.exit(2); }
+
+const skip = /[\\/](node_modules|\.next|\.git)([\\/]|$)/;
+fs.mkdirSync(out, { recursive: true });
+fs.cpSync(from, project, { recursive: true, filter: (f) => !skip.test(f.slice(from.length)) });
+for (const pair of v.add.split(',').filter(Boolean)) { const [name, file] = pair.split('='); fs.copyFileSync(file, path.join(project, name)); }
+
+const db = `ofline_${randomBytes(4).toString('hex')}`;
+const made = spawnSync('psql', [v['pg-admin-url'], '-v', 'ON_ERROR_STOP=1', '-qc', `CREATE DATABASE ${db}`], { encoding: 'utf8' });
+if (made.status !== 0) throw new Error(made.stderr);
+const url = new URL(v['pg-admin-url']); url.pathname = `/${db}`;
+
+const pass = ['PATH', 'HOME', 'LANG', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', 'NODE_PATH', 'PLAYWRIGHT_BROWSERS_PATH', ...cli.hostEnv];
+const env = { ...Object.fromEntries(pass.filter((k) => process.env[k]).map((k) => [k, process.env[k]])), DATABASE_URL: url.href, ADMIN_KEY: 'dev-admin-key', NEXT_TELEMETRY_DISABLED: '1' };
+const run = await runSandboxed(cli.command({ model: v.model, maxCostUsd: Number(v['max-cost-usd']) }), {
+  cwd: project, env, input: fs.readFileSync(v.request, 'utf8'), timeoutMs: Number(v['timeout-min']) * 60000,
+  hide: [...repoFolders(), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions')],
+});
+
+const events = run.stdout.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
+fs.writeFileSync(path.join(out, 'transcript.jsonl'), events.map((e) => `${JSON.stringify(e)}\n`).join(''));
+const r = cli.readResult(events);
+const context = events.map((e) => e.message?.usage).filter(Boolean).map((u) => (u.input_tokens || 0) + (u.cache_read_input_tokens || 0) + (u.cache_creation_input_tokens || 0));
+const auditHits = cli.toolInputs(events).filter((t) => /open-?fabric|gauge-lab|bench\/suites|github\.com|githubusercontent/i.test(t)).length;
+const done = {
+  ended: run.timedOut ? 'timeout' : r ? r.finishReason : `no result, code ${run.code}: ${run.stderr.slice(-300)}`,
+  minutes: Math.round(run.ms / 6000) / 10, costUsd: r?.costUsd ?? null, turns: r?.turns ?? null, output: r?.completionTokens ?? null,
+  models: r?.models, largestContext: Math.max(0, ...context), auditHits, database: db, says: r?.text,
+};
+fs.writeFileSync(path.join(out, 'session.json'), JSON.stringify(done, null, 2));
+console.log(`${path.basename(out)}: ${done.ended}, ${done.minutes} min, $${done.costUsd}, ${done.turns} turns, largest context ${done.largestContext}, audit ${auditHits}`);
