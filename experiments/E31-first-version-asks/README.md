@@ -1,10 +1,12 @@
 # E31: Let the first version ask
 
-**Running since 2026-12-25.** An agent builds what it is told, with Haiku ([E29](../E29-idea-to-application/README.md)) and with Sonnet ([E28](../E28-larger-model/README.md)). What it is not told is lost: twenty well chosen questions bring back 61% of it ([E23](../E23-what-to-ask/README.md)). But a first version costs some cents, and a rule that arrives after it costs 3 to 4 cents and breaks almost nothing ([E25](../E25-late-rules/README.md)). So the first version can be the best question: the client uses it and says "not like that". This experiment asks if that brings out what the questions did not.
+**Reported. Showing the client a first version brings out more than asking again (68% of what was still missing, against 38% with twenty questions more), and one page about the service brings out even more, 97%. But the page is not what does it.** The same client, reading only what it had said before, brings back 96%. So what this shows is that a client who remembers its whole business has to be asked twice. The simulated client has it all in its head and a person does not. For a person who forgets, what the page says matters: it touches 33 of the 74 missing rules (45%) and is silent on the other 41.
+
+An agent builds what it is told, with Haiku ([E29](../E29-idea-to-application/README.md)) and with Sonnet ([E28](../E28-larger-model/README.md)). What it is not told is lost: twenty well chosen questions bring back 61% of it ([E23](../E23-what-to-ask/README.md)). A rule that arrives after the first version costs 3 to 4 cents and breaks almost nothing ([E25](../E25-late-rules/README.md)). So the first version could be the best question.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`. Proposed by the assistant on 2026-12-25 |
+| Status | `reported` on 2026-12-26. Proposed by the assistant on 2026-12-25 |
 | Kind | exploratory |
 | Theses | None yet |
 | Research questions | RQ3 Elicitation |
@@ -64,7 +66,36 @@ What the client says goes to a new session that changes the service, as in E25.
 
 **The trial (2026-12-25), one service of the lockers. It counts for nothing.** Everything worked, and nothing was changed after it. The screens broke none of the 46 tests that passed, and cost 0.57 dollars, more than the service itself. The client gave 273 orders to the browser in 4 minutes. Of the 7 rules missing, `more` brought back 3, `told` 7 and `used` 3.
 
-The four businesses: pending.
+### The four businesses (2026-12-26)
+
+16 services, 74 rules still missing. The first three arms are the design; the last two are the control added afterwards (see Deviations). Data by service: [`data/score.csv`](data/score.csv).
+
+| | `more` | `used` | `told` | `again` | `reread` |
+| --- | --- | --- | --- | --- | --- |
+| **Missing rules brought back, of 74** | **28 (38%)** | **50 (68%)** | **72 (97%)** | **18 (24%)** | **71 (96%)** |
+| Canteen, of 8 | 4 | 8 | 8 | 4 | 8 |
+| Library, of 18 | 6 | 9 | 17 | 0 | 16 |
+| Car workshop, of 16 | 6 | 11 | 15 | 7 | 15 |
+| Campsite, of 32 | 12 | 22 | 32 | 7 | 32 |
+| Services whole in the end, of 16 | 0 | 2 | 14 | 3 | 11 |
+| Tests that passed and are lost, of 943 | 2 | 2 | 9 | 2 | 9 |
+| Cost of the change, each service | $0.039 | $0.038 | $0.053 | $0.033 | $0.035 |
+
+By service, `used` is ahead of `more` in 14 and behind in 2 (p = 0.004, sign test), `told` is ahead of `used` in 11 and behind in none (p = 0.001), and `told` and `reread` are level in 15 of 16. The 9 tests lost by `told` and by `reread` are in the same service of the library.
+
+| Question | Answer by the rule |
+| --- | --- |
+| Does using it bring out what was missing? | **Yes**: 68%, where 40% was asked |
+| Is it better than asking more? | **Yes**: 30 points above `more`, where 15 were asked |
+| Are the screens needed for it? | **No**: `used` is 30 points under `told` |
+| Is the page what brings the rules back? (the control) | **No**: `told` is 73 points above `again` and 1 above `reread`; at least 15 above both was asked |
+| Does it do harm? | Little: 2 tests of 943, or 9 in one service. 3 of the 630 things said went against the business |
+
+**What the client said, marked by four readers who did not know the arm.** Counts in [`data/readers.csv`](data/readers.csv). Of the 74 missing rules, the client said well 74 with the page, 73 reading what it had said, 51 with the browser and 19 with nothing. The agent then built nearly all of what was said: what is lost is lost in the conversation.
+
+**What the page says of the 74 missing rules:** something else in 18, that there is no such rule in 15, and nothing in 41. The client brought back those 41 all the same, because it knew them. A person who forgets would have nothing to react to in them.
+
+**What it costs, for each service:** the page $0.05 and reading it $0.01; the tasks of an ordinary day in the browser $0.23, plus the screens $0.43; twenty questions more, $0.06 for each list. The screens lost none of the 943 tests.
 
 ## 5. Deviations
 
@@ -84,6 +115,8 @@ Rule, fixed before running them: **the page is what brings the rules back only i
 
 The assistant expects `again` 60% and `reread` 90%.
 
+**How it ended.** The assistant expected 60% and 90%, and got 24% and 96%. In `again`, 10 of the 16 sessions left no file. By the rule of the design they said nothing and were not repeated, so `again` is a weak control. `reread` is the one that decides.
+
 ## 6. Limits
 
 - **The client is a model with the whole business in its head.** A person forgets, gets bored and contradicts themselves, and also notices what no list says. The numbers will be more a ceiling than a forecast. The test that counts is a person with a business of their own.
@@ -92,4 +125,7 @@ The assistant expects `again` 60% and `reread` 90%.
 
 ## 7. What changes
 
-Nothing yet.
+- **Before building, the client reads back what they said, and is asked what is missing.** It costs one cent. With this client it is worth more than twenty questions more. With a person it has to be tried.
+- **The page stays in the line as a way to check, not as a proven way to ask.** It has to say aloud the limits that the service does **not** have, because in 41 of 74 rules it said nothing.
+- **The screens are not needed to find what is missing.** They have to earn their place because people use them, which nothing here measures.
+- **A simulated client with the whole business in its head cannot answer this question any further.** The next one needs a client who forgets, or better, a person with a business of their own.
