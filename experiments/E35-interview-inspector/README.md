@@ -1,10 +1,10 @@
 # E35: does an inspector make the interview complete?
 
-**No, not enough. With an inspector the order holds 47% of the rules and without it 39%. The rule asked for 10 points more and it is 8.5, for more than twice the rounds of questions. Reading it again alone gives 44%. The interview stays as it was: asking more is not the way.**
+**It cannot be decided (corrected on 2026-12-26, see section 8): in at least four of the long talks the simulated client left its part, and what that adds or takes away is as large as the difference. As it was reported first: with an inspector the order holds 47% of the rules and without it 39%. The rule asked for 10 points more and it is 8.5, for more than twice the rounds of questions. Reading it again alone gives 44%.**
 
 | Field | Value |
 | --- | --- |
-| Status | `reported`, exploratory |
+| Status | `reported`, exploratory, corrected the same day |
 | Thesis | None: it chooses how the first station of the line works |
 | Scope | Haiku as the one who takes the order and as the client, four businesses |
 | Proposed by | The assistant, on 2026-12-26. The owner has not confirmed it |
@@ -69,3 +69,14 @@ Marks in [`data/marks.csv`](data/marks.csv), talks in [`data/talks.csv`](data/ta
 
 - The interview of the line stays without an inspector.
 - Asking has a ceiling: with 14 rounds, more than what a person bears, half of the rules stay out. The next thing to try asks for less effort from the client: show in writing how everything will work, also what nobody said, and let them correct it.
+
+## 8. Correction of 2026-12-26: the client left its part
+
+An agent apart read the talks to look for the cause of what is missing ([its report](../E36-correct-instead-of-remember/data/diagnosis.md)). The assistant checked its main finding by searching every talk.
+
+- **In at least four long talks the model that played the client began to answer as an assistant,** with sentences such as "What would you like me to do?": one of `inspect` in the laundry, one of `inspect` in the marketplace, and one of `again` in the laundry and in the vet. In two of the four it recited its notes. None of `plain`. In others it spoke of "my notes".
+- **It touches the result.** Without the 19 rules that came out that way, `inspect` falls from 47.5% to 40.8%, against 39.0% of `plain`. Leaving those businesses and talks out of every arm gives the opposite, 44.3% against 34.5%. So the talks do not say whether the inspector helps.
+- **The sentences of section 7 have no support:** that asking has a ceiling, and that the interview stays without an inspector because of this experiment.
+- **The cause is of the instrument:** the part was given at the beginning of a long message, under the instructions of a coding agent. It was not checked in the talks before they were marked, and it should have been.
+- **Repaired in [`talk.mjs`](../../bench/line/talk.mjs):** the part is now the instructions of the model, its turn is said at the end, a turn out of its part is asked again and counted, and a talk with three in a row is thrown out. The client also tells apart what it does not know from what it knows and nobody asked well.
+- The question goes to [E37](../E37-say-what-is-free/README.md), with other businesses.

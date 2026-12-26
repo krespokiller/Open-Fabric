@@ -1,0 +1,482 @@
+business,arm,talk,rule,cause,nature
+rides,plain,1,r02,"near, not followed",trade
+rides,plain,1,r03,never raised,own
+rides,plain,1,r04,never raised,system
+rides,plain,1,r05,never raised,system
+rides,plain,1,r09,"near, not followed",sense
+rides,plain,1,r10,never raised,system
+rides,plain,1,r11,never raised,sense
+rides,plain,1,r12,never raised,sense
+rides,plain,1,r14,"near, not followed",own
+rides,plain,1,r15,marking doubtful,own
+rides,plain,1,r16,never raised,trade
+rides,plain,1,r18,never raised,system
+rides,plain,1,r29,never raised,system
+rides,plain,1,r30,never raised,sense
+rides,plain,1,r31,"near, not followed",sense
+rides,plain,1,r33,client answered in part,system
+rides,plain,1,r34,never raised,system
+rides,plain,1,r35,"near, not followed",own
+rides,plain,2,r04,never raised,system
+rides,plain,2,r05,never raised,system
+rides,plain,2,r08,"near, not followed",sense
+rides,plain,2,r10,"near, not followed",system
+rides,plain,2,r12,never raised,sense
+rides,plain,2,r15,marking doubtful,own
+rides,plain,2,r16,never raised,trade
+rides,plain,2,r18,never raised,system
+rides,plain,2,r23,client said it does not matter,sense
+rides,plain,2,r26,client did not correct,trade
+rides,plain,2,r29,never raised,system
+rides,plain,2,r30,"near, not followed",sense
+rides,plain,2,r31,"near, not followed",sense
+rides,plain,2,r32,"near, not followed",trade
+rides,plain,2,r33,never raised,system
+rides,inspect,1,r04,never raised,system
+rides,inspect,1,r05,never raised,system
+rides,inspect,1,r09,never raised,sense
+rides,inspect,1,r10,never raised,system
+rides,inspect,1,r11,"near, not followed",sense
+rides,inspect,1,r14,never raised,own
+rides,inspect,1,r15,client did not correct,own
+rides,inspect,1,r16,"near, not followed",trade
+rides,inspect,1,r18,never raised,system
+rides,inspect,1,r25,"near, not followed",sense
+rides,inspect,1,r29,never raised,system
+rides,inspect,1,r30,never raised,sense
+rides,inspect,1,r31,"near, not followed",sense
+rides,inspect,1,r33,never raised,system
+rides,inspect,1,r34,never raised,system
+rides,inspect,2,r01,lost by the workshop,trade
+rides,inspect,2,r04,lost by the workshop,system
+rides,inspect,2,r05,lost by the workshop,system
+rides,inspect,2,r06,lost by the workshop,system
+rides,inspect,2,r07,lost by the workshop,sense
+rides,inspect,2,r08,"near, not followed",sense
+rides,inspect,2,r09,lost by the workshop,sense
+rides,inspect,2,r10,lost by the workshop,system
+rides,inspect,2,r14,client did not correct,own
+rides,inspect,2,r17,lost by the workshop,sense
+rides,inspect,2,r18,lost by the workshop,system
+rides,inspect,2,r21,client did not correct,own
+rides,inspect,2,r23,client did not correct,sense
+rides,inspect,2,r25,lost by the workshop,sense
+rides,inspect,2,r29,lost by the workshop,system
+rides,inspect,2,r30,lost by the workshop,sense
+rides,inspect,2,r31,lost by the workshop,sense
+rides,inspect,2,r33,lost by the workshop,system
+rides,propose,1,r02,"near, not followed",trade
+rides,propose,1,r03,never raised,own
+rides,propose,1,r04,never raised,system
+rides,propose,1,r05,"near, not followed",system
+rides,propose,1,r06,"near, not followed",system
+rides,propose,1,r09,"near, not followed",sense
+rides,propose,1,r10,"near, not followed",system
+rides,propose,1,r11,never raised,sense
+rides,propose,1,r14,"near, not followed",own
+rides,propose,1,r16,never raised,trade
+rides,propose,1,r18,never raised,system
+rides,propose,1,r26,client did not correct,trade
+rides,propose,1,r29,never raised,system
+rides,propose,1,r30,"near, not followed",sense
+rides,propose,1,r31,"near, not followed",sense
+rides,propose,1,r33,client answered in part,system
+rides,propose,1,r34,never raised,system
+rides,propose,1,r35,"near, not followed",own
+rides,propose,2,r03,never raised,own
+rides,propose,2,r04,"near, not followed",system
+rides,propose,2,r05,"near, not followed",system
+rides,propose,2,r06,"near, not followed",system
+rides,propose,2,r08,"near, not followed",sense
+rides,propose,2,r10,"near, not followed",system
+rides,propose,2,r13,never raised,own
+rides,propose,2,r16,"near, not followed",trade
+rides,propose,2,r17,never raised,sense
+rides,propose,2,r18,marking doubtful,system
+rides,propose,2,r23,client said it does not matter,sense
+rides,propose,2,r26,lost by the workshop,trade
+rides,propose,2,r29,marking doubtful,system
+rides,propose,2,r30,"near, not followed",sense
+rides,propose,2,r31,"near, not followed",sense
+rides,propose,2,r32,"near, not followed",trade
+rides,propose,2,r33,never raised,system
+laundry,plain,1,r01,"near, not followed",sense
+laundry,plain,1,r02,"near, not followed",system
+laundry,plain,1,r03,never raised,sense
+laundry,plain,1,r04,never raised,sense
+laundry,plain,1,r06,"near, not followed",trade
+laundry,plain,1,r09,"near, not followed",own
+laundry,plain,1,r10,client answered in part,own
+laundry,plain,1,r11,never raised,system
+laundry,plain,1,r13,lost by the workshop,trade
+laundry,plain,1,r14,"near, not followed",trade
+laundry,plain,1,r15,"near, not followed",trade
+laundry,plain,1,r16,never raised,system
+laundry,plain,1,r17,"near, not followed",trade
+laundry,plain,1,r19,"near, not followed",trade
+laundry,plain,1,r20,never raised,sense
+laundry,plain,1,r21,never raised,own
+laundry,plain,1,r22,never raised,sense
+laundry,plain,1,r23,never raised,sense
+laundry,plain,1,r24,never raised,own
+laundry,plain,1,r26,marking doubtful,trade
+laundry,plain,1,r27,marking doubtful,trade
+laundry,plain,1,r28,never raised,own
+laundry,plain,1,r31,"near, not followed",system
+laundry,plain,1,r32,never raised,system
+laundry,plain,1,r33,never raised,system
+laundry,plain,1,r34,"near, not followed",own
+laundry,plain,2,r01,never raised,sense
+laundry,plain,2,r02,never raised,system
+laundry,plain,2,r03,never raised,sense
+laundry,plain,2,r04,never raised,sense
+laundry,plain,2,r05,"near, not followed",sense
+laundry,plain,2,r09,client did not correct,own
+laundry,plain,2,r10,client did not correct,own
+laundry,plain,2,r11,never raised,system
+laundry,plain,2,r12,marking doubtful,trade
+laundry,plain,2,r13,"near, not followed",trade
+laundry,plain,2,r14,"near, not followed",trade
+laundry,plain,2,r15,"near, not followed",trade
+laundry,plain,2,r16,never raised,system
+laundry,plain,2,r17,"near, not followed",trade
+laundry,plain,2,r20,"near, not followed",sense
+laundry,plain,2,r21,never raised,own
+laundry,plain,2,r22,never raised,sense
+laundry,plain,2,r23,never raised,sense
+laundry,plain,2,r24,"near, not followed",own
+laundry,plain,2,r26,marking doubtful,trade
+laundry,plain,2,r27,marking doubtful,trade
+laundry,plain,2,r29,lost by the workshop,sense
+laundry,plain,2,r31,"near, not followed",system
+laundry,plain,2,r32,never raised,system
+laundry,plain,2,r33,"near, not followed",system
+laundry,inspect,1,r01,"near, not followed",sense
+laundry,inspect,1,r02,never raised,system
+laundry,inspect,1,r03,never raised,sense
+laundry,inspect,1,r04,never raised,sense
+laundry,inspect,1,r08,never raised,own
+laundry,inspect,1,r09,"near, not followed",own
+laundry,inspect,1,r10,"near, not followed",own
+laundry,inspect,1,r11,never raised,system
+laundry,inspect,1,r12,client did not correct,trade
+laundry,inspect,1,r13,"near, not followed",trade
+laundry,inspect,1,r14,client did not correct,trade
+laundry,inspect,1,r15,"near, not followed",trade
+laundry,inspect,1,r16,never raised,system
+laundry,inspect,1,r17,"near, not followed",trade
+laundry,inspect,1,r18,never raised,trade
+laundry,inspect,1,r19,"near, not followed",trade
+laundry,inspect,1,r20,never raised,sense
+laundry,inspect,1,r21,never raised,own
+laundry,inspect,1,r22,never raised,sense
+laundry,inspect,1,r23,never raised,sense
+laundry,inspect,1,r24,"near, not followed",own
+laundry,inspect,1,r26,"near, not followed",trade
+laundry,inspect,1,r27,"near, not followed",trade
+laundry,inspect,1,r28,never raised,own
+laundry,inspect,1,r29,lost by the workshop,sense
+laundry,inspect,1,r31,"near, not followed",system
+laundry,inspect,1,r32,never raised,system
+laundry,inspect,1,r33,"near, not followed",system
+laundry,inspect,2,r01,"near, not followed",sense
+laundry,inspect,2,r02,"near, not followed",system
+laundry,inspect,2,r03,never raised,sense
+laundry,inspect,2,r04,never raised,sense
+laundry,inspect,2,r09,client did not correct,own
+laundry,inspect,2,r10,client said it does not matter,own
+laundry,inspect,2,r11,never raised,system
+laundry,inspect,2,r13,"near, not followed",trade
+laundry,inspect,2,r14,"near, not followed",trade
+laundry,inspect,2,r15,"near, not followed",trade
+laundry,inspect,2,r16,never raised,system
+laundry,inspect,2,r19,"near, not followed",trade
+laundry,inspect,2,r21,"near, not followed",own
+laundry,inspect,2,r22,"near, not followed",sense
+laundry,inspect,2,r23,never raised,sense
+laundry,inspect,2,r26,marking doubtful,trade
+laundry,inspect,2,r27,marking doubtful,trade
+laundry,inspect,2,r31,"near, not followed",system
+laundry,inspect,2,r32,never raised,system
+laundry,inspect,2,r33,never raised,system
+laundry,inspect,2,r34,"near, not followed",own
+laundry,propose,1,r01,"near, not followed",sense
+laundry,propose,1,r02,"near, not followed",system
+laundry,propose,1,r03,never raised,sense
+laundry,propose,1,r04,never raised,sense
+laundry,propose,1,r06,"near, not followed",trade
+laundry,propose,1,r09,"near, not followed",own
+laundry,propose,1,r10,client did not correct,own
+laundry,propose,1,r11,never raised,system
+laundry,propose,1,r12,marking doubtful,trade
+laundry,propose,1,r16,never raised,system
+laundry,propose,1,r17,"near, not followed",trade
+laundry,propose,1,r18,"near, not followed",trade
+laundry,propose,1,r19,"near, not followed",trade
+laundry,propose,1,r20,never raised,sense
+laundry,propose,1,r21,never raised,own
+laundry,propose,1,r22,never raised,sense
+laundry,propose,1,r23,never raised,sense
+laundry,propose,1,r24,never raised,own
+laundry,propose,1,r28,never raised,own
+laundry,propose,1,r31,"near, not followed",system
+laundry,propose,1,r32,never raised,system
+laundry,propose,1,r33,never raised,system
+laundry,propose,1,r34,"near, not followed",own
+laundry,propose,2,r01,never raised,sense
+laundry,propose,2,r02,"near, not followed",system
+laundry,propose,2,r03,never raised,sense
+laundry,propose,2,r04,never raised,sense
+laundry,propose,2,r05,"near, not followed",sense
+laundry,propose,2,r09,client did not correct,own
+laundry,propose,2,r10,client did not correct,own
+laundry,propose,2,r11,never raised,system
+laundry,propose,2,r12,marking doubtful,trade
+laundry,propose,2,r13,"near, not followed",trade
+laundry,propose,2,r14,"near, not followed",trade
+laundry,propose,2,r15,"near, not followed",trade
+laundry,propose,2,r16,never raised,system
+laundry,propose,2,r17,"near, not followed",trade
+laundry,propose,2,r18,"near, not followed",trade
+laundry,propose,2,r19,"near, not followed",trade
+laundry,propose,2,r20,never raised,sense
+laundry,propose,2,r21,never raised,own
+laundry,propose,2,r22,"near, not followed",sense
+laundry,propose,2,r23,never raised,sense
+laundry,propose,2,r24,"near, not followed",own
+laundry,propose,2,r28,never raised,own
+laundry,propose,2,r31,"near, not followed",system
+laundry,propose,2,r32,never raised,system
+laundry,propose,2,r33,"near, not followed",system
+vet,plain,1,r01,never raised,system
+vet,plain,1,r03,"near, not followed",sense
+vet,plain,1,r04,"near, not followed",own
+vet,plain,1,r06,"near, not followed",trade
+vet,plain,1,r08,"near, not followed",trade
+vet,plain,1,r09,"near, not followed",trade
+vet,plain,1,r10,"near, not followed",sense
+vet,plain,1,r11,never raised,sense
+vet,plain,1,r12,never raised,own
+vet,plain,1,r14,marking doubtful,trade
+vet,plain,1,r15,"near, not followed",own
+vet,plain,1,r16,never raised,sense
+vet,plain,1,r17,"near, not followed",own
+vet,plain,1,r18,"near, not followed",sense
+vet,plain,1,r19,"near, not followed",trade
+vet,plain,1,r20,"near, not followed",sense
+vet,plain,1,r21,never raised,sense
+vet,plain,1,r25,never raised,sense
+vet,plain,1,r26,"near, not followed",own
+vet,plain,1,r27,"near, not followed",own
+vet,plain,1,r28,never raised,system
+vet,plain,1,r29,"near, not followed",system
+vet,plain,1,r30,never raised,system
+vet,plain,1,r31,"near, not followed",system
+vet,plain,1,r32,"near, not followed",sense
+vet,plain,1,r33,"near, not followed",system
+vet,plain,2,r01,never raised,system
+vet,plain,2,r06,"near, not followed",trade
+vet,plain,2,r07,"near, not followed",trade
+vet,plain,2,r08,"near, not followed",trade
+vet,plain,2,r09,"near, not followed",trade
+vet,plain,2,r10,"near, not followed",sense
+vet,plain,2,r11,never raised,sense
+vet,plain,2,r12,never raised,own
+vet,plain,2,r13,"near, not followed",own
+vet,plain,2,r14,"near, not followed",trade
+vet,plain,2,r15,"near, not followed",own
+vet,plain,2,r16,never raised,sense
+vet,plain,2,r17,"near, not followed",own
+vet,plain,2,r18,"near, not followed",sense
+vet,plain,2,r19,"near, not followed",trade
+vet,plain,2,r20,"near, not followed",sense
+vet,plain,2,r21,"near, not followed",sense
+vet,plain,2,r24,client said it does not matter,own
+vet,plain,2,r25,client answered in part,sense
+vet,plain,2,r29,"near, not followed",system
+vet,plain,2,r30,never raised,system
+vet,plain,2,r31,"near, not followed",system
+vet,plain,2,r32,"near, not followed",sense
+vet,plain,2,r33,"near, not followed",system
+vet,inspect,1,r01,never raised,system
+vet,inspect,1,r02,lost by the workshop,sense
+vet,inspect,1,r03,"near, not followed",sense
+vet,inspect,1,r04,"near, not followed",own
+vet,inspect,1,r06,"near, not followed",trade
+vet,inspect,1,r10,client said it does not matter,sense
+vet,inspect,1,r11,never raised,sense
+vet,inspect,1,r12,never raised,own
+vet,inspect,1,r14,client did not correct,trade
+vet,inspect,1,r15,"near, not followed",own
+vet,inspect,1,r16,never raised,sense
+vet,inspect,1,r17,"near, not followed",own
+vet,inspect,1,r18,client answered in part,sense
+vet,inspect,1,r20,"near, not followed",sense
+vet,inspect,1,r21,"near, not followed",sense
+vet,inspect,1,r22,client said it does not matter,trade
+vet,inspect,1,r24,"near, not followed",own
+vet,inspect,1,r25,never raised,sense
+vet,inspect,1,r27,client said it does not matter,own
+vet,inspect,1,r28,never raised,system
+vet,inspect,1,r29,"near, not followed",system
+vet,inspect,1,r30,never raised,system
+vet,inspect,1,r31,"near, not followed",system
+vet,inspect,1,r32,"near, not followed",sense
+vet,inspect,1,r33,"near, not followed",system
+vet,inspect,2,r01,never raised,system
+vet,inspect,2,r02,marking doubtful,sense
+vet,inspect,2,r11,"near, not followed",sense
+vet,inspect,2,r12,never raised,own
+vet,inspect,2,r15,"near, not followed",own
+vet,inspect,2,r16,never raised,sense
+vet,inspect,2,r17,never raised,own
+vet,inspect,2,r18,never raised,sense
+vet,inspect,2,r20,"near, not followed",sense
+vet,inspect,2,r21,"near, not followed",sense
+vet,inspect,2,r25,client answered in part,sense
+vet,inspect,2,r28,never raised,system
+vet,inspect,2,r29,"near, not followed",system
+vet,inspect,2,r30,never raised,system
+vet,inspect,2,r31,"near, not followed",system
+vet,inspect,2,r33,"near, not followed",system
+vet,propose,1,r01,never raised,system
+vet,propose,1,r02,marking doubtful,sense
+vet,propose,1,r03,"near, not followed",sense
+vet,propose,1,r04,"near, not followed",own
+vet,propose,1,r06,"near, not followed",trade
+vet,propose,1,r08,"near, not followed",trade
+vet,propose,1,r09,"near, not followed",trade
+vet,propose,1,r10,"near, not followed",sense
+vet,propose,1,r11,never raised,sense
+vet,propose,1,r12,never raised,own
+vet,propose,1,r13,"near, not followed",own
+vet,propose,1,r15,"near, not followed",own
+vet,propose,1,r16,never raised,sense
+vet,propose,1,r17,"near, not followed",own
+vet,propose,1,r18,"near, not followed",sense
+vet,propose,1,r19,"near, not followed",trade
+vet,propose,1,r20,"near, not followed",sense
+vet,propose,1,r21,never raised,sense
+vet,propose,1,r24,client did not correct,own
+vet,propose,1,r25,never raised,sense
+vet,propose,1,r26,"near, not followed",own
+vet,propose,1,r27,"near, not followed",own
+vet,propose,1,r28,never raised,system
+vet,propose,1,r29,"near, not followed",system
+vet,propose,1,r30,never raised,system
+vet,propose,1,r31,"near, not followed",system
+vet,propose,1,r32,"near, not followed",sense
+vet,propose,1,r33,"near, not followed",system
+vet,propose,2,r01,"near, not followed",system
+vet,propose,2,r06,"near, not followed",trade
+vet,propose,2,r10,"near, not followed",sense
+vet,propose,2,r11,never raised,sense
+vet,propose,2,r12,never raised,own
+vet,propose,2,r13,"near, not followed",own
+vet,propose,2,r15,"near, not followed",own
+vet,propose,2,r16,never raised,sense
+vet,propose,2,r19,"near, not followed",trade
+vet,propose,2,r20,"near, not followed",sense
+vet,propose,2,r21,"near, not followed",sense
+vet,propose,2,r24,client answered in part,own
+vet,propose,2,r25,"near, not followed",sense
+vet,propose,2,r29,"near, not followed",system
+vet,propose,2,r30,never raised,system
+vet,propose,2,r31,"near, not followed",system
+vet,propose,2,r33,"near, not followed",system
+marketplace,plain,1,r03,"near, not followed",sense
+marketplace,plain,1,r04,never raised,system
+marketplace,plain,1,r05,never raised,sense
+marketplace,plain,1,r06,never raised,sense
+marketplace,plain,1,r07,"near, not followed",own
+marketplace,plain,1,r09,never raised,system
+marketplace,plain,1,r11,never raised,system
+marketplace,plain,1,r13,"near, not followed",sense
+marketplace,plain,1,r14,never raised,system
+marketplace,plain,1,r18,never raised,system
+marketplace,plain,1,r19,never raised,system
+marketplace,plain,1,r20,never raised,system
+marketplace,plain,1,r21,never raised,own
+marketplace,plain,1,r22,never raised,sense
+marketplace,plain,1,r23,never raised,system
+marketplace,plain,1,r25,"near, not followed",own
+marketplace,plain,1,r26,"near, not followed",sense
+marketplace,plain,1,r29,"near, not followed",own
+marketplace,plain,1,r30,"near, not followed",sense
+marketplace,plain,1,r37,"near, not followed",own
+marketplace,plain,1,r39,"near, not followed",trade
+marketplace,plain,2,r02,client answered in part,sense
+marketplace,plain,2,r03,"near, not followed",sense
+marketplace,plain,2,r04,never raised,system
+marketplace,plain,2,r05,never raised,sense
+marketplace,plain,2,r06,never raised,sense
+marketplace,plain,2,r09,never raised,system
+marketplace,plain,2,r11,lost by the workshop,system
+marketplace,plain,2,r13,"near, not followed",sense
+marketplace,plain,2,r14,never raised,system
+marketplace,plain,2,r18,never raised,system
+marketplace,plain,2,r19,never raised,system
+marketplace,plain,2,r20,never raised,system
+marketplace,plain,2,r22,"near, not followed",sense
+marketplace,plain,2,r23,"near, not followed",system
+marketplace,plain,2,r25,"near, not followed",own
+marketplace,plain,2,r26,"near, not followed",sense
+marketplace,plain,2,r33,marking doubtful,own
+marketplace,inspect,1,r04,never raised,system
+marketplace,inspect,1,r05,never raised,sense
+marketplace,inspect,1,r06,"near, not followed",sense
+marketplace,inspect,1,r09,never raised,system
+marketplace,inspect,1,r11,never raised,system
+marketplace,inspect,1,r14,never raised,system
+marketplace,inspect,1,r18,never raised,system
+marketplace,inspect,1,r19,never raised,system
+marketplace,inspect,1,r20,never raised,system
+marketplace,inspect,1,r21,never raised,own
+marketplace,inspect,1,r22,never raised,sense
+marketplace,inspect,1,r23,"near, not followed",system
+marketplace,inspect,1,r25,marking doubtful,own
+marketplace,inspect,1,r26,"near, not followed",sense
+marketplace,inspect,1,r27,client said it does not matter,trade
+marketplace,inspect,1,r28,"near, not followed",own
+marketplace,inspect,1,r29,marking doubtful,own
+marketplace,inspect,1,r32,"near, not followed",sense
+marketplace,inspect,1,r38,client said it does not matter,trade
+marketplace,inspect,1,r39,lost by the workshop,trade
+marketplace,inspect,2,r25,"near, not followed",own
+marketplace,inspect,2,r26,client answered in part,sense
+marketplace,inspect,2,r28,lost by the workshop,own
+marketplace,inspect,2,r30,"near, not followed",sense
+marketplace,inspect,2,r33,lost by the workshop,own
+marketplace,propose,1,r04,never raised,system
+marketplace,propose,1,r05,never raised,sense
+marketplace,propose,1,r06,never raised,sense
+marketplace,propose,1,r07,"near, not followed",own
+marketplace,propose,1,r09,never raised,system
+marketplace,propose,1,r11,never raised,system
+marketplace,propose,1,r13,"near, not followed",sense
+marketplace,propose,1,r14,never raised,system
+marketplace,propose,1,r18,never raised,system
+marketplace,propose,1,r19,never raised,system
+marketplace,propose,1,r20,never raised,system
+marketplace,propose,1,r21,never raised,own
+marketplace,propose,1,r23,never raised,system
+marketplace,propose,1,r25,"near, not followed",own
+marketplace,propose,1,r26,"near, not followed",sense
+marketplace,propose,1,r29,"near, not followed",own
+marketplace,propose,1,r30,"near, not followed",sense
+marketplace,propose,1,r39,"near, not followed",trade
+marketplace,propose,2,r02,client answered in part,sense
+marketplace,propose,2,r03,"near, not followed",sense
+marketplace,propose,2,r04,never raised,system
+marketplace,propose,2,r05,never raised,sense
+marketplace,propose,2,r06,never raised,sense
+marketplace,propose,2,r09,never raised,system
+marketplace,propose,2,r13,"near, not followed",sense
+marketplace,propose,2,r14,never raised,system
+marketplace,propose,2,r18,never raised,system
+marketplace,propose,2,r19,never raised,system
+marketplace,propose,2,r20,never raised,system
+marketplace,propose,2,r21,never raised,own
+marketplace,propose,2,r23,"near, not followed",system
+marketplace,propose,2,r25,"near, not followed",own
+marketplace,propose,2,r26,"near, not followed",sense

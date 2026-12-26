@@ -59,3 +59,5 @@ Marks in [`data/marks.csv`](data/marks.csv), count in [`data/score.py`](data/sco
 ## 7. What changes
 
 Nothing is taken. Before a fourth attempt, somebody has to look at what is missing and why, also whether the client that is simulated answers "it does not matter to me" to things that its notes do say.
+
+**Added on 2026-12-26, after looking.** [`data/diagnosis.md`](data/diagnosis.md) and [`data/causes.csv`](data/causes.csv), by an agent apart, one reader: of 481 pairs of rule and talk that are missing, in 212 the subject came up and nobody asked to the end, and in 192 nobody touched it. 177 are decisions of the business or figures of the trade. The other 304 are common sense or behaviour of the software, that a house standard could cover at most. The simulated client explains 35. Here it did not leave its part in any talk, so the result of E36 stands, with a client that waved away more than it should.

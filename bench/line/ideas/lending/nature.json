@@ -1,0 +1,146 @@
+[
+ {
+  "id": "r01",
+  "nature": "trade"
+ },
+ {
+  "id": "r02",
+  "nature": "trade"
+ },
+ {
+  "id": "r03",
+  "nature": "own"
+ },
+ {
+  "id": "r04",
+  "nature": "system"
+ },
+ {
+  "id": "r05",
+  "nature": "own"
+ },
+ {
+  "id": "r06",
+  "nature": "own"
+ },
+ {
+  "id": "r07",
+  "nature": "sense"
+ },
+ {
+  "id": "r08",
+  "nature": "trade"
+ },
+ {
+  "id": "r09",
+  "nature": "sense"
+ },
+ {
+  "id": "r10",
+  "nature": "sense"
+ },
+ {
+  "id": "r11",
+  "nature": "trade"
+ },
+ {
+  "id": "r12",
+  "nature": "own"
+ },
+ {
+  "id": "r13",
+  "nature": "sense"
+ },
+ {
+  "id": "r14",
+  "nature": "sense"
+ },
+ {
+  "id": "r15",
+  "nature": "own"
+ },
+ {
+  "id": "r16",
+  "nature": "sense"
+ },
+ {
+  "id": "r17",
+  "nature": "sense"
+ },
+ {
+  "id": "r18",
+  "nature": "sense"
+ },
+ {
+  "id": "r19",
+  "nature": "system"
+ },
+ {
+  "id": "r20",
+  "nature": "sense"
+ },
+ {
+  "id": "r21",
+  "nature": "trade"
+ },
+ {
+  "id": "r22",
+  "nature": "trade"
+ },
+ {
+  "id": "r23",
+  "nature": "own"
+ },
+ {
+  "id": "r24",
+  "nature": "trade"
+ },
+ {
+  "id": "r25",
+  "nature": "trade"
+ },
+ {
+  "id": "r26",
+  "nature": "own"
+ },
+ {
+  "id": "r27",
+  "nature": "sense"
+ },
+ {
+  "id": "r28",
+  "nature": "own"
+ },
+ {
+  "id": "r29",
+  "nature": "trade"
+ },
+ {
+  "id": "r30",
+  "nature": "own"
+ },
+ {
+  "id": "r31",
+  "nature": "own"
+ },
+ {
+  "id": "r32",
+  "nature": "sense"
+ },
+ {
+  "id": "r33",
+  "nature": "own"
+ },
+ {
+  "id": "r34",
+  "nature": "own"
+ },
+ {
+  "id": "r35",
+  "nature": "own"
+ },
+ {
+  "id": "r36",
+  "nature": "system"
+ }
+]
