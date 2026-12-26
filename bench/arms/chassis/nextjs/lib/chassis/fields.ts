@@ -7,16 +7,12 @@ export type Shape = Record<string, Field<any>>;
 export type Clean<S> = S extends Field<infer T> ? T : { [K in keyof S]: S[K] extends Field<infer T> ? T : never };
 
 export class Invalid extends Error {
-  fields: Record<string, string>;
-  constructor(fields: Record<string, string>) {
-    super('invalid');
-    this.fields = fields;
-  }
+  fields: Record<string, string> = {};
 }
 
 /** To be called inside a field of your own: `invalid('must look like AB-123')`. */
 export function invalid(message: string): never {
-  throw new Invalid({ '': message });
+  throw Object.assign(new Invalid(), { fields: { '': message } });
 }
 
 function collect<T>(errors: Record<string, string>, key: string | number, check: () => T): T | undefined {
@@ -29,7 +25,7 @@ function collect<T>(errors: Record<string, string>, key: string | number, check:
 }
 
 const finish = <T>(errors: Record<string, string>, value: T): T => {
-  if (Object.keys(errors).length > 0) throw new Invalid(errors);
+  if (Object.keys(errors).length > 0) throw Object.assign(new Invalid(), { fields: errors });
   return value;
 };
 

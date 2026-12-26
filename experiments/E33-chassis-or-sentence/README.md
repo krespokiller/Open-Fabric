@@ -79,6 +79,24 @@ The businesses are lending, collections, payouts, marketplace, salon and rides. 
 
 ## 4. Results
 
+### The second version of the chassis (2026-12-26)
+
+Written by the author of the first, who was told six faults of the library and nothing of exams or results. It is in [`bench/arms/chassis/`](../../bench/arms/chassis/), and what was decided, with the tests, in [`chassis/`](chassis/).
+
+| | First version (E30) | Second, final |
+| --- | --- | --- |
+| Lines of the library | 746 | 800 |
+| Words of the page of use | 929 | 1,000 |
+| Tests | 55 | 77, all pass; run again by the assistant |
+
+- **The first repair was worse than it looked.** All its tests passed, and the inspector found 6 serious faults, at least three of them new: among them, an honest repeated request that was refused, and a stranger who could slow down everybody with a few connections ([`inspection-2.md`](chassis/inspection-2.md)). It was made simpler instead of patched.
+- **The second look** found no critical fault, 2 serious and 14 minor ([`inspection-3.md`](chassis/inspection-3.md)). The two serious ones and some of the minor ones were repaired in a last pass that nobody but the author and the tests has looked at.
+- **What is still not protected:** a code that a service makes without the library stays readable for 30 days among the kept answers.
+
+The library is frozen here. What the builds show is not used to change it before the end.
+
+### The builds
+
 Not run yet.
 
 ## 5. Deviations

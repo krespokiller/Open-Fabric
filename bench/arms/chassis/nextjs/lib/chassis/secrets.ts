@@ -1,7 +1,15 @@
+import { AsyncLocalStorage } from 'node:async_hooks';
 import { createHash, randomBytes, scrypt, timingSafeEqual } from 'node:crypto';
+
+/** What `once` has to know of a handler. `secret`: it made, hashed or checked one, so neither its answer nor a digest of what came is stored in clear.
+ *  `keys`: those that can seal an answer, without hyphens; a query that has one stores it, and takes it out. */
+export const newSeen = () => ({ secret: false, keys: new Set<string>() });
+export const seen = new AsyncLocalStorage<ReturnType<typeof newSeen>>();
+const noteSecret = () => { const now = seen.getStore(); if (now) now.secret = true; };
 
 const derive = (password: string, salt: Buffer) =>
   new Promise<Buffer>((resolve, reject) => {
+    noteSecret();
     scrypt(password.normalize('NFC'), salt, 32, { N: 2 ** 14, r: 8, p: 5 }, (error, key) => (error ? reject(error) : resolve(key)));
   });
 
@@ -25,7 +33,11 @@ export function newToken(): { token: string; hash: string } {
   return { token, hash: hashToken(token) };
 }
 
-export const hashToken = (token: string): string => createHash('sha256').update(token).digest('hex');
+/** In a handler it also says that there is a secret: the answer to an Idempotency-Key is not stored in clear. */
+export function hashToken(token: string): string {
+  noteSecret();
+  return createHash('sha256').update(token).digest('hex');
+}
 
 /** Compares with a fixed secret (an API key of the environment) without telling how much of it was right. */
 export const sameSecret = (given: string, secret: string | undefined): boolean =>

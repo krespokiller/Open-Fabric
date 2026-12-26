@@ -1,10 +1,8 @@
-const PERCENT_SCALE = 10_000n; // `percent` has at most 4 decimals: 21, 5.2
-
 /** A percentage of an amount in whole cents, rounded half away from zero. */
 export function percentOf(cents: number, percent: number): number {
   if (!Number.isSafeInteger(cents)) throw new Error(`percentOf wants whole cents, not ${cents}`);
-  const exact = BigInt(cents) * BigInt(Math.round(percent * Number(PERCENT_SCALE)));
-  const whole = PERCENT_SCALE * 100n;
+  const exact = BigInt(cents) * BigInt(Math.round(percent * 10_000)); // `percent` has at most 4 decimals: 21, 5.2
+  const whole = 10_000n * 100n;
   const size = ((exact < 0n ? -exact : exact) + whole / 2n) / whole;
   return Number(exact < 0n ? -size : size);
 }
