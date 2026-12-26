@@ -1,12 +1,12 @@
 # E34: The first whole line, from an idea to an application that opens in a browser
 
-**Not decided yet. Stage 0 is running: can a cheap agent put screens on a finished server, and does a stranger manage to use them?** Every experiment until now ends at a server that no client can see. The owner asks for a line that a person enters with an idea and leaves with everything. This is the first time that all of it is tried together, on a small scale, to find where it breaks before measuring anything.
+**Stage 0: yes. One session of Haiku, for about 30 cents, puts screens on a finished server, and a stranger does with them the 8 tasks of 8 in the two businesses. The servers stay whole. The screens are clear and plain, and nobody would call them beautiful.** The line itself, from the idea, comes next. Every experiment until now ends at a server that no client can see. The owner asks for a line that a person enters with an idea and leaves with everything. This is the first time that all of it is tried together, on a small scale, to find where it breaks before measuring anything.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed` for stage 0. Stages 1 and 2 are a sketch. Proposed by the assistant on 2026-12-26 |
+| Status | Stage 0 `reported`. Stages 1 and 2 are a sketch. Proposed by the assistant on 2026-12-26 |
 | Kind | exploratory |
-| Dates | Stage 0 starts on 2026-12-26 |
+| Dates | Stage 0: 2026-12-26 |
 | Theses | None yet |
 | Research questions | RQ2 Assembly |
 | Scope | Claude Code with Haiku, Next.js, businesses already used in [E33](../E33-chassis-or-sentence/README.md) |
@@ -56,13 +56,31 @@ Written from the briefs alone, before any screen was finished: [`bench/line/task
 - **Neither server can list its companies, branches or services by name.** The tasks use only names. If a screen asks for a number, the user is given it, and the task is counted apart.
 - Not covered: what is only read, such as reports and balances, the first set-up, and some less common actions.
 
-### The screens
+### The screens (2026-12-26)
 
-Running.
+| | Salon | Payments |
+| --- | --- | --- |
+| **Tasks done, and confirmed by the server** | **8 of 8** | **8 of 8** |
+| Of them, refusals that the user understood | 2 of 2 | 2 of 2 |
+| Tasks that needed a number that a person would not have | 0 | 0 |
+| Rules, hazards and rough treatment, with the screens on | 67 of 67, 28 of 28, 20 of 20 | 54 of 54, 28 of 28, 20 of 20 |
+| Screens with a fault that axe-core sees | 0 of 26 | 20 of 64, all of order of headings or repeated names of regions |
+| Cost, minutes | 0.29 dollars, 10.4 | 0.35 dollars, 9.8 |
+| Largest context, tokens | 150,098 | 158,693 |
+
+- **It filled the hole by itself.** Neither server lists its branches, services or companies. Both sessions added those calls beside, without touching the ones that were there.
+- **Nobody told it to look after the keys, beyond one line, and it did:** they stay in a cookie that the page cannot read.
+- **What the users complained about,** in their words and in both: signing in by pasting a long key; "UTC" and no currency; a rule that appears only after confirming; a refusal that does not say who can help; everything of the office in one page; tables cut on the phone.
+- **Two of those come from the brief,** which does not name a currency nor a time zone. No exam of a server would have seen it. The interview has to ask it.
+- **How it looks:** tidy, readable, the same grey cards in both. It does not look like the business of anybody. That part of the goal, an interface made with the person in a pleasant way, is not touched yet.
+- **The assistant expected** 5 or 6 tasks of 8 and was too pessimistic. It was right about the context: both sessions go over 100,000 tokens, where each one costs five times more.
+
+By the rule written before, stage 1 starts with this station as it is.
 
 ## 5. Deviations
 
-None yet.
+- The users were a larger model, Sonnet, and not the one that made the screens. It was not said in the design.
+- One of the two users stopped the browser of the other by mistake. The other had finished.
 
 ## 6. Limits
 
@@ -71,4 +89,6 @@ None yet.
 
 ## 7. What changes
 
-Nothing yet.
+- The screens are not the hard part that was feared, when the server is right and the brief is complete.
+- The interview asks three things more: the currency, the time zone and how people sign in.
+- The look needs a station of its own, with the client in front.
