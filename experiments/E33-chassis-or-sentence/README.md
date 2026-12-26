@@ -11,7 +11,7 @@
 | Research questions | RQ2 Assembly |
 | Scope | Claude Code with Haiku, Next.js, complete briefs, six businesses |
 | Tag and hash | No tag. Harness hash `0bf1e947f6297ae5`… |
-| Data | The simulation of the size: [`data/power.py`](data/power.py) |
+| Data | The simulation of the size: [`data/power.py`](data/power.py). The score: [`data/score.py`](data/score.py) |
 
 ## 1. Verdict per thesis
 
@@ -101,11 +101,12 @@ Four services on used material, the building and the canteen, whose briefs lack 
 
 ### The builds
 
-Running.
+Running. The script that gives the verdict, [`data/score.py`](data/score.py), was written and [tested on invented results](data/score_test.py) with about 35 of the 84 services built and none split by arm. It gives nothing while a service or its rough treatment is missing.
 
 ## 5. Deviations
 
 - Changed on 2026-12-26 before any build: the first text asked for the harder exam before the builds, and proved also on copies of services of E30. It takes hours, and nothing is lost by building meanwhile.
+- The machine restarted on 2026-12-26 at 08:56 UTC with 14 services finished. One of `sentence` in payouts had just started; it left no result and was built again from zero.
 
 ## 6. Limits
 
