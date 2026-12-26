@@ -54,7 +54,7 @@ Marks in [`data/marks.csv`](data/marks.csv), count in [`data/score.py`](data/sco
 
 ## 6. Deviations
 
-- One reader left the sentences of one order without exact words of it, so its name could not be checked by its quotes. The second reader of that business gives the same marks for it.
+- The first reader of the laundry copied hardly any exact words in its four orders, so their names could not be checked by its quotes. The second reader, whose quotes do check, agrees with it in 133 of 136 on whether the rule is there.
 
 ## 7. What changes
 
