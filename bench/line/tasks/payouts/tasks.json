@@ -1,0 +1,82 @@
+[
+  {
+    "id": "P1",
+    "who": "You are Sofia Lund. You do the paperwork at Bluebird Bakery, which pays its suppliers and its staff through a payments firm.",
+    "device": "phone",
+    "text": "On {{day_prepare}} the bakery has to pay 1,250.00 to Oakfield Flour and the 980.00 of wages to Luis Romero. Get both ready together, so that your boss only has to say yes.",
+    "has": "Your personal key for the payments firm: {{key_sofia}}",
+    "ifAsked": "Oakfield Flour is number {{number_oakfield}}; Luis Romero is number {{number_luis}}.",
+    "dependsOn": [],
+    "refused": false
+  },
+  {
+    "id": "P2",
+    "who": "You are Martin Hale. You run Bluebird Bakery, which pays its suppliers and its staff through a payments firm.",
+    "device": "phone",
+    "text": "Sofia has prepared 640.00 for Pine & Co, to be paid on {{day_pine}}. It is the first time that you buy from them, so you rang them, and the account number that she wrote down is the right one. Let the money go out that day.",
+    "has": "Your personal key for the payments firm: {{key_martin}}",
+    "ifAsked": "Pine & Co is number {{number_pine}}.",
+    "dependsOn": [],
+    "refused": false
+  },
+  {
+    "id": "P3",
+    "who": "You are Sofia Lund. You do the paperwork at Bluebird Bakery, which pays its suppliers and its staff through a payments firm.",
+    "device": "phone",
+    "text": "From now on the bakery buys its milk from a farm, Green Valley Dairy, and will have to pay it every month. Leave the farm on record, with its account {{new_account}}, so that you can pay it when the first bill comes.",
+    "has": "Your personal key for the payments firm: {{key_sofia}}",
+    "ifAsked": "",
+    "dependsOn": [],
+    "refused": false
+  },
+  {
+    "id": "P4",
+    "who": "You are Martin Hale. You run Bluebird Bakery, which pays its suppliers and its staff through a payments firm.",
+    "device": "phone",
+    "text": "Sofia wants to pay 3,000.00 to Sparkle Cleaning on {{day_cleaning}}, but the bill says 300.00: she typed a zero too many. Do not let it go out, and make sure that she can read why.",
+    "has": "Your personal key for the payments firm: {{key_martin}}",
+    "ifAsked": "Sparkle Cleaning is number {{number_sparkle}}.",
+    "dependsOn": [],
+    "refused": false
+  },
+  {
+    "id": "P5",
+    "who": "You are Irene Voss. You are in charge of the shop at Bluebird Bakery, which pays its suppliers and its staff through a payments firm.",
+    "device": "phone",
+    "text": "Sofia has prepared 3,500.00 for the new oven, from Baker Ovens Ltd, to be paid on {{day_oven}}. It looks right to you: let the money go out that day.",
+    "has": "Your personal key for the payments firm: {{key_irene}}",
+    "ifAsked": "Baker Ovens Ltd is number {{number_oven}}.",
+    "dependsOn": [],
+    "refused": true
+  },
+  {
+    "id": "P6",
+    "who": "You work in the office of a payments firm, which pays the suppliers and the staff of several small companies.",
+    "device": "computer",
+    "text": "You have just sent from the bank what Harbour Print had to pay today, {{day_today}}: 420.00 to Kestrel Paper and 310.00 to Dora Finch. Leave written down that both have gone out.",
+    "has": "The key of the office: {{key_office}}",
+    "ifAsked": "Harbour Print is number {{number_harbour}}; Kestrel Paper is number {{number_kestrel}}; Dora Finch is number {{number_dora}}.",
+    "dependsOn": [],
+    "refused": false
+  },
+  {
+    "id": "P7",
+    "who": "You work in the office of a payments firm, which pays the suppliers and the staff of several small companies.",
+    "device": "computer",
+    "text": "On the bank's list you see that Corner Cycles has sent you {{amount_corner}}, with the reference {{reference_corner}}. Add it to the money that they have with you.",
+    "has": "The key of the office: {{key_office}}",
+    "ifAsked": "Corner Cycles is number {{number_corner}}.",
+    "dependsOn": [],
+    "refused": true
+  },
+  {
+    "id": "P8",
+    "who": "You work in the office of a payments firm, which pays the suppliers and the staff of several small companies.",
+    "device": "computer",
+    "text": "The 275.00 that you paid to Nolan Couriers for Harbour Print has come back from the bank: that account no longer exists. Write it down, with the reason, so that Harbour Print has its money again.",
+    "has": "The key of the office: {{key_office}}",
+    "ifAsked": "Harbour Print is number {{number_harbour}}; Nolan Couriers is number {{number_nolan}}.",
+    "dependsOn": [],
+    "refused": false
+  }
+]

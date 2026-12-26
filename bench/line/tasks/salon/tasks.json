@@ -1,0 +1,82 @@
+[
+  {
+    "id": "S1",
+    "who": "You are Ana Duarte. You get your hair done at a chain of beauty salons.",
+    "device": "phone",
+    "text": "You want Elena Marsh to cut your hair on {{day_book}} at 10:15. Arrange it.",
+    "has": "Your personal key for the salons: {{key_ana}}",
+    "ifAsked": "Elena is number {{number_elena}}; a haircut is number {{number_haircut}}.",
+    "dependsOn": [],
+    "refused": false
+  },
+  {
+    "id": "S2",
+    "who": "You are Bruno Keller. You go to a chain of beauty salons for your skin.",
+    "device": "phone",
+    "text": "You have a facial with Tom Reyes on {{day_move}} at 12:00, but a work lunch has come up. You would like to go that same day at 17:30 instead, still with Tom.",
+    "has": "Your personal key for the salons: {{key_bruno}}",
+    "ifAsked": "Tom is number {{number_tom}}; a facial is number {{number_facial}}.",
+    "dependsOn": [],
+    "refused": false
+  },
+  {
+    "id": "S3",
+    "who": "You are Carla Nunes. You get your hair done at a chain of beauty salons.",
+    "device": "phone",
+    "text": "You were going to have your hair cut on {{day_cancel}} at 15:00, but you will be away that week and you no longer want it. Let the salon know, so that you get back what you paid in advance.",
+    "has": "Your personal key for the salons: {{key_carla}}",
+    "ifAsked": "",
+    "dependsOn": [],
+    "refused": false
+  },
+  {
+    "id": "S4",
+    "who": "You are Ivo Petrov. You get your hair done at a chain of beauty salons.",
+    "device": "phone",
+    "text": "You want Elena Marsh to dye all your hair on {{day_short}} at 11:00. Arrange it.",
+    "has": "Your personal key for the salons: {{key_ivo}}",
+    "ifAsked": "Elena is number {{number_elena}}; a full colour is number {{number_colour}}.",
+    "dependsOn": [],
+    "refused": true
+  },
+  {
+    "id": "S5",
+    "who": "You are Diego Salas. You go to a chain of beauty salons for massages.",
+    "device": "phone",
+    "text": "You want a massage from Nadia Bloom on {{day_wait}}, and only that day suits you. A friend tells you that she has no free time left. Make sure that if somebody drops out that day, their place can go to you.",
+    "has": "Your personal key for the salons: {{key_diego}}",
+    "ifAsked": "Nadia is number {{number_nadia}}; a massage is number {{number_massage}}.",
+    "dependsOn": [],
+    "refused": false
+  },
+  {
+    "id": "S6",
+    "who": "You are Elena Marsh. You are a hairdresser at a chain of beauty salons.",
+    "device": "phone",
+    "text": "On {{day_yesterday}} you waited for the client of 16:00 and nobody ever came. Leave that written down.",
+    "has": "Your personal key for the salons: {{key_elena}}",
+    "ifAsked": "",
+    "dependsOn": [],
+    "refused": false
+  },
+  {
+    "id": "S7",
+    "who": "You work in the office of a chain of beauty salons and look after all of them.",
+    "device": "computer",
+    "text": "Hana Lindqvist is on the phone. She has a haircut with Elena Marsh on {{day_third}} at 16:00 and asks you to put it on {{day_thirdNew}} at the same time instead.",
+    "has": "The key of the office: {{key_office}}",
+    "ifAsked": "Hana is client number {{number_hana}}; Elena is number {{number_elena}}; a haircut is number {{number_haircut}}.",
+    "dependsOn": [],
+    "refused": true
+  },
+  {
+    "id": "S8",
+    "who": "You work in the office of a chain of beauty salons and look after all of them.",
+    "device": "computer",
+    "text": "Gloria Pena has walked in for the first time, so the salons know nothing about her yet. She hands you {{first_payment}} to have in her favour, and wants Elena Marsh to cut her hair on {{day_first}} at 11:00. Leave all of it arranged.",
+    "has": "The key of the office: {{key_office}}",
+    "ifAsked": "Elena is number {{number_elena}}; a haircut is number {{number_haircut}}.",
+    "dependsOn": [],
+    "refused": false
+  }
+]

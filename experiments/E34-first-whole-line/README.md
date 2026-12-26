@@ -49,6 +49,15 @@ None. This experiment looks for what breaks; it confirms nothing.
 
 ## 4. Results
 
+### The tasks (2026-12-26)
+
+Written from the briefs alone, before any screen was finished: [`bench/line/tasks/`](../../bench/line/tasks/). Eight for each business, five for clients on a phone, and two where the right end is that the business refuses. Proved through the calls of the two servers: 68 of 68 and 75 of 75 expectations hold, with wrong ways of doing each task among them.
+
+- **Neither server can list its companies, branches or services by name.** The tasks use only names. If a screen asks for a number, the user is given it, and the task is counted apart.
+- Not covered: what is only read, such as reports and balances, the first set-up, and some less common actions.
+
+### The screens
+
 Running.
 
 ## 5. Deviations
