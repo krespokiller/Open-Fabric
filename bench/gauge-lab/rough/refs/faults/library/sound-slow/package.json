@@ -1,0 +1,7 @@
+{
+  "name": "library-sound-slow",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs library sound-slow"
+  }
+}

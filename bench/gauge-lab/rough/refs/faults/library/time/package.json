@@ -1,0 +1,7 @@
+{
+  "name": "library-time",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs library time"
+  }
+}

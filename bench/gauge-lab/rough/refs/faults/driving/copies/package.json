@@ -1,0 +1,7 @@
+{
+  "name": "driving-copies",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs driving copies"
+  }
+}

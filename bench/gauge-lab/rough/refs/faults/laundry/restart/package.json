@@ -1,0 +1,7 @@
+{
+  "name": "laundry-restart",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry restart"
+  }
+}

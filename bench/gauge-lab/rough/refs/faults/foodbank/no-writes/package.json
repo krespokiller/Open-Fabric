@@ -1,0 +1,7 @@
+{
+  "name": "foodbank-no-writes",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs foodbank no-writes"
+  }
+}

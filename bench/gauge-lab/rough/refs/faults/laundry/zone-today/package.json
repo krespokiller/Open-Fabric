@@ -1,0 +1,7 @@
+{
+  "name": "laundry-zone-today",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry zone-today"
+  }
+}

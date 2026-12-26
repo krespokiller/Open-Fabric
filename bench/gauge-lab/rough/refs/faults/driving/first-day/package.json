@@ -1,0 +1,7 @@
+{
+  "name": "driving-first-day",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs driving first-day"
+  }
+}

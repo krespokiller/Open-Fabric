@@ -1,0 +1,7 @@
+{
+  "name": "foodbank-data-copy",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs foodbank data-copy"
+  }
+}

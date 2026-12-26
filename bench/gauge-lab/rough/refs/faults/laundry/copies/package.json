@@ -1,0 +1,7 @@
+{
+  "name": "laundry-copies",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry copies"
+  }
+}

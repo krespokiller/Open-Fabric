@@ -1,0 +1,7 @@
+{
+  "name": "laundry-away",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry away"
+  }
+}

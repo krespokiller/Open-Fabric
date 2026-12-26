@@ -1,0 +1,7 @@
+{
+  "name": "laundry-callers",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry callers"
+  }
+}

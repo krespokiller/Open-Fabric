@@ -1,0 +1,7 @@
+{
+  "name": "foodbank-storm",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs foodbank storm"
+  }
+}

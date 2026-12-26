@@ -1,0 +1,7 @@
+{
+  "name": "library-sound-failfast",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs library sound-failfast"
+  }
+}

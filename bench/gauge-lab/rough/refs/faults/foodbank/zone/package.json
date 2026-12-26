@@ -1,0 +1,7 @@
+{
+  "name": "foodbank-zone",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs foodbank zone"
+  }
+}

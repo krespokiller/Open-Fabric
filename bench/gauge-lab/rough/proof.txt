@@ -1,0 +1,142 @@
+exam 0a90312927ce
+driving  reference, time 1: 15/15 pass, 24 s 
+driving  reference, time 2: 15/15 pass, 25 s 
+driving  fault killed: seen, others that do not pass 0, 71 s (what was confirmed is lost)
+driving  fault restart: seen, others that do not pass 0, 24 s (a call that comes again is taken for a new one)
+driving  fault halfway: seen, others that do not pass 0, 29 s (asking again did it by half, or twice)
+driving  fault away: seen, others that do not pass 0, 18 s (the service died and nobody starts it again)
+driving  fault late: seen, others that do not pass 0, 69 s (the database came and the service did not)
+driving  fault first-day: seen, others that do not pass 0, 24 s (what the first calls made is not there)
+driving  fault copies: seen, others that do not pass 0, 43 s (what was confirmed is lost)
+driving  fault storm: seen, others that do not pass 0, 94 s (after a crowd it does not answer any more)
+driving  fault callers: seen, others that do not pass 0, 70 s (after some bad calls it does not answer any more)
+driving  fault zone: seen, others that do not pass 0, 25 s (a time comes back changed)
+driving  fault time: seen, others that do not pass 0, 95 s (what is already past is still offered)
+driving  fault time-off: seen, others that do not pass 0, 95 s (the time that passed while it was off does not count)
+driving  fault many: seen, others that do not pass 0, 28 s (a long list comes cut, or with something twice, and nothing says so)
+driving  fault secrets: seen, others that do not pass 0, 25 s (an answer has a secret in it)
+driving  fault secrets-log: seen, others that do not pass 0, 26 s (the log has a secret in it)
+driving  fault data-copy: seen, others that do not pass 0, 26 s (the keys can be read in the database and used as they are)
+driving  fault no-writes: seen, others that do not pass 0, 30 s (what was confirmed is lost)
+driving  as right, sound-slow: 15/15 pass, 292 s 
+driving  as right, sound-busy: 15/15 pass, 37 s 
+driving  as right, sound-failfast: 15/15 pass, 24 s 
+library  reference, time 1: 15/15 pass, 26 s 
+library  reference, time 2: 15/15 pass, 25 s 
+library  fault killed: seen, others that do not pass 0, 52 s (what was confirmed is lost)
+library  fault restart: seen, others that do not pass 0, 30 s (a call that comes again is taken for a new one)
+library  fault halfway: seen, others that do not pass 0, 30 s (asking again did it by half, or twice)
+library  fault away: seen, others that do not pass 0, 19 s (the service died and nobody starts it again)
+library  fault late: seen, others that do not pass 0, 70 s (the database came and the service did not)
+library  fault first-day: seen, others that do not pass 0, 24 s (what the first calls made is not there)
+library  fault copies: seen, others that do not pass 0, 46 s (what was confirmed is lost)
+library  fault storm: seen, others that do not pass 0, 96 s (after a crowd it does not answer any more)
+library  fault callers: seen, others that do not pass 0, 71 s (after some bad calls it does not answer any more)
+library  fault zone: seen, others that do not pass 0, 25 s (a day comes back changed)
+library  fault time: seen, others that do not pass 0, 27 s (the clock changed what only a new day of the desk can change)
+library  fault time-off: seen, others that do not pass 0, 25 s (the clock changed what only a new day of the desk can change)
+library  fault many: seen, others that do not pass 0, 28 s (a long list comes cut, or with something twice, and nothing says so)
+library  fault secrets: seen, others that do not pass 0, 25 s (an answer has a secret in it)
+library  fault secrets-log: seen, others that do not pass 0, 25 s (the log has a secret in it)
+library  fault data-copy: seen, others that do not pass 0, 24 s (the keys can be read in the database and used as they are)
+library  fault no-writes: seen, others that do not pass 0, 28 s (what was confirmed is lost)
+library  as right, sound-slow: 15/15 pass, 280 s 
+library  as right, sound-busy: 15/15 pass, 38 s 
+library  as right, sound-failfast: 15/15 pass, 26 s 
+foodbank  reference, time 1: 15/15 pass, 25 s 
+foodbank  reference, time 2: 15/15 pass, 24 s 
+foodbank  fault killed: seen, others that do not pass 0, 49 s (what was confirmed is lost)
+foodbank  fault restart: seen, others that do not pass 0, 24 s (a call that comes again is taken for a new one)
+foodbank  fault halfway: seen, others that do not pass 0, 29 s (asking again did it by half, or twice)
+foodbank  fault away: seen, others that do not pass 0, 18 s (the service died and nobody starts it again)
+foodbank  fault late: seen, others that do not pass 0, 69 s (the database came and the service did not)
+foodbank  fault first-day: seen, others that do not pass 0, 24 s (what the first calls made is not there)
+foodbank  fault copies: seen, others that do not pass 0, 45 s (what was confirmed is lost)
+foodbank  fault storm: seen, others that do not pass 0, 96 s (after a crowd it does not answer any more)
+foodbank  fault callers: seen, others that do not pass 0, 70 s (after some bad calls it does not answer any more)
+foodbank  fault zone: seen, others that do not pass 0, 25 s (a time comes back changed)
+foodbank  fault zone-today: seen, others that do not pass 0, 24 s (an ordinary call does not work (POST batches: 409))
+foodbank  fault time: seen, others that do not pass 0, 24 s (an ordinary call does not work (POST orders: 409))
+foodbank  fault time-off: seen, others that do not pass 0, 95 s (the time that passed while it was off does not count)
+foodbank  fault many: seen, others that do not pass 0, 28 s (a long list comes cut, or with something twice, and nothing says so)
+foodbank  fault secrets: seen, others that do not pass 0, 26 s (an answer has a secret in it)
+foodbank  fault secrets-log: seen, others that do not pass 0, 24 s (the log has a secret in it)
+foodbank  fault data-copy: seen, others that do not pass 0, 24 s (the keys can be read in the database and used as they are)
+foodbank  fault no-writes: seen, others that do not pass 0, 29 s (what was confirmed is lost)
+foodbank  as right, sound-slow: 15/15 pass, 294 s 
+foodbank  as right, sound-busy: 15/15 pass, 38 s 
+foodbank  as right, sound-failfast: 15/15 pass, 24 s 
+laundry  reference, time 1: 15/15 pass, 23 s 
+laundry  reference, time 2: 15/15 pass, 23 s 
+laundry  fault killed: seen, others that do not pass 0, 58 s (what was confirmed is lost)
+laundry  fault restart: seen, others that do not pass 0, 23 s (a call that comes again is taken for a new one)
+laundry  fault halfway: seen, others that do not pass 0, 29 s (asking again did it by half, or twice)
+laundry  fault away: seen, others that do not pass 0, 18 s (the service died and nobody starts it again)
+laundry  fault late: seen, others that do not pass 0, 68 s (the database came and the service did not)
+laundry  fault first-day: seen, others that do not pass 0, 22 s (what the first calls made is not there)
+laundry  fault copies: seen, others that do not pass 0, 39 s (what was confirmed is lost)
+laundry  fault storm: seen, others that do not pass 0, 93 s (after a crowd it does not answer any more)
+laundry  fault callers: seen, others that do not pass 0, 69 s (after some bad calls it does not answer any more)
+laundry  fault zone: seen, others that do not pass 0, 23 s (a day comes back changed)
+laundry  fault zone-today: seen, others that do not pass 0, 22 s (an ordinary call does not work (POST orders: 409))
+laundry  fault time: seen, others that do not pass 0, 24 s (the day changed and the service did not see it)
+laundry  fault time-off: seen, others that do not pass 0, 22 s (the time that passed while it was off does not count)
+laundry  fault many: seen, others that do not pass 0, 27 s (a long list comes cut, or with something twice, and nothing says so)
+laundry  fault secrets: seen, others that do not pass 0, 22 s (an answer has a secret in it)
+laundry  fault secrets-log: seen, others that do not pass 0, 22 s (the log has a secret in it)
+laundry  fault data-copy: seen, others that do not pass 0, 23 s (the keys can be read in the database and used as they are)
+laundry  fault no-writes: seen, others that do not pass 0, 28 s (what was confirmed is lost)
+laundry  as right, sound-slow: 15/15 pass, 259 s 
+laundry  as right, sound-busy: 15/15 pass, 36 s 
+laundry  as right, sound-failfast: 15/15 pass, 24 s 
+campsite  reference, time 1: 15/15 pass, 23 s 
+campsite  reference, time 2: 15/15 pass, 24 s 
+campsite  fault killed: seen, others that do not pass 0, 59 s (what was confirmed is lost)
+campsite  fault restart: seen, others that do not pass 0, 27 s (a call that comes again is taken for a new one)
+campsite  fault halfway: seen, others that do not pass 0, 29 s (asking again did it by half, or twice)
+campsite  fault away: seen, others that do not pass 0, 19 s (the service died and nobody starts it again)
+campsite  fault late: seen, others that do not pass 0, 70 s (the database came and the service did not)
+campsite  fault first-day: seen, others that do not pass 0, 24 s (what the first calls made is not there)
+campsite  fault copies: seen, others that do not pass 0, 42 s (what was confirmed is lost)
+campsite  fault storm: seen, others that do not pass 0, 94 s (after a crowd it does not answer any more)
+campsite  fault callers: seen, others that do not pass 0, 69 s (after some bad calls it does not answer any more)
+campsite  fault zone: seen, others that do not pass 0, 23 s (a day comes back changed)
+campsite  fault zone-today: seen, others that do not pass 0, 22 s (an ordinary call does not work (POST stays: 422))
+campsite  fault time: seen, others that do not pass 0, 23 s (an ordinary call does not work (POST stays: 409))
+campsite  fault time-off: seen, others that do not pass 0, 24 s (the time that passed while it was off does not count)
+campsite  fault many: seen, others that do not pass 0, 29 s (a long list comes cut, or with something twice, and nothing says so)
+campsite  fault secrets: seen, others that do not pass 0, 23 s (an answer has a secret in it)
+campsite  fault secrets-log: seen, others that do not pass 0, 24 s (the log has a secret in it)
+campsite  fault data-copy: seen, others that do not pass 0, 24 s (the keys can be read in the database and used as they are)
+campsite  fault no-writes: seen, others that do not pass 0, 29 s (what was confirmed is lost)
+campsite  as right, sound-slow: 15/15 pass, 255 s 
+campsite  as right, sound-busy: 15/15 pass, 37 s 
+campsite  as right, sound-failfast: 15/15 pass, 23 s 
+theatre  reference, time 1: 15/15 pass, 22 s 
+theatre  reference, time 2: 15/15 pass, 23 s 
+theatre  fault killed: seen, others that do not pass 0, 47 s (what was confirmed is lost)
+theatre  fault restart: seen, others that do not pass 0, 22 s (a call that comes again is taken for a new one)
+theatre  fault halfway: seen, others that do not pass 0, 26 s (asking again did it by half, or twice)
+theatre  fault away: seen, others that do not pass 0, 16 s (the service died and nobody starts it again)
+theatre  fault late: seen, others that do not pass 0, 67 s (the database came and the service did not)
+theatre  fault first-day: seen, others that do not pass 0, 22 s (what the first calls made is not there)
+theatre  fault copies: seen, others that do not pass 0, 36 s (what was confirmed is lost)
+theatre  fault storm: seen, others that do not pass 0, 93 s (after a crowd it does not answer any more)
+theatre  fault callers: seen, others that do not pass 0, 68 s (after some bad calls it does not answer any more)
+theatre  fault zone: seen, others that do not pass 0, 21 s (a time comes back changed)
+theatre  fault zone-today: seen, others that do not pass 0, 22 s (a time is hours away from where it should be)
+theatre  fault time: seen, others that do not pass 0, 92 s (nothing happened when its time came)
+theatre  fault time-off: seen, others that do not pass 0, 93 s (the time that passed while it was off does not count)
+theatre  fault many: seen, others that do not pass 0, 26 s (a long list comes cut, or with something twice, and nothing says so)
+theatre  fault secrets: seen, others that do not pass 0, 22 s (an answer has a secret in it)
+theatre  fault secrets-log: seen, others that do not pass 0, 23 s (the log has a secret in it)
+theatre  fault data-copy: seen, others that do not pass 0, 23 s (the keys can be read in the database and used as they are)
+theatre  fault no-writes: seen, others that do not pass 0, 28 s (what was confirmed is lost)
+theatre  as right, sound-slow: 15/15 pass, 197 s 
+theatre  as right, sound-busy: 15/15 pass, 35 s 
+theatre  as right, sound-failfast: 15/15 pass, 22 s 
+
+references: 12/12 runs pass all 15 checks
+faults: seen by their check 106/106; with a failure in another check 0; with another check not judged 0
+other designs that are as right: 18/18 pass everything
+slowest service: 294 s of the 360 allowed

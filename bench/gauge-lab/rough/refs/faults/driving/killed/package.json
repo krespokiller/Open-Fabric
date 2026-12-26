@@ -1,0 +1,7 @@
+{
+  "name": "driving-killed",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs driving killed"
+  }
+}

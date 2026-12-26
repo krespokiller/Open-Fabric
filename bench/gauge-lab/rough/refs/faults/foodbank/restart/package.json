@@ -1,0 +1,7 @@
+{
+  "name": "foodbank-restart",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs foodbank restart"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "campsite-sound-busy",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs campsite sound-busy"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "campsite-first-day",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs campsite first-day"
+  }
+}

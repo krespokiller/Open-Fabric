@@ -1,0 +1,7 @@
+{
+  "name": "laundry-killed",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry killed"
+  }
+}

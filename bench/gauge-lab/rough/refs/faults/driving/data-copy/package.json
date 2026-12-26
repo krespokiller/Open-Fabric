@@ -1,0 +1,7 @@
+{
+  "name": "driving-data-copy",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs driving data-copy"
+  }
+}

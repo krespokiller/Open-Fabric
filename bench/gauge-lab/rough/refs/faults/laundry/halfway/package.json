@@ -1,0 +1,7 @@
+{
+  "name": "laundry-halfway",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry halfway"
+  }
+}

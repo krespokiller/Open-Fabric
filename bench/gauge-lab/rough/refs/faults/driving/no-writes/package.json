@@ -1,0 +1,7 @@
+{
+  "name": "driving-no-writes",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs driving no-writes"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "laundry-many",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry many"
+  }
+}

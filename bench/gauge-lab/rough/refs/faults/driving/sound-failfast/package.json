@@ -1,0 +1,7 @@
+{
+  "name": "driving-sound-failfast",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs driving sound-failfast"
+  }
+}

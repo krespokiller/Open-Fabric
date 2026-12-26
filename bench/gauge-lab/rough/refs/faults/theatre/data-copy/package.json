@@ -1,0 +1,7 @@
+{
+  "name": "theatre-data-copy",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs theatre data-copy"
+  }
+}

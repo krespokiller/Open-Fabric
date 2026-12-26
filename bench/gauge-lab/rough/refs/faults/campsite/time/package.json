@@ -1,0 +1,7 @@
+{
+  "name": "campsite-time",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs campsite time"
+  }
+}

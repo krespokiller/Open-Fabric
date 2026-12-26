@@ -1,0 +1,7 @@
+{
+  "name": "theatre-zone-today",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs theatre zone-today"
+  }
+}

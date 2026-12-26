@@ -1,0 +1,7 @@
+{
+  "name": "theatre-sound-slow",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs theatre sound-slow"
+  }
+}

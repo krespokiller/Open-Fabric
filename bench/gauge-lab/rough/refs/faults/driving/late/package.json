@@ -1,0 +1,7 @@
+{
+  "name": "driving-late",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs driving late"
+  }
+}

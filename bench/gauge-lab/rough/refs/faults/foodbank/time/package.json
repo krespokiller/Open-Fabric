@@ -1,0 +1,7 @@
+{
+  "name": "foodbank-time",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs foodbank time"
+  }
+}

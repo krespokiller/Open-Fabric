@@ -1,0 +1,2 @@
+exam 0a90312927ce: the references on other days (Sundays, ends of a month and of a year, summer, the 29th of February) and at other hours
+54/54 runs pass the eight checks where days matter

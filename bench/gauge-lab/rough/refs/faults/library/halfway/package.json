@@ -1,0 +1,7 @@
+{
+  "name": "library-halfway",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs library halfway"
+  }
+}

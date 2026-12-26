@@ -1,0 +1,7 @@
+{
+  "name": "library-secrets-log",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs library secrets-log"
+  }
+}

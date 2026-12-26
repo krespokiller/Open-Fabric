@@ -1,0 +1,7 @@
+{
+  "name": "laundry-sound-slow",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry sound-slow"
+  }
+}

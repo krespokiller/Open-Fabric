@@ -1,0 +1,7 @@
+{
+  "name": "theatre-many",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs theatre many"
+  }
+}

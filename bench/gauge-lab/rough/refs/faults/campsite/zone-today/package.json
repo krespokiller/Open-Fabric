@@ -1,0 +1,7 @@
+{
+  "name": "campsite-zone-today",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs campsite zone-today"
+  }
+}

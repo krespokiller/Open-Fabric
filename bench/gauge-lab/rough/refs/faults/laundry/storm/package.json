@@ -1,0 +1,7 @@
+{
+  "name": "laundry-storm",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry storm"
+  }
+}

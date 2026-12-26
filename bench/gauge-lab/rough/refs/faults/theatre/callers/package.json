@@ -1,0 +1,7 @@
+{
+  "name": "theatre-callers",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs theatre callers"
+  }
+}

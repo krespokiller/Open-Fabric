@@ -1,0 +1,7 @@
+{
+  "name": "library-late",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs library late"
+  }
+}

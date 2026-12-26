@@ -1,0 +1,7 @@
+{
+  "name": "campsite-data-copy",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs campsite data-copy"
+  }
+}

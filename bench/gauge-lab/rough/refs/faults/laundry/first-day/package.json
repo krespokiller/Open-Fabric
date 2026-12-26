@@ -1,0 +1,7 @@
+{
+  "name": "laundry-first-day",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry first-day"
+  }
+}

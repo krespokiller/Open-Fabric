@@ -1,0 +1,7 @@
+{
+  "name": "driving-many",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs driving many"
+  }
+}

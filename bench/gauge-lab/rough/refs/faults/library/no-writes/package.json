@@ -1,0 +1,7 @@
+{
+  "name": "library-no-writes",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs library no-writes"
+  }
+}

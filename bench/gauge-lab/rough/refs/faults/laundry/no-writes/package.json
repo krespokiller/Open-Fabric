@@ -1,0 +1,7 @@
+{
+  "name": "laundry-no-writes",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry no-writes"
+  }
+}

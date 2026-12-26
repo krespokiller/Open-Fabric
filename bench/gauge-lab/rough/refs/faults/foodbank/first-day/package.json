@@ -1,0 +1,7 @@
+{
+  "name": "foodbank-first-day",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs foodbank first-day"
+  }
+}

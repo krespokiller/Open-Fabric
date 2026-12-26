@@ -1,0 +1,7 @@
+{
+  "name": "laundry-late",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry late"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "campsite-secrets-log",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs campsite secrets-log"
+  }
+}

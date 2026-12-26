@@ -1,0 +1,7 @@
+{
+  "name": "library-data-copy",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs library data-copy"
+  }
+}

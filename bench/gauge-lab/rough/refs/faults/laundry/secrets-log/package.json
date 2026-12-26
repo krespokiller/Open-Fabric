@@ -1,0 +1,7 @@
+{
+  "name": "laundry-secrets-log",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs laundry secrets-log"
+  }
+}

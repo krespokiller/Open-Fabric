@@ -1,0 +1,7 @@
+{
+  "name": "theatre-time",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs theatre time"
+  }
+}

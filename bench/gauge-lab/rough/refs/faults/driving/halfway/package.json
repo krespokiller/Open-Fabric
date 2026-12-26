@@ -1,0 +1,7 @@
+{
+  "name": "driving-halfway",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs driving halfway"
+  }
+}

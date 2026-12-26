@@ -1,0 +1,7 @@
+{
+  "name": "driving-secrets-log",
+  "private": true,
+  "scripts": {
+    "start": "node ../../../engine.mjs driving secrets-log"
+  }
+}
