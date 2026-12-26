@@ -1,23 +1,25 @@
 # E33: The chassis against one sentence
 
-**Running since 2026-12-26.** In [E30](../E30-chassis/README.md) every service built on the sealed chassis was whole and half of those from scratch were. All of that gain is one kind of mistake, dates that do not exist, and [E32](../E32-rough-treatment/README.md) looked for a second one and did not find it. One sentence in the request may do the same for nothing. This experiment decides if the chassis keeps its place for services of this size: six businesses that nobody has used, the chassis repaired, harder exams, and the sentence as its rival.
+**The rule cannot decide, and the chassis fails its limit of cost.** 24 of 36 services on the chassis are whole and 17 of 36 with the sentence: 19 points, which luck could still give (p = 0.07). It costs 2.4 times the sentence, and 1.5 was the most allowed. The causes of the failures are being read.
+
+In [E30](../E30-chassis/README.md) every service built on the sealed chassis was whole and half of those from scratch were. All of that gain is one kind of mistake, dates that do not exist, and [E32](../E32-rough-treatment/README.md) looked for a second one and did not find it. One sentence in the request may do the same for nothing. This experiment decides if the chassis keeps its place for services of this size: six businesses that nobody has used, the chassis repaired, harder exams, and the sentence as its rival.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`. Proposed by the assistant on 2026-12-26 |
+| Status | `reported`, the causes pending. Proposed by the assistant on 2026-12-26 |
 | Kind | exploratory: the owner has not confirmed the thesis or the rule. The rule was written before any build and is applied as it is |
-| Dates | The builds started on 2026-12-26 |
+| Dates | 2026-12-26 |
 | Theses | T34, in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ2 Assembly |
 | Scope | Claude Code with Haiku, Next.js, complete briefs, six businesses |
 | Tag and hash | No tag. Harness hash `0bf1e947f6297ae5`… |
-| Data | The simulation of the size: [`data/power.py`](data/power.py). The score: [`data/score.py`](data/score.py) |
+| Data | The 84 services: [`data/services.csv`](data/services.csv). The simulation of the size: [`data/power.py`](data/power.py). The score: [`data/score.py`](data/score.py). The cost: [`data/cost.py`](data/cost.py) |
 
 ## 1. Verdict per thesis
 
 | Thesis | Claim | Primary comparison and criterion | Verdict | Reason |
 | --- | --- | --- | --- | --- |
-| T34 | With a complete brief, a service built on the sealed chassis is whole more often than one from scratch with one sentence about dates | `chassis` against `sentence`, whole services, the default rule of [`docs/method.md`](../../docs/method.md) with one look and d* = 20 points. Proposed by the assistant | none yet | Not run |
+| T34 | With a complete brief, a service built on the sealed chassis is whole more often than one from scratch with one sentence about dates | `chassis` against `sentence`, whole services, the default rule of [`docs/method.md`](../../docs/method.md) with one look and d* = 20 points. Proposed by the assistant | `undecidable` | 24 of 36 against 17 of 36. Difference 19.4 points, from 0.3 to 36.7; p = 0.071. The limit is over 20 points, so it is not refuted, and p is over 0.05, so it is not supported |
 
 ## 2. Design
 
@@ -123,6 +125,25 @@ Four services on used material, the building and the canteen, whose briefs lack 
 ### The builds
 
 The 84 were built on 2026-12-26, from 06:50 to about 19:10 UTC, for 20.40 dollars. All 84 build and pass the checks that the agent can see. The script that gives the verdict, [`data/score.py`](data/score.py), was written and [tested on invented results](data/score_test.py) with about 35 of the 84 services built and none split by arm. It gives nothing while a service or its rough treatment is missing.
+
+### The score (2026-12-26)
+
+| | `sentence` | `chassis` | `scratch` |
+| --- | --- | --- | --- |
+| **Whole services** | **17 of 36** | **24 of 36** | 7 of 12 |
+| Lending, collections, payouts, marketplace, salon, rides | 3, 3, 4, 4, 1, 2 | 3, 2, 6, 4, 3, 6 | 2, 1, 2, 1, 0, 1 |
+| Whole without the rough treatment | 21 | 27 | 7 |
+| Checks of rules passed | 2,117 of 2,136 | 2,129 of 2,136 | 710 of 712 |
+| Checks of hazards passed | 998 of 1,008 | 1,001 of 1,008 | 333 of 336 |
+| Checks of rough treatment failed, of 20 for each service | 8 | 6 | 2 |
+| Median cost, dollars | 0.143 | 0.344 | 0.164 |
+
+- **Without the rough treatment** the answer is the same: 16.7 points, p = 0.10, `undecidable`. No check was left unjudged.
+- **The limit of cost is broken:** 2.40 times, and 1.5 was the most.
+- **The assistant expected** 85% and 92%. The order was right and the level was not: 47% and 67%. Services from scratch and with the sentence fail about one check of each hundred, and one is enough not to be whole.
+- **One failure is only of the chassis:** the same check of rough treatment, in 6 of 36 services and in none of the other 48.
+
+**Why it costs so much more than in E30, where it was 1.24 times.** Haiku 5.5 charges five times more for a request with over 100,000 tokens of context. Every service of the chassis goes over that, with 70% of its requests; with the sentence it is 32 of 36 services and 32% of the requests. All at the low price, the medians would be 0.085 and 0.108 dollars, 1.27 times ([`data/cost.py`](data/cost.py)). The library is read into the context, and the context is what costs.
 
 ## 5. Deviations
 
