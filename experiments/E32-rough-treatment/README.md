@@ -1,12 +1,12 @@
 # E32: Treat the finished services rough
 
-**Run; the audit of its result is under way.** Nearly every service passes nearly everything, from scratch too: 268 of 270 checks from scratch, 270 of 270 with the chassis. By the rule, the chassis is not shown to protect from anything more than a bad date. The result is far from what the assistant expected, so another agent is checking that the exam is not blind to these services before anything is concluded.
+**Reported. The chassis is not shown to protect from anything more than a bad date, and in one thing it is worse.** Nearly every service passes nearly everything, from scratch too: 268 of 270 checks from scratch, 270 of 270 with the chassis. An audit made after seeing that result says what it is worth: the services do withstand these disturbances, but the exam does not see every fault, so it is no proof that they are 99% sound and it cannot rank the arms. The audit also confirms a fault that the exam does not look for, and that comes from the library itself: **the 18 services of the chassis keep a new person's key readable in the database** when the call that creates it carries an idempotency key. Among the other 36 services, 2 do the same.
 
 On the chassis of [E30](../E30-chassis/README.md) 18 of 18 services passed both exams whole, against 9 from scratch, and then the reading of the failures showed that the whole gain is one mistake: dates that do not exist. The exams do not look at a restart, a database that goes down, how secrets are kept and other things that happen to a service in use. The 54 services are kept, so they can be looked at again without paying for any build. This experiment asks if the chassis protects from anything more than a bad date.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`: both passes done on 2026-12-26, audit under way. Proposed by the assistant on 2026-12-25 |
+| Status | `reported` on 2026-12-26. Proposed by the assistant on 2026-12-25 |
 | Kind | exploratory, after seeing the result of E30 |
 | Theses | None |
 | Research questions | RQ2 Assembly |
@@ -87,18 +87,36 @@ First pass, 15 checks in each of 18 services per arm. Data, check by check: [`da
 | --- | --- |
 | Does the chassis protect from more than a bad date? | **No**: 0.7 points above `scratch`, where 15 were asked, and under 5 |
 | Is it the code and not the words? | **No**: 0.8 points above `advice`, 9.6 with the unjudged as failures; 10 were asked |
-| Where does the chassis fail? | In no kind |
+| Where does the chassis fail? | In no kind of the exam. In one thing that the exam does not look for: see the audit |
+
+### What the result is worth
+
+The audit is in [`data/audit.md`](data/audit.md). Its author, another agent, had read the exam.
+
+| What it looked at | What it found |
+| --- | --- |
+| The command that runs the exam | Sound: each service ran with its own code and its own database. In two checks traced on the 54 services, every disturbance landed |
+| 47 faults put in copies of six services | 28 seen by their own check, 3 by another, 2 harmless, 3 of the first day not judged or left to luck, and **11 pass the 15 checks**. It is not a rate of detection: some faults were written expecting them to pass |
+| The weakest checks | "The first day", "two copies at once", "everybody at once" and "difficult callers" |
+| The 24 checks not judged | Mainly a weakness of the exam. The two services refuse an input above a limit that they made up, and the exam goes over it. With that limit raised in a copy, both pass the 15 checks, twice |
+| The four failures | All real: a service that never comes back if the database arrives later than it, one that a few callers can block, and two that cut a list and do not say so |
+| The answers that the library keeps | Kept as they are, in the 18 services of `chassis`. When the call that creates a person carries an idempotency key, that person's key can be read in the database. The briefs do not ask for that header there. If the exam made that call, `chassis` would go from the arm with no failure to the arm with the most |
 
 ## 5. Deviations
 
-- **An audit added on 2026-12-26, after seeing the result.** The assistant expected 60%, 75% and 75%. The exam had been proved on references written by its own author, not on these services, and a result at the ceiling cannot tell a sound service from a blind exam. Another agent puts faults in copies of six of the 54 services, looks at why two could not be judged, and at the four failures. The results above do not change with it; what can be concluded from them does.
+- **An audit added on 2026-12-26, after seeing the result.** The assistant expected 60%, 75% and 75%. The exam had been proved on references written by its own author, not on these services, and a result at the ceiling cannot tell a sound service from a blind exam. Another agent put faults in copies of six of the 54 services, and looked at why two could not be judged and at the four failures. The results above do not change with it; what can be concluded from them does.
 
 ## 6. Limits
 
 - The question comes from the result of E30, on the same services. It says where to look, and proves nothing about new ones.
 - The assistant knows the list of the chassis, and a reviewer had told it which things the old exams do not see. The author of the new one does not know either.
 - One machine and one copy of each service.
+- A result at the ceiling cannot separate arms. A harder exam could, in either direction.
+- The faults of the audit were put in 6 of the 54 services.
 
 ## 7. What changes
 
-Nothing yet.
+- **What the chassis has shown so far is one thing: no dates that do not exist.** With a brief that says everything, Haiku writes from scratch small services that stand up to this treatment.
+- **The library is repaired before anybody builds on it again:** the kept answers first, and the other faults of [E30](../E30-chassis/README.md).
+- **The exam is made harder before the confirmation,** in the places where the audit found it weak, and proved again. The new version is not used to judge E32 again.
+- **The confirmation needs the cheapest rival:** writing from scratch with one sentence about dates. If that is level with the chassis, the chassis has no place in services of this size, and its worth would have to be looked for in what they do not have: size, changes over the years, real providers and screens.

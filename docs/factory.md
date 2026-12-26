@@ -39,6 +39,8 @@ The test at the top of this page stays as it is: if an agent is writing common c
 
 **Result, 2026-12-25:** the page does not do the same. 18 of 18 services pass both exams whole on the chassis, 9 from scratch and 11 with the page, and the chassis costs 1.24 times what from scratch does. The correction holds for the server, with a complete brief, Haiku and Next.js. All the failures of hazards from scratch are one kind of mistake, a date that does not exist, so one sentence may do much of the same; that is what comes next. It is exploratory, and it says nothing of screens, files or start-up, which the chassis does not have yet.
 
+**Result, 2026-12-26:** [E32](../experiments/E32-rough-treatment/README.md) treated the 54 services rough, and the ones from scratch stood up to it as well as the ones on the chassis (99.3% and 100% of the checks). So the gain shown is the dates and nothing else, and the library has a fault of its own: a person's key can stay readable among the answers it keeps. A shared part spreads its mistakes as well as its virtues: that one is in 18 services of 18. The chassis has not earned its station yet. It has to win against one sentence about dates, on businesses that nobody has used.
+
 The engine is not thrown away. It passes its gauge and an attacker, and its mechanisms are what a chassis is made of. No more is built on its sheet for now.
 
 ## The platform and the order
