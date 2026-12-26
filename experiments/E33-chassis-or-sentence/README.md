@@ -65,8 +65,8 @@ The businesses are lending, collections, payouts, marketplace, salon and rides. 
 | --- | --- |
 | The library works | Its own tests, and an inspector who is not its author, before any build |
 | The author of the library is blind | It is told the faults that E30 published, and no exam, brief or result |
-| The exams can be passed and see the fault | References and planted faults for the rules, the hazards and the rough treatment, before any build |
-| The rough treatment sees what the audit of E32 found that it did not | A harder version, proved on references and on copies of services of E30, before any build |
+| The exams can be passed and see the fault | References and planted faults: for the rules and the hazards before any build, for the rough treatment before it touches any service |
+| The rough treatment sees what the audit of E32 found that it did not | A harder version by the author of the first, who is told the kinds of fault that escaped, in general terms. It is proved on references and frozen before it touches any of the 84 services. The builds may start before: its author sees no service and no result, and the assistant changes nothing of it after seeing one |
 | The sentence gives no value of an exam | It has no example. The leak check runs on it |
 | The builder does not see the exams | The sandbox hides every checkout of the repository |
 | Used material first | One service of `sentence` and one of `chassis` on two businesses already used. They count for nothing |
@@ -101,7 +101,7 @@ Not run yet.
 
 ## 5. Deviations
 
-None yet.
+- Changed on 2026-12-26 before any build: the first text asked for the harder exam before the builds, and proved also on copies of services of E30. It takes hours, and nothing is lost by building meanwhile.
 
 ## 6. Limits
 
