@@ -1,0 +1,7 @@
+{
+  "name": "salon",
+  "private": true,
+  "scripts": {
+    "start": "node ../engine.mjs salon"
+  }
+}

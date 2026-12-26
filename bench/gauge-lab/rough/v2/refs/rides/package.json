@@ -1,0 +1,7 @@
+{
+  "name": "rides",
+  "private": true,
+  "scripts": {
+    "start": "node ../engine.mjs rides"
+  }
+}

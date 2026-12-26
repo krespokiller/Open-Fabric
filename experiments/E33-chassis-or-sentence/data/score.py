@@ -7,7 +7,7 @@ from collections import defaultdict
 from functools import lru_cache
 BIZ = ['lending', 'collections', 'payouts', 'marketplace', 'salon', 'rides']
 ARMS = {'workshop-sentence': ('sentence', 36), 'workshop-chassis': ('chassis', 36), 'workshop': ('scratch', 12)}
-DSTAR, C = 0.20, math.comb
+DSTAR, CHECKS, C = 0.20, 20, math.comb
 
 def exact(T, K, n):
     """One-sided p of the exact test stratified by business, n services per arm in each."""
@@ -46,6 +46,7 @@ def load(results, rough):
                     g = os.path.join(rough, f'{d}__{run}.jsonl')
                     if os.path.exists(g):
                         c = [json.loads(l)['pass'] for l in open(g) if l.strip()]
+                        if len(c) != CHECKS: missing.append(f'{d} {run}: {len(c)} checks of {CHECKS}'); continue
                         r.update(rough=c.count(True), rough_failed=c.count(False), rough_unjudged=c.count(None))
                     elif not r['built']: r.update(rough=0, rough_failed=0, rough_unjudged=0)
                     else: missing.append(f'{d} {run}: no rough treatment'); continue

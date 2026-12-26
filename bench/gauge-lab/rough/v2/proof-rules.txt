@@ -1,0 +1,11 @@
+exam 0695d6fefcb1: services with one rule of their brief left out, 60 of 216, by lot; all checks but late
+payouts rule:r27: time: not judged (not judged: it does the same before the time goes by)
+lending rule:r29: time: not judged (not judged: it does the same before the time goes by)
+salon rule:r18: time: not judged (not judged: it does the same before the time goes by)
+collections rule:r35: time: not judged (not judged: it does the same before the time goes by)
+collections rule:r16: time: not judged (not judged: it does the same before the time goes by)
+collections rule:r27: time: not judged (not judged: it does the same before the time goes by)
+payouts rule:r30: time: not judged (not judged: it does the same before the time goes by)
+salon rule:r21: time: not judged (not judged: it does the same before the time goes by)
+
+with no failure here 60/60; failures by check {}; not judged by check {"time":8}

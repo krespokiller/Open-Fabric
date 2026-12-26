@@ -1,0 +1,2 @@
+exam 0695d6fefcb1: the references on other days (Sundays, ends of a month and of a year, summer, the 29th of February) and at other hours, all checks but late
+54/54 runs pass the 19 checks; in 54 every part of every check could be asked

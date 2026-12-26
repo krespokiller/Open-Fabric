@@ -1,0 +1,7 @@
+{
+  "name": "collections",
+  "private": true,
+  "scripts": {
+    "start": "node ../engine.mjs collections"
+  }
+}

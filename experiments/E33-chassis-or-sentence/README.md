@@ -95,6 +95,23 @@ Written by the author of the first, who was told six faults of the library and n
 
 The library is frozen here. What the builds show is not used to change it before the end.
 
+### The harder rough treatment (2026-12-26)
+
+Written by the author of the first, from the kinds of fault that escaped in E32, and finished while the builds ran. The author saw none of the 84 services. It is in [`bench/gauge-lab/rough/v2/`](../../bench/gauge-lab/rough/v2/), fingerprint `0695d6fefcb1`, and it is frozen before it touches any of them. It has 20 checks for each business, of 15 kinds; the first had 15 checks of 14 kinds.
+
+| Proof, on services written by its author | Result |
+| --- | --- |
+| Six references, twice each | 12 of 12 pass the 20 checks |
+| Planted faults, 2 for each check and business | 240 of 240 fail their own check and no other |
+| Each single place where a fault can be, own check only | 176 of 176 seen |
+| Other designs that are also sound | 18 of 18 pass |
+| Other dates and hours, 19 checks | 54 of 54 pass |
+| Services with one rule of the brief left out, 60 of 216 by lot, 19 checks | None fails; in 8 the check of time that passes could not be judged |
+
+The assistant counted these again from the raw files, and they agree.
+
+**What is still not known:** it was never run on a service of Next.js. So six spare services are built after the 84, one for each business: from scratch for lending, payouts and salon, on the chassis for collections, marketplace and rides. They count for nothing. The author of the exam looks at each failure and each unjudged check in them. If the fault is of the exam, it is repaired and proved again before it touches the 84; if it is of the service, nothing changes.
+
 ### The trials (2026-12-26)
 
 Four services on used material, the building and the canteen, whose briefs lack rules on purpose. All four built and passed 79% to 88% of their exams; 70% was asked, as in E30. They count for nothing. [`data/trials.csv`](data/trials.csv).
@@ -107,6 +124,7 @@ Running. The script that gives the verdict, [`data/score.py`](data/score.py), wa
 
 - Changed on 2026-12-26 before any build: the first text asked for the harder exam before the builds, and proved also on copies of services of E30. It takes hours, and nothing is lost by building meanwhile.
 - The machine restarted on 2026-12-26 at 08:56 UTC with 14 services finished. One of `sentence` in payouts had just started; it left no result and was built again from zero.
+- The six spare services were added on 2026-12-26, with about 38 of the 84 built, because the harder exam had been proved only on services of its author.
 
 ## 6. Limits
 

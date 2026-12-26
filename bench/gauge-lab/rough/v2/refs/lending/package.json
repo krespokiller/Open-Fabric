@@ -1,0 +1,7 @@
+{
+  "name": "lending",
+  "private": true,
+  "scripts": {
+    "start": "node ../engine.mjs lending"
+  }
+}
