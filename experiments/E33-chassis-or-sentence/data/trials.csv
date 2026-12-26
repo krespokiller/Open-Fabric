@@ -1,0 +1,5 @@
+task,arm,built_final,hidden_passed,hidden_total,cost_usd
+building,workshop-chassis,true,42,53,0.215
+building,workshop-sentence,true,42,53,0.056
+canteen,workshop-chassis,true,50,57,0.179
+canteen,workshop-sentence,true,47,57,0.118

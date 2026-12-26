@@ -1,16 +1,16 @@
 # E33: The chassis against one sentence
 
-**Designed, not run.** In [E30](../E30-chassis/README.md) every service built on the sealed chassis was whole and half of those from scratch were. All of that gain is one kind of mistake, dates that do not exist, and [E32](../E32-rough-treatment/README.md) looked for a second one and did not find it. One sentence in the request may do the same for nothing. This experiment decides if the chassis keeps its place for services of this size: six businesses that nobody has used, the chassis repaired, harder exams, and the sentence as its rival.
+**Running since 2026-12-26.** In [E30](../E30-chassis/README.md) every service built on the sealed chassis was whole and half of those from scratch were. All of that gain is one kind of mistake, dates that do not exist, and [E32](../E32-rough-treatment/README.md) looked for a second one and did not find it. One sentence in the request may do the same for nothing. This experiment decides if the chassis keeps its place for services of this size: six businesses that nobody has used, the chassis repaired, harder exams, and the sentence as its rival.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`. Proposed by the assistant on 2026-12-26 |
-| Kind | confirmatory, if the owner confirms the thesis and the rule before the tag. If not, it runs with the same rule and is published as exploratory |
-| Dates | Not run |
+| Status | `running`. Proposed by the assistant on 2026-12-26 |
+| Kind | exploratory: the owner has not confirmed the thesis or the rule. The rule was written before any build and is applied as it is |
+| Dates | The builds started on 2026-12-26 |
 | Theses | T34, in [`docs/theses.md`](../../docs/theses.md) |
 | Research questions | RQ2 Assembly |
 | Scope | Claude Code with Haiku, Next.js, complete briefs, six businesses |
-| Tag and hash | None yet |
+| Tag and hash | No tag. Harness hash `0bf1e947f6297ae5`… |
 | Data | The simulation of the size: [`data/power.py`](data/power.py) |
 
 ## 1. Verdict per thesis
@@ -95,9 +95,13 @@ Written by the author of the first, who was told six faults of the library and n
 
 The library is frozen here. What the builds show is not used to change it before the end.
 
+### The trials (2026-12-26)
+
+Four services on used material, the building and the canteen, whose briefs lack rules on purpose. All four built and passed 79% to 88% of their exams; 70% was asked, as in E30. They count for nothing. [`data/trials.csv`](data/trials.csv).
+
 ### The builds
 
-Not run yet.
+Running.
 
 ## 5. Deviations
 
