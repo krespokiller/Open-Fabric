@@ -1,10 +1,10 @@
 # E36: is it easier to correct than to remember?
 
-**Not decided yet: designed on 2026-12-26, before it runs.**
+**Hardly. With a written proposal to correct, the order holds 43% of the rules, and without it 39%. The rule asked for 10 points more. It does no harm, costs a cent and no more rounds, and it is not the answer.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses how the first station of the line works |
 | Scope | Haiku as the one who takes the order and as the client, the four businesses of E35 |
 | Proposed by | The assistant, on 2026-12-26. The owner has not confirmed it |
@@ -36,3 +36,26 @@
 - **The client corrects because it is a model that compares with its notes.** A person who reads two pages in a hurry lets things pass. This measures the most that it can give.
 - The step was written after seeing that E35 did not reach its rule, on the same four businesses, of which only counts were seen.
 - A rule that the workshop guesses right counts as said, although the client did not say it. For the builder it is the same.
+
+## 5. Results (2026-12-26)
+
+Marks in [`data/marks.csv`](data/marks.csv), count in [`data/score.py`](data/score.py), written before any mark was seen.
+
+| | `plain` | `propose` |
+| --- | --- | --- |
+| **Rules said whole in the order** | **39.4%** | **42.9%** |
+| In part, wrong, absent | 9.2, 5.0, 46.5 | 11.0, 4.3, 41.8 |
+| Laundry, marketplace, rides, vet | 29, 53, 49, 24 | 29, 58, 50, 32 |
+
+- **By the rule it is not taken:** 3.5 points more, and not 10. It is more in three businesses of four, by little.
+- **What was supposed did no harm:** the rules said wrong did not grow.
+- **The marks are steady.** Two readers agree in 288 of 292 on whether the rule is there. The orders of `plain`, marked in E35 by other readers, get the same answer in 267 of 282.
+- The assistant expected 60% and was wrong. What is absent stays absent: the proposal does not mention it, so there is nothing to correct.
+
+## 6. Deviations
+
+- One reader left the sentences of one order without exact words of it, so its name could not be checked by its quotes. The second reader of that business gives the same marks for it.
+
+## 7. What changes
+
+Nothing is taken. Before a fourth attempt, somebody has to look at what is missing and why, also whether the client that is simulated answers "it does not matter to me" to things that its notes do say.
