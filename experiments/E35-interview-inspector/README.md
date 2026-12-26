@@ -1,10 +1,10 @@
 # E35: does an inspector make the interview complete?
 
-**Not decided yet: designed on 2026-12-26, before it runs.**
+**No, not enough. With an inspector the order holds 47% of the rules and without it 39%. The rule asked for 10 points more and it is 8.5, for more than twice the rounds of questions. Reading it again alone gives 44%. The interview stays as it was: asking more is not the way.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses how the first station of the line works |
 | Scope | Haiku as the one who takes the order and as the client, four businesses |
 | Proposed by | The assistant, on 2026-12-26. The owner has not confirmed it |
@@ -42,3 +42,30 @@ In [E34](../E34-first-whole-line/README.md) a talk of 4 to 8 rounds took to the 
 - The rules were written by models. They hold details that many owners would not care for.
 - It measures the order, not the application.
 - The client is a model: it does not get tired and it answers everything.
+
+## 5. Results (2026-12-26)
+
+Marks in [`data/marks.csv`](data/marks.csv), talks in [`data/talks.csv`](data/talks.csv), count in [`data/score.py`](data/score.py), written before any mark was seen.
+
+| | `plain` | `again` | `inspect` |
+| --- | --- | --- | --- |
+| **Rules said whole in the order** | **39.0%** | **43.6%** | **47.5%** |
+| In part, wrong, absent | 11.0, 3.9, 46.1 | 6.7, 4.6, 45.0 | 11.3, 5.3, 35.8 |
+| Laundry, marketplace, rides, vet | 25, 51, 53, 24 | 32, 44, 61, 36 | 28, 68, 53, 38 |
+| Rounds of questions, mean | 5.9 | 15.1 | 13.8 |
+| Dollars for each talk | 0.033 | 0.082 | 0.085 |
+
+- **By the rule, neither is better than `plain`.** `inspect` passes it in three businesses of four, but by 8.5 points and not 10. `again` passes it by 4.6.
+- **Two talks of the same arm differ a lot:** with the inspector, 49% and 87% in the marketplace. With two talks for each business, 8.5 points may be luck.
+- **Five of the 16 long talks reached the limit of 20 rounds** without ending, and in three of them nobody read the talk again, so they had no treatment.
+- **Two readers agree** on whether the rule is there in 398 of 408.
+- The assistant expected 45, 55 and 65.
+
+## 6. Deviations
+
+- One reader of the vet wrote the letters of three orders displaced: C for D, D for E, E for C. It was seen because its counts were the ones of the other reader in another order, and confirmed because its quotes come from those files and because, once put right, the two agree. It was corrected before opening which arm was each letter. `marks.csv` keeps the letter written and the true one. Without correcting it the decision is the same (39.0, 42.6, 48.6).
+
+## 7. What changes
+
+- The interview of the line stays without an inspector.
+- Asking has a ceiling: with 14 rounds, more than what a person bears, half of the rules stay out. The next thing to try asks for less effort from the client: show in writing how everything will work, also what nobody said, and let them correct it.

@@ -1,9 +1,11 @@
 // The first station of the line: somebody who takes the order talks with the client until the order is complete, reads it back, and writes it.
-//   node talk.mjs --idea FILE --client FILE --out DIR [--model haiku] [--turns 14] [--max-cost-usd 1] [--inspect 2 | --again 2]
+//   node talk.mjs --idea FILE --client FILE --out DIR [--model haiku] [--turns 14] [--max-cost-usd 1] [--inspect 2 | --again 2] [--after DIR --propose]
 // Both are models without tools. The client knows only its file and forgets, as people do: what nobody asks about, it brings up two things at most.
 // The other knows only what the client says. A person can take the place of the client: it is only text that comes and goes.
 // With --inspect N, somebody who does not talk with the client reads the talk when the questions end, up to N times, and gives back what is still
-// open; the one who talks asks it in their own way. With --again N, the one who talks does that reading alone, without the other. Leaves OUT/talk.md, OUT/order.md (what the builders read) and OUT/talk.json (cost and turns).
+// open; the one who talks asks it in their own way. With --again N, the one who talks does that reading alone, without the other.
+// With --after DIR, the questions are the ones of a finished talk and it goes on from there. With --propose, instead of reading back what was said, the
+// client gets in writing how everything will work, also what nobody spoke of, and corrects it. Leaves OUT/talk.md, OUT/order.md (what the builders read) and OUT/talk.json (cost and turns).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,7 +14,7 @@ import { repoFolders } from '../src/solvers/agent.mjs';
 import { claudeCode as cli } from '../src/solvers/claude-code.mjs';
 import { runSandboxed } from '../src/solvers/sandbox.mjs';
 
-const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' } } });
+const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' }, after: { type: 'string' }, propose: { type: 'boolean', default: false } } });
 const out = path.resolve(v.out), MOST = Number(v.turns), LIMIT = Number(v['max-cost-usd']);
 if (fs.existsSync(out)) { console.error(`${out} exists: a talk never starts over another`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
@@ -43,7 +45,12 @@ const INSPECTOR = `You work in a workshop that makes software for businesses. A 
 Go through the business in your head from beginning to end. Take each thing that is kept (a person, a booking, a payment, whatever this business has) and follow its life: how it is born, who may touch it, what can change and until when, how it ends, and what happens then to everything that hangs from it. Take each thing that somebody does and think what happens if they do it twice, too late, at the same moment as another person, or without the right to. Take each thing that somebody looks at: what they see, what they must not see, in what order. Take each figure: from when it counts, and what happens exactly at the limit.
 
 Of everything that the talk leaves open, keep what would make the software wrong for this client if the builder guessed badly, and leave out what any sensible person would decide in the same way.`;
-let ready = false, open = '', inspected = 0; const PASSES = Number(v.inspect) || Number(v.again);
+if (v.after) {
+  const turns = fs.readFileSync(path.join(v.after, 'talk.md'), 'utf8').trim().split(/\n\n(?=\*\*(?:Client|Workshop):\*\* )/).map((s) => { const [, who, text] = s.match(/^\*\*(Client|Workshop):\*\* ([^]*)$/); return { who, text }; });
+  if (turns.length < 4 || turns.some((x, i) => x.who !== (i % 2 ? 'Workshop' : 'Client'))) throw new Error('that talk cannot be continued');
+  talk.splice(0, talk.length, ...turns.slice(0, -2)); // without its reading back
+}
+let ready = Boolean(v.after), open = '', inspected = 0; const PASSES = Number(v.inspect) || Number(v.again);
 for (let turn = 1; turn <= MOST && !ready; turn++) {
   const asks = await say(`${TAKER}${open ? `\n\n${Number(v.inspect) ? 'A colleague' : 'You'} read the conversation${Number(v.inspect) ? '' : ' again'} and found this still open. Ask it in your own way, in the words of the client, a few things each time:\n\n${open}` : ''}\n\nWrite only what you say to the client now. When you have nothing left to ask, write only the word READY.\n\n---\n\n# The conversation until now\n\n${written()}`);
   ready = /^\W*READY\W*$/i.test(asks);
@@ -57,7 +64,8 @@ for (let turn = 1; turn <= MOST && !ready; turn++) {
   talk.push({ who: 'Workshop', text: asks }); keep();
   talk.push({ who: 'Client', text: await say(`${CLIENT}\n\n---\n\n# The conversation until now\n\n${written()}`) }); keep();
 }
-const back = await say(`${TAKER}\n\nYou have finished asking. Read back to the client what you have understood of how their business works, point by point and in everyday words, with every figure. After that, say aloud what you are going to decide yourself because nobody has spoken of it, also where you believe that there is no limit or no rule. Ask them to correct whatever is not so and to add what is missing. Write only what you say.\n\n---\n\n# The conversation until now\n\n${written()}`);
+const PROPOSE = `You have finished asking. People remember little when they are asked, and see at once what is wrong when they read it. So write for the client how everything will work in their business once it is built, as if it were already working, in short plain sentences that can be true or false. Put what they told you, and also everything that nobody has spoken of and that somebody will have to decide: go through the life of each thing from beginning to end, what happens to the rest when one thing changes or ends, what happens when something is done twice, late, or by somebody who should not, who sees what and in which order, and what happens exactly at each limit, with a figure in each one. Where they said nothing, write what you believe most likely in a business like theirs, and mark it with (I suppose). Two pages at most, in short groups by subject. Ask them to correct whatever is not so.`;
+const back = await say(v.propose ? `${TAKER}\n\n${PROPOSE} Write only what you say.\n\n---\n\n# The conversation until now\n\n${written()}` : `${TAKER}\n\nYou have finished asking. Read back to the client what you have understood of how their business works, point by point and in everyday words, with every figure. After that, say aloud what you are going to decide yourself because nobody has spoken of it, also where you believe that there is no limit or no rule. Ask them to correct whatever is not so and to add what is missing. Write only what you say.\n\n---\n\n# The conversation until now\n\n${written()}`);
 talk.push({ who: 'Workshop', text: back }); keep();
 talk.push({ who: 'Client', text: await say(`${CLIENT}\n\nNow they read back to you what they have understood. You are busy and read it once. Correct what they say that is not so. Of what they do not mention at all, you remember at most two things.\n\n---\n\n# The conversation until now\n\n${written()}`) }); keep();
 const order = await say(`${TAKER}\n\nThe conversation is over. Write the order for the people who will build it: everything the client said, complete and exact, ordered by subject, with every figure, limit and exception. Where the client corrected something, only the last word counts. Say apart what you decided yourself. Do not design the software. Write only the order, in Markdown.\n\n---\n\n# The conversation\n\n${written()}`);
