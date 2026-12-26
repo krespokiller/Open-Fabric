@@ -1,10 +1,10 @@
 # E37: does saying what will be free bring out the rules that nobody asked for?
 
-**Not decided yet: designed on 2026-12-26, before it runs.**
+**No. Saying what will be free brings less, 68% of the rules that hurt against 73% of the plain interview. An inspector brings 78%, for twice the rounds, and the rule asked for 10 points more. The plain interview stays. With the client repaired it does better than was believed with what is of the business; what hardly ever gets to the order is how the software has to behave, 7%, and no client would say that.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses how the first station of the line works |
 | Scope | Haiku as the one who takes the order and as the client, four businesses not used before in the interview |
 | Proposed by | The assistant, on 2026-12-26. The owner has not confirmed it |
@@ -42,3 +42,34 @@ It is measured on the 75 rules **own or of the trade**. The rest belongs to a ho
 - The words of `deny` were changed once, after trying them on the bakery, which has no exam: the first ones made the workshop repeat in the negative what it knew already.
 - The sorting of the rules by nature is of one reader.
 - The client is a model: it reads everything and does not get tired.
+
+## 5. Results (2026-12-26)
+
+Marks in [`data/marks.csv`](data/marks.csv), talks in [`data/talks.csv`](data/talks.csv), count in [`data/score.py`](data/score.py), written before any mark was seen.
+
+| | `plain` | `inspect` | `deny` |
+| --- | --- | --- | --- |
+| **Own and trade, said whole** | **72.9%** | **78.2%** | **67.6%** |
+| The same, absent | 20.4 | 11.1 | 22.7 |
+| Building, campsite, lending, theatre | 72, 73, 77, 69 | 78, 69, 86, 77 | 60, 75, 73, 63 |
+| Common sense | 43.0 | 53.3 | 45.2 |
+| Behaviour of the software | 6.9 | 5.6 | 6.9 |
+| All the rules, said wrong | 1.9 | 3.2 | 1.4 |
+| Rounds of questions, mean | 7.8 | 16.7 | 7.8 |
+
+- **By the rule, `plain` stays.** `inspect` brings 5.3 points more, in three businesses of four, and it asked for 10. `deny` brings 5.3 less.
+- **Talk by talk,** `inspect` has more than its `plain` in 7 of 12 and less in 2. `deny` has more in 3 and less in 7.
+- **The client kept its part** in the 36 talks: no turn had to be asked again.
+- **Two readers agree** on whether the rule is there in 645 of 666, and all the 1,248 quotes that were checked are in the file of their name.
+- The assistant expected 50, 62 and 58, and that `inspect` would be taken.
+
+It cannot be said that repairing the client is what raised the interview: the businesses are others.
+
+## 6. Deviations
+
+- The disk of the machine filled up for some minutes while three readers were working, because of copies of another experiment. The six files of marks are complete and all their quotes check.
+
+## 7. What changes
+
+- **The interview of the line stays as it is,** with the client repaired. An inspector is kept as an option for a client with patience: it leaves half as much out of what hurts, and no other thing tried brought more.
+- **Asking is not where the most is left to win.** Of what is missing, most is common sense and behaviour of the software. That belongs to a house standard, that every order carries without the client saying it. It is the next station to build, once the exams of [E34](../E34-first-whole-line/README.md) say which of those rules a builder gets wrong when nobody tells it.
