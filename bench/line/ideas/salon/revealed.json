@@ -1,0 +1,58 @@
+[
+  {
+    "what": "The header for repeated calls, the two calls that carry it and what the same text means",
+    "rule": "r10",
+    "why": "Only the technical side can name a header"
+  },
+  {
+    "what": "What a caller may not see is null",
+    "rule": "r33",
+    "why": "The exams tell null from a missing field"
+  },
+  {
+    "what": "There is a deposit, a credit, and a field for what has gone back",
+    "rule": null,
+    "near": [
+      "r11",
+      "r13",
+      "r18",
+      "r19"
+    ],
+    "why": "Names of fields"
+  },
+  {
+    "what": "An appointment can end as a no-show, and there is a waiting list whose entries can become appointments or stop waiting",
+    "rule": null,
+    "near": [
+      "r21",
+      "r25",
+      "r30"
+    ],
+    "why": "Names of statuses and calls"
+  },
+  {
+    "what": "Who makes each call: for example, who can cancel and who can move",
+    "rule": null,
+    "near": [
+      "r15",
+      "r19",
+      "r21"
+    ],
+    "why": "The table of calls. The owner says it too"
+  },
+  {
+    "what": "The report has the income and the commission of each professional",
+    "rule": null,
+    "near": [
+      "r35",
+      "r36"
+    ],
+    "why": "Names of fields"
+  },
+  {
+    "what": "A week has at most one line for each weekday",
+    "rule": null,
+    "near": [],
+    "why": "It is the shape of a list. The owner says it too"
+  }
+]

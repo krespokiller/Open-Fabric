@@ -38,6 +38,29 @@ None. This experiment looks for what breaks; it confirms nothing.
 
 **What follows:** if a stranger does 6 of 8 tasks or more in both, stage 1 starts with this station as it is. If not, the failures are read, and the next try is with finished and accessible components in place of screens drawn from nothing.
 
+### Stage 1, written on 2026-12-26 before it runs
+
+Four lines, two for each business. Each one goes from an idea of about 110 words to an application, through three sessions of Haiku that share only what is written.
+
+| Station | Goes in | Comes out |
+| --- | --- | --- |
+| Order | The idea, and a client who answers | [The talk](../../bench/line/talk.mjs), read back and corrected, and an order in words |
+| Server | The order and a technical annex | The server |
+| Screens | The server, the order and the annex, with the request of stage 0 | The application |
+
+- **The client is another Haiku that forgets.** It knows its business whole, answers what it is asked and corrects what is said wrong. What nobody asks about, it brings up two things at most, each time that it is asked in general.
+- **The annex exists for the exams.** It gives addresses and names of fields, which no client would. It was written by an agent apart, which says that it gives away in part 2 of the 36 rules of the salon and 1 of the 36 of the payments, and lists smaller hints. This makes the task easier than in life.
+- **The common exam and the repair are left for later.** First, what comes out without them.
+
+| Question | How | Rule, fixed now |
+| --- | --- | --- |
+| How much of the business reaches the order? | A reader who did not see the talk marks the 36 rules in each order: said, said wrong, absent | It is counted |
+| Is the server right? | The three exams | In E33, with the whole brief, a service failed about one check of rules in a hundred |
+| Can a stranger use it? | The same 8 tasks, another user for each application | |
+| **Does stage 2 start?** | | If in the four lines the server passes 90% of its rules or more and 6 tasks of 8 or more are done, the line is compared with one single session. If not, the station that loses most is repaired first |
+
+**What the assistant expects:** the order holds about 75% of the rules, because the client forgets and nobody asks for all; the servers pass 80 to 85% of their exams of rules; 6 of 8 tasks. So stage 2 does not start yet, and the station to repair is the order. About 0.60 dollars for each line.
+
 ## 3. Controls
 
 | Control | How |

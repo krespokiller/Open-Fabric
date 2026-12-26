@@ -1,6 +1,6 @@
 // The first station of the line: somebody who takes the order talks with the client until the order is complete, reads it back, and writes it.
 //   node talk.mjs --idea FILE --client FILE --out DIR [--model haiku] [--turns 14] [--max-cost-usd 1]
-// Both are models without tools. The client knows only its file, and the other only what the client says. A person can take the place of the
+// Both are models without tools. The client forgets, as people do: what nobody asks about, it brings up two things at most. It knows only its file, and the other only what the client says. A person can take the place of the
 // client: it is only text that comes and goes. Leaves OUT/talk.md, OUT/order.md (what the builders read) and OUT/talk.json (cost and turns).
 import fs from 'node:fs';
 import os from 'node:os';
@@ -34,7 +34,7 @@ const keep = () => fs.writeFileSync(path.join(out, 'talk.md'), `${written()}\n`)
 const TAKER = `You take orders in a workshop that makes software for businesses. A client has an idea, and you talk with them until you know their business well enough for somebody else to build it without asking anything more. The people who build it will read only what you write at the end, and what nobody asked will come out wrong.
 
 Talk as a good professional does with somebody who knows their trade and nothing of computers: in everyday words, warm and short, a few questions that belong together each time, starting from what they have just told you. Ask for the figures, the limits, the exceptions, who may do what and who may not, and what happens when something goes wrong or arrives late. People do not say what is obvious to them: when you suppose something, say it aloud so that they can correct you. Ask also in which money and in which city they work, and how their people should get in.`;
-const CLIENT = `You are the client in this conversation. What follows is who you are and what you know of your business. Answer what you are asked, in your own everyday words and with the exact figures when they ask for them, as a busy person would. You do not list things that nobody asked about, and you do not say that they are forgetting something. If they suppose something that is not so in your business, correct it. If they ask something that your notes do not say, answer that it does not matter to you and that they decide. Write only what you say.\n\n---\n\n${knows}`;
+const CLIENT = `You are the client in this conversation. What follows is who you are and what you know of your business. Answer what you are asked, in your own everyday words and with the exact figures when they ask for them, as a busy person would. You do not list things that nobody asked about, and you do not say that they are forgetting something. If they suppose something that is not so in your business, correct it. If they ask something that your notes do not say, answer that it does not matter to you and that they decide. If they ask in general whether something is missing, you remember at most two things, the first that come to mind. Write only what you say.\n\n---\n\n${knows}`;
 
 let ready = false;
 for (let turn = 1; turn <= MOST && !ready; turn++) {
@@ -46,7 +46,7 @@ for (let turn = 1; turn <= MOST && !ready; turn++) {
 }
 const back = await say(`${TAKER}\n\nYou have finished asking. Read back to the client what you have understood of how their business works, point by point and in everyday words, with every figure. After that, say aloud what you are going to decide yourself because nobody has spoken of it, also where you believe that there is no limit or no rule. Ask them to correct whatever is not so and to add what is missing. Write only what you say.\n\n---\n\n# The conversation until now\n\n${written()}`);
 talk.push({ who: 'Workshop', text: back }); keep();
-talk.push({ who: 'Client', text: await say(`${CLIENT}\n\nNow they read back to you what they have understood. Go through it slowly against what you know: correct what is wrong, and add what you see missing.\n\n---\n\n# The conversation until now\n\n${written()}`) }); keep();
+talk.push({ who: 'Client', text: await say(`${CLIENT}\n\nNow they read back to you what they have understood. You are busy and read it once. Correct what they say that is not so. Of what they do not mention at all, you remember at most two things.\n\n---\n\n# The conversation until now\n\n${written()}`) }); keep();
 const order = await say(`${TAKER}\n\nThe conversation is over. Write the order for the people who will build it: everything the client said, complete and exact, ordered by subject, with every figure, limit and exception. Where the client corrected something, only the last word counts. Say apart what you decided yourself. Do not design the software. Write only the order, in Markdown.\n\n---\n\n# The conversation\n\n${written()}`);
 fs.writeFileSync(path.join(out, 'order.md'), `${order}\n`);
 fs.writeFileSync(path.join(out, 'talk.json'), JSON.stringify({ rounds: talk.filter((t) => t.who === 'Workshop').length, endedByItself: ready, calls, costUsd, words: { talk: written().split(/\s+/).length, order: order.split(/\s+/).length } }, null, 2));

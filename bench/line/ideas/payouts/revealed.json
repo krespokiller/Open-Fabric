@@ -1,0 +1,70 @@
+[
+  {
+    "what": "The header for repeated calls, the call that carries it and what the same text means",
+    "rule": "r12",
+    "why": "Only the technical side can name a header"
+  },
+  {
+    "what": "There are two roles, a limit for each approver and a limit for each day",
+    "rule": null,
+    "near": [
+      "r23",
+      "r24",
+      "r25"
+    ],
+    "why": "Names of fields"
+  },
+  {
+    "what": "Beneficiaries are new, confirmed or blocked, and of two kinds",
+    "rule": null,
+    "near": [
+      "r04",
+      "r10",
+      "r17",
+      "r21"
+    ],
+    "why": "Names of statuses and kinds"
+  },
+  {
+    "what": "Part of the money is set aside, and there is a fee that can be 0",
+    "rule": null,
+    "near": [
+      "r15",
+      "r17",
+      "r20",
+      "r29"
+    ],
+    "why": "Names of fields"
+  },
+  {
+    "what": "A batch is reviewed, can be cancelled and can be finished; a payment can be returned",
+    "rule": null,
+    "near": [
+      "r19",
+      "r27",
+      "r34"
+    ],
+    "why": "Names of statuses and calls"
+  },
+  {
+    "what": "A rejection has a note",
+    "rule": null,
+    "near": [],
+    "why": "Name of a field. That it is compulsory is only in what the owner says"
+  },
+  {
+    "what": "Who makes each call",
+    "rule": null,
+    "near": [
+      "r13",
+      "r28"
+    ],
+    "why": "The table of calls. The owner says it too"
+  },
+  {
+    "what": "Payments keep the order in which they were sent",
+    "rule": null,
+    "near": [],
+    "why": "It is the shape of the answer. The owner says it too"
+  }
+]
