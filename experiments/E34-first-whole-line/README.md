@@ -77,6 +77,10 @@ Written from the briefs alone, before any screen was finished: [`bench/line/task
 
 By the rule written before, stage 1 starts with this station as it is.
 
+### The first station, tried on an invented bakery (2026-12-26)
+
+[`bench/line/talk.mjs`](../../bench/line/talk.mjs): one Haiku takes the order and another plays the client, as a conversation and with no script of questions; at the end it is read back and corrected. On a bakery that belongs to no exam, 11 turns brought out every rule that the client knew, about ten, with the money, the city and how people get in, for 1.8 cents and two minutes. It is a trial of the tool and not a result: its client knows little and answers everything.
+
 ## 5. Deviations
 
 - The users were a larger model, Sonnet, and not the one that made the screens. It was not said in the design.
