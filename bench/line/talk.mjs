@@ -1,9 +1,9 @@
 // The first station of the line: somebody who takes the order talks with the client until the order is complete, reads it back, and writes it.
-//   node talk.mjs --idea FILE --client FILE --out DIR [--model haiku] [--turns 14] [--max-cost-usd 1] [--inspect 2]
+//   node talk.mjs --idea FILE --client FILE --out DIR [--model haiku] [--turns 14] [--max-cost-usd 1] [--inspect 2 | --again 2]
 // Both are models without tools. The client knows only its file and forgets, as people do: what nobody asks about, it brings up two things at most.
 // The other knows only what the client says. A person can take the place of the client: it is only text that comes and goes.
 // With --inspect N, somebody who does not talk with the client reads the talk when the questions end, up to N times, and gives back what is still
-// open; the one who talks asks it in their own way. Leaves OUT/talk.md, OUT/order.md (what the builders read) and OUT/talk.json (cost and turns).
+// open; the one who talks asks it in their own way. With --again N, the one who talks does that reading alone, without the other. Leaves OUT/talk.md, OUT/order.md (what the builders read) and OUT/talk.json (cost and turns).
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,7 +12,7 @@ import { repoFolders } from '../src/solvers/agent.mjs';
 import { claudeCode as cli } from '../src/solvers/claude-code.mjs';
 import { runSandboxed } from '../src/solvers/sandbox.mjs';
 
-const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' } } });
+const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' } } });
 const out = path.resolve(v.out), MOST = Number(v.turns), LIMIT = Number(v['max-cost-usd']);
 if (fs.existsSync(out)) { console.error(`${out} exists: a talk never starts over another`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
@@ -43,13 +43,13 @@ const INSPECTOR = `You work in a workshop that makes software for businesses. A 
 Go through the business in your head from beginning to end. Take each thing that is kept (a person, a booking, a payment, whatever this business has) and follow its life: how it is born, who may touch it, what can change and until when, how it ends, and what happens then to everything that hangs from it. Take each thing that somebody does and think what happens if they do it twice, too late, at the same moment as another person, or without the right to. Take each thing that somebody looks at: what they see, what they must not see, in what order. Take each figure: from when it counts, and what happens exactly at the limit.
 
 Of everything that the talk leaves open, keep what would make the software wrong for this client if the builder guessed badly, and leave out what any sensible person would decide in the same way.`;
-let ready = false, open = '', inspected = 0; const PASSES = Number(v.inspect);
+let ready = false, open = '', inspected = 0; const PASSES = Number(v.inspect) || Number(v.again);
 for (let turn = 1; turn <= MOST && !ready; turn++) {
-  const asks = await say(`${TAKER}${open ? `\n\nA colleague read the conversation and found this still open. Ask it in your own way, in the words of the client, a few things each time:\n\n${open}` : ''}\n\nWrite only what you say to the client now. When you have nothing left to ask, write only the word READY.\n\n---\n\n# The conversation until now\n\n${written()}`);
+  const asks = await say(`${TAKER}${open ? `\n\n${Number(v.inspect) ? 'A colleague' : 'You'} read the conversation${Number(v.inspect) ? '' : ' again'} and found this still open. Ask it in your own way, in the words of the client, a few things each time:\n\n${open}` : ''}\n\nWrite only what you say to the client now. When you have nothing left to ask, write only the word READY.\n\n---\n\n# The conversation until now\n\n${written()}`);
   ready = /^\W*READY\W*$/i.test(asks);
   if (ready && inspected < PASSES) {
     inspected++;
-    open = await say(`${INSPECTOR}\n\nWrite only the list, the most important first, 15 at most, each one as a question. If nothing is left, write only the word NOTHING.\n\n---\n\n# The conversation\n\n${written()}`);
+    open = await say(`${Number(v.inspect) ? INSPECTOR : `${TAKER}\n\nYou thought that you had finished asking. Before anybody builds, read the conversation again and look for what is still open.`}\n\nWrite only the list, the most important first, 15 at most, each one as a question. If nothing is left, write only the word NOTHING.\n\n---\n\n# The conversation\n\n${written()}`);
     fs.writeFileSync(path.join(out, `open-${inspected}.md`), `${open}\n`);
     if (!/^\W*NOTHING\W*$/i.test(open)) { ready = false; continue; }
   }
