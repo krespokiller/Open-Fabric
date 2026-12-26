@@ -1,0 +1,95 @@
+# E33: The chassis against one sentence
+
+**Designed, not run.** In [E30](../E30-chassis/README.md) every service built on the sealed chassis was whole and half of those from scratch were. All of that gain is one kind of mistake, dates that do not exist, and [E32](../E32-rough-treatment/README.md) looked for a second one and did not find it. One sentence in the request may do the same for nothing. This experiment decides if the chassis keeps its place for services of this size: six businesses that nobody has used, the chassis repaired, harder exams, and the sentence as its rival.
+
+| Field | Value |
+| --- | --- |
+| Status | `designed`. Proposed by the assistant on 2026-12-26 |
+| Kind | confirmatory, if the owner confirms the thesis and the rule before the tag. If not, it runs with the same rule and is published as exploratory |
+| Dates | Not run |
+| Theses | T34, in [`docs/theses.md`](../../docs/theses.md) |
+| Research questions | RQ2 Assembly |
+| Scope | Claude Code with Haiku, Next.js, complete briefs, six businesses |
+| Tag and hash | None yet |
+| Data | The simulation of the size: [`data/power.py`](data/power.py) |
+
+## 1. Verdict per thesis
+
+| Thesis | Claim | Primary comparison and criterion | Verdict | Reason |
+| --- | --- | --- | --- | --- |
+| T34 | With a complete brief, a service built on the sealed chassis is whole more often than one from scratch with one sentence about dates | `chassis` against `sentence`, whole services, the default rule of [`docs/method.md`](../../docs/method.md) with one look and d* = 20 points. Proposed by the assistant | none yet | Not run |
+
+## 2. Design
+
+| Arm | What the agent gets | Builds |
+| --- | --- | --- |
+| `sentence` | The complete brief, the Next.js skeleton, and one sentence: "Refuse a date or a time that does not exist in the calendar; never move it to another day." | 36, 6 for each business |
+| `chassis` | The complete brief and the second version of the library, with its page of use. No sentence apart | 36, 6 for each business |
+| `scratch` | The complete brief and the skeleton | 12, 2 for each business. Only to know if the mistake of E30 is also here |
+
+The businesses are lending, collections, payouts, marketplace, salon and rides. Their authors knew nothing of the chassis. The arms are mixed within each business.
+
+**A service is whole** if it passes three exams: the rules of its business, the hazards, and the rough treatment. A check of the rough treatment that could not be judged counts as not passed.
+
+| Question | Rule, fixed now |
+| --- | --- |
+| **T34: is the chassis better than the sentence?** | `refuted` if the upper limit of the difference (95%, one-sided, Newcombe) is under 20 points. If not, `supported` if the exact test by business gives p ≤ 0.05, one-sided. If neither, `undecidable` |
+| Does the answer depend on the exam that is new? | The same rule without the rough treatment, and with its unjudged checks left out. It does not change the verdict; it is said beside it |
+| Does it cost what it gives? | Median cost of `chassis` at most 1.5 times that of `sentence` |
+| Is the mistake of E30 here too? | Count of `scratch` services that fail a hazard of dates. No test: 12 services are few |
+
+**What 36 services in each arm can see,** from a simulation with businesses of unequal difficulty:
+
+| True rate, `sentence` and `chassis` | Ends `supported` | Ends `refuted` |
+| --- | --- | --- |
+| 60% and 97% | 99% | 0% |
+| 70% and 95% | 86% | 1% |
+| 80% and 97% | 68% | 8% |
+| 85% and 90% | 10% | 54% |
+| 95% and 97% | 2% | 92% |
+| 50% and 50% | 3% | 56% |
+
+**What each answer means:**
+
+- `supported`: the chassis goes on, and the next question is another stack and another model.
+- `refuted`: for new services of this size with a complete brief, the chassis is not worth making. It is said, and the common parts have to be justified by what these services do not have, or left.
+- `undecidable`: nothing is built on it. It is not run again to look for luck.
+
+**What the assistant expects:** `sentence` 85%, `chassis` 92%, so most likely `refuted` or `undecidable`.
+
+**Size and cost:** 84 builds, about 27 dollars and 14 hours at the prices of E30, in runs of at most 3 dollars each.
+
+## 3. Controls
+
+| Control | How |
+| --- | --- |
+| The library works | Its own tests, and an inspector who is not its author, before any build |
+| The author of the library is blind | It is told the faults that E30 published, and no exam, brief or result |
+| The exams can be passed and see the fault | References and planted faults for the rules, the hazards and the rough treatment, before any build |
+| The rough treatment sees what the audit of E32 found that it did not | A harder version, proved on references and on copies of services of E30, before any build |
+| The sentence gives no value of an exam | It has no example. The leak check runs on it |
+| The builder does not see the exams | The sandbox hides every checkout of the repository |
+| Used material first | One service of `sentence` and one of `chassis` on two businesses already used. They count for nothing |
+
+### Known before running
+
+- Ten of the 218 rules of the six businesses have no test of their own, seven of them in the marketplace, because they need days of real time or cannot be seen from outside.
+- The hazard exams were proved on references that keep everything in memory, not on PostgreSQL.
+- The assistant knows what failed in E30 and wrote the sentence for it. That favours `sentence`, on purpose: it is the strongest cheap rival.
+
+## 4. Results
+
+Not run yet.
+
+## 5. Deviations
+
+None yet.
+
+## 6. Limits
+
+- One agent, one stack and complete briefs. Real clients do not give complete briefs.
+- It looks at the day of delivery, not at a service that changes for years.
+
+## 7. What changes
+
+Nothing yet.
