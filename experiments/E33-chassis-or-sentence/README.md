@@ -1,12 +1,12 @@
 # E33: The chassis against one sentence
 
-**The rule cannot decide, and the chassis fails its limit of cost.** 24 of 36 services on the chassis are whole and 17 of 36 with the sentence: 19 points, which luck could still give (p = 0.07). It costs 2.4 times the sentence, and 1.5 was the most allowed. The causes of the failures are being read.
+**The rule cannot decide, and the chassis fails its limit of cost.** 24 of 36 services on the chassis are whole and 17 of 36 with the sentence: 19 points, which luck could still give (p = 0.07). It costs 2.4 times the sentence, and 1.5 was the most allowed. **Read one by one, the failures say more than the count:** the agents make few mistakes of their own on the chassis, 5 against 33 with the sentence, and the guide of the library adds 14 of its own, 12 of them from one line. And the mistake with dates that started all this did not appear in any of the 84 services, not even without the sentence.
 
 In [E30](../E30-chassis/README.md) every service built on the sealed chassis was whole and half of those from scratch were. All of that gain is one kind of mistake, dates that do not exist, and [E32](../E32-rough-treatment/README.md) looked for a second one and did not find it. One sentence in the request may do the same for nothing. This experiment decides if the chassis keeps its place for services of this size: six businesses that nobody has used, the chassis repaired, harder exams, and the sentence as its rival.
 
 | Field | Value |
 | --- | --- |
-| Status | `reported`, the causes pending. Proposed by the assistant on 2026-12-26 |
+| Status | `reported`. Proposed by the assistant on 2026-12-26 |
 | Kind | exploratory: the owner has not confirmed the thesis or the rule. The rule was written before any build and is applied as it is |
 | Dates | 2026-12-26 |
 | Theses | T34, in [`docs/theses.md`](../../docs/theses.md) |
@@ -143,19 +143,45 @@ The 84 were built on 2026-12-26, from 06:50 to about 19:10 UTC, for 20.40 dollar
 - **The assistant expected** 85% and 92%. The order was right and the level was not: 47% and 67%. Services from scratch and with the sentence fail about one check of each hundred, and one is enough not to be whole.
 - **One failure is only of the chassis:** the same check of rough treatment, in 6 of 36 services and in none of the other 48.
 
-**Why it costs so much more than in E30, where it was 1.24 times.** Haiku 5.5 charges five times more for a request with over 100,000 tokens of context. Every service of the chassis goes over that, with 70% of its requests; with the sentence it is 32 of 36 services and 32% of the requests. All at the low price, the medians would be 0.085 and 0.108 dollars, 1.27 times ([`data/cost.py`](data/cost.py)). The library is read into the context, and the context is what costs.
+### Why they fail (2026-12-26)
+
+Another agent, which is not blind, read the 64 failed checks after the result ([`data/diagnosis.md`](data/diagnosis.md)). It does not change the verdict.
+
+| Whose fault, failed checks | `sentence`, 36 | `chassis`, 36 | `scratch`, 12 |
+| --- | --- | --- | --- |
+| The agent | 33 | 5 | 6 |
+| The library or its guide, 2 of them shared with the agent | 0 | 14 | 0 |
+| The exam: one check of the salon asks for what the brief does not say | 4 | 1 | 1 |
+
+- **Dates that do not exist: no service fails,** 0 of 36, 0 of 36 and 0 of 12, in six exams that ask for them. So the sentence protected from nothing here, and the comparison was in fact the chassis against writing from scratch.
+- **The guide of the chassis decides something that belongs to the business.** It says that lists go in pages, and the briefs promise the whole list. 7 of 36 agents followed the guide. In E30 the page of advice lost rules in the same way. The code of the library is right.
+- **What the library does prevent by design:** ten callers with a bad line stop every company. 6 of 36 services with the sentence and 1 of 12 from scratch have that mistake, and none on the chassis. One of the 7 passes the exam all the same.
+- **About half of what the agents do wrong with the sentence has nothing to do with the business:** values too long, races, slow callers, readable keys. 16 of 33.
+- **The exam was wrong once.** Without that check, 25, 17 and 8 services are whole, and the test would give p = 0.044, which is `supported`. **It is not used.** It was found after the result, and a verdict that turns on one service is not one. Without the line of the guide too it would be 30 against 17. That is a guess about a chassis that does not exist, and not a result.
+
+**Why it costs so much more than in E30, where it was 1.24 times.** The list price of Haiku 5.5 is five times higher for a request with over 100,000 tokens of context. Every service of the chassis goes over that, with 70% of its requests; with the sentence it is 32 of 36 services and 32% of the requests. All at the low price, the medians would be 0.085 and 0.108 dollars, 1.27 times ([`data/cost.py`](data/cost.py)). About half of the difference is that all 36 agents read the whole code of the library, which its guide is there to avoid.
 
 ## 5. Deviations
 
 - Changed on 2026-12-26 before any build: the first text asked for the harder exam before the builds, and proved also on copies of services of E30. It takes hours, and nothing is lost by building meanwhile.
 - The machine restarted on 2026-12-26 at 08:56 UTC with 14 services finished. One of `sentence` in payouts had just started; it left no result and was built again from zero.
 - The six spare services were added on 2026-12-26, with about 38 of the 84 built, because the harder exam had been proved only on services of its author.
+- The script counted the hazards of dates by the names of the checks and missed most of them. The count here was made by reading the exams.
+- The causes were read after the result, by an agent. It was not in the design.
 
 ## 6. Limits
 
 - One agent, one stack and complete briefs. Real clients do not give complete briefs.
 - It looks at the day of delivery, not at a service that changes for years.
+- One of the 218 rules is not in the brief, so six services were marked down without fault.
+- The harder rough treatment can miss a slow-caller mistake: one service has it and passes.
+- The causes were read by an agent that knew the arms.
 
 ## 7. What changes
 
-Nothing yet.
+- **The rule is kept: nothing is built on this answer, and it is not run again to look for luck.** The six businesses are now used.
+- **The sentence about dates is dropped.** It fixed the mistake of one set of businesses.
+- **A guide of common parts must not decide anything of the business.** It says what is there and how it is called. How much is shown, who may see it and what is repeated comes from the brief. It has now cost rules twice.
+- **A sealed part must arrive closed.** If the agent can read its code, it reads it all, and pays for it.
+- **Stations have a size: under 100,000 tokens of context.** Beyond that, each token costs five times more. For services from scratch it would save up to 40%.
+- **Proposed by the assistant:** half of the agents' mistakes are the same in any business. A common part can carry the answer to them, and so can a common exam that sends the service back to be repaired. The second has not been tried on what is common, needs no library, and serves any stack. It is what should be tried next, inside the first whole line with screens.

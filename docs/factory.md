@@ -41,6 +41,12 @@ The test at the top of this page stays as it is: if an agent is writing common c
 
 **Result, 2026-12-26:** [E32](../experiments/E32-rough-treatment/README.md) treated the 54 services rough, and the ones from scratch stood up to it as well as the ones on the chassis (99.3% and 100% of the checks). So the gain shown is the dates and nothing else, and the library has a fault of its own: a person's key can stay readable among the answers it keeps. A shared part spreads its mistakes as well as its virtues: that one is in 18 services of 18. The chassis has not earned its station yet. It has to win against one sentence about dates, on businesses that nobody has used.
 
+**Result, 2026-12-26:** [E33](../experiments/E33-chassis-or-sentence/README.md) put the chassis against one sentence about dates, on six new businesses with harder exams. The rule cannot decide: 24 of 36 services whole against 17 of 36, at 2.4 times the cost. **So the chassis has not earned its station.** Three things for the design come out of reading the failures, and none is proved:
+
+- On the chassis the agents make few mistakes of their own, 5 against 33. Its guide adds 14, because it decides something that is of the business. A guide says what is there; the brief says how much, to whom and when.
+- All the agents read the whole library, and over 100,000 tokens of context each token costs five times more. A sealed part arrives closed, and a station is small.
+- Half of the mistakes from scratch are the same in any business. A common exam that sends the service back is the other way of not writing the same thing wrong a thousand times, and it has not been tried on what is common.
+
 The engine is not thrown away. It passes its gauge and an attacker, and its mechanisms are what a chassis is made of. No more is built on its sheet for now.
 
 ## The platform and the order

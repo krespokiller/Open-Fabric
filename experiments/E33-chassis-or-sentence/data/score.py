@@ -1,8 +1,9 @@
 """Scores E33 by the rules of its record. Written while the builds ran, before any result was split by arm.
    python3 score.py RESULTS_DIR ROUGH_PASS_DIR [--csv FILE]
 RESULTS_DIR holds E33-<business>-<half>[-scratch]/; ROUGH_PASS_DIR holds <business>-<half>[-scratch]__<run>.jsonl.
-Refuses to print anything while a service or its rough treatment is missing. Prints counts, never a name of a check."""
-import csv, json, math, os, random, re, statistics, sys
+Refuses to print anything while a service or its rough treatment is missing. Prints counts, never a name of a check.
+The count of hazards of dates was taken out after the result: it went by names and missed most of them."""
+import csv, json, math, os, statistics, sys
 from collections import defaultdict
 from functools import lru_cache
 BIZ = ['lending', 'collections', 'payouts', 'marketplace', 'salon', 'rides']
@@ -39,10 +40,8 @@ def load(results, rough):
                     f = os.path.join(folder, run, 'metrics.json')
                     if not os.path.exists(f): missing.append(f'{d} {run}: no result'); continue
                     m = json.load(open(f)); arm = ARMS[m['arm']][0]
-                    bad2 = [t for t in m.get('hidden2') or [] if not t.get('ok', t.get('pass'))]
                     r = dict(business=b, half=h, arm=arm, run=m['run'], built=bool(m['builtFinal']), cost_usd=round(m['costUsd'], 4), minutes=round(m['wallMs'] / 6e4, 1),
-                             rules=m.get('hiddenPassed') or 0, rules_of=m.get('hiddenTotal') or 0, hazards=m.get('hidden2Passed') or 0, hazards_of=m.get('hidden2Total') or 0,
-                             date_hazards_failed=sum(bool(re.search(r'\bdates?\b|calendar|\bday\b', str(t.get('name', '')), re.I)) for t in bad2))
+                             rules=m.get('hiddenPassed') or 0, rules_of=m.get('hiddenTotal') or 0, hazards=m.get('hidden2Passed') or 0, hazards_of=m.get('hidden2Total') or 0)
                     g = os.path.join(rough, f'{d}__{run}.jsonl')
                     if os.path.exists(g):
                         c = [json.loads(l)['pass'] for l in open(g) if l.strip()]
@@ -73,7 +72,7 @@ def main():
     for arm in ('sentence', 'chassis', 'scratch'):
         R = [r for r in rows if r['arm'] == arm]; s = lambda k: sum(r[k] for r in R)
         print(f"{arm}: built {s('built')}/{len(R)}, rules {s('rules')}/{s('rules_of')}, hazards {s('hazards')}/{s('hazards_of')}, rough {s('rough')} passed {s('rough_failed')} failed {s('rough_unjudged')} unjudged, "
-              f"services that fail a hazard of dates {sum(r['date_hazards_failed'] > 0 for r in R)}, median cost {statistics.median(r['cost_usd'] for r in R):.3f}, total {s('cost_usd'):.2f}")
+              f"median cost {statistics.median(r['cost_usd'] for r in R):.3f}, total {s('cost_usd'):.2f}")
     m = [statistics.median(r['cost_usd'] for r in rows if r['arm'] == a) for a in ('chassis', 'sentence')]
     print(f'median cost, chassis over sentence: {m[0] / m[1]:.2f} (at most 1.5: {m[0] / m[1] <= 1.5})')
 if __name__ == '__main__': main()
