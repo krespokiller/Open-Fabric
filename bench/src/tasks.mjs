@@ -25,7 +25,7 @@ const heldOut = (name, more = {}) => ({ files: [`../gauge-lab/heldout/${name}/br
 // Briefs with 12 rules taken out by lot (E06). Their exam asks for every rule, also the ones that the brief does not say.
 const withGaps = (name) => ({ files: [`../gauge-lab/ask/${name}/brief.md`], overlay: null, suites: { hidden: `${name}-exam` }, labels: ['The exam'], visible: ['health'], psp: false });
 
-// The complete brief of six of those businesses, for E29 (stage 2). Two exams judge it: the rules, and what nobody writes in a brief.
+// The complete brief of six of those businesses, for E29 (stage 2), and of six more that were written for E33. Two exams judge it: the rules, and what nobody writes in a brief.
 const whole = (name) => ({ files: [`../gauge-lab/ask/${name}/full.md`], overlay: null, suites: { hidden: `${name}-exam`, hidden2: `${name}-dangers` }, labels: ['What the brief says', 'Hazards the brief does not mention'], visible: ['health'], psp: false });
 
 const TASKS = {
@@ -54,6 +54,12 @@ const TASKS = {
   'laundry-whole': whole('laundry'),
   'theatre-whole': whole('theatre'),
   'foodbank-whole': whole('foodbank'),
+  'lending-whole': whole('lending'),
+  'collections-whole': whole('collections'),
+  'payouts-whole': whole('payouts'),
+  'marketplace-whole': whole('marketplace'),
+  'salon-whole': whole('salon'),
+  'rides-whole': whole('rides'),
 };
 export const TASK_NAMES = Object.keys(TASKS);
 export const TASK_SUITES = Object.fromEntries(Object.entries(TASKS).map(([name, t]) => [name, t.suites]));

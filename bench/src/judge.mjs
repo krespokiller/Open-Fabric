@@ -28,12 +28,24 @@ import { tests as driving } from '../gauge-lab/ask/driving/judge.mjs';
 import { tests as laundry } from '../gauge-lab/ask/laundry/judge.mjs';
 import { tests as theatre } from '../gauge-lab/ask/theatre/judge.mjs';
 import { tests as foodbank } from '../gauge-lab/ask/foodbank/judge.mjs';
+import { tests as lending } from '../gauge-lab/ask/lending/judge.mjs';
+import { tests as collections } from '../gauge-lab/ask/collections/judge.mjs';
+import { tests as payouts } from '../gauge-lab/ask/payouts/judge.mjs';
+import { tests as marketplace } from '../gauge-lab/ask/marketplace/judge.mjs';
+import { tests as salon } from '../gauge-lab/ask/salon/judge.mjs';
+import { tests as rides } from '../gauge-lab/ask/rides/judge.mjs';
 import { tests as libraryHazards } from '../gauge-lab/ask/library/hazards.mjs';
 import { tests as campsiteHazards } from '../gauge-lab/ask/campsite/hazards.mjs';
 import { tests as drivingHazards } from '../gauge-lab/ask/driving/hazards.mjs';
 import { tests as laundryHazards } from '../gauge-lab/ask/laundry/hazards.mjs';
 import { tests as theatreHazards } from '../gauge-lab/ask/theatre/hazards.mjs';
 import { tests as foodbankHazards } from '../gauge-lab/ask/foodbank/hazards.mjs';
+import { tests as lendingHazards } from '../gauge-lab/ask/lending/hazards.mjs';
+import { tests as collectionsHazards } from '../gauge-lab/ask/collections/hazards.mjs';
+import { tests as payoutsHazards } from '../gauge-lab/ask/payouts/hazards.mjs';
+import { tests as marketplaceHazards } from '../gauge-lab/ask/marketplace/hazards.mjs';
+import { tests as salonHazards } from '../gauge-lab/ask/salon/hazards.mjs';
+import { tests as ridesHazards } from '../gauge-lab/ask/rides/hazards.mjs';
 import { ROOT, sha256File } from './util.mjs';
 import { SECRETS } from './runner.mjs';
 
@@ -53,6 +65,8 @@ export const SUITES = {
   'library-exam': library, 'garage-exam': garage, 'canteen-exam': canteen, 'campsite-exam': campsite,
   'driving-exam': driving, 'laundry-exam': laundry, 'theatre-exam': theatre, 'foodbank-exam': foodbank,
   'library-dangers': libraryHazards, 'campsite-dangers': campsiteHazards, 'driving-dangers': drivingHazards, 'laundry-dangers': laundryHazards, 'theatre-dangers': theatreHazards, 'foodbank-dangers': foodbankHazards,
+  'lending-exam': lending, 'collections-exam': collections, 'payouts-exam': payouts, 'marketplace-exam': marketplace, 'salon-exam': salon, 'rides-exam': rides,
+  'lending-dangers': lendingHazards, 'collections-dangers': collectionsHazards, 'payouts-dangers': payoutsHazards, 'marketplace-dangers': marketplaceHazards, 'salon-dangers': salonHazards, 'rides-dangers': ridesHazards,
 };
 
 export function suiteHashes() {

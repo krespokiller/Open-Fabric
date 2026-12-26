@@ -91,7 +91,7 @@ test('the prompts of the arms differ only in one part, and the brief says nothin
 
 test('a held-out exam is one suite: a run is correct when it passes it, and the other briefs still need both', () => {
   for (const name of ['stock', 'rental', 'invoices', 'classes', 'timesheets', 'takeaway', 'vet', 'lockers', 'building', 'library', 'garage', 'canteen', 'campsite']) assert.ok(SUITES[loadTask(name).suites.hidden].length > 20, name);
-  for (const name of ['library', 'campsite', 'driving', 'laundry', 'theatre', 'foodbank']) for (const suite of Object.values(loadTask(`${name}-whole`).suites)) assert.ok(SUITES[suite].length > 20, suite);
+  for (const name of ['library', 'campsite', 'driving', 'laundry', 'theatre', 'foodbank', 'lending', 'collections', 'payouts', 'marketplace', 'salon', 'rides']) for (const suite of Object.values(loadTask(`${name}-whole`).suites)) assert.ok(SUITES[suite].length > 20, suite);
   const run = (task, more) => ({ params: { task }, hiddenPassed: 22, hiddenTotal: 22, ...more });
   assert.equal(bothSuitesPerfect(run('stock')), true);
   assert.equal(bothSuitesPerfect(run('stock', { hiddenPassed: 21 })), false);
@@ -265,6 +265,7 @@ test('the chassis is installed whole, the agent cannot change it, and only its a
   assert.deepEqual(applied.written, ['lib/mine.ts']); assert.deepEqual(applied.rejected.map((r) => r.path), [files[0]]);
   for (const f of files) assert.ok(fs.readFileSync(path.join(workspace, f)).equals(fs.readFileSync(path.join(from, f))));
   const of = (arm) => buildAgentPrompt({ stack, arm, task: loadTask('booking'), feedback: '' });
-  assert.match(of('workshop-chassis'), /lib\/chassis/); for (const arm of ['workshop', 'workshop-page']) assert.doesNotMatch(of(arm), /chassis/);
+  assert.match(of('workshop-chassis'), /lib\/chassis/); for (const arm of ['workshop', 'workshop-page', 'workshop-sentence']) assert.doesNotMatch(of(arm), /chassis/);
+  const sentence = fs.readFileSync(path.join(ROOT, 'arms', 'sentence.md'), 'utf8').trim(); assert.equal(of('workshop-sentence').replace(`${sentence}\n\n---\n\n`, ''), of('workshop')); assert.ok(of('workshop-sentence').includes(sentence));
   assert.deepEqual(readOnlyFor(stack, 'workshop'), stack.readOnly);
 });
