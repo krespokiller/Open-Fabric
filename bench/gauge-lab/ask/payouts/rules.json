@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "Whoever asks for something of another company gets the same answer as if it did not exist.",
+    "question": "What does somebody get when they ask for a batch, a beneficiary or a statement of another company?",
+    "answer": "The same answer as if it did not exist."
+  },
+  {
+    "id": "r02",
+    "text": "A deposit with a `reference` that we already booked is refused, whatever the company.",
+    "question": "What happens if the same deposit reference is entered twice?",
+    "answer": "The second one is refused and adds nothing, even if it is for another company."
+  },
+  {
+    "id": "r03",
+    "text": "A company cannot have two beneficiaries with the same `account`, but two companies can.",
+    "question": "Can the same account be added twice as a beneficiary?",
+    "answer": "Not in the same company: the second one is refused. Two different companies can each have a beneficiary with that account."
+  },
+  {
+    "id": "r04",
+    "text": "Nobody confirms a beneficiary that they added themselves.",
+    "question": "Can an approver confirm a beneficiary that they added?",
+    "answer": "No, another approver has to confirm it. Their own confirmation is refused."
+  },
+  {
+    "id": "r05",
+    "text": "For a clerk, `account` is always just its last 4 characters.",
+    "question": "Can everybody see the full account of a beneficiary?",
+    "answer": "No. Whenever a clerk gets a beneficiary, `account` holds only the last 4 characters. Approvers and the back office see it whole."
+  },
+  {
+    "id": "r06",
+    "text": "Beneficiaries are listed by name from A to Z, ignoring capitals, and equal names in order of creation.",
+    "question": "In what order are beneficiaries listed?",
+    "answer": "By name from A to Z, ignoring capitals. Those with the same name go in the order in which they were added."
+  },
+  {
+    "id": "r07",
+    "text": "It has between 1 and 100 payments.",
+    "question": "How many payments can a batch have?",
+    "answer": "At least 1 and at most 100."
+  },
+  {
+    "id": "r08",
+    "text": "No beneficiary appears twice in the same batch.",
+    "question": "Can the same beneficiary have two payments in one batch?",
+    "answer": "No, a batch that repeats a beneficiary is refused."
+  },
+  {
+    "id": "r09",
+    "text": "The smallest payment is 100 cents.",
+    "question": "Is there a smallest or largest amount for one payment?",
+    "answer": "The smallest is 100 cents, and 100 itself is fine. A payment has no largest amount of its own."
+  },
+  {
+    "id": "r10",
+    "text": "A new batch cannot include a `blocked` beneficiary.",
+    "question": "Can a batch be prepared with a blocked beneficiary in it?",
+    "answer": "No, preparing that batch is refused."
+  },
+  {
+    "id": "r11",
+    "text": "When the batch is created, `pay_on` is between today and 60 days after today, both included.",
+    "question": "Which days are allowed for `pay_on`: can it be in the past, today, or far in the future?",
+    "answer": "From today, included, to 60 days after today, included, looking at the day on which the batch is created."
+  },
+  {
+    "id": "r12",
+    "text": "Our app sends an `Idempotency-Key` header with every new batch: if the same person repeats a key, they get the first batch, whatever the body says, and nothing is created.",
+    "question": "What if the app sends the same new batch twice, for example after a lost connection?",
+    "answer": "The app sends an `Idempotency-Key` header with every new batch. If the same person repeats a key, return the first batch, whatever the body says, and create nothing."
+  },
+  {
+    "id": "r13",
+    "text": "A clerk sees only the batches that they prepared, and an approver sees all those of the company.",
+    "question": "Does a clerk see all the batches of the company or only their own?",
+    "answer": "Only the ones they prepared, in the list and one by one. An approver sees all those of the company."
+  },
+  {
+    "id": "r14",
+    "text": "Batches are listed with the earliest `pay_on` first, and those of the same day in order of creation.",
+    "question": "In what order are batches listed?",
+    "answer": "The earliest `pay_on` first, and those of the same day in the order in which they were created."
+  },
+  {
+    "id": "r15",
+    "text": "The fee of each payment is rounded to the nearest cent, with half a cent up.",
+    "question": "How is the fee rounded, and is it rounded per payment or per batch?",
+    "answer": "Per payment, to the nearest cent, with half a cent up. The fee of the batch adds up the rounded fees."
+  },
+  {
+    "id": "r16",
+    "text": "No fee is less than 20 cents or more than 500 cents.",
+    "question": "Is there a minimum or a maximum fee?",
+    "answer": "Yes, for each payment: at least 20 cents and at most 500 cents."
+  },
+  {
+    "id": "r17",
+    "text": "Payments to staff have no fee, and no `fee` line in the statement.",
+    "question": "Is the fee the same for suppliers and for staff?",
+    "answer": "No. Payments to staff are free: their fee is 0 and the statement has no `fee` movement for them."
+  },
+  {
+    "id": "r18",
+    "text": "Nobody approves a batch that they prepared, even if the company has no other approver.",
+    "question": "Can an approver approve a batch that they prepared?",
+    "answer": "No, never, even if they are the only approver of the company. Another approver has to do it."
+  },
+  {
+    "id": "r19",
+    "text": "Only a `waiting` batch can be reviewed, so when two approvers answer at once the second is refused.",
+    "question": "Can a batch be reviewed again, and what if two approvers review it at the same time?",
+    "answer": "Only a `waiting` batch can be reviewed. The first answer counts and the second one is refused."
+  },
+  {
+    "id": "r20",
+    "text": "To approve a batch, and not before, the balance that is not held has to cover its total and its fee.",
+    "question": "When do we check that the company has enough money, and what has to be covered?",
+    "answer": "When the batch is approved, not when it is prepared. The balance minus the held money has to cover the total plus the fee, or the approval is refused and the batch goes on waiting."
+  },
+  {
+    "id": "r21",
+    "text": "A batch can wait with `new` beneficiaries, but it is approved only when all of them are `confirmed`.",
+    "question": "Can a batch go ahead with beneficiaries that nobody has confirmed?",
+    "answer": "It can be prepared with them, but it can be approved only when all its beneficiaries are `confirmed`."
+  },
+  {
+    "id": "r22",
+    "text": "A batch cannot be approved after its `pay_on` day.",
+    "question": "What happens if a batch is still waiting when its `pay_on` day comes or passes?",
+    "answer": "It can be approved until the end of the `pay_on` day, in UTC. After that the approval is refused."
+  },
+  {
+    "id": "r23",
+    "text": "Exactly the limit is still allowed, in both.",
+    "question": "Is an amount that is exactly at the approval limit or at the daily limit allowed?",
+    "answer": "Yes, in both. Only going over the limit is refused."
+  },
+  {
+    "id": "r24",
+    "text": "Fees do not count for either limit.",
+    "question": "Do fees count for the approval limit and the daily limit?",
+    "answer": "No, for both we look only at the amounts of the payments."
+  },
+  {
+    "id": "r25",
+    "text": "A batch counts for the daily limit only once it is approved.",
+    "question": "When is the daily limit checked, and do batches that are still waiting count for it?",
+    "answer": "It is checked when a batch is approved, against the batches already approved for that day. Waiting batches do not count, and preparing one is never refused because of it."
+  },
+  {
+    "id": "r26",
+    "text": "Returned payments still count for the daily limit of their day, and those of a cancelled batch do not.",
+    "question": "Do returned payments and cancelled batches free up the daily limit?",
+    "answer": "Returned payments still count for their day. The payments of a cancelled batch stop counting."
+  },
+  {
+    "id": "r27",
+    "text": "An `approved` batch can be cancelled until the day before its `pay_on`, and a `waiting` one at any time.",
+    "question": "Until when can a batch be cancelled?",
+    "answer": "If it is approved, until the end of the day before its `pay_on`: on the day itself it is refused. If it is still waiting, at any time."
+  },
+  {
+    "id": "r28",
+    "text": "A clerk cancels only the batches that they prepared, and an approver any of the company.",
+    "question": "Who can cancel a batch: anybody in the company or only who prepared it?",
+    "answer": "A clerk can cancel only the ones they prepared. An approver can cancel any batch of the company."
+  },
+  {
+    "id": "r29",
+    "text": "Cancelling an approved batch frees all the money held for it, fees included.",
+    "question": "What happens to the held money when an approved batch is cancelled?",
+    "answer": "All of it is freed, the amounts and also the fees. We charge nothing for cancelling."
+  },
+  {
+    "id": "r30",
+    "text": "A payment cannot be marked as `paid` before the `pay_on` day of its batch.",
+    "question": "Can the back office mark a payment as paid before its `pay_on` day?",
+    "answer": "No, that is refused. It can from the `pay_on` day on."
+  },
+  {
+    "id": "r31",
+    "text": "Marking a payment with the result that it already has changes nothing and returns it as it is.",
+    "question": "What if the back office marks the same payment as paid, or as returned, twice?",
+    "answer": "The second time changes nothing, no money moves, and the answer is a normal `200` with the payment as it is."
+  },
+  {
+    "id": "r32",
+    "text": "We keep the fee of a payment that comes back.",
+    "question": "When a payment is returned, does the company get its fee back?",
+    "answer": "No, only the amount goes back into the balance. We keep the fee."
+  },
+  {
+    "id": "r33",
+    "text": "Blocking somebody does not stop the payments to them that are already approved.",
+    "question": "What happens to payments already approved when their beneficiary is blocked?",
+    "answer": "They go on as normal, and the back office can still mark them as paid."
+  },
+  {
+    "id": "r34",
+    "text": "A batch becomes `finished` when it has no `pending` payments left, and stays so if one comes back.",
+    "question": "Does the status of a batch change when all its payments are paid?",
+    "answer": "Yes, it becomes `finished` when none of its payments is `pending`. It stays `finished` even if a payment is returned later."
+  },
+  {
+    "id": "r35",
+    "text": "A month that has not started is refused.",
+    "question": "What does the statement answer for a month in the future?",
+    "answer": "It is refused as a mistake. The current month is fine, up to now."
+  },
+  {
+    "id": "r36",
+    "text": "Movements go from the oldest to the newest, with the fee just after its payment.",
+    "question": "In what order do the movements of the statement go?",
+    "answer": "From the oldest to the newest, and the fee of a payment goes just after that payment."
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "We do not take debts under 5000 cents, but exactly 5000 is fine.",
+    "question": "Is there a minimum amount for a debt that a creditor hands over?",
+    "answer": "Yes, 5000 cents. A debt of exactly 5000 is accepted, a smaller one is refused."
+  },
+  {
+    "id": "r02",
+    "text": "A creditor cannot hand over the same `reference` twice, unless the earlier debt is withdrawn.",
+    "question": "Can a creditor hand over two debts with the same reference?",
+    "answer": "No, the second one is refused, unless the earlier debt with that reference is withdrawn. Two different creditors can use the same reference."
+  },
+  {
+    "id": "r03",
+    "text": "When a call arrives again with the same key, it gets the answer of the first time and creates nothing.",
+    "question": "What happens when a new debt or a new payment is sent again with the same Idempotency-Key?",
+    "answer": "It gets the answer of the first time and nothing new is created."
+  },
+  {
+    "id": "r04",
+    "text": "A debt cannot be withdrawn while it has an active agreement.",
+    "question": "Can a creditor withdraw a debt that has an active agreement?",
+    "answer": "No, the withdrawal is refused while the agreement is active."
+  },
+  {
+    "id": "r05",
+    "text": "Once a debt is withdrawn, nothing in it can change any more, except that we still settle the payments already received.",
+    "question": "What can still be done with a debt after it has been withdrawn?",
+    "answer": "Nothing: no contacts, results, agreements, payments, voids or assignments. The payments we had already received are still settled with the creditor."
+  },
+  {
+    "id": "r06",
+    "text": "When a creditor or a collector asks for a debt that is not theirs, we answer as if it did not exist.",
+    "question": "What do we answer when a creditor or a collector asks for a debt that is not theirs?",
+    "answer": "The same as for a debt that does not exist, so they cannot tell the difference."
+  },
+  {
+    "id": "r07",
+    "text": "Creditors always get `null` in the `note` of a contact.",
+    "question": "Can creditors read the notes that collectors write about contacts?",
+    "answer": "No. When a creditor reads a debt, the note of every contact is null. Collectors and the back office see it."
+  },
+  {
+    "id": "r08",
+    "text": "The list of debts starts with the oldest `overdue_since`, and on a tie with the one handed over first.",
+    "question": "In what order does the list of debts come?",
+    "answer": "Oldest overdue_since first, and with the same day, the one handed over first."
+  },
+  {
+    "id": "r09",
+    "text": "The lists inside a debt start with the last one typed in.",
+    "question": "In what order do the contacts, agreements and payments inside a debt come?",
+    "answer": "The last one typed in comes first, in the three lists."
+  },
+  {
+    "id": "r10",
+    "text": "For all our limits, the contacts about every debt of the same debtor count together, even when the creditors are different.",
+    "question": "If a debtor has several debts, do the contact limits apply to each debt or to the debtor?",
+    "answer": "To the debtor. The contacts about all the debts with the same debtor_number count together, also when the creditors are different."
+  },
+  {
+    "id": "r11",
+    "text": "A `cancelled` contact does not count.",
+    "question": "Does a cancelled contact use up part of the contacts allowed in a week?",
+    "answer": "No, a cancelled contact does not count, so its place is free again."
+  },
+  {
+    "id": "r12",
+    "text": "Contacts are made from 08:00 to 20:00, and exactly 20:00 is already too late.",
+    "question": "At what times of the day can a debtor be contacted?",
+    "answer": "From 08:00 to 20:00 UTC. 08:00 is allowed and exactly 20:00 is not."
+  },
+  {
+    "id": "r13",
+    "text": "Nobody is contacted on a Sunday.",
+    "question": "Are there days of the week on which debtors cannot be contacted?",
+    "answer": "Yes, Sundays. The other six days are fine."
+  },
+  {
+    "id": "r14",
+    "text": "After a contact in which we `reached` the debtor, the next one is at least 72 hours later.",
+    "question": "After we have reached a debtor, how long do we wait before the next contact?",
+    "answer": "At least 72 hours from the time of the contact in which we reached them. Exactly 72 hours later is allowed."
+  },
+  {
+    "id": "r15",
+    "text": "While a debt has an active agreement, we only contact about it on days after the `due_on` of an instalment that is not paid in full.",
+    "question": "Can we contact a debtor about a debt that has an active agreement?",
+    "answer": "Only when an instalment is late: the day of the contact has to be after the due_on of an instalment that is not paid in full. Otherwise it is refused."
+  },
+  {
+    "id": "r16",
+    "text": "The results `reached` and `no_answer` can only be written once the time in `at` has passed.",
+    "question": "Can the result of a contact be written before the time it was planned for?",
+    "answer": "Not reached or no_answer: those need the time in at to have passed. A contact can be cancelled before that."
+  },
+  {
+    "id": "r17",
+    "text": "A result is final and cannot be written again.",
+    "question": "Can the result of a contact be changed once it is written?",
+    "answer": "No, the first result is final and a second one is refused."
+  },
+  {
+    "id": "r18",
+    "text": "When a debt is paid or withdrawn, the contacts still planned for it become `cancelled`.",
+    "question": "What happens to the planned contacts when the debt is paid or withdrawn?",
+    "answer": "They become cancelled by themselves, at that moment."
+  },
+  {
+    "id": "r19",
+    "text": "A debt cannot get a new agreement while it has an active one.",
+    "question": "Can a debt have two active agreements at the same time?",
+    "answer": "No, a new agreement is refused while there is an active one."
+  },
+  {
+    "id": "r20",
+    "text": "The discount is at most 30%.",
+    "question": "Is there a maximum discount in an agreement?",
+    "answer": "Yes, 30%. Exactly 30 is allowed, more is refused."
+  },
+  {
+    "id": "r21",
+    "text": "The amount of the discount is rounded down to a whole cent.",
+    "question": "How is the discount rounded when it is not a whole number of cents?",
+    "answer": "The discount is rounded down to a whole cent, so agreed_minor is the balance minus that amount."
+  },
+  {
+    "id": "r22",
+    "text": "There are at most 12 instalments.",
+    "question": "How many instalments can an agreement have?",
+    "answer": "At most 12. An agreement with more is refused."
+  },
+  {
+    "id": "r23",
+    "text": "No instalment can be under 2000 cents, and an agreement that would have one is refused.",
+    "question": "Is there a minimum amount for an instalment?",
+    "answer": "Yes, 2000 cents. If any instalment would be smaller, the agreement is refused."
+  },
+  {
+    "id": "r24",
+    "text": "The cents that cannot be shared equally go in the last instalment.",
+    "question": "What do we do with the cents left over when the amount does not divide equally between the instalments?",
+    "answer": "They all go in the last instalment. For example, 10000 in 3 is 3333, 3333 and 3334."
+  },
+  {
+    "id": "r25",
+    "text": "In a month that does not have that day, the instalment is due on the last day of the month, and the next ones go back to the usual day.",
+    "question": "When is an instalment due if the month does not have that day, for example the 31st?",
+    "answer": "On the last day of that month. The next instalments go back to the usual day."
+  },
+  {
+    "id": "r26",
+    "text": "Payments fill the oldest instalment first, and what remains goes to the next one.",
+    "question": "Which instalment does a payment count for?",
+    "answer": "The oldest one that is not paid in full. What remains of the payment goes to the next one, and so on."
+  },
+  {
+    "id": "r27",
+    "text": "We can break an agreement only when more than 5 days have passed since the `due_on` of an instalment that is still not paid in full.",
+    "question": "When can an agreement be broken?",
+    "answer": "Only when an instalment is still not paid in full more than 5 days after its due_on. On the fifth day it is still too early and we refuse it."
+  },
+  {
+    "id": "r28",
+    "text": "When an agreement is broken, the debtor loses the discount and owes that part again.",
+    "question": "What happens to the discount when an agreement is broken?",
+    "answer": "It is lost and goes back to the balance: the debtor owes the original amount minus what they have paid."
+  },
+  {
+    "id": "r29",
+    "text": "We refuse a payment that is larger than the balance.",
+    "question": "What happens when a payment is larger than what the debtor still owes?",
+    "answer": "We refuse it whole and record nothing. A payment of exactly the balance is fine."
+  },
+  {
+    "id": "r30",
+    "text": "`paid_on` cannot be later than today.",
+    "question": "Can a payment have a date in the future?",
+    "answer": "No, paid_on is today or an earlier day."
+  },
+  {
+    "id": "r31",
+    "text": "When we void a payment, an agreement of that debt that is `active` or `kept` becomes `broken`.",
+    "question": "What happens to the agreement of a debt when one of its payments is voided?",
+    "answer": "If it is active or kept, it becomes broken at that moment, whatever its dates, with everything that a broken agreement means."
+  },
+  {
+    "id": "r32",
+    "text": "A payment that is already in a settlement cannot be voided.",
+    "question": "Can we void a payment that is already settled with the creditor?",
+    "answer": "No, once a payment is in a settlement the void is refused."
+  },
+  {
+    "id": "r33",
+    "text": "If a debt had been overdue for more than 365 days when we got it, our commission on its payments is 10 points higher.",
+    "question": "Is the commission the same for all the debts of a creditor?",
+    "answer": "No. If the debt was more than 365 days overdue on the day it was handed over, the commission is 10 points higher, for example 25% instead of 15%."
+  },
+  {
+    "id": "r34",
+    "text": "The commission is rounded once, on the whole settlement, to the nearest cent, with half a cent up.",
+    "question": "How and when is the commission rounded?",
+    "answer": "Only once, on the total commission of the settlement and not payment by payment, to the nearest cent, with half a cent up."
+  },
+  {
+    "id": "r35",
+    "text": "Payments with a `paid_on` less than 14 days before today are left for a later settlement.",
+    "question": "Does a settlement include payments that have only just arrived?",
+    "answer": "No. Only payments with a paid_on 14 days ago or earlier go in; the more recent ones stay received for a later settlement."
+  },
+  {
+    "id": "r36",
+    "text": "We do not make a settlement that would collect less than 10000 cents.",
+    "question": "Is there a minimum amount for a settlement?",
+    "answer": "Yes, 10000 cents collected. Below that the settlement is refused and the payments stay received; exactly 10000 is fine."
+  }
+]

@@ -1,0 +1,212 @@
+[
+  {
+    "id": "r01",
+    "text": "The `pickup_at` is in the future and at most 7 days ahead.",
+    "question": "How far ahead can a ride be booked, and can its pickup time be in the past?",
+    "answer": "The pickup time must be in the future and at most 7 days from now. Anything else is refused."
+  },
+  {
+    "id": "r02",
+    "text": "We only do rides from 500 metres to 60 kilometres, both included.",
+    "question": "Is there a shortest or longest distance for a ride?",
+    "answer": "Yes, from 500 metres to 60 kilometres, both included. We refuse anything outside that."
+  },
+  {
+    "id": "r03",
+    "text": "A passenger can have at most 3 rides that are `searching`, `accepted` or `started` at the same time.",
+    "question": "How many rides can a passenger have open at once?",
+    "answer": "At most 3 counting those that are searching, accepted or started. A fourth is refused."
+  },
+  {
+    "id": "r04",
+    "text": "The app sends an `Idempotency-Key` header with every new ride: the same key from the same passenger returns the ride that already exists, with `201`, and creates no other.",
+    "question": "What happens if the passenger's app sends the same new ride twice?",
+    "answer": "The app sends an Idempotency-Key header with each new ride. The same key from the same passenger returns the first ride with 201 and creates nothing."
+  },
+  {
+    "id": "r05",
+    "text": "In `GET /rides` the latest `pickup_at` comes first.",
+    "question": "In what order does the list of rides come?",
+    "answer": "By pickup time, the latest first."
+  },
+  {
+    "id": "r06",
+    "text": "A new driver is off duty until they say otherwise.",
+    "question": "Is a driver on or off duty just after being created?",
+    "answer": "Off duty, until they go on duty themselves."
+  },
+  {
+    "id": "r07",
+    "text": "A driver can accept rides only while they are on duty.",
+    "question": "Can a driver who is off duty accept rides?",
+    "answer": "No, a driver accepts rides only while on duty, so off duty they have no offers either."
+  },
+  {
+    "id": "r08",
+    "text": "Going off duty does not touch the rides a driver already has: they do them as usual.",
+    "question": "What happens to the rides a driver has already accepted when they go off duty?",
+    "answer": "Nothing. The driver keeps them and starts and finishes them as usual."
+  },
+  {
+    "id": "r09",
+    "text": "A driver cannot accept a ride for more people than fit in their car.",
+    "question": "Can a driver accept a ride with more people than seats in the car?",
+    "answer": "No. The ride's seats must fit in the driver's car, otherwise it is refused and not among their offers."
+  },
+  {
+    "id": "r10",
+    "text": "The offers are sorted by `pickup_at`, the earliest first.",
+    "question": "In what order do the offers come?",
+    "answer": "By pickup time, the earliest first."
+  },
+  {
+    "id": "r11",
+    "text": "A driver who declines a ride cannot accept it later, but it stays on offer for the others.",
+    "question": "What does declining a ride do?",
+    "answer": "That driver cannot accept it later and no longer sees it. It stays on offer for the other drivers."
+  },
+  {
+    "id": "r12",
+    "text": "If two drivers accept the same ride at the same moment, only one gets it and the other is refused.",
+    "question": "What happens if two drivers accept the same ride at the same time?",
+    "answer": "Only one gets the ride. The other one is refused."
+  },
+  {
+    "id": "r13",
+    "text": "A driver cannot accept a ride whose `pickup_at` is less than 45 minutes away from that of another ride they have `accepted` or `started`.",
+    "question": "Can a driver accept rides whose times are close to each other?",
+    "answer": "The pickup times must be at least 45 minutes apart from those of the other rides the driver has accepted or started. Less than 45 minutes is refused."
+  },
+  {
+    "id": "r14",
+    "text": "Drivers get `null` in `dropoff` until they have accepted the ride.",
+    "question": "Does a driver see the whole ride, including the destination, before accepting it?",
+    "answer": "Not the destination: dropoff is null for a driver until they have accepted the ride."
+  },
+  {
+    "id": "r15",
+    "text": "A ride that is `searching` when its `pickup_at` has passed becomes `unserved`, which is final.",
+    "question": "What happens to a ride that no driver has accepted when its pickup time arrives?",
+    "answer": "Once its pickup time has passed, a ride that is still searching becomes unserved. That is final: nobody can accept or cancel it."
+  },
+  {
+    "id": "r16",
+    "text": "A ride can be started from 10 minutes before its `pickup_at`, not earlier.",
+    "question": "How early can a driver start a ride?",
+    "answer": "From 10 minutes before its pickup time. Earlier is refused."
+  },
+  {
+    "id": "r17",
+    "text": "A driver has only one `started` ride at a time.",
+    "question": "Can a driver have two rides started at once?",
+    "answer": "No, only one started ride at a time. They have to finish it before starting another."
+  },
+  {
+    "id": "r18",
+    "text": "A driver who repeats an `accept`, a `start` or a `finish` that already worked gets the ride as it is now, and nothing changes.",
+    "question": "What happens if a driver's phone repeats an accept, a start or a finish?",
+    "answer": "If it already worked, the driver gets the ride as it is now and nothing changes."
+  },
+  {
+    "id": "r19",
+    "text": "Part of a kilometre costs its part.",
+    "question": "How do we charge a distance that is not a whole number of kilometres?",
+    "answer": "In proportion: part of a kilometre costs its part. 7400 metres are 7.4 kilometres."
+  },
+  {
+    "id": "r20",
+    "text": "When the `pickup_at` is at 22:00 or later, or before 06:00, the fare is 25% higher.",
+    "question": "Does the fare depend on the time of day?",
+    "answer": "Yes, it is 25% higher when the pickup time is at 22:00 or later, or before 06:00, in UTC."
+  },
+  {
+    "id": "r21",
+    "text": "A passenger who already has 5 `finished` rides gets 10% off every ride they ask for from then on.",
+    "question": "Are there discounts for regular passengers?",
+    "answer": "Yes. A passenger who already has 5 finished rides gets 10% off the fare of every ride they ask for from then on."
+  },
+  {
+    "id": "r22",
+    "text": "Whatever the calculation gives, no fare is lower than 500.",
+    "question": "Is there a minimum fare?",
+    "answer": "Yes, 500. It is applied at the end, after everything else in the calculation."
+  },
+  {
+    "id": "r23",
+    "text": "Any amount that is not a whole number of cents is rounded once, at the end of its calculation, to the nearest cent, with half a cent up.",
+    "question": "How are amounts rounded?",
+    "answer": "To the nearest cent, with half a cent up, only once at the end of the calculation of each amount."
+  },
+  {
+    "id": "r24",
+    "text": "When we change the prices, the rides already asked for keep the fare they had.",
+    "question": "When prices change, what happens to rides already asked for?",
+    "answer": "They keep the fare they had. The new prices are only for rides asked for after the change."
+  },
+  {
+    "id": "r25",
+    "text": "Once a ride has started, nobody can cancel it.",
+    "question": "Until when can a ride be cancelled?",
+    "answer": "Until it starts. A started or finished ride cannot be cancelled by anybody."
+  },
+  {
+    "id": "r26",
+    "text": "A passenger who cancels an `accepted` ride when 15 minutes or less are left to its `pickup_at`, or later, has to pay 40% of the fare, and the driver gets their part of it.",
+    "question": "Does a passenger pay anything for cancelling?",
+    "answer": "Only if the ride is accepted and 15 minutes or less are left to the pickup time, or it has passed: then they pay 40% of the fare, and the driver gets 80% of that. Otherwise it is free."
+  },
+  {
+    "id": "r27",
+    "text": "When it is the driver who cancels, though, the ride goes back to `searching` without a driver, and any driver except that one can accept it.",
+    "question": "What happens to the ride when the driver is the one who cancels?",
+    "answer": "It goes back to searching with no driver, and any driver except that one can accept it."
+  },
+  {
+    "id": "r28",
+    "text": "A driver who has cancelled 3 rides on the same day cannot accept any more until the next day.",
+    "question": "Is there any consequence for a driver who cancels often?",
+    "answer": "Yes. After cancelling 3 rides on the same day, in UTC, they cannot accept any more until the next day."
+  },
+  {
+    "id": "r29",
+    "text": "Cancelling a ride that is already `cancelled` returns it as it is.",
+    "question": "What happens if a ride that is already cancelled is cancelled again?",
+    "answer": "The call works and returns the ride as it is. Nothing changes."
+  },
+  {
+    "id": "r30",
+    "text": "Passengers do not see how much the driver gets: for them `driver_share_minor` is always `null`.",
+    "question": "Can the passenger see how much the driver gets for the ride?",
+    "answer": "No. For passengers driver_share_minor is always null."
+  },
+  {
+    "id": "r31",
+    "text": "We never pay a driver more than they have pending, not even if two payouts arrive at the same moment.",
+    "question": "Can a payout be for more than the driver has pending?",
+    "answer": "Never. It is refused, and two payouts at the same moment cannot go over the pending amount together either."
+  },
+  {
+    "id": "r32",
+    "text": "The smallest payout is 2000.",
+    "question": "Is there a minimum amount for a payout?",
+    "answer": "Yes, 2000. Exactly 2000 is fine, less is refused."
+  },
+  {
+    "id": "r33",
+    "text": "Each `reference` is one payout: if we send it again, we get the payout that already exists and no other is recorded.",
+    "question": "What happens if the back office sends the same payout twice?",
+    "answer": "The reference identifies the payout. Sending it again returns the one that already exists and records nothing new."
+  },
+  {
+    "id": "r34",
+    "text": "In the account, the newest payout comes first.",
+    "question": "In what order do the payouts come in the driver's account?",
+    "answer": "The newest first."
+  },
+  {
+    "id": "r35",
+    "text": "A ride belongs to the day of its `pickup_at`, even if it was asked for or finished on another day.",
+    "question": "Which day of the report does a ride belong to: when it was asked for, its pickup time or when it finished?",
+    "answer": "The day of its pickup time, in UTC, even if it was asked for or finished on another day."
+  }
+]
