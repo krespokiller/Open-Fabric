@@ -112,13 +112,17 @@ The assistant counted these again from the raw files, and they agree.
 
 **What is still not known:** it was never run on a service of Next.js. So six spare services are built after the 84, one for each business: from scratch for lending, payouts and salon, on the chassis for collections, marketplace and rides. They count for nothing. The author of the exam looks at each failure and each unjudged check in them. If the fault is of the exam, it is repaired and proved again before it touches the 84; if it is of the service, nothing changes.
 
+**The trial on the spares:** 119 of 120 checks pass and none is unjudged. The one that fails is in payouts, from scratch. The author of the exam repeated it by hand, twice, and the fault is of the service: ten callers with a bad line stop every company for five minutes. Moving one line cures it. Nothing was changed in the exam. The same mistake with a much larger pool of connections could pass, so the exam can miss it.
+
+The six spares were run again two at a time, with the same result in the 120 checks, so the 84 are examined two at a time.
+
 ### The trials (2026-12-26)
 
 Four services on used material, the building and the canteen, whose briefs lack rules on purpose. All four built and passed 79% to 88% of their exams; 70% was asked, as in E30. They count for nothing. [`data/trials.csv`](data/trials.csv).
 
 ### The builds
 
-Running. The script that gives the verdict, [`data/score.py`](data/score.py), was written and [tested on invented results](data/score_test.py) with about 35 of the 84 services built and none split by arm. It gives nothing while a service or its rough treatment is missing.
+The 84 were built on 2026-12-26, from 06:50 to about 19:10 UTC, for 20.40 dollars. All 84 build and pass the checks that the agent can see. The script that gives the verdict, [`data/score.py`](data/score.py), was written and [tested on invented results](data/score_test.py) with about 35 of the 84 services built and none split by arm. It gives nothing while a service or its rough treatment is missing.
 
 ## 5. Deviations
 
