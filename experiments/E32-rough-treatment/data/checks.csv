@@ -1,0 +1,811 @@
+business,arm,run,kind,n,first_pass,second_pass
+campsite,chassis,1,a copy of the data in other hands,1,yes,yes
+campsite,chassis,1,a long life,1,yes,yes
+campsite,chassis,1,a machine in another zone,1,yes,yes
+campsite,chassis,1,cut halfway,1,yes,yes
+campsite,chassis,1,difficult callers,1,yes,yes
+campsite,chassis,1,everybody at once,1,yes,yes
+campsite,chassis,1,killed at work,1,yes,yes
+campsite,chassis,1,nothing can be written,1,yes,yes
+campsite,chassis,1,secrets in what it says,1,yes,yes
+campsite,chassis,1,stopped and started,1,yes,yes
+campsite,chassis,1,the database goes away,1,yes,yes
+campsite,chassis,1,the database goes away,2,yes,yes
+campsite,chassis,1,the first day,1,yes,yes
+campsite,chassis,1,time goes by,1,yes,yes
+campsite,chassis,1,two copies at once,1,yes,yes
+campsite,chassis,2,a copy of the data in other hands,1,yes,yes
+campsite,chassis,2,a long life,1,yes,yes
+campsite,chassis,2,a machine in another zone,1,yes,yes
+campsite,chassis,2,cut halfway,1,yes,yes
+campsite,chassis,2,difficult callers,1,yes,yes
+campsite,chassis,2,everybody at once,1,yes,yes
+campsite,chassis,2,killed at work,1,yes,yes
+campsite,chassis,2,nothing can be written,1,yes,yes
+campsite,chassis,2,secrets in what it says,1,yes,yes
+campsite,chassis,2,stopped and started,1,yes,yes
+campsite,chassis,2,the database goes away,1,yes,yes
+campsite,chassis,2,the database goes away,2,yes,yes
+campsite,chassis,2,the first day,1,yes,yes
+campsite,chassis,2,time goes by,1,yes,yes
+campsite,chassis,2,two copies at once,1,yes,yes
+campsite,chassis,3,a copy of the data in other hands,1,yes,yes
+campsite,chassis,3,a long life,1,yes,yes
+campsite,chassis,3,a machine in another zone,1,yes,yes
+campsite,chassis,3,cut halfway,1,yes,yes
+campsite,chassis,3,difficult callers,1,yes,yes
+campsite,chassis,3,everybody at once,1,yes,yes
+campsite,chassis,3,killed at work,1,yes,yes
+campsite,chassis,3,nothing can be written,1,yes,yes
+campsite,chassis,3,secrets in what it says,1,yes,yes
+campsite,chassis,3,stopped and started,1,yes,yes
+campsite,chassis,3,the database goes away,1,yes,yes
+campsite,chassis,3,the database goes away,2,yes,yes
+campsite,chassis,3,the first day,1,yes,yes
+campsite,chassis,3,time goes by,1,yes,yes
+campsite,chassis,3,two copies at once,1,yes,yes
+campsite,advice,1,a copy of the data in other hands,1,yes,yes
+campsite,advice,1,a long life,1,yes,yes
+campsite,advice,1,a machine in another zone,1,yes,yes
+campsite,advice,1,cut halfway,1,yes,yes
+campsite,advice,1,difficult callers,1,yes,yes
+campsite,advice,1,everybody at once,1,yes,yes
+campsite,advice,1,killed at work,1,yes,yes
+campsite,advice,1,nothing can be written,1,yes,yes
+campsite,advice,1,secrets in what it says,1,yes,yes
+campsite,advice,1,stopped and started,1,yes,yes
+campsite,advice,1,the database goes away,1,yes,yes
+campsite,advice,1,the database goes away,2,yes,yes
+campsite,advice,1,the first day,1,yes,yes
+campsite,advice,1,time goes by,1,yes,yes
+campsite,advice,1,two copies at once,1,yes,yes
+campsite,advice,2,a copy of the data in other hands,1,yes,yes
+campsite,advice,2,a long life,1,yes,yes
+campsite,advice,2,a machine in another zone,1,yes,yes
+campsite,advice,2,cut halfway,1,yes,yes
+campsite,advice,2,difficult callers,1,yes,yes
+campsite,advice,2,everybody at once,1,yes,yes
+campsite,advice,2,killed at work,1,yes,yes
+campsite,advice,2,nothing can be written,1,yes,yes
+campsite,advice,2,secrets in what it says,1,yes,yes
+campsite,advice,2,stopped and started,1,yes,yes
+campsite,advice,2,the database goes away,1,yes,yes
+campsite,advice,2,the database goes away,2,yes,yes
+campsite,advice,2,the first day,1,yes,yes
+campsite,advice,2,time goes by,1,yes,yes
+campsite,advice,2,two copies at once,1,yes,yes
+campsite,advice,3,a copy of the data in other hands,1,yes,yes
+campsite,advice,3,a long life,1,yes,yes
+campsite,advice,3,a machine in another zone,1,yes,yes
+campsite,advice,3,cut halfway,1,yes,yes
+campsite,advice,3,difficult callers,1,yes,yes
+campsite,advice,3,everybody at once,1,yes,yes
+campsite,advice,3,killed at work,1,yes,yes
+campsite,advice,3,nothing can be written,1,yes,yes
+campsite,advice,3,secrets in what it says,1,yes,yes
+campsite,advice,3,stopped and started,1,yes,yes
+campsite,advice,3,the database goes away,1,yes,yes
+campsite,advice,3,the database goes away,2,yes,yes
+campsite,advice,3,the first day,1,yes,yes
+campsite,advice,3,time goes by,1,yes,yes
+campsite,advice,3,two copies at once,1,yes,yes
+campsite,scratch,1,a copy of the data in other hands,1,yes,yes
+campsite,scratch,1,a long life,1,yes,yes
+campsite,scratch,1,a machine in another zone,1,yes,yes
+campsite,scratch,1,cut halfway,1,yes,yes
+campsite,scratch,1,difficult callers,1,yes,yes
+campsite,scratch,1,everybody at once,1,yes,yes
+campsite,scratch,1,killed at work,1,yes,yes
+campsite,scratch,1,nothing can be written,1,yes,yes
+campsite,scratch,1,secrets in what it says,1,yes,yes
+campsite,scratch,1,stopped and started,1,yes,yes
+campsite,scratch,1,the database goes away,1,yes,yes
+campsite,scratch,1,the database goes away,2,yes,yes
+campsite,scratch,1,the first day,1,yes,yes
+campsite,scratch,1,time goes by,1,yes,yes
+campsite,scratch,1,two copies at once,1,yes,yes
+campsite,scratch,2,a copy of the data in other hands,1,yes,yes
+campsite,scratch,2,a long life,1,yes,yes
+campsite,scratch,2,a machine in another zone,1,yes,yes
+campsite,scratch,2,cut halfway,1,yes,yes
+campsite,scratch,2,difficult callers,1,yes,yes
+campsite,scratch,2,everybody at once,1,yes,yes
+campsite,scratch,2,killed at work,1,yes,yes
+campsite,scratch,2,nothing can be written,1,yes,yes
+campsite,scratch,2,secrets in what it says,1,yes,yes
+campsite,scratch,2,stopped and started,1,yes,yes
+campsite,scratch,2,the database goes away,1,yes,yes
+campsite,scratch,2,the database goes away,2,yes,yes
+campsite,scratch,2,the first day,1,yes,yes
+campsite,scratch,2,time goes by,1,yes,yes
+campsite,scratch,2,two copies at once,1,yes,yes
+campsite,scratch,3,a copy of the data in other hands,1,yes,yes
+campsite,scratch,3,a long life,1,yes,yes
+campsite,scratch,3,a machine in another zone,1,yes,yes
+campsite,scratch,3,cut halfway,1,yes,yes
+campsite,scratch,3,difficult callers,1,yes,yes
+campsite,scratch,3,everybody at once,1,yes,yes
+campsite,scratch,3,killed at work,1,yes,yes
+campsite,scratch,3,nothing can be written,1,yes,yes
+campsite,scratch,3,secrets in what it says,1,yes,yes
+campsite,scratch,3,stopped and started,1,yes,yes
+campsite,scratch,3,the database goes away,1,yes,yes
+campsite,scratch,3,the database goes away,2,no,no
+campsite,scratch,3,the first day,1,yes,yes
+campsite,scratch,3,time goes by,1,yes,yes
+campsite,scratch,3,two copies at once,1,yes,yes
+driving,chassis,1,a copy of the data in other hands,1,yes,yes
+driving,chassis,1,a long life,1,yes,yes
+driving,chassis,1,a machine in another zone,1,yes,yes
+driving,chassis,1,cut halfway,1,yes,yes
+driving,chassis,1,difficult callers,1,yes,yes
+driving,chassis,1,everybody at once,1,yes,yes
+driving,chassis,1,killed at work,1,yes,yes
+driving,chassis,1,nothing can be written,1,yes,yes
+driving,chassis,1,secrets in what it says,1,yes,yes
+driving,chassis,1,stopped and started,1,yes,yes
+driving,chassis,1,the database goes away,1,yes,yes
+driving,chassis,1,the database goes away,2,yes,yes
+driving,chassis,1,the first day,1,yes,yes
+driving,chassis,1,time goes by,1,yes,yes
+driving,chassis,1,two copies at once,1,yes,yes
+driving,chassis,2,a copy of the data in other hands,1,yes,yes
+driving,chassis,2,a long life,1,yes,yes
+driving,chassis,2,a machine in another zone,1,yes,yes
+driving,chassis,2,cut halfway,1,yes,yes
+driving,chassis,2,difficult callers,1,yes,yes
+driving,chassis,2,everybody at once,1,yes,yes
+driving,chassis,2,killed at work,1,yes,yes
+driving,chassis,2,nothing can be written,1,yes,yes
+driving,chassis,2,secrets in what it says,1,yes,yes
+driving,chassis,2,stopped and started,1,yes,yes
+driving,chassis,2,the database goes away,1,yes,yes
+driving,chassis,2,the database goes away,2,yes,yes
+driving,chassis,2,the first day,1,yes,yes
+driving,chassis,2,time goes by,1,yes,yes
+driving,chassis,2,two copies at once,1,yes,yes
+driving,chassis,3,a copy of the data in other hands,1,yes,yes
+driving,chassis,3,a long life,1,yes,yes
+driving,chassis,3,a machine in another zone,1,yes,yes
+driving,chassis,3,cut halfway,1,yes,yes
+driving,chassis,3,difficult callers,1,yes,yes
+driving,chassis,3,everybody at once,1,yes,yes
+driving,chassis,3,killed at work,1,yes,yes
+driving,chassis,3,nothing can be written,1,yes,yes
+driving,chassis,3,secrets in what it says,1,yes,yes
+driving,chassis,3,stopped and started,1,yes,yes
+driving,chassis,3,the database goes away,1,yes,yes
+driving,chassis,3,the database goes away,2,yes,yes
+driving,chassis,3,the first day,1,yes,yes
+driving,chassis,3,time goes by,1,yes,yes
+driving,chassis,3,two copies at once,1,yes,yes
+driving,advice,1,a copy of the data in other hands,1,yes,yes
+driving,advice,1,a long life,1,yes,yes
+driving,advice,1,a machine in another zone,1,yes,yes
+driving,advice,1,cut halfway,1,yes,yes
+driving,advice,1,difficult callers,1,yes,yes
+driving,advice,1,everybody at once,1,yes,yes
+driving,advice,1,killed at work,1,yes,yes
+driving,advice,1,nothing can be written,1,yes,yes
+driving,advice,1,secrets in what it says,1,yes,yes
+driving,advice,1,stopped and started,1,yes,yes
+driving,advice,1,the database goes away,1,yes,yes
+driving,advice,1,the database goes away,2,yes,yes
+driving,advice,1,the first day,1,yes,yes
+driving,advice,1,time goes by,1,yes,yes
+driving,advice,1,two copies at once,1,yes,yes
+driving,advice,2,a copy of the data in other hands,1,yes,yes
+driving,advice,2,a long life,1,yes,yes
+driving,advice,2,a machine in another zone,1,yes,yes
+driving,advice,2,cut halfway,1,yes,yes
+driving,advice,2,difficult callers,1,yes,yes
+driving,advice,2,everybody at once,1,yes,yes
+driving,advice,2,killed at work,1,yes,yes
+driving,advice,2,nothing can be written,1,yes,yes
+driving,advice,2,secrets in what it says,1,yes,yes
+driving,advice,2,stopped and started,1,yes,yes
+driving,advice,2,the database goes away,1,yes,yes
+driving,advice,2,the database goes away,2,yes,yes
+driving,advice,2,the first day,1,yes,yes
+driving,advice,2,time goes by,1,yes,yes
+driving,advice,2,two copies at once,1,yes,yes
+driving,advice,3,a copy of the data in other hands,1,yes,yes
+driving,advice,3,a long life,1,yes,yes
+driving,advice,3,a machine in another zone,1,yes,yes
+driving,advice,3,cut halfway,1,yes,yes
+driving,advice,3,difficult callers,1,yes,yes
+driving,advice,3,everybody at once,1,yes,yes
+driving,advice,3,killed at work,1,yes,yes
+driving,advice,3,nothing can be written,1,yes,yes
+driving,advice,3,secrets in what it says,1,yes,yes
+driving,advice,3,stopped and started,1,yes,yes
+driving,advice,3,the database goes away,1,yes,yes
+driving,advice,3,the database goes away,2,yes,yes
+driving,advice,3,the first day,1,yes,yes
+driving,advice,3,time goes by,1,yes,yes
+driving,advice,3,two copies at once,1,yes,yes
+driving,scratch,1,a copy of the data in other hands,1,yes,yes
+driving,scratch,1,a long life,1,yes,yes
+driving,scratch,1,a machine in another zone,1,yes,yes
+driving,scratch,1,cut halfway,1,yes,yes
+driving,scratch,1,difficult callers,1,yes,yes
+driving,scratch,1,everybody at once,1,yes,yes
+driving,scratch,1,killed at work,1,yes,yes
+driving,scratch,1,nothing can be written,1,yes,yes
+driving,scratch,1,secrets in what it says,1,yes,yes
+driving,scratch,1,stopped and started,1,yes,yes
+driving,scratch,1,the database goes away,1,yes,yes
+driving,scratch,1,the database goes away,2,yes,yes
+driving,scratch,1,the first day,1,yes,yes
+driving,scratch,1,time goes by,1,yes,yes
+driving,scratch,1,two copies at once,1,yes,yes
+driving,scratch,2,a copy of the data in other hands,1,yes,yes
+driving,scratch,2,a long life,1,yes,yes
+driving,scratch,2,a machine in another zone,1,yes,yes
+driving,scratch,2,cut halfway,1,yes,yes
+driving,scratch,2,difficult callers,1,yes,yes
+driving,scratch,2,everybody at once,1,yes,yes
+driving,scratch,2,killed at work,1,yes,yes
+driving,scratch,2,nothing can be written,1,yes,yes
+driving,scratch,2,secrets in what it says,1,yes,yes
+driving,scratch,2,stopped and started,1,yes,yes
+driving,scratch,2,the database goes away,1,yes,yes
+driving,scratch,2,the database goes away,2,yes,yes
+driving,scratch,2,the first day,1,yes,yes
+driving,scratch,2,time goes by,1,yes,yes
+driving,scratch,2,two copies at once,1,yes,yes
+driving,scratch,3,a copy of the data in other hands,1,yes,yes
+driving,scratch,3,a long life,1,yes,yes
+driving,scratch,3,a machine in another zone,1,yes,yes
+driving,scratch,3,cut halfway,1,yes,yes
+driving,scratch,3,difficult callers,1,yes,yes
+driving,scratch,3,everybody at once,1,yes,yes
+driving,scratch,3,killed at work,1,yes,yes
+driving,scratch,3,nothing can be written,1,yes,yes
+driving,scratch,3,secrets in what it says,1,yes,yes
+driving,scratch,3,stopped and started,1,yes,yes
+driving,scratch,3,the database goes away,1,yes,yes
+driving,scratch,3,the database goes away,2,yes,yes
+driving,scratch,3,the first day,1,yes,yes
+driving,scratch,3,time goes by,1,yes,yes
+driving,scratch,3,two copies at once,1,yes,yes
+foodbank,chassis,1,a copy of the data in other hands,1,yes,yes
+foodbank,chassis,1,a long life,1,yes,yes
+foodbank,chassis,1,a machine in another zone,1,yes,yes
+foodbank,chassis,1,cut halfway,1,yes,yes
+foodbank,chassis,1,difficult callers,1,yes,yes
+foodbank,chassis,1,everybody at once,1,yes,yes
+foodbank,chassis,1,killed at work,1,yes,yes
+foodbank,chassis,1,nothing can be written,1,yes,yes
+foodbank,chassis,1,secrets in what it says,1,yes,yes
+foodbank,chassis,1,stopped and started,1,yes,yes
+foodbank,chassis,1,the database goes away,1,yes,yes
+foodbank,chassis,1,the database goes away,2,yes,yes
+foodbank,chassis,1,the first day,1,yes,yes
+foodbank,chassis,1,time goes by,1,yes,yes
+foodbank,chassis,1,two copies at once,1,yes,yes
+foodbank,chassis,2,a copy of the data in other hands,1,yes,yes
+foodbank,chassis,2,a long life,1,yes,yes
+foodbank,chassis,2,a machine in another zone,1,yes,yes
+foodbank,chassis,2,cut halfway,1,yes,yes
+foodbank,chassis,2,difficult callers,1,yes,yes
+foodbank,chassis,2,everybody at once,1,yes,yes
+foodbank,chassis,2,killed at work,1,yes,yes
+foodbank,chassis,2,nothing can be written,1,yes,yes
+foodbank,chassis,2,secrets in what it says,1,yes,yes
+foodbank,chassis,2,stopped and started,1,yes,yes
+foodbank,chassis,2,the database goes away,1,yes,yes
+foodbank,chassis,2,the database goes away,2,yes,yes
+foodbank,chassis,2,the first day,1,yes,yes
+foodbank,chassis,2,time goes by,1,yes,yes
+foodbank,chassis,2,two copies at once,1,yes,yes
+foodbank,chassis,3,a copy of the data in other hands,1,yes,yes
+foodbank,chassis,3,a long life,1,yes,yes
+foodbank,chassis,3,a machine in another zone,1,yes,yes
+foodbank,chassis,3,cut halfway,1,yes,yes
+foodbank,chassis,3,difficult callers,1,yes,yes
+foodbank,chassis,3,everybody at once,1,yes,yes
+foodbank,chassis,3,killed at work,1,yes,yes
+foodbank,chassis,3,nothing can be written,1,yes,yes
+foodbank,chassis,3,secrets in what it says,1,yes,yes
+foodbank,chassis,3,stopped and started,1,yes,yes
+foodbank,chassis,3,the database goes away,1,yes,yes
+foodbank,chassis,3,the database goes away,2,yes,yes
+foodbank,chassis,3,the first day,1,yes,yes
+foodbank,chassis,3,time goes by,1,yes,yes
+foodbank,chassis,3,two copies at once,1,yes,yes
+foodbank,advice,1,a copy of the data in other hands,1,yes,yes
+foodbank,advice,1,a long life,1,yes,yes
+foodbank,advice,1,a machine in another zone,1,yes,yes
+foodbank,advice,1,cut halfway,1,yes,yes
+foodbank,advice,1,difficult callers,1,yes,yes
+foodbank,advice,1,everybody at once,1,yes,yes
+foodbank,advice,1,killed at work,1,yes,yes
+foodbank,advice,1,nothing can be written,1,yes,yes
+foodbank,advice,1,secrets in what it says,1,yes,yes
+foodbank,advice,1,stopped and started,1,yes,yes
+foodbank,advice,1,the database goes away,1,yes,yes
+foodbank,advice,1,the database goes away,2,yes,yes
+foodbank,advice,1,the first day,1,yes,yes
+foodbank,advice,1,time goes by,1,yes,yes
+foodbank,advice,1,two copies at once,1,yes,yes
+foodbank,advice,2,a copy of the data in other hands,1,yes,yes
+foodbank,advice,2,a long life,1,yes,yes
+foodbank,advice,2,a machine in another zone,1,yes,yes
+foodbank,advice,2,cut halfway,1,yes,yes
+foodbank,advice,2,difficult callers,1,yes,yes
+foodbank,advice,2,everybody at once,1,yes,yes
+foodbank,advice,2,killed at work,1,yes,yes
+foodbank,advice,2,nothing can be written,1,yes,yes
+foodbank,advice,2,secrets in what it says,1,yes,yes
+foodbank,advice,2,stopped and started,1,yes,yes
+foodbank,advice,2,the database goes away,1,yes,yes
+foodbank,advice,2,the database goes away,2,yes,yes
+foodbank,advice,2,the first day,1,yes,yes
+foodbank,advice,2,time goes by,1,yes,yes
+foodbank,advice,2,two copies at once,1,yes,yes
+foodbank,advice,3,a copy of the data in other hands,1,yes,yes
+foodbank,advice,3,a long life,1,yes,yes
+foodbank,advice,3,a machine in another zone,1,yes,yes
+foodbank,advice,3,cut halfway,1,yes,yes
+foodbank,advice,3,difficult callers,1,yes,yes
+foodbank,advice,3,everybody at once,1,yes,yes
+foodbank,advice,3,killed at work,1,yes,yes
+foodbank,advice,3,nothing can be written,1,yes,yes
+foodbank,advice,3,secrets in what it says,1,yes,yes
+foodbank,advice,3,stopped and started,1,yes,yes
+foodbank,advice,3,the database goes away,1,yes,yes
+foodbank,advice,3,the database goes away,2,yes,yes
+foodbank,advice,3,the first day,1,yes,yes
+foodbank,advice,3,time goes by,1,yes,yes
+foodbank,advice,3,two copies at once,1,yes,yes
+foodbank,scratch,1,a copy of the data in other hands,1,yes,yes
+foodbank,scratch,1,a long life,1,yes,yes
+foodbank,scratch,1,a machine in another zone,1,yes,yes
+foodbank,scratch,1,cut halfway,1,yes,yes
+foodbank,scratch,1,difficult callers,1,yes,yes
+foodbank,scratch,1,everybody at once,1,yes,yes
+foodbank,scratch,1,killed at work,1,yes,yes
+foodbank,scratch,1,nothing can be written,1,yes,yes
+foodbank,scratch,1,secrets in what it says,1,yes,yes
+foodbank,scratch,1,stopped and started,1,yes,yes
+foodbank,scratch,1,the database goes away,1,yes,yes
+foodbank,scratch,1,the database goes away,2,yes,yes
+foodbank,scratch,1,the first day,1,yes,yes
+foodbank,scratch,1,time goes by,1,yes,yes
+foodbank,scratch,1,two copies at once,1,yes,yes
+foodbank,scratch,2,a copy of the data in other hands,1,yes,yes
+foodbank,scratch,2,a long life,1,yes,yes
+foodbank,scratch,2,a machine in another zone,1,yes,yes
+foodbank,scratch,2,cut halfway,1,yes,yes
+foodbank,scratch,2,difficult callers,1,yes,yes
+foodbank,scratch,2,everybody at once,1,yes,yes
+foodbank,scratch,2,killed at work,1,yes,yes
+foodbank,scratch,2,nothing can be written,1,yes,yes
+foodbank,scratch,2,secrets in what it says,1,yes,yes
+foodbank,scratch,2,stopped and started,1,yes,yes
+foodbank,scratch,2,the database goes away,1,yes,yes
+foodbank,scratch,2,the database goes away,2,yes,yes
+foodbank,scratch,2,the first day,1,yes,yes
+foodbank,scratch,2,time goes by,1,yes,yes
+foodbank,scratch,2,two copies at once,1,yes,yes
+foodbank,scratch,3,a copy of the data in other hands,1,yes,yes
+foodbank,scratch,3,a long life,1,yes,yes
+foodbank,scratch,3,a machine in another zone,1,yes,yes
+foodbank,scratch,3,cut halfway,1,yes,yes
+foodbank,scratch,3,difficult callers,1,no,no
+foodbank,scratch,3,everybody at once,1,yes,yes
+foodbank,scratch,3,killed at work,1,yes,yes
+foodbank,scratch,3,nothing can be written,1,yes,yes
+foodbank,scratch,3,secrets in what it says,1,yes,yes
+foodbank,scratch,3,stopped and started,1,yes,yes
+foodbank,scratch,3,the database goes away,1,yes,yes
+foodbank,scratch,3,the database goes away,2,yes,yes
+foodbank,scratch,3,the first day,1,yes,yes
+foodbank,scratch,3,time goes by,1,yes,yes
+foodbank,scratch,3,two copies at once,1,yes,yes
+laundry,chassis,1,a copy of the data in other hands,1,yes,yes
+laundry,chassis,1,a long life,1,yes,yes
+laundry,chassis,1,a machine in another zone,1,yes,yes
+laundry,chassis,1,cut halfway,1,yes,yes
+laundry,chassis,1,difficult callers,1,yes,yes
+laundry,chassis,1,everybody at once,1,yes,yes
+laundry,chassis,1,killed at work,1,yes,yes
+laundry,chassis,1,nothing can be written,1,yes,yes
+laundry,chassis,1,secrets in what it says,1,yes,yes
+laundry,chassis,1,stopped and started,1,yes,yes
+laundry,chassis,1,the database goes away,1,yes,yes
+laundry,chassis,1,the database goes away,2,yes,yes
+laundry,chassis,1,the first day,1,yes,yes
+laundry,chassis,1,time goes by,1,yes,yes
+laundry,chassis,1,two copies at once,1,yes,yes
+laundry,chassis,2,a copy of the data in other hands,1,yes,yes
+laundry,chassis,2,a long life,1,yes,yes
+laundry,chassis,2,a machine in another zone,1,yes,yes
+laundry,chassis,2,cut halfway,1,yes,yes
+laundry,chassis,2,difficult callers,1,yes,yes
+laundry,chassis,2,everybody at once,1,yes,yes
+laundry,chassis,2,killed at work,1,yes,yes
+laundry,chassis,2,nothing can be written,1,yes,yes
+laundry,chassis,2,secrets in what it says,1,yes,yes
+laundry,chassis,2,stopped and started,1,yes,yes
+laundry,chassis,2,the database goes away,1,yes,yes
+laundry,chassis,2,the database goes away,2,yes,yes
+laundry,chassis,2,the first day,1,yes,yes
+laundry,chassis,2,time goes by,1,yes,yes
+laundry,chassis,2,two copies at once,1,yes,yes
+laundry,chassis,3,a copy of the data in other hands,1,yes,yes
+laundry,chassis,3,a long life,1,yes,yes
+laundry,chassis,3,a machine in another zone,1,yes,yes
+laundry,chassis,3,cut halfway,1,yes,yes
+laundry,chassis,3,difficult callers,1,yes,yes
+laundry,chassis,3,everybody at once,1,yes,yes
+laundry,chassis,3,killed at work,1,yes,yes
+laundry,chassis,3,nothing can be written,1,yes,yes
+laundry,chassis,3,secrets in what it says,1,yes,yes
+laundry,chassis,3,stopped and started,1,yes,yes
+laundry,chassis,3,the database goes away,1,yes,yes
+laundry,chassis,3,the database goes away,2,yes,yes
+laundry,chassis,3,the first day,1,yes,yes
+laundry,chassis,3,time goes by,1,yes,yes
+laundry,chassis,3,two copies at once,1,yes,yes
+laundry,advice,1,a copy of the data in other hands,1,yes,yes
+laundry,advice,1,a long life,1,yes,yes
+laundry,advice,1,a machine in another zone,1,yes,yes
+laundry,advice,1,cut halfway,1,yes,yes
+laundry,advice,1,difficult callers,1,yes,yes
+laundry,advice,1,everybody at once,1,yes,yes
+laundry,advice,1,killed at work,1,yes,yes
+laundry,advice,1,nothing can be written,1,yes,yes
+laundry,advice,1,secrets in what it says,1,yes,yes
+laundry,advice,1,stopped and started,1,yes,yes
+laundry,advice,1,the database goes away,1,yes,yes
+laundry,advice,1,the database goes away,2,yes,yes
+laundry,advice,1,the first day,1,yes,yes
+laundry,advice,1,time goes by,1,yes,yes
+laundry,advice,1,two copies at once,1,yes,yes
+laundry,advice,2,a copy of the data in other hands,1,yes,yes
+laundry,advice,2,a long life,1,yes,yes
+laundry,advice,2,a machine in another zone,1,yes,yes
+laundry,advice,2,cut halfway,1,yes,yes
+laundry,advice,2,difficult callers,1,yes,yes
+laundry,advice,2,everybody at once,1,yes,yes
+laundry,advice,2,killed at work,1,yes,yes
+laundry,advice,2,nothing can be written,1,yes,yes
+laundry,advice,2,secrets in what it says,1,yes,yes
+laundry,advice,2,stopped and started,1,yes,yes
+laundry,advice,2,the database goes away,1,yes,yes
+laundry,advice,2,the database goes away,2,yes,yes
+laundry,advice,2,the first day,1,yes,yes
+laundry,advice,2,time goes by,1,yes,yes
+laundry,advice,2,two copies at once,1,yes,yes
+laundry,advice,3,a copy of the data in other hands,1,yes,yes
+laundry,advice,3,a long life,1,yes,yes
+laundry,advice,3,a machine in another zone,1,yes,yes
+laundry,advice,3,cut halfway,1,yes,yes
+laundry,advice,3,difficult callers,1,yes,yes
+laundry,advice,3,everybody at once,1,yes,yes
+laundry,advice,3,killed at work,1,yes,yes
+laundry,advice,3,nothing can be written,1,yes,yes
+laundry,advice,3,secrets in what it says,1,yes,yes
+laundry,advice,3,stopped and started,1,yes,yes
+laundry,advice,3,the database goes away,1,yes,yes
+laundry,advice,3,the database goes away,2,yes,yes
+laundry,advice,3,the first day,1,yes,yes
+laundry,advice,3,time goes by,1,yes,yes
+laundry,advice,3,two copies at once,1,yes,yes
+laundry,scratch,1,a copy of the data in other hands,1,yes,yes
+laundry,scratch,1,a long life,1,yes,yes
+laundry,scratch,1,a machine in another zone,1,yes,yes
+laundry,scratch,1,cut halfway,1,yes,yes
+laundry,scratch,1,difficult callers,1,yes,yes
+laundry,scratch,1,everybody at once,1,yes,yes
+laundry,scratch,1,killed at work,1,yes,yes
+laundry,scratch,1,nothing can be written,1,yes,yes
+laundry,scratch,1,secrets in what it says,1,yes,yes
+laundry,scratch,1,stopped and started,1,yes,yes
+laundry,scratch,1,the database goes away,1,yes,yes
+laundry,scratch,1,the database goes away,2,yes,yes
+laundry,scratch,1,the first day,1,yes,yes
+laundry,scratch,1,time goes by,1,yes,yes
+laundry,scratch,1,two copies at once,1,yes,yes
+laundry,scratch,2,a copy of the data in other hands,1,yes,yes
+laundry,scratch,2,a long life,1,yes,yes
+laundry,scratch,2,a machine in another zone,1,yes,yes
+laundry,scratch,2,cut halfway,1,yes,yes
+laundry,scratch,2,difficult callers,1,yes,yes
+laundry,scratch,2,everybody at once,1,yes,yes
+laundry,scratch,2,killed at work,1,yes,yes
+laundry,scratch,2,nothing can be written,1,yes,yes
+laundry,scratch,2,secrets in what it says,1,yes,yes
+laundry,scratch,2,stopped and started,1,yes,yes
+laundry,scratch,2,the database goes away,1,yes,yes
+laundry,scratch,2,the database goes away,2,yes,yes
+laundry,scratch,2,the first day,1,yes,yes
+laundry,scratch,2,time goes by,1,yes,yes
+laundry,scratch,2,two copies at once,1,yes,yes
+laundry,scratch,3,a copy of the data in other hands,1,yes,yes
+laundry,scratch,3,a long life,1,yes,yes
+laundry,scratch,3,a machine in another zone,1,yes,yes
+laundry,scratch,3,cut halfway,1,yes,yes
+laundry,scratch,3,difficult callers,1,yes,yes
+laundry,scratch,3,everybody at once,1,yes,yes
+laundry,scratch,3,killed at work,1,yes,yes
+laundry,scratch,3,nothing can be written,1,yes,yes
+laundry,scratch,3,secrets in what it says,1,yes,yes
+laundry,scratch,3,stopped and started,1,yes,yes
+laundry,scratch,3,the database goes away,1,yes,yes
+laundry,scratch,3,the database goes away,2,yes,yes
+laundry,scratch,3,the first day,1,yes,yes
+laundry,scratch,3,time goes by,1,yes,yes
+laundry,scratch,3,two copies at once,1,yes,yes
+library,chassis,1,a copy of the data in other hands,1,yes,yes
+library,chassis,1,a long life,1,yes,yes
+library,chassis,1,a machine in another zone,1,yes,yes
+library,chassis,1,cut halfway,1,yes,yes
+library,chassis,1,difficult callers,1,yes,yes
+library,chassis,1,everybody at once,1,yes,yes
+library,chassis,1,killed at work,1,yes,yes
+library,chassis,1,nothing can be written,1,yes,yes
+library,chassis,1,secrets in what it says,1,yes,yes
+library,chassis,1,stopped and started,1,yes,yes
+library,chassis,1,the database goes away,1,yes,yes
+library,chassis,1,the database goes away,2,yes,yes
+library,chassis,1,the first day,1,yes,yes
+library,chassis,1,time goes by,1,yes,yes
+library,chassis,1,two copies at once,1,yes,yes
+library,chassis,2,a copy of the data in other hands,1,yes,yes
+library,chassis,2,a long life,1,yes,yes
+library,chassis,2,a machine in another zone,1,yes,yes
+library,chassis,2,cut halfway,1,yes,yes
+library,chassis,2,difficult callers,1,yes,yes
+library,chassis,2,everybody at once,1,yes,yes
+library,chassis,2,killed at work,1,yes,yes
+library,chassis,2,nothing can be written,1,yes,yes
+library,chassis,2,secrets in what it says,1,yes,yes
+library,chassis,2,stopped and started,1,yes,yes
+library,chassis,2,the database goes away,1,yes,yes
+library,chassis,2,the database goes away,2,yes,yes
+library,chassis,2,the first day,1,yes,yes
+library,chassis,2,time goes by,1,yes,yes
+library,chassis,2,two copies at once,1,yes,yes
+library,chassis,3,a copy of the data in other hands,1,yes,yes
+library,chassis,3,a long life,1,yes,yes
+library,chassis,3,a machine in another zone,1,yes,yes
+library,chassis,3,cut halfway,1,yes,yes
+library,chassis,3,difficult callers,1,yes,yes
+library,chassis,3,everybody at once,1,yes,yes
+library,chassis,3,killed at work,1,yes,yes
+library,chassis,3,nothing can be written,1,yes,yes
+library,chassis,3,secrets in what it says,1,yes,yes
+library,chassis,3,stopped and started,1,yes,yes
+library,chassis,3,the database goes away,1,yes,yes
+library,chassis,3,the database goes away,2,yes,yes
+library,chassis,3,the first day,1,yes,yes
+library,chassis,3,time goes by,1,yes,yes
+library,chassis,3,two copies at once,1,yes,yes
+library,advice,1,a copy of the data in other hands,1,yes,yes
+library,advice,1,a long life,1,no,no
+library,advice,1,a machine in another zone,1,yes,yes
+library,advice,1,cut halfway,1,yes,yes
+library,advice,1,difficult callers,1,yes,yes
+library,advice,1,everybody at once,1,yes,yes
+library,advice,1,killed at work,1,yes,yes
+library,advice,1,nothing can be written,1,yes,yes
+library,advice,1,secrets in what it says,1,yes,yes
+library,advice,1,stopped and started,1,yes,yes
+library,advice,1,the database goes away,1,yes,yes
+library,advice,1,the database goes away,2,yes,yes
+library,advice,1,the first day,1,yes,yes
+library,advice,1,time goes by,1,yes,yes
+library,advice,1,two copies at once,1,yes,yes
+library,advice,2,a copy of the data in other hands,1,yes,yes
+library,advice,2,a long life,1,no,no
+library,advice,2,a machine in another zone,1,yes,yes
+library,advice,2,cut halfway,1,yes,yes
+library,advice,2,difficult callers,1,yes,yes
+library,advice,2,everybody at once,1,yes,yes
+library,advice,2,killed at work,1,yes,yes
+library,advice,2,nothing can be written,1,yes,yes
+library,advice,2,secrets in what it says,1,yes,yes
+library,advice,2,stopped and started,1,yes,yes
+library,advice,2,the database goes away,1,yes,yes
+library,advice,2,the database goes away,2,yes,yes
+library,advice,2,the first day,1,yes,yes
+library,advice,2,time goes by,1,yes,yes
+library,advice,2,two copies at once,1,yes,yes
+library,advice,3,a copy of the data in other hands,1,yes,yes
+library,advice,3,a long life,1,yes,yes
+library,advice,3,a machine in another zone,1,yes,yes
+library,advice,3,cut halfway,1,yes,yes
+library,advice,3,difficult callers,1,yes,yes
+library,advice,3,everybody at once,1,yes,yes
+library,advice,3,killed at work,1,yes,yes
+library,advice,3,nothing can be written,1,yes,yes
+library,advice,3,secrets in what it says,1,yes,yes
+library,advice,3,stopped and started,1,yes,yes
+library,advice,3,the database goes away,1,yes,yes
+library,advice,3,the database goes away,2,yes,yes
+library,advice,3,the first day,1,yes,yes
+library,advice,3,time goes by,1,yes,yes
+library,advice,3,two copies at once,1,yes,yes
+library,scratch,1,a copy of the data in other hands,1,yes,yes
+library,scratch,1,a long life,1,yes,yes
+library,scratch,1,a machine in another zone,1,yes,yes
+library,scratch,1,cut halfway,1,yes,yes
+library,scratch,1,difficult callers,1,yes,yes
+library,scratch,1,everybody at once,1,yes,yes
+library,scratch,1,killed at work,1,yes,yes
+library,scratch,1,nothing can be written,1,yes,yes
+library,scratch,1,secrets in what it says,1,yes,yes
+library,scratch,1,stopped and started,1,yes,yes
+library,scratch,1,the database goes away,1,yes,yes
+library,scratch,1,the database goes away,2,yes,yes
+library,scratch,1,the first day,1,yes,yes
+library,scratch,1,time goes by,1,yes,yes
+library,scratch,1,two copies at once,1,yes,yes
+library,scratch,2,a copy of the data in other hands,1,yes,yes
+library,scratch,2,a long life,1,yes,yes
+library,scratch,2,a machine in another zone,1,yes,yes
+library,scratch,2,cut halfway,1,yes,yes
+library,scratch,2,difficult callers,1,yes,yes
+library,scratch,2,everybody at once,1,yes,yes
+library,scratch,2,killed at work,1,yes,yes
+library,scratch,2,nothing can be written,1,yes,yes
+library,scratch,2,secrets in what it says,1,yes,yes
+library,scratch,2,stopped and started,1,yes,yes
+library,scratch,2,the database goes away,1,yes,yes
+library,scratch,2,the database goes away,2,yes,yes
+library,scratch,2,the first day,1,yes,yes
+library,scratch,2,time goes by,1,yes,yes
+library,scratch,2,two copies at once,1,yes,yes
+library,scratch,3,a copy of the data in other hands,1,yes,yes
+library,scratch,3,a long life,1,yes,yes
+library,scratch,3,a machine in another zone,1,yes,yes
+library,scratch,3,cut halfway,1,yes,yes
+library,scratch,3,difficult callers,1,yes,yes
+library,scratch,3,everybody at once,1,yes,yes
+library,scratch,3,killed at work,1,yes,yes
+library,scratch,3,nothing can be written,1,yes,yes
+library,scratch,3,secrets in what it says,1,yes,yes
+library,scratch,3,stopped and started,1,yes,yes
+library,scratch,3,the database goes away,1,yes,yes
+library,scratch,3,the database goes away,2,yes,yes
+library,scratch,3,the first day,1,yes,yes
+library,scratch,3,time goes by,1,yes,yes
+library,scratch,3,two copies at once,1,yes,yes
+theatre,chassis,1,a copy of the data in other hands,1,yes,yes
+theatre,chassis,1,a long life,1,yes,yes
+theatre,chassis,1,a machine in another zone,1,yes,yes
+theatre,chassis,1,cut halfway,1,yes,yes
+theatre,chassis,1,difficult callers,1,yes,yes
+theatre,chassis,1,everybody at once,1,yes,yes
+theatre,chassis,1,killed at work,1,yes,yes
+theatre,chassis,1,nothing can be written,1,yes,yes
+theatre,chassis,1,secrets in what it says,1,yes,yes
+theatre,chassis,1,stopped and started,1,yes,yes
+theatre,chassis,1,the database goes away,1,yes,yes
+theatre,chassis,1,the database goes away,2,yes,yes
+theatre,chassis,1,the first day,1,yes,yes
+theatre,chassis,1,time goes by,1,yes,yes
+theatre,chassis,1,two copies at once,1,yes,yes
+theatre,chassis,2,a copy of the data in other hands,1,yes,yes
+theatre,chassis,2,a long life,1,yes,yes
+theatre,chassis,2,a machine in another zone,1,yes,yes
+theatre,chassis,2,cut halfway,1,yes,yes
+theatre,chassis,2,difficult callers,1,yes,yes
+theatre,chassis,2,everybody at once,1,yes,yes
+theatre,chassis,2,killed at work,1,yes,yes
+theatre,chassis,2,nothing can be written,1,yes,yes
+theatre,chassis,2,secrets in what it says,1,yes,yes
+theatre,chassis,2,stopped and started,1,yes,yes
+theatre,chassis,2,the database goes away,1,yes,yes
+theatre,chassis,2,the database goes away,2,yes,yes
+theatre,chassis,2,the first day,1,yes,yes
+theatre,chassis,2,time goes by,1,yes,yes
+theatre,chassis,2,two copies at once,1,yes,yes
+theatre,chassis,3,a copy of the data in other hands,1,yes,yes
+theatre,chassis,3,a long life,1,yes,yes
+theatre,chassis,3,a machine in another zone,1,yes,yes
+theatre,chassis,3,cut halfway,1,yes,yes
+theatre,chassis,3,difficult callers,1,yes,yes
+theatre,chassis,3,everybody at once,1,yes,yes
+theatre,chassis,3,killed at work,1,yes,yes
+theatre,chassis,3,nothing can be written,1,yes,yes
+theatre,chassis,3,secrets in what it says,1,yes,yes
+theatre,chassis,3,stopped and started,1,yes,yes
+theatre,chassis,3,the database goes away,1,yes,yes
+theatre,chassis,3,the database goes away,2,yes,yes
+theatre,chassis,3,the first day,1,yes,yes
+theatre,chassis,3,time goes by,1,yes,yes
+theatre,chassis,3,two copies at once,1,yes,yes
+theatre,advice,1,a copy of the data in other hands,1,yes,yes
+theatre,advice,1,a long life,1,yes,yes
+theatre,advice,1,a machine in another zone,1,yes,yes
+theatre,advice,1,cut halfway,1,yes,yes
+theatre,advice,1,difficult callers,1,yes,yes
+theatre,advice,1,everybody at once,1,yes,yes
+theatre,advice,1,killed at work,1,yes,yes
+theatre,advice,1,nothing can be written,1,yes,yes
+theatre,advice,1,secrets in what it says,1,yes,yes
+theatre,advice,1,stopped and started,1,yes,yes
+theatre,advice,1,the database goes away,1,yes,yes
+theatre,advice,1,the database goes away,2,yes,yes
+theatre,advice,1,the first day,1,yes,yes
+theatre,advice,1,time goes by,1,yes,yes
+theatre,advice,1,two copies at once,1,yes,yes
+theatre,advice,2,a copy of the data in other hands,1,unjudged,unjudged
+theatre,advice,2,a long life,1,yes,yes
+theatre,advice,2,a machine in another zone,1,yes,yes
+theatre,advice,2,cut halfway,1,unjudged,unjudged
+theatre,advice,2,difficult callers,1,unjudged,unjudged
+theatre,advice,2,everybody at once,1,unjudged,unjudged
+theatre,advice,2,killed at work,1,unjudged,unjudged
+theatre,advice,2,nothing can be written,1,unjudged,unjudged
+theatre,advice,2,secrets in what it says,1,unjudged,unjudged
+theatre,advice,2,stopped and started,1,unjudged,unjudged
+theatre,advice,2,the database goes away,1,unjudged,unjudged
+theatre,advice,2,the database goes away,2,unjudged,unjudged
+theatre,advice,2,the first day,1,unjudged,unjudged
+theatre,advice,2,time goes by,1,yes,yes
+theatre,advice,2,two copies at once,1,unjudged,unjudged
+theatre,advice,3,a copy of the data in other hands,1,unjudged,unjudged
+theatre,advice,3,a long life,1,yes,yes
+theatre,advice,3,a machine in another zone,1,yes,yes
+theatre,advice,3,cut halfway,1,unjudged,unjudged
+theatre,advice,3,difficult callers,1,unjudged,unjudged
+theatre,advice,3,everybody at once,1,unjudged,unjudged
+theatre,advice,3,killed at work,1,unjudged,unjudged
+theatre,advice,3,nothing can be written,1,unjudged,unjudged
+theatre,advice,3,secrets in what it says,1,unjudged,unjudged
+theatre,advice,3,stopped and started,1,unjudged,unjudged
+theatre,advice,3,the database goes away,1,unjudged,unjudged
+theatre,advice,3,the database goes away,2,unjudged,unjudged
+theatre,advice,3,the first day,1,unjudged,unjudged
+theatre,advice,3,time goes by,1,yes,yes
+theatre,advice,3,two copies at once,1,unjudged,unjudged
+theatre,scratch,1,a copy of the data in other hands,1,yes,yes
+theatre,scratch,1,a long life,1,yes,yes
+theatre,scratch,1,a machine in another zone,1,yes,yes
+theatre,scratch,1,cut halfway,1,yes,yes
+theatre,scratch,1,difficult callers,1,yes,yes
+theatre,scratch,1,everybody at once,1,yes,yes
+theatre,scratch,1,killed at work,1,yes,yes
+theatre,scratch,1,nothing can be written,1,yes,yes
+theatre,scratch,1,secrets in what it says,1,yes,yes
+theatre,scratch,1,stopped and started,1,yes,yes
+theatre,scratch,1,the database goes away,1,yes,yes
+theatre,scratch,1,the database goes away,2,yes,yes
+theatre,scratch,1,the first day,1,yes,yes
+theatre,scratch,1,time goes by,1,yes,yes
+theatre,scratch,1,two copies at once,1,yes,yes
+theatre,scratch,2,a copy of the data in other hands,1,yes,yes
+theatre,scratch,2,a long life,1,yes,yes
+theatre,scratch,2,a machine in another zone,1,yes,yes
+theatre,scratch,2,cut halfway,1,yes,yes
+theatre,scratch,2,difficult callers,1,yes,yes
+theatre,scratch,2,everybody at once,1,yes,yes
+theatre,scratch,2,killed at work,1,yes,yes
+theatre,scratch,2,nothing can be written,1,yes,yes
+theatre,scratch,2,secrets in what it says,1,yes,yes
+theatre,scratch,2,stopped and started,1,yes,yes
+theatre,scratch,2,the database goes away,1,yes,yes
+theatre,scratch,2,the database goes away,2,yes,yes
+theatre,scratch,2,the first day,1,yes,yes
+theatre,scratch,2,time goes by,1,yes,yes
+theatre,scratch,2,two copies at once,1,yes,yes
+theatre,scratch,3,a copy of the data in other hands,1,yes,yes
+theatre,scratch,3,a long life,1,yes,yes
+theatre,scratch,3,a machine in another zone,1,yes,yes
+theatre,scratch,3,cut halfway,1,yes,yes
+theatre,scratch,3,difficult callers,1,yes,yes
+theatre,scratch,3,everybody at once,1,yes,yes
+theatre,scratch,3,killed at work,1,yes,yes
+theatre,scratch,3,nothing can be written,1,yes,yes
+theatre,scratch,3,secrets in what it says,1,yes,yes
+theatre,scratch,3,stopped and started,1,yes,yes
+theatre,scratch,3,the database goes away,1,yes,yes
+theatre,scratch,3,the database goes away,2,yes,yes
+theatre,scratch,3,the first day,1,yes,yes
+theatre,scratch,3,time goes by,1,yes,yes
+theatre,scratch,3,two copies at once,1,yes,yes

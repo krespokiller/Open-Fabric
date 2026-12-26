@@ -1,10 +1,12 @@
 # E32: Treat the finished services rough
 
-**Designed and its exam proved, not run.** On the chassis of [E30](../E30-chassis/README.md) 18 of 18 services passed both exams whole, against 9 from scratch, and then the reading of the failures showed that the whole gain is one mistake: dates that do not exist. The exams do not look at a restart, a database that goes down, how secrets are kept and other things that happen to a service in use. The 54 services are kept, so they can be looked at again without paying for any build. This experiment asks if the chassis protects from anything more than a bad date.
+**Run; the audit of its result is under way.** Nearly every service passes nearly everything, from scratch too: 268 of 270 checks from scratch, 270 of 270 with the chassis. By the rule, the chassis is not shown to protect from anything more than a bad date. The result is far from what the assistant expected, so another agent is checking that the exam is not blind to these services before anything is concluded.
+
+On the chassis of [E30](../E30-chassis/README.md) 18 of 18 services passed both exams whole, against 9 from scratch, and then the reading of the failures showed that the whole gain is one mistake: dates that do not exist. The exams do not look at a restart, a database that goes down, how secrets are kept and other things that happen to a service in use. The 54 services are kept, so they can be looked at again without paying for any build. This experiment asks if the chassis protects from anything more than a bad date.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exam proved. Proposed by the assistant on 2026-12-25 |
+| Status | `running`: both passes done on 2026-12-26, audit under way. Proposed by the assistant on 2026-12-25 |
 | Kind | exploratory, after seeing the result of E30 |
 | Theses | None |
 | Research questions | RQ2 Assembly |
@@ -67,11 +69,29 @@ What its author left out: a database that hangs, how fast it is, a database with
 
 ## 4. Results
 
-None yet.
+First pass, 15 checks in each of 18 services per arm. Data, check by check: [`data/checks.csv`](data/checks.csv).
+
+| | `scratch` | `advice` | `chassis` |
+| --- | --- | --- | --- |
+| Passed, of those judged | 268 of 270 (99.3%) | 244 of 246 (99.2%) | 270 of 270 (100%) |
+| With the unjudged as failures | 99.3% | 90.4% | 100% |
+| Without "a copy of the data in other hands" | 99.2% | 99.1% | 100% |
+| Without "two copies at once" | 99.2% | 99.1% | 100% |
+
+- **Four checks fail in all.** Two from scratch, in the foodbank and the campsite ("difficult callers" and "the database goes away"). Two with the page, both in the library ("a long life").
+- **24 checks could not be judged:** 12 in each of two services of the theatre, both of `advice`.
+- **The second pass gives the same answer in the 810 checks.**
+- Nothing fails in "time goes by", so there is no failure of that kind to look at by hand.
+
+| Question | Answer by the rule |
+| --- | --- |
+| Does the chassis protect from more than a bad date? | **No**: 0.7 points above `scratch`, where 15 were asked, and under 5 |
+| Is it the code and not the words? | **No**: 0.8 points above `advice`, 9.6 with the unjudged as failures; 10 were asked |
+| Where does the chassis fail? | In no kind |
 
 ## 5. Deviations
 
-None yet.
+- **An audit added on 2026-12-26, after seeing the result.** The assistant expected 60%, 75% and 75%. The exam had been proved on references written by its own author, not on these services, and a result at the ceiling cannot tell a sound service from a blind exam. Another agent puts faults in copies of six of the 54 services, looks at why two could not be judged, and at the four failures. The results above do not change with it; what can be concluded from them does.
 
 ## 6. Limits
 
