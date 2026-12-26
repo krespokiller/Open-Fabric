@@ -73,6 +73,17 @@ Written on 2026-12-25, before any change was built:
 - Two of the 16 pages (canteen 1 and car workshop 2) were written inside the folder of the service, and the runner did not find them. They were taken as they were from the record of the session, as was done once in E23, before the client read them.
 - **`more` asks fewer than twenty.** The authors, who had to write 20 at most, wrote 4 to 12 each, and the one that chooses took fewer than 20 in 6 of 8 lists: 20, 9, 15, 17, 17, 20, 14 and 15. The lists are used as they are. After twenty good answers, this model does not find many more questions.
 
+**A control that was missing, added on 2026-12-26 after seeing the numbers of the three arms and before writing any conclusion.** `told` brings back 72 of the 74 missing rules, more than anything in this registry. But the client of this experiment has the whole text of its business in front of it. Perhaps it does not need the page: being asked again could be enough. Two arms more, with the same 16 services and the same words as `told`:
+
+| Arm | What the client has in front |
+| --- | --- |
+| `again` | Nothing. "Think of what a team that only knows what you told them can have got wrong or left out" |
+| `reread` | What they had said: the first text and the answers |
+
+Rule, fixed before running them: **the page is what brings the rules back only if `told` is at least 15 points above both.** If not, what this experiment shows is that a client who remembers everything has to be asked twice, and it says nothing of the page. A reader who does not know the question also counts, for each missing rule, if the page says something that contradicts it, says that there is no such rule, or does not touch it. Only in the first two would a person who forgets have something to react to.
+
+The assistant expects `again` 60% and `reread` 90%.
+
 ## 6. Limits
 
 - **The client is a model with the whole business in its head.** A person forgets, gets bored and contradicts themselves, and also notices what no list says. The numbers will be more a ceiling than a forecast. The test that counts is a person with a business of their own.

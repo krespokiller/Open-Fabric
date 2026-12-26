@@ -3,6 +3,8 @@
 //   node gauge-lab/ask/first.mjs more    ...                                                  20 questions more, chosen, and their answers
 //   node gauge-lab/ask/first.mjs told    ...                                                  a page about each service, and what the client says
 //   node gauge-lab/ask/first.mjs used    ... --screens DIR --pg-admin-url URL                 the client in a browser. It uses port 8080
+//   node gauge-lab/ask/first.mjs again   ...                                                  the control: the client is asked again, with nothing in front (`again`)
+//                                                                                           or with what they had said (`reread`)
 //   node gauge-lab/ask/first.mjs files   ...                                                  the files of --contracts for the changes, one folder per arm
 //   node gauge-lab/ask/first.mjs score   ... --screens DIR --more DIR --told DIR --used DIR [--csv FILE]
 // DIR may contain the word BRIEF. Everything that is made goes under OUT: say/ has the sessions, and more/, told/, used/ and screens/ are
@@ -93,6 +95,12 @@ A team has built a first version of a service for your business. page.md, in thi
 
 Write changes.md: what is not right for your business and what is missing. One per line, numbered, and nothing else in the file. ${SAY} If everything is right, write only "Nothing." Then stop.
 `;
+const AGAIN = (b, before) => `${OWNER(b)}
+
+A team has built a first version of a service for your business, from what you told them. ${before ? 'told.md, in this folder, is what you told them before they started. Read it slowly, as the owner, and compare it with how your business works.' : 'Think slowly, as the owner, about how your business works and about what a team that only knows what you told them can have got wrong or left out.'}
+
+Write changes.md: what is not right for your business and what is missing. One per line, numbered, and nothing else in the file. ${SAY} If everything is right, write only "Nothing." Then stop.
+`;
 const USE = (b) => `${OWNER(b)}
 
 A team has built a first version of a service for your business. It is running, empty, and you have it in front of you in a browser. You use it with the command \`browser\`:
@@ -128,7 +136,7 @@ async function session({ out, text, file, give = () => {}, only = 'Read,Write,Ed
 const show = (name, m, n) => console.log(`${name}: ${m.made ? `${n} lines` : 'NO FILE'} | ${m.ended} | $${m.costUsd?.toFixed(3)} | ${m.seconds} s | ${m.turns} turns`);
 
 async function main() {
-  const { values: v, positionals: [step] } = parseArgs({ allowPositionals: true, options: Object.fromEntries(['built', 'answers', 'briefs', 'out', 'screens', 'more', 'told', 'used', 'csv', 'pg-admin-url', 'runs'].map((k) => [k, { type: 'string' }])) });
+  const { values: v, positionals: [step] } = parseArgs({ allowPositionals: true, options: Object.fromEntries(['built', 'answers', 'briefs', 'out', 'screens', 'more', 'told', 'used', 'again', 'reread', 'csv', 'pg-admin-url', 'runs'].map((k) => [k, { type: 'string' }])) });
   const briefs = v.briefs.split(','); const runs = v.runs ? v.runs.split(',').map(Number) : RUNS; const groups = [...new Set(runs.map(groupOf))];
   const runOf = (d, b, arm, run) => path.join(d.replaceAll('BRIEF', b), 'runs', `nextjs__${arm}__${run}`); const built = (b, run) => runOf(v.built, b, 'workshop-chosen', run);
   const answersOf = (b, run) => read(path.join(v.answers, `chosen-${b}-${run}.md`)).trim(); const said = (...p) => path.join(v.out, 'say', p.join('-'));
@@ -155,6 +163,11 @@ async function main() {
       const out = said('told', b, run); const m = await session({ out, text: READ(b), file: 'changes.md', cost: 0.5, give: (d) => fs.copyFileSync(path.join(tell, 'page.md'), path.join(d, 'page.md')) });
       show(`told ${b} ${run}`, m, m.made ? items(read(path.join(out, 'changes.md'))).length : 0);
     }
+    if (step === 'again') for (const run of runs) for (const arm of ['again', 'reread']) {
+      const start = path.join(v.out, arm, `start-${b}-${run}`); if (!has(start)) fs.cpSync(path.join(built(b, run), 'workspace'), start, { recursive: true, filter: noBuilds });
+      const out = said(arm, b, run); const m = await session({ out, text: AGAIN(b, arm === 'reread'), file: 'changes.md', cost: 0.5, give: (d) => { if (arm === 'reread') put(path.join(d, 'told.md'), `${briefText(b).trim()}\n\n## The questions that you answered\n\n${answersOf(b, run)}\n`); } });
+      show(`${arm} ${b} ${run}`, m, m.made ? items(read(path.join(out, 'changes.md'))).length : 0);
+    }
     if (step === 'used') {
       const [{ startApp }, { loadStack }, { startPsp }] = await Promise.all(['runner', 'workspace', 'psp'].map((f) => import(`../../src/${f}.mjs`))); const stack = loadStack('nextjs'); const localPsp = await startPsp();
       for (const run of runs) {
@@ -169,9 +182,9 @@ async function main() {
       }
     }
     if (step === 'files') for (const run of runs) {
-      const before = `## Before the service was built\n\nThe client answered these questions, and the service was built with the answers.\n\n${answersOf(b, run)}\n\n## Now\n\n`; const f = { more: path.join(said('answer', b, groupOf(run)), 'answers.md'), told: path.join(said('told', b, run), 'changes.md'), used: path.join(said('used', b, run), 'changes.md') };
-      const intro = { more: 'The client has answered these questions too. Make the service do what the answers say.', told: 'The client says that this is not right or that it is missing. Change it.', used: 'The client says that this is not right or that it is missing. Change it.' }; const n = [];
-      for (const [arm, file] of Object.entries(f)) { const text = has(file) ? read(file).trim() : ''; n.push(`${arm} ${text.split(/\s+/).length} words`); put(path.join(v.out, arm, `late-${b}-${run}.md`), `${before}${intro[arm]}\n\n${text || 'Nothing.'}\n`); }
+      const before = `## Before the service was built\n\nThe client answered these questions, and the service was built with the answers.\n\n${answersOf(b, run)}\n\n## Now\n\n`; const f = { more: path.join(said('answer', b, groupOf(run)), 'answers.md'), told: path.join(said('told', b, run), 'changes.md'), used: path.join(said('used', b, run), 'changes.md'), again: path.join(said('again', b, run), 'changes.md'), reread: path.join(said('reread', b, run), 'changes.md') };
+      const intro = { more: 'The client has answered these questions too. Make the service do what the answers say.', told: 'The client says that this is not right or that it is missing. Change it.', used: 'The client says that this is not right or that it is missing. Change it.' }; intro.again = intro.reread = intro.told; const n = [];
+      for (const [arm, file] of Object.entries(f)) { if (!has(path.join(v.out, arm))) continue; const text = has(file) ? read(file).trim() : ''; n.push(`${arm} ${text.split(/\s+/).length} words`); put(path.join(v.out, arm, `late-${b}-${run}.md`), `${before}${intro[arm]}\n\n${text || 'Nothing.'}\n`); }
       console.log(b, run, n.join(', '));
     }
     if (step === 'score') await score(b, runs, v, runOf, built);
@@ -184,7 +197,7 @@ const rows = ['brief,run,arm,missing before,of those met now,omitted met before,
 async function score(b, runs, v, runOf, built) {
   const { tests } = await import(`./${b}/judge.mjs`); const rules = json(path.join(HERE, b, 'rules.json')).map((r) => r.id); const gone = json(path.join(HERE, b, 'sheet.json')).map((r) => r.id); const kept = rules.filter((r) => !gone.includes(r));
   const failed = (dir) => { const m = json(path.join(dir, 'metrics.json')); return [new Set(m.hidden?.length ? m.hidden.filter((t) => !t.pass).map((t) => t.id) : tests.map((t) => t.id)), m]; };
-  for (const run of runs) for (const arm of ['screens', 'more', 'told', 'used']) {
+  for (const run of runs) for (const arm of ['screens', 'more', 'told', 'used', 'again', 'reread']) {
     if (!v[arm]) continue; const dir = runOf(v[arm], b, 'workshop-late', run); if (!has(path.join(dir, 'metrics.json'))) { console.log(`missing ${b} ${arm} ${run}`); continue; }
     const [was] = failed(built(b, run)); const [now, m] = failed(dir); const yes = (f, id) => { const x = met(tests, f, [id]); return x.of ? x.yes === 1 : null; }; const testable = gone.filter((id) => yes(was, id) !== null); const missing = testable.filter((id) => !yes(was, id)); const good = tests.filter((t) => !was.has(t.id));
     rows.push([b, run, arm, missing.length, missing.filter((id) => yes(now, id)).length, met(tests, was, gone).yes, met(tests, now, gone).yes, testable.length, met(tests, was, kept).yes, met(tests, now, kept).yes, met(tests, now, kept).of, good.length, good.filter((t) => now.has(t.id)).length, now.size, tests.length, m.costUsd, (m.wallMs / 60000).toFixed(1)].join(','));
@@ -192,7 +205,7 @@ async function score(b, runs, v, runOf, built) {
 }
 function total(v) {
   const all = rows.slice(1).map((r) => r.split(',')); const briefs = [...new Set(all.map((r) => r[0]))];
-  for (const arm of ['screens', 'more', 'told', 'used']) for (const b of [...briefs, 'ALL']) { const l = all.filter((r) => r[2] === arm && (b === 'ALL' || r[0] === b)); if (!l.length) continue; const s = (i) => l.reduce((x, r) => x + Number(r[i]), 0);
+  for (const arm of ['screens', 'more', 'told', 'used', 'again', 'reread']) for (const b of [...briefs, 'ALL']) { const l = all.filter((r) => r[2] === arm && (b === 'ALL' || r[0] === b)); if (!l.length) continue; const s = (i) => l.reduce((x, r) => x + Number(r[i]), 0);
     console.log(`${arm} ${b}: ${l.length} services | missing rules recovered ${s(4)} of ${s(3)} (${(100 * s(4) / s(3)).toFixed(0)}%) | omitted met ${s(5)} -> ${s(6)} of ${s(7)} | kept ${s(8)} -> ${s(9)} of ${s(10)} | lost ${s(12)} of ${s(11)} tests that passed | whole ${l.filter((r) => r[13] === '0').length} | $${(s(15) / l.length).toFixed(3)} | ${(s(16) / l.length).toFixed(1)} min`); }
   if (v.csv) fs.writeFileSync(v.csv, `${rows.join('\n')}\n`);
 }
