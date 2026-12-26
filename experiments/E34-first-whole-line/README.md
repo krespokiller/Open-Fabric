@@ -104,6 +104,23 @@ By the rule written before, stage 1 starts with this station as it is.
 
 [`bench/line/talk.mjs`](../../bench/line/talk.mjs): one Haiku takes the order and another plays the client, as a conversation and with no script of questions; at the end it is read back and corrected. On a bakery that belongs to no exam, 11 turns brought out every rule that the client knew, about ten, with the money, the city and how people get in, for 1.8 cents and two minutes. It is a trial of the tool and not a result: its client knows little and answers everything.
 
+### Stage 1: how much of the business reached the orders (2026-12-26)
+
+Two readers who did not see each other marked the 36 rules in each order. They agree on whether the rule is there in 140 of 144. Marks in [`data/stage1/orders.csv`](data/stage1/orders.csv).
+
+| Order | Rounds of questions | Said whole, reader 1 and 2 | Absent, reader 1 and 2 |
+| --- | --- | --- | --- |
+| Salon 1 | 4 | 21, 21 | 10, 10 |
+| Salon 2 | 8 | 11, 12 | 16, 17 |
+| Payments 1 | 4 | 17, 16 | 18, 18 |
+| Payments 2 | 5 | 14, 14 | 15, 16 |
+| **All** | | **63 of 144 (44%), both readers** | 59, 61 |
+
+- **The assistant expected 75% and it is 44%.**
+- **Nobody asked:** 73 of the 81 that are not whole for one reader, 75 of 81 for the other. Writing the order lost one.
+- The readers say that what is lost most is an action that is repeated, the order of the lists, who sees what and what they are answered, and what happens to the rest when something changes.
+- **It does not say yet that the servers are wrong.** A builder may decide well what nobody said. The exams answer that.
+
 ## 5. Deviations
 
 - The users were a larger model, Sonnet, and not the one that made the screens. It was not said in the design.

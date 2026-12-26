@@ -1,0 +1,145 @@
+order,rule,reader1,where1,reader2,where2
+payouts-1,r01,absent,not asked,absent,not asked
+payouts-1,r02,absent,not asked,absent,not asked
+payouts-1,r03,absent,not asked,absent,not asked
+payouts-1,r04,said,,said,
+payouts-1,r05,absent,not asked,absent,not asked
+payouts-1,r06,absent,not asked,absent,not asked
+payouts-1,r07,absent,not asked,absent,not asked
+payouts-1,r08,absent,not asked,absent,not asked
+payouts-1,r09,absent,not asked,absent,not asked
+payouts-1,r10,said,,said,
+payouts-1,r11,said,,said,
+payouts-1,r12,absent,not asked,absent,not asked
+payouts-1,r13,absent,not asked,absent,not asked
+payouts-1,r14,absent,not asked,absent,not asked
+payouts-1,r15,said,,said,
+payouts-1,r16,said,,said,
+payouts-1,r17,said,,said,
+payouts-1,r18,said,,said,
+payouts-1,r19,part,not asked,part,not asked
+payouts-1,r20,said,,said,
+payouts-1,r21,said,,said,
+payouts-1,r22,said,,said,
+payouts-1,r23,said,,said,
+payouts-1,r24,said,,said,
+payouts-1,r25,said,,part,not asked
+payouts-1,r26,absent,not asked,absent,not asked
+payouts-1,r27,said,,said,
+payouts-1,r28,said,,said,
+payouts-1,r29,said,,said,
+payouts-1,r30,absent,not asked,absent,not asked
+payouts-1,r31,absent,not asked,absent,not asked
+payouts-1,r32,said,,said,
+payouts-1,r33,absent,not asked,absent,not asked
+payouts-1,r34,absent,not asked,absent,not asked
+payouts-1,r35,absent,not asked,absent,not asked
+payouts-1,r36,absent,not asked,absent,not asked
+payouts-2,r01,part,not asked,absent,not asked
+payouts-2,r02,absent,not asked,absent,not asked
+payouts-2,r03,absent,not asked,absent,not asked
+payouts-2,r04,absent,not asked,absent,not asked
+payouts-2,r05,absent,not asked,absent,not asked
+payouts-2,r06,absent,not asked,absent,not asked
+payouts-2,r07,said,,said,
+payouts-2,r08,absent,not asked,absent,not asked
+payouts-2,r09,said,,said,
+payouts-2,r10,absent,not asked,absent,not asked
+payouts-2,r11,said,,said,
+payouts-2,r12,absent,not asked,absent,not asked
+payouts-2,r13,absent,not asked,absent,not asked
+payouts-2,r14,absent,not asked,absent,not asked
+payouts-2,r15,part,client,part,client
+payouts-2,r16,said,,said,
+payouts-2,r17,said,,said,
+payouts-2,r18,said,,said,
+payouts-2,r19,part,not asked,part,not asked
+payouts-2,r20,said,,said,
+payouts-2,r21,part,client,part,not asked
+payouts-2,r22,said,,said,
+payouts-2,r23,said,,said,
+payouts-2,r24,said,,said,
+payouts-2,r25,said,,said,
+payouts-2,r26,part,not asked,part,not asked
+payouts-2,r27,said,,said,
+payouts-2,r28,wrong,decided,wrong,decided
+payouts-2,r29,said,,said,
+payouts-2,r30,absent,not asked,absent,not asked
+payouts-2,r31,absent,not asked,absent,not asked
+payouts-2,r32,said,,said,
+payouts-2,r33,absent,not asked,absent,not asked
+payouts-2,r34,wrong,decided,wrong,decided
+payouts-2,r35,absent,not asked,absent,not asked
+payouts-2,r36,absent,not asked,absent,not asked
+salon-1,r01,said,,said,
+salon-1,r02,said,,said,
+salon-1,r03,said,,said,
+salon-1,r04,said,,said,
+salon-1,r05,said,,said,
+salon-1,r06,said,,said,
+salon-1,r07,said,,said,
+salon-1,r08,said,,said,
+salon-1,r09,said,,said,
+salon-1,r10,absent,not asked,absent,not asked
+salon-1,r11,said,,said,
+salon-1,r12,said,,said,
+salon-1,r13,said,,part,not asked
+salon-1,r14,said,,said,
+salon-1,r15,said,,said,
+salon-1,r16,part,taker,part,taker
+salon-1,r17,absent,not asked,absent,not asked
+salon-1,r18,said,,said,
+salon-1,r19,said,,said,
+salon-1,r20,absent,not asked,absent,not asked
+salon-1,r21,part,not asked,part,not asked
+salon-1,r22,said,,said,
+salon-1,r23,absent,not asked,absent,not asked
+salon-1,r24,absent,not asked,absent,not asked
+salon-1,r25,absent,not asked,part,not asked
+salon-1,r26,absent,not asked,absent,not asked
+salon-1,r27,absent,not asked,absent,not asked
+salon-1,r28,said,,said,
+salon-1,r29,part,not asked,part,not asked
+salon-1,r30,absent,not asked,absent,not asked
+salon-1,r31,absent,not asked,absent,not asked
+salon-1,r32,part,not asked,said,
+salon-1,r33,said,,said,
+salon-1,r34,part,not asked,absent,not asked
+salon-1,r35,said,,said,
+salon-1,r36,said,,said,
+salon-2,r01,part,not asked,part,not asked
+salon-2,r02,absent,not asked,absent,not asked
+salon-2,r03,absent,not asked,absent,not asked
+salon-2,r04,part,not asked,part,not asked
+salon-2,r05,absent,not asked,absent,not asked
+salon-2,r06,part,not asked,part,not asked
+salon-2,r07,part,not asked,part,not asked
+salon-2,r08,absent,not asked,absent,not asked
+salon-2,r09,absent,client,absent,client
+salon-2,r10,absent,not asked,absent,not asked
+salon-2,r11,said,,said,
+salon-2,r12,said,,said,
+salon-2,r13,said,,said,
+salon-2,r14,said,,said,
+salon-2,r15,part,client,part,not asked
+salon-2,r16,absent,not asked,absent,not asked
+salon-2,r17,said,,said,
+salon-2,r18,said,,said,
+salon-2,r19,said,,said,
+salon-2,r20,absent,not asked,absent,not asked
+salon-2,r21,part,not asked,part,not asked
+salon-2,r22,said,,said,
+salon-2,r23,absent,not asked,absent,not asked
+salon-2,r24,absent,not asked,absent,not asked
+salon-2,r25,said,,said,
+salon-2,r26,part,not asked,said,
+salon-2,r27,absent,not asked,absent,not asked
+salon-2,r28,wrong,decided,wrong,decided
+salon-2,r29,absent,not asked,absent,not asked
+salon-2,r30,absent,not asked,absent,not asked
+salon-2,r31,absent,not asked,absent,not asked
+salon-2,r32,absent,not asked,absent,not asked
+salon-2,r33,said,,said,
+salon-2,r34,part,not asked,absent,not asked
+salon-2,r35,said,,said,
+salon-2,r36,absent,not asked,absent,not asked
