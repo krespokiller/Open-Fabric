@@ -1,6 +1,6 @@
 [
   {
-    "what": "The header for repeated calls, the call that carries it and what the same text means",
+    "what": "The header for repeated calls, the call that carries it, that the text and the caller identify the call, and that what is inside does not count for that",
     "rule": "r12",
     "why": "Only the technical side can name a header"
   },
@@ -47,10 +47,10 @@
     "why": "Names of statuses and calls"
   },
   {
-    "what": "A rejection has a note",
+    "what": "A rejection has a note and a returned payment a reason, and both have to come",
     "rule": null,
     "near": [],
-    "why": "Name of a field. That it is compulsory is only in what the owner says"
+    "why": "Names of fields, and which fields have to come. The order says it too"
   },
   {
     "what": "Who makes each call",
@@ -59,12 +59,70 @@
       "r13",
       "r28"
     ],
-    "why": "The table of calls. The owner says it too"
+    "why": "The table of calls. The order says it too"
   },
   {
     "what": "Payments keep the order in which they were sent",
     "rule": null,
     "near": [],
-    "why": "It is the shape of the answer. The owner says it too"
+    "why": "It is the shape of the answer. The order says it too"
+  },
+  {
+    "what": "An account is any text, kept as it was written",
+    "rule": null,
+    "near": [
+      "r03"
+    ],
+    "why": "Without it a builder checks it against the rules of the banks, as in E34"
+  },
+  {
+    "what": "Not everybody sees the whole of every text",
+    "rule": null,
+    "near": [
+      "r05"
+    ],
+    "why": "So that \"a text comes back as it was sent\" does not go against the order"
+  },
+  {
+    "what": "The reference is what the bank calls a transfer, and it travels in the body",
+    "rule": null,
+    "near": [
+      "r02"
+    ],
+    "why": "It says that a deposit has no header. What happens when it comes twice is only in the order"
+  },
+  {
+    "what": "Names and titles can repeat",
+    "rule": null,
+    "near": [
+      "r06"
+    ],
+    "why": "The exams use the same name several times"
+  },
+  {
+    "what": "What does not exist is the same when its id comes inside a body",
+    "rule": null,
+    "near": [
+      "r01"
+    ],
+    "why": "The exams send such ids and have to be refused"
+  },
+  {
+    "what": "Texts are never cut, numbers are whole, days have to exist, bodies have to be JSON objects, and what is not asked for is ignored",
+    "rule": null,
+    "near": [],
+    "why": "What a field accepts. The exam of hazards asks for refusals of this kind"
+  },
+  {
+    "what": "Lists come whole",
+    "rule": null,
+    "near": [],
+    "why": "The examiners read them so"
+  },
+  {
+    "what": "The key is looked at before the role",
+    "rule": null,
+    "near": [],
+    "why": "Order of 401 and 403"
   }
 ]

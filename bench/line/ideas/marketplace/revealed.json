@@ -1,0 +1,145 @@
+[
+  {
+    "what": "The header for repeated calls, the call that carries it, that the text and the caller identify the call, and that what is inside does not count for that",
+    "rule": "r11",
+    "why": "Only the technical side can name a header. What to do when what is inside is different is only in the order"
+  },
+  {
+    "what": "What a caller may not see is null",
+    "rule": null,
+    "near": [
+      "r21",
+      "r22"
+    ],
+    "why": "The exams tell null from a missing field. It does not say who does not see what"
+  },
+  {
+    "what": "An order has a delivery that is paid, a commission and an amount that has gone back",
+    "rule": null,
+    "near": [
+      "r12",
+      "r16",
+      "r31",
+      "r36"
+    ],
+    "why": "Names of fields"
+  },
+  {
+    "what": "An order is placed, shipped, delivered or cancelled; a claim is open, accepted or rejected",
+    "rule": null,
+    "near": [
+      "r10",
+      "r19",
+      "r25"
+    ],
+    "why": "Names of statuses"
+  },
+  {
+    "what": "The list of orders can be asked for by status or without one, and what comes without one is not said",
+    "rule": null,
+    "near": [
+      "r19"
+    ],
+    "why": "The shape of the call. The answer is only in the order"
+  },
+  {
+    "what": "A decision has a note, and it is not always needed",
+    "rule": null,
+    "near": [
+      "r28"
+    ],
+    "why": "What a field accepts. When it is needed is only in the order"
+  },
+  {
+    "what": "An order can have several claims",
+    "rule": null,
+    "near": [
+      "r20",
+      "r25",
+      "r26"
+    ],
+    "why": "It is the shape of a list"
+  },
+  {
+    "what": "Part of the money of a seller waits, another part is owed and another is paid",
+    "rule": null,
+    "near": [
+      "r34",
+      "r35",
+      "r37"
+    ],
+    "why": "Names of fields"
+  },
+  {
+    "what": "The office pays a seller with a call that carries no amount",
+    "rule": null,
+    "near": [
+      "r38",
+      "r39"
+    ],
+    "why": "The table of calls. The order says it too"
+  },
+  {
+    "what": "Who makes each call: for example, who can cancel and who can decide",
+    "rule": null,
+    "near": [
+      "r17",
+      "r27",
+      "r29"
+    ],
+    "why": "The table of calls. The order says it too"
+  },
+  {
+    "what": "A product can be on sale or not, and has the units that are left",
+    "rule": null,
+    "near": [
+      "r05",
+      "r06",
+      "r07"
+    ],
+    "why": "Names of fields"
+  },
+  {
+    "what": "Names of people can repeat, and those of products are a matter of the order",
+    "rule": null,
+    "near": [
+      "r02"
+    ],
+    "why": "The exams use the same name for several people, and the general sentence on texts could be read as leave to repeat a product"
+  },
+  {
+    "what": "Times are compared in whole seconds, and of two things in one second the first is still the first",
+    "rule": null,
+    "near": [
+      "r04",
+      "r13",
+      "r18",
+      "r20"
+    ],
+    "why": "The examiners write the time of a delivery in whole seconds, right after the order is sent"
+  },
+  {
+    "what": "What does not exist is the same when its id comes inside a body",
+    "rule": null,
+    "near": [],
+    "why": "The exams send such ids and have to be refused"
+  },
+  {
+    "what": "Texts are never cut, numbers are whole, days have to exist, bodies have to be JSON objects, and what is not asked for is ignored",
+    "rule": null,
+    "near": [],
+    "why": "What a field accepts. The exam of hazards asks for refusals of this kind"
+  },
+  {
+    "what": "Lists come whole",
+    "rule": null,
+    "near": [],
+    "why": "The examiners read them so"
+  },
+  {
+    "what": "The key is looked at before the role",
+    "rule": null,
+    "near": [],
+    "why": "Order of 401 and 403"
+  }
+]

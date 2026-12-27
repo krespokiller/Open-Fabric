@@ -1,6 +1,6 @@
 [
   {
-    "what": "The header for repeated calls, the two calls that carry it and what the same text means",
+    "what": "The header for repeated calls, the two calls that carry it, that the text and the caller identify the call, and that what is inside does not count for that",
     "rule": "r10",
     "why": "Only the technical side can name a header"
   },
@@ -38,7 +38,7 @@
       "r19",
       "r21"
     ],
-    "why": "The table of calls. The owner says it too"
+    "why": "The table of calls. The order says it too"
   },
   {
     "what": "The report has the income and the commission of each professional",
@@ -53,6 +53,46 @@
     "what": "A week has at most one line for each weekday",
     "rule": null,
     "near": [],
-    "why": "It is the shape of a list. The owner says it too"
+    "why": "It is the shape of a list. The order says it too"
+  },
+  {
+    "what": "A professional attends in one stretch that begins and ends on the same day",
+    "rule": null,
+    "near": [
+      "r01"
+    ],
+    "why": "It is what the hours accept. The order says it too"
+  },
+  {
+    "what": "Names can repeat",
+    "rule": null,
+    "near": [],
+    "why": "The exams use the same name several times"
+  },
+  {
+    "what": "What does not exist is the same when its id comes inside a body",
+    "rule": null,
+    "near": [
+      "r34"
+    ],
+    "why": "The exams send such ids and have to be refused"
+  },
+  {
+    "what": "Texts are never cut, numbers are whole, days have to exist, bodies have to be JSON objects, and what is not asked for is ignored",
+    "rule": null,
+    "near": [],
+    "why": "What a field accepts. The exam of hazards asks for refusals of this kind"
+  },
+  {
+    "what": "Lists come whole",
+    "rule": null,
+    "near": [],
+    "why": "The examiners read them so"
+  },
+  {
+    "what": "The key is looked at before the role",
+    "rule": null,
+    "near": [],
+    "why": "Order of 401 and 403"
   }
 ]

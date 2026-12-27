@@ -1,0 +1,124 @@
+[
+  {
+    "what": "The header for repeated calls, the call that carries it, that the text and the caller identify the call, and that what is inside does not count for that",
+    "rule": "r04",
+    "why": "Only the technical side can name a header"
+  },
+  {
+    "what": "What a caller may not see is null, and everybody who gets a plan sees its status",
+    "rule": "r35",
+    "why": "The exams tell null from a missing field, and read the status as every caller. It does not say who does not see what"
+  },
+  {
+    "what": "What belongs to others is answered as what does not exist",
+    "rule": null,
+    "near": [],
+    "why": "One status had to be chosen. No rule of this business speaks of it"
+  },
+  {
+    "what": "A plan has late fees, an amount to give back and a sum of refunds, and what each of them counts",
+    "rule": null,
+    "near": [
+      "r15",
+      "r28",
+      "r30",
+      "r34"
+    ],
+    "why": "Names of fields, and what their sums hold: the exams read the late fees also when they are paid, and the refunds apart from a cancellation"
+  },
+  {
+    "what": "What is left to pay counts the late fees",
+    "rule": null,
+    "near": [
+      "r06",
+      "r16"
+    ],
+    "why": "Meaning of a field. The order says it too"
+  },
+  {
+    "what": "A purchase is open, paid or cancelled; an instalment is due, late or paid; a payment is received or bounced",
+    "rule": null,
+    "near": [
+      "r08",
+      "r14",
+      "r20"
+    ],
+    "why": "Names of statuses"
+  },
+  {
+    "what": "A shopper has a limit, an amount that they can still spend, and can be blocked",
+    "rule": null,
+    "near": [
+      "r07",
+      "r09"
+    ],
+    "why": "Names of fields. That a new one is not blocked is said openly"
+  },
+  {
+    "what": "The instalments can be postponed, a sale can be refunded and cancelled, and who does each thing",
+    "rule": null,
+    "near": [
+      "r24",
+      "r25",
+      "r26",
+      "r29"
+    ],
+    "why": "The table of calls. The order says it too"
+  },
+  {
+    "what": "The statement has the sales, the refunds, the commission and what is paid, and the sign of each",
+    "rule": null,
+    "near": [
+      "r31",
+      "r33",
+      "r34"
+    ],
+    "why": "Names of fields"
+  },
+  {
+    "what": "The commission is a whole percentage",
+    "rule": null,
+    "near": [
+      "r32"
+    ],
+    "why": "What a field accepts. The order says it too"
+  },
+  {
+    "what": "The reference is what the bank calls a transfer, and it travels in the body; two refunds are two refunds",
+    "rule": null,
+    "near": [
+      "r19"
+    ],
+    "why": "What identifies a call that comes again. What happens with a reference that comes twice is only in the order"
+  },
+  {
+    "what": "Names can repeat",
+    "rule": null,
+    "near": [],
+    "why": "The exams use the same name several times"
+  },
+  {
+    "what": "What does not exist is the same when its id comes inside a body",
+    "rule": null,
+    "near": [],
+    "why": "The exams send such ids and have to be refused"
+  },
+  {
+    "what": "Texts are never cut, numbers are whole, days have to exist, bodies have to be JSON objects, and what is not asked for is ignored",
+    "rule": null,
+    "near": [],
+    "why": "What a field accepts. The exam of hazards asks for refusals of this kind"
+  },
+  {
+    "what": "Lists come whole",
+    "rule": null,
+    "near": [],
+    "why": "The examiners read them so"
+  },
+  {
+    "what": "The key is looked at before the role",
+    "rule": null,
+    "near": [],
+    "why": "Order of 401 and 403"
+  }
+]
