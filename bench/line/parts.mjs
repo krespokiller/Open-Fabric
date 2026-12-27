@@ -1,0 +1,41 @@
+// The interview of a large business, part by part, so that the order grows with the business. talk.mjs --parts uses it.
+// First the one who talks gets to know the business whole and cuts it in parts. Then it talks of each one until nothing is left and reads it back.
+// The order is written chapter by chapter, one for each part and a general one.
+const JSON_FORM = '[{"part":"name in the language of the client","about":"what it takes in, in one sentence"}]';
+
+export async function byParts({ say, taker, client, talk, keep, written }) {
+  const reads = () => `# The conversation until now\n\n${written()}`;
+  const workshop = (text) => { talk.push({ who: 'Workshop', text }); keep(); };
+  const answers = async (extra) => { talk.push({ who: 'Client', text: await client(extra) }); keep(); };
+  const round = async (what, most) => {
+    for (let turn = 1; turn <= most; turn++) {
+      const asks = await say(`${taker}\n\n${what}\n\nWrite only what you say to the client now, in their language. When you have nothing left to ask, write only the word READY.`, reads());
+      if (/^\W*READY\W*$/i.test(asks)) return true;
+      workshop(asks);
+      await answers();
+    }
+    return false;
+  };
+
+  await round('It is a large business and you will talk of it part by part. First get to know it whole: who takes part in it, what each one wants, what goes on from beginning to end. The details of each part come later.', 3);
+  const cut = await say(`${taker}\n\nYou know the business as a whole. Cut it in the parts that you will talk of with the client one by one, between 3 and 10, so that nothing of the business is left out, also what everybody takes for granted. Answer only with JSON: ${JSON_FORM}`, reads());
+  const parts = JSON.parse(cut.slice(cut.indexOf('['), cut.lastIndexOf(']') + 1));
+  if (!Array.isArray(parts) || parts.length < 1 || parts.length > 10 || parts.some((x) => !x.part || !x.about)) throw new Error('the parts cannot be read');
+
+  let ended = 0;
+  for (const x of parts) {
+    const others = parts.filter((y) => y !== x).map((y) => y.part).join(', ');
+    const about = `Now you talk only of this part: ${x.part}. ${x.about} The others have their own moment: ${others}.`;
+    if (await round(`${about} Do not ask again what the client has already said. Follow what is kept in this part from its birth to its end, and what each person may do with it.`, 5)) ended++;
+    workshop(await say(`${taker}\n\n${about} You have finished asking about it. Read back to the client, briefly and in everyday words, how you have understood this part, with every figure, and say what you will decide yourself. Write only what you say.`, reads()));
+    await answers('\n\n---\n\nNow they read back to you one part of what they have understood. You are busy and read it once. Correct what they say that is not so. Of what they do not mention at all about this part, you remember at most two things.');
+  }
+
+  const chapters = [];
+  const list = [{ part: 'General', about: 'Who takes part and what each one may do, and everything that touches several parts or none of them.' }, ...parts];
+  for (const x of list) {
+    const others = list.filter((y) => y !== x).map((y) => y.part).join(', ');
+    chapters.push(await say(`${taker}\n\nThe conversation is over and nothing more is asked. You write the order for the people who will build it, chapter by chapter. This is the chapter "${x.part}": ${x.about} The others are written apart: ${others}. Put in it everything that the client said of it, complete and exact, with every figure, limit and exception. Where the client corrected something, only the last word counts. Say apart what you decided yourself. Do not design the software. Write only the chapter, in Markdown, with its title at the second level.`, `# The conversation\n\n${written()}`));
+  }
+  return { order: chapters.join('\n\n'), parts: parts.map((x) => x.part), ended };
+}

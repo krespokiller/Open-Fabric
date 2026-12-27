@@ -1,5 +1,5 @@
 // The first station of the line: somebody who takes the order talks with the client until the order is complete, reads it back, and writes it.
-//   node talk.mjs --idea FILE --client FILE --out DIR [--model haiku] [--turns 14] [--max-cost-usd 1] [--inspect 2 | --again 2] [--after DIR] [--propose | --deny]
+//   node talk.mjs --idea FILE --client FILE --out DIR [--model haiku] [--turns 14] [--max-cost-usd 1] [--inspect 2 | --again 2] [--after DIR] [--propose | --deny | --parts]
 // Both are models without tools. The client knows only its file and forgets, as people do: what nobody asks about, it brings up two things at most.
 // The other knows only what the client says. A person can take the place of the client: it is only text that comes and goes.
 // With --inspect N, somebody who does not talk with the client reads the talk when the questions end, up to N times, and gives back what is still
@@ -10,9 +10,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { byParts } from './parts.mjs';
 import { LEFT, voice } from './voice.mjs';
 
-const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' }, after: { type: 'string' }, propose: { type: 'boolean', default: false }, deny: { type: 'boolean', default: false } } });
+const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' }, after: { type: 'string' }, propose: { type: 'boolean', default: false }, parts: { type: 'boolean', default: false }, deny: { type: 'boolean', default: false } } });
 const out = path.resolve(v.out), MOST = Number(v.turns), LIMIT = Number(v['max-cost-usd']);
 if (fs.existsSync(out)) { console.error(`${out} exists: a talk never starts over another`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
@@ -45,6 +46,14 @@ if (v.after) {
   const turns = fs.readFileSync(path.join(v.after, 'talk.md'), 'utf8').trim().split(/\n\n(?=\*\*(?:Client|Workshop):\*\* )/).map((s) => { const [, who, text] = s.match(/^\*\*(Client|Workshop):\*\* ([^]*)$/); return { who, text }; });
   if (turns.length < 4 || turns.some((x, i) => x.who !== (i % 2 ? 'Workshop' : 'Client'))) throw new Error('that talk cannot be continued');
   talk.splice(0, talk.length, ...turns.slice(0, -2)); // without its reading back
+}
+if (v.parts) { // a large business: parts.mjs
+  const { order, parts, ended } = await byParts({ say, taker: TAKER, client, talk, keep, written });
+  const words = (t) => t.split(/\s+/).length;
+  fs.writeFileSync(path.join(out, 'order.md'), `${order}\n`);
+  fs.writeFileSync(path.join(out, 'talk.json'), JSON.stringify({ rounds: talk.filter((t) => t.who === 'Workshop').length, parts, partsEndedByThemselves: ended, ...spent, outOfPart, words: { talk: words(written()), order: words(order) } }, null, 2));
+  console.log(`${path.basename(out)}: ${talk.length} turns of talk in ${parts.length} parts, order of ${words(order)} words, $${spent.costUsd.toFixed(3)}`);
+  process.exit(0);
 }
 const PASSES = Number(v.inspect) || Number(v.again);
 let ready = Boolean(v.after) && !PASSES, open = '', inspected = 0;
