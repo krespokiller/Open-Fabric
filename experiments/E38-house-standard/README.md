@@ -1,10 +1,10 @@
 # E38: does a house standard give the builder what the client does not say?
 
-**Not decided yet: designed on 2026-12-27, before it runs.**
+**No. With the standard the servers pass 68.3% of the tests and without it 68.8%. It mends 26 tests and breaks 29. The standard is not taken. What the controls showed is worth more: told everything, the same builder passes 99%.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses how the second station of the line works |
 | Scope | Claude Code with Haiku, Next.js, four businesses, orders that come from a simulated talk |
 | Proposed by | The assistant, on 2026-12-27. The owner has not confirmed it |
@@ -58,7 +58,43 @@ It counts the tests of rules and hazards together, each server with its share.
 
 Changed before the 16 begin, the same for the two arms: the dependencies are already installed in the project, linked from one copy, because the disk does not hold one for each build. The controls had to install them. That the shared copy is the same at the end is checked.
 
-## 6. Limits known before
+## 6. Results (2026-12-27)
+
+[`data/tests.csv`](data/tests.csv), [`data/builds.csv`](data/builds.csv), counted by [`data/score.py`](data/score.py).
+
+| Order | `order` | `house` |
+| --- | --- | --- |
+| Lending 1 | 79.8 | 75.0 |
+| Lending 2 | 77.4 | 73.8 |
+| Marketplace 1 | 67.5 | 69.9 |
+| Marketplace 2 | 56.6 | 63.9 |
+| Payments 1 | 75.6 | 72.0 |
+| Payments 2 | 75.6 | 72.0 |
+| Salon 1 | 55.8 | 56.8 |
+| Salon 2 | 62.1 | 63.2 |
+| **Mean** | **68.8** | **68.3** |
+| Only the rules | 65.4 | 64.0 |
+| Dollars for each server | 0.43 | 0.38 |
+
+By the rule: 8 points, no. 6 of 8 pairs, no, 4. Breaks 3% at most, no, 6.2%. **The standard goes.**
+
+| Nature of the test | Tests | `order` | `house` |
+| --- | --- | --- | --- |
+| Own of the business | 152 | 41.4% | 42.8% |
+| Of the trade | 184 | 65.2% | 63.0% |
+| Common sense | 140 | 85.7% | 80.0% |
+| Of the software | 212 | 79.2% | 82.5% |
+
+- **It helps a little where it speaks, and spoils a little beside it.** In how the software behaves it mends 18 and breaks 11. In common sense it mends 2 and breaks 10.
+- **The builder already did most of it by itself:** 79% of the behaviour of the software, without being told.
+- **What is missing is of the business.** Of the 191 tests that fail in both arms, 147 are own of the business or of its trade.
+- The assistant expected 75% and 82%. It was wrong in the gain, and too high in both.
+
+**What it chooses.** By the rule, what is missing has to come from the client. It is what [E39](../E39-show-it-to-the-client/README.md) tries.
+
+**Deviations.** The rough treatment was not run: the rule had already failed by three of its conditions and it could not change the decision. In `data/builds.csv` its columns are zero. One build, payments 2 in `order`, was cut by a restart of the machine and began again from nothing. During the last three builds other sessions worked in the same machine.
+
+## 7. Limits known before
 
 - The standard asks also to try everything before finishing. If it wins, it is not known which part does it.
 - Two orders for each business are few.

@@ -45,6 +45,7 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E35](E35-interview-inspector/README.md) | 2026-12-26 | None | Reported (exploratory), corrected | None: it cannot be decided | An inspector for the interview. The simulated client left its part in at least four talks. Proposed by the assistant on 2026-12-26 |
 | [E37](E37-say-what-is-free/README.md) | 2026-12-26 | None | Reported (exploratory) | Not taken | With the client repaired: 73% of the decisions of the business reach the order with the plain interview, 78% with an inspector, 68% saying what will be free, and the rule asked for 10 points more. Proposed by the assistant on 2026-12-26 |
 | [E36](E36-correct-instead-of-remember/README.md) | 2026-12-26 | None | Reported (exploratory) | Not taken | The client corrects a written proposal instead of remembering: 43% of the rules in the order against 39%, and the rule asked for 10 points more. Proposed by the assistant on 2026-12-26 |
+| [E38](E38-house-standard/README.md) | Since 2026-12-27 | None | Reported (exploratory) | Not taken | A standard of the workshop on how software behaves: 68.3% with it and 68.8% without, 16 servers. From an order that says everything, 341 of 344. Proposed by the assistant on 2026-12-27 |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 
