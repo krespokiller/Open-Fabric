@@ -1,10 +1,10 @@
 // The interview of a large business, part by part, so that the order grows with the business. talk.mjs --parts uses it.
 // First the one who talks gets to know the business whole and cuts it in parts. Then it talks of each one until nothing is left and reads it back.
 // The order is written chapter by chapter, one for each part and a general one.
-// With short, each part is one single round: the workshop says how it believes that the part works and asks what only the client knows, and the client corrects it.
+// With short, each part is one single round (with again, two): the workshop says how it believes that the part works and asks what only the client knows, and the client corrects it.
 const JSON_FORM = '[{"part":"name in the language of the client","about":"what it takes in, in one sentence"}]';
 
-export async function byParts({ say, taker, client, talk, keep, written, short = false }) {
+export async function byParts({ say, taker, client, talk, keep, written, short = false, again = false }) {
   const [FEW, MANY] = short ? [3, 6] : [3, 10];
   const reads = () => `# The conversation until now\n\n${written()}`;
   // A task that is not one more turn of the talk goes after the conversation: said before it, the model goes on talking with the client.
@@ -38,6 +38,7 @@ export async function byParts({ say, taker, client, talk, keep, written, short =
     if (short) {
       workshop(await say(`${taker}\n\n${about} There is one single round for it, so make it easy for them to answer. Tell them in everyday words how you believe that this part works in their business from beginning to end, with a figure where there is one, as something they can correct by just looking at it: what they have said already, and what you suppose from knowing businesses like theirs, saying which is which. Then ask what only they can know and would change what is built, the most important first. Between 250 and 400 words in all. Do not ask what any sensible person would decide in the same way: that you decide yourself. Write only what you say to the client now, in their language.`, reads()));
       await answers();
+      if (again) await round(`${about} They have just corrected how you believed that it works. Now follow each thing of this part from its birth to its end, with what they told you: who may touch it, until when, what happens if it is done twice, late or by somebody who should not, what each one sees, and what happens exactly at each figure. Ask what is still open there and only they can know, the most costly to guess badly first, eight things at most, each with the answer that you would give yourself so that they only have to say no. Do not ask again what they have already said.`, 1);
       continue;
     }
     if (await round(`${about} Do not ask again what the client has already said. Follow what is kept in this part from its birth to its end, and what each person may do with it.`, 5)) ended++;

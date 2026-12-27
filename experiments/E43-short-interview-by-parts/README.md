@@ -1,10 +1,10 @@
 # E43: does a short interview by parts keep what the long one brings?
 
-**Not decided yet: designed on 2026-12-27, before it runs.**
+**Not taken: it keeps 42% of what the long interview gains, and the rule asked for 60%. But with 8 rounds, no more than the plain interview, it takes to the order 55% of the business in place of 43%, for 8 cents.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None |
 | Scope | Haiku, simulated clients, the three large businesses of [E41](../E41-interview-by-parts/README.md) |
 | Proposed by | The assistant, on 2026-12-27. The owner has not confirmed it |
@@ -34,6 +34,25 @@ It is taken as the interview for large businesses if, in the three businesses:
 
 **What the assistant expects:** 12 rounds, 20 cents, and about 70% of the gain.
 
-## 4. Limits known before
+## 4. Results (2026-12-27)
+
+[`data/marks.csv`](data/marks.csv). The marks of `plain` are the ones of E41.
+
+| Business | Whole, `plain` | Whole, `short` | Whole, `parts` | Rounds of `short` | Words of its order | Dollars |
+| --- | --- | --- | --- | --- | --- | --- |
+| The largest | 27% | 40% | 52% | 8 | 4,114 | 0.09 |
+| The second | 55% | 63% | 77% | 8 | 3,445 | 0.08 |
+| The third | 47% | 62% | 85% | 8 | 3,183 | 0.08 |
+| **Mean** | **43.0** | **54.8** | **71.4** | | | |
+
+By the rule: 60% of the gain, **no, 42%**. At most 15 rounds and 50 cents, yes. Not more against the client than the long one, yes, 13 and 15 in all. **It is not taken.**
+
+- **The measure holds.** This reader marked again the three long orders without knowing that they had been marked. The two readers agree in 235 of 244 points, 96%. The list of files that the second one opened was checked: the marks of the first are not there.
+- **It costs the client the same as the plain talk** (8 to 11 rounds) and brings more. Each message of the workshop has between 150 and 460 words.
+- The assistant expected 70% of the gain in 12 rounds. It asked fewer rounds and gained less.
+
+**What it chooses.** It used 8 of the 15 rounds that were allowed. [E44](../E44-one-more-round/README.md) gives each part a second one.
+
+## 5. Limits known before
 
 The ones of E41. The simulated client answers everything that they are asked, so a long list of questions in one message costs them nothing, and a person would tire. The words of each message are published too.
