@@ -8,7 +8,7 @@ import { runSandboxed } from '../src/solvers/sandbox.mjs';
 
 // A model that plays the client can forget its part in a long talk and answer as an assistant, or speak of its notes. That turn is asked again,
 // and a talk where it happens three times in a row is worth nothing.
-export const LEFT = /\b(I'?m|I am) (Claude|an AI|an assistant|ready to)\b|as an AI|working directory|what would you like me to|how can I help|(don't|do not) see (a|any|the) (task|request|question)|\b(my|the) notes\b|my (role|instructions|profile)\b|the (client|user) (is|would|says|knows)/i;
+export const LEFT = /\b(I'?m|I am) (Claude|an AI|an assistant|ready to)\b|as an AI|soy (Claude|una IA|un asistente)|mis (notas|instrucciones)|el cliente (dice|sabe|quiere)|working directory|what would you like me to|how can I help|(don't|do not) see (a|any|the) (task|request|question)|\b(my|the) notes\b|my (role|instructions|profile)\b|the (client|user) (is|would|says|knows)/i;
 
 const env = Object.fromEntries(['PATH', 'HOME', 'LANG', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', ...cli.hostEnv].filter((k) => process.env[k]).map((k) => [k, process.env[k]]));
 
