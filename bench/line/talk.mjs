@@ -8,35 +8,18 @@
 // client gets in writing how everything will work, also what nobody spoke of, and corrects it.
 // With --deny, it says what will be free because nobody spoke of a rule, subject by subject, for the client to deny. Leaves OUT/talk.md, OUT/order.md (what the builders read) and OUT/talk.json (cost and turns).
 import fs from 'node:fs';
-import os from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { repoFolders } from '../src/solvers/agent.mjs';
-import { claudeCode as cli } from '../src/solvers/claude-code.mjs';
-import { runSandboxed } from '../src/solvers/sandbox.mjs';
+import { LEFT, voice } from './voice.mjs';
 
 const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' }, after: { type: 'string' }, propose: { type: 'boolean', default: false }, deny: { type: 'boolean', default: false } } });
 const out = path.resolve(v.out), MOST = Number(v.turns), LIMIT = Number(v['max-cost-usd']);
 if (fs.existsSync(out)) { console.error(`${out} exists: a talk never starts over another`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
-const empty = path.join('/var/tmp/ofline', 'empty'); fs.mkdirSync(empty, { recursive: true });
 const idea = fs.readFileSync(v.idea, 'utf8').trim(), knows = fs.readFileSync(v.client, 'utf8').trim(), talk = [{ who: 'Client', text: idea }];
-let costUsd = 0, calls = 0, outOfPart = 0;
+let outOfPart = 0;
+const { say, spent } = voice(v.model, LIMIT);
 
-const env = Object.fromEntries(['PATH', 'HOME', 'LANG', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', ...cli.hostEnv].filter((k) => process.env[k]).map((k) => [k, process.env[k]]));
-// who: what it is and what it does goes as the system prompt, in place of the one of the coding agent. What it reads goes as the message.
-async function say(who, reads) {
-  if (costUsd >= LIMIT) throw new Error(`the talk reached its limit of ${LIMIT} dollars`);
-  const command = cli.command({ model: v.model, maxCostUsd: LIMIT }).concat('--system-prompt', who).flatMap((a, i, all) => (a === who ? [a] : all[i - 1] === '--tools' ? [''] : a === '--allowedTools' || all[i - 1] === '--allowedTools' ? [] : [a]));
-  const run = await runSandboxed(command, { cwd: empty, env, input: reads, timeoutMs: 600000, hide: [...repoFolders(), path.join(os.homedir(), '.claude', 'projects')] });
-  const r = cli.readResult(run.stdout.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }));
-  if (!r) throw new Error(`no answer: ${run.stderr.slice(-300)}`);
-  costUsd += r.costUsd || 0; calls++;
-  return r.text.trim();
-}
-// A model that plays the client can forget its part in a long talk and answer as an assistant, or speak of its notes. That turn is asked again,
-// and a talk where it happens three times in a row is worth nothing.
-const LEFT = /\b(I'?m|I am) (Claude|an AI|an assistant|ready to)\b|as an AI|working directory|what would you like me to|how can I help|(don't|do not) see (a|any|the) (task|request|question)|\b(my|the) notes\b|my (role|instructions|profile)\b|the (client|user) (is|would|says|knows)/i;
 async function client(extra = '') {
   for (let n = 0; n < 3; n++) {
     const text = await say(`${CLIENT}${extra}`, `# The conversation until now\n\n${written()}\n\n---\n\nIt is your turn. Say what you answer as the client, and nothing else.`);
@@ -85,5 +68,5 @@ talk.push({ who: 'Workshop', text: back }); keep();
 talk.push({ who: 'Client', text: await client('\n\n---\n\nNow they read back to you what they have understood. You are busy and read it once. Correct what they say that is not so. Of what they do not mention at all, you remember at most two things.') }); keep();
 const order = await say(`${TAKER}\n\nThe conversation is over. Write the order for the people who will build it: everything the client said, complete and exact, ordered by subject, with every figure, limit and exception. Where the client corrected something, only the last word counts. Say apart what you decided yourself. Do not design the software. Write only the order, in Markdown.`, `# The conversation\n\n${written()}`);
 fs.writeFileSync(path.join(out, 'order.md'), `${order}\n`);
-fs.writeFileSync(path.join(out, 'talk.json'), JSON.stringify({ rounds: talk.filter((t) => t.who === 'Workshop').length, endedByItself: ready, inspected, calls, outOfPart, costUsd, words: { talk: written().split(/\s+/).length, order: order.split(/\s+/).length } }, null, 2));
-console.log(`${path.basename(out)}: ${talk.length} turns of talk, ended by itself ${ready}, order of ${order.split(/\s+/).length} words, $${costUsd.toFixed(3)}`);
+fs.writeFileSync(path.join(out, 'talk.json'), JSON.stringify({ rounds: talk.filter((t) => t.who === 'Workshop').length, endedByItself: ready, inspected, ...spent, outOfPart, words: { talk: written().split(/\s+/).length, order: order.split(/\s+/).length } }, null, 2));
+console.log(`${path.basename(out)}: ${talk.length} turns of talk, ended by itself ${ready}, order of ${order.split(/\s+/).length} words, $${spent.costUsd.toFixed(3)}`);
