@@ -59,7 +59,8 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E49](E49-one-builder/README.md) | Since 2026-12-27 | None | Designed, building | Not decided | A long interview, one builder and an inspection, in place of a line in parts. Proposed by the assistant on 2026-12-27 |
 | [E50](E50-agent-that-talks/README.md) | 2026-12-27 | None | Reported | Not taken: 21 of 22 done right with the usual prompt, 19 with the piece | An agent that talks, with the rules in the server and not in the prompt. Proposed by the assistant on 2026-12-27 |
 | [E51](E51-agent-under-pressure/README.md) | 2026-12-27 | None | Reported | The safeguards go: 3 serious things of 16 with them, and none with the usual prompt | The safeguards of that agent, with people who press and deceive. Proposed by the assistant on 2026-12-27 |
-| [E52](E52-show-it-built/README.md) | Since 2026-12-27 | None | Designed, running | Not decided | The client sees what was built, part by part, and corrects it. Proposed by the assistant on 2026-12-27 |
+| [E52](E52-show-it-built/README.md) | 2026-12-27 | None | Reported | Taken: from 67 to 96 of 123 rules and none lost, more than the interview of 38 rounds | The client sees what was built, part by part, and corrects it. Proposed by the assistant on 2026-12-27 |
+| [E53](E53-from-the-idea/README.md) | Since 2026-12-27 | None | Designed, running | Not decided | The same from the bare idea without an interview, and a second round. Proposed by the assistant on 2026-12-27 |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 
