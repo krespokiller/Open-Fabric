@@ -91,6 +91,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E60 tell the consequences](../experiments/E60-tell-the-consequences/README.md) | Exploratory, reported: no, they confirm everything | None | The client is told what their correction stops, and chooses |
 | [E61 tell it in stories](../experiments/E61-tell-it-in-stories/README.md) | Exploratory, reported: no, what is not shown plainly is not corrected | None | The client is told stories of a week with their software |
 | [E62 the door](../experiments/E62-the-door/README.md) | Exploratory, designed | None | A piece that lets those of before through, with a note, when something new is required |
+| [E63 go through the grid](../experiments/E63-go-through-the-grid/README.md) | Exploratory, designed | None | Every action by eight fixed ways of failing, and the client marks |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |
