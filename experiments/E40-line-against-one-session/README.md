@@ -47,3 +47,13 @@ Written on 2026-12-27, when both lines were still making modules, no screen had 
 
 - **A relay.** In the third application the module of the fees spent the 1.50 dollars of a station before it ended, and the line stopped. Now a station whose money or time runs out hands over to a fresh session, which goes on from what is there, up to two times. The limit of 8 dollars does not change.
 - **Finished pieces for the screens** ([E45](../E45-finished-interface/README.md)), from the first station of screens on. The arms of one session did not have them. So `line` against `order` compares the line whole, with what it brings, and does not say how much is of the parts and how much of the pieces.
+
+## 6. How the examination is done
+
+Written on 2026-12-27, after the line had finished the application of the residential complex and before anybody had examined it.
+
+- The three applications of one business carry names that say nothing, by lot, and what says how they were made is taken out (the order, the plan, the checks).
+- Each examiner marks **the same 20 of the 60 points in the three applications**, so that the same eyes measure the three. A fourth repeats 20 points taken by lot. The order in which they go through the applications changes from one to the next.
+- Each examiner has each application for themselves, with its own empty database, and can move its clock.
+- What the examiner could not try is left out of the count, and it is said how many.
+- The application of collections is examined in the same way when it is finished. The rule needs both.
