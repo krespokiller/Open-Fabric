@@ -58,3 +58,8 @@ If the second fails, the stations go back to the bench. They are not tried again
 - A simulated client reads a hundred lines without tiring, and answers all of them.
 - The annex exists for the exams. No real client brings one, and `direct` also receives it, which gives it addresses and shapes that nobody would have told it.
 - It judges servers by their calls. It says nothing of screens.
+
+## 6. Before the chains (2026-12-27)
+
+- **The door does not go in**: E64 did not take it. It is corrected without it, and the machine comes after.
+- **The material.** Built from an order that says everything: foodbank 87 of 87, laundry 91 of 92, driving 87 of 89, rides 81 of 86. Rides did not pass 95%. A session apart found one single cause for its five: a case in between that neither the order nor what the client knows said, and where the server had chosen something reasonable. With one line changed in a copy it passed 86 of 86. One sentence was completed in each of the two texts, the exam was not touched, and it is built again from nothing. The first build is kept as `rides-whole-first`.

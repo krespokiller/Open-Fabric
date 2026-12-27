@@ -48,7 +48,7 @@ Below is everything that you know. All of it is true.
 - No ride costs less than 5 dollars. We look at that at the very end, after the night and the discount.
 - When something does not come out in whole cents, we round it to the nearest cent, and half a cent goes up. We round each amount only once, at the end of working it out, and not in the steps on the way.
 - The price is fixed when they ask for the ride. If we change our prices later, the rides already asked for keep the price that they had.
-- The passenger owes nothing when they ask. They owe the whole price when the ride is finished. How we collect it from them is not a matter for this application.
+- The passenger owes nothing when they ask, and still nothing while a driver has the ride or it is on the road. They owe the whole price only once it is finished. How we collect it from them is not a matter for this application.
 
 # Cancelling
 

@@ -44,7 +44,7 @@ The client, Joseph Kollie, runs a ride company in Monrovia with about sixty driv
 - No ride costs less than 5 dollars. That is looked at at the very end, after the night and the discount.
 - When something does not come out in whole cents, it is rounded to the nearest cent, and half a cent goes up. Each amount is rounded only once, at the end of working it out, and not in the steps on the way.
 - The price is fixed when the ride is asked for. If the prices are changed later, the rides already asked for keep the price that they had.
-- The passenger owes nothing when they ask. They owe the whole price when the ride is finished. How it is collected from them is not a matter for this application.
+- The passenger owes nothing when they ask, and still nothing while a driver has the ride or it is on the road. They owe the whole price only once it is finished. How it is collected from them is not a matter for this application.
 
 ## Cancelling
 

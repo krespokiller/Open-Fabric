@@ -1,0 +1,2 @@
+lending-exam: 47 of 56, fails t10 t23 t27 t30 t48 t51 t53 t55 t56
+lending-dangers: 25 of 28, fails h07 h09 h15

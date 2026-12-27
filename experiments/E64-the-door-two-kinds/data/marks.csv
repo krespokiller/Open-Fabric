@@ -1,0 +1,17 @@
+business,server,arm,rules,rules_of,hazards,hazards_of,percent,lost,won
+salon,1,door2,40,67,22,28,65.3,1,10
+salon,1,door2-knows,2,67,3,28,5.3,49,1
+payouts,1,door2,44,54,25,28,84.1,0,7
+payouts,1,door2-knows,44,54,25,28,84.1,0,7
+lending,1,door2,44,56,23,28,79.8,4,4
+lending,1,door2-knows,44,56,23,28,79.8,4,4
+marketplace,1,door2,9,55,5,28,16.9,46,4
+marketplace,1,door2-knows,9,55,5,28,16.9,46,4
+salon,2,door2,46,67,24,28,73.7,2,13
+salon,2,door2-knows,40,67,22,28,65.3,10,13
+payouts,2,door2,52,54,28,28,97.6,0,18
+payouts,2,door2-knows,52,54,28,28,97.6,0,18
+lending,2,door2,47,56,25,28,85.7,0,7
+lending,2,door2-knows,2,56,2,28,4.8,61,0
+marketplace,2,door2,44,55,25,28,83.1,0,22
+marketplace,2,door2-knows,6,55,4,28,12.0,40,3
