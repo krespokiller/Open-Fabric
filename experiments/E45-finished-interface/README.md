@@ -79,4 +79,4 @@ Data: [`data/readers.csv`](data/readers.csv), [`data/screens.csv`](data/screens.
 
 ## 7. What changes
 
-The guide of the pieces now says that simple is to take away words and boxes, never the figure the person came for, with these three cases. The simpler pieces of [E47](../E47-simple-screens/README.md) were already being tried when this was read, so that session does not have it.
+The guide of the pieces now says that simple is to take away words and boxes, never the figure the person came for, with these three cases. The simpler pieces of [E47](../E47-simple-screens/README.md) were already being tried when this was read, so that session does not have it. *Correction, the same day: that session was cut by the limit of the account and began again with the new guide.*

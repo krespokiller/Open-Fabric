@@ -37,6 +37,8 @@ The new pieces take the place of the old ones if all of these hold:
 
 If the owner says that they do not like it, that is worth more than the rule.
 
+**Changed on 2026-12-27, before any screen was looked at.** The first session was cut after five minutes, because the account that the agents work with ran out for some hours. It is thrown away, and `simple` begins again from the start. Meanwhile [E45](../E45-finished-interface/README.md) had been reported, so the guide of the new session also says what its readers missed: the amount in a list of movements, all the work that waits, the currency of an amount. That is a fourth change on top of the three.
+
 ## 4. Limits known before
 
 - Three changes at once: it does not say which one does it.
