@@ -66,3 +66,12 @@
 .of-main :focus-visible { scroll-margin-bottom: 6rem; }
 .mantine-InputWrapper-error { font-size: .92rem; font-weight: 550; }
 .of-choice { background: var(--mantine-color-default); }
+.of-waits { --badge-color: #7a4b00 !important; }
+[data-mantine-color-scheme='dark'] .of-waits { --badge-color: #ffd98a !important; }
+.of-foot { position: sticky; bottom: -1.1rem; margin-top: auto; padding-bottom: 1.1rem; margin-bottom: -1.1rem; background: var(--mantine-color-body); }
+.of-find { display: flex; flex-direction: column; gap: .5rem; margin-bottom: 1rem; }
+.of-find > .mantine-TextInput-root { max-width: 28rem; width: 100%; }
+.of-states { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+.of-states button { font: inherit; font-weight: 550; min-height: 2.75rem; padding: 0; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--mantine-color-dimmed); cursor: pointer; }
+.of-states button[aria-pressed='true'] { color: var(--mantine-color-text); border-bottom-color: var(--mantine-color-accent-filled); }
+.of-states button span { margin-left: .4rem; font-variant-numeric: tabular-nums; }

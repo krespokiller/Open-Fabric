@@ -8,11 +8,12 @@ They already do, and you do not have to think of: phone and wide screen, day and
 
 | Piece | What it is for |
 | --- | --- |
-| `<Shell brand person nav main onLeave>` | The frame. Up to five places go above, more go at the side; on a phone, a bar below with the four of `main`. `count` is work that waits |
+| `<Shell brand person nav main onLeave>` | The frame. Up to five places go above, more go at the side; on a phone, a bar below with the four of `main`. `count` is work that waits. `short` is its name of one word for the bar |
 | `<Page title lead actions back>`, `<Section title>` | Every screen begins with a Page. One main button |
 | `<Waiting items>` | What waits for this person: how many, and what to do with them. What is at zero is not shown |
 | `<Records rows columns open empty>` | Any list. The whole row opens. Table on a wide screen, lines on a phone. `rows` is null while they come |
-| `<State wrong>` | In which state something is, in words. Only `wrong` is painted: something is out of the ordinary and somebody has to act |
+| `<State wrong waits>` | In which state something is, in words. Painted only if it is `wrong`, or if it `waits` for somebody to do something |
+| `<Find words states>` | Above a list: the search, in the whole width, and the states, all in sight. No menu for a few states |
 | `<Money>`, `<MoneyField>`, `<When>` | Figures, how they are written, and moments. `amount` is whole, in the smallest unit, as text |
 | `<Pick label find>` | To choose somebody or something among many: one field that searches |
 | `<Choose label options>` | To choose one of six or fewer: all in sight |
@@ -31,6 +32,8 @@ They already do, and you do not have to think of: phone and wide screen, day and
 - A list of movements without how much, and whether it came in or went out.
 - A home that counts one kind of work and is silent about another that also waits.
 - An amount to be written without its currency.
+- Work that is halfway. What was sent and nobody has confirmed still waits: the count includes it, and the list opens on all that is open, not only on the first state.
+- What a list says from the point of view of nobody. In the book of the whole house, money that goes from one client to another neither comes in nor goes out: say from whom to whom, and leave the red and the green for the page of one of them.
 
 - First what waits for this person, then the list. Not a row of large figures.
 - One thing: its name, what matters most of it, what can be done now, its facts, its history.

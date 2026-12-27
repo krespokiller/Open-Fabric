@@ -35,10 +35,10 @@ export function Interface({ look = LOOK, lang = 'es-CO', zone = 'America/Bogota'
 
 // ---------------------------------------------------------------- the frame
 
-export type Item = { href: string; label: string; icon: ComponentType<{ size?: number; stroke?: number }>; count?: number };
+export type Item = { href: string; label: string; icon: ComponentType<{ size?: number; stroke?: number }>; count?: number; short?: string };
 export type Nav = { label?: string; items: Item[] }[];
 
-/** main: the hrefs of the four things that this person does most. They are the bar of the phone. */
+/** main: the hrefs of the four things that this person does most. They are the bar of the phone. short is the name of one word that a place has there. */
 export function Shell({ brand, person, nav, main, onLeave, children }: { brand: string; person: { name: string; role?: string }; nav: Nav; main: string[]; onLeave: () => void; children: ReactNode }) {
   const path = usePathname(), router = useRouter(), { lang } = useContext(Place), [more, setMore] = useState(false);
   const all = nav.flatMap((g) => g.items), here = [...all].sort((a, b) => b.href.length - a.href.length).find((i) => path === i.href || (i.href !== '/' && path.startsWith(`${i.href}/`)))?.href;
@@ -64,12 +64,12 @@ export function Shell({ brand, person, nav, main, onLeave, children }: { brand: 
         <Link className="of-brand" href="/">{brand}</Link>
         <Button variant="default" size="sm" justify="space-between" fw={400} c="dimmed" mb={6} styles={{ label: { flex: 1 } }} leftSection={<IconSearch size={16} />} rightSection={<Text size="xs">Ctrl K</Text>} onClick={spotlight.open}>{say(lang, 'Ir a…', 'Go to…')}</Button>
         <nav aria-label={say(lang, 'Menú', 'Menu')}>{list}</nav>
-        <Box mt="auto">{foot}</Box>
+        <div className="of-foot">{foot}</div>
       </aside>}
       <header className="of-top"><Link className="of-brand" href="/">{brand}</Link><ActionIcon variant="subtle" color="gray" size={44} onClick={spotlight.open} aria-label={say(lang, 'Buscar', 'Search')}><IconSearch size={21} /></ActionIcon></header>
       <main className="of-main" id="of-main" tabIndex={-1}>{children}</main>
       <nav className="of-bar" aria-label={say(lang, 'Lo más usado', 'Most used')}>
-        {quick.map((i) => <Link key={i.href} className="of-tab" href={i.href} aria-current={i.href === here ? 'page' : undefined}><i.icon size={22} stroke={1.7} /><span>{i.label}</span>{i.count ? <span className="of-count">{i.count}</span> : null}</Link>)}
+        {quick.map((i) => <Link key={i.href} className="of-tab" href={i.href} aria-current={i.href === here ? 'page' : undefined}><i.icon size={22} stroke={1.7} /><span>{i.short ?? i.label}</span>{i.count ? <span className="of-count">{i.count}</span> : null}</Link>)}
         <button type="button" className="of-tab" onClick={() => setMore(true)}><IconDots size={22} stroke={1.7} /><span>{say(lang, 'Más', 'More')}</span></button>
       </nav>
       <Drawer opened={more} onClose={() => setMore(false)} position="bottom" size="85%" title={brand} closeButtonProps={{ 'aria-label': say(lang, 'Cerrar', 'Close') }}>{list}{foot}</Drawer>
@@ -138,7 +138,7 @@ export function Pick({ label, find, value, onChange, ...rest }: { label: string;
   search.current = find;
   useEffect(() => { let off = false; setBusy(true); search.current(wait === value?.label ? '' : wait).then((x) => { if (!off) setFound(x); }).catch(() => { if (!off) setFound([]); }).finally(() => { if (!off) setBusy(false); }); return () => { off = true; }; }, [wait, value?.label]);
   const seen = value && !found.some((f) => f.value === value.value) ? [value, ...found] : found;
-  return <Select {...rest} label={label} placeholder={rest.placeholder ?? say(lang, 'Buscar', 'Search')} searchable clearable openOnFocus={false} clearButtonProps={{ 'aria-label': say(lang, 'Quitar', 'Clear') }} data={seen} value={value?.value ?? null} searchValue={words} onSearchChange={setWords} filter={({ options }) => options} nothingFoundMessage={busy ? say(lang, 'Buscando…', 'Searching…') : say(lang, 'No aparece con ese nombre', 'Nothing found')} rightSection={busy ? <Loader size={16} /> : undefined} maxDropdownHeight={320}
+  return <Select {...rest} label={label} placeholder={rest.placeholder ?? say(lang, 'Buscar por nombre', 'Search by name')} searchable clearable openOnFocus={false} clearButtonProps={{ 'aria-label': say(lang, 'Quitar', 'Clear') }} data={seen} value={value?.value ?? null} searchValue={words} onSearchChange={setWords} filter={({ options }) => options} nothingFoundMessage={busy ? say(lang, 'Buscando…', 'Searching…') : say(lang, 'No aparece con ese nombre', 'Nothing found')} rightSection={busy ? <Loader size={16} /> : undefined} maxDropdownHeight={320}
     onChange={(v) => onChange(seen.find((c) => c.value === v) ?? null)} renderOption={({ option }) => { const c = seen.find((x) => x.value === option.value); return <div><Text size="sm" fw={550}>{option.label}</Text>{c?.hint ? <Text size="xs" c="dimmed">{c.hint}</Text> : null}</div>; }} />;
 }
 
@@ -166,9 +166,16 @@ export function Records<T>({ rows, columns, id, open, empty, more, label }: { ro
   );
 }
 
-/** In which state something is, in words. Only what is wrong is painted: if every row has a colour, none is seen. */
-export function State({ wrong, children }: { wrong?: boolean; children: ReactNode }) {
-  return wrong ? <Badge color="red" variant="light" size="lg" tt="none" fw={600} className="of-wrong">{children}</Badge> : <Text component="span" inherit>{children}</Text>;
+/** In which state something is, in words. Painted only if it is wrong, or if it waits for somebody to do something: if every row has a colour, none is seen. */
+export function State({ wrong, waits, children }: { wrong?: boolean; waits?: boolean; children: ReactNode }) {
+  return wrong || waits ? <Badge color={wrong ? 'red' : 'yellow'} variant="light" size="lg" tt="none" fw={600} className={wrong ? 'of-wrong' : 'of-waits'}>{children}</Badge> : <Text component="span" inherit>{children}</Text>;
+}
+
+/** Above a list: the words that are searched, in the whole width, and in which state, all in sight. all is what is seen on entering: what is still open, not only the first state. */
+export function Find({ words, onWords, hint, states, state, onState }: { words?: string; onWords?: (words: string) => void; hint?: string; states?: { value: string; label: string; count?: number }[]; state?: string; onState?: (state: string) => void }) {
+  const { lang } = useContext(Place), name = hint ?? say(lang, 'Buscar por nombre', 'Search by name');
+  return <div className="of-find">{onWords ? <TextInput type="search" value={words ?? ''} onChange={(e) => onWords(e.currentTarget.value)} placeholder={name} aria-label={name} leftSection={<IconSearch size={18} aria-hidden />} /> : null}
+    {states?.length ? <div className="of-states" role="group" aria-label={say(lang, 'Estado', 'State')}>{states.map((s) => <button key={s.value} type="button" aria-pressed={s.value === state} onClick={() => onState?.(s.value)}>{s.label}{s.count ? <span>{s.count}</span> : null}</button>)}</div> : null}</div>;
 }
 
 /** What waits for this person. Each one opens where it is done. */

@@ -5,7 +5,7 @@ import { Button, Group, Stack } from '@mantine/core';
 import { IconCash, IconHome, IconUsers } from '@tabler/icons-react';
 import Link from 'next/link';
 import { useEffect, useState, type ReactNode } from 'react';
-import { askWhy, Choose, Empty, Money, MoneyField, Page, Pick, Receipt, Records, Review, Section, Shell, State, Story, useDo, Waiting, When, Wrong, type Choice } from './index';
+import { askWhy, Choose, Empty, Find, Money, MoneyField, Page, Pick, Receipt, Records, Review, Section, Shell, State, Story, useDo, Waiting, When, Wrong, type Choice } from './index';
 
 type Repair = { id: string; bike: string; owner: string; state: 'working' | 'ready' | 'stopped'; price: string; since: string };
 const ago = (minutes: number) => new Date(Date.now() - minutes * 60000).toISOString();
@@ -25,13 +25,14 @@ const Frame = ({ children }: { children: ReactNode }) => (
 
 /** What there is today. What waits goes first, and then the list. */
 export function Today() {
-  const [rows, setRows] = useState<Repair[] | null>(null);
+  const [rows, setRows] = useState<Repair[] | null>(null), [words, setWords] = useState(''), [state, setState] = useState('open');
   useEffect(() => { const t = setTimeout(() => setRows(REPAIRS), 300); return () => clearTimeout(t); }, []);
   return (
     <Frame><Page title="Bicicletas" actions={<Button component={Link} href="/sample/new">Registrar pago</Button>}>
       <Waiting items={[{ label: 'Entregar', count: 1, href: '/sample/one' }, { label: 'Pedir repuesto', count: 1, href: '/sample/one' }]} />
-      <Records label="Bicicletas" rows={rows} id={(r) => r.id} open={() => '/sample/one'} empty={<Empty title="No hay bicicletas en el taller" />}
-        columns={[{ label: 'Bicicleta', cell: (r) => r.bike }, { label: 'Cliente', cell: (r) => r.owner }, { label: 'Llegó', cell: (r) => <When at={r.since} day />, hidden: true }, { label: 'Estado', cell: (r) => <State wrong={r.state === 'stopped'}>{SAID[r.state]}</State> }, { label: 'Precio', cell: (r) => <Money amount={r.price} currency="COP" />, right: true, side: true }]} />
+      <Find words={words} onWords={setWords} hint="Buscar por bicicleta o cliente" states={[{ value: 'open', label: 'En el taller' }, { value: 'given', label: 'Entregadas' }]} state={state} onState={setState} />
+      <Records label="Bicicletas" rows={state === 'given' ? [] : rows && rows.filter((r) => `${r.bike} ${r.owner}`.toLowerCase().includes(words.toLowerCase()))} id={(r) => r.id} open={() => '/sample/one'} empty={<Empty title={words ? 'Ninguna bicicleta con ese nombre' : state === 'given' ? 'Todavía no se ha entregado ninguna' : 'No hay bicicletas en el taller'} />}
+        columns={[{ label: 'Bicicleta', cell: (r) => r.bike }, { label: 'Cliente', cell: (r) => r.owner }, { label: 'Llegó', cell: (r) => <When at={r.since} day />, hidden: true }, { label: 'Estado', cell: (r) => <State wrong={r.state === 'stopped'} waits={r.state === 'ready'}>{SAID[r.state]}</State> }, { label: 'Precio', cell: (r) => <Money amount={r.price} currency="COP" />, right: true, side: true }]} />
     </Page></Frame>
   );
 }

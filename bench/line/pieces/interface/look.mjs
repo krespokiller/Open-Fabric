@@ -73,6 +73,11 @@ async function inspect() {
   const rows = new Set(all.filter((e) => row(e)).map(row)), pills = all.filter((e) => row(e) && own(e) && parseFloat(getComputedStyle(e.closest('[class*=Badge-root]') ?? e).borderRadius) > 8 && (e.closest('[class*=Badge-root]') || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(getComputedStyle(e).backgroundColor)) && !e.closest('button'));
   if (rows.size > 3 && pills.length > rows.size * 0.4) add('paint', `${pills.length} badges in ${rows.size} rows. A badge is for what is out of the ordinary`);
 
+  // What does not fit
+  const pen = document.createElement('canvas').getContext('2d');
+  for (const f of fields.filter((x) => x.placeholder && !x.value && x.tagName === 'INPUT')) { const s = getComputedStyle(f); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const room = f.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); if (pen.measureText(f.placeholder).width > room + 2) add('order', `the hint of a field is cut: "${cut(f.placeholder)}"`); }
+  for (const e of document.querySelectorAll('.of-bar span')) if (seen(e) && e.getClientRects().length && e.getBoundingClientRect().height > parseFloat(getComputedStyle(e).fontSize) * 2) add('order', `"${cut(e.innerText)}" takes two lines in the bar below: give it a short name`);
+
   // To touch
   if ([...document.querySelectorAll('[role=dialog]')].filter(seen).length > 1) add('touch', 'a window over another window');
   const small = [...document.querySelectorAll('a, button, input, select, [role=button]')].filter(seen).filter((e) => { const r = e.getBoundingClientRect(), least = innerWidth < 600 ? 40 : 24; const inText = e.tagName === 'A' && getComputedStyle(e).display === 'inline'; return !inText && !e.closest('label') && Math.min(r.width, r.height) < least; });

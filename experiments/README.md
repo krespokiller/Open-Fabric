@@ -54,7 +54,8 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E44](E44-one-more-round/README.md) | Since 2026-12-27 | None | Reported (exploratory) | Not taken | A second round for each part brings nothing: 54.0% against 54.8%, and more against the client. Proposed by the assistant on 2026-12-27 |
 | [E45](E45-finished-interface/README.md) | Since 2026-12-27 | None | Reported, exploratory | Taken: 21 of 24 blind answers, server intact | Finished pieces for the screens against a session of design that only receives advice. Proposed by the assistant on 2026-12-27 |
 | [E46](E46-break-and-repair/README.md) | Since 2026-12-27 | None | Reported (exploratory) | Not taken | One session breaks the server of a real order and another repairs what it found: from 73 to 77 of 92, nothing lost, and the rule asked for 78. Proposed by the assistant on 2026-12-27 |
-| [E47](E47-simple-screens/README.md) | Since 2026-12-27 | None | Designed, building | Not decided | Simpler pieces, a guide of words and an inspector of screens, against the first pieces. Asked for by the owner; design proposed by the assistant on 2026-12-27 |
+| [E47](E47-simple-screens/README.md) | Since 2026-12-27 | None | Reported, exploratory | Not taken: a tie, 6 of 12 for each reader | Simpler pieces, a guide of words and an inspector of screens, against the first pieces. Asked for by the owner; design proposed by the assistant on 2026-12-27 |
+| [E48](E48-what-people-saw/README.md) | Since 2026-12-27 | None | Designed, building | Not decided | A session that puts right what people saw on the screens. Proposed by the assistant on 2026-12-27 |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 
