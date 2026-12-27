@@ -66,6 +66,7 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E56](E56-mark-what-is-wrong/README.md) | 2026-12-27 | None | Reported | Better than short answers, not enough alone: 72 of 123 with 738 words, nothing lost | The client marks the sentences that are wrong. Proposed by the assistant on 2026-12-27 |
 | [E57](E57-calls-that-hold-again/README.md) | 2026-12-27 | None | Reported | Not met in both. Counted afterwards: it gave back the 30 of 37 tests that two corrections had broken | The machine of the calls in two more applications. Proposed by the assistant on 2026-12-27 |
 | [E58](E58-talk-and-mark/README.md) | 2026-12-27 | None | Reported | Missed by two: 87 of 123, and it asked for 89. The best from a client who writes little | A talk of 8 rounds before, and marks after. Proposed by the assistant on 2026-12-27 |
+| [E59](E59-calls-other-businesses/README.md) | 2026-12-27 | None | Designed | Not decided yet | The machine of the calls in four other businesses, on the corrections of E39. Proposed by the assistant on 2026-12-27 |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 
