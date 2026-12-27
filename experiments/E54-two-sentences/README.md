@@ -33,3 +33,7 @@ The request of the one who corrects also changes, in what E53 showed: the sheet 
 
 - One application, once. In another it may be otherwise.
 - A model that is told to be brief chooses well what to say. A tired person does not always.
+
+## 5. Seen while it runs, before any result (2026-12-27)
+
+The client did not keep to it: two sentences for each part, and long ones, with 50 to 204 words and 96 on average. It is less than half of what it wrote in E53 (218), and more than a person writes on a telephone. Whatever this gives, it is for somebody who answers some 1,000 words in all, which is to speak for about seven minutes. Somebody who writes ten words for each part is not tried here.
