@@ -80,3 +80,13 @@ The assistant expected 35, 50 and 70. It was right about the idea, and wrong abo
 - The last station had 0.30 dollars left of the 8, spent 0.07 and said that it had not lived the day in the application. The modules spent the money.
 
 Data: [`data/marks-residential.csv`](data/marks-residential.csv).
+
+**Where it is lost.** Afterwards somebody who had not seen the marks said which of the 60 points the order says. This is what works of each kind:
+
+| The order says it | Points | `idea` | `order` | `line` |
+| --- | --- | --- | --- | --- |
+| Whole | 27 | 8 | 21 | 23 |
+| In part | 18 | 8 | 12 | 11 |
+| Not at all | 15 | 5 | 5 | 3 |
+
+Of the 22 points that do not work in `order`, 16 were not said, or not whole. What comes next is [E49](../E49-one-builder/README.md).
