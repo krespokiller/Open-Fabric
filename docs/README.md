@@ -81,7 +81,8 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E50 an agent that talks](../experiments/E50-agent-that-talks/README.md) | Exploratory, reported, not taken | None | The rules in the server and not in the prompt: 19 of 22 against 21 |
 | [E51 the agent under pressure](../experiments/E51-agent-under-pressure/README.md) | Exploratory, reported: they do not, and they go | None | Whether its safeguards stop anything with people who press and deceive |
 | [E52 show it built](../experiments/E52-show-it-built/README.md) | Exploratory, reported, **taken**: 67 to 96 of 123 | None | The client sees what was built, part by part, and corrects it |
-| [E53 from the idea](../experiments/E53-from-the-idea/README.md) | Exploratory, designed, running | None | The same from the bare idea without an interview, and a second round |
+| [E53 from the idea](../experiments/E53-from-the-idea/README.md) | Exploratory, reported: 101 of 123 without an interview; no second round | None | The same from the bare idea without an interview, and a second round |
+| [E54 two sentences](../experiments/E54-two-sentences/README.md) | Exploratory, designed, running | None | The same with a client who answers in two sentences |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |
