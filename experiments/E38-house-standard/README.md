@@ -45,7 +45,20 @@ It counts the tests of rules and hazards together, each server with its share.
 
 **What the assistant expects:** `order` 75%, `house` 82%. So it falls short by a point. The goal of 90% is not reached, because a quarter of the decisions of the business are still missing.
 
-## 5. Limits known before
+## 5. The controls (2026-12-27)
+
+| Built from an order that says everything | Rules | Hazards | Dollars | Minutes |
+| --- | --- | --- | --- | --- |
+| Salon | 66 of 67 | 28 of 28 | 0.34 | 9.4 |
+| Payments | 54 of 54 | 28 of 28 | 0.31 | 9.6 |
+| Lending | 54 of 56 | 28 of 28 | 0.34 | 9.6 |
+| Marketplace | 55 of 55 | 28 of 28 | 0.24 | 8.3 |
+
+**341 of 344, 99%.** Each one passes 95%, so the material is taken as sound and the 16 begin. They also say what the station can do: when it is told everything, one session of Haiku for 30 cents builds a server that is nearly whole.
+
+Changed before the 16 begin, the same for the two arms: the dependencies are already installed in the project, linked from one copy, because the disk does not hold one for each build. The controls had to install them. That the shared copy is the same at the end is checked.
+
+## 6. Limits known before
 
 - The standard asks also to try everything before finishing. If it wins, it is not known which part does it.
 - Two orders for each business are few.

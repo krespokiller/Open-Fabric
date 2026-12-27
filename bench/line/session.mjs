@@ -1,6 +1,7 @@
 // One station of the line that a coding agent works at: a copy of a project, a request, one session, and what it leaves.
-//   node session.mjs --project DIR --request FILE --out DIR --pg-admin-url URL [--add NAME=FILE,...] [--model haiku] [--max-cost-usd 1] [--timeout-min 40]
+//   node session.mjs --project DIR --request FILE --out DIR --pg-admin-url URL [--add NAME=FILE,...] [--modules DIR] [--model haiku] [--max-cost-usd 1] [--timeout-min 40]
 // The agent runs in the sandbox of the harness: it sees neither this repository nor another session. --add puts files in the project first.
+// --modules links the installed dependencies of a folder on the same disk, so that a campaign does not keep a copy of them for each project.
 // OUT must be new and outside /tmp, which the sandbox replaces: the agent works in OUT/project, and nothing is deleted at the end.
 // It also leaves OUT/session.json (cost, turns, tokens, the largest context, what the audit found), OUT/transcript.jsonl and its database.
 import { spawnSync } from 'node:child_process';
@@ -14,7 +15,7 @@ import { claudeCode as cli } from '../src/solvers/claude-code.mjs';
 import { runSandboxed } from '../src/solvers/sandbox.mjs';
 
 const { values: v } = parseArgs({ options: {
-  project: { type: 'string' }, request: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, add: { type: 'string', default: '' },
+  project: { type: 'string' }, request: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, add: { type: 'string', default: '' }, modules: { type: 'string' },
   model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '1' }, 'timeout-min': { type: 'string', default: '40' },
 } });
 if (!v.project || !v.request || !v.out || !v['pg-admin-url']) { console.error('usage: node session.mjs --project DIR --request FILE --out DIR --pg-admin-url URL'); process.exit(2); }
@@ -26,6 +27,8 @@ const skip = /[\\/](node_modules|\.next|\.git)([\\/]|$)/;
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync(from, project, { recursive: true, filter: (f) => !skip.test(f.slice(from.length)) });
 for (const pair of v.add.split(',').filter(Boolean)) { const [name, file] = pair.split('='); fs.copyFileSync(file, path.join(project, name)); }
+
+if (v.modules) { const c = spawnSync('cp', ['-al', path.resolve(v.modules), path.join(project, 'node_modules')], { encoding: 'utf8' }); if (c.status !== 0) throw new Error(c.stderr); }
 
 const db = `ofline_${randomBytes(4).toString('hex')}`;
 const made = spawnSync('psql', [v['pg-admin-url'], '-v', 'ON_ERROR_STOP=1', '-qc', `CREATE DATABASE ${db}`], { encoding: 'utf8' });
