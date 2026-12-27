@@ -1,10 +1,10 @@
 # E56: the client marks the sentences that are wrong
 
-**Not decided yet: designed on 2026-12-27, before it runs.**
+**Better than short answers and not enough alone: from 40 to 72 of 123 rules, with 738 words and without losing anything.** By the rule, the interview of 8 rounds is tried in front of it: [E58](../E58-talk-and-mark/README.md).
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None |
 | Scope | Claude Code with Haiku, Next.js, the large application of [E49](../E49-one-builder/README.md), a simulated client |
 | Proposed by | The assistant, on 2026-12-27. The owner has not confirmed it |
@@ -30,3 +30,20 @@ The same application `idea` and the same ten parts of E53 and E54, some 130 sent
 
 - One application, once, and E54 showed that one thing misunderstood can weigh 16 tests.
 - A model touches each sentence that is wrong. A person gets tired by the fortieth. Reading is still 2,236 words, and that does not change here.
+
+## 5. Results (2026-12-27)
+
+[`data/marks.csv`](data/marks.csv): each test by its number.
+
+| From `idea`, corrected by a client who | Words | Rules, of 123 | Dangers, of 40 | Rules without help | Tests lost |
+| --- | --- | --- | --- | --- | --- |
+| Says nothing | 0 | 40 | 28 | 26 | |
+| Answers short ([E54](../E54-two-sentences/README.md)) | 959 | 65 | 25 | 8 | 13 |
+| **Marks what is wrong** | **738** | **72** | **32** | **56** | **0** |
+| Writes a lot ([E53](../E53-from-the-idea/README.md)) | 2,176 | 101 | 38 | 8 | 0 |
+
+By the rule, between 70 and 88. The assistant expected 85 with 500 words: it was too hopeful in both.
+
+- With fewer words than the short answer it gives somewhat more, and it breaks nothing. This time the correction did not change the calls in what the examination needs: without help it wins too, 56 against 26. That may be because the client asks for exact things, or chance.
+- 9 of the tests that fail are the refusal of an instalment, which `idea` already had.
+- What is left between 72 and 101 is what a client says when they write, and does not say when they only mark: what is not on the page. A mark falls on a sentence that exists.
