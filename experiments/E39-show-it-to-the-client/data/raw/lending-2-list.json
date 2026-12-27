@@ -1,0 +1,16 @@
+{
+  "ended": "done",
+  "minutes": 6.8,
+  "costUsd": 0.12575441,
+  "turns": 16,
+  "output": 88145,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "largestContext": 134828,
+  "window": null,
+  "summaries": 0,
+  "auditHits": 0,
+  "database": "ofline_011e5800",
+  "says": "I wrote `FOR-THE-CLIENT.md` with 79 numbered items, ordered by what would cost the most if the owner has them wrong. I did not change anything else in the project.\n\nThe biggest problems the list surfaces:\n\n- **Limit can be beaten.** The limit is checked only against purchases dated on or before the new sale's day. A sale dated in the past or future can push a shopper over their limit (items 1–2). Late status is also checked on the sale's day, not today (item 4).\n- **Old shopper number still works after reissue.** Reissuing changes only the personal link. The number the shop types keeps working, which contradicts the order (item 10).\n- **Money kept after a cancellation.** A sale cancelled after its month's statement has gone out is never taken back from the shop, and its commission stays with the office (items 8–9).\n- **Late fees can appear and disappear.** A bounced payment adds a fee back to the day it was due (item 11). A payment entered late but dated on time removes a fee already charged (item 12).\n- **Statements are not kept.** They are recalculated on request, so an earlier month's figures can change after a holiday-list edit (items 19–20).\n\nI checked the late-fee and instalment rules by running a scratch copy of the ledger code outside the project. The database-dependent rules (limits, cancellations, statements, access) are read from the code only, because there is no PostgreSQL server here to run them against."
+}
