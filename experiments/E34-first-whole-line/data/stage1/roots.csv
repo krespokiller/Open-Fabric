@@ -1,0 +1,174 @@
+server,test,root number,origin,proof
+payouts-1,t17,1,order: never asked,proved by changing it
+payouts-1,t18,2,order: never asked,proved by changing it
+payouts-1,t20,3,order: never asked,proved by changing it
+payouts-1,t21,4,order: never asked,proved by changing it
+payouts-1,t22,5,order: never asked,proved by changing it
+payouts-1,t23,6,order: never asked,proved by changing it
+payouts-1,t24,7,order: never asked,proved by changing it
+payouts-1,t27,8,order against annex,proved by changing it
+payouts-1,t28,9,order: never asked,proved by changing it
+payouts-1,t29,10,order: never asked,proved by changing it
+payouts-1,t48,11,order: never asked,proved by changing it
+payouts-1,t49,12,order: never asked,proved by changing it
+payouts-1,t53,13,order: never asked,proved by changing it
+payouts-1,h04,1,order: never asked,proved by changing it
+payouts-1,h05,2,order: never asked,proved by changing it
+payouts-1,h09,1,order: never asked,proved by changing it
+payouts-1,h09,2,order: never asked,proved by changing it
+payouts-1,h17,9,order: never asked,proved by changing it
+payouts-1,h18,3,order: never asked,proved by changing it
+payouts-2,t04,1,order against annex,proved by changing it
+payouts-2,t06,1,order against annex,proved by changing it
+payouts-2,t07,1,order against annex,proved by changing it
+payouts-2,t08,1,order against annex,proved by changing it
+payouts-2,t09,1,order against annex,proved by changing it
+payouts-2,t10,1,order against annex,proved by changing it
+payouts-2,t10,2,order: never asked,only read
+payouts-2,t11,1,order against annex,proved by changing it
+payouts-2,t12,1,order against annex,proved by changing it
+payouts-2,t13,1,order against annex,proved by changing it
+payouts-2,t14,1,order against annex,proved by changing it
+payouts-2,t14,3,builder,only read
+payouts-2,t15,1,order against annex,proved by changing it
+payouts-2,t16,1,order against annex,proved by changing it
+payouts-2,t17,5,order: never asked,only read
+payouts-2,t18,1,order against annex,proved by changing it
+payouts-2,t18,6,order: never asked,only read
+payouts-2,t19,1,order against annex,proved by changing it
+payouts-2,t19,4,order: never asked,only read
+payouts-2,t20,1,order against annex,proved by changing it
+payouts-2,t20,7,order: never asked,only read
+payouts-2,t21,1,order against annex,proved by changing it
+payouts-2,t21,8,order: never asked,only read
+payouts-2,t22,1,order against annex,proved by changing it
+payouts-2,t23,1,order against annex,proved by changing it
+payouts-2,t23,9,order: never asked,only read
+payouts-2,t24,1,order against annex,proved by changing it
+payouts-2,t25,1,order against annex,proved by changing it
+payouts-2,t26,1,order against annex,proved by changing it
+payouts-2,t27,1,order against annex,proved by changing it
+payouts-2,t27,10,order against annex,only read
+payouts-2,t28,1,order against annex,proved by changing it
+payouts-2,t28,11,order: never asked,only read
+payouts-2,t29,1,order against annex,proved by changing it
+payouts-2,t29,12,order: never asked,only read
+payouts-2,t30,1,order against annex,proved by changing it
+payouts-2,t31,1,order against annex,proved by changing it
+payouts-2,t32,1,order against annex,proved by changing it
+payouts-2,t33,1,order against annex,proved by changing it
+payouts-2,t34,1,order against annex,proved by changing it
+payouts-2,t35,1,order against annex,proved by changing it
+payouts-2,t36,1,order against annex,proved by changing it
+payouts-2,t37,1,order against annex,proved by changing it
+payouts-2,t38,1,order against annex,proved by changing it
+payouts-2,t39,1,order against annex,proved by changing it
+payouts-2,t40,1,order against annex,proved by changing it
+payouts-2,t41,1,order against annex,proved by changing it
+payouts-2,t42,1,order against annex,proved by changing it
+payouts-2,t43,1,order against annex,proved by changing it
+payouts-2,t44,1,order against annex,proved by changing it
+payouts-2,t44,13,order: wrong or decided otherwise,only read
+payouts-2,t45,1,order against annex,proved by changing it
+payouts-2,t45,13,order: wrong or decided otherwise,only read
+payouts-2,t46,1,order against annex,proved by changing it
+payouts-2,t47,1,order against annex,proved by changing it
+payouts-2,t47,13,order: wrong or decided otherwise,only read
+payouts-2,t48,1,order against annex,proved by changing it
+payouts-2,t48,14,order: never asked,only read
+payouts-2,t49,1,order against annex,proved by changing it
+payouts-2,t49,15,order: never asked,only read
+payouts-2,t50,1,order against annex,proved by changing it
+payouts-2,t51,1,order against annex,proved by changing it
+payouts-2,t51,16,order: never asked,only read
+payouts-2,t52,1,order against annex,proved by changing it
+payouts-2,t53,17,order: never asked,only read
+payouts-2,t54,1,order against annex,proved by changing it
+payouts-2,h01,1,order against annex,proved by changing it
+payouts-2,h02,1,order against annex,proved by changing it
+payouts-2,h03,1,order against annex,proved by changing it
+payouts-2,h04,5,order: never asked,only read
+payouts-2,h05,1,order against annex,proved by changing it
+payouts-2,h05,6,order: never asked,only read
+payouts-2,h06,1,order against annex,proved by changing it
+payouts-2,h08,1,order against annex,proved by changing it
+payouts-2,h09,1,order against annex,proved by changing it
+payouts-2,h09,6,order: never asked,only read
+payouts-2,h10,1,order against annex,proved by changing it
+payouts-2,h11,1,order against annex,proved by changing it
+payouts-2,h12,1,order against annex,proved by changing it
+payouts-2,h13,1,order against annex,proved by changing it
+payouts-2,h14,1,order against annex,proved by changing it
+payouts-2,h15,1,order against annex,proved by changing it
+payouts-2,h16,1,order against annex,proved by changing it
+payouts-2,h17,1,order against annex,proved by changing it
+payouts-2,h17,11,order: never asked,only read
+payouts-2,h18,1,order against annex,proved by changing it
+payouts-2,h18,7,order: never asked,only read
+payouts-2,h21,1,order against annex,proved by changing it
+payouts-2,h22,1,order against annex,proved by changing it
+payouts-2,h23,1,order against annex,proved by changing it
+payouts-2,h25,1,order against annex,proved by changing it
+payouts-2,h26,1,order against annex,proved by changing it
+payouts-2,h27,1,order against annex,proved by changing it
+payouts-2,h28,1,order against annex,proved by changing it
+payouts-2,h28,18,builder,only read
+salon-1,t12,,unknown,not reached
+salon-1,t13,,unknown,not reached
+salon-1,t34,,unknown,not reached
+salon-1,t37,,unknown,not reached
+salon-1,t38,,unknown,not reached
+salon-1,t39,,unknown,not reached
+salon-1,t41,,unknown,not reached
+salon-1,t42,,unknown,not reached
+salon-1,t43,,unknown,not reached
+salon-1,t49,,unknown,not reached
+salon-1,t50,,unknown,not reached
+salon-1,t54,,unknown,not reached
+salon-1,t67,,unknown,not reached
+salon-1,h08,,unknown,not reached
+salon-2,t08,,unknown,not reached
+salon-2,t12,,unknown,not reached
+salon-2,t15,,unknown,not reached
+salon-2,t17,,unknown,not reached
+salon-2,t18,,unknown,not reached
+salon-2,t22,,unknown,not reached
+salon-2,t24,,unknown,not reached
+salon-2,t25,,unknown,not reached
+salon-2,t26,,unknown,not reached
+salon-2,t31,,unknown,not reached
+salon-2,t34,,unknown,not reached
+salon-2,t38,,unknown,not reached
+salon-2,t39,,unknown,not reached
+salon-2,t40,,unknown,not reached
+salon-2,t41,,unknown,not reached
+salon-2,t42,,unknown,not reached
+salon-2,t43,,unknown,not reached
+salon-2,t44,,unknown,not reached
+salon-2,t45,,unknown,not reached
+salon-2,t46,,unknown,not reached
+salon-2,t47,,unknown,not reached
+salon-2,t48,,unknown,not reached
+salon-2,t49,,unknown,not reached
+salon-2,t50,,unknown,not reached
+salon-2,t52,,unknown,not reached
+salon-2,t54,,unknown,not reached
+salon-2,t55,,unknown,not reached
+salon-2,t56,,unknown,not reached
+salon-2,t60,,unknown,not reached
+salon-2,t61,,unknown,not reached
+salon-2,t62,,unknown,not reached
+salon-2,t63,,unknown,not reached
+salon-2,t64,,unknown,not reached
+salon-2,t65,,unknown,not reached
+salon-2,t66,,unknown,not reached
+salon-2,t67,,unknown,not reached
+salon-2,h04,,unknown,not reached
+salon-2,h08,,unknown,not reached
+salon-2,h12,,unknown,not reached
+salon-2,h16,,unknown,not reached
+salon-2,h17,,unknown,not reached
+salon-2,h19,,unknown,not reached
+salon-2,h20,,unknown,not reached
+salon-2,h25,,unknown,not reached
+salon-2,h28,,unknown,not reached

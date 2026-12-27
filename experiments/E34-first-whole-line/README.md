@@ -1,10 +1,10 @@
 # E34: The first whole line, from an idea to an application that opens in a browser
 
-**Stage 0: yes. One session of Haiku, for about 30 cents, puts screens on a finished server, and a stranger does with them the 8 tasks of 8 in the two businesses. The servers stay whole. The screens are clear and plain, and nobody would call them beautiful.** **Stage 1: the whole line works from an idea of 110 words to an application in the browser, for about a dollar and 25 minutes, and what comes out cannot be trusted yet.** The servers pass 81, 76, 46 and 7% of the rules of their business, and 90% was asked. Stage 2 does not start. Every experiment until now ends at a server that no client can see. The owner asks for a line that a person enters with an idea and leaves with everything. This is the first time that all of it is tried together, on a small scale, to find where it breaks before measuring anything.
+**Stage 0: yes. One session of Haiku, for about 30 cents, puts screens on a finished server, and a stranger does with them the 8 tasks of 8 in the two businesses. The servers stay whole. The screens are clear and plain, and nobody would call them beautiful.** **Stage 1: the whole line works from an idea of 110 words to an application in the browser, for about a dollar and 25 minutes, and what comes out cannot be trusted yet.** The servers pass 81, 76, 46 and 7% of the rules of their business, the last one mostly by a fault of our material, and 90% was asked. Stage 2 does not start. Where the causes are known, they are of the order and hardly ever of the builder. Every experiment until now ends at a server that no client can see. The owner asks for a line that a person enters with an idea and leaves with everything. This is the first time that all of it is tried together, on a small scale, to find where it breaks before measuring anything.
 
 | Field | Value |
 | --- | --- |
-| Status | Stage 0 and stage 1 `reported`, the causes pending. Stage 2 is a sketch and does not start. Proposed by the assistant on 2026-12-26 |
+| Status | Stage 0 and stage 1 `reported`, with the causes of the two servers of payments and not those of the salons. Stage 2 is a sketch and does not start. Proposed by the assistant on 2026-12-26 |
 | Kind | exploratory |
 | Dates | Stages 0 and 1: 2026-12-26 |
 | Theses | None yet |
@@ -137,8 +137,17 @@ All the data in [`data/stage1/applications.csv`](data/stage1/applications.csv).
 - **By the rule, stage 2 does not start.** It asked for 90% of the rules in the four, and none reaches it.
 - **The screens broke nothing:** each server fails exactly the same tests before and after them.
 - **The two tasks that failed are of the same kind.** The application had to refuse, let it through, and the user went away happy. When a rule is missing nothing looks broken. Using the application does not find it; an exam does, or somebody who knows the business.
-- **Payments 2 is a contradiction not explained yet:** 4 of 54 in the exam and 8 of 8 tasks done in the browser. Either something small and early brings down nearly every test, or our material is at fault. Until it is known, its 7% should not be read as the quality of that server.
+- **Payments 2 looks like a contradiction:** 4 of 54 in the exam and 8 of 8 tasks done in the browser. It is explained below: its 7% is not the quality of that server.
 - The assistant expected 75% of the rules in the order (it was 44%), 80 to 85% in the servers (81, 76, 46 and 7) and 6 of 8 tasks (7, 7 and 8).
+
+### Why they failed (2026-12-27)
+
+An agent apart looked for the first cause of each failure, by changing it and seeing which tests come back. The machine restarted before it reached the two salons. Its report is [`data/stage1/diagnosis.md`](data/stage1/diagnosis.md), and the causes are in [`data/stage1/roots.csv`](data/stage1/roots.csv).
+
+- **Payments 2 is explained, and its 7% is mostly a fault of our material.** The order asked for account numbers as the banks have them, our exam makes them up, and the annex did not say which was right. With that check taken out it goes from 4 to 36 of 54, and from 4 to 22 of 28. By the rule it does not pass all the same.
+- **Payments 1 has 13 causes, and with the 13 put right it passes both exams whole.** Twelve are things that nobody asked, and one an annex that can be read in two ways. None is of the builder.
+- **In both, 26 of 31 causes are of the order, 3 of an annex against it or not clear, and 2 of the builder.** In the second server all but one were only read, not proved.
+- **What was not asked does not always come out wrong:** of 18 rules absent from the order of payments 1, the builder decided 5 well by itself.
 
 ## 5. Deviations
 
@@ -158,3 +167,6 @@ All the data in [`data/stage1/applications.csv`](data/stage1/applications.csv).
 - The screens are not the hard part that was feared, when the server is right and the brief is complete.
 - The interview asks three things more: the currency, the time zone and how people sign in.
 - The look needs a station of its own, with the client in front.
+- **The builder is not the station to repair.** What it is not told is. The next experiment gives every order a house standard, [`bench/line/house/standard.md`](../../bench/line/house/standard.md), with how the software has to behave and no rule of the business.
+- **The annex has to say what each field accepts,** and not only its type.
+- What each station makes is kept in the repository as soon as it ends.
