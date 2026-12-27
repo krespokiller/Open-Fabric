@@ -33,3 +33,14 @@ If `idea-marks` had broken no call, that is, if without help it is already withi
 ## 4. Limits known before
 
 - They are three corrections of one application. It says nothing of another business.
+
+## 5. The first of the two (2026-12-27)
+
+`idea-shown`: [`data/marks.csv`](data/marks.csv).
+
+| | Rules without help, of 123 | Dangers without help, of 40 | Rules with help | Dangers with help |
+| --- | --- | --- | --- | --- |
+| Corrected | 8 | 5 | 101 | 38 |
+| **The same, with its calls repaired** | **98** | **38** | 98 | 38 |
+
+It meets the three lines, each at its edge: 98 and it asked for 98; it loses 3 rules (`t047`, `t060`, `t069`) and 3 were allowed; 0.38 dollars to repair, and the calls were already written. What it gives with help and without it is now the same, test by test. The second is missing.
