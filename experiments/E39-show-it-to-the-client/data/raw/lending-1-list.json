@@ -1,0 +1,16 @@
+{
+  "ended": "done",
+  "minutes": 7.3,
+  "costUsd": 0.11770578,
+  "turns": 11,
+  "output": 94907,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "largestContext": 137311,
+  "window": null,
+  "summaries": 0,
+  "auditHits": 0,
+  "database": "ofline_baa4d85a",
+  "says": "I wrote `FOR-THE-CLIENT.md` in the project root. It has 80 numbered statements, ordered with the costliest first: sales typed in late, late fees, payments, refunds, cancellations, statements, then shop control, privacy, limits, postponements, reminders, and keys and records. Nothing else in the project was changed.\n\nThe most important finding is that a sale typed in with a purchase day more than a month back arrives with its first instalment already late. If that instalment fell due six or more days earlier, its 5% late fee is already charged. I confirmed this by running the ledger code on a scratch copy, which I then deleted. I also confirmed the late-fee day (the 16th for an instalment due on the 10th) and the fee's timing against a same-day payment.\n\nThings the owner should know that the order does not say:\n\n- **Shops can see whether each instalment is late, due or paid**, and whether a purchase is open or paid. The order says a shop never sees how a shopper pays, so this breaks the order's rule.\n- **A shop can tell whether a shopper number exists.** An unknown number gets a 404 and a known one gets a refusal.\n- **The workshop's 30-day hold for unmatched money is not built**, and neither are the shopper's reminder messages or the shop's bank account.\n- **A full refund of an unpaid sale makes the shop's statement negative** for that month.\n\nLimits of this check: I did not run the HTTP server or a database, so the statements about the routes come from reading the code. The date and fee claims come from running the ledger logic."
+}
