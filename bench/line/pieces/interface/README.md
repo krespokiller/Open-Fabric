@@ -26,6 +26,12 @@ They already do, and you do not have to think of: phone and wide screen, day and
 
 **Take away until it hurts.** A screen is for one thing. Write it, look at it, and take away every word, box, line and figure that nobody would miss. Then do it once more.
 
+**But never the thing they came for.** Before you take something away, ask what this person will be asked by whoever is waiting for them. What people who looked at finished screens missed most:
+
+- A list of movements without how much, and whether it came in or went out.
+- A home that counts one kind of work and is silent about another that also waits.
+- An amount to be written without its currency.
+
 - First what waits for this person, then the list. Not a row of large figures.
 - One thing: its name, what matters most of it, what can be done now, its facts, its history.
 - Space and a thin line separate. Not a box, and never a box inside another.

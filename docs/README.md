@@ -73,7 +73,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E42 sum up early](../experiments/E42-sum-up-early/README.md) | Exploratory, designed | None | Does a session that sums itself up at 100,000 tokens build the same for less? |
 | [E43 short interview by parts](../experiments/E43-short-interview-by-parts/README.md) | Exploratory, reported | None | In 8 rounds and 8 cents, 55% arrives whole: 42% of what the long one gains, and the rule asked for 60%. **Not taken** |
 | [E44 one more round](../experiments/E44-one-more-round/README.md) | Exploratory, reported | None | A second round for each part brings nothing: 54.0% against 54.8%, and more against the client. **Not taken** |
-| [E45 finished interface](../experiments/E45-finished-interface/README.md) | Exploratory, designed, building | None | Finished pieces for the screens against a session of design that only receives advice |
+| [E45 finished interface](../experiments/E45-finished-interface/README.md) | Exploratory, reported: taken, 21 of 24 blind answers | None | Finished pieces for the screens against a session of design that only receives advice |
 | [E46 break and repair](../experiments/E46-break-and-repair/README.md) | Exploratory, reported | None | One session breaks the server of a real order and another repairs what it found: from 73 to 77 of 92, nothing lost, and the rule asked for 78. **Not taken** |
 | [E47 simple screens](../experiments/E47-simple-screens/README.md) | Exploratory, designed, building | None | Simpler pieces, a guide of words and an inspector of screens, against the first pieces |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
