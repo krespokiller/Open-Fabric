@@ -25,6 +25,8 @@ The four servers of E61, from the same start (as E59 left them), so its two arms
 3. **The correction.** With the door, if [E62](../E62-the-door/README.md) takes it, and in the usual form if not. This is decided by the rule of E62 and not by hand.
 4. The exams.
 
+**Changed on 2026-12-27, before any correction and any exam.** The four grids were made in one session that also wrote the page for the client. The grids came out with 20 to 36 rows, and the pages with 3 to 18 lines where 60 to 120 were asked for: whoever had made the grid decided that hardly anything was worth asking. It is now two jobs and two sessions: one makes [the grid](../../bench/line/requests/grid.md), and another, who did not make it, takes [the lines](../../bench/line/requests/grid-show.md) from it, with the order to leave in what it doubts. All four are made again. Besides, the client who marks many lines wrote some that were too long, and the whole answer was thrown away: now only those are asked for again. The rule does not change. The first four cost 0.36 dollars and count in its cost.
+
 ## 3. Controls
 
 | Risk | What is done |

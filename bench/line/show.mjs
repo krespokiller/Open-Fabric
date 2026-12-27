@@ -21,11 +21,15 @@ const before = v.talk ? `# What you talked about before it was built\n\n${fs.rea
 const said = [], { say, spent } = voice(v.model, Number(v['max-cost-usd']));
 for (const part of parts) {
   const seen = said.map((x) => `${x.part}\n\n**You:** ${x.text}`).join('\n\n') || '(nothing yet)';
-  let text = '';
+  let text = '', kept = [], long = [];
   for (let turn = 0; turn < (v.marks ? 6 : 3) && !text; turn++) {
-    const t = await say(who, `${before}${first}# What you have seen ${v.seen ? 'this time' : 'until now'}\n\n${seen}\n\n---\n\n# They show you now\n\n${part}\n\n---\n\nSay what you answer, and nothing else.`);
-    const fits = (l) => /^(\d+|\+) *:/.test(l) ? l.split(/\s+/).length <= 17 : /^ok\W*$/i.test(l);
-    if (t && !LEFT.test(t) && (!v.marks || t.split('\n').map((l) => l.trim()).filter(Boolean).every(fits))) text = t;
+    const t = await say(who, `${before}${first}# What you have seen ${v.seen ? 'this time' : 'until now'}\n\n${seen}\n\n---\n\n# They show you now\n\n${part}\n\n---\n\n${long.length ? `You have already marked:\n\n${kept.join('\n')}\n\nThese lines of yours could not be read, because they have no number or more than 15 words. Say each one again, shorter, and nothing else:\n\n${long.join('\n')}` : 'Say what you answer, and nothing else.'}`);
+    const fits = (l) => /^\W{0,3}(\d+|\+)\W{0,3} *:/.test(l) ? l.split(/\s+/).length <= 17 : /^ok\W*$/i.test(l);
+    if (!t || LEFT.test(t)) continue;
+    if (!v.marks) { text = t; continue; }
+    // What can be read stays, and only the rest is asked again.
+    const lines = t.split('\n').map((l) => l.trim()).filter(Boolean); kept.push(...lines.filter((l) => fits(l) && !(long.length && /^ok\W*$/i.test(l)))); long = lines.filter((l) => !fits(l));
+    if (!long.length || (turn === 5 && kept.length)) text = kept.join('\n') || 'ok';
   }
   if (!text) throw new Error('the client did not answer as it was asked, time after time');
   said.push({ part, text });
