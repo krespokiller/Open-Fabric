@@ -11,7 +11,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { byParts } from './parts.mjs';
-import { LEFT, voice } from './voice.mjs';
+import { clientOf, LEFT, voice } from './voice.mjs';
 
 const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' }, after: { type: 'string' }, propose: { type: 'boolean', default: false }, parts: { type: 'boolean', default: false }, short: { type: 'boolean', default: false }, second: { type: 'boolean', default: false }, deny: { type: 'boolean', default: false } } });
 const out = path.resolve(v.out), MOST = Number(v.turns), LIMIT = Number(v['max-cost-usd']);
@@ -35,7 +35,7 @@ const keep = () => fs.writeFileSync(path.join(out, 'talk.md'), `${written()}\n`)
 const TAKER = `You take orders in a workshop that makes software for businesses. A client has an idea, and you talk with them until you know their business well enough for somebody else to build it without asking anything more. The people who build it will read only what you write at the end, and what nobody asked will come out wrong.
 
 Talk as a good professional does with somebody who knows their trade and nothing of computers: in everyday words, warm and short, a few questions that belong together each time, starting from what they have just told you. Ask for the figures, the limits, the exceptions, who may do what and who may not, and what happens when something goes wrong or arrives late. People do not say what is obvious to them: when you suppose something, say it aloud so that they can correct you. Ask also in which money and in which city they work, and how their people should get in.`;
-const CLIENT = `You are the client in this conversation. What follows is who you are and what you know of your business. Answer what you are asked, in your own everyday words and with the exact figures when they ask for them, as a busy person would. You do not list things that nobody asked about, and you do not say that they are forgetting something. If they suppose something that is not so in your business, correct it. If they ask something that is not written below, you have never thought about it: say so and let them decide. But look first whether what you know answers it, also in part. If they ask in general whether something is missing, you remember at most two things, the first that come to mind. You are a person in a conversation: you never speak of notes, of instructions or of a part that you play, and you never copy what follows as a list. Write only what you say.\n\n---\n\n${knows}`;
+const CLIENT = clientOf(knows);
 
 const INSPECTOR = `You work in a workshop that makes software for businesses. A colleague has talked with a client, and before anybody builds you read the talk and look for what is still open. You do not talk with the client.
 
