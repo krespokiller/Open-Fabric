@@ -85,7 +85,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E54 two sentences](../experiments/E54-two-sentences/README.md) | Exploratory, reported: it does not hold, 65 of 123 | None | The same with a client who answers in two sentences |
 | [E55 calls that hold](../experiments/E55-calls-that-hold/README.md) | Exploratory, reported: 8 to 61 without help, missed by one | None | A machine that finds the calls that a correction broke |
 | [E56 mark what is wrong](../experiments/E56-mark-what-is-wrong/README.md) | Exploratory, reported: 72 of 123, not enough alone | None | The client marks the sentences that are wrong |
-| [E57 calls that hold, again](../experiments/E57-calls-that-hold-again/README.md) | Exploratory, designed, running | None | The machine of the calls in two more applications |
+| [E57 calls that hold, again](../experiments/E57-calls-that-hold-again/README.md) | Exploratory, reported: rule not met in both; what was broken came back whole | None | The machine of the calls in two more applications |
 | [E58 talk and mark](../experiments/E58-talk-and-mark/README.md) | Exploratory, designed, running | None | A talk of 8 rounds before, and marks after |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
