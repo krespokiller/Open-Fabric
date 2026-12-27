@@ -1,10 +1,10 @@
 # E60: tell the client what their correction stops
 
-**Not decided yet: designed on 2026-12-27, before it runs.**
+**No. Seven clients were told what their corrections stop, in 41 questions, and all seven confirmed everything. In five of them a reader found no choice against what the client knows. The questions were poor, and that is not repaired here.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses a station of the line |
 | Scope | Claude Code with Haiku, Next.js, the servers of [E59](../E59-calls-other-businesses/README.md) where something is still refused, a simulated client |
 | Proposed by | The assistant, on 2026-12-27. The owner has not confirmed it |
@@ -53,3 +53,25 @@ It does not enter the line by this experiment alone, whatever it gives.
 
 - One server decides the first line.
 - The client chooses between two ways out written by a model. A third one that they would have preferred does not appear.
+
+## 7. Results (2026-12-27)
+
+Seven servers were asked. salon-2 was not, because the machine did not finish there. 41 questions, 41 times A, 0.05 dollars. Nothing had to be repaired, so nothing was examined again.
+
+| Asked for | Result | Met |
+| --- | --- | --- |
+| lending-2 gets back 59 of its 61 tests | 0: its client confirmed the new step | no |
+| In the rest, 2 tests lost at most | 0 | yes |
+| 1 dollar at most | 0.05 | yes |
+
+The assistant expected B in lending-2 and was wrong.
+
+**Were they asked fairly?** A reader looked at the questions of five servers (marketplace-1 and payouts-2 came later and were not read):
+
+- 20 questions for about 6 causes, when one for each cause was asked for.
+- 8 of the 20 lean to one side or promise something that is not so, most of them towards A. In lending-2 the client was not told plainly that all the operations of that kind stop.
+- Of the 20 choices, 17 are right by what the client knows, 3 can be defended either way and none goes against it.
+
+So the choice in lending-2 may owe something to the question. It was not asked again with better words, because the only reason to do it would be not to like the answer.
+
+**What it leaves.** When a client asks for something and it stops others, they mean it. The place to talk about how far a correction reaches is before making it, and that has not been tried.
