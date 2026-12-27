@@ -1,6 +1,6 @@
 # E52: show the client what was built, and let them correct it
 
-**Taken. From 67 to 96 of 123 rules, 30 more tests passed and none lost, for 2.22 dollars and ten short readings.** The long interview, with 38 rounds, gives 89. Two sessions made on the way changes in how the server is called that nobody asked for, and that is corrected in the request.
+**Taken. From 67 to 96 of 123 rules, 30 more tests passed and none lost, for 2.22 dollars and ten short readings.** The long interview, with 38 rounds, gives 89. The session that corrected also changed how the server is called, which nobody had asked for, and the request says it now.
 
 | Field | Value |
 | --- | --- |

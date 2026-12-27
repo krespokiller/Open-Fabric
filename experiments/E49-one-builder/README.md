@@ -1,10 +1,10 @@
 # E49: a long interview, one builder and an inspection
 
-**Not decided yet: designed on 2026-12-27, before it runs.**
+**One session with an order that says everything passes 118 of 123 rules in 21 minutes and for 1.33 dollars: the building is not the problem, the order is.** The inspection with a list did nothing in either of its two tries and goes. The long interview does not pass its rule as it was written, because of one single fault that hides the rest, and with the set-up helped it is ahead by 22.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None |
 | Scope | Claude Code with Haiku, Next.js, one large application that the owner of the project asked for, with a simulated client |
 | Proposed by | The assistant, on 2026-12-27, after the first half of [E40](../E40-line-against-one-session/README.md). The owner has not confirmed it |
@@ -45,3 +45,25 @@ The request to build is that of the arms of one session of E40. Up to 3 dollars 
 - The annex names things, and so it says something of what has to be made. That helps `plain` more than the others.
 - The simulated client answers 38 rounds without getting tired. A person will not.
 - The order and the application belong to the owner and are not published. The marks are, by number.
+
+## 5. Results (2026-12-27)
+
+[`data/marks.csv`](data/marks.csv): each test by its number, in the two readings.
+
+| Arm | Rules, of 123 | Dangers, of 40 | Rules, set-up helped | Dangers, set-up helped | Dollars | Minutes |
+| --- | --- | --- | --- | --- | --- | --- |
+| `plain` | 51 | 13 | 67 | 31 | 1.00 | 25 |
+| `parts` | 35 | 11 | 89 | 37 | 1.23 | 22 |
+| `whole` | **118** | 34 | **118** | 34 | 1.33 | 21 |
+| `parts-checked` | 35 | 11 | 87 | 37 | 1.66 more | 23 |
+| `whole-checked` | 118 | 34 | 118 | 34 | 1.50 more | 44 |
+
+**The help in the set-up was not in the design.** `parts` gave 35, and 101 of its failures were the same one: a new shop had no first branch, that the examination needs and that the order of `parts` did ask for. Somebody apart made a copy of the examination that takes such a step when it is missing, the same for all the arms, without helping the tests about that step. With it `plain`, that lacked an approval that its order did not mention, rises too. The application of reference passes everything in both.
+
+By the rule, which was written for the examination as it is:
+
+- **The long interview takes the place of the plain one: no.** 35 against 51. With the help, 89 against 67, it would. What was fixed before is the first, and so it is not taken. It is not needed either: [E52](../E52-show-it-built/README.md) gives more, with a fifth of the rounds.
+- **The inspection stays: no.** It gained nothing in either pair, and lost 2 in one. It wrote a list of more than five hundred lines saying that each thing had been seen to work, and did not see the branch that was missing, which its own order asks for. Whoever believes that it is finished does not find the fault by writing that it is finished. In [E46](../E46-break-and-repair/README.md), a session that was asked to break what others had made did find some.
+- **`whole` passes 80%: yes, 96%.**
+
+The assistant expected 45%, 62% and 85% of the rules, and 8 and 5 points from the inspection. With the help they are 54%, 72% and 96%, and nothing.
