@@ -42,7 +42,7 @@ function station(name, request, fill = {}, add = '') {
 
 station('1-plan', 'plan', {}, `BRIEF.md=${path.resolve(v.order)}`);
 const plan = JSON.parse(fs.readFileSync(path.join(project, 'PLAN.json'), 'utf8'));
-const good = (list, most, keys) => Array.isArray(list) && list.length > 0 && list.length <= most && list.every((x) => keys.every((k) => typeof x[k] === 'string' && x[k].trim()) && /^[a-z0-9-]{1,40}$/.test(x.name));
+const good = (list, most, keys) => Array.isArray(list) && list.length > 0 && list.length <= most && list.every((x) => keys.every((k) => typeof x[k] === 'string' && x[k].trim()) && /^[a-z0-9_-]{1,40}$/.test(x.name));
 if (!good(plan.modules, 6, ['name', 'does']) || !good(plan.screens, 4, ['name', 'who', 'does'])) throw new Error('PLAN.json is not what the line can read');
 plan.modules.forEach((m, i) => station(`2-${i + 1}-${m.name}`, 'module', { NAME: m.name, DOES: m.does }));
 plan.screens.forEach((m, i) => station(`3-${i + 1}-${m.name}`, 'screens', { WHO: m.who, DOES: m.does }));
