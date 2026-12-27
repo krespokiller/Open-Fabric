@@ -19,8 +19,8 @@ export const themeOf = (look: Look) => createTheme({
   defaultRadius: look.corner, cursorType: 'pointer', focusRing: 'auto', respectReducedMotion: true,
   other: { paper: look.paper },
   components: {
-    Button: { defaultProps: { size: 'md' } }, TextInput: { defaultProps: { size: 'md' } }, Select: { defaultProps: { size: 'md' } }, NumberInput: { defaultProps: { size: 'md' } },
-    PasswordInput: { defaultProps: { size: 'md' } }, Textarea: { defaultProps: { size: 'md', autosize: true, minRows: 2 } }, Paper: { defaultProps: { withBorder: true } },
+    Button: { defaultProps: { size: 'md' } }, TextInput: { defaultProps: { size: 'md', withAsterisk: false } }, Select: { defaultProps: { size: 'md', withAsterisk: false } }, NumberInput: { defaultProps: { size: 'md', withAsterisk: false } },
+    PasswordInput: { defaultProps: { size: 'md', withAsterisk: false } }, Textarea: { defaultProps: { size: 'md', withAsterisk: false, autosize: true, minRows: 2 } }, Paper: { defaultProps: { withBorder: true } },
   },
 });
 

@@ -1,0 +1,85 @@
+// The inspector of the screens. It takes the picture of a page and says what is in the way of who uses it.
+//   import { look } from './interface/look.mjs';
+//   await look(page, 'clientes');            // page: a Playwright page that is already where you want to look
+// It leaves look/<name>.png and prints one line for each thing found. It returns them too: [{ rule, what }].
+// A thing that it finds is a question, not an order: if the page is better with it, leave it.
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+
+const need = createRequire(path.join(process.cwd(), 'package.json'));
+let axe; try { axe = fs.readFileSync(need.resolve('axe-core/axe.min.js'), 'utf8'); } catch { axe = null; }
+
+export async function look(page, name, { out = 'look', quiet = false } = {}) {
+  fs.mkdirSync(out, { recursive: true });
+  await page.waitForTimeout(400);
+  await page.screenshot({ path: path.join(out, `${name}.png`), fullPage: true });
+  const found = await page.evaluate(inspect);
+  if (axe) {
+    await page.evaluate(axe);
+    found.push(...await page.evaluate(async () => (await window.axe.run(document, { rules: { 'target-size': { enabled: true }, region: { enabled: false } } })).violations.filter((v) => v.impact !== 'minor').map((v) => ({ rule: 'access', what: `${v.help} (${v.nodes.length}): ${v.nodes[0].html.slice(0, 120)}` }))));
+  }
+  // Somebody who needs letters twice as large cannot lose anything.
+  const size = page.viewportSize();
+  if (size) {
+    await page.setViewportSize({ width: Math.max(320, Math.round(size.width / 2)), height: size.height }); await page.waitForTimeout(150);
+    if (await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1)) found.push({ rule: 'zoom', what: 'with letters twice as large the page goes out at the side' });
+    await page.setViewportSize(size);
+  }
+  if (!quiet) console.log(found.length ? found.map((f) => `${name} · ${f.rule} · ${f.what}`).join('\n') : `${name} · nothing found`);
+  return found;
+}
+
+async function inspect() {
+  const found = [], add = (rule, what) => found.push({ rule, what }), cut = (s) => s.trim().replace(/\s+/g, ' ').slice(0, 90);
+  const seen = (e) => { const r = e.getBoundingClientRect(), s = getComputedStyle(e); return r.width > 1 && r.height > 1 && s.visibility !== 'hidden' && s.opacity !== '0' && !e.closest('[aria-hidden="true"]'); };
+  const main = document.querySelector('main') ?? document.body, all = [...main.querySelectorAll('*')].filter(seen), words = (s) => s.trim().split(/\s+/).filter((w) => /\p{L}/u.test(w)).length;
+  const row = (e) => e.closest('tr, li, [role=listitem], [role=row], [role=option], .of-card');
+  const own = (e) => [...e.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join(' ').trim();
+
+  // Words
+  const loose = all.filter((e) => own(e) && !row(e)), total = loose.reduce((a, e) => a + words(own(e)), 0);
+  if (total > 70) add('words', `${total} words outside the lists. Take away the ones that nobody would miss`);
+  for (const e of all.filter((x) => own(x) && words(x.innerText) > 18 && /^(P|SPAN|DIV|SMALL|LABEL)$/.test(x.tagName) && ![...x.children].some((c) => /^(P|DIV|UL|TABLE|SECTION)$/.test(c.tagName)))) add('words', `a text of ${words(e.innerText)} words: "${cut(e.innerText)}"`);
+  const fields = [...main.querySelectorAll('input, select, textarea')].filter(seen), helped = fields.filter((f) => { const d = (f.getAttribute('aria-describedby') ?? '').split(' ').map((i) => i && document.getElementById(i)).filter(Boolean); return d.some((x) => words(x.innerText) && !/error/i.test(x.id)); });
+  if (fields.length > 1 && helped.length > fields.length / 2) add('words', `${helped.length} of ${fields.length} fields have help below. Leave it only where somebody would go wrong without it`);
+  const buttons = [...document.querySelectorAll('button, [role=button], a[class*=Button]')].filter(seen);
+  for (const b of buttons) { const t = b.innerText.trim(); if (words(t) > 4) add('words', `a button of ${words(t)} words: "${cut(t)}"`); if (/^(ok|okay|aceptar|enviar|submit|s[ií]|confirmar)$/i.test(t)) add('words', `the button "${t}" does not say what will happen`); }
+  for (const e of all.filter((x) => own(x))) {
+    const t = own(e);
+    if (/\b(undefined|NaN|null|\[object)\b/.test(t)) add('raw', `"${cut(t)}"`);
+    else if (/[0-9a-f]{8}-[0-9a-f]{4}-|\d{4}-\d\d-\d\dT|\b[a-z]+_[a-z_]+\b/.test(t)) add('raw', `it is a code for machines: "${cut(t)}"`);
+    else if (/¡|!$/.test(t)) add('words', `it shouts: "${cut(t)}"`);
+    if (/inválid|es obligatorio|por favor|lo sentimos|exitosamente|está seguro|ha ocurrido un error|procesad/i.test(t)) add('words', `words of a machine: "${cut(t)}". Say what happened and what to do`);
+    if (/\p{Lu}{4,}\s+\p{Lu}{3,}/u.test(t) || (getComputedStyle(e).textTransform === 'uppercase' && words(t))) add('words', `all in capitals: "${cut(t)}"`);
+    if (/ · .* · | → ?$|→$/.test(t)) add('words', `signs in place of words: "${cut(t)}"`);
+  }
+
+  const said = main.innerText, you = said.match(/\b(escribe|escoge|elige|puedes|tienes|quieres|debes|revisa|tus?)\b/i), sir = said.match(/\b(escriba|escoja|elija|puede usted|revise|ingrese|seleccione|usted)\b/i);
+  if (you && sir) add('words', `it says "${you[0]}" and "${sir[0]}": tú or usted, one of them`);
+
+  // What is seen first
+  const h1 = [...document.querySelectorAll('h1')].filter(seen); if (h1.length !== 1) add('order', `${h1.length} main titles, and there has to be one`);
+  const strong = buttons.filter((b) => main.contains(b) && !row(b) && /filled/.test(b.dataset.variant ?? '')); if (strong.length > 1) add('order', `${strong.length} main buttons at once: ${strong.map((b) => cut(b.innerText)).join(', ')}`);
+  const sizes = new Set(all.filter((e) => own(e)).map((e) => Math.round(parseFloat(getComputedStyle(e).fontSize)))); if (sizes.size > 6) add('order', `${sizes.size} sizes of letter: ${[...sizes].sort((a, b) => a - b).join(', ')}`);
+  for (const e of all.filter((x) => own(x) && parseFloat(getComputedStyle(x).fontSize) < 12)) { add('order', `letters of ${getComputedStyle(e).fontSize}: "${cut(own(e))}"`); break; }
+
+  // Paint that says nothing
+  const edge = (e) => { const s = getComputedStyle(e); return ['Top', 'Right', 'Bottom', 'Left'].map((k) => (s[`border${k}Style`] === 'none' ? 0 : parseFloat(s[`border${k}Width`]))); };
+  if (all.some((e) => { const [t, r, b, l] = edge(e); return l >= 3 && !t && !r && !b && !e.closest('[class*=Timeline]'); })) add('paint', 'a thick coloured line at the left of something');
+  const box = (e) => edge(e).every((w) => w > 0) && e.getBoundingClientRect().height > 60 && !/^(INPUT|TEXTAREA|SELECT|BUTTON|A)$/.test(e.tagName);
+  const inBox = all.filter((e) => { if (!box(e)) return false; for (let p = e.parentElement; p && p !== main; p = p.parentElement) if (box(p)) return true; return false; }); if (inBox.length) add('paint', `${inBox.length} boxes inside other boxes. Space and a line separate better`);
+  const boxes = all.filter(box); if (boxes.length > 6) add('paint', `${boxes.length} boxes on one page`);
+  const rows = new Set(all.filter((e) => row(e)).map(row)), pills = all.filter((e) => row(e) && own(e) && parseFloat(getComputedStyle(e.closest('[class*=Badge-root]') ?? e).borderRadius) > 8 && (e.closest('[class*=Badge-root]') || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(getComputedStyle(e).backgroundColor)) && !e.closest('button'));
+  if (rows.size > 3 && pills.length > rows.size * 0.4) add('paint', `${pills.length} badges in ${rows.size} rows. A badge is for what is out of the ordinary`);
+
+  // To touch
+  if ([...document.querySelectorAll('[role=dialog]')].filter(seen).length > 1) add('touch', 'a window over another window');
+  const small = [...document.querySelectorAll('a, button, input, select, [role=button]')].filter(seen).filter((e) => { const r = e.getBoundingClientRect(), least = innerWidth < 600 ? 40 : 24; const inText = e.tagName === 'A' && getComputedStyle(e).display === 'inline'; return !inText && !e.closest('label') && Math.min(r.width, r.height) < least; });
+  if (small.length) add('touch', `${small.length} things too small to touch, the first: ${cut(small[0].innerText || small[0].getAttribute('aria-label') || small[0].outerHTML)}`);
+  for (const r of rows) { const l = r.querySelector('a[href]'); if (l && !r.matches('a') && !r.closest('nav')) { const b = r.getBoundingClientRect(), at = document.elementFromPoint(b.left + b.width * 0.6, b.top + b.height / 2); if (at && r.contains(at) && !at.closest('a')) { add('touch', `only a part of the row can be touched: "${cut(r.innerText)}"`); break; } } }
+  if (document.documentElement.scrollWidth > innerWidth + 1) add('touch', `the page is ${document.documentElement.scrollWidth - innerWidth} pixels wider than the screen`);
+  const shifts = await new Promise((ok) => { const l = []; try { new PerformanceObserver((x) => l.push(...x.getEntries())).observe({ type: 'layout-shift', buffered: true }); } catch {} setTimeout(() => ok(l), 60); });
+  const moved = shifts.reduce((a, e) => a + (e.hadRecentInput ? 0 : e.value), 0); if (moved > 0.1) add('touch', `the page jumps while it loads (${moved.toFixed(2)})`);
+  return found;
+}

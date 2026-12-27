@@ -93,3 +93,7 @@ These two sections come from `docs/context.md` ("Mercado (resumen de la evaluaci
 5. Add the study to the index above, with its caveats.
 
 **Source hygiene, 2026-11-17.** The report and the four notes were scanned for text addressed to AI agents copied from fetched pages, and for personal data and local paths. None was found and nothing was removed. Three short quotations of product documentation with imperative wording were kept because they are the evidence itself: a "do not edit" marker on generated code, a warning about environment variables in a registry schema, and a vendor's advice to review an automated upgrade before merging. The files cite public repositories and one public mailing-list archive by URL.
+
+## Interfaces (2026-12)
+
+Two studies for the screen pieces of the line, made by the assistant on 2026-12-27 at the owner's request: [how respected products build everyday screens](2026-12-interfaces/real-apps.md), and [words, accessibility and ease in Spanish](2026-12-interfaces/words-and-access.md). Each claim says whether it was read at its source or only in a summary of a search.

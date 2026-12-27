@@ -1,29 +1,61 @@
 # The interface pieces of the workshop
 
-Finished pieces for the screens of a business. You put them together and you do not draw again what is here. They are made on [Mantine](https://mantine.dev), which is installed too: for what is not here (dates, charts, steps, tabs, drawers) use it before you write your own.
+Finished pieces for the screens of a business. You put them together and you do not draw again what is here. They are made on [Mantine](https://mantine.dev), which is installed too: for what is not here (dates, charts, tabs) use it before you write your own.
 
-They already do, and you do not have to think of: narrow phone and wide screen, light and dark, the keyboard, the screen read aloud, the double click, and never saying "done" before the server has.
+They already do, and you do not have to think of: phone and wide screen, day and night, the keyboard, the screen read aloud, letters twice as large, the double press, grey rows of the same size while something comes, and never saying "done" before the server has.
 
-**Begin:** `app/layout.tsx` wraps everything in `<Interface look={...} lang="es-CO" zone="America/Bogota">`. Change the look in `theme.ts` for the one of this business: its colour, its letter, its corners. Letters that are installed: Figtree, Bricolage Grotesque, Inter, Source Serif 4, Space Grotesk.
+**Begin:** `app/layout.tsx` wraps everything in `<Interface look={LOOK} lang="es-CO" zone="America/Bogota" currency="COP">`. Change `LOOK` in `theme.ts` for the one of this business. Letters installed: Figtree, Bricolage Grotesque, Inter, Source Serif 4, Space Grotesk. Then look at `Sample.tsx`: three screens, a list, one thing and a form with money.
 
 | Piece | What it is for |
 | --- | --- |
-| `<Shell brand person nav main onLeave>` | The frame. A menu at the side; on a phone, a bar below with the four of `main` and the rest in "Más". `Ctrl K` searches. A `count` in an item is work that waits |
-| `<Page title lead actions back>` | Every screen begins with it. One main action, at most two more |
-| `<Money amount currency decimals direction>` | A figure. `amount` is whole, in the smallest unit, as text. It hides cents that are zero |
-| `<MoneyField label currency decimals value onChange>` | To write money. It puts the points while one writes, and gives the smallest unit as text |
-| `<Pick label find value onChange>` | To choose somebody or something among many: one single field that searches as one writes |
-| `<Records rows columns open empty>` | Any list: a table on a wide screen, cards on a phone. `open` is where each row takes you |
-| `<Waiting items>` | What waits for this person, with how many. What is at zero is not shown; when nothing waits, it says so |
-| `<Figures items>` | Up to four figures that matter |
-| `<State tone>` | In which state something is: `good`, `waiting`, `bad`, `quiet` |
-| `<When at>` | A moment, in the hour of the business: "hace 5 min", and the exact one when one stops on it |
-| `<Story steps>` | What has happened with something, in order |
-| `<Empty title action>` | What is not there yet, and how to begin |
-| `useDo(action, { done })` | To do something in the server. It gives `{ run, busy, error }`: it sends the same key if it is repeated, says what `done` returns only when the server accepts, and explains what is refused |
-| `askWhy({ title, body, button, danger, run })` | Before something that is serious: it asks for the reason and does it |
-| `<SignIn title lead fields run>` | To get in |
+| `<Shell brand person nav main onLeave>` | The frame. Up to five places go above, more go at the side; on a phone, a bar below with the four of `main`. `count` is work that waits |
+| `<Page title lead actions back>`, `<Section title>` | Every screen begins with a Page. One main button |
+| `<Waiting items>` | What waits for this person: how many, and what to do with them. What is at zero is not shown |
+| `<Records rows columns open empty>` | Any list. The whole row opens. Table on a wide screen, lines on a phone. `rows` is null while they come |
+| `<State wrong>` | In which state something is, in words. Only `wrong` is painted: something is out of the ordinary and somebody has to act |
+| `<Money>`, `<MoneyField>`, `<When>` | Figures, how they are written, and moments. `amount` is whole, in the smallest unit, as text |
+| `<Pick label find>` | To choose somebody or something among many: one field that searches |
+| `<Choose label options>` | To choose one of six or fewer: all in sight |
+| `<Facts items>`, `<Story steps>`, `<Figures items>` | What is known of something, what happened with it, and two figures that somebody uses every day |
+| `useDo(action, { done, undo, after })` | To do something in the server: `{ run, busy, error, wrong, fix }`. It sends the same key if it is repeated, puts each error in its field, and can offer to undo |
+| `<Review>`, `<Receipt>` | Money and what cannot be undone: it is read once before, and there is a receipt after |
+| `askWhy({ title, body, button, danger, run })` | Something serious that needs its reason |
+| `<Refused>`, `<Empty title action>`, `<SignIn>` | An error that is of no field, what is not there yet, to get in |
 
-`Sample.tsx` is a small application made with all of them. Look at it first.
+## What makes a screen good
 
-What makes a screen good is yours: what this person came to do, what goes first, which words. A screen has one thing that matters most, and it is seen at once. Nobody reads a paragraph that explains a screen: if it needs one, change the screen.
+**Take away until it hurts.** A screen is for one thing. Write it, look at it, and take away every word, box, line and figure that nobody would miss. Then do it once more.
+
+- First what waits for this person, then the list. Not a row of large figures.
+- One thing: its name, what matters most of it, what can be done now, its facts, its history.
+- Space and a thin line separate. Not a box, and never a box inside another.
+- One colour, for the main button. Red for what is wrong. Nothing else is painted.
+- What can be made again is done at once and offers to undo. What cannot, with `Review` or `askWhy`. Never a window over another.
+- Ask only for what the system cannot know. Put what is most usual already chosen. Do not grey out the button: let them press it and say what is missing.
+
+**Say it as one would to somebody at the counter.** Tú or usted, one of them in the whole application: what the order uses, and usted if it does not say.
+
+| Text | How | Not | Yes |
+| --- | --- | --- | --- |
+| Title | What it is, 1 to 3 words | Gestión integral de clientes | Clientes |
+| Button | What will happen, verb and thing | Aceptar | Registrar pago |
+| Field | Its name, above. Mark only "(opcional)" | Ingrese el monto a abonar: * | ¿Cuánto pagó? |
+| Help | Only where somebody would go wrong. One sentence | Seleccione el cliente de la lista | (nothing) |
+| Error | What to do, with the figure that is known | Valor inválido | El abono no puede pasar de $ 80.000, que es lo que debe |
+| Serious | What will happen, and buttons that say it | ¿Está seguro? Sí / No | ¿Anular el recibo 1042? Ana volverá a deber $ 80.000. Anular recibo / Volver |
+| Done | The thing and what happened to it | La operación se realizó exitosamente | Pago registrado |
+| Empty | What will be here, and how to begin | No hay registros | Todavía no hay clientes. Agregar cliente |
+| State | One or two words | EN PROCESO DE VALIDACIÓN | Por revisar |
+
+No code of the machine reaches a person: neither `pending_review`, nor a long identifier, nor a date in figures and lines.
+
+## Look at it
+
+`look.mjs` is the inspector. From your own Playwright program, on each screen, with believable data, on a phone and on a computer:
+
+```js
+import { look } from './interface/look.mjs';
+await look(page, 'clientes');   // leaves look/clientes.png and says what is in the way
+```
+
+It sees texts that are too many, badges everywhere, boxes in boxes, things that jump, small buttons, codes, and half of what stops somebody who cannot see well. The other half you see by doing it: go through what this person does with the keyboard only, leave a field wrong, press twice, go back. And look at the picture.

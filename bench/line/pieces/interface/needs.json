@@ -9,5 +9,6 @@
   "@mantine/modals": "9.9.2",
   "@mantine/notifications": "9.9.2",
   "@mantine/spotlight": "9.9.2",
-  "@tabler/icons-react": "3.62.0"
+  "@tabler/icons-react": "3.62.0",
+  "axe-core": "4.14.1"
 }
