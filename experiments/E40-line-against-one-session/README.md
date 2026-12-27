@@ -1,10 +1,10 @@
 # E40: is the line better than asking Claude Code for the same thing?
 
-**The line is not worth it, and one application is enough to know: the rule asks for 15 points more in both, and in the first it had one less than a single session with the same order, for 7.5 times the money.** What did count was the order: 28 points more than the bare idea. The second application is still being built.
+**The parts are not worth it, and the interview is.** With the same order, the line in parts makes 62% and 58% of what the business needs work, and one single session 63% and 60%, for about a seventh of the money. The same single session with only the bare idea makes 35% and 43%. By the rule fixed before, the parts go, and the line is an interview and a builder.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`, exploratory: one of two applications examined |
+| Status | `reported`, exploratory |
 | Thesis | None yet |
 | Scope | Claude Code with Haiku, Next.js, two large applications that the owner of the project asked for, a simulated client |
 | Proposed by | The assistant, on 2026-12-27. The owner gave the ideas and has not confirmed the rule |
@@ -94,3 +94,34 @@ Of the 22 points that do not work in `order`, 16 were not said, or not whole. Wh
 ## 8. The second application: loans and collections (2026-12-27)
 
 Written before any mark: **the line did not finish it.** After 10 stations, 213 minutes and 7.96 of its 8 dollars, the screens of the collector and the last station were missing, and it stopped. What it had is what is examined, because that is what its owner would have in hands. The two of one session finished: 1.12 dollars and 19 minutes with the order, 1.04 and 23 with the idea. It is examined as the first, with names by lot and four examiners.
+
+| Arm | Works | Fails | Is not there | Works, of 60 | Points marked as serious that work, of 30 | Serious failures seen | Cost | Minutes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `idea` | 26 | 31 | 3 | 43% | 12 | 17 | 1.04 | 23 |
+| `order` | 36 | 19 | 5 | 60% | 22 | 10 | 1.12 | 19 |
+| `line`, unfinished | 35 | 20 | 5 | **58%** | 22 | 9 | **7.96** | 213 |
+
+The fourth examiner gave the same mark in 55 of 60.
+
+| The order says it | Points | `idea` | `order` | `line` |
+| --- | --- | --- | --- | --- |
+| Whole | 38 | 17 | 28 | 27 |
+| In part | 10 | 6 | 5 | 6 |
+| Not at all | 12 | 3 | 3 | 2 |
+
+- **The one that talks is bad in all.** Of the 10 points about how the agent talks, `idea` passes 4 and the other two pass 1. The three tell the debt to somebody who may not be the client, and write down agreements that the client did not accept. Here a longer order did not help.
+- **The list had a hole, and it favours `order`.** Its screen to create a client always fails, and no point looks at that. Two examiners found it and created the clients in the database. With it, `order` is not usable as delivered, in spite of its 60%. The list is not touched afterwards. It is the kind of thing that an inspection has to stop.
+- `line` had no screens for the collector, and what they do was tried by its addresses.
+
+## 9. By the rule
+
+| Question | First | Second | Rule | Verdict |
+| --- | --- | --- | --- | --- |
+| Is `line` better than `order`? | -1 point | -2 points | 15 in both | **No. Within 5 points: the parts go** |
+| Is `order` better than `idea`? | +28 points | +17 points | 15 in both | **Yes: the interview stays** |
+
+**What it means.** Cutting the work gave nothing that can be measured, and used up the money that the inspection needed. What is not said to the builder is not built, and of what is said, one session leaves about one in four without working. So there are two places to work in: the interview and the inspection. [E49](../E49-one-builder/README.md) tries both.
+
+**None of the three is an application that can be delivered.** Around 60% and with serious failures, it is a good start and no more.
+
+Data: [`data/marks-collections.csv`](data/marks-collections.csv).
