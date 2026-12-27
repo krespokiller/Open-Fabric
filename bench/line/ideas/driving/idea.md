@@ -1,0 +1,1 @@
+I run a driving school. We have a handful of instructors and a couple of hundred students. The instructors keep their own paper diaries, students ring the desk to ask for a lesson, and at the end of the month I sit counting who has paid for what and what I owe each instructor. I want students to book their own lessons and the instructors to see their days on their phones.

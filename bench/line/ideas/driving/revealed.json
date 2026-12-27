@@ -1,0 +1,71 @@
+[
+ {
+  "what": "The header for repeated calls, the three calls that carry it, what identifies a repeated call, and the status of a repeat that gets the first thing back",
+  "rule": "r16",
+  "why": "Only the technical side can name a header and a status. What a repeat gets is only in the order"
+ },
+ {
+  "what": "What belongs to others is answered as what does not exist",
+  "rule": null,
+  "near": [
+   "r27"
+  ],
+  "why": "One status had to be chosen. It does not say what belongs to whom"
+ },
+ {
+  "what": "A lesson is booked, cancelled, done or missed; an exam is booked, passed or failed",
+  "rule": null,
+  "near": [
+   "r26",
+   "r31"
+  ],
+  "why": "Names of statuses"
+ },
+ {
+  "what": "A lesson can be booked, cancelled and marked, an exam booked and given a result, and which roles do each thing",
+  "rule": null,
+  "near": [
+   "r15",
+   "r18",
+   "r22"
+  ],
+  "why": "The table of calls"
+ },
+ {
+  "what": "A student has a gearbox, a birth date and credits; an instructor a gearbox and an hourly pay",
+  "rule": null,
+  "near": [
+   "r13",
+   "r14",
+   "r07"
+  ],
+  "why": "Names of fields"
+ },
+ {
+  "what": "The report has for each instructor the lessons done, the missed ones and the pay",
+  "rule": null,
+  "near": [
+   "r36",
+   "r39"
+  ],
+  "why": "Names of fields"
+ },
+ {
+  "what": "Names can repeat, texts are never cut, numbers are whole, times have to exist and start is before end, bodies have to be JSON objects, and what is not asked for is ignored",
+  "rule": null,
+  "near": [],
+  "why": "What a field accepts. The exam of hazards asks for refusals of this kind"
+ },
+ {
+  "what": "Lists come whole; the free hours and the exams of a student go earliest first",
+  "rule": null,
+  "near": [],
+  "why": "Shape of the answers, as the examiners read them"
+ },
+ {
+  "what": "The key is shown only on creation and is looked at before the role",
+  "rule": null,
+  "near": [],
+  "why": "Shape of the answers and order of 401 and 403"
+ }
+]

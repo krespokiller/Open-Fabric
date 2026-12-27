@@ -1,0 +1,102 @@
+[
+ {
+  "what": "The header for repeated calls, the calls that carry it, that the text and the caller identify the call, and that what is inside does not count for that",
+  "rule": "r11",
+  "why": "Only the technical side can name a header"
+ },
+ {
+  "what": "What a caller may not see is null",
+  "rule": null,
+  "near": [
+   "r33"
+  ],
+  "why": "The exams tell null from a missing field. It does not say who does not see what"
+ },
+ {
+  "what": "A repeated call that gets what is there answers with the status of the first time",
+  "rule": null,
+  "near": [
+   "r11"
+  ],
+  "why": "The exams accept it"
+ },
+ {
+  "what": "A service can be offered or not",
+  "rule": null,
+  "near": [
+   "r03",
+   "r04"
+  ],
+  "why": "Name of a field. What follows from it is only in the order"
+ },
+ {
+  "what": "An order can be express, has a day to bring the clothes, a day by which it should be ready, lines with a price and a count of pieces",
+  "rule": null,
+  "near": [
+   "r05",
+   "r13",
+   "r14",
+   "r15",
+   "r17"
+  ],
+  "why": "Names of fields. No limit and no way of counting days is said"
+ },
+ {
+  "what": "An order has a price and, apart, what has been taken for it minus what has been given back",
+  "rule": null,
+  "near": [
+   "r25",
+   "r26",
+   "r30"
+  ],
+  "why": "Meaning of two fields that the exams read after money moves. The order says it too"
+ },
+ {
+  "what": "The statuses of an order, that it can be cancelled, that the counter sends a day with each step, and who makes each call",
+  "rule": null,
+  "near": [
+   "r07",
+   "r22",
+   "r29"
+  ],
+  "why": "Names of statuses and the table of calls. The order says it too"
+ },
+ {
+  "what": "The month report sums the charged amounts of the orders that it counts",
+  "rule": null,
+  "near": [
+   "r34"
+  ],
+  "why": "Meaning of a field. Which orders it counts is not said"
+ },
+ {
+  "what": "Names can repeat",
+  "rule": null,
+  "near": [],
+  "why": "The exams can use the same name more than once"
+ },
+ {
+  "what": "What does not exist is the same when its id comes inside a body",
+  "rule": null,
+  "near": [],
+  "why": "The exams send such ids and have to be refused"
+ },
+ {
+  "what": "Texts are never cut, numbers are whole, days have to exist, bodies have to be JSON objects, and what is not asked for is ignored",
+  "rule": null,
+  "near": [],
+  "why": "What a field accepts. The exam of hazards asks for refusals of this kind"
+ },
+ {
+  "what": "Lists come whole",
+  "rule": null,
+  "near": [],
+  "why": "The examiners read them so"
+ },
+ {
+  "what": "The key is looked at before the role",
+  "rule": null,
+  "near": [],
+  "why": "Order of 401 and 403"
+ }
+]

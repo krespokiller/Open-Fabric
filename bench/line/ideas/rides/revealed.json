@@ -1,0 +1,103 @@
+[
+ {
+  "what": "The header for repeated calls, the call that carries it, that the text and the caller identify the call, and that what is inside does not count for that",
+  "rule": "r04",
+  "why": "Only the technical side can name a header"
+ },
+ {
+  "what": "There is a status for a ride that was never served",
+  "rule": "r15",
+  "why": "The exam reads the word, so it has to be written. When a ride gets it, and that it is final, is only in the order"
+ },
+ {
+  "what": "What a caller may not see is null",
+  "rule": null,
+  "near": [
+   "r14",
+   "r30"
+  ],
+  "why": "The exams tell null from a missing field. It does not say who does not see what"
+ },
+ {
+  "what": "A repeated call that gets what is there answers with the status of the first time",
+  "rule": null,
+  "near": [
+   "r04",
+   "r33"
+  ],
+  "why": "The exams expect that status"
+ },
+ {
+  "what": "The reference of a payout is what identifies it, whoever the driver and whatever the amount",
+  "rule": null,
+  "near": [
+   "r33"
+  ],
+  "why": "What identifies a call that comes again. What happens with a reference that comes twice is only in the order"
+ },
+ {
+  "what": "What belongs to others is answered as what does not exist",
+  "rule": null,
+  "near": [],
+  "why": "One status had to be chosen. The exams accept any refusal"
+ },
+ {
+  "what": "A person is on duty or not, a driver has seats, and a ride has seats",
+  "rule": null,
+  "near": [
+   "r06",
+   "r07",
+   "r09"
+  ],
+  "why": "Names of fields"
+ },
+ {
+  "what": "A ride has a fare, an amount to pay and a part of the driver; an account and a day report have these sums, and which rides each one counts",
+  "rule": null,
+  "near": [
+   "r26",
+   "r35"
+  ],
+  "why": "Names and meaning of fields. The shares, when something is owed and which day a ride belongs to are not said"
+ },
+ {
+  "what": "The statuses of a ride, the answers to an offer, the steps, that rides can be cancelled, and who makes each call",
+  "rule": null,
+  "near": [
+   "r11",
+   "r25",
+   "r27"
+  ],
+  "why": "Names of statuses and the table of calls. The order says it too"
+ },
+ {
+  "what": "Names can repeat",
+  "rule": null,
+  "near": [],
+  "why": "The exams can use the same name more than once"
+ },
+ {
+  "what": "What does not exist is the same when its id comes inside a body",
+  "rule": null,
+  "near": [],
+  "why": "The exams send such ids and have to be refused"
+ },
+ {
+  "what": "Texts are never cut, numbers are whole, days have to exist, bodies have to be JSON objects, and what is not asked for is ignored",
+  "rule": null,
+  "near": [],
+  "why": "What a field accepts. The exam of hazards asks for refusals of this kind"
+ },
+ {
+  "what": "Lists come whole",
+  "rule": null,
+  "near": [],
+  "why": "The examiners read them so"
+ },
+ {
+  "what": "The key is looked at before the role",
+  "rule": null,
+  "near": [],
+  "why": "Order of 401 and 403"
+ }
+]

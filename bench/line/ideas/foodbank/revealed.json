@@ -1,0 +1,77 @@
+[
+ {
+  "what": "The header for repeated calls, the two calls that carry it, what identifies a repeated call, and that a first answer is its status and body",
+  "rule": "r21",
+  "why": "Only the technical side can name a header. What a repeat gets is only in the order"
+ },
+ {
+  "what": "What a caller may not see is null",
+  "rule": "r03",
+  "why": "The exams tell null from a missing field. It does not say who does not see what"
+ },
+ {
+  "what": "What belongs to others is answered as what does not exist",
+  "rule": null,
+  "near": [],
+  "why": "One status had to be chosen. It does not say what belongs to whom"
+ },
+ {
+  "what": "An order is booked, collected, cancelled or missed, and which roles book, cancel and collect",
+  "rule": null,
+  "near": [
+   "r28",
+   "r31",
+   "r32",
+   "r33"
+  ],
+  "why": "Names of statuses and the table of calls"
+ },
+ {
+  "what": "A household has members, a last day, a note and points left; a product has points, a value and units available; a batch a best-before day; a session places",
+  "rule": null,
+  "near": [
+   "r01",
+   "r05",
+   "r06",
+   "r08",
+   "r16"
+  ],
+  "why": "Names of fields"
+ },
+ {
+  "what": "An order has points, a value and a contribution",
+  "rule": null,
+  "near": [
+   "r24",
+   "r25",
+   "r26"
+  ],
+  "why": "Names of fields"
+ },
+ {
+  "what": "The report counts households, orders and missed orders and adds up values and contributions",
+  "rule": null,
+  "near": [
+   "r36"
+  ],
+  "why": "Names of fields"
+ },
+ {
+  "what": "Names can repeat, texts are never cut, a note can be empty, numbers are whole, times have to exist and a start is before its end, bodies have to be JSON objects, and what is not asked for is ignored",
+  "rule": null,
+  "near": [],
+  "why": "What a field accepts. The exams ask for refusals and acceptances of this kind"
+ },
+ {
+  "what": "Lists come whole",
+  "rule": null,
+  "near": [],
+  "why": "The examiners read them so"
+ },
+ {
+  "what": "The key is shown only on creation and is looked at before the role",
+  "rule": null,
+  "near": [],
+  "why": "Shape of the answers and order of 401 and 403"
+ }
+]

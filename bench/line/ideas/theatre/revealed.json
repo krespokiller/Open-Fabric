@@ -1,0 +1,56 @@
+[
+  {
+    "what": "The header for repeated calls, the two calls that carry it, what identifies each one (the caller for an order, the customer in the address for money added), and that a refused call is not remembered",
+    "rule": "r16",
+    "near": ["r21"],
+    "why": "Only the technical side can name a header, and money is always added by the same caller. What happens with a repeated call is only in the order"
+  },
+  {
+    "what": "What a caller may not see is null",
+    "rule": null,
+    "near": ["r29"],
+    "why": "The exams tell null from a missing field. It does not say who does not see what"
+  },
+  {
+    "what": "An order is held, paid, cancelled or expired; it has a time until which the seats are kept and an amount given back",
+    "rule": null,
+    "near": ["r14", "r15", "r24", "r27"],
+    "why": "Names of statuses and fields. It says no time and no share"
+  },
+  {
+    "what": "A performance is scheduled or cancelled and counts its free seats; a seat is free, held or sold",
+    "rule": null,
+    "near": ["r06", "r26"],
+    "why": "Names of fields and statuses"
+  },
+  {
+    "what": "A person has a balance and may be a friend; a ticket has a code and is used or not",
+    "rule": null,
+    "near": ["r08", "r17", "r18", "r22", "r33"],
+    "why": "Names of fields"
+  },
+  {
+    "what": "The seats of an order and its tickets keep the order of the call; a paid order keeps its tickets",
+    "rule": null,
+    "near": ["r35"],
+    "why": "The exams read them so. It does not say what a ticket of a cancelled order is good for"
+  },
+  {
+    "what": "The report counts the tickets of paid orders, and those of them that are used",
+    "rule": null,
+    "near": ["r36", "r37", "r38"],
+    "why": "Meaning of two fields. It does not say in which month, what the income is or which performances count"
+  },
+  {
+    "what": "Row names are capital letters, with bounds for seats, rows and prices; a seat that is not there is a 404",
+    "rule": null,
+    "near": [],
+    "why": "What a field accepts. The exam of hazards asks for refusals of this kind"
+  },
+  {
+    "what": "Names can repeat, texts are never cut, what is not asked for is ignored, and lists come whole",
+    "rule": null,
+    "near": [],
+    "why": "What a field accepts and how the examiners read"
+  }
+]

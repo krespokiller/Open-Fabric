@@ -1,0 +1,43 @@
+[
+  {
+    "what": "The header for repeated calls, the two calls that carry it, that the text and the caller identify the call, that address and body are its content, that an answer given again has the same status and body, and that a refused call is not remembered",
+    "rule": "r11",
+    "why": "Only the technical side can name a header, and the exams ask for the same status. What happens with a repeated call and with other content is only in the order"
+  },
+  {
+    "what": "Who makes each call, and that the office makes the calls of reception",
+    "rule": null,
+    "near": ["r01", "r02", "r14"],
+    "why": "The table of calls. It does not say which role can make which role, nor whose stay a guest reaches"
+  },
+  {
+    "what": "A stay is booked, arrived, left or cancelled",
+    "rule": null,
+    "near": ["r10", "r21", "r32", "r36"],
+    "why": "Names of statuses"
+  },
+  {
+    "what": "The bill has three parts, a total, what is paid and what is due, which goes below zero when the campsite owes",
+    "rule": null,
+    "near": ["r19", "r29", "r30"],
+    "why": "Names and meaning of fields. It says no price and no limit"
+  },
+  {
+    "what": "The kinds of pitch, the three extras, payment and refund, and that no extra comes twice",
+    "rule": null,
+    "near": ["r12", "r13", "r24"],
+    "why": "Words that the fields accept. The order says it too"
+  },
+  {
+    "what": "A page of a day has arrivals, departures and a number of people who sleep",
+    "rule": null,
+    "near": ["r32", "r33"],
+    "why": "Names of fields. It does not say which stays are in each nor in what order"
+  },
+  {
+    "what": "Names can repeat, texts are never cut, numbers have bounds, days have to exist, what is not asked for is ignored, and lists come whole",
+    "rule": null,
+    "near": [],
+    "why": "What a field accepts and how the examiners read"
+  }
+]

@@ -1,0 +1,1 @@
+I help run a food bank from a hall in our neighbourhood. Households come to us, and volunteers do most of the work. Today people queue out in the street and everybody gets the same bag, whether they can use it or not. I want families to choose their food beforehand and come for it at a set time, and I want us to know what is on the shelves.
