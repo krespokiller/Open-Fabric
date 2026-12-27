@@ -62,7 +62,7 @@ The request to build is that of the arms of one session of E40. Up to 3 dollars 
 
 By the rule, which was written for the examination as it is:
 
-- **The long interview takes the place of the plain one: no.** 35 against 51. With the help, 89 against 67, it would. What was fixed before is the first, and so it is not taken. It is not needed either: [E52](../E52-show-it-built/README.md) gives more, with a fifth of the rounds.
+- **The long interview takes the place of the plain one: no.** 35 against 51. With the help, 89 against 67, it would. What was fixed before is the first, and so it is not taken. It is not needed either: [E52](../E52-show-it-built/README.md) gives more, with 8 rounds and ten short readings in place of 38 rounds.
 - **The inspection stays: no.** It gained nothing in either pair, and lost 2 in one. It wrote a list of more than five hundred lines saying that each thing had been seen to work, and did not see the branch that was missing, which its own order asks for. Whoever believes that it is finished does not find the fault by writing that it is finished. In [E46](../E46-break-and-repair/README.md), a session that was asked to break what others had made did find some.
 - **`whole` passes 80%: yes, 96%.**
 
