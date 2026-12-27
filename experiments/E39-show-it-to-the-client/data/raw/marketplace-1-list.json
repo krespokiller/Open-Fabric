@@ -1,0 +1,16 @@
+{
+  "ended": "done",
+  "minutes": 4.1,
+  "costUsd": 0.045205600000000006,
+  "turns": 19,
+  "output": 51804,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "largestContext": 94680,
+  "window": null,
+  "summaries": 0,
+  "auditHits": 0,
+  "database": "ofline_03817c61",
+  "says": "I wrote `FOR-THE-CLIENT.md` in the project root with 70 numbered points. I did not change anything else in the project. I worked from reading the code only. I did not run the server, because there is no database here, so the figures come from tracing the code by hand.\n\nThe points that matter most:\n\n- **Full refunds cost the workshop its commission.** On a 100-dollar order with delivery, the workshop ends 12.00 dollars below zero (point 1).\n- **A negative balance is hidden.** A workshop that owes the business shows 0, and the amount owed is shown nowhere (point 2).\n- **The 100-dollar rule needs the workshop, not a second office worker.** A claim above 100 needs the office and the workshop to both approve. The office has one shared code, so it cannot supply two approvals. Either side can also reject a claim after the other has approved it (points 5, 8, 10).\n- **Claims are not checked.** The reason is free text with no broken-item check, and no photo is asked for (points 12, 13).\n- **Delivery times are not checked.** The office can enter a future time, a time before the workshop marked the order sent, or a time far in the past. A wrong one cannot be corrected (points 23–26).\n- **The office cannot cancel orders.** Only the buyer or the workshop can, and only before the order is marked sent (points 28–31).\n\nThree things the brief says were decided are not in the code: a claim photo, a tracking number, and the payout warning. Points 13, 46 and 49 say so.\n\nTwo judgement calls on what to include:\n\n- I left out what the order already states (commission rates, 10- and 14-day periods, the 20-dollar minimum, the weekly payout limit) unless the software does something the order does not say.\n- Where the code stores something but never shows it, the point says so. For example, the time a claim was decided is kept but not shown (point 60)."
+}
