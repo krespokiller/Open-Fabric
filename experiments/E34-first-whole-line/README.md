@@ -1,12 +1,12 @@
 # E34: The first whole line, from an idea to an application that opens in a browser
 
-**Stage 0: yes. One session of Haiku, for about 30 cents, puts screens on a finished server, and a stranger does with them the 8 tasks of 8 in the two businesses. The servers stay whole. The screens are clear and plain, and nobody would call them beautiful.** The line itself, from the idea, comes next. Every experiment until now ends at a server that no client can see. The owner asks for a line that a person enters with an idea and leaves with everything. This is the first time that all of it is tried together, on a small scale, to find where it breaks before measuring anything.
+**Stage 0: yes. One session of Haiku, for about 30 cents, puts screens on a finished server, and a stranger does with them the 8 tasks of 8 in the two businesses. The servers stay whole. The screens are clear and plain, and nobody would call them beautiful.** **Stage 1: the whole line works from an idea of 110 words to an application in the browser, for about a dollar and 25 minutes, and what comes out cannot be trusted yet.** The servers pass 81, 76, 46 and 7% of the rules of their business, and 90% was asked. Stage 2 does not start. Every experiment until now ends at a server that no client can see. The owner asks for a line that a person enters with an idea and leaves with everything. This is the first time that all of it is tried together, on a small scale, to find where it breaks before measuring anything.
 
 | Field | Value |
 | --- | --- |
-| Status | Stage 0 `reported`. Stages 1 and 2 are a sketch. Proposed by the assistant on 2026-12-26 |
+| Status | Stage 0 and stage 1 `reported`, the causes pending. Stage 2 is a sketch and does not start. Proposed by the assistant on 2026-12-26 |
 | Kind | exploratory |
-| Dates | Stage 0: 2026-12-26 |
+| Dates | Stages 0 and 1: 2026-12-26 |
 | Theses | None yet |
 | Research questions | RQ2 Assembly |
 | Scope | Claude Code with Haiku, Next.js, businesses already used in [E33](../E33-chassis-or-sentence/README.md) |
@@ -121,9 +121,31 @@ Two readers who did not see each other marked the 36 rules in each order. They a
 - The readers say that what is lost most is an action that is repeated, the order of the lists, who sees what and what they are answered, and what happens to the rest when something changes.
 - **It does not say yet that the servers are wrong.** A builder may decide well what nobody said. The exams answer that.
 
+### Stage 1: the four applications (2026-12-26)
+
+All the data in [`data/stage1/applications.csv`](data/stage1/applications.csv).
+
+| | Salon 1 | Payments 1 | Salon 2 | Payments 2 |
+| --- | --- | --- | --- | --- |
+| Rules of the business that the server passes | 54 of 67 (81%) | 41 of 54 (76%) | 31 of 67 (46%) | 4 of 54 (7%) |
+| Hazards | 27 of 28 | 23 of 28 | 19 of 28 | 4 of 28 |
+| Tasks that a stranger did, confirmed by the server | 7 of 8 | 7 of 8 | not tried: it refused the sample data | 8 of 8 |
+| Rough treatment | lost | 19 of 20, 1 without judging | lost | none could be judged |
+| Cost of the three stations, dollars | 1.42 | 0.77 | 0.87 | 1.01 |
+| Minutes, without the talk | 28.9 | 21.4 | 23.6 | 27.1 |
+
+- **By the rule, stage 2 does not start.** It asked for 90% of the rules in the four, and none reaches it.
+- **The screens broke nothing:** each server fails exactly the same tests before and after them.
+- **The two tasks that failed are of the same kind.** The application had to refuse, let it through, and the user went away happy. When a rule is missing nothing looks broken. Using the application does not find it; an exam does, or somebody who knows the business.
+- **Payments 2 is a contradiction not explained yet:** 4 of 54 in the exam and 8 of 8 tasks done in the browser. Either something small and early brings down nearly every test, or our material is at fault. Until it is known, its 7% should not be read as the quality of that server.
+- The assistant expected 75% of the rules in the order (it was 44%), 80 to 85% in the servers (81, 76, 46 and 7) and 6 of 8 tasks (7, 7 and 8).
+
 ## 5. Deviations
 
-- The users were a larger model, Sonnet, and not the one that made the screens. It was not said in the design.
+- **The machine restarted on 2026-12-27 and its disk went back about 15 hours.** The four applications, their talks and orders, the reports of the users and the rough exam of the two salons are lost. What is here was written from the results already printed. The causes of the failures can no longer be proved on those servers.
+- The first start of the exams filled the disk with copies. They were started again, without dependencies, for the three applications whose copy was not whole.
+- Salon 2 had no user, because the script that fills it with sample data stopped at a refusal of the server.
+- In stage 0 too the users were a larger model, Sonnet, and not the one that made the screens. It was not said in the design.
 - One of the two users stopped the browser of the other by mistake. The other had finished.
 
 ## 6. Limits
