@@ -1,0 +1,16 @@
+{
+  "ended": "done",
+  "minutes": 5.9,
+  "costUsd": 0.09687979,
+  "turns": 9,
+  "output": 73620,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "largestContext": 121731,
+  "window": null,
+  "summaries": 0,
+  "auditHits": 0,
+  "database": "ofline_7c288f4c",
+  "says": "I wrote `FOR-THE-CLIENT.md` in the project root with 68 numbered statements, most costly first. I read every route and library file and did not change any code. I did not run the server, so each statement is from reading the code, not from a run. The one exception is the reminder-timing points, which I checked against the code paths only.\n\nThe most important findings:\n\n- **Money out:** an office cancellation refunds the whole deposit even when the client asked late. A professional can cancel any of her treatments before they start, for any reason, with a full refund.\n- **Missed visits:** a booking is marked a no-show automatically 15 minutes after its start unless the professional marks it done first. She can later change it to done, which adds commission.\n- **Waiting list:** a late client's time is not released to the waiting list at 15 minutes, as the workshop decided. The list only gets a time when a treatment is cancelled or moved. If the office cancels a sick professional's treatments, the list is filled into her day.\n- **Records:** month-end figures count full prices, not cash received, and they are never closed. The system keeps no history of who changed what.\n- **Fixed setup:** services, hours and names cannot be edited after creation. Nobody can be removed, and a lost personal link cannot be reissued.\n\nChoices I made:\n- I wrote \"the office's two people share one login code\" from the single admin key, since the order says the office signs in with its own key.\n- I left out limits the order already states, such as the 2-hour, 60-day and 3-appointment rules, except where the office is also bound by them, which the order does not say.\n- I did not include the idempotency header behaviour, since it only matters to the app and not to the owner."
+}
