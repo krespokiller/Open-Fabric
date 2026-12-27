@@ -76,7 +76,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E45 finished interface](../experiments/E45-finished-interface/README.md) | Exploratory, reported: taken, 21 of 24 blind answers | None | Finished pieces for the screens against a session of design that only receives advice |
 | [E46 break and repair](../experiments/E46-break-and-repair/README.md) | Exploratory, reported | None | One session breaks the server of a real order and another repairs what it found: from 73 to 77 of 92, nothing lost, and the rule asked for 78. **Not taken** |
 | [E47 simple screens](../experiments/E47-simple-screens/README.md) | Exploratory, reported: not taken, a tie | None | Simpler pieces, a guide of words and an inspector of screens, against the first pieces |
-| [E48 what people saw](../experiments/E48-what-people-saw/README.md) | Exploratory, designed, building | None | A session that puts right what people saw on the screens |
+| [E48 what people saw](../experiments/E48-what-people-saw/README.md) | Exploratory, reported: taken, 10 of 10 points and 75% of the pairs | None | A session that puts right what people saw on the screens |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |

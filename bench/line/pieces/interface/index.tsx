@@ -138,11 +138,11 @@ export function Pick({ label, find, value, onChange, ...rest }: { label: string;
   search.current = find;
   useEffect(() => { let off = false; setBusy(true); search.current(wait === value?.label ? '' : wait).then((x) => { if (!off) setFound(x); }).catch(() => { if (!off) setFound([]); }).finally(() => { if (!off) setBusy(false); }); return () => { off = true; }; }, [wait, value?.label]);
   const seen = value && !found.some((f) => f.value === value.value) ? [value, ...found] : found;
-  return <Select {...rest} label={label} placeholder={rest.placeholder ?? say(lang, 'Buscar por nombre', 'Search by name')} searchable clearable openOnFocus={false} clearButtonProps={{ 'aria-label': say(lang, 'Quitar', 'Clear') }} data={seen} value={value?.value ?? null} searchValue={words} onSearchChange={setWords} filter={({ options }) => options} nothingFoundMessage={busy ? say(lang, 'Buscando…', 'Searching…') : say(lang, 'No aparece con ese nombre', 'Nothing found')} rightSection={busy ? <Loader size={16} /> : undefined} maxDropdownHeight={320}
+  return <Select {...rest} label={label} placeholder={rest.placeholder ?? `${say(lang, 'Buscar', 'Search')} ${label.replace(/[¿?]/g, '').toLowerCase()}`} searchable clearable openOnFocus={false} clearButtonProps={{ 'aria-label': say(lang, 'Quitar', 'Clear') }} data={seen} value={value?.value ?? null} searchValue={words} onSearchChange={setWords} filter={({ options }) => options} nothingFoundMessage={busy ? say(lang, 'Buscando…', 'Searching…') : say(lang, 'No aparece con ese nombre', 'Nothing found')} rightSection={busy ? <Loader size={16} /> : undefined} maxDropdownHeight={320}
     onChange={(v) => onChange(seen.find((c) => c.value === v) ?? null)} renderOption={({ option }) => { const c = seen.find((x) => x.value === option.value); return <div><Text size="sm" fw={550}>{option.label}</Text>{c?.hint ? <Text size="xs" c="dimmed">{c.hint}</Text> : null}</div>; }} />;
 }
 
-/** The first column is the name of the row, and the whole row opens it. side: goes to the right on a phone. hidden: only on a wide screen. Four columns are plenty. */
+/** The first column is the name of the row, and the whole row opens it. right: a figure; on a phone it takes its name with it. side: goes to the right on a phone. hidden: only on a wide screen. Four columns are plenty. */
 export type Column<T> = { label: string; cell: (row: T) => ReactNode; right?: boolean; side?: boolean; hidden?: boolean };
 /** rows is null while they come: the same rows are drawn in grey, so nothing jumps when they arrive. */
 export function Records<T>({ rows, columns, id, open, empty, more, label }: { rows: T[] | null; columns: Column<T>[]; id: (row: T) => string; open?: (row: T) => string; empty: ReactNode; more?: () => void; label: string }) {
@@ -158,7 +158,7 @@ export function Records<T>({ rows, columns, id, open, empty, more, label }: { ro
       </Table></Table.ScrollContainer></div>
       <div className="of-cards" role="list" aria-label={label}>{seen.map((r, k) => {
         if (!r) return <div key={k} className="of-card">{grey(0, '60%')}{grey(1, '35%')}</div>;
-        const inside = <Group justify="space-between" wrap="nowrap" align="flex-start"><div style={{ minWidth: 0 }}><Text component="div" fw={600}>{first.cell(r)}</Text>{others.filter((c) => !c.side && !c.hidden).map((c) => <Text key={c.label} component="div" size="sm" c="dimmed">{c.cell(r)}</Text>)}</div><Stack gap={2} align="flex-end" style={{ flexShrink: 0 }}>{others.filter((c) => c.side).map((c) => <div key={c.label}>{c.cell(r)}</div>)}</Stack></Group>;
+        const inside = <Group justify="space-between" wrap="nowrap" align="flex-start"><div style={{ minWidth: 0 }}><Text component="div" fw={600}>{first.cell(r)}</Text>{others.filter((c) => !c.side && !c.hidden).map((c) => <Text key={c.label} component="div" size="sm" c="dimmed">{c.right ? `${c.label} ` : null}{c.cell(r)}</Text>)}</div><Stack gap={2} align="flex-end" style={{ flexShrink: 0 }}>{others.filter((c) => c.side).map((c) => <div key={c.label}>{c.cell(r)}</div>)}</Stack></Group>;
         return <div key={id(r)} role="listitem">{open ? <Link className="of-card" href={open(r)}>{inside}</Link> : <div className="of-card">{inside}</div>}</div>;
       })}</div>
       {more ? <Group justify="center" p="sm"><Button variant="subtle" onClick={more}>{say(lang, 'Ver más', 'More')}</Button></Group> : null}
@@ -171,10 +171,10 @@ export function State({ wrong, waits, children }: { wrong?: boolean; waits?: boo
   return wrong || waits ? <Badge color={wrong ? 'red' : 'yellow'} variant="light" size="lg" tt="none" fw={600} className={wrong ? 'of-wrong' : 'of-waits'}>{children}</Badge> : <Text component="span" inherit>{children}</Text>;
 }
 
-/** Above a list: the words that are searched, in the whole width, and in which state, all in sight. all is what is seen on entering: what is still open, not only the first state. */
-export function Find({ words, onWords, hint, states, state, onState }: { words?: string; onWords?: (words: string) => void; hint?: string; states?: { value: string; label: string; count?: number }[]; state?: string; onState?: (state: string) => void }) {
+/** Above a list: the words that are searched, in the whole width, and in which state, all in sight. all is what is seen on entering: what is still open, not only the first state. children: another filter, beside the search. */
+export function Find({ words, onWords, hint, states, state, onState, children }: { children?: ReactNode; words?: string; onWords?: (words: string) => void; hint?: string; states?: { value: string; label: string; count?: number }[]; state?: string; onState?: (state: string) => void }) {
   const { lang } = useContext(Place), name = hint ?? say(lang, 'Buscar por nombre', 'Search by name');
-  return <div className="of-find">{onWords ? <TextInput type="search" value={words ?? ''} onChange={(e) => onWords(e.currentTarget.value)} placeholder={name} aria-label={name} leftSection={<IconSearch size={18} aria-hidden />} /> : null}
+  return <div className="of-find"><div className="of-search">{onWords ? <TextInput type="search" value={words ?? ''} onChange={(e) => onWords(e.currentTarget.value)} placeholder={name} aria-label={name} leftSection={<IconSearch size={18} aria-hidden />} /> : null}{children}</div>
     {states?.length ? <div className="of-states" role="group" aria-label={say(lang, 'Estado', 'State')}>{states.map((s) => <button key={s.value} type="button" aria-pressed={s.value === state} onClick={() => onState?.(s.value)}>{s.label}{s.count ? <span>{s.count}</span> : null}</button>)}</div> : null}</div>;
 }
 

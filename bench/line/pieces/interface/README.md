@@ -33,6 +33,7 @@ They already do, and you do not have to think of: phone and wide screen, day and
 - A home that counts one kind of work and is silent about another that also waits.
 - An amount to be written without its currency.
 - Work that is halfway. What was sent and nobody has confirmed still waits: the count includes it, and the list opens on all that is open, not only on the first state.
+- The way back. The page of one thing has `back` to the list it came from.
 - What a list says from the point of view of nobody. In the book of the whole house, money that goes from one client to another neither comes in nor goes out: say from whom to whom, and leave the red and the green for the page of one of them.
 
 - First what waits for this person, then the list. Not a row of large figures.
