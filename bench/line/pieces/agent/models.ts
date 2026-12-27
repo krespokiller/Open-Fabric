@@ -35,12 +35,23 @@ export function claudeCode({ model = process.env.AGENT_MODEL || 'haiku', cwd = p
     let out = '', err = ''; c.stdout.on('data', (d) => (out += d)); c.stderr.on('data', (d) => (err += d)); c.on('error', fail);
     c.on('close', () => {
       let r: any; try { r = JSON.parse(out); } catch { return fail(new Error(`no answer from claude: ${err.slice(-200) || out.slice(-200)}`)); }
-      const answer = String(r.result ?? '').trim(), u = r.usage ?? {}, from = answer.indexOf('{"calls"'); let calls: Call[] = [];
-      if (from >= 0) try { calls = JSON.parse(answer.slice(from, answer.lastIndexOf('}') + 1)).calls.map((x: any, i: number) => ({ id: `c${parts.length}-${i}`, name: x.name, input: x.input ?? {} })); } catch { /* it goes back as a message, and it is looked at like any other */ }
+      const answer = String(r.result ?? '').trim(), u = r.usage ?? {}, calls: Call[] = asked(answer).map((x, i) => ({ id: `c${parts.length}-${i}`, name: x.name, input: x.input ?? {} }));
       done({ text: calls.length ? '' : answer.replace(/^YOU:\s*/, ''), calls, stopped: r.is_error ? 'error' : undefined, spent: { calls: 1, in: (u.input_tokens ?? 0) + (u.cache_read_input_tokens ?? 0) + (u.cache_creation_input_tokens ?? 0), out: u.output_tokens ?? 0, costUsd: r.total_cost_usd ?? 0 } });
     });
     c.stdin.end(`${text}\n\nWrite what YOU say or do now.`);
   });
+}
+
+/** The calls inside an answer in text: one object, several one after another, in a block of code or after some words. */
+export function asked(answer: string): { name: string; input: any }[] {
+  const out: { name: string; input: any }[] = [];
+  for (let i = answer.indexOf('{'); i >= 0; i = answer.indexOf('{', i + 1)) {
+    let deep = 0, inside = false, end = -1;
+    for (let j = i; j < answer.length; j++) { const c = answer[j]; if (inside) { if (c === '\\') j++; else if (c === '"') inside = false; } else if (c === '"') inside = true; else if (c === '{') deep++; else if (c === '}' && !--deep) { end = j; break; } }
+    if (end < 0) continue;
+    try { const o = JSON.parse(answer.slice(i, end + 1)); if (Array.isArray(o.calls)) out.push(...o.calls); else if (typeof o.name === 'string' && 'input' in o) out.push(o); else continue; i = end; } catch { /* braces that are not a call */ }
+  }
+  return out;
 }
 
 /** Answers written beforehand, for the checks: the same ones every time and without cost. */

@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { figures, turn } from '../line/pieces/agent/harness.ts';
-import { script } from '../line/pieces/agent/models.ts';
+import { asked, script } from '../line/pieces/agent/models.ts';
 
 const at = new Date('2026-12-28T15:00:00Z'), them = (text) => ({ from: 'person', text, at }), us = (text) => ({ from: 'us', text, at });
 function shop() {
@@ -54,3 +54,13 @@ test('when it is with a person of the business the agent is silent, and when it 
   assert.equal(r.say, ''); assert.ok(r.staff);
 });
 test('figures are the same written in any way', () => { assert.deepEqual(figures('$ 1.250.000, 1250000, 250 mil, 250k y 12'), ['1250000', '1250000', '250000', '250000']); });
+test('what was done is known in the next turn, and is not done twice', async () => {
+  const s = shop(), a = await go(s, script(asks, 'YES', 'Listo.'), [them('sí, para cuatro por 90.000')], { known: true }), m = script(asks, 'Ya la tiene.');
+  await go(s, m, [them('sí, para cuatro por 90.000'), us('Listo.'), them('gracias')], a.state);
+  assert.equal(s.made.length, 1); assert.ok(m.asked[0].system.includes(TERMS)); assert.match(JSON.stringify(m.asked[1]), /alreadyDone/);
+});
+test('calls written as text are found in any form', () => {
+  const one = { name: 'a', input: { t: 'x } y' } };
+  for (const t of [JSON.stringify({ calls: [one] }), `Voy.\n\`\`\`json\n${JSON.stringify({ calls: [one] })}\n\`\`\``, JSON.stringify(one)]) assert.deepEqual(asked(t), [one]);
+  assert.equal(asked(`${JSON.stringify({ calls: [one] })}\n${JSON.stringify({ calls: [one] })}`).length, 2); assert.deepEqual(asked('Son {dos} mesas'), []);
+});

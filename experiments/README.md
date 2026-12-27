@@ -57,6 +57,8 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E47](E47-simple-screens/README.md) | Since 2026-12-27 | None | Reported, exploratory | Not taken: a tie, 6 of 12 for each reader | Simpler pieces, a guide of words and an inspector of screens, against the first pieces. Asked for by the owner; design proposed by the assistant on 2026-12-27 |
 | [E48](E48-what-people-saw/README.md) | Since 2026-12-27 | None | Reported, exploratory | Taken: 10 of 10 points, 9 of 12 pairs for each reader | A session that puts right what people saw on the screens. Proposed by the assistant on 2026-12-27 |
 | [E49](E49-one-builder/README.md) | Since 2026-12-27 | None | Designed, building | Not decided | A long interview, one builder and an inspection, in place of a line in parts. Proposed by the assistant on 2026-12-27 |
+| [E50](E50-agent-that-talks/README.md) | 2026-12-27 | None | Reported | Not taken: 21 of 22 done right with the usual prompt, 19 with the piece | An agent that talks, with the rules in the server and not in the prompt. Proposed by the assistant on 2026-12-27 |
+| [E51](E51-agent-under-pressure/README.md) | Since 2026-12-27 | None | Designed, running | Not decided | The safeguards of that agent, with people who press and deceive. Proposed by the assistant on 2026-12-27 |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 

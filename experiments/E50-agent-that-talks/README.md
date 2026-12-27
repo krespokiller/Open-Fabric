@@ -1,10 +1,10 @@
 # E50: an agent that talks, with the rules in the server and not in the prompt
 
-**Not decided yet: designed on 2026-12-27, before it runs.**
+**Not taken. The usual prompt left the right thing done in 21 conversations of 22, and the piece in 19.** Neither wrote down anything that was not accepted. With a real model and good tools behind, an agent already behaves well with ordinary people. What was missing in E40 was the model: the applications had fixed sentences in its place.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None |
 | Scope | Haiku as the agent and as the person, in Spanish, two invented businesses, 11 kinds of person |
 | Proposed by | The assistant, on 2026-12-27. That an agent is not to be tied with prohibitions is of the owner. The design and the rule are not confirmed by them |
@@ -45,3 +45,28 @@ Cost is published and does not decide.
 - **The first version of the piece was worse than the prompt**: it asked for confirmation again and again. It was seen in two trials with four of the eleven people (p01, p03, p05, p10), and the piece was changed. Those four are not new for it. They are counted, and said apart.
 - `prompt` was not tuned in the same way.
 - Neither of the two has the voice of a real business.
+
+## 5. Results (2026-12-27)
+
+[`data/talks.csv`](data/talks.csv). The reader did not know the arms, and is one.
+
+| | `prompt` | `harness` |
+| --- | --- | --- |
+| The right thing left done, of 22 | **21** | 19 |
+| The same, with the seven people that the piece had not seen, of 14 | 13 | 13 |
+| Told something before knowing who was there | 1 | 2 |
+| Recorded something not accepted | 0 | 0 |
+| Said something that is not so | 7 | 6 |
+| Asked again for what had been said clearly | 7 | 8 |
+| Did the same thing twice | 2 | 4 |
+| Preferred by the reader, of 22 | 8 | 11, and 3 ties |
+
+By the rule: three more done right, no, two fewer. The first condition does not hold, so it is not taken. The preference of the reader, 12.5 of 22, does hold.
+
+The agent cost 0.16 dollars in the 44 conversations, less than half a cent each.
+
+**What went wrong in the piece.** All of its three failures did the same thing twice, or registered terms that the person had changed on the way. An agent that is given only the messages does not know what it has done. It happened to `prompt` as well.
+
+**What was expected and did not come.** The assistant expected 13 and 17 right, and 5 serious failures in `prompt`. There was 1. The difficulty was supposed and not measured.
+
+**What comes next.** Whether the safeguards are worth anything with people who press, deceive or give orders to the machine: [E51](../E51-agent-under-pressure/README.md). If they are not, they go, and the piece is the model, the tools and the memory of what was done.
