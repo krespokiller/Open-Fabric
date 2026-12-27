@@ -1,0 +1,9 @@
+business,arm,rules,rules_of,hazards,hazards_of,percent,lost,won
+salon,start,42,67,22,28,67.4,0,0
+salon,grid,60,67,28,28,92.6,1,25
+payouts,start,45,54,25,28,85.4,0,0
+payouts,grid,44,54,25,28,84.1,1,0
+lending,start,46,56,26,28,85.7,0,0
+lending,grid,45,56,26,28,84.5,1,0
+marketplace,start,38,55,22,28,72.3,0,0
+marketplace,grid,39,55,22,28,73.5,1,2

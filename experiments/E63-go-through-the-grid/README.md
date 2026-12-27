@@ -1,10 +1,10 @@
 # E63: go through the grid
 
-**Not decided yet: designed on 2026-12-27, before it runs.**
+**Not taken: two of its five lines are met and three are not. The mean goes from 77.7% to 83.7%, but nearly all of it is one server, salon-1, from 67% to 93%. The other three stay where they were. When a rule is put plainly before the client they do not let it pass. Most of what stays wrong still does not reach them.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses a station of the line |
 | Scope | Claude Code with Haiku, Next.js, one server of each of four businesses, a simulated client |
 | Proposed by | The assistant, on 2026-12-27. The owner has not confirmed it |
@@ -51,3 +51,46 @@ The four servers of E61, from the same start (as E59 left them), so its two arms
 
 - Reading 100 lines takes a person some ten minutes. A model does not get bored at line 60.
 - One server of each business, and used before.
+
+## 6. Results (2026-12-27)
+
+With the grid made in two sessions, and corrected with `correct.md`, because the door had not been taken when it ran. Rules and hazards together: [`data/marks.csv`](data/marks.csv).
+
+| Server | Start | With the grid | Lost | Won | Lines shown | Words of the client |
+| --- | --- | --- | --- | --- | --- | --- |
+| salon-1 | 67.4% | 92.6% | 1 | 25 | 112 | 768 |
+| payouts-1 | 85.4% | 84.1% | 1 | 0 | 65 | 302 |
+| lending-1 | 85.7% | 84.5% | 1 | 0 | 84 | 248 |
+| marketplace-1 | 72.3% | 73.5% | 1 | 2 | 74 | 256 |
+| **Mean** | **77.7%** | **83.7%** | | | | |
+
+| Asked for | Result | Met |
+| --- | --- | --- |
+| 6 points over the start | 6.01, without rounding | yes, by a hundredth |
+| 3 of 4 servers rise by 3 points or more | 1 | **no** |
+| At most 3 lost in each | 1 in each | yes |
+| 13 of the 25 rules shown plainly | 12 at most: of the 33 that were looked for, 12 are now fixed and none was shown plainly and left wrong | **no** |
+| 700 words at most, and 1.5 dollars | 768 in salon-1. 1.60 dollars, the first four grids included | **no** |
+
+The assistant expected 84%, 15 rules and 400 words.
+
+**Where the 33 rules stop now.** Two readers (sessions of another model) looked for the same ones as in E61:
+
+| Where | E61 | E63 |
+| --- | --- | --- |
+| Never tried, so not in the grid | 15, together with the next | 8 |
+| In the grid, and left out of the lines | | 2 |
+| In a line where the point cannot be seen | 10 | 11 |
+| Shown plainly, and the client let it pass | 0 | 0 |
+| Said by the client, and not built | 2 | 0 |
+| Fixed | 6 | 12 |
+
+- **The client is not what fails.** In 335 lines they let pass three that go against what they know, one of them doubtful.
+- **A line keeps the case that goes well.** The grid tries several variants of a thing, and the line says the expected one. The variant that is wrong is gone, and what is read looks right.
+- **The grid goes by what is done, and not by what is seen.** What a list shows, hides or in what order it comes is hardly tried.
+- **Some squares seem to say something else than what the application does.** It is the impression of a reader from the code, and it was not run.
+- **marketplace-1 has little left to win here.** 13 of its 22 failing tests ask for the contrary of what this same client had answered before. The mark is left as it is.
+
+**What it leaves for the line.** It is not taken as it was tried. The two repairs are in its two requests, for the next trial, which has to be on businesses that no one has looked at: these four are too well known by now.
+
+**Incidents.** The first four grids, in one session each, are told above. The marks of salon-1 were thrown away twice by the check that looks for a model out of its part, because an owner who marks lines says "the client is". It no longer looks at what already has the form of a mark, and the client was asked again.
