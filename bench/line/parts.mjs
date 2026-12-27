@@ -5,6 +5,15 @@ const JSON_FORM = '[{"part":"name in the language of the client","about":"what i
 
 export async function byParts({ say, taker, client, talk, keep, written }) {
   const reads = () => `# The conversation until now\n\n${written()}`;
+  // A task that is not one more turn of the talk goes after the conversation: said before it, the model goes on talking with the client.
+  const task = async (what, good, form) => {
+    for (let n = 0; n < 3; n++) {
+      const text = await say(taker, `# The conversation\n\n${written()}\n\n---\n\n# What you do now\n\nThe client does not read this. ${what}`);
+      if (good(text)) return text;
+    }
+    throw new Error(`${form} could not be read three times in a row`);
+  };
+  const cutIn = (text) => { try { const x = JSON.parse(text.slice(text.indexOf('['), text.lastIndexOf(']') + 1)); return Array.isArray(x) && x.length >= 3 && x.length <= 10 && x.every((y) => y.part && y.about) ? x : null; } catch { return null; } };
   const workshop = (text) => { talk.push({ who: 'Workshop', text }); keep(); };
   const answers = async (extra) => { talk.push({ who: 'Client', text: await client(extra) }); keep(); };
   const round = async (what, most) => {
@@ -18,9 +27,7 @@ export async function byParts({ say, taker, client, talk, keep, written }) {
   };
 
   await round('It is a large business and you will talk of it part by part. First get to know it whole: who takes part in it, what each one wants, what goes on from beginning to end. The details of each part come later.', 3);
-  const cut = await say(`${taker}\n\nYou know the business as a whole. Cut it in the parts that you will talk of with the client one by one, between 3 and 10, so that nothing of the business is left out, also what everybody takes for granted. Answer only with JSON: ${JSON_FORM}`, reads());
-  const parts = JSON.parse(cut.slice(cut.indexOf('['), cut.lastIndexOf(']') + 1));
-  if (!Array.isArray(parts) || parts.length < 1 || parts.length > 10 || parts.some((x) => !x.part || !x.about)) throw new Error('the parts cannot be read');
+  const parts = cutIn(await task(`You know the business as a whole. Cut it in the parts that you will talk of with the client one by one, between 3 and 10, so that nothing of the business is left out, also what everybody takes for granted. Answer only with JSON: ${JSON_FORM}`, cutIn, 'the list of parts'));
 
   let ended = 0;
   for (const x of parts) {
@@ -35,7 +42,7 @@ export async function byParts({ say, taker, client, talk, keep, written }) {
   const list = [{ part: 'General', about: 'Who takes part and what each one may do, and everything that touches several parts or none of them.' }, ...parts];
   for (const x of list) {
     const others = list.filter((y) => y !== x).map((y) => y.part).join(', ');
-    chapters.push(await say(`${taker}\n\nThe conversation is over and nothing more is asked. You write the order for the people who will build it, chapter by chapter. This is the chapter "${x.part}": ${x.about} The others are written apart: ${others}. Put in it everything that the client said of it, complete and exact, with every figure, limit and exception. Where the client corrected something, only the last word counts. Say apart what you decided yourself. Do not design the software. Write only the chapter, in Markdown, with its title at the second level.`, `# The conversation\n\n${written()}`));
+    chapters.push(await task(`The conversation is over and nothing more is asked. You write the order for the people who will build it, chapter by chapter. This is the chapter "${x.part}": ${x.about} The others are written apart: ${others}. Put in it everything that the client said of it, complete and exact, with every figure, limit and exception. Where the client corrected something, only the last word counts. Say apart what you decided yourself. Do not design the software. Write only the chapter, in Markdown, with its title at the second level.`, (text) => /^\s*##? /.test(text), `the chapter ${x.part}`));
   }
   return { order: chapters.join('\n\n'), parts: parts.map((x) => x.part), ended };
 }
