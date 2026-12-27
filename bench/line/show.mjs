@@ -25,7 +25,8 @@ for (const part of parts) {
   for (let turn = 0; turn < (v.marks ? 6 : 3) && !text; turn++) {
     const t = await say(who, `${before}${first}# What you have seen ${v.seen ? 'this time' : 'until now'}\n\n${seen}\n\n---\n\n# They show you now\n\n${part}\n\n---\n\n${long.length ? `You have already marked:\n\n${kept.join('\n')}\n\nThese lines of yours could not be read, because they have no number or more than 15 words. Say each one again, shorter, and nothing else:\n\n${long.join('\n')}` : 'Say what you answer, and nothing else.'}`);
     const fits = (l) => /^\W{0,3}(\d+|\+)\W{0,3} *:/.test(l) ? l.split(/\s+/).length <= 17 : /^ok\W*$/i.test(l);
-    if (!t || LEFT.test(t)) continue;
+    // An owner who marks lines does speak of 'the client': what gives away a model out of its part is only looked for in what has another form.
+    if (!t || (LEFT.test(t) && !(v.marks && t.split('\n').map((l) => l.trim()).filter(Boolean).every(fits)))) continue;
     if (!v.marks) { text = t; continue; }
     // What can be read stays, and only the rest is asked again.
     const lines = t.split('\n').map((l) => l.trim()).filter(Boolean); kept.push(...lines.filter((l) => fits(l) && !(long.length && /^ok\W*$/i.test(l)))); long = lines.filter((l) => !fits(l));
