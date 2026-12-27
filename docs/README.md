@@ -88,6 +88,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E57 calls that hold, again](../experiments/E57-calls-that-hold-again/README.md) | Exploratory, reported: rule not met in both; what was broken came back whole | None | The machine of the calls in two more applications |
 | [E58 talk and mark](../experiments/E58-talk-and-mark/README.md) | Exploratory, reported: 87 of 123, missed by two | None | A talk of 8 rounds before, and marks after |
 | [E59 calls, other businesses](../experiments/E59-calls-other-businesses/README.md) | Exploratory, designed | None | The machine of the calls in four other businesses |
+| [E60 tell the consequences](../experiments/E60-tell-the-consequences/README.md) | Exploratory, designed | None | The client is told what their correction stops, and chooses |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |
