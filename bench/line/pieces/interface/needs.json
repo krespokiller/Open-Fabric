@@ -1,0 +1,13 @@
+{
+  "@fontsource-variable/bricolage-grotesque": "6.0.0",
+  "@fontsource-variable/figtree": "6.0.0",
+  "@fontsource-variable/inter": "6.0.0",
+  "@fontsource-variable/source-serif-4": "6.0.0",
+  "@fontsource-variable/space-grotesk": "6.0.0",
+  "@mantine/core": "9.9.2",
+  "@mantine/hooks": "9.9.2",
+  "@mantine/modals": "9.9.2",
+  "@mantine/notifications": "9.9.2",
+  "@mantine/spotlight": "9.9.2",
+  "@tabler/icons-react": "3.62.0"
+}

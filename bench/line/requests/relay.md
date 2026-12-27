@@ -1,0 +1,1 @@
+A colleague began the part that is described below and had to stop in the middle. What they did is in this project. See first how far it got: what is there, what it does when it is started and what its checks say. Then go on from there until the part is complete. Keep what is good, and do not begin again.

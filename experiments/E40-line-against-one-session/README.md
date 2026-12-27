@@ -40,3 +40,10 @@ Until now the line made small businesses in two sessions. With [`fabric.mjs`](..
 - Two applications, one of each arm. It can show a large difference and nothing finer.
 - The orders and the applications belong to the owner and are not published. The marks are, by number.
 - The client is a model that knows what the owner said and what the assistant added.
+
+## 5. Changes to the line while it works
+
+Written on 2026-12-27, when both lines were still making modules, no screen had been made and nobody had examined any application, neither of the line nor of one session.
+
+- **A relay.** In the third application the module of the fees spent the 1.50 dollars of a station before it ended, and the line stopped. Now a station whose money or time runs out hands over to a fresh session, which goes on from what is there, up to two times. The limit of 8 dollars does not change.
+- **Finished pieces for the screens** ([E45](../E45-finished-interface/README.md)), from the first station of screens on. The arms of one session did not have them. So `line` against `order` compares the line whole, with what it brings, and does not say how much is of the parts and how much of the pieces.
