@@ -1,10 +1,10 @@
 # E40: is the line better than asking Claude Code for the same thing?
 
-**Not decided yet: designed on 2026-12-27, while the first two applications of the line are being built and before anybody has seen one.**
+**The line is not worth it, and one application is enough to know: the rule asks for 15 points more in both, and in the first it had one less than a single session with the same order, for 7.5 times the money.** What did count was the order: 28 points more than the bare idea. The second application is still being built.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `running`, exploratory: one of two applications examined |
 | Thesis | None yet |
 | Scope | Claude Code with Haiku, Next.js, two large applications that the owner of the project asked for, a simulated client |
 | Proposed by | The assistant, on 2026-12-27. The owner gave the ideas and has not confirmed the rule |
@@ -57,3 +57,26 @@ Written on 2026-12-27, after the line had finished the application of the reside
 - Each examiner has each application for themselves, with its own empty database, and can move its clock.
 - What the examiner could not try is left out of the count, and it is said how many.
 - The application of collections is examined in the same way when it is finished. The rule needs both.
+
+## 7. The first application: the residential complex (2026-12-27)
+
+| Arm | Works | Fails | Is not there | Works, of 60 | Points marked as serious that work, of 34 | Serious failures seen | Cost | Minutes |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `idea` | 21 | 22 | 17 | 35% | 13 | 8 | 1.04 | 18 |
+| `order` | 38 | 15 | 7 | 63% | 22 | 12 | 1.04 | 24 |
+| `line` | 37 | 17 | 6 | **62%** | 22 | 7 | **7.77** | 161 |
+
+The assistant expected 35, 50 and 70. It was right about the idea, and wrong about what matters.
+
+- **The line cannot be worth it any more**: the rule asks for 15 points more than `order` in both applications.
+- **The interview** gives 28 points here. It needs the second application.
+- `line` and `order` do not work in the same places: 6 points only in `order` and 5 only in `line`. Neither is a part of the other.
+- The examiners saw fewer serious failures in `line`. The list has repetitions, because two examiners may see the same one, and it was made without a fixed list. It is an indication and no more.
+- The fourth examiner gave the same mark in 50 of 60, and agreed on whether it works in 51 of 60. In what they repeated: `order` 15 of 20 and the others 13; `line` 14 against 15; `idea` 6 and 6. The difference between `line` and `order` is inside that noise.
+
+**Two things about the line that the examiners found:**
+
+- Several things work through an address and have no screen. The modules made them, and the sessions of screens, which come after, did not get to them.
+- The last station had 0.30 dollars left of the 8, spent 0.07 and said that it had not lived the day in the application. The modules spent the money.
+
+Data: [`data/marks-residential.csv`](data/marks-residential.csv).
