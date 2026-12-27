@@ -49,6 +49,17 @@ The test at the top of this page stays as it is: if an agent is writing common c
 
 The engine is not thrown away. It passes its gauge and an attacker, and its mechanisms are what a chassis is made of. No more is built on its sheet for now.
 
+## The line as it is today (2026-12-27)
+
+What exists in [`bench/line`](../bench/line) and works from end to end, with Haiku. It is not the factory of this page yet: it says which of its stations are filled and by what.
+
+| Station | What does it | What is known of it |
+| --- | --- | --- |
+| **Interview** | `talk.mjs`, the plain talk, or by parts for a large business (`--parts`) | The plain one takes 43% of a large business to the order, and by parts 71% with 38 to 50 rounds ([E41](../experiments/E41-interview-by-parts/README.md)). Two short forms do not keep the gain ([E43](../experiments/E43-short-interview-by-parts/README.md), [E44](../experiments/E44-one-more-round/README.md)). It is the weakest station |
+| **Plan, modules, screens, finish** | `fabric.mjs`: one session for each, and each goes on from what the one before left. A session whose money or time ends hands over to a fresh one | From an order that says everything, the builder passes 341 of 344 ([E38](../experiments/E38-house-standard/README.md)). Whether the parts beat one session is [E40](../experiments/E40-line-against-one-session/README.md), not decided |
+| **The paint shop** | [`pieces/interface`](../bench/line/pieces/interface/README.md): finished screen pieces on an open-source set (Mantine, MIT). The session puts them together and chooses the look of the business | [E45](../experiments/E45-finished-interface/README.md), not decided |
+| **Break and repair** | One session tries to break what the others believe finished, and another repairs what it saw | [E46](../experiments/E46-break-and-repair/README.md), not decided |
+
 ## The platform and the order
 
 On 2026-12-24 the owner corrected the first version of this page (translated from Spanish): "behind it, does not every client want the same? Webhooks, endpoints, interface, experience, good accessibility, good gestures, that it stays up to date, that it follows the latest trends, that it is not vulnerable, encryption: it is the same." The page spoke only of the rules, which are what changes. A car is first a platform.
