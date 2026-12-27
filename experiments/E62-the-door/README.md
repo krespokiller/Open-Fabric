@@ -1,10 +1,10 @@
 # E62: the door
 
-**Not decided yet: designed on 2026-12-27, before it runs.**
+**Not taken, by one of its five lines. With the door the mean of the eight goes from 68.8% to 79.3%, and without it to 62.2%: the two servers that fall to 5% and 17% stay at 83% and 78%. But where nothing fell, the door kept 23 of the 46 tests that the correction wins, and 85% was asked for. Its guide let through what the owner wanted to stop.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses a piece of the line |
 | Scope | Claude Code with Haiku, Next.js, the eight servers of [E39](../E39-show-it-to-the-client/README.md) and what their simulated clients answered |
 | Proposed by | The assistant, on 2026-12-27. The owner has not confirmed it |
@@ -55,3 +55,41 @@ Rules and hazards together, each server with its share, with the exam as it is.
 
 - Three of the falls that it was made for are among these servers or their sisters. It has to be repeated on others.
 - The exam is a program from before. It can only say that those of before go on; that the owner is well served is looked at by a reader.
+
+## 6. Results (2026-12-27)
+
+16 corrections, 2.27 dollars. Rules and hazards together, with the exam as it is: [`data/marks.csv`](data/marks.csv). The last column is the same server when the exam says that it knows the new version.
+
+| Server | Before | `plain` | `door` | Lost with `plain`, with `door` | Won with `plain`, with `door` | `door`, asked as a new program |
+| --- | --- | --- | --- | --- | --- | --- |
+| salon-1 | 56% | 64% | 65% | 0, 1 | 8, 10 | 5% |
+| salon-2 | 62% | 83% | 83% | 8, 8 | 28, 28 | 83% |
+| payouts-1 | 76% | 84% | 78% | 0, 0 | 7, 2 | 84% |
+| payouts-2 | 76% | 77% | 96% | 12, 0 | 13, 17 | 96% |
+| lending-1 | 80% | 85% | 77% | 5, 5 | 9, 3 | 79% |
+| lending-2 | 77% | 5% | 83% | 61, 6 | 0, 11 | 5% |
+| marketplace-1 | 67% | 17% | 78% | 46, 3 | 4, 12 | 15% |
+| marketplace-2 | 57% | 83% | 72% | 0, 0 | 22, 13 | 81% |
+| **Mean** | **68.8%** | **62.2%** | **79.3%** | | | |
+
+| Asked for | Result | Met |
+| --- | --- | --- |
+| With `door`, one server at most loses 8 or more | one, salon-2 | yes |
+| 8 points over the start, and not under `plain` | 10.5, and 17.1 over it | yes |
+| 85% of what `plain` wins where it does not fall | 23 of 46 | **no** |
+| In 6 of 8, what became required is asked through the door from who knows the new version, or there was none | not settled: see below | |
+| 3 dollars at most | 2.27 | yes |
+
+The assistant expected 82% and 68%, and that the fourth line would be the one in danger.
+
+**Why it wins less.** A reader (a session of another model) looked at what each session had put behind the door. There were 15 rules in seven servers. Four asked for a datum or a step that the call did not bring. **Five were about who may do something, how much or in what state, and of four of them a sensible owner would not want anybody to go through.** Six were of other kinds. In other servers the same kinds were refused to everybody, so each session drew the line in its own place. That fits payouts-1 and marketplace-2, where asking as a new program gives back most of what is missing. It does not explain lending-1.
+
+The guide of the piece said that a new permission also went through the door. That was wrong, and it was written by the assistant.
+
+**A fault of the piece.** To close a rule that nobody had met yet did nothing and said that it had. It is put right in the next cut, with a test. The piece as it was tried is in the commit `ba4a11e`.
+
+**What the owner sees.** In all of them an address of the office shows who goes through. In five of the seven the view was only partly right, for the fault above. In four, what went through was not marked.
+
+In one archive the closing text of the session named a folder of the machine, and it was replaced by `<work>`.
+
+**An incident with the instrument.** marketplace-1 did not start in its first exam, because its session had written in the project the port that the request of the trial used. The port was put back and it was examined again. The first attempt is not counted.

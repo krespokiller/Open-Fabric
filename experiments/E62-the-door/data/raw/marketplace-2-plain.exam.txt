@@ -1,0 +1,2 @@
+marketplace-exam: 44 of 55, fails t04 t14 t18 t19 t21 t23 t26 t27 t33 t37 t39
+marketplace-dangers: 25 of 28, fails h03 h04 h21

@@ -1,0 +1,2 @@
+salon-exam: 52 of 67, fails t12 t13 t20 t29 t41 t42 t44 t45 t49 t50 t54 t56 t61 t65 t66
+salon-dangers: 27 of 28, fails h09
