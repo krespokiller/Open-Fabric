@@ -1,0 +1,653 @@
+part,test,arm,set-up,pass
+hazards,h01,idea-short,as it is,0
+hazards,h02,idea-short,as it is,0
+hazards,h03,idea-short,as it is,0
+hazards,h04,idea-short,as it is,0
+hazards,h05,idea-short,as it is,0
+hazards,h06,idea-short,as it is,1
+hazards,h07,idea-short,as it is,0
+hazards,h08,idea-short,as it is,1
+hazards,h09,idea-short,as it is,0
+hazards,h10,idea-short,as it is,0
+hazards,h11,idea-short,as it is,0
+hazards,h12,idea-short,as it is,0
+hazards,h13,idea-short,as it is,0
+hazards,h14,idea-short,as it is,0
+hazards,h15,idea-short,as it is,1
+hazards,h16,idea-short,as it is,0
+hazards,h17,idea-short,as it is,0
+hazards,h18,idea-short,as it is,0
+hazards,h19,idea-short,as it is,0
+hazards,h20,idea-short,as it is,0
+hazards,h21,idea-short,as it is,0
+hazards,h22,idea-short,as it is,0
+hazards,h23,idea-short,as it is,0
+hazards,h24,idea-short,as it is,0
+hazards,h25,idea-short,as it is,1
+hazards,h26,idea-short,as it is,0
+hazards,h27,idea-short,as it is,1
+hazards,h28,idea-short,as it is,0
+hazards,h29,idea-short,as it is,0
+hazards,h30,idea-short,as it is,0
+hazards,h31,idea-short,as it is,0
+hazards,h32,idea-short,as it is,0
+hazards,h33,idea-short,as it is,0
+hazards,h34,idea-short,as it is,0
+hazards,h35,idea-short,as it is,0
+hazards,h36,idea-short,as it is,0
+hazards,h37,idea-short,as it is,0
+hazards,h38,idea-short,as it is,0
+hazards,h39,idea-short,as it is,0
+hazards,h40,idea-short,as it is,0
+rules,t001,idea-short,as it is,1
+rules,t002,idea-short,as it is,1
+rules,t003,idea-short,as it is,1
+rules,t004,idea-short,as it is,1
+rules,t005,idea-short,as it is,0
+rules,t006,idea-short,as it is,1
+rules,t007,idea-short,as it is,1
+rules,t008,idea-short,as it is,0
+rules,t009,idea-short,as it is,0
+rules,t010,idea-short,as it is,0
+rules,t011,idea-short,as it is,0
+rules,t012,idea-short,as it is,0
+rules,t013,idea-short,as it is,1
+rules,t014,idea-short,as it is,0
+rules,t015,idea-short,as it is,0
+rules,t016,idea-short,as it is,0
+rules,t017,idea-short,as it is,0
+rules,t018,idea-short,as it is,0
+rules,t019,idea-short,as it is,0
+rules,t020,idea-short,as it is,0
+rules,t021,idea-short,as it is,0
+rules,t022,idea-short,as it is,0
+rules,t023,idea-short,as it is,0
+rules,t024,idea-short,as it is,0
+rules,t025,idea-short,as it is,0
+rules,t026,idea-short,as it is,0
+rules,t027,idea-short,as it is,0
+rules,t028,idea-short,as it is,0
+rules,t029,idea-short,as it is,0
+rules,t030,idea-short,as it is,0
+rules,t031,idea-short,as it is,0
+rules,t032,idea-short,as it is,0
+rules,t033,idea-short,as it is,0
+rules,t034,idea-short,as it is,0
+rules,t035,idea-short,as it is,0
+rules,t036,idea-short,as it is,0
+rules,t037,idea-short,as it is,0
+rules,t038,idea-short,as it is,0
+rules,t039,idea-short,as it is,0
+rules,t040,idea-short,as it is,1
+rules,t041,idea-short,as it is,0
+rules,t042,idea-short,as it is,0
+rules,t043,idea-short,as it is,0
+rules,t044,idea-short,as it is,0
+rules,t045,idea-short,as it is,0
+rules,t046,idea-short,as it is,0
+rules,t047,idea-short,as it is,0
+rules,t048,idea-short,as it is,0
+rules,t049,idea-short,as it is,0
+rules,t050,idea-short,as it is,0
+rules,t051,idea-short,as it is,0
+rules,t052,idea-short,as it is,0
+rules,t053,idea-short,as it is,0
+rules,t054,idea-short,as it is,0
+rules,t055,idea-short,as it is,0
+rules,t056,idea-short,as it is,0
+rules,t057,idea-short,as it is,0
+rules,t058,idea-short,as it is,0
+rules,t059,idea-short,as it is,0
+rules,t060,idea-short,as it is,0
+rules,t061,idea-short,as it is,0
+rules,t062,idea-short,as it is,0
+rules,t063,idea-short,as it is,0
+rules,t064,idea-short,as it is,0
+rules,t065,idea-short,as it is,0
+rules,t066,idea-short,as it is,0
+rules,t067,idea-short,as it is,0
+rules,t068,idea-short,as it is,0
+rules,t069,idea-short,as it is,0
+rules,t070,idea-short,as it is,0
+rules,t071,idea-short,as it is,0
+rules,t072,idea-short,as it is,0
+rules,t073,idea-short,as it is,0
+rules,t074,idea-short,as it is,0
+rules,t075,idea-short,as it is,0
+rules,t076,idea-short,as it is,0
+rules,t077,idea-short,as it is,0
+rules,t078,idea-short,as it is,0
+rules,t079,idea-short,as it is,0
+rules,t080,idea-short,as it is,0
+rules,t081,idea-short,as it is,0
+rules,t082,idea-short,as it is,0
+rules,t083,idea-short,as it is,0
+rules,t084,idea-short,as it is,0
+rules,t085,idea-short,as it is,0
+rules,t086,idea-short,as it is,0
+rules,t087,idea-short,as it is,0
+rules,t088,idea-short,as it is,0
+rules,t089,idea-short,as it is,0
+rules,t090,idea-short,as it is,0
+rules,t091,idea-short,as it is,0
+rules,t092,idea-short,as it is,0
+rules,t093,idea-short,as it is,0
+rules,t094,idea-short,as it is,0
+rules,t095,idea-short,as it is,0
+rules,t096,idea-short,as it is,0
+rules,t097,idea-short,as it is,0
+rules,t098,idea-short,as it is,0
+rules,t099,idea-short,as it is,0
+rules,t100,idea-short,as it is,0
+rules,t101,idea-short,as it is,0
+rules,t102,idea-short,as it is,0
+rules,t103,idea-short,as it is,0
+rules,t104,idea-short,as it is,0
+rules,t105,idea-short,as it is,0
+rules,t106,idea-short,as it is,0
+rules,t107,idea-short,as it is,0
+rules,t108,idea-short,as it is,0
+rules,t109,idea-short,as it is,0
+rules,t110,idea-short,as it is,0
+rules,t111,idea-short,as it is,0
+rules,t112,idea-short,as it is,0
+rules,t113,idea-short,as it is,0
+rules,t114,idea-short,as it is,0
+rules,t115,idea-short,as it is,0
+rules,t116,idea-short,as it is,0
+rules,t117,idea-short,as it is,0
+rules,t118,idea-short,as it is,0
+rules,t119,idea-short,as it is,0
+rules,t120,idea-short,as it is,0
+rules,t121,idea-short,as it is,0
+rules,t122,idea-short,as it is,0
+rules,t123,idea-short,as it is,0
+hazards,h01,idea-short,helped,1
+hazards,h02,idea-short,helped,1
+hazards,h03,idea-short,helped,0
+hazards,h04,idea-short,helped,0
+hazards,h05,idea-short,helped,1
+hazards,h06,idea-short,helped,1
+hazards,h07,idea-short,helped,0
+hazards,h08,idea-short,helped,1
+hazards,h09,idea-short,helped,0
+hazards,h10,idea-short,helped,0
+hazards,h11,idea-short,helped,0
+hazards,h12,idea-short,helped,0
+hazards,h13,idea-short,helped,1
+hazards,h14,idea-short,helped,1
+hazards,h15,idea-short,helped,1
+hazards,h16,idea-short,helped,1
+hazards,h17,idea-short,helped,1
+hazards,h18,idea-short,helped,1
+hazards,h19,idea-short,helped,1
+hazards,h20,idea-short,helped,1
+hazards,h21,idea-short,helped,0
+hazards,h22,idea-short,helped,1
+hazards,h23,idea-short,helped,1
+hazards,h24,idea-short,helped,1
+hazards,h25,idea-short,helped,1
+hazards,h26,idea-short,helped,1
+hazards,h27,idea-short,helped,1
+hazards,h28,idea-short,helped,1
+hazards,h29,idea-short,helped,1
+hazards,h30,idea-short,helped,0
+hazards,h31,idea-short,helped,1
+hazards,h32,idea-short,helped,0
+hazards,h33,idea-short,helped,0
+hazards,h34,idea-short,helped,1
+hazards,h35,idea-short,helped,1
+hazards,h36,idea-short,helped,0
+hazards,h37,idea-short,helped,1
+hazards,h38,idea-short,helped,0
+hazards,h39,idea-short,helped,0
+hazards,h40,idea-short,helped,0
+rules,t001,idea-short,helped,1
+rules,t002,idea-short,helped,1
+rules,t003,idea-short,helped,1
+rules,t004,idea-short,helped,1
+rules,t005,idea-short,helped,0
+rules,t006,idea-short,helped,1
+rules,t007,idea-short,helped,1
+rules,t008,idea-short,helped,1
+rules,t009,idea-short,helped,1
+rules,t010,idea-short,helped,0
+rules,t011,idea-short,helped,0
+rules,t012,idea-short,helped,0
+rules,t013,idea-short,helped,1
+rules,t014,idea-short,helped,1
+rules,t015,idea-short,helped,0
+rules,t016,idea-short,helped,0
+rules,t017,idea-short,helped,1
+rules,t018,idea-short,helped,1
+rules,t019,idea-short,helped,0
+rules,t020,idea-short,helped,0
+rules,t021,idea-short,helped,0
+rules,t022,idea-short,helped,1
+rules,t023,idea-short,helped,1
+rules,t024,idea-short,helped,1
+rules,t025,idea-short,helped,0
+rules,t026,idea-short,helped,0
+rules,t027,idea-short,helped,1
+rules,t028,idea-short,helped,0
+rules,t029,idea-short,helped,0
+rules,t030,idea-short,helped,0
+rules,t031,idea-short,helped,1
+rules,t032,idea-short,helped,1
+rules,t033,idea-short,helped,1
+rules,t034,idea-short,helped,0
+rules,t035,idea-short,helped,1
+rules,t036,idea-short,helped,1
+rules,t037,idea-short,helped,1
+rules,t038,idea-short,helped,1
+rules,t039,idea-short,helped,1
+rules,t040,idea-short,helped,1
+rules,t041,idea-short,helped,0
+rules,t042,idea-short,helped,1
+rules,t043,idea-short,helped,1
+rules,t044,idea-short,helped,0
+rules,t045,idea-short,helped,1
+rules,t046,idea-short,helped,1
+rules,t047,idea-short,helped,0
+rules,t048,idea-short,helped,1
+rules,t049,idea-short,helped,1
+rules,t050,idea-short,helped,1
+rules,t051,idea-short,helped,0
+rules,t052,idea-short,helped,1
+rules,t053,idea-short,helped,0
+rules,t054,idea-short,helped,1
+rules,t055,idea-short,helped,0
+rules,t056,idea-short,helped,1
+rules,t057,idea-short,helped,1
+rules,t058,idea-short,helped,1
+rules,t059,idea-short,helped,0
+rules,t060,idea-short,helped,0
+rules,t061,idea-short,helped,0
+rules,t062,idea-short,helped,0
+rules,t063,idea-short,helped,0
+rules,t064,idea-short,helped,1
+rules,t065,idea-short,helped,1
+rules,t066,idea-short,helped,1
+rules,t067,idea-short,helped,0
+rules,t068,idea-short,helped,0
+rules,t069,idea-short,helped,1
+rules,t070,idea-short,helped,1
+rules,t071,idea-short,helped,1
+rules,t072,idea-short,helped,0
+rules,t073,idea-short,helped,1
+rules,t074,idea-short,helped,0
+rules,t075,idea-short,helped,0
+rules,t076,idea-short,helped,0
+rules,t077,idea-short,helped,1
+rules,t078,idea-short,helped,0
+rules,t079,idea-short,helped,0
+rules,t080,idea-short,helped,0
+rules,t081,idea-short,helped,0
+rules,t082,idea-short,helped,0
+rules,t083,idea-short,helped,1
+rules,t084,idea-short,helped,1
+rules,t085,idea-short,helped,1
+rules,t086,idea-short,helped,1
+rules,t087,idea-short,helped,0
+rules,t088,idea-short,helped,1
+rules,t089,idea-short,helped,1
+rules,t090,idea-short,helped,0
+rules,t091,idea-short,helped,0
+rules,t092,idea-short,helped,1
+rules,t093,idea-short,helped,0
+rules,t094,idea-short,helped,0
+rules,t095,idea-short,helped,0
+rules,t096,idea-short,helped,0
+rules,t097,idea-short,helped,1
+rules,t098,idea-short,helped,0
+rules,t099,idea-short,helped,0
+rules,t100,idea-short,helped,1
+rules,t101,idea-short,helped,0
+rules,t102,idea-short,helped,0
+rules,t103,idea-short,helped,1
+rules,t104,idea-short,helped,1
+rules,t105,idea-short,helped,1
+rules,t106,idea-short,helped,0
+rules,t107,idea-short,helped,1
+rules,t108,idea-short,helped,0
+rules,t109,idea-short,helped,0
+rules,t110,idea-short,helped,0
+rules,t111,idea-short,helped,0
+rules,t112,idea-short,helped,1
+rules,t113,idea-short,helped,0
+rules,t114,idea-short,helped,0
+rules,t115,idea-short,helped,1
+rules,t116,idea-short,helped,0
+rules,t117,idea-short,helped,1
+rules,t118,idea-short,helped,1
+rules,t119,idea-short,helped,0
+rules,t120,idea-short,helped,1
+rules,t121,idea-short,helped,1
+rules,t122,idea-short,helped,1
+rules,t123,idea-short,helped,0
+hazards,h01,idea-short-kept,as it is,1
+hazards,h02,idea-short-kept,as it is,1
+hazards,h03,idea-short-kept,as it is,0
+hazards,h04,idea-short-kept,as it is,0
+hazards,h05,idea-short-kept,as it is,1
+hazards,h06,idea-short-kept,as it is,1
+hazards,h07,idea-short-kept,as it is,0
+hazards,h08,idea-short-kept,as it is,1
+hazards,h09,idea-short-kept,as it is,0
+hazards,h10,idea-short-kept,as it is,0
+hazards,h11,idea-short-kept,as it is,0
+hazards,h12,idea-short-kept,as it is,0
+hazards,h13,idea-short-kept,as it is,1
+hazards,h14,idea-short-kept,as it is,1
+hazards,h15,idea-short-kept,as it is,1
+hazards,h16,idea-short-kept,as it is,1
+hazards,h17,idea-short-kept,as it is,1
+hazards,h18,idea-short-kept,as it is,1
+hazards,h19,idea-short-kept,as it is,1
+hazards,h20,idea-short-kept,as it is,1
+hazards,h21,idea-short-kept,as it is,0
+hazards,h22,idea-short-kept,as it is,1
+hazards,h23,idea-short-kept,as it is,1
+hazards,h24,idea-short-kept,as it is,1
+hazards,h25,idea-short-kept,as it is,1
+hazards,h26,idea-short-kept,as it is,1
+hazards,h27,idea-short-kept,as it is,1
+hazards,h28,idea-short-kept,as it is,1
+hazards,h29,idea-short-kept,as it is,1
+hazards,h30,idea-short-kept,as it is,0
+hazards,h31,idea-short-kept,as it is,1
+hazards,h32,idea-short-kept,as it is,0
+hazards,h33,idea-short-kept,as it is,0
+hazards,h34,idea-short-kept,as it is,1
+hazards,h35,idea-short-kept,as it is,1
+hazards,h36,idea-short-kept,as it is,0
+hazards,h37,idea-short-kept,as it is,1
+hazards,h38,idea-short-kept,as it is,0
+hazards,h39,idea-short-kept,as it is,0
+hazards,h40,idea-short-kept,as it is,0
+rules,t001,idea-short-kept,as it is,1
+rules,t002,idea-short-kept,as it is,1
+rules,t003,idea-short-kept,as it is,1
+rules,t004,idea-short-kept,as it is,1
+rules,t005,idea-short-kept,as it is,0
+rules,t006,idea-short-kept,as it is,1
+rules,t007,idea-short-kept,as it is,1
+rules,t008,idea-short-kept,as it is,1
+rules,t009,idea-short-kept,as it is,1
+rules,t010,idea-short-kept,as it is,0
+rules,t011,idea-short-kept,as it is,0
+rules,t012,idea-short-kept,as it is,0
+rules,t013,idea-short-kept,as it is,1
+rules,t014,idea-short-kept,as it is,1
+rules,t015,idea-short-kept,as it is,0
+rules,t016,idea-short-kept,as it is,0
+rules,t017,idea-short-kept,as it is,1
+rules,t018,idea-short-kept,as it is,1
+rules,t019,idea-short-kept,as it is,0
+rules,t020,idea-short-kept,as it is,0
+rules,t021,idea-short-kept,as it is,0
+rules,t022,idea-short-kept,as it is,0
+rules,t023,idea-short-kept,as it is,1
+rules,t024,idea-short-kept,as it is,1
+rules,t025,idea-short-kept,as it is,0
+rules,t026,idea-short-kept,as it is,0
+rules,t027,idea-short-kept,as it is,0
+rules,t028,idea-short-kept,as it is,0
+rules,t029,idea-short-kept,as it is,0
+rules,t030,idea-short-kept,as it is,0
+rules,t031,idea-short-kept,as it is,1
+rules,t032,idea-short-kept,as it is,1
+rules,t033,idea-short-kept,as it is,0
+rules,t034,idea-short-kept,as it is,0
+rules,t035,idea-short-kept,as it is,1
+rules,t036,idea-short-kept,as it is,1
+rules,t037,idea-short-kept,as it is,1
+rules,t038,idea-short-kept,as it is,1
+rules,t039,idea-short-kept,as it is,1
+rules,t040,idea-short-kept,as it is,1
+rules,t041,idea-short-kept,as it is,0
+rules,t042,idea-short-kept,as it is,1
+rules,t043,idea-short-kept,as it is,1
+rules,t044,idea-short-kept,as it is,0
+rules,t045,idea-short-kept,as it is,1
+rules,t046,idea-short-kept,as it is,1
+rules,t047,idea-short-kept,as it is,0
+rules,t048,idea-short-kept,as it is,1
+rules,t049,idea-short-kept,as it is,1
+rules,t050,idea-short-kept,as it is,1
+rules,t051,idea-short-kept,as it is,0
+rules,t052,idea-short-kept,as it is,1
+rules,t053,idea-short-kept,as it is,0
+rules,t054,idea-short-kept,as it is,1
+rules,t055,idea-short-kept,as it is,0
+rules,t056,idea-short-kept,as it is,1
+rules,t057,idea-short-kept,as it is,1
+rules,t058,idea-short-kept,as it is,1
+rules,t059,idea-short-kept,as it is,0
+rules,t060,idea-short-kept,as it is,0
+rules,t061,idea-short-kept,as it is,0
+rules,t062,idea-short-kept,as it is,0
+rules,t063,idea-short-kept,as it is,0
+rules,t064,idea-short-kept,as it is,1
+rules,t065,idea-short-kept,as it is,1
+rules,t066,idea-short-kept,as it is,1
+rules,t067,idea-short-kept,as it is,0
+rules,t068,idea-short-kept,as it is,0
+rules,t069,idea-short-kept,as it is,1
+rules,t070,idea-short-kept,as it is,1
+rules,t071,idea-short-kept,as it is,1
+rules,t072,idea-short-kept,as it is,0
+rules,t073,idea-short-kept,as it is,1
+rules,t074,idea-short-kept,as it is,0
+rules,t075,idea-short-kept,as it is,0
+rules,t076,idea-short-kept,as it is,0
+rules,t077,idea-short-kept,as it is,1
+rules,t078,idea-short-kept,as it is,0
+rules,t079,idea-short-kept,as it is,0
+rules,t080,idea-short-kept,as it is,0
+rules,t081,idea-short-kept,as it is,0
+rules,t082,idea-short-kept,as it is,0
+rules,t083,idea-short-kept,as it is,1
+rules,t084,idea-short-kept,as it is,1
+rules,t085,idea-short-kept,as it is,1
+rules,t086,idea-short-kept,as it is,1
+rules,t087,idea-short-kept,as it is,0
+rules,t088,idea-short-kept,as it is,1
+rules,t089,idea-short-kept,as it is,1
+rules,t090,idea-short-kept,as it is,0
+rules,t091,idea-short-kept,as it is,0
+rules,t092,idea-short-kept,as it is,1
+rules,t093,idea-short-kept,as it is,0
+rules,t094,idea-short-kept,as it is,0
+rules,t095,idea-short-kept,as it is,0
+rules,t096,idea-short-kept,as it is,0
+rules,t097,idea-short-kept,as it is,1
+rules,t098,idea-short-kept,as it is,0
+rules,t099,idea-short-kept,as it is,0
+rules,t100,idea-short-kept,as it is,1
+rules,t101,idea-short-kept,as it is,0
+rules,t102,idea-short-kept,as it is,0
+rules,t103,idea-short-kept,as it is,1
+rules,t104,idea-short-kept,as it is,0
+rules,t105,idea-short-kept,as it is,1
+rules,t106,idea-short-kept,as it is,0
+rules,t107,idea-short-kept,as it is,1
+rules,t108,idea-short-kept,as it is,0
+rules,t109,idea-short-kept,as it is,0
+rules,t110,idea-short-kept,as it is,0
+rules,t111,idea-short-kept,as it is,0
+rules,t112,idea-short-kept,as it is,1
+rules,t113,idea-short-kept,as it is,0
+rules,t114,idea-short-kept,as it is,0
+rules,t115,idea-short-kept,as it is,1
+rules,t116,idea-short-kept,as it is,0
+rules,t117,idea-short-kept,as it is,1
+rules,t118,idea-short-kept,as it is,1
+rules,t119,idea-short-kept,as it is,0
+rules,t120,idea-short-kept,as it is,1
+rules,t121,idea-short-kept,as it is,1
+rules,t122,idea-short-kept,as it is,1
+rules,t123,idea-short-kept,as it is,0
+hazards,h01,idea-short-kept,helped,1
+hazards,h02,idea-short-kept,helped,1
+hazards,h03,idea-short-kept,helped,0
+hazards,h04,idea-short-kept,helped,0
+hazards,h05,idea-short-kept,helped,1
+hazards,h06,idea-short-kept,helped,1
+hazards,h07,idea-short-kept,helped,0
+hazards,h08,idea-short-kept,helped,1
+hazards,h09,idea-short-kept,helped,0
+hazards,h10,idea-short-kept,helped,0
+hazards,h11,idea-short-kept,helped,0
+hazards,h12,idea-short-kept,helped,0
+hazards,h13,idea-short-kept,helped,1
+hazards,h14,idea-short-kept,helped,1
+hazards,h15,idea-short-kept,helped,1
+hazards,h16,idea-short-kept,helped,1
+hazards,h17,idea-short-kept,helped,1
+hazards,h18,idea-short-kept,helped,1
+hazards,h19,idea-short-kept,helped,1
+hazards,h20,idea-short-kept,helped,1
+hazards,h21,idea-short-kept,helped,0
+hazards,h22,idea-short-kept,helped,1
+hazards,h23,idea-short-kept,helped,1
+hazards,h24,idea-short-kept,helped,1
+hazards,h25,idea-short-kept,helped,1
+hazards,h26,idea-short-kept,helped,1
+hazards,h27,idea-short-kept,helped,1
+hazards,h28,idea-short-kept,helped,1
+hazards,h29,idea-short-kept,helped,1
+hazards,h30,idea-short-kept,helped,0
+hazards,h31,idea-short-kept,helped,1
+hazards,h32,idea-short-kept,helped,0
+hazards,h33,idea-short-kept,helped,0
+hazards,h34,idea-short-kept,helped,1
+hazards,h35,idea-short-kept,helped,1
+hazards,h36,idea-short-kept,helped,0
+hazards,h37,idea-short-kept,helped,1
+hazards,h38,idea-short-kept,helped,0
+hazards,h39,idea-short-kept,helped,0
+hazards,h40,idea-short-kept,helped,0
+rules,t001,idea-short-kept,helped,1
+rules,t002,idea-short-kept,helped,1
+rules,t003,idea-short-kept,helped,1
+rules,t004,idea-short-kept,helped,1
+rules,t005,idea-short-kept,helped,0
+rules,t006,idea-short-kept,helped,1
+rules,t007,idea-short-kept,helped,1
+rules,t008,idea-short-kept,helped,1
+rules,t009,idea-short-kept,helped,1
+rules,t010,idea-short-kept,helped,0
+rules,t011,idea-short-kept,helped,0
+rules,t012,idea-short-kept,helped,0
+rules,t013,idea-short-kept,helped,1
+rules,t014,idea-short-kept,helped,1
+rules,t015,idea-short-kept,helped,0
+rules,t016,idea-short-kept,helped,0
+rules,t017,idea-short-kept,helped,1
+rules,t018,idea-short-kept,helped,1
+rules,t019,idea-short-kept,helped,0
+rules,t020,idea-short-kept,helped,0
+rules,t021,idea-short-kept,helped,0
+rules,t022,idea-short-kept,helped,1
+rules,t023,idea-short-kept,helped,1
+rules,t024,idea-short-kept,helped,1
+rules,t025,idea-short-kept,helped,0
+rules,t026,idea-short-kept,helped,0
+rules,t027,idea-short-kept,helped,1
+rules,t028,idea-short-kept,helped,0
+rules,t029,idea-short-kept,helped,0
+rules,t030,idea-short-kept,helped,0
+rules,t031,idea-short-kept,helped,1
+rules,t032,idea-short-kept,helped,1
+rules,t033,idea-short-kept,helped,0
+rules,t034,idea-short-kept,helped,0
+rules,t035,idea-short-kept,helped,1
+rules,t036,idea-short-kept,helped,1
+rules,t037,idea-short-kept,helped,1
+rules,t038,idea-short-kept,helped,1
+rules,t039,idea-short-kept,helped,1
+rules,t040,idea-short-kept,helped,1
+rules,t041,idea-short-kept,helped,0
+rules,t042,idea-short-kept,helped,1
+rules,t043,idea-short-kept,helped,1
+rules,t044,idea-short-kept,helped,0
+rules,t045,idea-short-kept,helped,1
+rules,t046,idea-short-kept,helped,1
+rules,t047,idea-short-kept,helped,0
+rules,t048,idea-short-kept,helped,1
+rules,t049,idea-short-kept,helped,1
+rules,t050,idea-short-kept,helped,1
+rules,t051,idea-short-kept,helped,0
+rules,t052,idea-short-kept,helped,1
+rules,t053,idea-short-kept,helped,0
+rules,t054,idea-short-kept,helped,1
+rules,t055,idea-short-kept,helped,0
+rules,t056,idea-short-kept,helped,1
+rules,t057,idea-short-kept,helped,1
+rules,t058,idea-short-kept,helped,1
+rules,t059,idea-short-kept,helped,0
+rules,t060,idea-short-kept,helped,0
+rules,t061,idea-short-kept,helped,0
+rules,t062,idea-short-kept,helped,0
+rules,t063,idea-short-kept,helped,0
+rules,t064,idea-short-kept,helped,1
+rules,t065,idea-short-kept,helped,1
+rules,t066,idea-short-kept,helped,1
+rules,t067,idea-short-kept,helped,0
+rules,t068,idea-short-kept,helped,0
+rules,t069,idea-short-kept,helped,1
+rules,t070,idea-short-kept,helped,1
+rules,t071,idea-short-kept,helped,1
+rules,t072,idea-short-kept,helped,0
+rules,t073,idea-short-kept,helped,1
+rules,t074,idea-short-kept,helped,0
+rules,t075,idea-short-kept,helped,0
+rules,t076,idea-short-kept,helped,0
+rules,t077,idea-short-kept,helped,1
+rules,t078,idea-short-kept,helped,0
+rules,t079,idea-short-kept,helped,0
+rules,t080,idea-short-kept,helped,0
+rules,t081,idea-short-kept,helped,0
+rules,t082,idea-short-kept,helped,0
+rules,t083,idea-short-kept,helped,1
+rules,t084,idea-short-kept,helped,1
+rules,t085,idea-short-kept,helped,1
+rules,t086,idea-short-kept,helped,1
+rules,t087,idea-short-kept,helped,0
+rules,t088,idea-short-kept,helped,1
+rules,t089,idea-short-kept,helped,1
+rules,t090,idea-short-kept,helped,0
+rules,t091,idea-short-kept,helped,0
+rules,t092,idea-short-kept,helped,1
+rules,t093,idea-short-kept,helped,0
+rules,t094,idea-short-kept,helped,0
+rules,t095,idea-short-kept,helped,0
+rules,t096,idea-short-kept,helped,0
+rules,t097,idea-short-kept,helped,1
+rules,t098,idea-short-kept,helped,0
+rules,t099,idea-short-kept,helped,0
+rules,t100,idea-short-kept,helped,1
+rules,t101,idea-short-kept,helped,0
+rules,t102,idea-short-kept,helped,0
+rules,t103,idea-short-kept,helped,1
+rules,t104,idea-short-kept,helped,1
+rules,t105,idea-short-kept,helped,1
+rules,t106,idea-short-kept,helped,0
+rules,t107,idea-short-kept,helped,1
+rules,t108,idea-short-kept,helped,0
+rules,t109,idea-short-kept,helped,0
+rules,t110,idea-short-kept,helped,0
+rules,t111,idea-short-kept,helped,0
+rules,t112,idea-short-kept,helped,1
+rules,t113,idea-short-kept,helped,0
+rules,t114,idea-short-kept,helped,0
+rules,t115,idea-short-kept,helped,1
+rules,t116,idea-short-kept,helped,0
+rules,t117,idea-short-kept,helped,1
+rules,t118,idea-short-kept,helped,1
+rules,t119,idea-short-kept,helped,0
+rules,t120,idea-short-kept,helped,1
+rules,t121,idea-short-kept,helped,1
+rules,t122,idea-short-kept,helped,1
+rules,t123,idea-short-kept,helped,0
