@@ -25,7 +25,9 @@ async function calls(project, file, admin, port) {
     let up = false;
     for (let i = 0; i < 120 && !up; i++) { up = await fetch(`${base}/health`).then((r) => r.ok, () => false); if (!up) await new Promise((go) => { setTimeout(go, 500); }); }
     if (!up) throw new Error(`${project} does not start`);
-    return read(spawnSync('node', [path.resolve(file), base], { cwd: '/', encoding: 'utf8', env: few, timeout: 180000, maxBuffer: 1e8 }).stdout ?? '');
+    const run = spawnSync('node', [path.resolve(file), base], { cwd: '/', encoding: 'utf8', env: few, timeout: 900000, maxBuffer: 1e8 }); // some wait for something to expire
+    if (run.error) throw new Error(`the calls did not end on ${project}: ${run.error.message}`); // half a list would look like broken calls
+    return read(run.stdout ?? '');
   } finally { process.kill(-app.pid); await new Promise((go) => { setTimeout(go, 1500); }); }
 }
 
