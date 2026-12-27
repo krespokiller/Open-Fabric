@@ -1,10 +1,10 @@
 # E46: can the line find and repair its own faults?
 
-**Not decided yet: designed on 2026-12-27. The session that breaks had already ended; the one that repairs has not begun.**
+**Not taken, by one check: the server goes from 73 to 77 of 92, and the rule asked for 78. Nothing is lost, and the worst fault, a deposit credited twice, is gone. The one that repairs puts right all that it is told; the one that breaks finds a third.**
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None |
 | Scope | Claude Code with Haiku, one server of a large application that moves money |
 | Proposed by | The assistant, on 2026-12-27. The owner has not confirmed it |
@@ -26,7 +26,25 @@ The two stations enter the line if the server passes at least 5 checks more than
 
 **What the assistant expects:** 78, just on the line.
 
-## 4. Limits known before
+## 4. Results (2026-12-27)
+
+[`data/checks.csv`](data/checks.csv), by number of the check.
+
+| Server | Pass, of 92 | Won | Lost | Dollars | Minutes |
+| --- | --- | --- | --- | --- | --- |
+| As it was delivered | 73 | | | | |
+| Broken and repaired by the line | **77** | 4 | 0 | 0.47 + 0.67 | 8 + 9 |
+| Repaired with the list of the examiner from outside | 86 | 13 | 0 | 0.68 and the examiner | |
+
+By the rule: at least 78, **no, 77**. At most one lost, yes. Less than 1.20 dollars, yes, 1.14. **It is not taken.** The assistant expected 78.
+
+- **To repair is not the problem.** All the findings of the first station that touch the exam pass now, and none of what worked was broken, in this case and in the one of the list from outside.
+- **To find is.** The one that breaks named 4 of the 14 points as findings. Another it saw and left among the questions, because the order does not say it, and so nobody repaired it. It took for good two things that the order forbids or asks for.
+- It costs more than the server itself (0.98), and it does take away the only fault that would have given money away.
+
+**What it chooses.** The way to repair stays as it is. To find needs something else: more than one that breaks, each with a different eye, or checks that the workshop writes from the order before there is any code. Neither has been tried here.
+
+## 5. Limits known before
 
 - One application and one session of each.
 - 80 of the 92 checks were written before looking at the code, and 12 after. The rule counts all.

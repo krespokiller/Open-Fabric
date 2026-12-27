@@ -74,7 +74,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E43 short interview by parts](../experiments/E43-short-interview-by-parts/README.md) | Exploratory, reported | None | In 8 rounds and 8 cents, 55% arrives whole: 42% of what the long one gains, and the rule asked for 60%. **Not taken** |
 | [E44 one more round](../experiments/E44-one-more-round/README.md) | Exploratory, reported | None | A second round for each part brings nothing: 54.0% against 54.8%, and more against the client. **Not taken** |
 | [E45 finished interface](../experiments/E45-finished-interface/README.md) | Exploratory, designed, building | None | Finished pieces for the screens against a session of design that only receives advice |
-| [E46 break and repair](../experiments/E46-break-and-repair/README.md) | Exploratory, designed, building | None | One session breaks the server of a real order and another repairs what it found |
+| [E46 break and repair](../experiments/E46-break-and-repair/README.md) | Exploratory, reported | None | One session breaks the server of a real order and another repairs what it found: from 73 to 77 of 92, nothing lost, and the rule asked for 78. **Not taken** |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |

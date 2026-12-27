@@ -53,7 +53,7 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E43](E43-short-interview-by-parts/README.md) | Since 2026-12-27 | None | Reported (exploratory) | Not taken | In 8 rounds and 8 cents, 55% arrives whole: 42% of what the long one gains, and the rule asked for 60%. Proposed by the assistant on 2026-12-27 |
 | [E44](E44-one-more-round/README.md) | Since 2026-12-27 | None | Reported (exploratory) | Not taken | A second round for each part brings nothing: 54.0% against 54.8%, and more against the client. Proposed by the assistant on 2026-12-27 |
 | [E45](E45-finished-interface/README.md) | Since 2026-12-27 | None | Designed, building | Not decided | Finished pieces for the screens against a session of design that only receives advice. Proposed by the assistant on 2026-12-27 |
-| [E46](E46-break-and-repair/README.md) | Since 2026-12-27 | None | Designed, building | Not decided | One session breaks the server of a real order and another repairs what it found. Proposed by the assistant on 2026-12-27 |
+| [E46](E46-break-and-repair/README.md) | Since 2026-12-27 | None | Reported (exploratory) | Not taken | One session breaks the server of a real order and another repairs what it found: from 73 to 77 of 92, nothing lost, and the rule asked for 78. Proposed by the assistant on 2026-12-27 |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 
