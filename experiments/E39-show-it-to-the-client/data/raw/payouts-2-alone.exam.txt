@@ -1,0 +1,2 @@
+payouts-exam: 39 of 54, fails t14 t18 t20 t21 t22 t23 t24 t28 t29 t43 t49 t50 t51 t53 t54
+payouts-dangers: 22 of 28, fails h05 h09 h13 h17 h18 h28
