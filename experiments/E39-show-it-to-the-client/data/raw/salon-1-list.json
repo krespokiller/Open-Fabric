@@ -1,0 +1,16 @@
+{
+  "ended": "done",
+  "minutes": 4.6,
+  "costUsd": 0.05050645,
+  "turns": 10,
+  "output": 57594,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "largestContext": 98044,
+  "window": null,
+  "summaries": 0,
+  "auditHits": 0,
+  "database": "ofline_4b4fea6d",
+  "says": "I wrote `FOR-THE-CLIENT.md` at the project root with 70 numbered statements, most costly first. I changed nothing else. I checked everything by reading the code, not by running the server.\n\nThe statements that matter most:\n\n- **Results are final and unchecked.** Nobody can change a done or no-show mark, and only the professional's mark counts. A mark of done earns commission even if the client did not come.\n- **Unmarked appointments fall through.** If nobody marks one, its deposit is neither kept nor refunded, and it is in no report.\n- **Moving avoids the late-cancel loss.** A client can move an appointment any number of times, free, and keep the deposit. A move can also put it in another salon or another month's report.\n- **Credit has no controls.** The office can add any amount without any check, it cannot be reversed, and no record shows who added it.\n- **Sign-ins are looser than the order.** There is no limit on office sign-ins, and each one has full office power. An office sign-in that signs out is gone for good. Personal links work on any number of phones and are not one-time. No text-message code is sent, and the system sends no messages at all.\n- **Services, salons and people cannot be corrected.** A typo in a service price or a salon's room count stays. A professional's day off cannot be entered.\n\nWhere the software differs from the order, I wrote the software's behaviour, since that is what the owner needs to know. Examples are the unlimited office sign-ins, the one-time link, and the missing text-message code. I also wrote a few things the order does not mention, such as overlapping bookings for one client, back-to-back appointments, and a blocked client losing the right to join a waiting list.\n\nTwo things to check before the owner reads it:\n\n- Items 10, 52, 54 and 65 are behaviour the owner may already have a view on, such as free moves, back-to-back bookings, and clients seeing every professional's hours. The order is silent on them, so the owner should confirm them.\n- Item 66 says professionals can see the price list, which sits uneasily with the order's \"she never sees money\". It is listed as it is in the code."
+}
