@@ -1,0 +1,18 @@
+{
+  "ended": "done",
+  "minutes": 4.3,
+  "waitedForAccount": 0,
+  "limitCuts": 0,
+  "costUsd": 0.044850259999999996,
+  "turns": 8,
+  "output": 54210,
+  "models": [
+    "claude-haiku-5-5"
+  ],
+  "largestContext": 89694,
+  "window": null,
+  "summaries": 0,
+  "auditHits": 0,
+  "database": "ofline_f7b222ca",
+  "says": "I wrote `FOR-THE-CLIENT.md` in the project root with 72 numbered sentences. I changed nothing else. I worked from reading the code only; I did not run the server or a database.\n\nThe most costly items to have wrong:\n\n- **No delivery fee (1).** The brief says delivery is charged separately, but the code sets it to $0.00 on every order.\n- **No place to record refunds (2–3).** The brief says the office records each refund it sends. No such call exists, and the buyer's \"refunded\" figure rises on acceptance or cancellation whether or not money has moved.\n- **Delivery time is unchecked (4–8).** The office's typed time is not compared with when the order was placed or sent. A future time is accepted, and so is one more than 14 days old, which makes payment due at once.\n- **Full claim leaves the workshop owing commission (9).** On a $100 order, a full accepted claim leaves the workshop $12 short. Nothing collects that debt.\n- **Undecided claims hold money forever (11).** Nothing decides a claim automatically.\n- **Payments (26–37).** Payments are manual, can go to a workshop with no payment method, and count as paid before anyone marks them sent. Neither a payment nor the \"sent\" mark can be undone.\n- **Missing messages (38–39).** The application sends no reminders and no late warnings.\n\nI left out a few things because the brief already states them, and I dropped one candidate: a note that product price history is not kept. That would be wrong, because orders keep the price they were placed at."
+}
