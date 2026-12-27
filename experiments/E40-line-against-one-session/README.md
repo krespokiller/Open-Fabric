@@ -90,3 +90,7 @@ Data: [`data/marks-residential.csv`](data/marks-residential.csv).
 | Not at all | 15 | 5 | 5 | 3 |
 
 Of the 22 points that do not work in `order`, 16 were not said, or not whole. What comes next is [E49](../E49-one-builder/README.md).
+
+## 8. The second application: loans and collections (2026-12-27)
+
+Written before any mark: **the line did not finish it.** After 10 stations, 213 minutes and 7.96 of its 8 dollars, the screens of the collector and the last station were missing, and it stopped. What it had is what is examined, because that is what its owner would have in hands. The two of one session finished: 1.12 dollars and 19 minutes with the order, 1.04 and 23 with the idea. It is examined as the first, with names by lot and four examiners.
