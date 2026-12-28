@@ -2,15 +2,16 @@
 // with the words of the order or with a question. The client answers it by numbers, and the order takes the answers as the last word.
 //   node sheet.mjs --talk DIR --client FILE --out DIR [--annex FILE] [--model haiku] [--client-model haiku] [--most 80] [--max-cost-usd 0.3] [--remember] [--first]
 // --first puts before the rest what stops most when it is guessed badly: whom each limit binds, and what the workshop put in the order by itself. And at the end, what nobody asked.
+// With --ask it only writes the questions, for a person to answer them (person.mjs), and --client is not needed.
 // Leaves OUT/squares.md, OUT/questions.md, OUT/sheet.md (questions and answers), OUT/order.md (the order of the talk with the answers) and OUT/sheet.json.
 // A person can take the place of the client: it is only text that comes and goes.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { byLines, inFront, readAnswers, readSheet, redLine } from './marks.mjs';
+import { byLines, inFront, readAnswers, readSheet, redLine, withAnswers } from './marks.mjs';
 import { clientOf, LEFT, remember, voices } from './voice.mjs';
 
-const { values: v } = parseArgs({ options: { talk: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, annex: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'client-model': { type: 'string' }, most: { type: 'string', default: '80' }, 'max-cost-usd': { type: 'string', default: '0.3' }, remember: { type: 'boolean', default: false }, first: { type: 'boolean', default: false } } });
+const { values: v } = parseArgs({ options: { talk: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, annex: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'client-model': { type: 'string' }, most: { type: 'string', default: '80' }, 'max-cost-usd': { type: 'string', default: '0.3' }, remember: { type: 'boolean', default: false }, first: { type: 'boolean', default: false }, ask: { type: 'boolean', default: false } } });
 const out = path.resolve(v.out), read = (f) => fs.readFileSync(f, 'utf8').trim(), ACTS = v.first ? 28 : 20, MOST = Number(v.most) - (v.first ? 25 : 0);
 if (fs.existsSync(out)) { console.error(`${out} exists`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
@@ -72,6 +73,12 @@ if (v.first) parts = inFront(parts, [['Who each limit is for', first[0]], ['How 
 const numbered = (asks) => asks.map((q) => `${q.n}. ${q.text}`).join('\n');
 fs.writeFileSync(path.join(out, 'questions.md'), `${parts.map((p) => `## ${p.title}\n\n${numbered(p.asks)}`).join('\n\n')}\n`);
 
+if (v.ask) { // a person answers, and person.mjs puts what they say in the order
+  fs.writeFileSync(path.join(out, 'parts.json'), JSON.stringify(parts, null, 2));
+  fs.writeFileSync(path.join(out, 'sheet.json'), JSON.stringify({ actions: actions.length, open: open.length, parts: parts.length, questions: parts.reduce((a, p) => a + p.asks.length, 0), ...spent }, null, 2));
+  process.exit(0);
+}
+
 const who = (words) => `${clientOf(read(v.client))}
 
 ---
@@ -104,27 +111,8 @@ if (v.first) {
   const t = await say(`${ROLE}\n\n${RED}`, `# The order\n\n${byLines(order)}\n\n---\n\n# The answers of the client\n\n${said.map((q) => `${q.n}. ${q.text}\n   **${q.answer}**`).join('\n')}`);
   clean = redLine(order, t); for (const n of t.match(/^\W*NO RULE\W*:(.*)$/m)?.[1].match(/\d+/g) ?? []) none.add(Number(n));
 }
-const known = said.filter((x) => /[\p{L}\d]/u.test(x.answer) && !none.has(x.n));
-const byPart = (list, bare) => parts.map((p) => ({ title: p.title, asks: list.filter((x) => x.part === p.title) })).filter((p) => p.asks.length)
-  .map((p) => `### ${p.title}\n\n${p.asks.map((q) => (bare ? `- ${q.text}` : `- ${q.text}\n  **${q.answer}**`)).join('\n')}`).join('\n\n');
-fs.writeFileSync(path.join(out, 'sheet.md'), `${byPart(said)}\n`);
-fs.writeFileSync(path.join(out, 'order.md'), `${clean.text}
-
-## What the client answered afterwards
-
-Asked one by one before building, in their words. It is the last word: where it says something else than what is above, this counts.
-
-${byPart(known)}
-
-## What the client has ${v.first ? 'no rule for' : 'never thought about'}
-
-They were asked this too, and had no ${v.first ? 'rule' : 'answer'}. Decide it in the way that lets people do more. If the order above asks for something that is in this list as a condition, a limit or a step, it was an idea of the workshop and not of the client: it is offered, and nobody is turned away for not meeting it.
-
-${byPart(said.filter((x) => !known.includes(x)), !v.first) || '(nothing)'}
-
-## Before refusing something that is not written here
-
-A refusal that nobody asked for turns away a customer. Refuse what is written, and only to those of whom it is written: a limit for some people is not a limit for the others. Refuse also what is evident in any business like this one, what makes no sense (an amount below zero, a thing that does not exist), what would leave the accounts or the places wrong, and what one person must not see or do of another. For the rest, let it through.
-`);
+const { known, sheet, order: whole } = withAnswers(clean.text, parts, said, { none, first: v.first });
+fs.writeFileSync(path.join(out, 'sheet.md'), `${sheet}\n`);
+fs.writeFileSync(path.join(out, 'order.md'), whole);
 fs.writeFileSync(path.join(out, 'sheet.json'), JSON.stringify({ actions: actions.length, open: open.length, parts: parts.length, questions: said.length, answered: known.length, ...(v.first && { linesOut: clean.out, linesAgain: clean.again }), ...spent }, null, 2));
 console.log(`${path.basename(out)}: ${actions.length} actions, ${open.length} open squares, ${said.length} questions in ${parts.length} parts, ${known.length} answered${v.first ? `, ${clean.out} lines out and ${clean.again} again` : ''}, $${spent.costUsd.toFixed(3)}`);

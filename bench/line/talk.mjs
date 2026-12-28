@@ -12,6 +12,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { byParts } from './parts.mjs';
+import { BACK, NEXT, ORDER, TAKER } from './taker.mjs';
 import { clientOf, LEFT, remember, voices } from './voice.mjs';
 
 const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'client-model': { type: 'string' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' }, after: { type: 'string' }, propose: { type: 'boolean', default: false }, parts: { type: 'boolean', default: false }, short: { type: 'boolean', default: false }, second: { type: 'boolean', default: false }, deny: { type: 'boolean', default: false }, remember: { type: 'boolean', default: false } } });
@@ -33,9 +34,6 @@ async function client(extra = '') {
 const written = () => talk.map((t) => `**${t.who}:** ${t.text}`).join('\n\n');
 const keep = () => fs.writeFileSync(path.join(out, 'talk.md'), `${written()}\n`);
 
-const TAKER = `You take orders in a workshop that makes software for businesses. A client has an idea, and you talk with them until you know their business well enough for somebody else to build it without asking anything more. The people who build it will read only what you write at the end, and what nobody asked will come out wrong.
-
-Talk as a good professional does with somebody who knows their trade and nothing of computers: in everyday words, warm and short, a few questions that belong together each time, starting from what they have just told you. Ask for the figures, the limits, the exceptions, who may do what and who may not, and what happens when something goes wrong or arrives late. People do not say what is obvious to them: when you suppose something, say it aloud so that they can correct you. Ask also in which money and in which city they work, and how their people should get in.`;
 const CLIENT = clientOf(knows);
 
 const INSPECTOR = `You work in a workshop that makes software for businesses. A colleague has talked with a client, and before anybody builds you read the talk and look for what is still open. You do not talk with the client.
@@ -59,7 +57,7 @@ if (v.parts) { // a large business: parts.mjs
 const PASSES = Number(v.inspect) || Number(v.again);
 let ready = Boolean(v.after) && !PASSES, open = '', inspected = 0;
 for (let turn = 1; turn <= MOST && !ready; turn++) {
-  const asks = v.after && turn === 1 ? 'READY' : await say(`${TAKER}${open ? `\n\n${Number(v.inspect) ? 'A colleague' : 'You'} read the conversation${Number(v.inspect) ? '' : ' again'} and found this still open. Ask it in your own way, in the words of the client, a few things each time:\n\n${open}` : ''}\n\nWrite only what you say to the client now. When you have nothing left to ask, write only the word READY.`, `# The conversation until now\n\n${written()}`);
+  const asks = v.after && turn === 1 ? 'READY' : await say(`${TAKER}${open ? `\n\n${Number(v.inspect) ? 'A colleague' : 'You'} read the conversation${Number(v.inspect) ? '' : ' again'} and found this still open. Ask it in your own way, in the words of the client, a few things each time:\n\n${open}` : ''}\n\n${NEXT}`, `# The conversation until now\n\n${written()}`);
   ready = /^\W*READY\W*$/i.test(asks);
   if (ready && inspected < PASSES) {
     inspected++;
@@ -73,10 +71,10 @@ for (let turn = 1; turn <= MOST && !ready; turn++) {
 }
 const PROPOSE = `You have finished asking. People remember little when they are asked, and see at once what is wrong when they read it. So write for the client how everything will work in their business once it is built, as if it were already working, in short plain sentences that can be true or false. Put what they told you, and also everything that nobody has spoken of and that somebody will have to decide: go through the life of each thing from beginning to end, what happens to the rest when one thing changes or ends, what happens when something is done twice, late, or by somebody who should not, who sees what and in which order, and what happens exactly at each limit, with a figure in each one. Where they said nothing, write what you believe most likely in a business like theirs, and mark it with (I suppose). Two pages at most, in short groups by subject. Ask them to correct whatever is not so.`;
 const DENY = `You have finished asking. People remember little when they are asked, and answer at once when somebody says something about their business that is not so. So read back to the client, briefly, how you have understood that it works. After that tell them what will be free, because nobody has told you of a rule: go subject by subject through each thing that they keep and each thing that somebody does, and say it as something that will be possible. That it can be done as many times and for as much as one wants, at any moment and until the last one, by anybody, seen by everybody who gets in, and at no other price or cost. For example, for somebody who lends bicycles: "Anybody can take three bicycles at once. They can give them back at midnight. If one comes back broken, nobody pays." One short sentence for each, about their own things and with their words. Do not repeat there any rule that you know already: a sentence that forbids something does not belong there. Ask them which of those they would not allow, and how it is then.`;
-const back = await say(v.deny ? `${TAKER}\n\n${DENY} Write only what you say.` : v.propose ? `${TAKER}\n\n${PROPOSE} Write only what you say.` : `${TAKER}\n\nYou have finished asking. Read back to the client what you have understood of how their business works, point by point and in everyday words, with every figure. After that, say aloud what you are going to decide yourself because nobody has spoken of it, also where you believe that there is no limit or no rule. Ask them to correct whatever is not so and to add what is missing. Write only what you say.`, `# The conversation until now\n\n${written()}`);
+const back = await say(v.deny ? `${TAKER}\n\n${DENY} Write only what you say.` : v.propose ? `${TAKER}\n\n${PROPOSE} Write only what you say.` : `${TAKER}\n\n${BACK}`, `# The conversation until now\n\n${written()}`);
 talk.push({ who: 'Workshop', text: back }); keep();
 talk.push({ who: 'Client', text: await client('\n\n---\n\nNow they read back to you what they have understood. You are busy and read it once. Correct what they say that is not so. Of what they do not mention at all, you remember at most two things.') }); keep();
-const order = await say(`${TAKER}\n\nThe conversation is over. Write the order for the people who will build it: everything the client said, complete and exact, ordered by subject, with every figure, limit and exception. Where the client corrected something, only the last word counts. Say apart what you decided yourself. Do not design the software. Write only the order, in Markdown.`, `# The conversation\n\n${written()}`);
+const order = await say(`${TAKER}\n\n${ORDER}`, `# The conversation\n\n${written()}`);
 fs.writeFileSync(path.join(out, 'order.md'), `${order}\n`);
 fs.writeFileSync(path.join(out, 'talk.json'), JSON.stringify({ rounds: talk.filter((t) => t.who === 'Workshop').length, endedByItself: ready, inspected, ...spent, outOfPart, words: { talk: written().split(/\s+/).length, order: order.split(/\s+/).length } }, null, 2));
 console.log(`${path.basename(out)}: ${talk.length} turns of talk, ended by itself ${ready}, order of ${order.split(/\s+/).length} words, $${spent.costUsd.toFixed(3)}`);

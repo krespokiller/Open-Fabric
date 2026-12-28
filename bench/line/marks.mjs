@@ -86,3 +86,28 @@ export function readRefusals(text, said) {
   }
   return [...seen.values()].flat().sort((a, b) => a.line - b.line);
 }
+
+/** The order with what the client answered to the sheet below it. `said`: the questions with their part and answer. `none`: the ones whose answer says nothing, when somebody has looked. */
+export function withAnswers(order, parts, said, { none = new Set(), first = false } = {}) {
+  const known = said.filter((x) => /[\p{L}\d]/u.test(x.answer) && !none.has(x.n));
+  const byPart = (list, bare) => parts.map((p) => ({ title: p.title, asks: list.filter((x) => x.part === p.title) })).filter((p) => p.asks.length)
+    .map((p) => `### ${p.title}\n\n${p.asks.map((q) => (bare ? `- ${q.text}` : `- ${q.text}\n  **${q.answer}**`)).join('\n')}`).join('\n\n');
+  return { known, sheet: byPart(said), order: `${order}
+
+## What the client answered afterwards
+
+Asked one by one before building, in their words. It is the last word: where it says something else than what is above, this counts.
+
+${byPart(known)}
+
+## What the client has ${first ? 'no rule for' : 'never thought about'}
+
+They were asked this too, and had no ${first ? 'rule' : 'answer'}. Decide it in the way that lets people do more. If the order above asks for something that is in this list as a condition, a limit or a step, it was an idea of the workshop and not of the client: it is offered, and nobody is turned away for not meeting it.
+
+${byPart(said.filter((x) => !known.includes(x)), !first) || '(nothing)'}
+
+## Before refusing something that is not written here
+
+A refusal that nobody asked for turns away a customer. Refuse what is written, and only to those of whom it is written: a limit for some people is not a limit for the others. Refuse also what is evident in any business like this one, what makes no sense (an amount below zero, a thing that does not exist), what would leave the accounts or the places wrong, and what one person must not see or do of another. For the rest, let it through.
+` };
+}
