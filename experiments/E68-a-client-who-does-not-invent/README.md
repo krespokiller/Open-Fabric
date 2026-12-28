@@ -1,0 +1,69 @@
+# E68: the sheet again, with a client who does not make up rules
+
+**Not decided yet: designed on 2026-12-28, before any talk in these four businesses with this client.**
+
+| Field | Value |
+| --- | --- |
+| Status | `designed`, exploratory |
+| Thesis | None: it chooses a station of the line |
+| Scope | Claude Code with Haiku, Next.js, servers without screens. Building and vet, which the line has not seen, and rides and foodbank, which it has seen once |
+| Proposed by | The assistant, on 2026-12-28. The owner has not confirmed it |
+| Dates | 2026-12-28 |
+
+## 1. Question
+
+In [E67](../E67-nine-squares/README.md) the sheet of questions gave 11.1 points and was not taken, because two servers lost too much. Part of that came from the instrument: the client, played by a model, said yes to rules that its own file does not have. With a client who does not do that, is the sheet worth it, and how far does the line get?
+
+## 2. What changes in the client
+
+Before what the client says is heard, another call puts it side by side with the client's file. What agrees stays word for word; what says otherwise is put right; a rule that is not in the file is taken out, also when the client only says yes to a proposal (`--remember`, in [`voice.mjs`](../../bench/line/voice.mjs)). It goes in **both** arms, in the talk and in the sheet.
+
+Tried on three pairs of E67. Two readers counted, by hand, the answers of the sheet that are made up or against the file:
+
+| Pair | Without it | With it |
+| --- | --- | --- |
+| Library 1 | 3 of 77 | 0 of 80 |
+| Canteen 2 | 7 of 80 | 1 of 80 |
+| Garage 2 | 4 of 80 | 0 of 80 |
+
+The questions are not the same in both columns. It is a client who knows their business well. A real one is somewhere between the two, and where is not known.
+
+## 3. What is tried
+
+| Arm | What it is |
+| --- | --- |
+| `talk` | The talk and the build |
+| `sheet` | From the same talk, the sheet and the build |
+
+Six pairs: two talks in building and in vet, one in rides and in foodbank. The sheet is the one of E67 with one sentence more at the end for the builder: a limit for some people is not a limit for the others.
+
+**What was tried before and left out.** A station that read each refusal back to the client as a case, [`cases.mjs`](../../bench/line/cases.mjs), which E67 had proposed as the next step. With the old client it left library 1 and garage 2 as they were (75 of 106, 15 of 107) and canteen 2 fell from 72 to 57 of 89. With the new client it made 8 wrong answers of 96, where the sheet made 1 of 240, and took out 4 rules that were real.
+
+**The whole path with the new client, on two businesses that are used up.** One new talk and one new sheet in each:
+
+| Business | `talk` in E67 | `sheet` in E67 | New talk and new sheet |
+| --- | --- | --- | --- |
+| Library | 84 of 106 | 75 of 106 | 99 of 106 |
+| Garage | 65 and 12 of 107 | 93 and 15 of 107 | 88 of 107 |
+
+It is tuning and proves nothing. All that was tried before this design cost 1.71 dollars.
+
+## 4. Controls
+
+| Risk | What is done |
+| --- | --- |
+| The material is at fault | Building and vet are built once from an order that says everything, and have to pass 95%. Rides and foodbank passed theirs in E65 |
+| The new exams are at fault | The hazards of building and vet are new. Each passes a sound server, twice and in reverse, and sees every planted fault (37 and 33) |
+| The form of a field decides | In garage, the annex did not say in how much detail a field of time comes. In these four, somebody apart checked every field before the arms |
+| The machine | A session in which something is killed for lack of memory is done again, whatever its result |
+
+## 5. Rule, fixed now
+
+Rules and hazards together, each server with its share.
+
+1. **The station is taken** if `sheet` is above `talk` by 8 points or more in the mean of the six pairs, above in at least 5 of them, and none ends with more than 5 tests fewer than its `talk`. In E67 the tests lost were counted without those won; 12 of the 25 were lost by chance, between two builds of the same text, so here the balance is counted.
+2. **The goal**, 90%, is said apart: reached or not by the mean of `sheet`.
+3. 3 dollars at most, with the controls and without the tuning. Nothing starts from 2.75 on. If the money ends before the last pair, five pairs count and it has to be above in 4.
+4. How many questions each client had to answer is told together with the result.
+
+**What the assistant expects:** `talk` 70%, `sheet` 83%. The first yes, the goal no. It has been too optimistic nearly every time.

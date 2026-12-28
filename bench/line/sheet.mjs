@@ -1,15 +1,15 @@
 // After the talk and before anybody builds: a sheet of short questions about what each action still needs known: nine squares for each action,
 // with the words of the order or with a question. The client answers it by numbers, and the order takes the answers as the last word.
-//   node sheet.mjs --talk DIR --client FILE --out DIR [--annex FILE] [--model haiku] [--most 80] [--max-cost-usd 0.3]
+//   node sheet.mjs --talk DIR --client FILE --out DIR [--annex FILE] [--model haiku] [--most 80] [--max-cost-usd 0.3] [--remember]
 // Leaves OUT/squares.md, OUT/questions.md, OUT/sheet.md (questions and answers), OUT/order.md (the order of the talk with the answers) and OUT/sheet.json.
 // A person can take the place of the client: it is only text that comes and goes.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { readAnswers, readSheet } from './marks.mjs';
-import { clientOf, LEFT, voice } from './voice.mjs';
+import { clientOf, LEFT, remember, voice } from './voice.mjs';
 
-const { values: v } = parseArgs({ options: { talk: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, annex: { type: 'string' }, model: { type: 'string', default: 'haiku' }, most: { type: 'string', default: '80' }, 'max-cost-usd': { type: 'string', default: '0.3' } } });
+const { values: v } = parseArgs({ options: { talk: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, annex: { type: 'string' }, model: { type: 'string', default: 'haiku' }, most: { type: 'string', default: '80' }, 'max-cost-usd': { type: 'string', default: '0.3' }, remember: { type: 'boolean', default: false } } });
 const out = path.resolve(v.out), read = (f) => fs.readFileSync(f, 'utf8').trim(), MOST = Number(v.most);
 if (fs.existsSync(out)) { console.error(`${out} exists`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
@@ -66,7 +66,8 @@ for (const p of parts) {
     const left = p.asks.filter((q) => !got.has(q.n));
     const t = await say(who, `# What you talked about before\n\n${talk}\n\n---\n\n# The sheet\n\n## ${p.title}\n\n${numbered(left)}\n\n---\n\nAnswer each one: its number, a colon and the answer. Nothing else.`);
     if (LEFT.test(t)) continue;
-    for (const [n, text] of readAnswers(t)) if (left.some((q) => q.n === n)) got.set(n, text);
+    const told = v.remember ? await remember(say, read(v.client), `Short questions. Each answer has its number, 25 words at most, and is a question mark when they have never thought about it.\n\n${numbered(left)}`, t) : t;
+    for (const [n, text] of readAnswers(told)) if (left.some((q) => q.n === n)) got.set(n, text);
   }
   said.push(...p.asks.map((q) => ({ ...q, part: p.title, answer: got.get(q.n) ?? '?' })));
 }
@@ -90,7 +91,7 @@ ${byPart(said.filter((x) => !known.includes(x)), true) || '(nothing)'}
 
 ## Before refusing something that is not written here
 
-A refusal that nobody asked for turns away a customer. Refuse what is written, what is evident in any business like this one, what makes no sense (an amount below zero, a thing that does not exist), what would leave the accounts or the places wrong, and what one person must not see or do of another. For the rest, let it through.
+A refusal that nobody asked for turns away a customer. Refuse what is written, and only to those of whom it is written: a limit for some people is not a limit for the others. Refuse also what is evident in any business like this one, what makes no sense (an amount below zero, a thing that does not exist), what would leave the accounts or the places wrong, and what one person must not see or do of another. For the rest, let it through.
 `);
 fs.writeFileSync(path.join(out, 'sheet.json'), JSON.stringify({ actions: actions.length, open: open.length, parts: parts.length, questions: said.length, answered: known.length, ...spent }, null, 2));
 console.log(`${path.basename(out)}: ${actions.length} actions, ${open.length} open squares, ${said.length} questions in ${parts.length} parts, ${known.length} answered, $${spent.costUsd.toFixed(3)}`);

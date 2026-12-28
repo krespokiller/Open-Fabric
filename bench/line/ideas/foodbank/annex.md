@@ -30,6 +30,18 @@ What is written here is all that the format asks of a field. Where the business 
 - **A word from a list,** such as a role or a status, is one of those written here. Any other is a `400`.
 - **What is not in the tables below,** a field of a body or a question in the address, is ignored.
 
+The exact form of the fields that have no example elsewhere in this annex:
+
+| Field | Exact form | Example |
+| --- | --- | --- |
+| `name` | Text of 1 to 200 characters | `"Ama Mensah"` |
+| `starts_at`, `ends_at` | Day, hour, minutes and seconds (any minute and second) in UTC, with the `Z`, no decimals | `"2031-05-10T14:00:00Z"`, `"2031-05-10T17:05:30Z"` |
+| `product_id` (batches and `items`) | The id of a product | `7` |
+| `session_id` (orders, and `?session_id=`) | The id of a session | `12` |
+| `items` | A list of objects `{"product_id", "quantity"}` | `[{"product_id": 7, "quantity": 2}]` |
+| `quantity` (in `items`) | Whole number from 1 | `2` |
+| `Idempotency-Key` (header) | Text of 1 to 200 characters | `3f6c2a9e-order-1` |
+
 ## Calls that come again
 
 `Idempotency-Key` is a header that our app sends with `POST /orders` and `POST /batches`. It holds a text of 1 to 200 characters that the app makes up for each new request. That text and the caller are what tells that a call has already come: the rest of the call does not count for this, and the same text from another caller is another call. What has to happen with a call that comes again is in the order. If the order says that it gets what the first one got, that is the same status and the same body, also when the two arrive at the same moment. Without the header, the call is a new one. On other calls the header means nothing.

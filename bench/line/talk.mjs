@@ -6,14 +6,15 @@
 // open; the one who talks asks it in their own way. With --again N, the one who talks does that reading alone, without the other.
 // With --after DIR, the questions are the ones of a finished talk and it goes on from there. With --propose, instead of reading back what was said, the
 // client gets in writing how everything will work, also what nobody spoke of, and corrects it.
+// With --remember, what a client played by a model says is put side by side with what it knows before it is heard (voice.mjs).
 // With --deny, it says what will be free because nobody spoke of a rule, subject by subject, for the client to deny. Leaves OUT/talk.md, OUT/order.md (what the builders read) and OUT/talk.json (cost and turns).
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { byParts } from './parts.mjs';
-import { clientOf, LEFT, voice } from './voice.mjs';
+import { clientOf, LEFT, remember, voice } from './voice.mjs';
 
-const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' }, after: { type: 'string' }, propose: { type: 'boolean', default: false }, parts: { type: 'boolean', default: false }, short: { type: 'boolean', default: false }, second: { type: 'boolean', default: false }, deny: { type: 'boolean', default: false } } });
+const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' }, after: { type: 'string' }, propose: { type: 'boolean', default: false }, parts: { type: 'boolean', default: false }, short: { type: 'boolean', default: false }, second: { type: 'boolean', default: false }, deny: { type: 'boolean', default: false }, remember: { type: 'boolean', default: false } } });
 const out = path.resolve(v.out), MOST = Number(v.turns), LIMIT = Number(v['max-cost-usd']);
 if (fs.existsSync(out)) { console.error(`${out} exists: a talk never starts over another`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
@@ -24,7 +25,7 @@ const { say, spent } = voice(v.model, LIMIT);
 async function client(extra = '') {
   for (let n = 0; n < 3; n++) {
     const text = await say(`${CLIENT}${extra}`, `# The conversation until now\n\n${written()}\n\n---\n\nIt is your turn. Say what you answer as the client, and nothing else.`);
-    if (text && !LEFT.test(text)) return text;
+    if (text && !LEFT.test(text)) return v.remember ? remember(say, knows, talk.at(-1).text, text) : text;
     outOfPart++; fs.appendFileSync(path.join(out, 'out-of-part.md'), `${text}\n\n----\n\n`);
   }
   throw new Error('the client left its part three times in a row');

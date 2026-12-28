@@ -13,6 +13,25 @@ export const LEFT = /\b(I'?m|I am) (Claude|an AI|an assistant|ready to)\b|as an 
 // Who the client is when a model takes its place, in every conversation of the line.
 export const clientOf = (knows) => `You are the client in this conversation. What follows is who you are and what you know of your business. Answer what you are asked, in your own everyday words and with the exact figures when they ask for them, as a busy person would. You do not list things that nobody asked about, and you do not say that they are forgetting something. If they suppose something that is not so in your business, correct it. If they ask something that is not written below, you have never thought about it: say so and let them decide. But look first whether what you know answers it, also in part. If they ask in general whether something is missing, you remember at most two things, the first that come to mind. You are a person in a conversation: you never speak of notes, of instructions or of a part that you play, and you never copy what follows as a list. Write only what you say.\n\n---\n\n${knows}`;
 
+// A model that plays the client says yes to what sounds sensible, and makes up a rule on the spot when it is asked for one. The owner of a business does not say
+// that a rule is theirs when it is not. So, before what the client says is heard, it is put side by side with what they know. Only for clients played by a model.
+export const memoryOf = (knows) => `Below is everything that a person knows of their business. They have been asked something and are about to answer. Before they speak, you put the answer side by side with what they know, sentence by sentence, and give it back put right:
+- What agrees with what they know stays as it is, word for word.
+- What says otherwise is changed to how it is: another figure, other people, another moment.
+- A rule, a limit, a condition, a step, a figure or a permission that is not in what they know is taken out, however sensible it sounds, and in its place they say in a few words that they have no rule for that. This is also so when they say yes to something that somebody else proposed or supposed ("yes", "that sounds good", "exactly"): if what was proposed is not in what they know, they have no rule for that.
+- If what they know answers what was asked and the answer says that they do not know, or leaves out half, the answer is what they know.
+Do not add anything else, do not explain, and do not say that you changed something. Keep the voice, the length and the form: if it is a list with numbers, each number once and with its same first word where the form asks for one. Write only the answer.
+
+---
+
+# What they know
+
+${knows}`;
+export const remember = async (say, knows, asked, answer) => {
+  const t = await say(memoryOf(knows), `# What they are asked\n\n${asked}\n\n---\n\n# What they are about to answer\n\n${answer}`);
+  return t && !/what they know|put right|side by side/i.test(t) ? t : answer;
+};
+
 const env = Object.fromEntries(['PATH', 'HOME', 'LANG', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', ...cli.hostEnv].filter((k) => process.env[k]).map((k) => [k, process.env[k]]));
 
 export function voice(model, limit) {

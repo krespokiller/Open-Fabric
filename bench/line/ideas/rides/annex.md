@@ -30,6 +30,18 @@ What is written here is all that the format asks of a field. Where the business 
 - **What is not in the tables below,** a field of a body or a question in the address, is ignored.
 - **Names** can repeat: two people can have the same one.
 
+The exact form of the fields that have no example elsewhere in this annex:
+
+| Field | Exact form | Example |
+| --- | --- | --- |
+| `name` | Text of 1 to 200 characters | `"Ama Mensah"` |
+| `pickup`, `dropoff` | Text of 1 to 200 characters each | `"Broad Street 12"` |
+| `driver_id` (payouts) | The id of a driver | `7` |
+| `amount_minor` | Whole number from 1 | `2500` |
+| `reference` | Text of 1 to 200 characters | `"TRF-2031-0042"` |
+| `pickup_at` | Day, hour, minutes and seconds (any minute and second) in UTC, with the `Z`, no decimals | `"2031-05-10T18:07:30Z"` |
+| `Idempotency-Key` (header) | Text of 1 to 200 characters | `3f6c2a9e-ride-1` |
+
 ## Calls that come again
 
 `Idempotency-Key` is a header that our app sends with `POST /rides`. It holds a text of 1 to 200 characters that the app makes up for each new ride. That text and the caller are what tells that the call has already come: the rest of the call does not count for this, and the same text from another caller is another call. Without the header, the call is a new one.

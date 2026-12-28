@@ -1,0 +1,9 @@
+[
+  {"what": "The header for a repeated payment, that the text and the caller identify it, the status of a repeated answer what the call holds and that a refused call is not remembered", "rule": "r15", "near": [], "why": "Only the technical side can name a header. That it counts once and that other data is refused are only in the order"},
+  {"what": "A share is a whole number in thousandths", "rule": null, "near": ["r01", "r06", "r29"], "why": "The unit of a field. It does not say what the shares of a building have to add up to"},
+  {"what": "The account has each fee with what is paid of it, what is owed and the money in favour", "rule": null, "near": ["r07", "r08", "r12", "r13"], "why": "Names. It gives no split, no day when a fee is due and no order of payment"},
+  {"what": "A payment is recorded or cancelled", "rule": null, "near": ["r16", "r17", "r18"], "why": "Names. It gives no limit and no effect"},
+  {"what": "A repair is in a flat or in what is shared, and has a status, a note and a cost", "rule": null, "near": ["r19", "r20", "r21", "r22"], "why": "Names. It says no way from one status to another, nor who may or pays"},
+  {"what": "A vote has a moment to close, totals that can be null and a result", "rule": null, "near": ["r28", "r32", "r33", "r34"], "why": "Fields. It gives no length, nobody from whom the totals are hidden and no way to count"},
+  {"what": "Every day, moment and year is accepted as a format, past or to come", "rule": null, "near": ["r09", "r14", "r28"], "why": "So that no server rejects a date as badly formed. Which are refused is only in the order"}
+]

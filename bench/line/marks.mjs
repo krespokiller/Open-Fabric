@@ -26,3 +26,8 @@ export function readAnswers(text) {
   }
   return got.filter(([, t]) => t);
 }
+
+/** What the client says of a case: `away` (that person is turned away) or `let` (they get it), with or without something more. Anything else is not an answer. */
+export function sortCase(text) {
+  return String(text ?? '').match(/^\W*(away|let)\b/i)?.[1].toLowerCase() ?? null;
+}

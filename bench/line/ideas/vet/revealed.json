@@ -1,0 +1,9 @@
+[
+  {"what": "The header for a repeated call, the three calls that carry it, that the text and the caller identify it, the statuses and that a refused call is not remembered", "rule": "r01", "near": [], "why": "Only the technical side can name a header. That it counts once and that a different body is refused are only in the order"},
+  {"what": "An appointment has a start and an end, and at most one vaccine", "rule": null, "near": ["r05", "r06", "r07"], "why": "Fields. It gives no length and no hours"},
+  {"what": "The statuses of an appointment", "rule": null, "near": ["r19", "r20", "r21"], "why": "Names. It says no way from one to another and no time for it"},
+  {"what": "A medicine has a stock and a price, and a vaccine its days until the next dose", "rule": null, "near": ["r14", "r17", "r18", "r26"], "why": "Fields. It says nothing of the first dose, when units leave or which price counts"},
+  {"what": "A bill has the visit, the lines, the sum before tax, the tax, the total and what is paid", "rule": null, "near": ["r22", "r23", "r24", "r25", "r28"], "why": "Names. It gives no rate, no rounding and no case"},
+  {"what": "An owner does not get a fee field and the note can be null for who may not see it", "rule": null, "near": ["r04"], "why": "Only the general way of fields. From whom the note is hidden is only in the order"},
+  {"what": "Every day and moment is accepted as a format, past or to come, at any hour and minute", "rule": null, "near": ["r06", "r07", "r08", "r09", "r15", "r19", "r20"], "why": "So that no server rejects a date as badly formed. Which are refused is only in the order"}
+]
