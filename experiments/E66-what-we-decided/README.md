@@ -45,3 +45,13 @@ Rules and hazards together, each server with its share.
 4. 3 dollars at most, all included except the 0.25 of before.
 
 **What the assistant expects:** `talk` 72%, `decided` 80%, `grid` 79%. The first yes, the second yes, the goal no.
+
+## 5. What went wrong in the first run, written on 2026-12-28 before repeating anything
+
+Two sessions worked at the same time in a machine that was running out of memory, and the system killed 19 processes. Six servers could not be compiled for their exam, and eight sessions had commands killed while they worked: the build from the second talk in both businesses, three corrections of `decided` (theatre 1, theatre 2, campsite 2), one of `grid` (campsite 1), and the two sessions that made the grid. That is a failure of the machine and says nothing of the stations.
+
+**What is repeated**, chosen by that fact and not by any result: every session of `talk` and `decided` in which something was killed, and what comes after it. So, theatre 2 and campsite 2 from the build on, with the same talks, and the correction of theatre 1 with the same list and the same marks. One at a time, and nothing starts with less than 1.3 GB free. The first ones stay in the data and in the sum of the money; the repeated ones carry a `b`.
+
+**What is not repeated:** the grid, in either business. The money left does not reach for it, so rule 2 has no answer here, and the station can only be taken or not against `talk`.
+
+When this was written, two servers had an exam that counts for `talk` (theatre 1, 28 of 58 and 15 of 28; campsite 1, 38 of 58 and 28 of 28) and one for `decided` (campsite 1, 47 of 58 and 28 of 28).
