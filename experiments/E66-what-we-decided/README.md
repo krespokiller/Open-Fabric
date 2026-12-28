@@ -106,3 +106,7 @@ Proposed by the assistant on 2026-12-28: work on the talk and not on one more co
 - Four servers, two businesses, one model, and a client who is a model too.
 - The rule was missed by 0.2 points. With four servers that is not a difference: the reading is that the list helps something, and less than what is needed.
 - They do not all come from the same run: campsite 1 is whole from the first, theatre 1 has its build from the first and its correction from the second repetition, and the other two are from the second repetition.
+
+## Notes added later
+
+**2026-12-28, from [E72](../E72-how-much-is-chance/README.md).** With four servers a difference under 6.9 points cannot be told from chance if each is built anew. This one was 5.8, with each server compared with itself, where chance is smaller by an amount that nobody has measured. So this trial could not decide whether the list helps. The verdict stays as it was written.

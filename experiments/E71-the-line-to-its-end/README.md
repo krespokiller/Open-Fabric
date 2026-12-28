@@ -109,3 +109,7 @@ A reader looked at six of the servers. They count 170 failing tests.
 By the rule 5, the interview is not tried further for now. **The first version of the line is: the talk, the sheet of questions, and one session that builds, all with Haiku.** On ten servers of seven businesses that it had not seen, it gives 77.0%, for some 0.30 dollars each. Showing and correcting stays at hand for a real owner, and is not counted as a gain.
 
 What all these trials have in common is a client played by a model. No person has gone through the line yet, and there is no place where one can come in. That is the next thing to build. Proposed by the assistant.
+
+## Notes added later
+
+**2026-12-28, from [E72](../E72-how-much-is-chance/README.md).** With ten servers a difference under 4.4 points cannot be told from chance if each is built anew. This one was 0.1, with each server compared with itself, where chance is smaller by an amount that nobody has measured. A gain of some points cannot be excluded. The verdict stays as it was written.

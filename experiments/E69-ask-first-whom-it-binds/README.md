@@ -145,3 +145,7 @@ Proposed by the assistant on 2026-12-28: not to ask more, but to read to the cli
 ## 11. Note of 2026-12-28, after the report
 
 The author of gym went through its material again and found four points that its exam checks and that the client's file left open. None of the tests named fails in either server of gym. The file says them from now on.
+
+## Notes added later
+
+**2026-12-28, from [E72](../E72-how-much-is-chance/README.md).** With four pairs a difference under 6.9 points cannot be told from chance. This one was 1.7, and the rule asked for 6, which is also less than what the trial could see. So it could not decide: it does not show that `front` is useless. The 95.1% of the first daycare, against which `front` lost 6 tests, was the highest of four builds with a mean of 89.3%. The verdict stays as it was written.
