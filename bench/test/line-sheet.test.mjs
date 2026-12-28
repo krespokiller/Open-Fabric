@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { inFront, readAnswers, readSheet, sortCase } from '../line/marks.mjs';
+import { byLines, inFront, readAnswers, readSheet, redLine, sortCase } from '../line/marks.mjs';
 
 test('a sheet is numbered in a row through its parts, and what goes over the limit stays out', () => {
   const t = 'Here it is.\n\n## What we proposed\n\n- One?\n- Two?\n\n## Selling\n1. Three?\n2. Four?\n\n## Empty\n\nnothing';
@@ -17,6 +17,13 @@ test('what goes in front of a sheet and at its end is numbered with the rest, an
   assert.deepEqual(inFront(parts, [['Who', ['A?']], ['How', []]], ['More', ['Z?']]), [
     { title: 'Who', long: true, asks: [{ n: 1, text: 'A?' }] }, { title: 'Selling', asks: [{ n: 2, text: 'One?' }, { n: 3, text: 'Two?' }] }, { title: 'More', long: true, asks: [{ n: 4, text: 'Z?' }] },
   ]);
+});
+
+test('an order is put right line by line, and what is not named stays as it is', () => {
+  const o = '# Order\n\n- One\n  - Two\n- Three';
+  assert.equal(byLines(o), '1: # Order\n\n3: - One\n4:   - Two\n5: - Three');
+  assert.deepEqual(redLine(o, 'Here:\n3: OUT\n4: - Two, not the office\n5: - Three\n2: x\n99: y\nNO RULE: 3, 4'), { text: '# Order\n\n  - Two, not the office\n- Three', out: 1, again: 1 });
+  assert.equal(redLine(o, 'nothing').text, o);
 });
 
 test('the answers are read by their number, however they are written', () => {

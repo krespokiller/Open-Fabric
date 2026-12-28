@@ -33,6 +33,20 @@ export function readAnswers(text) {
   return got.filter(([, t]) => t);
 }
 
+/** A text with its lines numbered, and the same text once some of them are taken out (`12: OUT`) or written again (`12: the new line`). What it was told in another way changes nothing. */
+export const byLines = (text) => text.split('\n').map((l, i) => (l.trim() ? `${i + 1}: ${l}` : '')).join('\n');
+export function redLine(text, marks) {
+  const lines = text.split('\n'), done = { out: 0, again: 0 };
+  const got = new Map(marks.split('\n').map((l) => l.match(/^\s*(\d+)\s*:\s?(.*)$/)).filter((m) => m && m[2].trim() && lines[m[1] - 1]?.trim()).map((m) => [Number(m[1]), m[2]]));
+  const left = lines.flatMap((l, i) => {
+    const m = got.get(i + 1);
+    if (m === undefined || m.trim() === l.trim()) return [l];
+    if (/^\W*OUT\W*$/.test(m)) { done.out++; return []; }
+    done.again++; return [`${l.match(/^\s*/)[0]}${m.trim()}`];
+  });
+  return { text: left.join('\n'), ...done };
+}
+
 /** What the client says of a case: `away` (that person is turned away) or `let` (they get it), with or without something more. Anything else is not an answer. */
 export function sortCase(text) {
   return String(text ?? '').match(/^\W*(away|let)\b/i)?.[1].toLowerCase() ?? null;

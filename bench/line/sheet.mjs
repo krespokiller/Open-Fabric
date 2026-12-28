@@ -7,7 +7,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { inFront, readAnswers, readSheet } from './marks.mjs';
+import { byLines, inFront, readAnswers, readSheet, redLine } from './marks.mjs';
 import { clientOf, LEFT, remember, voice } from './voice.mjs';
 
 const { values: v } = parseArgs({ options: { talk: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, annex: { type: 'string' }, model: { type: 'string', default: 'haiku' }, most: { type: 'string', default: '80' }, 'max-cost-usd': { type: 'string', default: '0.3' }, remember: { type: 'boolean', default: false }, first: { type: 'boolean', default: false } } });
@@ -84,11 +84,26 @@ for (const p of parts) {
   }
   said.push(...p.asks.map((q) => ({ ...q, part: p.title, answer: got.get(q.n) ?? '?' })));
 }
-const known = said.filter((x) => /[\p{L}\d]/u.test(x.answer));
+// The answers go below the order. If above it goes on saying what the client has just denied, the builder finds two versions and may follow the old one: the order is put right line by line.
+const RED = `The client has answered a sheet of questions about the order. You put the order right, so that it says one single thing about each matter. It comes to you with its lines numbered.
+
+Go through it from the first line to the last, also the part of what the workshop decided:
+- A line that says otherwise than an answer is written again with what the answer says, and the rest of the line as it was. If the answer says it whole, it is taken out.
+- A condition, a limit, a step or a term that was the idea of the workshop or of your colleague is taken out when they have answered that they have no rule for it, that they do not know, or that it is not so. The same thing is often written in two or three lines: all of them.
+- A line that puts on everybody what the client puts on some is written again with whom it binds and whom it does not.
+- All the other lines are not mentioned.
+
+Answer only with the lines that change, each one with its number and a colon and, after it, the word OUT or the whole new line. And at the end, one line that says NO RULE and a colon, with the numbers of the questions that they answered by saying that they have no rule or do not know. Nothing else.`;
+let clean = { text: order, out: 0, again: 0 }; const none = new Set();
+if (v.first) {
+  const t = await say(`${ROLE}\n\n${RED}`, `# The order\n\n${byLines(order)}\n\n---\n\n# The answers of the client\n\n${said.map((q) => `${q.n}. ${q.text}\n   **${q.answer}**`).join('\n')}`);
+  clean = redLine(order, t); for (const n of t.match(/^\W*NO RULE\W*:(.*)$/m)?.[1].match(/\d+/g) ?? []) none.add(Number(n));
+}
+const known = said.filter((x) => /[\p{L}\d]/u.test(x.answer) && !none.has(x.n));
 const byPart = (list, bare) => parts.map((p) => ({ title: p.title, asks: list.filter((x) => x.part === p.title) })).filter((p) => p.asks.length)
   .map((p) => `### ${p.title}\n\n${p.asks.map((q) => (bare ? `- ${q.text}` : `- ${q.text}\n  **${q.answer}**`)).join('\n')}`).join('\n\n');
 fs.writeFileSync(path.join(out, 'sheet.md'), `${byPart(said)}\n`);
-fs.writeFileSync(path.join(out, 'order.md'), `${order}
+fs.writeFileSync(path.join(out, 'order.md'), `${clean.text}
 
 ## What the client answered afterwards
 
@@ -96,9 +111,9 @@ Asked one by one before building, in their words. It is the last word: where it 
 
 ${byPart(known)}
 
-## What the client has never thought about
+## What the client has ${v.first ? 'no rule for' : 'never thought about'}
 
-They were asked this too, and had no answer. Decide it in the way that lets people do more. If the order above asks for something that is in this list as a condition, a limit or a step, it was an idea of the workshop and not of the client: it is offered, and nobody is turned away for not meeting it.
+They were asked this too, and had no ${v.first ? 'rule' : 'answer'}. Decide it in the way that lets people do more. If the order above asks for something that is in this list as a condition, a limit or a step, it was an idea of the workshop and not of the client: it is offered, and nobody is turned away for not meeting it.
 
 ${byPart(said.filter((x) => !known.includes(x)), true) || '(nothing)'}
 
@@ -106,5 +121,5 @@ ${byPart(said.filter((x) => !known.includes(x)), true) || '(nothing)'}
 
 A refusal that nobody asked for turns away a customer. Refuse what is written, and only to those of whom it is written: a limit for some people is not a limit for the others. Refuse also what is evident in any business like this one, what makes no sense (an amount below zero, a thing that does not exist), what would leave the accounts or the places wrong, and what one person must not see or do of another. For the rest, let it through.
 `);
-fs.writeFileSync(path.join(out, 'sheet.json'), JSON.stringify({ actions: actions.length, open: open.length, parts: parts.length, questions: said.length, answered: known.length, ...spent }, null, 2));
-console.log(`${path.basename(out)}: ${actions.length} actions, ${open.length} open squares, ${said.length} questions in ${parts.length} parts, ${known.length} answered, $${spent.costUsd.toFixed(3)}`);
+fs.writeFileSync(path.join(out, 'sheet.json'), JSON.stringify({ actions: actions.length, open: open.length, parts: parts.length, questions: said.length, answered: known.length, ...(v.first && { linesOut: clean.out, linesAgain: clean.again }), ...spent }, null, 2));
+console.log(`${path.basename(out)}: ${actions.length} actions, ${open.length} open squares, ${said.length} questions in ${parts.length} parts, ${known.length} answered${v.first ? `, ${clean.out} lines out and ${clean.again} again` : ''}, $${spent.costUsd.toFixed(3)}`);

@@ -1,0 +1,28 @@
+# Turns
+
+Two people press at the same time. Both read that one place is left, both are told yes, and there was one. It is seen by nobody until the day that it costs money, and it comes back in every new address, because each one has to remember to lock the right row.
+
+Here it is solved once: **everything that writes goes through `turn`, and turns go one by one.** What is read inside a turn is still so when it is written. A turn takes some thousandths of a second, so one business does not notice the queue.
+
+```ts
+import { pool } from '@/lib/db';
+import { tables, turn } from '@/turns/turns';
+
+export async function POST(req: Request) {
+  const body = await req.json().catch(() => null); // what is slow, before the turn
+  await tables(pool, SCHEMA);
+  return turn(pool, async (db) => {
+    const { rows } = await db.query('SELECT count(*)::int AS taken FROM seats WHERE trip = $1', [body.trip]);
+    if (rows[0].taken >= 10) return problem(409, 'full'); // a refusal: nothing written in this turn stays
+    await db.query('INSERT INTO seats (trip, person) VALUES ($1, $2)', [body.trip, body.person]);
+    return Response.json({ ok: true }, { status: 201 });
+  });
+}
+```
+
+- **Read and decide inside, with `db`.** What was read outside, or with `pool`, may have changed. That goes too for who is calling, if they can be blocked, and for what happens by itself when its time comes.
+- No `FOR UPDATE`, no `BEGIN` and no locks: they are not needed.
+- A function that asks for a turn inside another turn joins it.
+- If it throws or answers 400 or more, nothing is written. What has to stay written although it is refused, such as a failed attempt, goes in a turn of its own.
+- Nothing slow inside: no calls to other services.
+- What only looks, a list or a balance, does not need a turn.
