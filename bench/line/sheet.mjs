@@ -53,8 +53,13 @@ Go through every action that two or more kinds of person can do, by the order or
 const OURS = `Look for one single thing: what the workshop put in the order by itself.
 
 Put the order side by side with the talk. Every condition, limit, step, term or permission of the order has to come from the mouth of the client. Look for those that do not: what the order says that was decided by the workshop, what your colleague proposed and the client never answered or only let pass, and what the order says harder, wider or more exactly than the client did. For each one write a question that asks how it is in their business, without telling them what the order says and without proposing anything: open, or with the real alternatives. First, what would stop most things if it were not so: a step that everything else has to wait for, or somebody who could not do their work.`;
+const ALIKE = `Some things are open in every business, and nobody thinks of asking them. Write exactly these four questions, in this order, with the names of this business in the place of what is between brackets, all of those that there are:
+- In each of these lists, what goes first, and who or what does not appear in it: [every list, balance or summary that somebody looks at]?
+- From which moment does each of these count, when it is asked for, when it is accepted or when it is done: [everything that takes up a place, uses something up, is owed or starts a term]?
+- Which of these can the same person have twice at the same time, and which not: [everything that somebody asks for, books, opens or leaves waiting]?
+- When it does not come out exact, how is it rounded, and in whose favour: [every amount, share or time that is worked out]?`;
 const BARE = 'Each question in the everyday words of the trade, of 45 words at most. Never with the answer inside, and nothing of computers. One question in each line that begins with a hyphen. 12 at most, first what would stop most of the work of a day. If there is nothing, one line: NOTHING.';
-const first = v.first ? (await Promise.all([say(`${ROLE}\n\n${WHOM}\n\n${BARE}`, papers), say(`${ROLE}\n\n${OURS}\n\n${BARE}`, `# The talk\n\n${talk}\n\n---\n\n${papers}`)])).map((t) => listed(t).slice(0, 12)) : [];
+const first = v.first ? (await Promise.all([say(`${ROLE}\n\n${WHOM}\n\n${BARE}`, papers), say(`${ROLE}\n\n${OURS}\n\n${BARE}`, `# The talk\n\n${talk}\n\n---\n\n${papers}`), say(`${ROLE}\n\n${ALIKE}\n\nEach one in a line that begins with a hyphen. If one makes no sense in this business, it is left out. Nothing else.`, papers)])).map((t) => listed(t).slice(0, 12)) : [];
 const groups = []; for (let i = 0; i < actions.length; i += 4) groups.push(actions.slice(i, i + 4));
 const squares = await Promise.all(groups.map((g) => say(`${ROLE}\n\n${SQUARES}`, `${papers}\n\n---\n\n# The actions\n\n${g.map((x) => `- ${x}`).join('\n')}`)));
 fs.writeFileSync(path.join(out, 'squares.md'), `${squares.join('\n\n')}\n`);
@@ -63,7 +68,7 @@ const FORM = `Write only the sheet: parts with a title that begins with two hash
 let parts = [];
 for (let n = 0; n < 3 && !parts.length; n++) parts = readSheet(await say(`${ROLE}\n\nYour colleagues went through the business action by action and wrote down what the order does not say. Many ask the same with other words. Make of them one sheet: each thing is asked once, with the clearest question, word for word as it was written if it is good. Leave out what the order already answers. Do not leave out a question because it seems small or because you think that you know the answer: a figure, a limit, a last hour, somebody who may not, or the same thing done twice are what goes wrong most. ${MOST} questions at most. If there are more, what stays out is what would change least if the builder guessed it badly.`, `${papers}\n\n---\n\n${v.first ? `# What is already in another sheet, and is not asked again\n\n${first.flat().map((q) => `- ${q}`).join('\n')}\n\n---\n\n` : ''}# What they wrote down\n\n${open.map((q) => `- ${q}`).join('\n')}\n\n---\n\n${FORM}`), MOST);
 if (!parts.length) throw new Error('no sheet came');
-if (v.first) parts = inFront(parts, [['Who each limit is for', first[0]], ['How it is with you', first[1]]], ['What nobody asked', ['Think of an ordinary week, and of each person who works with you or buys from you. What do they do, or what is allowed to them, that is not in the order or that these questions suppose wrongly?']]);
+if (v.first) parts = inFront(parts, [['Who each limit is for', first[0]], ['How it is with you', first[1]], ['The same in every business', first[2].slice(0, 4)]], ['What nobody asked', ['Think of an ordinary week, and of each person who works with you or buys from you. What do they do, or what is allowed to them, that is not in the order or that these questions suppose wrongly?']]);
 const numbered = (asks) => asks.map((q) => `${q.n}. ${q.text}`).join('\n');
 fs.writeFileSync(path.join(out, 'questions.md'), `${parts.map((p) => `## ${p.title}\n\n${numbered(p.asks)}`).join('\n\n')}\n`);
 
@@ -93,7 +98,7 @@ Go through it from the first line to the last, also the part of what the worksho
 - A line that puts on everybody what the client puts on some is written again with whom it binds and whom it does not.
 - All the other lines are not mentioned.
 
-Answer only with the lines that change, each one with its number and a colon and, after it, the word OUT or the whole new line. And at the end, one line that says NO RULE and a colon, with the numbers of the questions that they answered by saying that they have no rule or do not know. Nothing else.`;
+Answer only with the lines that change, each one with its number and a colon and, after it, the word OUT or the whole new line. And at the end, one line that says NO RULE and a colon, with the numbers of the questions whose answer gives nothing at all: only that they have no rule or do not know. If a half of the answer says something, its number is not there. Nothing else.`;
 let clean = { text: order, out: 0, again: 0 }; const none = new Set();
 if (v.first) {
   const t = await say(`${ROLE}\n\n${RED}`, `# The order\n\n${byLines(order)}\n\n---\n\n# The answers of the client\n\n${said.map((q) => `${q.n}. ${q.text}\n   **${q.answer}**`).join('\n')}`);
@@ -115,7 +120,7 @@ ${byPart(known)}
 
 They were asked this too, and had no ${v.first ? 'rule' : 'answer'}. Decide it in the way that lets people do more. If the order above asks for something that is in this list as a condition, a limit or a step, it was an idea of the workshop and not of the client: it is offered, and nobody is turned away for not meeting it.
 
-${byPart(said.filter((x) => !known.includes(x)), true) || '(nothing)'}
+${byPart(said.filter((x) => !known.includes(x)), !v.first) || '(nothing)'}
 
 ## Before refusing something that is not written here
 

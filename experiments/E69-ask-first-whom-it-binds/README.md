@@ -1,0 +1,71 @@
+# E69: ask first whom each limit binds
+
+**Not decided yet: designed on 2026-12-28, before any talk in these four businesses.**
+
+| Field | Value |
+| --- | --- |
+| Status | `designed`, exploratory |
+| Thesis | None: it chooses a station of the line |
+| Scope | Claude Code with Haiku, Next.js, servers without screens. Four businesses that nobody in the line has seen: courier, daycare, florist and gym |
+| Proposed by | The assistant, on 2026-12-28. The owner has not confirmed it |
+| Dates | 2026-12-28 |
+
+## 1. Question
+
+[E68](../E68-a-client-who-does-not-invent/README.md) took the sheet of questions into the line and left it at 72.9%. More than half of what still failed came from two holes: a limit written for one kind of person and put on another, and a step that the workshop had put in the order by itself. If the sheet asks that first, puts the order right with the answers, and what is the same in every business is a finished piece, does the line reach 90% in businesses that it has not seen?
+
+## 2. What changes
+
+In the sheet, with `--first` ([`sheet.mjs`](../../bench/line/sheet.mjs)):
+
+1. **Whom each limit binds.** Every action that two or more kinds of person can do, with the limits of the order one by one. It goes first and nothing cuts it.
+2. **What the workshop put in the order by itself**, asked as an open question.
+3. **Four questions that are the same in every business**, with its names put in: what goes first in each list, from when each thing counts, what somebody can have twice at once, and how it is rounded.
+4. At the end, what nobody asked.
+5. **The order is put right line by line.** Before, the answers were only added below, and the order went on saying what the client had denied.
+
+And a piece, [`turns`](../../bench/line/pieces/turns/README.md): everything that writes in the database does it one at a time, so that two people who press at once never both get the last place.
+
+They are tried together, because the question is how far the line gets. What each one gives by itself is not known from this trial. Of the piece, the tests of calls at the same moment are counted apart.
+
+## 3. What is tried
+
+| Arm | What it is |
+| --- | --- |
+| `sheet` | The line as E68 left it: talk, sheet, build |
+| `front` | From the same talk, the new sheet, and the build with the piece |
+
+One talk in each business, four pairs. The client is the one of E68, who is put side by side with their file before being heard, in both arms.
+
+**What was tried before, on talks of E68 that are used up.** It is tuning and proves nothing: the changes were made by looking at why these same servers failed.
+
+| Pair | `sheet` in E68 | First cut | With the order put right | As it is now |
+| --- | --- | --- | --- | --- |
+| Vet 1 | 25.6% | 86.7% | | |
+| Building 2 | 86.2% | 93.1% | | |
+| Rides 1 | 66.3% | 65.1% | 87.2% | |
+| Vet 2 | 74.4% | | 78.9% | 91.1% |
+| Foodbank 1 | 94.3% | | 86.2% | 93.1% |
+
+It cost about 2.20 dollars, and three sessions more that were left half done when the disk in memory ran out of room.
+
+## 4. Controls
+
+| Risk | What is done |
+| --- | --- |
+| The material is at fault | Each business is built once from an order that says everything, and has to pass 95% |
+| The exams are at fault | They are new. Each passes a sound server, twice and in reverse, and sees every planted fault |
+| The author helps the new sheet | The authors know nothing of it. They were asked to write each business as it would be, without thinking of what would favour or hurt a line |
+| The machine | A session in which something is killed, or that runs out of disk, is done again, whatever its result |
+
+## 5. Rule, fixed now
+
+Rules and hazards together, each server with its share.
+
+1. **It is taken** if `front` is above `sheet` by 6 points or more in the mean of the four pairs, above in at least 3 of them, and none ends with more than 5 tests fewer than its `sheet`.
+2. **The goal**, 90%, is said apart: reached or not by the mean of `front`.
+3. 3 dollars at most, with the controls and without the tuning. Nothing starts from 2.75 on.
+4. Told together with the result: how many questions each sheet asks, and how many answers say something.
+5. A business whose control does not pass 95% at the second try is left out. With three pairs, it has to be above in the three.
+
+**What the assistant expects:** `sheet` 73%, `front` 85%. The first yes, the goal no. It has been too optimistic nearly every time.
