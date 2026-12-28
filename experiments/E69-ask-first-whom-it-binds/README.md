@@ -141,3 +141,7 @@ Proposed by the assistant on 2026-12-28: not to ask more, but to read to the cli
 - Four pairs, one build in each arm, one model, and a client who is a model too.
 - Four pairs are few to see a difference of 6 points: two builds from the same text differ by several tests.
 
+
+## 11. Note of 2026-12-28, after the report
+
+The author of gym went through its material again and found four points that its exam checks and that the client's file left open. None of the tests named fails in either server of gym. The file says them from now on.

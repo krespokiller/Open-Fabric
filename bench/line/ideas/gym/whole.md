@@ -16,7 +16,7 @@ The client has run a gym in Banjul for nine years, with one studio and five trai
 
 ## Money
 
-- What a member owes is the price of their memberships plus their fees, less what they have paid.
+- What a member owes is the price of their memberships plus their fees, less what they have paid. A membership is owed from the moment it is sold, even if it starts later, and a fee as soon as it arises.
 - Money comes in cash or by transfer, in one or in parts, and the desk writes it down on the member's account. The desk never takes more than what is owed.
 - If a fee is taken away after it had already been paid, the member is in credit, and what they owe shows below zero.
 
@@ -49,6 +49,8 @@ The client has run a gym in Banjul for nine years, with one studio and five trai
 - Somebody who was moved up from the waiting list less than 2 hours before the start can cancel free, and it does not count in their week.
 - Leaving the waiting list is free, at any time before the start.
 
+- A cancelled booking does not disappear: it can still be seen, marked as cancelled. A member's bookings are listed by when the class starts, the earliest first.
+
 ## Attendance
 
 - From the moment the class starts, and not before, its trainer marks who came. A trainer marks only their own classes; the desk can mark any.
@@ -57,7 +59,7 @@ The client has run a gym in Banjul for nine years, with one studio and five trai
 
 ## Classes called off
 
-- The desk can cancel a class that has not started. All its bookings and its waiting list are cancelled, with no fee, and they do not count in anybody's week. A class that has started cannot be cancelled.
+- The desk can cancel a class that has not started. All its bookings and its waiting list are cancelled, with no fee, and they do not count in anybody's week. A class that has started cannot be cancelled. Nobody can book a class that was called off.
 
 ## Freezing
 

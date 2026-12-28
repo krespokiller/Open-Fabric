@@ -69,7 +69,7 @@ The client runs a car repair workshop in Kumasi with seven mechanics and a small
 
 - Only the mechanic of the job finishes it, and only once the customer has said yes. The mechanic writes the real time, the parts really used and the day they finished.
 - The day of finishing is not before the day of the job and not after today.
-- The finished work can cost more than the approved price, but at most 10 percent more. Above that it cannot be finished. What the finished work costs is what the customer has to pay.
+- The finished work can cost more than the approved price, but at most 10 percent more. Above that it cannot be finished. What the finished work costs is what the customer has to pay. The price of the finished work goes on the bill as soon as the mechanic finishes the job, before the car is handed back. The days of keeping go on the bill when the car is handed back, and not before.
 - Only the office hands a car back, and only a finished one. The day and the money paid are written down.
 - The day of handing back is not before the day of finishing and not after today.
 - A finished car stays at the workshop free for 3 days after the day it was finished. Each day after that, counting the day when it is handed back, adds 10 cedis to the bill.

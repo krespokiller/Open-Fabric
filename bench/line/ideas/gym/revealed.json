@@ -5,5 +5,6 @@
   {"what": "A trainer only sees and marks their own classes", "rule": "r21", "near": [], "why": "The column of who calls and the 403 have to say it"},
   {"what": "A membership can be frozen, from a day and for a number of days", "rule": null, "near": ["r25", "r26", "r27", "r28"], "why": "Fields. It gives no limit"},
   {"what": "A member sees their own account and bookings", "rule": "r32", "near": [], "why": "The column of who calls and the 404 have to say it"},
-  {"what": "Any day and moment is accepted as a format, past or to come", "rule": null, "near": ["r02", "r13"], "why": "So that no server rejects a moment as badly formed"}
+  {"what": "Any day and moment is accepted as a format, past or to come", "rule": null, "near": ["r02", "r13"], "why": "So that no server rejects a moment as badly formed"},
+  {"what": "A member's own bookings are listed by the start of the class", "rule": null, "near": [], "why": "The table of calls says it, and the order says it too"}
 ]

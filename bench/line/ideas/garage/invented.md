@@ -13,3 +13,4 @@ Read from the brief and said more openly than there:
 - Who does each thing (the brief gives it in its table of calls), and that cancelled, rejected, finished and handed back jobs are not cancelled again.
 - The office books for any day; the limit of days is only for customers (the answer of the rule says so). Sundays are closed for everybody.
 - Only the price of the finished work, and the charges that the brief names, are what there is to pay.
+- When each sum goes on the bill, added to client.md and whole.md after a reader found it open: the finished work on finishing, the days of keeping on handing back. The brief says both.

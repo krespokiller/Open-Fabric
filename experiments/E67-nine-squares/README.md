@@ -126,3 +126,9 @@ Part of what section 7 calls a refusal that nobody needed is a fault of the inst
 | Sheet, the same three | 237 | 14 |
 
 20 of the 48 tests that fail in library 1 and canteen 2 hang from two of those answers in the sheet. The owner of a real business can also say yes too easily, but does not usually make up a rule while reading. So these figures, and those of E65 and E66 with the same client, are probably lower than with somebody who knows their business. How much lower is not known. The verdict does not change. The next trial puts what the client says side by side with its file before it is heard, in every arm.
+
+## 11. Second correction of 2026-12-28
+
+**One point of garage was not said plainly in what its client knows**: when something is counted in what is owed. The complete brief says it, and its author, who has read both again, confirms that the client's file did not. 14 tests of its exam depend on it. They all fail in three of the four servers of garage, and 3 of them in the fourth, `sheet` of garage 1. A reader puts that one down to how its builder decided, and not to a question of the sheet.
+
+So 11 of the 28 tests that the sheet wins in garage 1 are probably chance. Without them the mean difference would be 9.4 points and not 11.1. The verdict, not taken, does not change. The file says it from now on. The control did not see it because it is built from another text, the order that says everything, in which the same sentence could be read well by who already knew.

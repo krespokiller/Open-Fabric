@@ -6,3 +6,4 @@
 - Choosing by name and giving the reason of every refusal.
 - Cash or transfer as the way of paying.
 - All the rules of rules.json: this business has no brief from anywhere else.
+- Added to client.md and whole.md after a second reading against the exams, none of them a rule to mark: from when a sum is owed, that a called-off class takes no bookings, that cancelled bookings stay visible, and the order of a member's bookings.
