@@ -18,7 +18,7 @@ This is the law of the house for every limit, term, step and condition of this o
 - **It binds whoever does the thing for themselves**: the customer, the member, the person from outside.
 - **It does not bind the people of the house when they do that same thing for somebody**: whoever attends, the office, a manager. They do it when it is asked of them, also out of time, over the number, or without the step before. The one who is in front of them has already been told yes.
 - **It binds somebody of the house only where the order names them**, by their work, next to that limit.
-- **These hold for everybody**: who may do each thing at all, what one person must not see or do of another, what does not exist, what makes no sense, and what would leave the accounts wrong or give the same place to two.
+- **These hold for everybody**: who may do each thing at all, what one person must not see or do of another, what does not exist, what makes no sense, what keeps people, animals or things from harm, and what would leave the accounts wrong or give the same place to two.
 
 So, before each refusal, the code asks two things: is it one of those that hold for everybody? If not, is the one who asks doing it for themselves? Try each action that two kinds of people can do with both of them.
 

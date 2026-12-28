@@ -93,3 +93,7 @@ The assistant expected one or two flips, a deviation of 5 points, 70% *always* a
 - **The visible difference is a lower limit.** A change can suit one business and not another, and that is not in it.
 - E66 and E71 correct a server and compare it with itself, so the chance of building does not enter whole in them. For those two the figure is a guide and not a bound.
 - One model, one stack, servers without screens, five orders.
+
+## 9. Correction of 2026-12-29: the day of the week
+
+A reader who looked for what still fails in vet found that its exam gives other results on other days of the week when a server carries its main fault: in a simulation, 42 tests fail on a Monday and 57 on a Tuesday. All the exams of this trial ran on the same Monday, so *the gauge is good* holds for exams of the same day, and nothing here says how it does from one day to another. The first exam of vet, from another day, gave one test of difference and not fifteen, so it does not always show. From now on, what is compared is examined on the same day. The verdict stays as it was written.
