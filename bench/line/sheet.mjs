@@ -1,16 +1,17 @@
 // After the talk and before anybody builds: a sheet of short questions about what each action still needs known: nine squares for each action,
 // with the words of the order or with a question. The client answers it by numbers, and the order takes the answers as the last word.
-//   node sheet.mjs --talk DIR --client FILE --out DIR [--annex FILE] [--model haiku] [--most 80] [--max-cost-usd 0.3] [--remember]
+//   node sheet.mjs --talk DIR --client FILE --out DIR [--annex FILE] [--model haiku] [--most 80] [--max-cost-usd 0.3] [--remember] [--first]
+// --first puts before the rest what stops most when it is guessed badly: whom each limit binds, and what the workshop put in the order by itself. And at the end, what nobody asked.
 // Leaves OUT/squares.md, OUT/questions.md, OUT/sheet.md (questions and answers), OUT/order.md (the order of the talk with the answers) and OUT/sheet.json.
 // A person can take the place of the client: it is only text that comes and goes.
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { readAnswers, readSheet } from './marks.mjs';
+import { inFront, readAnswers, readSheet } from './marks.mjs';
 import { clientOf, LEFT, remember, voice } from './voice.mjs';
 
-const { values: v } = parseArgs({ options: { talk: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, annex: { type: 'string' }, model: { type: 'string', default: 'haiku' }, most: { type: 'string', default: '80' }, 'max-cost-usd': { type: 'string', default: '0.3' }, remember: { type: 'boolean', default: false } } });
-const out = path.resolve(v.out), read = (f) => fs.readFileSync(f, 'utf8').trim(), MOST = Number(v.most);
+const { values: v } = parseArgs({ options: { talk: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, annex: { type: 'string' }, model: { type: 'string', default: 'haiku' }, most: { type: 'string', default: '80' }, 'max-cost-usd': { type: 'string', default: '0.3' }, remember: { type: 'boolean', default: false }, first: { type: 'boolean', default: false } } });
+const out = path.resolve(v.out), read = (f) => fs.readFileSync(f, 'utf8').trim(), ACTS = v.first ? 28 : 20, MOST = Number(v.most) - (v.first ? 25 : 0);
 if (fs.existsSync(out)) { console.error(`${out} exists`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 const talk = read(path.join(v.talk, 'talk.md')), order = read(path.join(v.talk, 'order.md')), annex = v.annex ? read(v.annex) : '';
@@ -22,7 +23,7 @@ const listed = (t) => t.split('\n').map((l) => l.match(/^\s*(?:[-*]|\d+[.)]) +(.
 
 // 1. What can be done in this business. 2. For each action, the same nine things: what the order says, word for word, or a question. A sheet asked for in one go only goes
 // over what is already written; a square that is empty is seen. 3. The questions of all together, once each.
-const actions = listed(await say(`${ROLE}\n\nFirst, the actions. Write the list of everything that somebody does in this business once it is built: each thing that is made, changed, paid, taken back or closed, and each list, balance or summary that is looked at. One in each line, beginning with a hyphen, with who does it, of 12 words at most. 20 at most. Nothing else.`, papers)).slice(0, 20);
+const actions = listed(await say(`${ROLE}\n\nFirst, the actions. ${v.first ? 'Go through each kind of person of the order, one after the other, also those who are named only once. ' : ''}Write the list of everything that somebody does in this business once it is built: each thing that is made, changed, paid, taken back or closed, and each list, balance or summary that is looked at. One in each line, beginning with a hyphen, with who does it, of 12 words at most. ${ACTS} at most. Nothing else.`, papers)).slice(0, ACTS);
 if (actions.length < 3) throw new Error('no actions came');
 const SQUARES = `For each of the actions that they give you, go through these nine squares, always all nine and in this order:
 1. who: who may do it and who may not, though one would think so.
@@ -43,30 +44,42 @@ In each square, one of three:
 The question is in the everyday words of the trade, of 25 words at most, about one single thing, naming the action and the case. Open, or with the real alternatives. Never with the answer inside, never "is it all right if we...?", never proposing a condition or a limit, and nothing of computers. What the technical part settles is not asked.
 
 Write the name of the action in a line that begins with two hash signs and, below it, one line for each square: its number, a colon and one of the three words, another colon and the text.`;
+// What cannot be left out of the sheet. Two readings of the order, each looking for one single thing.
+const WHOM = `Look for one single thing: whom each limit binds.
+
+The same action is often done by more than one kind of person: a customer does it for themselves, and the office, a manager or a worker does it for them. The order says a limit thinking of one of them. Whoever builds it puts it on all, and then the office cannot do its work. It is the costliest thing that has happened to us.
+
+Go through every action that two or more kinds of person can do, by the order or by the technical part (look at who may make each call). For each one, gather the limits, terms, conditions and steps that the order puts on it. Where the order does not say in plain words whether they bind the second person too, write a question: who does it for whom, and which of those limits hold for them as well and which do not. Name the limits one by one, in few words. One question for each pair of action and person, two if there are more than five limits. If a person can never do an action, nothing is asked.`;
+const OURS = `Look for one single thing: what the workshop put in the order by itself.
+
+Put the order side by side with the talk. Every condition, limit, step, term or permission of the order has to come from the mouth of the client. Look for those that do not: what the order says that was decided by the workshop, what your colleague proposed and the client never answered or only let pass, and what the order says harder, wider or more exactly than the client did. For each one write a question that asks how it is in their business, without telling them what the order says and without proposing anything: open, or with the real alternatives. First, what would stop most things if it were not so: a step that everything else has to wait for, or somebody who could not do their work.`;
+const BARE = 'Each question in the everyday words of the trade, of 45 words at most. Never with the answer inside, and nothing of computers. One question in each line that begins with a hyphen. 12 at most, first what would stop most of the work of a day. If there is nothing, one line: NOTHING.';
+const first = v.first ? (await Promise.all([say(`${ROLE}\n\n${WHOM}\n\n${BARE}`, papers), say(`${ROLE}\n\n${OURS}\n\n${BARE}`, `# The talk\n\n${talk}\n\n---\n\n${papers}`)])).map((t) => listed(t).slice(0, 12)) : [];
 const groups = []; for (let i = 0; i < actions.length; i += 4) groups.push(actions.slice(i, i + 4));
 const squares = await Promise.all(groups.map((g) => say(`${ROLE}\n\n${SQUARES}`, `${papers}\n\n---\n\n# The actions\n\n${g.map((x) => `- ${x}`).join('\n')}`)));
 fs.writeFileSync(path.join(out, 'squares.md'), `${squares.join('\n\n')}\n`);
 const open = squares.join('\n').split('\n').map((l) => l.match(/\bASK\b\W*(.+)$/)?.[1].replace(/\*+$/, '').trim()).filter(Boolean);
 const FORM = `Write only the sheet: parts with a title that begins with two hash signs and, below, one question in each line that begins with a hyphen. Between 5 and 12 questions in each part, by subject and in the order in which a day goes by.`;
 let parts = [];
-for (let n = 0; n < 3 && !parts.length; n++) parts = readSheet(await say(`${ROLE}\n\nYour colleagues went through the business action by action and wrote down what the order does not say. Many ask the same with other words. Make of them one sheet: each thing is asked once, with the clearest question, word for word as it was written if it is good. Leave out what the order already answers. Do not leave out a question because it seems small or because you think that you know the answer: a figure, a limit, a last hour, somebody who may not, or the same thing done twice are what goes wrong most. ${MOST} questions at most. If there are more, what stays out is what would change least if the builder guessed it badly.`, `${papers}\n\n---\n\n# What they wrote down\n\n${open.map((q) => `- ${q}`).join('\n')}\n\n---\n\n${FORM}`), MOST);
+for (let n = 0; n < 3 && !parts.length; n++) parts = readSheet(await say(`${ROLE}\n\nYour colleagues went through the business action by action and wrote down what the order does not say. Many ask the same with other words. Make of them one sheet: each thing is asked once, with the clearest question, word for word as it was written if it is good. Leave out what the order already answers. Do not leave out a question because it seems small or because you think that you know the answer: a figure, a limit, a last hour, somebody who may not, or the same thing done twice are what goes wrong most. ${MOST} questions at most. If there are more, what stays out is what would change least if the builder guessed it badly.`, `${papers}\n\n---\n\n${v.first ? `# What is already in another sheet, and is not asked again\n\n${first.flat().map((q) => `- ${q}`).join('\n')}\n\n---\n\n` : ''}# What they wrote down\n\n${open.map((q) => `- ${q}`).join('\n')}\n\n---\n\n${FORM}`), MOST);
 if (!parts.length) throw new Error('no sheet came');
+if (v.first) parts = inFront(parts, [['Who each limit is for', first[0]], ['How it is with you', first[1]]], ['What nobody asked', ['Think of an ordinary week, and of each person who works with you or buys from you. What do they do, or what is allowed to them, that is not in the order or that these questions suppose wrongly?']]);
 const numbered = (asks) => asks.map((q) => `${q.n}. ${q.text}`).join('\n');
 fs.writeFileSync(path.join(out, 'questions.md'), `${parts.map((p) => `## ${p.title}\n\n${numbered(p.asks)}`).join('\n\n')}\n`);
 
-const who = `${clientOf(read(v.client))}
+const who = (words) => `${clientOf(read(v.client))}
 
 ---
 
-Before they build your application they give you a sheet with short questions, part by part. You are busy and answer each one from what you know of your business: its number, a colon, and the answer in 25 words at most, with its figure and its exception if there is one. When a question supposes something that is not so in your business, say how it is. If you have never thought about it, a question mark. Nothing else.`;
+Before they build your application they give you a sheet with short questions, part by part. You are busy and answer each one from what you know of your business: its number, a colon, and the answer in ${words} words at most, with its figure and its exception if there is one. When a question supposes something that is not so in your business, say how it is. If you have never thought about it, a question mark. Nothing else.`;
 const said = [];
 for (const p of parts) {
   const got = new Map();
   for (let turn = 0; turn < 4 && got.size < p.asks.length; turn++) {
     const left = p.asks.filter((q) => !got.has(q.n));
-    const t = await say(who, `# What you talked about before\n\n${talk}\n\n---\n\n# The sheet\n\n## ${p.title}\n\n${numbered(left)}\n\n---\n\nAnswer each one: its number, a colon and the answer. Nothing else.`);
+    const t = await say(who(p.long ? 60 : 25), `# What you talked about before\n\n${talk}\n\n---\n\n# The sheet\n\n## ${p.title}\n\n${numbered(left)}\n\n---\n\nAnswer each one: its number, a colon and the answer. Nothing else.`);
     if (LEFT.test(t)) continue;
-    const told = v.remember ? await remember(say, read(v.client), `Short questions. Each answer has its number, 25 words at most, and is a question mark when they have never thought about it.\n\n${numbered(left)}`, t) : t;
+    const told = v.remember ? await remember(say, read(v.client), `Short questions. Each answer has its number, ${p.long ? 60 : 25} words at most, and is a question mark when they have never thought about it.\n\n${numbered(left)}`, t) : t;
     for (const [n, text] of readAnswers(told)) if (left.some((q) => q.n === n)) got.set(n, text);
   }
   said.push(...p.asks.map((q) => ({ ...q, part: p.title, answer: got.get(q.n) ?? '?' })));

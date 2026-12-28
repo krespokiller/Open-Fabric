@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { readAnswers, readSheet, sortCase } from '../line/marks.mjs';
+import { inFront, readAnswers, readSheet, sortCase } from '../line/marks.mjs';
 
 test('a sheet is numbered in a row through its parts, and what goes over the limit stays out', () => {
   const t = 'Here it is.\n\n## What we proposed\n\n- One?\n- Two?\n\n## Selling\n1. Three?\n2. Four?\n\n## Empty\n\nnothing';
@@ -10,6 +10,13 @@ test('a sheet is numbered in a row through its parts, and what goes over the lim
   ]);
   assert.deepEqual(readSheet(t, 3).map((p) => p.asks.length), [2, 1]);
   assert.deepEqual(readSheet(t, 2).map((p) => p.title), ['What we proposed']);
+});
+
+test('what goes in front of a sheet and at its end is numbered with the rest, and an empty part does not go', () => {
+  const parts = readSheet('## Selling\n- One?\n- Two?');
+  assert.deepEqual(inFront(parts, [['Who', ['A?']], ['How', []]], ['More', ['Z?']]), [
+    { title: 'Who', long: true, asks: [{ n: 1, text: 'A?' }] }, { title: 'Selling', asks: [{ n: 2, text: 'One?' }, { n: 3, text: 'Two?' }] }, { title: 'More', long: true, asks: [{ n: 4, text: 'Z?' }] },
+  ]);
 });
 
 test('the answers are read by their number, however they are written', () => {

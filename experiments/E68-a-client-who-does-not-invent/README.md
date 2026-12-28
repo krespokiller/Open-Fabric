@@ -101,13 +101,13 @@ The assistant expected 70% and 83%, the first yes and the goal no. It was right 
 
 ## 8. Where the rest is lost
 
-Two readers, apart from who wrote this, looked for the root of the 130 tests that fail in the six servers with the sheet. They read the code and ran nothing, so these counts are approximate.
+Two readers, apart from who wrote this, looked for the root of the 144 tests that fail in the six servers with the sheet. They read the code and ran nothing, so these counts are approximate.
 
 | Where | Tests | What it is |
 | --- | --- | --- |
 | **A limit put on somebody to whom it does not apply** | 62, all in vet 1 | Two kinds of people do the same action, and the conditions that the order says for one were put on the other. The client's file says plainly that they do not hold for them. Neither the talk nor the sheet asked. Most of that exam needs that action first |
 | **Something that the workshop put in the order by itself** | 22, all in rides 1 | A step that everything else has to wait for. The order says that it was the workshop's idea, and the sheet took it as already said |
-| Points that nobody asked | About 30 | A few tests each. In at least 5 cases the question was written and was cut from the sheet for lack of room |
+| Points that nobody asked | About 45 | A few tests each. In at least 5 cases the question was written and was cut from the sheet for lack of room |
 | Two calls at the same moment | 6 | The builder did not lock what it had read |
 | The rest | About 10 | The builder did something else than what was written |
 

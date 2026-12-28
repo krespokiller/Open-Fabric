@@ -17,6 +17,12 @@ export function readSheet(text, most = Infinity) {
   })).filter((p) => p.asks.length);
 }
 
+/** The sheet with some parts before and one at the end, `[title, questions]`, numbered again. They are long: what they ask takes more than a few words to answer. */
+export function inFront(parts, before, after) {
+  let n = 0; const long = ([title, asks]) => ({ title, long: true, asks: asks.map((text) => ({ text })) });
+  return [...before.map(long), ...parts, long(after)].filter((p) => p.asks.length).map((p) => ({ ...p, asks: p.asks.map((q) => ({ n: n += 1, text: q.text })) }));
+}
+
 /** Its answers: a number, a colon (or a full stop) and the text. A line without a number goes with the one before. */
 export function readAnswers(text) {
   const got = [];
