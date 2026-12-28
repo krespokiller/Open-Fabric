@@ -98,3 +98,33 @@ By the rule of section 5:
 4. The client had 80 questions to answer in each talk and answered 58 or 59. That is a lot for a person.
 
 The assistant expected 70% and 83%, the first yes and the goal no. It was right on both verdicts and about 10 points too high on `sheet`.
+
+## 8. Where the rest is lost
+
+Two readers, apart from who wrote this, looked for the root of the 130 tests that fail in the six servers with the sheet. They read the code and ran nothing, so these counts are approximate.
+
+| Where | Tests | What it is |
+| --- | --- | --- |
+| **A limit put on somebody to whom it does not apply** | 62, all in vet 1 | Two kinds of people do the same action, and the conditions that the order says for one were put on the other. The client's file says plainly that they do not hold for them. Neither the talk nor the sheet asked. Most of that exam needs that action first |
+| **Something that the workshop put in the order by itself** | 22, all in rides 1 | A step that everything else has to wait for. The order says that it was the workshop's idea, and the sheet took it as already said |
+| Points that nobody asked | About 30 | A few tests each. In at least 5 cases the question was written and was cut from the sheet for lack of room |
+| Two calls at the same moment | 6 | The builder did not lock what it had read |
+| The rest | About 10 | The builder did something else than what was written |
+
+- **It is the same wall as garage 2 in E67**: a limit written for one kind of person and put on all. The sentence at the end of the order that warns against it did not avoid it.
+- **In vet 2 the same talk station did find it**, because it ended by asking whether something was missing, and the client said it. In vet 1 it did not ask.
+- One hazard of vet asks for something that the client's file does not say. It is the material's fault and is in both arms.
+- Of the 9 tests lost against the talk, 7 or 8 are chance between two builds.
+
+## 9. What comes next
+
+Proposed by the assistant on 2026-12-28, and to be tried in businesses that the line has not seen:
+
+1. The sheet asks first, and nothing cuts it, whom each limit binds and how is what the workshop put in the order by itself. At the end, what nobody asked.
+2. A piece for what is the same in every business: whatever writes in the database does it one at a time.
+
+## 10. Limits
+
+- Six pairs, four businesses, one model, and a client who is a model that remembers its file well. A person may answer 80 questions worse, or not at all.
+- Rides and foodbank had been seen once by the line, and building and vet not.
+- One build in each arm.
