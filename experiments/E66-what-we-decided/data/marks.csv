@@ -1,0 +1,9 @@
+server,arm,rules,rules_of,hazards,hazards_of,percent,lost_from_talk,won_from_talk
+theatre-1,talk,28,58,15,28,50.0,,
+theatre-1,decided,32,58,15,28,54.7,0,4
+theatre-2,talk,51,58,23,28,86.0,,
+theatre-2,decided,51,58,23,28,86.0,1,1
+campsite-1,talk,38,58,28,28,76.7,,
+campsite-1,decided,47,58,28,28,87.2,0,9
+campsite-2,talk,35,58,26,28,70.9,,
+campsite-2,decided,42,58,26,28,79.1,0,7

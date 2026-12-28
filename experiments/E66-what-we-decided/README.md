@@ -1,10 +1,10 @@
 # E66: tell the owner what was decided for them
 
-**Not decided yet: designed on 2026-12-28, before any talk, build from a talk or correction in these two businesses.**
+**Not taken, by a little: 76.7% with the list and 70.9% without it, 5.8 points where 6 were asked for.** It mended 21 tests and broke 1, with lists of 25 to 29 lines. What still fails comes mostly from the talk: points that nobody asked about, and one requirement that the workshop itself proposed.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses a station of the line |
 | Scope | Claude Code with Haiku, Next.js, servers without screens. Two businesses that no station has seen: theatre and campsite |
 | Proposed by | The assistant, on 2026-12-28. The owner has not confirmed it |
@@ -57,3 +57,52 @@ Two sessions worked at the same time in a machine that was running out of memory
 When this was written, two servers had an exam that counts for `talk` (theatre 1, 28 of 58 and 15 of 28; campsite 1, 38 of 58 and 28 of 28) and one for `decided` (campsite 1, 47 of 58 and 28 of 28).
 
 **The first repetition was hurt too, written on the same day before the second.** The commands of this machine have a limit of their own, 13.4 GB, lower than the total that the guard was looking at. It killed commands in the correction of theatre 1 (`1b`) and in the build of theatre 2 (`2b`), which was stopped half way without an exam; campsite 2 had not started. By the same rule the three are done again, with a `c`. The guard now looks at the real limit and asks for 2.5 GB free, 169 compiled folders of finished trials were deleted with the owner's permission, and each server deletes its own after its exam. What the stopped one cost is not known and is counted as 0.10 dollars.
+
+## 6. Results
+
+All in [`data/marks.csv`](data/marks.csv). 86 tests in each server, 58 of rules and 28 of hazards. No command was killed in any of these.
+
+| Server | `talk` | `decided` | Difference | Mended | Broken |
+| --- | --- | --- | --- | --- | --- |
+| Theatre 1 | 50.0% | 54.7% | 4.7 | 4 | 0 |
+| Theatre 2 | 86.0% | 86.0% | 0.0 | 1 | 1 |
+| Campsite 1 | 76.7% | 87.2% | 10.5 | 9 | 0 |
+| Campsite 2 | 70.9% | 79.1% | 8.1 | 7 | 0 |
+| **Mean** | **70.9%** | **76.7%** | **5.8** | 21 | 1 |
+
+Told everything, both businesses pass 86 of 86.
+
+By the rule of section 4:
+
+1. **Not taken.** 5.8 points and not 6. It is above in 3 of 4 and none loses more than 5, so only the size fails.
+2. **No answer.** The grid was not repeated.
+3. **The goal of 90% is not reached**, in the mean or in any of the four.
+4. 2.79 dollars, of which 0.21 are an estimate for two sessions that left no cost. About 1.3 of it went on sessions that the machine hurt or that came from one of them, the grid included.
+
+The assistant expected 72%, 80% and a yes. It was wrong on the yes.
+
+## 7. Where the rest is lost
+
+Two readers, apart from who wrote this, looked for the root of each of the 80 tests that fail in the four corrected servers. They read and ran nothing, and were not sure of about half of the classes in campsite, so the counts are approximate.
+
+| Where | Tests | What it is |
+| --- | --- | --- |
+| One requirement that the workshop proposed in the talk | 34, all in theatre 1 | The client said yes in passing, it went into the order as if it were theirs, and the server refuses whoever does not meet it. 26 of the 34 fail only for that. The list showed it and they let it pass |
+| Points that nobody asked about | About 38 would pass if they had been asked and then built | In campsite, not one of the roots was asked about in the talk, and the client knew them all. Most are something that has to be refused and is not |
+| The rest | About 8 | Said and built otherwise, or part of a mark that was done halfway |
+
+Three things follow:
+
+- **A list of what was decided does not show what is missing.** Reading the code brings out what it does, and most of what campsite lacks is what it does not do.
+- **It leaves out part of the refusals that nobody asked for.** In theatre 2, most of what fails is that, and it was in no line.
+- **The talk decides more than any station after it.** The same idea and the same client gave 50.0% and 86.0%. That talk had 35 question marks and the other 64. They are two talks, so it is only a clue.
+
+## 8. What comes next
+
+Proposed by the assistant on 2026-12-28: work on the talk and not on one more correction. That the order keeps apart what the client asked for and what the workshop proposed, that what has to be known for each action is asked before building, and that a refusal that nobody asked for is taken out and not consulted. It has to be tried in businesses that are not these two.
+
+## 9. Limits
+
+- Four servers, two businesses, one model, and a client who is a model too.
+- The rule was missed by 0.2 points. With four servers that is not a difference: the reading is that the list helps something, and less than what is needed.
+- They do not all come from the same run: campsite 1 is whole from the first, theatre 1 has its build from the first and its correction from the second repetition, and the other two are from the second repetition.

@@ -1,0 +1,2 @@
+campsite-exam: 38 of 58, fails t16 t19 t24 t25 t28 t29 t30 t32 t35 t36 t37 t38 t45 t50 t52 t53 t54 t55 t57 t58
+campsite-dangers: 28 of 28
