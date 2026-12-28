@@ -70,15 +70,17 @@ function work(name, request, add) {
 
 await station('1-server', read('server'), `BRIEF.md=${path.resolve(v.order)}`);
 // Whoever builds does not say well how much is missing. So somebody else goes through the order at least once, whatever the first one wrote.
-for (let n = 1; n <= 4; n++) {
+for (let n = 1, before = Infinity; n <= 4; n++) {
   await station(`1-left-${n}`, read('left'));
   const { left } = JSON.parse(fs.readFileSync(path.join(project, 'LEFT.json'), 'utf8'));
   if (!Array.isArray(left)) throw new Error('LEFT.json is not what the line can read');
   console.log(`1-left-${n}: ${left.length} things left`);
-  if (!left.length) break;
+  if (!left.length || (left.length >= before && !fs.existsSync(path.join(out, `1-left-${n + 1}`)))) break; // nothing is left, or another round is not going to take it away
+  before = left.length;
 }
 const { screens } = JSON.parse(fs.readFileSync(path.join(project, 'SCREENS.json'), 'utf8'));
-if (!Array.isArray(screens) || !screens.length || screens.length > 4 || !screens.every((s) => /^[a-z0-9_-]{1,40}$/.test(s.name) && s.who?.trim() && s.does?.trim())) throw new Error('SCREENS.json is not what the line can read');
+for (const s of screens ?? []) s.name = String(s.name ?? '').normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40); // a name with an accent does not stop the line
+if (!Array.isArray(screens) || !screens.length || screens.length > 4 || !screens.every((s) => s.name && s.who?.trim() && s.does?.trim())) throw new Error('SCREENS.json is not what the line can read');
 for (const [i, s] of screens.entries()) await station(`2-${i + 1}-${s.name}`, (read('screens') + read('pieces')).replaceAll('@@WHO@@', () => s.who).replaceAll('@@DOES@@', () => s.does));
 await station('3-finish', read('finish'));
 console.log(`MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`);
