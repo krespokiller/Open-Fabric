@@ -1,0 +1,56 @@
+// The gate at the end of each station: no model, and nobody is asked whether it works. The project is started as whoever receives it will start it, on a database that nobody has used.
+//   node gate.mjs --project DIR --out FILE --pg-admin-url URL [--port 8080]
+// Builds, starts on an empty database, puts in the data twice, runs the checks, and starts again on the same database. It ends with 1 if something fails, and FILE says what, for a session with requests/mend.md.
+// Born on 2026-12-28: six stations of an application said that they had finished, and the last one had left it unable to start on an empty database. Each had looked at it on its own, already used.
+// It leaves its database behind: nothing is deleted.
+import { spawn, spawnSync } from 'node:child_process';
+import { randomBytes } from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+
+const KEY = 'dev-admin-key', wait = (ms) => new Promise((go) => { setTimeout(go, ms); });
+/** The end of what a program said, which is where it says why it failed. */
+export const tail = (text, most = 2500) => { const t = String(text ?? '').replace(/\u001b\[[\d;]*m/g, '').trim(); return t.length > most ? `(...)\n${t.slice(-most)}` : t; };
+/** What is given to who mends it: each step that failed, with the command and what it said. */
+export const report = (fails) => `# What the gate found\n\nThe project was started on a database that nobody had used, as whoever receives it will do.\n\n${fails.map((f) => `## ${f.step}\n\n\`${f.command}\`\n\n\`\`\`\n${tail(f.said)}\n\`\`\``).join('\n\n')}\n`;
+
+export async function gate(project, admin, port) {
+  const db = `ofgate_${randomBytes(4).toString('hex')}`, url = new URL(admin), fails = [], base = `http://127.0.0.1:${port}`; url.pathname = `/${db}`;
+  const made = spawnSync('psql', [admin, '-v', 'ON_ERROR_STOP=1', '-qc', `CREATE DATABASE ${db}`], { encoding: 'utf8' }); if (made.status !== 0) throw new Error(made.stderr);
+  const few = { PATH: process.env.PATH, HOME: '/nonexistent', NEXT_TELEMETRY_DISABLED: '1' };
+  if (process.env.PLAYWRIGHT_BROWSERS_PATH) few.PLAYWRIGHT_BROWSERS_PATH = process.env.PLAYWRIGHT_BROWSERS_PATH; if (process.env.NODE_PATH) few.NODE_PATH = process.env.NODE_PATH;
+  const env = { ...few, DATABASE_URL: url.href, ADMIN_KEY: KEY, BASE_URL: base }, scripts = JSON.parse(fs.readFileSync(path.join(project, 'package.json'), 'utf8')).scripts ?? {};
+  const run = (step, args, minutes = 10) => {
+    const r = spawnSync('npm', args, { cwd: project, env, encoding: 'utf8', timeout: minutes * 60000, maxBuffer: 1e8 }), good = r.status === 0;
+    if (!good) fails.push({ step, command: `npm ${args.join(' ')}`, said: `${r.stdout ?? ''}\n${r.stderr ?? ''}${r.error ? `\n${r.error.message}` : ''}` });
+    return good;
+  };
+  if (!run('It does not build', ['run', 'build'])) return fails;
+  const start = async (step, work) => {
+    let said = ''; const app = spawn('npm', ['start', '--', '-p', String(port)], { cwd: project, detached: true, env: { ...env, NODE_ENV: 'production', PORT: String(port), COOKIE_SECURE: 'false', PUBLIC_URL: base } });
+    for (const s of [app.stdout, app.stderr]) s.on('data', (d) => { said += d; });
+    try {
+      let up = false; for (let i = 0; i < 90 && !up; i++) { up = await fetch(`${base}/`).then((r) => r.status < 500, () => false); if (!up) await wait(500); }
+      if (!up) fails.push({ step, command: 'npm start', said: said || 'it said nothing' }); else await work(() => said);
+    } finally { try { process.kill(-app.pid); } catch { /* it had already ended */ } await wait(1500); }
+  };
+  await start('It does not start on an empty database', async (said) => {
+    for (const s of ['seed', 'check']) if (!scripts[s]) fails.push({ step: `There is no ${s}`, command: `npm run ${s}`, said: 'package.json does not have it' });
+    const before = fails.length;
+    if (scripts.seed && run('The data does not go into an empty database', ['run', 'seed'])) run('The data cannot be put in twice', ['run', 'seed']);
+    if (scripts.check) run('The checks fail on a database that was empty', ['run', 'check'], 20);
+    if (fails.length > before) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });
+  });
+  if (!fails.length) await start('It does not start again on the database that it made', async () => {});
+  return fails;
+}
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { values: v } = parseArgs({ options: { project: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, port: { type: 'string', default: '8080' } } });
+  const fails = await gate(path.resolve(v.project), v['pg-admin-url'], Number(v.port));
+  if (fails.length) fs.writeFileSync(v.out, report(fails));
+  console.log(fails.length ? `the gate stays closed: ${fails.map((f) => f.step).join('; ')}` : 'the gate opens');
+  process.exit(fails.length ? 1 : 0);
+}

@@ -13,4 +13,4 @@ What makes it good:
 
 If you need something that the server does not have, add it beside, without changing what is there. Look at your own screens before you finish. Chromium and Playwright are installed: `require('playwright')` works from any folder, and you can read the pictures that you take. Start the project with its data (`npm run seed`), do what this person would do, look at it on a phone and on a computer, and correct what you would not show to a client. Run what is in `checks/`: what worked keeps working.
 
-`DATABASE_URL` points to an empty PostgreSQL database that is yours, and `ADMIN_KEY` is set. It is built with `npm run build` and started with `npm start` on port 8080. You may add packages from npm. Nobody can answer questions: decide by yourself.
+`DATABASE_URL` points to an empty PostgreSQL database that is yours, and `ADMIN_KEY` is set. What you leave is received on a database that nobody has used, with `npm run seed` twice and `npm run check`: try it so before you finish. It is built with `npm run build` and started with `npm start` on port 8080. You may add packages from npm. Nobody can answer questions: decide by yourself.

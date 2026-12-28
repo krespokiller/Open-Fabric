@@ -4,4 +4,4 @@ Start it with an empty database and `npm run seed`, and live a whole day in it a
 
 Then write two files in the language of the order, in everyday words, for somebody who knows nothing of computers. `FOR-THE-CLIENT.md`: how to enter as each person and what to try first. `DECISIONS.md`: a numbered list, one short sentence for each thing that the software does today and the owner never said, the most costly to have wrong first, 40 at most. Say there also what is simulated and what you could not finish.
 
-`DATABASE_URL` points to an empty PostgreSQL database that is yours, and `ADMIN_KEY` is set. It is built with `npm run build` and started with `npm start` on port 8080. Nobody can answer questions: decide by yourself.
+`DATABASE_URL` points to an empty PostgreSQL database that is yours, and `ADMIN_KEY` is set. What you leave is received on a database that nobody has used, with `npm run seed` twice and `npm run check`: try it so before you finish. It is built with `npm run build` and started with `npm start` on port 8080. Nobody can answer questions: decide by yourself.

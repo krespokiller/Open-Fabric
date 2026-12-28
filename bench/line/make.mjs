@@ -1,6 +1,7 @@
 // The first version of the line, with one command: from an order to an application with its screens.
 //   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080]
-// server (one session, E49) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it).
+// server (one session, E49) -> what is left of the order, until nothing is (four at most) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it).
+// Nobody goes on by saying that they have finished: after each station the gate (gate.mjs) builds and starts what they left on an empty database. If it stays closed, a session mends it, up to two times.
 // The order comes from the door (person.mjs). If it stops, the same command goes on from the last station that ended. Nothing is ever deleted.
 // A session whose money, time or head runs out hands over to a fresh one, up to two times. OUT/line.json says what each cost.
 import { spawnSync } from 'node:child_process';
@@ -8,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { gate, report } from './gate.mjs';
 
 const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' } } });
 if (!v.order || !v.out || !v['pg-admin-url']) { console.error('usage: node make.mjs --order FILE --out DIR --pg-admin-url URL'); process.exit(2); }
@@ -28,7 +30,22 @@ if (!fs.existsSync(project)) {
   fs.writeFileSync(file, `${JSON.stringify(p, null, 2)}\n`); fs.renameSync(to, project);
 }
 
-function station(name, request, add) {
+// What a station leaves has to pass the gate, or it does not go on. What the gate said is kept beside the station.
+async function station(name, request, add) {
+  work(name, request, add);
+  for (let n = 1; ; n++) {
+    const pass = path.join(path.dirname(project), 'gate.json');
+    if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port)) }, null, 2));
+    const { fails } = JSON.parse(fs.readFileSync(pass, 'utf8'));
+    console.log(`${name}: the gate ${fails.length ? `stays closed (${fails.map((f) => f.step).join('; ')})` : 'opens'}`);
+    if (!fails.length) return;
+    if (n > 2) throw new Error(`the gate stays closed after ${name} and two mends`);
+    const file = path.join(path.dirname(project), 'GATE.md'); fs.writeFileSync(file, report(fails));
+    work(`${name}-mend-${n}`, read('mend'), `GATE.md=${file}`);
+  }
+}
+
+function work(name, request, add) {
   for (const shift of ['', '-relay-1', '-relay-2']) {
     const n = name + shift, dir = path.join(out, n), file = path.join(out, 'requests', `${n}.md`);
     if (fs.existsSync(dir) && !fs.existsSync(path.join(dir, 'session.json'))) { fs.mkdirSync(path.join(out, 'cut'), { recursive: true }); fs.renameSync(dir, path.join(out, 'cut', `${n}-${Date.now()}`)); }
@@ -51,9 +68,17 @@ function station(name, request, add) {
   throw new Error(`the station ${name} did not end after two relays`);
 }
 
-station('1-server', read('server'), `BRIEF.md=${path.resolve(v.order)}`);
+await station('1-server', read('server'), `BRIEF.md=${path.resolve(v.order)}`);
+// Whoever builds does not say well how much is missing. So somebody else goes through the order at least once, whatever the first one wrote.
+for (let n = 1; n <= 4; n++) {
+  await station(`1-left-${n}`, read('left'));
+  const { left } = JSON.parse(fs.readFileSync(path.join(project, 'LEFT.json'), 'utf8'));
+  if (!Array.isArray(left)) throw new Error('LEFT.json is not what the line can read');
+  console.log(`1-left-${n}: ${left.length} things left`);
+  if (!left.length) break;
+}
 const { screens } = JSON.parse(fs.readFileSync(path.join(project, 'SCREENS.json'), 'utf8'));
 if (!Array.isArray(screens) || !screens.length || screens.length > 4 || !screens.every((s) => /^[a-z0-9_-]{1,40}$/.test(s.name) && s.who?.trim() && s.does?.trim())) throw new Error('SCREENS.json is not what the line can read');
-screens.forEach((s, i) => station(`2-${i + 1}-${s.name}`, (read('screens') + read('pieces')).replaceAll('@@WHO@@', () => s.who).replaceAll('@@DOES@@', () => s.does)));
-station('3-finish', read('finish'));
+for (const [i, s] of screens.entries()) await station(`2-${i + 1}-${s.name}`, (read('screens') + read('pieces')).replaceAll('@@WHO@@', () => s.who).replaceAll('@@DOES@@', () => s.does));
+await station('3-finish', read('finish'));
 console.log(`MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`);
