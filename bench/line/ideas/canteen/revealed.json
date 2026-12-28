@@ -1,0 +1,12 @@
+[
+  {"what": "The header for repeated calls, the two calls that carry it, that the text and the caller identify a call, that the address and body are its content, that the first answer is what is given again and that a refused call is not remembered", "rule": "r07", "near": [], "why": "Only the technical side can name a header, and the exams compare the repeated answer with the first. That it counts once and that other data is refused is only in the order"},
+  {"what": "A menu is draft, published or cancelled", "rule": null, "near": ["r11", "r12", "r31"], "why": "Names of statuses. It says nothing of who sees a draft or what can change"},
+  {"what": "A meal is ordered, served or cancelled", "rule": null, "near": ["r23", "r27", "r28"], "why": "Names of statuses. It says no way from one to another"},
+  {"what": "A child has a vegetarian mark and allergens, and dishes too; allergens are words in small letters as the order names them", "rule": null, "near": ["r03", "r16", "r17"], "why": "Shapes and spelling. The list of words and what they forbid are only in the order"},
+  {"what": "A family has a discount and a balance, null for a cook", "rule": null, "near": ["r01", "r21"], "why": "Names of fields. It gives no limit"},
+  {"what": "The office can call the order of a meal and its cancellation, as a family can", "rule": null, "near": ["r13", "r24"], "why": "The table of roles. It says no last day and nothing of who cancels what"},
+  {"what": "The kitchen list carries the allergens of the child and the status of each meal", "rule": null, "near": ["r32", "r34"], "why": "Names of fields. It does not say from when the allergens are or which meals are listed"},
+  {"what": "The statement has a list of meals, what was spent and the money brought, for a month", "rule": null, "near": ["r35", "r36", "r37"], "why": "Names of fields. It does not say which month a meal goes to, which are listed or in what order"},
+  {"what": "The dishes of a menu come back in the order given, ids of dishes are unique across days and a day without a menu is a 404", "rule": null, "near": ["r11"], "why": "The exams read them so"},
+  {"what": "Every day and month in an address is accepted as a format, however far past or ahead", "rule": null, "near": ["r08", "r14", "r30"], "why": "So that no server rejects a date as badly formed. Which are refused is only in the order"}
+]

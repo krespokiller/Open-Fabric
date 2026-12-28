@@ -40,6 +40,9 @@ import { tests as drivingHazards } from '../gauge-lab/ask/driving/hazards.mjs';
 import { tests as laundryHazards } from '../gauge-lab/ask/laundry/hazards.mjs';
 import { tests as theatreHazards } from '../gauge-lab/ask/theatre/hazards.mjs';
 import { tests as foodbankHazards } from '../gauge-lab/ask/foodbank/hazards.mjs';
+import { tests as canteenHazards } from '../gauge-lab/ask/canteen/hazards.mjs';
+import { tests as garageHazards } from '../gauge-lab/ask/garage/hazards.mjs';
+import { tests as lockersHazards } from '../gauge-lab/ask/lockers/hazards.mjs';
 import { tests as lendingHazards } from '../gauge-lab/ask/lending/hazards.mjs';
 import { tests as collectionsHazards } from '../gauge-lab/ask/collections/hazards.mjs';
 import { tests as payoutsHazards } from '../gauge-lab/ask/payouts/hazards.mjs';
@@ -65,6 +68,7 @@ export const SUITES = {
   'library-exam': library, 'garage-exam': garage, 'canteen-exam': canteen, 'campsite-exam': campsite,
   'driving-exam': driving, 'laundry-exam': laundry, 'theatre-exam': theatre, 'foodbank-exam': foodbank,
   'library-dangers': libraryHazards, 'campsite-dangers': campsiteHazards, 'driving-dangers': drivingHazards, 'laundry-dangers': laundryHazards, 'theatre-dangers': theatreHazards, 'foodbank-dangers': foodbankHazards,
+  'canteen-dangers': canteenHazards, 'garage-dangers': garageHazards, 'lockers-dangers': lockersHazards,
   'lending-exam': lending, 'collections-exam': collections, 'payouts-exam': payouts, 'marketplace-exam': marketplace, 'salon-exam': salon, 'rides-exam': rides,
   'lending-dangers': lendingHazards, 'collections-dangers': collectionsHazards, 'payouts-dangers': payoutsHazards, 'marketplace-dangers': marketplaceHazards, 'salon-dangers': salonHazards, 'rides-dangers': ridesHazards,
 };

@@ -1,0 +1,89 @@
+# Order: jobs and estimates for a car repair workshop
+
+The client runs a car repair workshop in Kumasi with seven mechanics and a small office. He was a mechanic himself. It is run with a whiteboard and the telephone. Customers ring to ask if their car is ready, parts that were counted on turn out to be gone, and at the counter there are arguments about what was agreed and what it costs. Customers have to be able to book their car in and say yes or no to the price from their phone, the mechanics to know their jobs, and the bill to come out right.
+
+## The people and the cars
+
+- The office registers the customers and the mechanics. For a mechanic it is also written what an hour of their work costs.
+- A customer registers their own cars: the plate and the model.
+- Plates are written in capital letters and without spaces, however somebody types them.
+- A plate is registered only once, even if another customer tries.
+
+## The parts
+
+- Only the office adds parts to the list: name, price and how many there are. When a delivery comes, the office adds the pieces and writes the new price of the part.
+- Mechanics and the office can see the parts. Customers cannot.
+- The stock never goes below nothing. If something would need more of a part than there is, it is refused and nothing changes, not the job and not any part.
+
+## Booking a car in
+
+- A job has the car, the day the car comes in and what is wrong with it.
+- A customer books only their own cars, from tomorrow on and at most 60 days ahead.
+- The office books any car, for any day. The office also writes down jobs afterwards, for a day that has passed. The limits of the customers are not for the office.
+- No car is taken in on a Sunday, whoever books.
+- At most 6 cars are taken in a day, whoever books them. Every job counts for its day, finished and refused ones too. Only a cancelled one gives its place back.
+- A car cannot get a new job until the one it has is rejected, cancelled or handed back.
+- Phones lose the signal and send things again. If the same booking arrives again from the same person, they get the job that was already made and no other is made.
+
+## Who sees which job
+
+- The office sees every job. A customer sees only the jobs of their own cars.
+- A mechanic sees all the jobs that are only booked. Of the others, only the ones where they are the mechanic.
+- The list goes by the day of the job, earliest first, and within a day in the order in which they were booked.
+
+## The estimate
+
+- A mechanic looks at the car and sends an estimate: how long the work will take, which parts and how many of each, and until when the price holds. Customers and the office do not send estimates.
+- No estimate before the day when the car comes in.
+- Labour is never less than 30 minutes, in an estimate and in the finished work.
+- The price has to hold until a moment in the future, and at most 14 days from when the estimate is sent.
+- The mechanic who sends the first estimate keeps the job. No other mechanic can estimate it or finish it.
+- A mechanic has at most 5 jobs in hand, counting those waiting for the customer's answer and those the customer has said yes to.
+- The mechanic can send a new estimate while the customer has not answered, or after they have said yes, as long as the work is not finished. The new one takes the place of the old one, and the customer has to answer again.
+
+## The answer
+
+- Only the customer of the job answers, and they answer the whole estimate: yes or no.
+- Only an estimate that is waiting for an answer can be answered. Once they have said yes or no, they cannot turn it round.
+- With the answer goes the price that they saw. If it is not the price of the estimate, the answer is refused.
+- From the very moment until which the price holds, it is too late to answer, yes or no.
+- If they send the same answer again, they get the job as it is and nothing changes.
+- A customer who says no pays 30 cedis for the time of the workshop.
+
+## What it costs
+
+- The price of an estimate, and of the finished work, is the hours at the price of the mechanic who has the job, plus the parts.
+- Labour is charged by the quarter of an hour: a quarter that has started counts whole.
+- A customer who already has 3 jobs or more handed back, at the time the estimate is sent, gets 10 percent off the labour, not the parts. It holds for that estimate and for the work done on it.
+- A tax of 21 percent is added on labour and parts. The other charges have no tax.
+- A price is worked out in one go and rounded only at the end, to the nearest pesewa, with half a pesewa up.
+- In the finished work, a part that was in the estimate costs what it cost when the estimate was sent, even if it has gone up or down since. A part that was not in it costs what it costs when the work is finished.
+
+## The parts of a job
+
+- The parts of an estimate leave the stock when the customer says yes, not before.
+- If the job stops being approved before the work is finished, for any reason, all its parts go back to the stock.
+- When the work is finished, what was not used goes back, and any extra leaves the stock.
+
+## Finishing and handing back
+
+- Only the mechanic of the job finishes it, and only once the customer has said yes. The mechanic writes the real time, the parts really used and the day they finished.
+- The day of finishing is not before the day of the job and not after today.
+- The finished work can cost more than the approved price, but at most 10 percent more. Above that it cannot be finished. What the finished work costs is what the customer has to pay.
+- Only the office hands a car back, and only a finished one. The day and the money paid are written down.
+- The day of handing back is not before the day of finishing and not after today.
+- A finished car stays at the workshop free for 3 days after the day it was finished. Each day after that, counting the day when it is handed back, adds 10 cedis to the bill.
+- The car leaves only if the money paid is exactly what there is to pay.
+
+## Cancelling
+
+- A job can be cancelled while it is booked, waiting for an answer or approved. Not once it is rejected, finished, handed back or already cancelled.
+- A customer can cancel their own only while it is just booked. After that only the office. Mechanics do not cancel.
+- A customer who cancels on the day of the job or later pays 20 cedis. Before that day it costs nothing, and when the office cancels it costs nothing.
+
+## Where it is, the money, and how people get in
+
+- The workshop is in Kumasi, in Ghana. The clock there is Greenwich time the whole year and never changes in summer, so there is only one time for everything.
+- Money is in Ghana cedis. A cedi has 100 pesewas.
+- Nobody invents a password. When the office registers somebody, it hands them a personal link, on paper as a square to scan or in a message. They open it once on their phone and stay in until they say that they want to leave. The code inside the link can also be copied in by hand. The office gets in with its own key.
+- People know their cars by the plate, not by any number. Before somebody says yes, show the price. And when the answer is no, it says why.

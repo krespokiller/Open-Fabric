@@ -74,6 +74,7 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E64](E64-the-door-two-kinds/README.md) | 2026-12-27 | None | Reported | Not taken by one line: 73.3%, where 76.8% was asked for. It keeps 41 of 46, and one server of eight falls | The door again, only for a datum or a step that the call could not know of. Proposed by the assistant on 2026-12-27 |
 | [E65](E65-new-businesses/README.md) | 2026-12-27 | None | Reported | The line 73.2%, the talk and the build 67.7%, asking directly 40.8%. The goal of 90% is not reached | The whole line on four businesses that it has not seen, against asking the agent directly. Proposed by the assistant on 2026-12-27 |
 | [E66](E66-what-we-decided/README.md) | 2026-12-28 | None | Reported | Not taken, by 0.2 points: from 70.9% to 76.7%, and it asked for 6. What still fails comes mostly from the talk | The owner sees apart, and first, only what was decided without their asking. Proposed by the assistant on 2026-12-28 |
+| [E67](E67-nine-squares/README.md) | 2026-12-28 | None | Designed | Not decided yet | Before building, the client is asked what the order does not say, action by action through nine squares. Proposed by the assistant on 2026-12-28 |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 

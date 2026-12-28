@@ -1,0 +1,56 @@
+[
+ {
+  "what": "The header for repeated calls, the two calls that carry it, what identifies each one (the courier for an announcement, the person in the address for a payment), and that a refused call is not remembered",
+  "rule": "r12",
+  "near": [
+   "r05"
+  ],
+  "why": "Only the technical side can name a header. What happens with a repeated call is only in the order"
+ },
+ {
+  "what": "A payment can be above or below zero",
+  "rule": "r04",
+  "why": "The server has to take a number below zero. It does not say what it is for or where it stops"
+ },
+ {
+  "what": "The code and what is not known or not to be seen are null",
+  "rule": "r17",
+  "why": "The exams tell null from a missing field. It does not say who sees the code"
+ },
+ {
+  "what": "A wrong code is a 409",
+  "rule": null,
+  "near": [
+   "r19"
+  ],
+  "why": "It tells a wrong code from a text that is not a code. It says nothing of tries"
+ },
+ {
+  "what": "A parcel is announced, waiting, picked up, returned or cancelled, has a price, a late fee and a time until which it is free, and that time can be moved later",
+  "rule": null,
+  "near": [
+   "r22",
+   "r24",
+   "r25",
+   "r29",
+   "r32"
+  ],
+  "why": "Names of fields and statuses. It says no time and no amount"
+ },
+ {
+  "what": "The moment of a step can be any that exists, however far from the clock of the server",
+  "rule": null,
+  "near": [
+   "r01",
+   "r02",
+   "r15"
+  ],
+  "why": "What a field accepts. Which moments are refused is only in the order"
+ },
+ {
+  "what": "Bounds of numbers, doors and texts, what is not asked for is ignored, and lists come whole",
+  "rule": null,
+  "near": [],
+  "why": "What a field accepts and how the examiners read. The exam of hazards asks for refusals of this kind"
+ }
+]

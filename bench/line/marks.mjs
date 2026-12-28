@@ -7,3 +7,22 @@ export function readMarks(text) {
   const lines = String(text ?? '').split('\n').map((l) => l.trim()).filter(Boolean), marks = lines.filter((l) => MARK.test(l)), short = (l) => l.split(/\s+/).length <= LONGEST;
   return { kept: marks.filter(short), long: marks.filter((l) => !short(l)), ok: !marks.length && lines.some((l) => /^\W*(ok|okay)\W*$/i.test(l)) };
 }
+
+/** A sheet of questions: parts with a title and one question in each line. They are numbered here, and what goes over the limit stays out. */
+export function readSheet(text, most = Infinity) {
+  let n = 0;
+  return text.split(/\n(?=## )/).map((x) => x.trim()).filter((x) => x.startsWith('## ')).map((x) => ({
+    title: x.split('\n')[0].slice(3).trim(),
+    asks: x.split('\n').slice(1).map((l) => l.match(/^\s*(?:[-*]|\d+[.)]) +(.+)$/)?.[1].trim()).flatMap((l) => (l && n < most ? [{ n: n += 1, text: l }] : [])),
+  })).filter((p) => p.asks.length);
+}
+
+/** Its answers: a number, a colon (or a full stop) and the text. A line without a number goes with the one before. */
+export function readAnswers(text) {
+  const got = [];
+  for (const l of text.split('\n')) {
+    const m = l.match(/^\s*(?:[-*] +)?\**(\d+)\**\s*[:.)]\**\s*(.*)$/);
+    if (m) got.push([Number(m[1]), m[2].trim()]); else if (got.length && l.trim()) got.at(-1)[1] = `${got.at(-1)[1]} ${l.trim()}`.trim();
+  }
+  return got.filter(([, t]) => t);
+}

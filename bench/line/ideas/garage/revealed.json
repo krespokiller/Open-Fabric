@@ -1,0 +1,10 @@
+[
+  {"what": "The header for a repeated booking, that the text and the caller identify it, that the rest of the call does not count, the status of a repeated answer and that a refused call is not remembered", "rule": "r08", "near": [], "why": "Only the technical side can name a header. That the first job is given and no other is made is only in the order"},
+  {"what": "The answer to an estimate carries the price that was on the screen", "rule": null, "near": ["r19"], "why": "The field has to be there. It does not say what happens when it differs"},
+  {"what": "The hand-back carries a day and the money paid", "rule": null, "near": ["r32", "r34"], "why": "Fields. It gives no limit of the day and no condition on the money"},
+  {"what": "The statuses of a job, with the estimate and the work apart", "rule": null, "near": ["r07", "r17", "r35"], "why": "Names. It says no way from one to another"},
+  {"what": "A part has a stock and a delivery sets its price", "rule": null, "near": ["r22", "r29"], "why": "Fields. When parts leave the stock and which price the work takes are only in the order"},
+  {"what": "A text is given back as sent unless the order says how the business writes it", "rule": null, "near": ["r01"], "why": "Otherwise the format rule would forbid what the order asks"},
+  {"what": "Every day and moment is accepted as a format, past or to come", "rule": null, "near": ["r03", "r14", "r16", "r31", "r32"], "why": "So that no server rejects a date as badly formed. Which are refused is only in the order"},
+  {"what": "A job has a mechanic, minutes are kept as sent and the list can be asked by status", "rule": null, "near": ["r12", "r25"], "why": "The exams read them so"}
+]

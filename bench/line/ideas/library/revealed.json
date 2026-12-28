@@ -1,0 +1,60 @@
+[
+ {
+  "what": "The header for repeated payments, that the text and the member in the address identify the call, and that the first answer is the one given again",
+  "rule": "r28",
+  "why": "Only the technical side can name a header, and the exam reads the same status and body"
+ },
+ {
+  "what": "What a caller may not see is null",
+  "rule": "r06",
+  "why": "The exams tell null from a missing field. It does not say who does not see what"
+ },
+ {
+  "what": "A copy can be available, lent, held or lost; a reservation waits, is ready, collected, cancelled or expired, and has a last day to take it",
+  "rule": null,
+  "near": [
+   "r33",
+   "r34",
+   "r35",
+   "r36"
+  ],
+  "why": "Names of fields and statuses. It says no time and no cost"
+ },
+ {
+  "what": "A loan is open, returned or lost, and has a day it is due, renewals and a charge",
+  "rule": null,
+  "near": [
+   "r07",
+   "r14",
+   "r15",
+   "r20",
+   "r25"
+  ],
+  "why": "Names of fields and statuses"
+ },
+ {
+  "what": "A person has a guardian and an amount owed; a title is or is not for children and counts who is waiting",
+  "rule": null,
+  "near": [
+   "r02",
+   "r10",
+   "r12",
+   "r06"
+  ],
+  "why": "Names of fields"
+ },
+ {
+  "what": "The price, copies and amounts have bounds, texts are never cut, the search text has no special characters, what is not asked for is ignored, and lists come whole",
+  "rule": null,
+  "near": [],
+  "why": "What a field accepts and how the examiners read. The exam of hazards asks for refusals of this kind"
+ },
+ {
+  "what": "Which calls give a day or a month, and that they can be past or to come",
+  "rule": null,
+  "near": [
+   "r01"
+  ],
+  "why": "The exams open days of other years. Which days are refused is only in the order"
+ }
+]
