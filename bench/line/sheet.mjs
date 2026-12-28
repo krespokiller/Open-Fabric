@@ -1,6 +1,6 @@
 // After the talk and before anybody builds: a sheet of short questions about what each action still needs known: nine squares for each action,
 // with the words of the order or with a question. The client answers it by numbers, and the order takes the answers as the last word.
-//   node sheet.mjs --talk DIR --client FILE --out DIR [--annex FILE] [--model haiku] [--most 80] [--max-cost-usd 0.3] [--remember] [--first]
+//   node sheet.mjs --talk DIR --client FILE --out DIR [--annex FILE] [--model haiku] [--client-model haiku] [--most 80] [--max-cost-usd 0.3] [--remember] [--first]
 // --first puts before the rest what stops most when it is guessed badly: whom each limit binds, and what the workshop put in the order by itself. And at the end, what nobody asked.
 // Leaves OUT/squares.md, OUT/questions.md, OUT/sheet.md (questions and answers), OUT/order.md (the order of the talk with the answers) and OUT/sheet.json.
 // A person can take the place of the client: it is only text that comes and goes.
@@ -8,14 +8,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { byLines, inFront, readAnswers, readSheet, redLine } from './marks.mjs';
-import { clientOf, LEFT, remember, voice } from './voice.mjs';
+import { clientOf, LEFT, remember, voices } from './voice.mjs';
 
-const { values: v } = parseArgs({ options: { talk: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, annex: { type: 'string' }, model: { type: 'string', default: 'haiku' }, most: { type: 'string', default: '80' }, 'max-cost-usd': { type: 'string', default: '0.3' }, remember: { type: 'boolean', default: false }, first: { type: 'boolean', default: false } } });
+const { values: v } = parseArgs({ options: { talk: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, annex: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'client-model': { type: 'string' }, most: { type: 'string', default: '80' }, 'max-cost-usd': { type: 'string', default: '0.3' }, remember: { type: 'boolean', default: false }, first: { type: 'boolean', default: false } } });
 const out = path.resolve(v.out), read = (f) => fs.readFileSync(f, 'utf8').trim(), ACTS = v.first ? 28 : 20, MOST = Number(v.most) - (v.first ? 25 : 0);
 if (fs.existsSync(out)) { console.error(`${out} exists`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 const talk = read(path.join(v.talk, 'talk.md')), order = read(path.join(v.talk, 'order.md')), annex = v.annex ? read(v.annex) : '';
-const { say, spent } = voice(v.model, Number(v['max-cost-usd']));
+const { say, answer, spent } = voices(v.model, v['client-model'], Number(v['max-cost-usd']));
 
 const ROLE = 'You work in a workshop that makes software for businesses. A colleague has talked with a client and has written the order. Tomorrow somebody builds it without being able to ask anything. What the order does not say, they will decide by themselves, and it will come out wrong. You prepare the last sheet of questions for the client.';
 const papers = `# The order\n\n${order}${annex ? `\n\n---\n\n# The technical part, already settled\n\n${annex}` : ''}`;
@@ -82,9 +82,9 @@ for (const p of parts) {
   const got = new Map();
   for (let turn = 0; turn < 4 && got.size < p.asks.length; turn++) {
     const left = p.asks.filter((q) => !got.has(q.n));
-    const t = await say(who(p.long ? 60 : 25), `# What you talked about before\n\n${talk}\n\n---\n\n# The sheet\n\n## ${p.title}\n\n${numbered(left)}\n\n---\n\nAnswer each one: its number, a colon and the answer. Nothing else.`);
+    const t = await answer(who(p.long ? 60 : 25), `# What you talked about before\n\n${talk}\n\n---\n\n# The sheet\n\n## ${p.title}\n\n${numbered(left)}\n\n---\n\nAnswer each one: its number, a colon and the answer. Nothing else.`);
     if (LEFT.test(t)) continue;
-    const told = v.remember ? await remember(say, read(v.client), `Short questions. Each answer has its number, ${p.long ? 60 : 25} words at most, and is a question mark when they have never thought about it.\n\n${numbered(left)}`, t) : t;
+    const told = v.remember ? await remember(answer, read(v.client), `Short questions. Each answer has its number, ${p.long ? 60 : 25} words at most, and is a question mark when they have never thought about it.\n\n${numbered(left)}`, t) : t;
     for (const [n, text] of readAnswers(told)) if (left.some((q) => q.n === n)) got.set(n, text);
   }
   said.push(...p.asks.map((q) => ({ ...q, part: p.title, answer: got.get(q.n) ?? '?' })));

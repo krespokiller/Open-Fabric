@@ -34,6 +34,13 @@ export const remember = async (say, knows, asked, answer) => {
 
 const env = Object.fromEntries(['PATH', 'HOME', 'LANG', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', ...cli.hostEnv].filter((k) => process.env[k]).map((k) => [k, process.env[k]]));
 
+/** Two voices, when who asks and who plays the client are different models: `say` is who asks, `answer` the client, and `spent` what both cost. */
+export function voices(model, clientModel, limit) {
+  const a = voice(model, limit); if (!clientModel || clientModel === model) return { say: a.say, answer: a.say, spent: a.spent };
+  const b = voice(clientModel, limit);
+  return { say: a.say, answer: b.say, spent: { get calls() { return a.spent.calls + b.spent.calls; }, get costUsd() { return a.spent.costUsd + b.spent.costUsd; }, get clientCostUsd() { return b.spent.costUsd; } } };
+}
+
 export function voice(model, limit) {
   const empty = '/var/tmp/ofline/empty', spent = { calls: 0, costUsd: 0 };
   fs.mkdirSync(empty, { recursive: true });

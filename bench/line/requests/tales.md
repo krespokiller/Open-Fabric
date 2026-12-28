@@ -1,0 +1,2 @@
+
+**The cases.** `BRIEF.md` holds cases that the client told, from beginning to end. When the server is built, start it and live each one of them in it through its addresses, step by step, with its people, its days and its amounts. Whatever turns out otherwise than as they told it, or is refused halfway, is a mistake of the server: put it right and go through the case again. A case that begins on another day can be told with days that serve the same purpose. You have finished when all of them turn out as they were told.

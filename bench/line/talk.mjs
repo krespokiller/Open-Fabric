@@ -1,5 +1,5 @@
 // The first station of the line: somebody who takes the order talks with the client until the order is complete, reads it back, and writes it.
-//   node talk.mjs --idea FILE --client FILE --out DIR [--model haiku] [--turns 14] [--max-cost-usd 1] [--inspect 2 | --again 2] [--after DIR] [--propose | --deny | --parts [--short [--second]]]
+//   node talk.mjs --idea FILE --client FILE --out DIR [--model haiku] [--client-model haiku] [--turns 14] [--max-cost-usd 1] [--inspect 2 | --again 2] [--after DIR] [--propose | --deny | --parts [--short [--second]]]
 // Both are models without tools. The client knows only its file and forgets, as people do: what nobody asks about, it brings up two things at most.
 // The other knows only what the client says. A person can take the place of the client: it is only text that comes and goes.
 // With --inspect N, somebody who does not talk with the client reads the talk when the questions end, up to N times, and gives back what is still
@@ -12,20 +12,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { byParts } from './parts.mjs';
-import { clientOf, LEFT, remember, voice } from './voice.mjs';
+import { clientOf, LEFT, remember, voices } from './voice.mjs';
 
-const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' }, after: { type: 'string' }, propose: { type: 'boolean', default: false }, parts: { type: 'boolean', default: false }, short: { type: 'boolean', default: false }, second: { type: 'boolean', default: false }, deny: { type: 'boolean', default: false }, remember: { type: 'boolean', default: false } } });
+const { values: v } = parseArgs({ options: { idea: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'client-model': { type: 'string' }, turns: { type: 'string', default: '14' }, 'max-cost-usd': { type: 'string', default: '1' }, inspect: { type: 'string', default: '0' }, again: { type: 'string', default: '0' }, after: { type: 'string' }, propose: { type: 'boolean', default: false }, parts: { type: 'boolean', default: false }, short: { type: 'boolean', default: false }, second: { type: 'boolean', default: false }, deny: { type: 'boolean', default: false }, remember: { type: 'boolean', default: false } } });
 const out = path.resolve(v.out), MOST = Number(v.turns), LIMIT = Number(v['max-cost-usd']);
 if (fs.existsSync(out)) { console.error(`${out} exists: a talk never starts over another`); process.exit(2); }
 fs.mkdirSync(out, { recursive: true });
 const idea = fs.readFileSync(v.idea, 'utf8').trim(), knows = fs.readFileSync(v.client, 'utf8').trim(), talk = [{ who: 'Client', text: idea }];
 let outOfPart = 0;
-const { say, spent } = voice(v.model, LIMIT);
+const { say, answer, spent } = voices(v.model, v['client-model'], LIMIT);
 
 async function client(extra = '') {
   for (let n = 0; n < 3; n++) {
-    const text = await say(`${CLIENT}${extra}`, `# The conversation until now\n\n${written()}\n\n---\n\nIt is your turn. Say what you answer as the client, and nothing else.`);
-    if (text && !LEFT.test(text)) return v.remember ? remember(say, knows, talk.at(-1).text, text) : text;
+    const text = await answer(`${CLIENT}${extra}`, `# The conversation until now\n\n${written()}\n\n---\n\nIt is your turn. Say what you answer as the client, and nothing else.`);
+    if (text && !LEFT.test(text)) return v.remember ? remember(answer, knows, talk.at(-1).text, text) : text;
     outOfPart++; fs.appendFileSync(path.join(out, 'out-of-part.md'), `${text}\n\n----\n\n`);
   }
   throw new Error('the client left its part three times in a row');
