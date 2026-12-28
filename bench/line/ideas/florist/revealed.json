@@ -1,0 +1,9 @@
+[
+  {"what": "The header for a repeated call, the calls that carry it, that the text and the caller identify it, the statuses and that a refused call is not remembered", "rule": "r29", "near": [], "why": "Only the technical side can name a header. That it counts once is only in the order"},
+  {"what": "The statuses of an order and who makes each call", "rule": null, "near": ["r09", "r10", "r18", "r26"], "why": "Names and roles. It says no way from one status to another"},
+  {"what": "A failed delivery comes with a reason", "rule": "r23", "near": [], "why": "The field has to be there and the annex cannot take it as optional against the order"},
+  {"what": "A collected order has no zone, and a delivery needs an address", "rule": null, "near": [], "why": "Shape of the fields"},
+  {"what": "An order has goods, delivery, total, what is to pay and what is paid", "rule": null, "near": ["r06", "r12", "r24", "r27", "r28"], "why": "Names. It gives no sum, no share and no limit"},
+  {"what": "A bouquet can be on sale or not, and has a recipe of stems", "rule": null, "near": ["r07", "r08"], "why": "Fields"},
+  {"what": "Every day is accepted as a format, past or to come", "rule": null, "near": ["r01", "r02", "r03"], "why": "So that no server rejects a date as badly formed. Which are refused is only in the order"}
+]

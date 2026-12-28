@@ -34,6 +34,10 @@ import { tests as payouts } from '../gauge-lab/ask/payouts/judge.mjs';
 import { tests as marketplace } from '../gauge-lab/ask/marketplace/judge.mjs';
 import { tests as salon } from '../gauge-lab/ask/salon/judge.mjs';
 import { tests as rides } from '../gauge-lab/ask/rides/judge.mjs';
+import { tests as courier } from '../gauge-lab/ask/courier/judge.mjs';
+import { tests as daycare } from '../gauge-lab/ask/daycare/judge.mjs';
+import { tests as florist } from '../gauge-lab/ask/florist/judge.mjs';
+import { tests as gym } from '../gauge-lab/ask/gym/judge.mjs';
 import { tests as libraryHazards } from '../gauge-lab/ask/library/hazards.mjs';
 import { tests as campsiteHazards } from '../gauge-lab/ask/campsite/hazards.mjs';
 import { tests as drivingHazards } from '../gauge-lab/ask/driving/hazards.mjs';
@@ -45,6 +49,10 @@ import { tests as garageHazards } from '../gauge-lab/ask/garage/hazards.mjs';
 import { tests as lockersHazards } from '../gauge-lab/ask/lockers/hazards.mjs';
 import { tests as buildingHazards } from '../gauge-lab/ask/building/hazards.mjs';
 import { tests as vetHazards } from '../gauge-lab/ask/vet/hazards.mjs';
+import { tests as courierHazards } from '../gauge-lab/ask/courier/hazards.mjs';
+import { tests as daycareHazards } from '../gauge-lab/ask/daycare/hazards.mjs';
+import { tests as floristHazards } from '../gauge-lab/ask/florist/hazards.mjs';
+import { tests as gymHazards } from '../gauge-lab/ask/gym/hazards.mjs';
 import { tests as lendingHazards } from '../gauge-lab/ask/lending/hazards.mjs';
 import { tests as collectionsHazards } from '../gauge-lab/ask/collections/hazards.mjs';
 import { tests as payoutsHazards } from '../gauge-lab/ask/payouts/hazards.mjs';
@@ -71,6 +79,7 @@ export const SUITES = {
   'driving-exam': driving, 'laundry-exam': laundry, 'theatre-exam': theatre, 'foodbank-exam': foodbank,
   'library-dangers': libraryHazards, 'campsite-dangers': campsiteHazards, 'driving-dangers': drivingHazards, 'laundry-dangers': laundryHazards, 'theatre-dangers': theatreHazards, 'foodbank-dangers': foodbankHazards,
   'canteen-dangers': canteenHazards, 'garage-dangers': garageHazards, 'lockers-dangers': lockersHazards, 'building-dangers': buildingHazards, 'vet-dangers': vetHazards,
+  'courier-exam': courier, 'courier-dangers': courierHazards, 'daycare-exam': daycare, 'daycare-dangers': daycareHazards, 'florist-exam': florist, 'florist-dangers': floristHazards, 'gym-exam': gym, 'gym-dangers': gymHazards,
   'lending-exam': lending, 'collections-exam': collections, 'payouts-exam': payouts, 'marketplace-exam': marketplace, 'salon-exam': salon, 'rides-exam': rides,
   'lending-dangers': lendingHazards, 'collections-dangers': collectionsHazards, 'payouts-dangers': payoutsHazards, 'marketplace-dangers': marketplaceHazards, 'salon-dangers': salonHazards, 'rides-dangers': ridesHazards,
 };

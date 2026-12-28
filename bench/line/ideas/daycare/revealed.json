@@ -1,0 +1,58 @@
+[
+ {
+  "what": "The header for repeated payments, what identifies one, and that a refused call is not remembered",
+  "rule": "r30",
+  "why": "Only the technical side can name a header"
+ },
+ {
+  "what": "A month already billed still answers 200 or 201",
+  "rule": "r25",
+  "why": "The exams ask twice and read the answer"
+ },
+ {
+  "what": "There is a list of collectors, a pin of four digits, a call that takes somebody off, and a wrong pin is a 409",
+  "rule": "r13",
+  "near": [
+   "r11",
+   "r12",
+   "r33"
+  ],
+  "why": "The exams make these calls. It does not say who may collect or when a number is asked"
+ },
+ {
+  "what": "Fields for late fees and registration on a bill",
+  "rule": null,
+  "near": [
+   "r14",
+   "r22"
+  ],
+  "why": "Names only, no amounts"
+ },
+ {
+  "what": "There is a closed day, an absence told at a moment, an extra day booked on a day, a notice with a last day and a child that goes home sick",
+  "rule": null,
+  "near": [
+   "r06",
+   "r07",
+   "r15",
+   "r16",
+   "r26"
+  ],
+  "why": "The exams send them. No hour, amount or period"
+ },
+ {
+  "what": "What a caller may not see is null",
+  "rule": null,
+  "near": [
+   "r31",
+   "r34"
+  ],
+  "why": "The exams tell null from a missing field"
+ },
+ {
+  "what": "Bounds of numbers and texts, any day is accepted as a form, what is not asked for is ignored, and lists come whole",
+  "rule": null,
+  "near": [],
+  "why": "What a field accepts and how the examiners read"
+ }
+]

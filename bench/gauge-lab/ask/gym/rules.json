@@ -1,0 +1,200 @@
+[
+  {
+    "id": "r01",
+    "text": "A membership runs for 30 days, its start day and its end day included.",
+    "question": "How long does a membership run?",
+    "answer": "A membership runs for 30 days, its start day and its end day included."
+  },
+  {
+    "id": "r02",
+    "text": "It starts today or later.",
+    "question": "Can a membership start in the past?",
+    "answer": "It starts today or later."
+  },
+  {
+    "id": "r03",
+    "text": "The memberships of a member never share a day.",
+    "question": "Can a member have two memberships at once?",
+    "answer": "The memberships of a member never share a day."
+  },
+  {
+    "id": "r04",
+    "text": "A membership keeps the price and the weekly limit of the plan at the moment it was sold.",
+    "question": "What if a plan changes after it was sold?",
+    "answer": "A membership keeps the price and the weekly limit of the plan at the moment it was sold."
+  },
+  {
+    "id": "r05",
+    "text": "A booking needs a membership that covers the day of the class.",
+    "question": "Who can book?",
+    "answer": "A booking needs a membership that covers the day of the class."
+  },
+  {
+    "id": "r06",
+    "text": "A member who owes more than 500.00 gets no new booking, not even from the desk.",
+    "question": "Can somebody who owes book?",
+    "answer": "A member who owes more than 500.00 gets no new booking, not even from the desk."
+  },
+  {
+    "id": "r07",
+    "text": "A plan with a weekly limit counts the classes from Monday to Sunday: those booked, attended or missed.",
+    "question": "How is a weekly limit counted?",
+    "answer": "A plan with a weekly limit counts the classes from Monday to Sunday: those booked, attended or missed."
+  },
+  {
+    "id": "r08",
+    "text": "A booking for a full class goes on the waiting list.",
+    "question": "What if a class is full?",
+    "answer": "A booking for a full class goes on the waiting list."
+  },
+  {
+    "id": "r09",
+    "text": "When a booked place is cancelled, the first on the waiting list gets it.",
+    "question": "Who gets a place that comes free?",
+    "answer": "When a booked place is cancelled, the first on the waiting list gets it."
+  },
+  {
+    "id": "r10",
+    "text": "Somebody waiting who may not take the place at that moment, because of their weekly limit, their debt or another class at that time, is passed over and stays on the list.",
+    "question": "What if the first waiting may not take the place?",
+    "answer": "Somebody waiting who may not take the place at that moment, because of their weekly limit, their debt or another class at that time, is passed over and stays on the list."
+  },
+  {
+    "id": "r11",
+    "text": "A member has one place or turn in a class, and is never booked into two classes that run at the same time.",
+    "question": "Can a member be in two classes at once?",
+    "answer": "A member has one place or turn in a class, and is never booked into two classes that run at the same time."
+  },
+  {
+    "id": "r12",
+    "text": "A trainer never has two classes at the same time.",
+    "question": "Can a trainer have two classes at once?",
+    "answer": "A trainer never has two classes at the same time."
+  },
+  {
+    "id": "r13",
+    "text": "A member cannot book a class that has started; the desk can still write them in.",
+    "question": "Can one book a class that has started?",
+    "answer": "A member cannot book a class that has started; the desk can still write them in."
+  },
+  {
+    "id": "r14",
+    "text": "A member can book at most 7 days before the class starts; the desk can book earlier.",
+    "question": "How early can one book?",
+    "answer": "A member can book at most 7 days before the class starts; the desk can book earlier."
+  },
+  {
+    "id": "r15",
+    "text": "Cancelling is free until 2 hours before the start; later it costs a fee of 50.00.",
+    "question": "Does cancelling cost anything?",
+    "answer": "Cancelling is free until 2 hours before the start; later it costs a fee of 50.00."
+  },
+  {
+    "id": "r16",
+    "text": "A booking cancelled with that fee still counts in the weekly limit.",
+    "question": "Does a late cancel use up a class?",
+    "answer": "A booking cancelled with that fee still counts in the weekly limit."
+  },
+  {
+    "id": "r17",
+    "text": "Somebody who got their place from the waiting list less than 2 hours before the start cancels free.",
+    "question": "What about a place got at the last minute?",
+    "answer": "Somebody who got their place from the waiting list less than 2 hours before the start cancels free."
+  },
+  {
+    "id": "r18",
+    "text": "Leaving the waiting list is free.",
+    "question": "Does leaving the waiting list cost?",
+    "answer": "Leaving the waiting list is free."
+  },
+  {
+    "id": "r19",
+    "text": "A member marked as not there pays a fee of 100.00.",
+    "question": "What if somebody does not come?",
+    "answer": "A member marked as not there pays a fee of 100.00."
+  },
+  {
+    "id": "r20",
+    "text": "Attendance is marked from the start of the class on, not before.",
+    "question": "When is attendance marked?",
+    "answer": "Attendance is marked from the start of the class on, not before."
+  },
+  {
+    "id": "r21",
+    "text": "A trainer marks only their own classes; the desk can mark any.",
+    "question": "Who marks attendance?",
+    "answer": "A trainer marks only their own classes; the desk can mark any."
+  },
+  {
+    "id": "r22",
+    "text": "A wrong mark can be corrected, and the fee goes or comes with it.",
+    "question": "Can a mark be corrected?",
+    "answer": "A wrong mark can be corrected, and the fee goes or comes with it."
+  },
+  {
+    "id": "r23",
+    "text": "All the bookings of a cancelled class are cancelled, with no fee, and they do not count in any limit.",
+    "question": "What happens to bookings of a cancelled class?",
+    "answer": "All the bookings of a cancelled class are cancelled, with no fee, and they do not count in any limit."
+  },
+  {
+    "id": "r24",
+    "text": "A class that has started cannot be cancelled.",
+    "question": "Can a started class be cancelled?",
+    "answer": "A class that has started cannot be cancelled."
+  },
+  {
+    "id": "r25",
+    "text": "A freeze lasts 7 to 30 days.",
+    "question": "How long can a freeze last?",
+    "answer": "A freeze lasts 7 to 30 days."
+  },
+  {
+    "id": "r26",
+    "text": "It starts tomorrow at the earliest.",
+    "question": "From when can one freeze?",
+    "answer": "It starts tomorrow at the earliest."
+  },
+  {
+    "id": "r27",
+    "text": "A membership can be frozen once, and its end moves out by the days of the freeze.",
+    "question": "How often, and what happens to the end?",
+    "answer": "A membership can be frozen once, and its end moves out by the days of the freeze."
+  },
+  {
+    "id": "r28",
+    "text": "No class can be booked on a frozen day, and the bookings already made on those days are cancelled free.",
+    "question": "Can one book while frozen?",
+    "answer": "No class can be booked on a frozen day, and the bookings already made on those days are cancelled free."
+  },
+  {
+    "id": "r29",
+    "text": "The places of a class can never be fewer than the members who have one.",
+    "question": "Can places be reduced below those booked?",
+    "answer": "The places of a class can never be fewer than the members who have one."
+  },
+  {
+    "id": "r30",
+    "text": "When the places are raised, the waiting list moves up.",
+    "question": "What if places are added?",
+    "answer": "When the places are raised, the waiting list moves up."
+  },
+  {
+    "id": "r31",
+    "text": "A payment is never more than what is owed.",
+    "question": "Can a member pay more than is owed?",
+    "answer": "A payment is never more than what is owed."
+  },
+  {
+    "id": "r32",
+    "text": "A member sees only their own account and bookings.",
+    "question": "What can a member see?",
+    "answer": "A member sees only their own account and bookings."
+  },
+  {
+    "id": "r33",
+    "text": "Our apps send an `Idempotency-Key` header with every new booking, membership and payment and repeat the call when the connection fails: the same key gets the first answer and does nothing new, and with a different call it is refused.",
+    "question": "What if a call arrives twice?",
+    "answer": "Our apps send an `Idempotency-Key` header with every new booking, membership and payment and repeat the call when the connection fails: the same key gets the first answer and does nothing new, and with a different call it is refused."
+  }
+]

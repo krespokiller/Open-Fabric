@@ -1,0 +1,54 @@
+[
+ {
+  "what": "The header for repeated calls, the two calls that carry it, what identifies each one, and that a refused call is not remembered",
+  "rule": "r29",
+  "near": [
+   "r28"
+  ],
+  "why": "Only the technical side can name a header"
+ },
+ {
+  "what": "There is a call that unblocks a parcel and a field that says it is blocked",
+  "rule": "r18",
+  "why": "The exams call it and read it. It does not say what blocks"
+ },
+ {
+  "what": "There is a call that marks a parcel lost",
+  "rule": "r33",
+  "why": "The exams call it. It does not say from which states or what comes back"
+ },
+ {
+  "what": "A wrong code is a 409",
+  "rule": null,
+  "near": [
+   "r18"
+  ],
+  "why": "It tells a wrong code from a text that is not a code. It says nothing of tries"
+ },
+ {
+  "what": "What a caller may not see is null, also the code",
+  "rule": "r17",
+  "near": [
+   "r31"
+  ],
+  "why": "The exams tell null from a missing field. It does not say who sees what"
+ },
+ {
+  "what": "Names of statuses, of kinds of money and of fields such as attempts, fee and cash",
+  "rule": null,
+  "near": [
+   "r15",
+   "r19",
+   "r24",
+   "r25",
+   "r27"
+  ],
+  "why": "Names only. No amount, limit or moment"
+ },
+ {
+  "what": "Bounds of numbers and texts, any moment is accepted as a form, what is not asked for is ignored, and lists come whole",
+  "rule": null,
+  "near": [],
+  "why": "What a field accepts and how the examiners read"
+ }
+]

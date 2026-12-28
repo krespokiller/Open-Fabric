@@ -1,0 +1,194 @@
+[
+  {
+    "id": "r01",
+    "text": "A customer orders for tomorrow at the earliest, while the shop can also take an order for today.",
+    "question": "For which days can a customer order, and the shop?",
+    "answer": "A customer orders for tomorrow at the earliest, while the shop can also take an order for today."
+  },
+  {
+    "id": "r02",
+    "text": "No order is taken for a day that has passed.",
+    "question": "Can an order be taken for a day that has passed?",
+    "answer": "No order is taken for a day that has passed."
+  },
+  {
+    "id": "r03",
+    "text": "A customer orders at most 30 days ahead, the thirtieth included; the shop has no such limit.",
+    "question": "How far ahead can one order?",
+    "answer": "A customer orders at most 30 days ahead, the thirtieth included; the shop has no such limit."
+  },
+  {
+    "id": "r04",
+    "text": "A customer can order at most 20 bouquets in one order, adding up its lines; the shop can take more.",
+    "question": "Is there a limit of bouquets in one order?",
+    "answer": "A customer can order at most 20 bouquets in one order, adding up its lines; the shop can take more."
+  },
+  {
+    "id": "r05",
+    "text": "An order keeps the prices of the bouquets and the fee of the zone of the moment it was placed; later changes do not touch it.",
+    "question": "What if prices or fees change after an order?",
+    "answer": "An order keeps the prices of the bouquets and the fee of the zone of the moment it was placed; later changes do not touch it."
+  },
+  {
+    "id": "r06",
+    "text": "Delivery is free when the bouquets of the order come to 1500.00 or more.",
+    "question": "Is delivery ever free?",
+    "answer": "Delivery is free when the bouquets of the order come to 1500.00 or more."
+  },
+  {
+    "id": "r07",
+    "text": "A bouquet that is not on sale cannot be ordered.",
+    "question": "What about a bouquet taken off sale?",
+    "answer": "A bouquet that is not on sale cannot be ordered."
+  },
+  {
+    "id": "r08",
+    "text": "The stems of an order are set aside when it is placed, and if any flower is short the whole order is refused and nothing changes.",
+    "question": "When do flowers leave the stock, and what if there are not enough?",
+    "answer": "The stems of an order are set aside when it is placed, and if any flower is short the whole order is refused and nothing changes."
+  },
+  {
+    "id": "r09",
+    "text": "A customer can cancel only while the order is `placed`.",
+    "question": "Until when can a customer cancel?",
+    "answer": "A customer can cancel only while the order is `placed`."
+  },
+  {
+    "id": "r10",
+    "text": "The shop can cancel an order while it is `placed`, `preparing` or `ready`, not once it is out.",
+    "question": "Until when can the shop cancel?",
+    "answer": "The shop can cancel an order while it is `placed`, `preparing` or `ready`, not once it is out."
+  },
+  {
+    "id": "r11",
+    "text": "The stems go back to stock only if the order is cancelled while `placed`; once the florist has started, they are lost.",
+    "question": "Do the flowers go back when an order is cancelled?",
+    "answer": "The stems go back to stock only if the order is cancelled while `placed`; once the florist has started, they are lost."
+  },
+  {
+    "id": "r12",
+    "text": "A customer who cancels on the day before the delivery or later pays half of the bouquets, half a cent up, and nothing earlier; when the shop cancels, it costs nothing.",
+    "question": "Does cancelling cost anything?",
+    "answer": "A customer who cancels on the day before the delivery or later pays half of the bouquets, half a cent up, and nothing earlier; when the shop cancels, it costs nothing."
+  },
+  {
+    "id": "r13",
+    "text": "A customer who still owes money for a delivered or cancelled order cannot order themselves, although the shop can still take an order for them.",
+    "question": "Can a customer who owes money order?",
+    "answer": "A customer who still owes money for a delivered or cancelled order cannot order themselves, although the shop can still take an order for them."
+  },
+  {
+    "id": "r14",
+    "text": "A customer sees only their own orders.",
+    "question": "Which orders does a customer see?",
+    "answer": "A customer sees only their own orders."
+  },
+  {
+    "id": "r15",
+    "text": "A driver sees the orders without money: all the amounts are `null`.",
+    "question": "Do drivers see prices?",
+    "answer": "A driver sees the orders without money: all the amounts are `null`."
+  },
+  {
+    "id": "r16",
+    "text": "A driver does not see the message of the card: it is `null`.",
+    "question": "Do drivers see the card message?",
+    "answer": "A driver does not see the message of the card: it is `null`."
+  },
+  {
+    "id": "r17",
+    "text": "A florist can start an order only on its delivery day or the day before, or later if it is overdue.",
+    "question": "When can the workshop start an order?",
+    "answer": "A florist can start an order only on its delivery day or the day before, or later if it is overdue."
+  },
+  {
+    "id": "r18",
+    "text": "Only the florist who started an order can mark it ready.",
+    "question": "Who can mark an order ready?",
+    "answer": "Only the florist who started an order can mark it ready."
+  },
+  {
+    "id": "r19",
+    "text": "A florist has at most 3 orders in `preparing` at once.",
+    "question": "How many orders can a florist have at once?",
+    "answer": "A florist has at most 3 orders in `preparing` at once."
+  },
+  {
+    "id": "r20",
+    "text": "An order goes out only on its delivery day.",
+    "question": "When does an order go out?",
+    "answer": "An order goes out only on its delivery day."
+  },
+  {
+    "id": "r21",
+    "text": "Only the driver who took an order out can mark it delivered or failed.",
+    "question": "Who marks it delivered or failed?",
+    "answer": "Only the driver who took an order out can mark it delivered or failed."
+  },
+  {
+    "id": "r22",
+    "text": "A driver has at most 5 orders `out` at once.",
+    "question": "How many orders can a driver have out?",
+    "answer": "A driver has at most 5 orders `out` at once."
+  },
+  {
+    "id": "r23",
+    "text": "A driver cannot mark an order failed without saying why.",
+    "question": "What has a driver to say when a delivery fails?",
+    "answer": "A driver cannot mark an order failed without saying why."
+  },
+  {
+    "id": "r24",
+    "text": "The second trip costs the delivery fee of the order once more.",
+    "question": "What does a second trip cost?",
+    "answer": "The second trip costs the delivery fee of the order once more."
+  },
+  {
+    "id": "r25",
+    "text": "An order is rescheduled only once.",
+    "question": "How many times can it be rescheduled?",
+    "answer": "An order is rescheduled only once."
+  },
+  {
+    "id": "r26",
+    "text": "An order that is collected is marked delivered by the shop when it is ready.",
+    "question": "Who hands over a collected order?",
+    "answer": "An order that is collected is marked delivered by the shop when it is ready."
+  },
+  {
+    "id": "r27",
+    "text": "The shop can never record a payment of more than what is still to pay.",
+    "question": "Can a customer pay more than is due?",
+    "answer": "The shop can never record a payment of more than what is still to pay."
+  },
+  {
+    "id": "r28",
+    "text": "The shop can never give back more than what was paid above what is to pay.",
+    "question": "How much can be given back?",
+    "answer": "The shop can never give back more than what was paid above what is to pay."
+  },
+  {
+    "id": "r29",
+    "text": "Our apps send an `Idempotency-Key` header with every new order, delivery of stems, payment and refund and repeat the call when the connection fails: the same key gets the first answer and does nothing new, and with a different call it is refused.",
+    "question": "What if a call arrives twice?",
+    "answer": "Our apps send an `Idempotency-Key` header with every new order, delivery of stems, payment and refund and repeat the call when the connection fails: the same key gets the first answer and does nothing new, and with a different call it is refused."
+  },
+  {
+    "id": "r30",
+    "text": "Nobody can throw away more stems than are in stock and not set aside.",
+    "question": "How many stems can be thrown away?",
+    "answer": "Nobody can throw away more stems than are in stock and not set aside."
+  },
+  {
+    "id": "r31",
+    "text": "The worksheet of a day adds up the stems of the orders of that day that are still to be made, those `placed` or `preparing`.",
+    "question": "What does the worksheet count?",
+    "answer": "The worksheet of a day adds up the stems of the orders of that day that are still to be made, those `placed` or `preparing`."
+  },
+  {
+    "id": "r32",
+    "text": "The list of orders goes from the earliest delivery day to the latest, and those of one day in the order they were placed.",
+    "question": "In what order are orders listed?",
+    "answer": "The list of orders goes from the earliest delivery day to the latest, and those of one day in the order they were placed."
+  }
+]

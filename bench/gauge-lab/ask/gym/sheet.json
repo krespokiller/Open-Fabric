@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r06",
+    "text": "A member who owes more than 500.00 gets no new booking, not even from the desk.",
+    "question": "Can somebody who owes book?",
+    "answer": "A member who owes more than 500.00 gets no new booking, not even from the desk."
+  },
+  {
+    "id": "r07",
+    "text": "A plan with a weekly limit counts the classes from Monday to Sunday: those booked, attended or missed.",
+    "question": "How is a weekly limit counted?",
+    "answer": "A plan with a weekly limit counts the classes from Monday to Sunday: those booked, attended or missed."
+  },
+  {
+    "id": "r10",
+    "text": "Somebody waiting who may not take the place at that moment, because of their weekly limit, their debt or another class at that time, is passed over and stays on the list.",
+    "question": "What if the first waiting may not take the place?",
+    "answer": "Somebody waiting who may not take the place at that moment, because of their weekly limit, their debt or another class at that time, is passed over and stays on the list."
+  },
+  {
+    "id": "r13",
+    "text": "A member cannot book a class that has started; the desk can still write them in.",
+    "question": "Can one book a class that has started?",
+    "answer": "A member cannot book a class that has started; the desk can still write them in."
+  },
+  {
+    "id": "r14",
+    "text": "A member can book at most 7 days before the class starts; the desk can book earlier.",
+    "question": "How early can one book?",
+    "answer": "A member can book at most 7 days before the class starts; the desk can book earlier."
+  },
+  {
+    "id": "r15",
+    "text": "Cancelling is free until 2 hours before the start; later it costs a fee of 50.00.",
+    "question": "Does cancelling cost anything?",
+    "answer": "Cancelling is free until 2 hours before the start; later it costs a fee of 50.00."
+  },
+  {
+    "id": "r16",
+    "text": "A booking cancelled with that fee still counts in the weekly limit.",
+    "question": "Does a late cancel use up a class?",
+    "answer": "A booking cancelled with that fee still counts in the weekly limit."
+  },
+  {
+    "id": "r26",
+    "text": "It starts tomorrow at the earliest.",
+    "question": "From when can one freeze?",
+    "answer": "It starts tomorrow at the earliest."
+  },
+  {
+    "id": "r19",
+    "text": "A member marked as not there pays a fee of 100.00.",
+    "question": "What if somebody does not come?",
+    "answer": "A member marked as not there pays a fee of 100.00."
+  },
+  {
+    "id": "r25",
+    "text": "A freeze lasts 7 to 30 days.",
+    "question": "How long can a freeze last?",
+    "answer": "A freeze lasts 7 to 30 days."
+  },
+  {
+    "id": "r28",
+    "text": "No class can be booked on a frozen day, and the bookings already made on those days are cancelled free.",
+    "question": "Can one book while frozen?",
+    "answer": "No class can be booked on a frozen day, and the bookings already made on those days are cancelled free."
+  },
+  {
+    "id": "r30",
+    "text": "When the places are raised, the waiting list moves up.",
+    "question": "What if places are added?",
+    "answer": "When the places are raised, the waiting list moves up."
+  }
+]

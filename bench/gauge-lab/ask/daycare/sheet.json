@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r31",
+    "text": "A parent sees only their own children and bills; staff do not see money, neither what is owed nor what a day costs.",
+    "question": "Who sees what?",
+    "answer": "Parents only their own children and bills. Staff see the children but no money."
+  },
+  {
+    "id": "r19",
+    "text": "An extra day is only given if the room has a place on that day.",
+    "question": "Can any child get an extra day?",
+    "answer": "Only if the room has a free place that day."
+  },
+  {
+    "id": "r13",
+    "text": "Somebody on the list has to give their four figure number, and a wrong one is refused.",
+    "question": "How do you know it is them?",
+    "answer": "The one on the list says their four figure number; if it is wrong we do not hand the child over."
+  },
+  {
+    "id": "r32",
+    "text": "The list of a day is in alphabetical order of name, ignoring capitals.",
+    "question": "In which order is the list of the day?",
+    "answer": "Alphabetical by name, capitals or not."
+  },
+  {
+    "id": "r26",
+    "text": "The last day of a child is at least 30 days after the day on which the notice is given.",
+    "question": "How much notice to leave?",
+    "answer": "The last day is at least 30 days after the day the notice is given."
+  },
+  {
+    "id": "r16",
+    "text": "A day told absent before 07:00 of that day is charged at half.",
+    "question": "Do they pay for a sick day?",
+    "answer": "If the parent tells us before 07:00 of that day, or earlier, half. Later, the whole day."
+  },
+  {
+    "id": "r34",
+    "text": "Only the parent sees the four figure numbers; staff and office get `null`.",
+    "question": "Who sees the numbers of those on the list?",
+    "answer": "Only the parent."
+  },
+  {
+    "id": "r03",
+    "text": "On no weekday can a room have more children enrolled than it has places.",
+    "question": "How full can a room get?",
+    "answer": "On each weekday at most as many children enrolled as it has places."
+  },
+  {
+    "id": "r24",
+    "text": "A month can be billed only after its last day.",
+    "question": "When do you make the bills?",
+    "answer": "Only when the month is over."
+  },
+  {
+    "id": "r30",
+    "text": "A payment sent twice with the same `Idempotency-Key` header counts once.",
+    "question": "What if a payment is sent twice?",
+    "answer": "It counts once."
+  },
+  {
+    "id": "r10",
+    "text": "A child arrives once a day.",
+    "question": "Can a child arrive twice in a day?",
+    "answer": "No."
+  },
+  {
+    "id": "r09",
+    "text": "Only a child who is expected that day, by the days of the enrolment or by an extra day, can arrive.",
+    "question": "Can a child come on a day that is not theirs?",
+    "answer": "Only with an extra day booked for it. Before the start day and after the last day the child is not expected."
+  }
+]

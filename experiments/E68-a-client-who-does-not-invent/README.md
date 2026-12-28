@@ -128,3 +128,18 @@ Proposed by the assistant on 2026-12-28, and to be tried in businesses that the 
 - Six pairs, four businesses, one model, and a client who is a model that remembers its file well. A person may answer 80 questions worse, or not at all.
 - Rides and foodbank had been seen once by the line, and building and vet not.
 - One build in each arm.
+
+## 11. Correction of 2026-12-28, after the report
+
+The column "Questions answered" of section 7 counts as an answer whatever is not a question mark. With `--remember`, most of what it counts says in words that the client has no rule for that, or does not know. Counted by those words, about 310 of the 479 questions got no rule:
+
+| Pair | Questions | No rule, or does not know | Say something |
+| --- | --- | --- | --- |
+| Building 1 | 80 | 52 | 28 |
+| Building 2 | 80 | 53 | 27 |
+| Vet 1 | 80 | 49 | 31 |
+| Vet 2 | 80 | 55 | 25 |
+| Rides 1 | 79 | 57 | 22 |
+| Foodbank 1 | 80 | 44 | 36 |
+
+The marks and the verdict do not change. It does change what the sheet costs a person: two of every three questions were not needed. It also left the order with a fault: "no rule" went in as an answer, and an idea of the workshop that the client had just denied stayed in the order above it.

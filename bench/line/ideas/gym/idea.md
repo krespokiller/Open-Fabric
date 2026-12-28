@@ -1,0 +1,1 @@
+I run a gym in Banjul with one studio and a handful of trainers. Memberships are on cards in a drawer, classes are booked on a sheet on the wall that people write over, and every week somebody argues at the desk about what they owe. I want members to book their classes from their phone, trainers to see who is coming and tick them off, and the money to be clear for everybody.

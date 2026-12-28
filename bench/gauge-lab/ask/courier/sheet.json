@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r10",
+    "text": "A rider who holds 100000 or more of our cash gets no new parcels.",
+    "question": "Is there a limit to the cash a rider carries?",
+    "answer": "A rider who holds 100000 cents or more gets no new parcel until they hand cash in."
+  },
+  {
+    "id": "r32",
+    "text": "Lists start with the parcel requested last.",
+    "question": "In which order are lists?",
+    "answer": "By the time requested, newest first."
+  },
+  {
+    "id": "r19",
+    "text": "After the second failed attempt the parcel is `returning`: it goes back to the shop.",
+    "question": "How many times do you try?",
+    "answer": "Twice. After the second failed attempt it goes back to the shop."
+  },
+  {
+    "id": "r16",
+    "text": "A parcel that has been collected can no longer be cancelled.",
+    "question": "Can a collected parcel be cancelled?",
+    "answer": "No."
+  },
+  {
+    "id": "r18",
+    "text": "After 3 wrong codes, the parcel cannot be delivered until the office unblocks it.",
+    "question": "What if the rider types wrong codes?",
+    "answer": "After the third wrong one, no delivery until the office unblocks it; then three tries again."
+  },
+  {
+    "id": "r21",
+    "text": "When a parcel is handed back, the shop is charged half its fee again, rounded down.",
+    "question": "Does a return cost the shop?",
+    "answer": "Yes, half the fee on top, rounded down, when it is handed back."
+  },
+  {
+    "id": "r24",
+    "text": "The cash collected goes to the shop's balance at the delivery, less a fee of 2%.",
+    "question": "When does the shop get the cash on delivery?",
+    "answer": "At the delivery it goes to the shop's balance, less 2%."
+  },
+  {
+    "id": "r11",
+    "text": "The cash to collect on one parcel is at most 100000.",
+    "question": "Is there a limit to the cash on delivery?",
+    "answer": "100000 cents for each parcel."
+  },
+  {
+    "id": "r17",
+    "text": "Only the shop sees the code; riders and the office get `null`.",
+    "question": "Who sees the delivery code?",
+    "answer": "Only the shop that sent it. Riders and the office never."
+  },
+  {
+    "id": "r31",
+    "text": "Riders do not see `fee_minor` or `value_minor`: they get `null`.",
+    "question": "Do riders see prices?",
+    "answer": "No, neither the fee nor the declared value."
+  },
+  {
+    "id": "r28",
+    "text": "A money entry sent twice with the same `Idempotency-Key` header counts once.",
+    "question": "What if the same money entry is sent twice?",
+    "answer": "It counts once."
+  },
+  {
+    "id": "r07",
+    "text": "Riders collect, deliver, fail and hand back only from 07:00 until 20:00.",
+    "question": "At what hours do riders work?",
+    "answer": "Collecting, delivering, a failed attempt and handing back only from 07:00 (included) until 20:00 (not included)."
+  }
+]

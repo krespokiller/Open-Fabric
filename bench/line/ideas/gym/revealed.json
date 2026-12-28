@@ -1,0 +1,9 @@
+[
+  {"what": "The header for a repeated call, the calls that carry it, that the text and the caller identify it, the statuses and that a refused call is not remembered", "rule": "r33", "near": [], "why": "Only the technical side can name a header. That it counts once is only in the order"},
+  {"what": "A booking can be waiting, and a class counts who waits", "rule": "r08", "near": ["r09", "r10"], "why": "Names of statuses and fields. It does not say when somebody waits or moves up"},
+  {"what": "Fees are of two kinds, late and no_show", "rule": null, "near": ["r15", "r19"], "why": "Names. It gives no sum and no moment"},
+  {"what": "A trainer only sees and marks their own classes", "rule": "r21", "near": [], "why": "The column of who calls and the 403 have to say it"},
+  {"what": "A membership can be frozen, from a day and for a number of days", "rule": null, "near": ["r25", "r26", "r27", "r28"], "why": "Fields. It gives no limit"},
+  {"what": "A member sees their own account and bookings", "rule": "r32", "near": [], "why": "The column of who calls and the 404 have to say it"},
+  {"what": "Any day and moment is accepted as a format, past or to come", "rule": null, "near": ["r02", "r13"], "why": "So that no server rejects a moment as badly formed"}
+]

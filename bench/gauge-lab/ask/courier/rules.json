@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "Delivery costs 200 in zone 1, 300 in zone 2 and 450 in zone 3.",
+    "question": "What does a delivery cost?",
+    "answer": "By zone: 200 in zone 1, 300 in zone 2 and 450 in zone 3 (cents)."
+  },
+  {
+    "id": "r02",
+    "text": "Above 5000 grams, each started kilo costs 30 more.",
+    "question": "Does a heavy parcel cost more?",
+    "answer": "Yes: up to 5000 grams nothing more; above that, each started kilo over the 5 costs 30 cents more."
+  },
+  {
+    "id": "r03",
+    "text": "We carry nothing heavier than 20000 grams.",
+    "question": "Is there a weight limit?",
+    "answer": "Yes, 20000 grams. Exactly 20000 is fine."
+  },
+  {
+    "id": "r04",
+    "text": "A shop can owe us up to 5000, and a request that would take it further is refused.",
+    "question": "Can a shop send without money in its balance?",
+    "answer": "It can owe up to 5000 cents, so the balance can go down to exactly -5000."
+  },
+  {
+    "id": "r05",
+    "text": "From the eleventh parcel a shop requests on the same day on, cancelled ones included, each costs 10% less.",
+    "question": "Is there a discount for shops that send a lot?",
+    "answer": "The eleventh parcel a shop requests on one day, and the later ones of that day, cost 10% less. Cancelled ones count towards the ten."
+  },
+  {
+    "id": "r06",
+    "text": "The 2% is rounded down to a whole cent.",
+    "question": "How is the cash fee rounded?",
+    "answer": "Down to a whole cent."
+  },
+  {
+    "id": "r07",
+    "text": "Riders collect, deliver, fail and hand back only from 07:00 until 20:00.",
+    "question": "At what hours do riders work?",
+    "answer": "Collecting, delivering, a failed attempt and handing back only from 07:00 (included) until 20:00 (not included)."
+  },
+  {
+    "id": "r08",
+    "text": "A step with an `at` earlier than the previous step of that parcel is refused.",
+    "question": "What if a step is dated before the one before it?",
+    "answer": "It is refused. The same time is fine."
+  },
+  {
+    "id": "r09",
+    "text": "A rider has at most 6 parcels at a time that are `assigned`, `collected` or `returning`.",
+    "question": "How many parcels can a rider have?",
+    "answer": "At most 6 that are assigned, collected or on the way back."
+  },
+  {
+    "id": "r10",
+    "text": "A rider who holds 100000 or more of our cash gets no new parcels.",
+    "question": "Is there a limit to the cash a rider carries?",
+    "answer": "A rider who holds 100000 cents or more gets no new parcel until they hand cash in."
+  },
+  {
+    "id": "r11",
+    "text": "The cash to collect on one parcel is at most 100000.",
+    "question": "Is there a limit to the cash on delivery?",
+    "answer": "100000 cents for each parcel."
+  },
+  {
+    "id": "r12",
+    "text": "Until the parcel is collected, the office can give it to another rider.",
+    "question": "Can a parcel change rider?",
+    "answer": "Yes, until it is collected."
+  },
+  {
+    "id": "r13",
+    "text": "Only the rider who has the parcel can collect it, deliver it, record a failed attempt or hand it back.",
+    "question": "Can another rider do a step?",
+    "answer": "No, only the rider the parcel is assigned to."
+  },
+  {
+    "id": "r14",
+    "text": "A shop that cancels before there is a rider gets the whole fee back.",
+    "question": "What comes back when a shop cancels early?",
+    "answer": "The whole fee, if no rider has been assigned."
+  },
+  {
+    "id": "r15",
+    "text": "Once a rider is assigned, a cancellation keeps 100 of the fee.",
+    "question": "And once there is a rider?",
+    "answer": "The fee comes back less 100 cents."
+  },
+  {
+    "id": "r16",
+    "text": "A parcel that has been collected can no longer be cancelled.",
+    "question": "Can a collected parcel be cancelled?",
+    "answer": "No."
+  },
+  {
+    "id": "r17",
+    "text": "Only the shop sees the code; riders and the office get `null`.",
+    "question": "Who sees the delivery code?",
+    "answer": "Only the shop that sent it. Riders and the office never."
+  },
+  {
+    "id": "r18",
+    "text": "After 3 wrong codes, the parcel cannot be delivered until the office unblocks it.",
+    "question": "What if the rider types wrong codes?",
+    "answer": "After the third wrong one, no delivery until the office unblocks it; then three tries again."
+  },
+  {
+    "id": "r19",
+    "text": "After the second failed attempt the parcel is `returning`: it goes back to the shop.",
+    "question": "How many times do you try?",
+    "answer": "Twice. After the second failed attempt it goes back to the shop."
+  },
+  {
+    "id": "r20",
+    "text": "After a failed attempt the rider cannot deliver it or fail it again until the next day.",
+    "question": "Can the second attempt be the same day?",
+    "answer": "No, not until the next day."
+  },
+  {
+    "id": "r21",
+    "text": "When a parcel is handed back, the shop is charged half its fee again, rounded down.",
+    "question": "Does a return cost the shop?",
+    "answer": "Yes, half the fee on top, rounded down, when it is handed back."
+  },
+  {
+    "id": "r22",
+    "text": "When a parcel is delivered, the rider earns 60% of its fee.",
+    "question": "What does a rider earn?",
+    "answer": "60% of the fee of each delivered parcel."
+  },
+  {
+    "id": "r23",
+    "text": "For a return the rider earns what the shop is charged for it.",
+    "question": "Does a rider earn on a return?",
+    "answer": "Yes, what the shop is charged for the return."
+  },
+  {
+    "id": "r24",
+    "text": "The cash collected goes to the shop's balance at the delivery, less a fee of 2%.",
+    "question": "When does the shop get the cash on delivery?",
+    "answer": "At the delivery it goes to the shop's balance, less 2%."
+  },
+  {
+    "id": "r25",
+    "text": "A rider cannot hand in more cash than they hold.",
+    "question": "Can a rider hand in more than they hold?",
+    "answer": "No."
+  },
+  {
+    "id": "r26",
+    "text": "A payout can never take a shop's balance below zero.",
+    "question": "Can a shop be paid out more than it has?",
+    "answer": "No."
+  },
+  {
+    "id": "r27",
+    "text": "A rider cannot be paid more than they are owed.",
+    "question": "Can a rider be paid in advance?",
+    "answer": "No, never more than they are owed."
+  },
+  {
+    "id": "r28",
+    "text": "A money entry sent twice with the same `Idempotency-Key` header counts once.",
+    "question": "What if the same money entry is sent twice?",
+    "answer": "It counts once."
+  },
+  {
+    "id": "r29",
+    "text": "A request repeated by the same shop with the same `Idempotency-Key` header returns the first parcel and charges nothing more.",
+    "question": "What if a shop's request is sent twice?",
+    "answer": "The second one gives the first parcel and charges nothing."
+  },
+  {
+    "id": "r30",
+    "text": "A shop gets only its own parcels and a rider only those assigned to them; the office gets all.",
+    "question": "Who sees which parcels?",
+    "answer": "A shop its own, a rider those assigned to them now, the office all."
+  },
+  {
+    "id": "r31",
+    "text": "Riders do not see `fee_minor` or `value_minor`: they get `null`.",
+    "question": "Do riders see prices?",
+    "answer": "No, neither the fee nor the declared value."
+  },
+  {
+    "id": "r32",
+    "text": "Lists start with the parcel requested last.",
+    "question": "In which order are lists?",
+    "answer": "By the time requested, newest first."
+  },
+  {
+    "id": "r33",
+    "text": "When the office marks a collected or returning parcel as lost, the shop gets back the fee and the declared value.",
+    "question": "What happens when a parcel is lost?",
+    "answer": "The office marks it lost, only once it was collected; the shop gets the fee back and the value it declared."
+  },
+  {
+    "id": "r34",
+    "text": "For the declared value we pay at most 50000.",
+    "question": "Is there a limit to what you pay for a lost parcel?",
+    "answer": "For the value, 50000 cents at most; the fee comes back besides."
+  },
+  {
+    "id": "r35",
+    "text": "Cancelled parcels are left out of the report.",
+    "question": "Do cancelled parcels count in the report?",
+    "answer": "No, in none of its figures."
+  },
+  {
+    "id": "r36",
+    "text": "A parcel counts in the month in which it was requested, for all the figures.",
+    "question": "In which month does a parcel count?",
+    "answer": "The month it was requested, also when delivered later."
+  }
+]

@@ -1,0 +1,206 @@
+[
+  {
+    "id": "r01",
+    "text": "A child goes only into a room whose ages hold the age of the child, in completed months, on the start day.",
+    "question": "Can any child go into any room?",
+    "answer": "No. On the start day the age in completed months has to be within the ages of the room, both ends included."
+  },
+  {
+    "id": "r02",
+    "text": "We take no child who is under 3 months old on the start day.",
+    "question": "What is the youngest you take?",
+    "answer": "3 months old on the start day; exactly 3 is fine."
+  },
+  {
+    "id": "r03",
+    "text": "On no weekday can a room have more children enrolled than it has places.",
+    "question": "How full can a room get?",
+    "answer": "On each weekday at most as many children enrolled as it has places."
+  },
+  {
+    "id": "r04",
+    "text": "A child comes at least 2 days a week.",
+    "question": "Is there a minimum of days?",
+    "answer": "At least 2 days a week."
+  },
+  {
+    "id": "r05",
+    "text": "A start day earlier than the day of the enrolment is refused.",
+    "question": "Can an enrolment start in the past?",
+    "answer": "No. The same day is fine."
+  },
+  {
+    "id": "r06",
+    "text": "Closed days are not charged.",
+    "question": "Do parents pay for closed days?",
+    "answer": "No."
+  },
+  {
+    "id": "r07",
+    "text": "Nobody is taken in on a weekend or on a closed day.",
+    "question": "Can a child come on a closed day?",
+    "answer": "No, nobody is taken in then."
+  },
+  {
+    "id": "r08",
+    "text": "Children arrive from 07:00 until 18:00.",
+    "question": "At what hours can a child arrive?",
+    "answer": "From 07:00 included until 18:00 not included."
+  },
+  {
+    "id": "r09",
+    "text": "Only a child who is expected that day, by the days of the enrolment or by an extra day, can arrive.",
+    "question": "Can a child come on a day that is not theirs?",
+    "answer": "Only with an extra day booked for it. Before the start day and after the last day the child is not expected."
+  },
+  {
+    "id": "r10",
+    "text": "A child arrives once a day.",
+    "question": "Can a child arrive twice in a day?",
+    "answer": "No."
+  },
+  {
+    "id": "r11",
+    "text": "A child is handed only to the parent or to somebody on the list of that child.",
+    "question": "Who can take a child home?",
+    "answer": "The parent, or somebody the parent put on the list of that child."
+  },
+  {
+    "id": "r12",
+    "text": "Who was taken off the list can no longer collect.",
+    "question": "What about somebody taken off the list?",
+    "answer": "They can no longer collect."
+  },
+  {
+    "id": "r13",
+    "text": "Somebody on the list has to give their four figure number, and a wrong one is refused.",
+    "question": "How do you know it is them?",
+    "answer": "The one on the list says their four figure number; if it is wrong we do not hand the child over."
+  },
+  {
+    "id": "r14",
+    "text": "After 18:00 each started quarter of an hour costs 500.",
+    "question": "What if they collect late?",
+    "answer": "500 cents for each started quarter of an hour after 18:00."
+  },
+  {
+    "id": "r15",
+    "text": "A child sent home sick cannot arrive on the following calendar day.",
+    "question": "What after a child is sent home sick?",
+    "answer": "They cannot come the next day, the calendar day after."
+  },
+  {
+    "id": "r16",
+    "text": "A day told absent before 07:00 of that day is charged at half.",
+    "question": "Do they pay for a sick day?",
+    "answer": "If the parent tells us before 07:00 of that day, or earlier, half. Later, the whole day."
+  },
+  {
+    "id": "r17",
+    "text": "Half a cent is rounded down.",
+    "question": "How is half rounded?",
+    "answer": "Down."
+  },
+  {
+    "id": "r18",
+    "text": "A day told absent in time leaves the place free for an extra day of another child.",
+    "question": "Does an absence free the place?",
+    "answer": "Yes, when told in time, for an extra day of another child."
+  },
+  {
+    "id": "r19",
+    "text": "An extra day is only given if the room has a place on that day.",
+    "question": "Can any child get an extra day?",
+    "answer": "Only if the room has a free place that day."
+  },
+  {
+    "id": "r20",
+    "text": "An extra day is charged like any other day.",
+    "question": "What does an extra day cost?",
+    "answer": "The same as any other day of that room."
+  },
+  {
+    "id": "r21",
+    "text": "Every child of a parent but the one enrolled first pays 10% less for each day.",
+    "question": "Is there a discount for brothers and sisters?",
+    "answer": "Yes, every child of a parent except the first enrolled pays 10% less per day."
+  },
+  {
+    "id": "r22",
+    "text": "The first bill of each child carries a registration fee of 5000.",
+    "question": "Is there a fee to register?",
+    "answer": "5000 cents for each child, once, on their first bill."
+  },
+  {
+    "id": "r23",
+    "text": "A booked day is charged whether the child comes or not.",
+    "question": "Do they pay for days the child does not come?",
+    "answer": "Yes, the days booked are charged whether the child comes or not."
+  },
+  {
+    "id": "r24",
+    "text": "A month can be billed only after its last day.",
+    "question": "When do you make the bills?",
+    "answer": "Only when the month is over."
+  },
+  {
+    "id": "r25",
+    "text": "A month is billed once for a parent: asking again gives the same bill and adds nothing to what they owe.",
+    "question": "What if the bill is made twice?",
+    "answer": "It is the same bill; nothing is added twice."
+  },
+  {
+    "id": "r26",
+    "text": "The last day of a child is at least 30 days after the day on which the notice is given.",
+    "question": "How much notice to leave?",
+    "answer": "The last day is at least 30 days after the day the notice is given."
+  },
+  {
+    "id": "r27",
+    "text": "After the last day the child is not charged and the place is free for others.",
+    "question": "What happens after the last day?",
+    "answer": "Nothing more is charged and the place is free."
+  },
+  {
+    "id": "r28",
+    "text": "A parent who owes 100000 or more can neither enrol a child nor book an extra day.",
+    "question": "What if a parent owes money?",
+    "answer": "From 100000 cents owed they cannot enrol another child or book extra days."
+  },
+  {
+    "id": "r29",
+    "text": "A payment can never be more than the parent owes.",
+    "question": "Can a parent pay in advance?",
+    "answer": "No, never more than they owe."
+  },
+  {
+    "id": "r30",
+    "text": "A payment sent twice with the same `Idempotency-Key` header counts once.",
+    "question": "What if a payment is sent twice?",
+    "answer": "It counts once."
+  },
+  {
+    "id": "r31",
+    "text": "A parent sees only their own children and bills; staff do not see money, neither what is owed nor what a day costs.",
+    "question": "Who sees what?",
+    "answer": "Parents only their own children and bills. Staff see the children but no money."
+  },
+  {
+    "id": "r32",
+    "text": "The list of a day is in alphabetical order of name, ignoring capitals.",
+    "question": "In which order is the list of the day?",
+    "answer": "Alphabetical by name, capitals or not."
+  },
+  {
+    "id": "r33",
+    "text": "Only the parent puts people on the list of a child or takes them off.",
+    "question": "Who can change the list of who collects?",
+    "answer": "Only the parent."
+  },
+  {
+    "id": "r34",
+    "text": "Only the parent sees the four figure numbers; staff and office get `null`.",
+    "question": "Who sees the numbers of those on the list?",
+    "answer": "Only the parent."
+  }
+]

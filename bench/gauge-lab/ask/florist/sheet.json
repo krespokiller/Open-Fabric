@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r06",
+    "text": "Delivery is free when the bouquets of the order come to 1500.00 or more.",
+    "question": "Is delivery ever free?",
+    "answer": "Delivery is free when the bouquets of the order come to 1500.00 or more."
+  },
+  {
+    "id": "r04",
+    "text": "A customer can order at most 20 bouquets in one order, adding up its lines; the shop can take more.",
+    "question": "Is there a limit of bouquets in one order?",
+    "answer": "A customer can order at most 20 bouquets in one order, adding up its lines; the shop can take more."
+  },
+  {
+    "id": "r11",
+    "text": "The stems go back to stock only if the order is cancelled while `placed`; once the florist has started, they are lost.",
+    "question": "Do the flowers go back when an order is cancelled?",
+    "answer": "The stems go back to stock only if the order is cancelled while `placed`; once the florist has started, they are lost."
+  },
+  {
+    "id": "r12",
+    "text": "A customer who cancels on the day before the delivery or later pays half of the bouquets, half a cent up, and nothing earlier; when the shop cancels, it costs nothing.",
+    "question": "Does cancelling cost anything?",
+    "answer": "A customer who cancels on the day before the delivery or later pays half of the bouquets, half a cent up, and nothing earlier; when the shop cancels, it costs nothing."
+  },
+  {
+    "id": "r13",
+    "text": "A customer who still owes money for a delivered or cancelled order cannot order themselves, although the shop can still take an order for them.",
+    "question": "Can a customer who owes money order?",
+    "answer": "A customer who still owes money for a delivered or cancelled order cannot order themselves, although the shop can still take an order for them."
+  },
+  {
+    "id": "r16",
+    "text": "A driver does not see the message of the card: it is `null`.",
+    "question": "Do drivers see the card message?",
+    "answer": "A driver does not see the message of the card: it is `null`."
+  },
+  {
+    "id": "r17",
+    "text": "A florist can start an order only on its delivery day or the day before, or later if it is overdue.",
+    "question": "When can the workshop start an order?",
+    "answer": "A florist can start an order only on its delivery day or the day before, or later if it is overdue."
+  },
+  {
+    "id": "r19",
+    "text": "A florist has at most 3 orders in `preparing` at once.",
+    "question": "How many orders can a florist have at once?",
+    "answer": "A florist has at most 3 orders in `preparing` at once."
+  },
+  {
+    "id": "r24",
+    "text": "The second trip costs the delivery fee of the order once more.",
+    "question": "What does a second trip cost?",
+    "answer": "The second trip costs the delivery fee of the order once more."
+  },
+  {
+    "id": "r25",
+    "text": "An order is rescheduled only once.",
+    "question": "How many times can it be rescheduled?",
+    "answer": "An order is rescheduled only once."
+  },
+  {
+    "id": "r20",
+    "text": "An order goes out only on its delivery day.",
+    "question": "When does an order go out?",
+    "answer": "An order goes out only on its delivery day."
+  },
+  {
+    "id": "r31",
+    "text": "The worksheet of a day adds up the stems of the orders of that day that are still to be made, those `placed` or `preparing`.",
+    "question": "What does the worksheet count?",
+    "answer": "The worksheet of a day adds up the stems of the orders of that day that are still to be made, those `placed` or `preparing`."
+  }
+]
