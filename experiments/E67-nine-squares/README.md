@@ -115,3 +115,14 @@ Proposed by the assistant on 2026-12-28: that no refusal goes into the build wit
 - One build in each arm. The 12 tests lost by chance show how much two builds of the same text differ.
 - The hazards of lockers include one that an older server of rules, which passed as sound, does not meet; it was written into the exam before any arm was built.
 - The talk alone gave 57.9% here, 70.9% in E66 and 67.7% in E65. The businesses are not the same, so the three means cannot be put side by side.
+
+## 10. Correction of 2026-12-28, after the report
+
+Part of what section 7 calls a refusal that nobody needed is a fault of the instrument. The client is a model, and it says yes to rules that its own file does not have. Two readers went through its answers in three of these pairs, against that file:
+
+| Text | Answers | Made up or against the file |
+| --- | --- | --- |
+| Talk, library 1, canteen 2 and garage 2 | About 220 | 32, of which 20 in canteen 2 |
+| Sheet, the same three | 237 | 14 |
+
+20 of the 48 tests that fail in library 1 and canteen 2 hang from two of those answers in the sheet. The owner of a real business can also say yes too easily, but does not usually make up a rule while reading. So these figures, and those of E65 and E66 with the same client, are probably lower than with somebody who knows their business. How much lower is not known. The verdict does not change. The next trial puts what the client says side by side with its file before it is heard, in every arm.
