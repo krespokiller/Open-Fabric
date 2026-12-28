@@ -16,7 +16,7 @@ Below is everything that you know. All of it is true.
 # The performances
 
 - The office enters each one: the title, when it begins, when it goes on sale, and the rows, each with its name, how many seats it has and its price. The seats of row A are A1, A2 and so on.
-- A new performance has to begin in the future.
+- A new performance has to begin in the future, however soon or far off that is. The moment when it goes on sale can be any, still to come or already gone by.
 - There is one stage, so between the beginning of one performance and the beginning of another there are at least 3 hours. Exactly 3 is fine. The cancelled ones do not count.
 - The office can cancel a performance until it begins. Once it has begun, no.
 - Everybody can look at the list of performances. It has only those that have not begun yet, the earliest first. The cancelled ones stay in the list, marked as cancelled, so that nobody comes for nothing.

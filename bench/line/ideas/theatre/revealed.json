@@ -52,5 +52,14 @@
     "rule": null,
     "near": [],
     "why": "What a field accepts and how the examiners read"
+  },
+  {
+    "what": "Which calls give a time, that the sale can open at any time, that any month can be asked for, and that everything else happens when the call arrives",
+    "rule": null,
+    "near": [
+      "r01",
+      "r36"
+    ],
+    "why": "The exams give times past and to come. Which starts are refused and in which month a sale counts are only in the order"
   }
 ]

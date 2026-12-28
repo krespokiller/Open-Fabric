@@ -13,3 +13,7 @@ Read from the brief and said more openly than there:
 
 - When a booked stay stops counting for the limit of one guest (from the statuses).
 - The late cancellation leaves out the summer part (the rules say it is the plain price).
+
+Added later, so that no text is silent about it: one guest can have stays on the same nights on different pitches.
+
+Repaired later: which booked stays count for the limit of one guest was said in a way that could be read by their days, against the exam.

@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
+import { readMarks } from './marks.mjs';
 import { clientOf, LEFT, voice } from './voice.mjs';
 
 const { values: v } = parseArgs({ options: { show: { type: 'string' }, client: { type: 'string' }, out: { type: 'string' }, talk: { type: 'string' }, seen: { type: 'string' }, short: { type: 'boolean' }, marks: { type: 'boolean' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '0.5' } } });
@@ -23,14 +24,12 @@ for (const part of parts) {
   const seen = said.map((x) => `${x.part}\n\n**You:** ${x.text}`).join('\n\n') || '(nothing yet)';
   let text = '', kept = [], long = [];
   for (let turn = 0; turn < (v.marks ? 6 : 3) && !text; turn++) {
-    const t = await say(who, `${before}${first}# What you have seen ${v.seen ? 'this time' : 'until now'}\n\n${seen}\n\n---\n\n# They show you now\n\n${part}\n\n---\n\n${long.length ? `You have already marked:\n\n${kept.join('\n')}\n\nThese lines of yours could not be read, because they have no number or more than 15 words. Say each one again, shorter, and nothing else:\n\n${long.join('\n')}` : 'Say what you answer, and nothing else.'}`);
-    const fits = (l) => /^\W{0,3}(\d+|\+)\W{0,3} *:/.test(l) ? l.split(/\s+/).length <= 17 : /^ok\W*$/i.test(l);
-    // An owner who marks lines does speak of 'the client': what gives away a model out of its part is only looked for in what has another form.
-    if (!t || (LEFT.test(t) && !(v.marks && t.split('\n').map((l) => l.trim()).filter(Boolean).every(fits)))) continue;
-    if (!v.marks) { text = t; continue; }
-    // What can be read stays, and only the rest is asked again.
-    const lines = t.split('\n').map((l) => l.trim()).filter(Boolean); kept.push(...lines.filter((l) => fits(l) && !(long.length && /^ok\W*$/i.test(l)))); long = lines.filter((l) => !fits(l));
-    if (!long.length || (turn === 5 && kept.length)) text = kept.join('\n') || 'ok';
+    const ask = long.length ? `You have already marked:\n\n${kept.join('\n') || '(nothing else)'}\n\nThese lines of yours are too long. Say each one again with its number, in 15 words at most, and nothing else:\n\n${long.join('\n')}` : v.marks && turn ? 'Say what you answer, and nothing else: one line for each thing, with its number and a colon, or only ok.' : 'Say what you answer, and nothing else.';
+    const t = await say(who, `${before}${first}# What you have seen ${v.seen ? 'this time' : 'until now'}\n\n${seen}\n\n---\n\n# They show you now\n\n${part}\n\n---\n\n${ask}`);
+    if (!v.marks) { if (t && !LEFT.test(t)) text = t; continue; }
+    // What can be read stays, and only what is too long is asked again. An answer without a single mark is asked again whole.
+    const m = readMarks(t); if (!m.kept.length && !m.long.length) { if (m.ok) text = kept.join('\n') || 'ok'; continue; }
+    kept.push(...m.kept); long = m.long; if (!long.length || turn === 5) text = [...kept, ...long].join('\n');
   }
   if (!text) throw new Error('the client did not answer as it was asked, time after time');
   said.push({ part, text });

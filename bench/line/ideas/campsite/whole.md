@@ -20,7 +20,8 @@ The client owns a family campsite outside Akureyri, with about sixty pitches for
 - If any night of the stay is in July or August, the stay has to be of 3 nights at least. The rest of the year one night is enough.
 - Children count as people for the pitch, just like the adults. If six fit, six is all of them together.
 - There is always at least one adult. Children are not taken alone.
-- A guest can have 3 stays booked and not yet begun, no more. It is the same when reception books for them. One stops counting when they arrive or when it is cancelled.
+- A guest can have 3 stays booked for which they have not arrived yet, whatever their days, no more. It is the same when reception books for them. One stops counting when they arrive or when it is cancelled.
+- The same guest can have more than one stay on the same nights, on different pitches, for family or friends who come along.
 - Phones lose the signal and send things again. If the same booking, or the same money written down at the desk, comes again because it was repeated, it counts once: they get the first answer and nothing is written twice. But if it says that it is the same one and what is inside is different, it is refused.
 
 ## The extras

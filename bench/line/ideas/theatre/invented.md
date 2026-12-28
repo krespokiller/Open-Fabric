@@ -13,3 +13,5 @@ Read from the brief and said more openly than there:
 
 - The counter and the office are the same (the brief gives the counter's calls to the back office).
 - An order that is not paid can be cancelled only while its seats are kept.
+
+Added later, so that no text is silent about it: a new performance can begin however soon or far ahead, and its sale can open at any moment, also one gone by.

@@ -39,5 +39,15 @@
     "rule": null,
     "near": [],
     "why": "What a field accepts and how the examiners read"
+  },
+  {
+    "what": "Which calls give a day, that a search and a page of a day take any day, and that everything else happens when the call arrives",
+    "rule": null,
+    "near": [
+      "r04",
+      "r05",
+      "r16"
+    ],
+    "why": "The exams give days past and to come. Which days of a stay are refused is only in the order"
   }
 ]

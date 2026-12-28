@@ -25,7 +25,8 @@ What is written here is all that the format asks of a field. Where the business 
 - **All the fields under "In" have to come.** One that is missing, `null` or of another type is a `400`.
 - **Texts:** any text of 1 to 200 characters. It can have letters of any alphabet, figures, signs, quotes and spaces, and it is not checked against any outside standard. It is kept and given back exactly as it was sent, capitals and spaces included. An empty one, one with only spaces and a longer one are a `400`; none is ever cut. Names and titles can repeat.
 - **Numbers** are JSON numbers without decimals, not texts, and never above 9007199254740991. Each one says below where it begins.
-- **Times and months** come only in the forms above, and they have to exist in the calendar and on the clock. Anything else is a `400`. Whether a time can be past or to come is a matter of the business.
+- **Times and months** come only in the forms above, and they have to exist in the calendar and on the clock. Anything else is a `400`.
+- **Dates and moments.** A call gives only these: `starts_at` and `on_sale_at` of a performance, and the `month` of the report. For `starts_at`, the order says which times are refused. `on_sale_at` takes any time, past, present or to come. `month` takes any month, past, current or to come. No call says when something happened: everything else happens at the moment when the call arrives, by the clock of the server, and every answer shows things as they are at that moment.
 - **A word from a list,** such as a role or a status, is one of those written here. Any other is a `400`.
 - **`friend`** is `true` or `false`.
 - **The rows of a performance** are a list of 1 to 100. Each has `row`, one to three capital letters `A` to `Z`, different from the other rows of the performance; `seats`, a whole number from 1 to 1000; and `price_minor`, a whole number from 0 to 100000000.
