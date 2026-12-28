@@ -1,0 +1,2 @@
+daycare-exam: 53 of 54, fails t37
+daycare-dangers: 25 of 28, fails h05 h08 h09

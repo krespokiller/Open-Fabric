@@ -1,10 +1,10 @@
 # E69: ask first whom each limit binds
 
-**Not decided yet: designed on 2026-12-28, before any talk in these four businesses.**
+**Not taken: from 83.1% to 84.8%, above in two of the four and below in the other two. What had looked like a gain of 17 points in tuning is not there in businesses that the line has not seen. The goal of 90% is not reached.** Reported on 2026-12-28.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses a station of the line |
 | Scope | Claude Code with Haiku, Next.js, servers without screens. Four businesses that nobody in the line has seen: courier, daycare, florist and gym |
 | Proposed by | The assistant, on 2026-12-28. The owner has not confirmed it |
@@ -82,3 +82,33 @@ Rules and hazards together, each server with its share.
 **Daycare did not pass at the first try.** Its author went through the six tests. Four are the builder's, with the text plain. In two, the exam asked for more than the texts say; both were put right in the exam and proved again with its beds. The texts did not change, so the same server was judged again and not built anew. The first marks are kept in `data/raw/daycare-whole-first-exam.exam.txt`.
 
 **One sentence was added to what the client of courier knows**, about a report that could be read in two ways, when the talk of its pair had already begun. The talk is one for both arms, and both sheets were made afterwards, so the two arms have the same.
+
+## 7. Results
+
+All in [`data/marks.csv`](data/marks.csv). Nothing was killed for lack of memory or of disk in any session. The four controls pass.
+
+| Pair | `sheet` | `front` | Difference | Won | Lost |
+| --- | --- | --- | --- | --- | --- |
+| Courier | 81.0% | 85.7% | 4.8 | 11 | 7 |
+| Daycare | 95.1% | 87.8% | -7.3 | 2 | 8 |
+| Florist | 67.5% | 83.1% | 15.7 | 18 | 5 |
+| Gym | 88.8% | 82.5% | -6.2 | 1 | 6 |
+| **Mean** | **83.1%** | **84.8%** | **1.7** | 32 | 26 |
+
+By the rule of section 5:
+
+1. **Not taken.** 1.7 points where 6 were asked for, above in 2 of 4, and daycare ends with 6 tests fewer, where 5 was the limit.
+2. **The goal of 90% is not reached** by either arm. One server of the eight passes it, and it is of the arm `sheet`.
+3. 2.88 dollars, controls included. The last build began below 2.75.
+4. Both sheets ask about the same, and most of the answers say that there is no rule:
+
+| Pair | `sheet`: questions, say something | `front`: questions, say something |
+| --- | --- | --- |
+| Courier | 80, 32 | 74, 23 |
+| Daycare | 80, 26 | 78, 12 |
+| Florist | 80, 23 | 78, 24 |
+| Gym | 80, 11 | 75, 16 |
+
+The assistant expected 73%, 85% and a yes. It was right about `front` and wrong about the rest. The tuning gave 17 points because it was done on the servers whose faults it was made to put right.
+
+These businesses came out easier than the ones of E68, where the same arm `sheet` gave 72.9%. The two means cannot be put side by side.

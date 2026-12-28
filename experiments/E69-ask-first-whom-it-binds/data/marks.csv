@@ -1,0 +1,9 @@
+server,arm,rules,rules_of,hazards,hazards_of,percent,lost_from_sheet,won_from_sheet
+courier-1,sheet,44,53,24,31,81.0,,
+courier-1,front,46,53,26,31,85.7,7,11
+daycare-1,sheet,50,54,28,28,95.1,,
+daycare-1,front,45,54,27,28,87.8,8,2
+florist-1,sheet,34,53,22,30,67.5,,
+florist-1,front,43,53,26,30,83.1,5,18
+gym-1,sheet,44,52,27,28,88.8,,
+gym-1,front,40,52,26,28,82.5,6,1
