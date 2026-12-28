@@ -55,3 +55,5 @@ Two sessions worked at the same time in a machine that was running out of memory
 **What is not repeated:** the grid, in either business. The money left does not reach for it, so rule 2 has no answer here, and the station can only be taken or not against `talk`.
 
 When this was written, two servers had an exam that counts for `talk` (theatre 1, 28 of 58 and 15 of 28; campsite 1, 38 of 58 and 28 of 28) and one for `decided` (campsite 1, 47 of 58 and 28 of 28).
+
+**The first repetition was hurt too, written on the same day before the second.** The commands of this machine have a limit of their own, 13.4 GB, lower than the total that the guard was looking at. It killed commands in the correction of theatre 1 (`1b`) and in the build of theatre 2 (`2b`), which was stopped half way without an exam; campsite 2 had not started. By the same rule the three are done again, with a `c`. The guard now looks at the real limit and asks for 2.5 GB free, 169 compiled folders of finished trials were deleted with the owner's permission, and each server deletes its own after its exam. What the stopped one cost is not known and is counted as 0.10 dollars.
