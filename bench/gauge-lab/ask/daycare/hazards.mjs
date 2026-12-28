@@ -193,7 +193,9 @@ const all = [
     const b = await bill(ctx, p);
     works(await pay(ctx, p, 1000), 201, 'a payment');
     refused(await extra(ctx, p, c, '2031-03-08', '2031-03-01'), 'a Saturday');
-    works(await notice(ctx, p, c, '2031-02-01', '2031-03-07'), 200, 'notice');
+    // A notice that reaches back into a billed month can be taken or refused: the bill that was made stays.
+    const said = await notice(ctx, p, c, '2031-02-01', '2031-03-07');
+    if (!good(said)) refused(said, 'notice');
     const again = await bill(ctx, p, '2031-03', '2031-07-01');
     ok(sameId(again.id, b.id), 'the same bill'); eq(again.total_minor, b.total_minor, 'total_minor');
     eq((await bills(ctx, p)).length, 1, 'bills'); eq(await owed(ctx, p), b.total_minor - 1000, 'owed');

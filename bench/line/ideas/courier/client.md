@@ -75,6 +75,7 @@ Below is everything that you know. All of it is true.
 
 - For each month the office wants: how many parcels, how many delivered and how many handed back, what the shops have paid us for those parcels after what we gave back and what we charged for returns, and how much cash was collected on the delivered ones.
 - A parcel counts in the month in which it was asked for, for all of that, also when it is delivered later.
+- A lost parcel adds nothing to what the shops have paid, because its fee went back. What is given for the value of the goods is not part of that figure and is not taken off it.
 - Cancelled parcels are left out altogether.
 
 # Where we are, the money, and how people get in

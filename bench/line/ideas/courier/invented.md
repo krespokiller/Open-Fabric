@@ -13,3 +13,4 @@ Read from the brief and said more openly than there:
 
 - The office can do its steps at any hour, as the brief closes only the riders' steps.
 - A rider who passed a parcel on no longer sees it.
+- In the figure of the month, what is paid for the value of lost goods is not taken off what the shops paid. Added after a control built from the order read it the other way.

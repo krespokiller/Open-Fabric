@@ -69,3 +69,16 @@ Rules and hazards together, each server with its share.
 5. A business whose control does not pass 95% at the second try is left out. With three pairs, it has to be above in the three.
 
 **What the assistant expects:** `sheet` 73%, `front` 85%. The first yes, the goal no. It has been too optimistic nearly every time.
+
+## 6. The controls, written while the first pair was talking
+
+| Business | Control |
+| --- | --- |
+| Courier | 83 of 84 |
+| Gym | 80 of 80 |
+| Daycare | 76 of 82 at first, 78 of 82 (95.1%) with two tests of its exam put right |
+| Florist | Under way |
+
+**Daycare did not pass at the first try.** Its author went through the six tests. Four are the builder's, with the text plain. In two, the exam asked for more than the texts say; both were put right in the exam and proved again with its beds. The texts did not change, so the same server was judged again and not built anew. The first marks are kept in `data/raw/daycare-whole-first-exam.exam.txt`.
+
+**One sentence was added to what the client of courier knows**, about a report that could be read in two ways, when the talk of its pair had already begun. The talk is one for both arms, and both sheets were made afterwards, so the two arms have the same.

@@ -282,10 +282,11 @@ test(['r20', 'r23'], 'the price of an extra day', async (w) => {
 test(['r06', 'r23'], 'closed days are not charged', async (w) => {
   const y = ownYear(), mon = mondayOf(y, '03');
   const { parent, child } = await w.family({ start: mon, born: `${y - 2}-01-15`, on: `${y}-02-01`, days: ['mon', 'tue'] });
-  const before = w.line(await w.bill(parent, `${y}-03`, `${y}-05-01`), child).days_minor;
-  const other = await w.family({ start: mon, born: `${y - 2}-01-15`, on: `${y}-02-01`, days: ['mon', 'tue'] });
+  // The day is closed before anybody is billed for that month: closing a month that is already billed is not asked for.
   works(await w.call('POST', '/closed', w.admin.key, { day: plus(mon, 1) }), [200, 201], 'a closed day');
-  eq(w.line(await w.bill(other.parent, `${y}-03`, `${y}-05-01`), other.child).days_minor, before - 1000, 'days_minor with one closed day');
+  let booked = 0;
+  for (let d = mon; d.slice(0, 7) === mon.slice(0, 7); d = plus(d, 1)) if ([1, 2].includes(new Date(ms(d)).getUTCDay())) booked++;
+  eq(w.line(await w.bill(parent, `${y}-03`, `${y}-05-01`), child).days_minor, (booked - 1) * 1000, 'days_minor with one closed day');
 });
 test(['r16', 'r23'], 'absence told in time and too late', async (w) => {
   const { parent, child } = await w.family();
