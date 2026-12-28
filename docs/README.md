@@ -93,7 +93,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E62 the door](../experiments/E62-the-door/README.md) | Exploratory, reported: not taken by one line, 79.3% against 62.2% | None | A piece that lets those of before through, with a note, when something new is required |
 | [E63 go through the grid](../experiments/E63-go-through-the-grid/README.md) | Exploratory, reported: not taken, 77.7% to 83.7%, nearly all in one server | None | Every action by eight fixed ways of failing, and the client marks |
 | [E64 the door, two kinds](../experiments/E64-the-door-two-kinds/README.md) | Exploratory, reported: not taken by one line, 73.3% | None | The door again, only for a datum or a step |
-| [E65 new businesses](../experiments/E65-new-businesses/README.md) | Exploratory, designed | None | The whole line on four businesses that it has not seen, against asking directly |
+| [E65 new businesses](../experiments/E65-new-businesses/README.md) | Exploratory, reported: 73.2% against 40.8%, and not the 90% of the goal | None | The whole line on four businesses that it has not seen, against asking directly |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |

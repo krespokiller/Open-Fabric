@@ -1,0 +1,17 @@
+business,arm,rules,rules_of,hazards,hazards_of,percent,lost_from_talk,won_from_talk
+driving,direct,21,61,14,28,39.3,,
+driving,talk,29,61,17,28,51.7,,
+driving,line,33,61,19,28,58.4,0,6
+driving,whole,60,61,27,28,97.8,,
+foodbank,direct,34,59,21,28,63.2,,
+foodbank,talk,49,59,25,28,85.1,,
+foodbank,line,53,59,27,28,92.0,2,8
+foodbank,whole,59,59,28,28,100.0,,
+rides,direct,27,58,14,28,47.7,,
+rides,talk,50,58,24,28,86.0,,
+rides,line,51,58,24,28,87.2,0,1
+rides,whole,58,58,28,28,100.0,,
+laundry,direct,5,64,7,28,13.0,,
+laundry,talk,26,64,18,28,47.8,,
+laundry,line,28,64,23,28,55.4,0,7
+laundry,whole,63,64,28,28,98.9,,
