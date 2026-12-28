@@ -1,0 +1,2 @@
+rides-exam: 40 of 58, fails t07 t08 t09 t17 t18 t20 t22 t24 t26 t27 t28 t29 t30 t31 t33 t49 t50 t51
+rides-dangers: 17 of 28, fails h02 h06 h09 h11 h14 h15 h19 h20 h22 h24 h27

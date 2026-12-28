@@ -1,0 +1,13 @@
+server,arm,rules,rules_of,hazards,hazards_of,percent,lost_from_talk,won_from_talk
+building-1,talk,43,53,27,34,80.5,,
+building-1,sheet,46,53,33,34,90.8,2,11
+building-2,talk,42,53,27,34,79.3,,
+building-2,sheet,48,53,27,34,86.2,2,8
+vet-1,talk,12,59,7,31,21.1,,
+vet-1,sheet,14,59,9,31,25.6,0,4
+vet-2,talk,34,59,23,31,63.3,,
+vet-2,sheet,40,59,27,31,74.4,3,13
+rides-1,talk,35,58,19,28,62.8,,
+rides-1,sheet,40,58,17,28,66.3,2,5
+foodbank-1,talk,40,59,23,28,72.4,,
+foodbank-1,sheet,55,59,27,28,94.3,0,19

@@ -1,0 +1,2 @@
+building-exam: 48 of 53, fails t17 t19 t20 t28 t46
+building-dangers: 27 of 34, fails h06 h07 h08 h09 h10 h11 h14

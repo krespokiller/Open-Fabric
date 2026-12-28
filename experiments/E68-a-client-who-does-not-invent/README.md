@@ -1,10 +1,10 @@
 # E68: the sheet again, with a client who does not make up rules
 
-**Not decided yet: designed on 2026-12-28, before any talk in these four businesses with this client.**
+**The sheet is taken: from 63.2% to 72.9%, above in the six pairs, and none loses more than it wins. The goal of 90% is not reached in the mean; two of the six servers pass it.** Reported on 2026-12-28.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses a station of the line |
 | Scope | Claude Code with Haiku, Next.js, servers without screens. Building and vet, which the line has not seen, and rides and foodbank, which it has seen once |
 | Proposed by | The assistant, on 2026-12-28. The owner has not confirmed it |
@@ -73,3 +73,28 @@ Rules and hazards together, each server with its share.
 Vet passes its control with 87 of 90. **Building does not at the first try: 78 of 87, 89.7%.** Eight of the nine tests fail because one call answers another success status than the general convention of the annex, and one because of something the order says plainly. With those two points put right on a copy, it passes the 53 of its exam of rules. Whoever prepared it found nothing wrong in the order or in the exam.
 
 A status is a form and not a rule, so the annex now says it in the row of each call, and the control is built once more. If it does not pass 95%, building is left out and its two pairs go to rides and foodbank. No talk or build of an arm had started in building when this was written; those of the other three had.
+
+## 7. Results
+
+All in [`data/marks.csv`](data/marks.csv). Nothing was killed for lack of memory in any session.
+
+**The controls pass**, building at the second try. From an order that says everything: vet 87 of 90 and building 86 of 87. The first try of building, 78 of 87, is kept in `data/raw/building-whole-first.*`.
+
+| Pair | `talk` | `sheet` | Difference | Won | Lost | Questions answered |
+| --- | --- | --- | --- | --- | --- | --- |
+| Building 1 | 80.5% | 90.8% | 10.3 | 11 | 2 | 57 of 80 |
+| Building 2 | 79.3% | 86.2% | 6.9 | 8 | 2 | 70 of 80 |
+| Vet 1 | 21.1% | 25.6% | 4.4 | 4 | 0 | 56 of 80 |
+| Vet 2 | 63.3% | 74.4% | 11.1 | 13 | 3 | 54 of 80 |
+| Rides 1 | 62.8% | 66.3% | 3.5 | 5 | 2 | 55 of 79 |
+| Foodbank 1 | 72.4% | 94.3% | 21.8 | 19 | 0 | 59 of 80 |
+| **Mean** | **63.2%** | **72.9%** | **9.7** | 60 | 9 | 351 of 479 |
+
+By the rule of section 5:
+
+1. **Taken.** 9.7 points where 8 were asked for, above in 6 of 6, and no server ends below its `talk`.
+2. **The goal of 90% is not reached.** The mean is 72.9%. Building 1 and foodbank 1 pass 90%.
+3. 2.73 dollars, controls included.
+4. The client had 80 questions to answer in each talk and answered 58 or 59. That is a lot for a person.
+
+The assistant expected 70% and 83%, the first yes and the goal no. It was right on both verdicts and about 10 points too high on `sheet`.
