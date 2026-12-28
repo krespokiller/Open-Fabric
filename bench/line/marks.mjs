@@ -3,8 +3,8 @@ const MARK = /^\W{0,3}(\d+|\+)\W{0,3} *:/;
 export const LONGEST = 17; // the number, the colon and 15 words, more or less
 
 /** `kept`: the marks that can be read. `long`: the ones that have to be said again shorter. `ok`: nothing is wrong. None of the three: it did not answer what it was asked. */
-export function readMarks(text) {
-  const lines = String(text ?? '').split('\n').map((l) => l.trim()).filter(Boolean), marks = lines.filter((l) => MARK.test(l)), short = (l) => l.split(/\s+/).length <= LONGEST;
+export function readMarks(text, most = LONGEST) {
+  const lines = String(text ?? '').split('\n').map((l) => l.trim()).filter(Boolean), marks = lines.filter((l) => MARK.test(l)), short = (l) => l.split(/\s+/).length <= most;
   return { kept: marks.filter(short), long: marks.filter((l) => !short(l)), ok: !marks.length && lines.some((l) => /^\W*(ok|okay)\W*$/i.test(l)) };
 }
 
@@ -50,4 +50,17 @@ export function redLine(text, marks) {
 /** What the client says of a case: `away` (that person is turned away) or `let` (they get it), with or without something more. Anything else is not an answer. */
 export function sortCase(text) {
   return String(text ?? '').match(/^\W*(away|let)\b/i)?.[1].toLowerCase() ?? null;
+}
+
+/** What was read to the client with what they touched, one line for each thing: `{ text, how }`. `how` is what they said, and is not there if they let it pass; what they added has no `text`. */
+export function settle(parts) {
+  return parts.map(({ title, asks, marks }) => {
+    const how = new Map(), more = [];
+    for (const m of marks) {
+      const [, n, t] = m.match(/^\W*?(\d+|\+)\W*?[:.)]\W*(.+)$/) ?? [];
+      if (!t) continue;
+      if (n !== '+' && asks.some((q) => q.n === Number(n))) how.set(Number(n), how.has(Number(n)) ? `${how.get(Number(n))} ${t.trim()}` : t.trim()); else more.push(t.trim());
+    }
+    return { title, lines: [...asks.map((q) => ({ text: q.text, ...(how.has(q.n) && { how: how.get(q.n) }) })), ...more.map((t) => ({ how: t }))] };
+  });
 }

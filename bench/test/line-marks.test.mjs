@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { readMarks } from '../line/marks.mjs';
+import { readMarks, settle } from '../line/marks.mjs';
 
 const long = `7: ${'word '.repeat(20).trim()}`;
 test('marks are read with their number or with a plus, also when they come dressed up', () => {
@@ -17,4 +17,8 @@ test('ok means that nothing is wrong, and only when there are no marks', () => {
 });
 test('an answer with nothing of that is no answer', () => {
   for (const t of ["I'm Claude, and I don't see a task here.", '', undefined, 'It looks ok to me, but tell me more']) assert.deepEqual(readMarks(t), { kept: [], long: [], ok: false });
+});
+test('what was read is left with what the client touched, and what they added goes at the end', () => {
+  const asks = [{ n: 4, text: 'A.' }, { n: 5, text: 'B.' }];
+  assert.deepEqual(settle([{ title: 'Selling', asks, marks: ['5: only until 20:00', '**+**: the van', '9: of another part'] }]), [{ title: 'Selling', lines: [{ text: 'A.' }, { text: 'B.', how: 'only until 20:00' }, { how: 'the van' }, { how: 'of another part' }] }]);
 });

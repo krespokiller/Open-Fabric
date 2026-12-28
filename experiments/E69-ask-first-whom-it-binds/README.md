@@ -112,3 +112,32 @@ By the rule of section 5:
 The assistant expected 73%, 85% and a yes. It was right about `front` and wrong about the rest. The tuning gave 17 points because it was done on the servers whose faults it was made to put right.
 
 These businesses came out easier than the ones of E68, where the same arm `sheet` gave 72.9%. The two means cannot be put side by side.
+
+## 8. Why
+
+Two readers, apart from who wrote this, went through the four pairs. They read the code and the texts and ran nothing, so the counts are approximate.
+
+**What `front` won: 32 tests.** 15 in florist, 14 of them from one exception: the question of whom each limit binds got it, and putting the order right wrote it in. The other 17 come from the common questions, the questions of each action and, two of them, chance.
+
+**What it lost: 26 tests.**
+
+| Cause | Tests | What happened |
+| --- | --- | --- |
+| The old sheet asked it and the new one did not | 10 | The new questions took the place of others |
+| A new question was answered wrong | 8 | Two of the new questions ask several things at once, and the simulated client got lost in them |
+| Chance | 5 | The two texts say the same |
+| A rule cancelled by "no rule" | 3 | A question about a detail got "no rule", and that took away the rule itself |
+
+- **What is written plainly is built.** In daycare and gym no test of the four servers fails with a plain sentence of the order behind it, and in courier one at most. In florist there are five. So an inspection against the order would find almost nothing, and what is missing is missing from the paper.
+- **The piece of turns lost nothing and won nothing that shows here.** In the two pairs of courier and florist, neither the wins nor the losses come from it.
+- **In `front`, "no rule" also holds the questions that got no reply**, 16 of 75 in gym and 10 of 78 in daycare. It is a fault of the station.
+
+## 9. What comes next
+
+Proposed by the assistant on 2026-12-28: not to ask more, but to read to the client how their business is going to work, in short sentences and also in what nobody has spoken of, and that they touch what is not so. It is less work for them than answering, and the builder finds everything decided and written.
+
+## 10. Limits
+
+- Four pairs, one build in each arm, one model, and a client who is a model too.
+- Four pairs are few to see a difference of 6 points: two builds from the same text differ by several tests.
+
