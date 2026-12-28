@@ -1,0 +1,2 @@
+lockers-exam: 41 of 54, fails t02 t14 t16 t21 t29 t31 t33 t36 t40 t49 t50 t53 t54
+lockers-dangers: 25 of 29, fails h04 h11 h17 h29

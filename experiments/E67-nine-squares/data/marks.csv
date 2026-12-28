@@ -1,0 +1,13 @@
+server,arm,rules,rules_of,hazards,hazards_of,percent,lost_from_talk,won_from_talk
+library-1,talk,58,78,26,28,79.2,,
+library-1,sheet,56,78,19,28,70.8,11,2
+lockers-1,talk,24,54,12,29,43.4,,
+lockers-1,sheet,41,54,25,29,79.5,1,31
+canteen-1,talk,42,57,27,32,77.5,,
+canteen-1,sheet,42,57,31,32,82.0,9,13
+canteen-2,talk,41,57,26,32,75.3,,
+canteen-2,sheet,43,57,29,32,80.9,4,9
+garage-1,talk,41,73,24,34,60.7,,
+garage-1,sheet,63,73,30,34,86.9,0,28
+garage-2,talk,9,73,3,34,11.2,,
+garage-2,sheet,11,73,4,34,14.0,0,3

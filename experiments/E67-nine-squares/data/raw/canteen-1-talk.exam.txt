@@ -1,0 +1,2 @@
+canteen-exam: 42 of 57, fails t12 t15 t20 t22 t23 t24 t30 t32 t33 t35 t40 t44 t49 t54 t57
+canteen-dangers: 27 of 32, fails h08 h09 h10 h18 h23

@@ -1,10 +1,10 @@
 # E67: nine squares for each action, asked before building
 
-**Not decided yet: designed on 2026-12-28, before any talk in these four businesses.**
+**Not taken: from 57.9% to 69.0%, 11.1 points and above in five of six, but two servers lost 11 and 9 tests that passed, and the limit was 5.** What brings down most servers, with the sheet or without it, is a refusal that nobody needed.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses a station of the line |
 | Scope | Claude Code with Haiku, Next.js, servers without screens. Four businesses that the line has not seen: library, lockers, garage and canteen |
 | Proposed by | The assistant, on 2026-12-28. The owner has not confirmed it |
@@ -66,3 +66,52 @@ Rules and hazards together, each server with its share.
 4. How many questions each client had to answer is told together with the result: it is the price of this station.
 
 **What the assistant expects:** `talk` 68%, `sheet` 82%. The first yes, the goal no. It has been too optimistic nearly every time.
+
+## 6. Results
+
+All in [`data/marks.csv`](data/marks.csv). No command was killed for lack of memory in any of the sixteen sessions that count.
+
+**The controls pass.** From an order that says everything: library 105 of 106, lockers 82 of 83, garage 107 of 107 and canteen 87 of 89.
+
+| Pair | `talk` | `sheet` | Difference | Won | Lost | Questions answered |
+| --- | --- | --- | --- | --- | --- | --- |
+| Library 1 | 79.2% | 70.8% | -8.5 | 2 | 11 | 63 of 77 |
+| Lockers 1 | 43.4% | 79.5% | 36.1 | 31 | 1 | 66 of 80 |
+| Canteen 1 | 77.5% | 82.0% | 4.5 | 13 | 9 | 52 of 79 |
+| Canteen 2 | 75.3% | 80.9% | 5.6 | 9 | 4 | 67 of 80 |
+| Garage 1 | 60.7% | 86.9% | 26.2 | 28 | 0 | 50 of 78 |
+| Garage 2 | 11.2% | 14.0% | 2.8 | 3 | 0 | 69 of 80 |
+| **Mean** | **57.9%** | **69.0%** | **11.1** | 86 | 25 | 367 of 474 |
+
+By the rule of section 5:
+
+1. **Not taken.** The size is enough (11.1 where 8 were asked for) and so is the number of pairs (5 of 6). Library 1 and canteen 1 lose 11 and 9 of the tests that passed, and 5 was the limit.
+2. **The goal of 90% is not reached**, in the mean or in any pair.
+3. 2.91 dollars, controls included.
+4. The client had 79 questions to answer in each talk and answered 61. That is a lot for a person.
+
+The assistant expected 68%, 82% and a yes. It was wrong on the three.
+
+## 7. Where the rest is lost
+
+Two readers, apart from who wrote this, looked for the root of the 187 tests that fail in the six servers with the sheet. They read the code and ran nothing, so these counts are approximate.
+
+| Where | Tests | What it is |
+| --- | --- | --- |
+| **A refusal that nobody needed** | 123, in four of the six servers | 91 in garage 2: a limit that the order puts on some people was put on others too. 20 in library and canteen: the client, when asked, answered with a rule harder than their own. 10 in library: the workshop proposed it in the talk. 2 in lockers: the builder's |
+| The rest | 64 | Mostly points that neither the talk nor the sheet raised, one or a few tests each |
+
+- **Garage 2 has two walls, one behind the other.** The second is a field of time whose detail the technical annex does not say, and the client described it more coarsely than the exam sends it. That is partly the material's fault. It is in both arms, so it makes the difference smaller and not larger. Without garage 2 the means are 67.2% and 80.0%; that figure was looked at afterwards and decides nothing.
+- **Of the 24 tests lost in library and canteen, 13 come from an answer of the sheet and 11 from chance:** the text is the same and the second build decided otherwise. The one lost in lockers is chance too.
+- **Asking hardens the rules.** A question such as "can they do it if...?" invites a no. It is the same root as theatre 1 in E66, now by another door.
+
+## 8. What comes next
+
+Proposed by the assistant on 2026-12-28: that no refusal goes into the build without having been seen as a case. Before building, each refusal of the order, whoever put it there, is read back to the client as somebody who is turned away, with who it does not apply to, and what they do not confirm is taken out. The order then carries the closed list. It has to be tried in businesses that are not these four.
+
+## 9. Limits
+
+- Six pairs, four businesses, one model, and a client who is a model too. A person may answer 79 questions better, worse, or not at all.
+- One build in each arm. The 12 tests lost by chance show how much two builds of the same text differ.
+- The hazards of lockers include one that an older server of rules, which passed as sound, does not meet; it was written into the exam before any arm was built.
+- The talk alone gave 57.9% here, 70.9% in E66 and 67.7% in E65. The businesses are not the same, so the three means cannot be put side by side.
