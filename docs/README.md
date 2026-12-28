@@ -99,6 +99,7 @@ Start with [`vision.md`](vision.md) for the idea and [`method.md`](method.md) fo
 | [E68 a client who does not invent](../experiments/E68-a-client-who-does-not-invent/README.md) | Exploratory, reported | None | The sheet of questions again, with a client who does not make up rules |
 | [E69 ask first whom it binds](../experiments/E69-ask-first-whom-it-binds/README.md) | Exploratory, reported | None | The sheet asks first what stops most when it is guessed, and a piece does the writes one at a time |
 | [E70 a stronger interviewer](../experiments/E70-a-stronger-interviewer/README.md) | Exploratory, reported | None | Sonnet talks with the client and Haiku does the rest |
+| [E71 the line to its end](../experiments/E71-the-line-to-its-end/README.md) | Exploratory, designed | None | The client sees what was decided without asking them, and it is corrected |
 | [E07 independent gauge](../experiments/E07-independent-gauge/README.md) | Not run | T18 | Proposed. Parked on 2026-11-29 |
 | [E08 composition](../experiments/E08-composition/README.md) | Not run | T19 | Proposed. Parked on 2026-11-29 |
 | [E09 finding the piece](../experiments/E09-finding-the-piece/README.md) | Not run | T23 | Proposed. Parked on 2026-11-29 |

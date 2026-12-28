@@ -64,3 +64,25 @@ export function settle(parts) {
     return { title, lines: [...asks.map((q) => ({ text: q.text, ...(how.has(q.n) && { how: how.get(q.n) }) })), ...more.map((t) => ({ how: t }))] };
   });
 }
+
+/** Only what the client said: their turns of the talk and, below, their answers to the sheet that the order carries, each with its question. */
+export function clientWords(talk, order = '') {
+  const turns = talk.split(/\n\n(?=\*\*(?:Client|Workshop):\*\* )/).filter((t) => t.startsWith('**Client:**')).map((t) => t.slice(11).trim());
+  const sheet = order.match(/^## What the client answered afterwards\n([^]*?)(?=^## |(?![^]))/m)?.[1].trim();
+  return [...turns, ...(sheet ? [sheet] : [])].join('\n\n');
+}
+
+/** The refusals of an order, `line | what | words | whom`, one for each line and thing. Words that the client never said count as none (`invented`): a model that is asked for a quotation makes one up. */
+export function readRefusals(text, said) {
+  const plain = (t) => t.toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim(), all = ` ${plain(said)} `, seen = new Map();
+  for (const l of text.split('\n')) {
+    const m = l.replace(/^\s*[-*|]\s*/, '').split('|').map((x) => x.trim());
+    if (m.length < 4 || !/^\D{0,6}\d+/.test(m[0]) || !m[1]) continue;
+    const line = Number(m[0].match(/\d+/)[0]), q = plain(m[2]), none = !q || q === 'none';
+    const there = !none && q.split(' ').length > 2 && m[2].split(/\.{3}|\u2026/).map(plain).filter(Boolean).every((p) => all.includes(` ${p} `));
+    const one = { line, what: m[1], ...(there && { words: m[2].replace(/^["'\u201c]+|["'\u201d]+$/g, ''), whom: m[3] }), ...(!there && !none && { invented: true }) }, before = seen.get(line) ?? [];
+    if (before.some((r) => plain(r.what) === plain(one.what) || (r.words && r.words === one.words))) continue;
+    seen.set(line, [...before, one]);
+  }
+  return [...seen.values()].flat().sort((a, b) => a.line - b.line);
+}

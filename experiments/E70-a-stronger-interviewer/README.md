@@ -109,3 +109,9 @@ A reader who may see the exams looked for the root of each fail, by putting the 
 1. Haiku goes on asking.
 2. **Every refusal has to show who asked for it.** Before building, each line of the order that refuses something or puts a limit is put side by side with the words of the client. If they did not say it, or not for those people, it goes out.
 3. The cases that the client tells go on as a candidate to take the place of the 80 questions.
+
+## 10. Correction of 2026-12-28
+
+Section 7 says that the material of gym has a part in the fall. It is more than a part: the author of the material has read it again, and **the point is not said plainly in what the client knows nor in the complete brief of the exam**. The exam and another rule only take it for granted. So the 47 fails of gym are not a fair measure of who asked. The sentence is there from now on.
+
+Without gym, the mean of the other five is 74.6% when Sonnet asks and 76.4% when Haiku does, above in three of five. It is still not taken. The mark of gym stays in the table as it came out.

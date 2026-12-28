@@ -27,7 +27,7 @@ Below is everything that you know. All of it is true.
 ## Classes
 
 - The desk puts a class on the programme: its title, its trainer, when it starts, how long it lasts and how many places it has. It can also enter a class that has already begun or is over, to write down who was there.
-- A trainer never has two classes at the same time. One can start at the minute the other ends.
+- A trainer never has two classes at the same time. One can start at the minute the other ends. Classes of different trainers can run at the same time; the gym having one studio is no limit on the programme.
 
 ## Booking
 
