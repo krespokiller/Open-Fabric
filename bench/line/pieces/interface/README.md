@@ -32,6 +32,8 @@ They already do, and you do not have to think of: phone and wide screen, day and
 - A list of movements without how much, and whether it came in or went out.
 - A home that counts one kind of work and is silent about another that also waits.
 - An amount to be written without its currency.
+- Money that waits told as a count. "1 fee to pay" makes them go in to learn how much: say how much and until when, there where it waits.
+- A name with its kind said twice ("Tower Tower 1"), because what is kept already brings it. Look at each screen with the data that the client would write.
 - Work that is halfway. What was sent and nobody has confirmed still waits: the count includes it, and the list opens on all that is open, not only on the first state.
 - The way back. The page of one thing has `back` to the list it came from.
 - What a list says from the point of view of nobody. In the book of the whole house, money that goes from one client to another neither comes in nor goes out: say from whom to whom, and leave the red and the green for the page of one of them.

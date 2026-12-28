@@ -1,3 +1,5 @@
+/* A link that no piece has dressed: the colour of the business and room for a finger, not the blue of the browser. */
+.of-main a:not([class]) { color: var(--mantine-color-anchor); text-underline-offset: .2em; display: inline-flex; align-items: center; min-height: 2.75rem; }
 .of-shell { min-height: 100dvh; background: var(--of-paper); }
 .of-side { position: fixed; inset: 0 auto 0 0; width: 15.5rem; padding: 1.1rem .75rem; display: flex; flex-direction: column; gap: .25rem; border-right: 1px solid var(--mantine-color-default-border); background: var(--mantine-color-body); overflow-y: auto; }
 .of-main { margin-left: 15.5rem; padding: 2rem clamp(1.25rem, 3vw, 3rem) 4rem; max-width: 86rem; }
