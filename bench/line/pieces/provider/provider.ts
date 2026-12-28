@@ -8,13 +8,18 @@ export type Notice = { id: string; state: State; amount: string; currency: strin
 
 export type Signature =
   | { kind: 'secret'; header: string }
-  | { kind: 'hmac'; header: string; encoding?: 'hex' | 'base64'; prefix?: string; over?: string; time?: string; minutes?: number }
-  | { kind: 'fields'; fields: string[]; at: string };
+  /** The header may bring several signatures with commas between them (they are changing the secret): one that is right is enough. `time` is the header that
+   *  brings the moment, or `timePrefix` how it begins when it comes in the same header as the signature. */
+  | { kind: 'hmac'; header: string; encoding?: 'hex' | 'base64'; prefix?: string; over?: string; time?: string; timePrefix?: string; minutes?: number }
+  /** `fields` are the ones that they sign, in order. If each notice brings its own list, `listAt` is where it is, `under` what its paths hang from, and `fields` what goes after it. */
+  | { kind: 'fields'; fields: string[]; at: string; listAt?: string; under?: string };
 export type Provider = {
   name: string;
   /** The name of the environment variable that holds the secret. The secret itself is never written here. */
   secret: string;
   signature: Signature;
+  /** Which notices are payments, and real ones: `{ type: ['charge.paid'], livemode: ['true'] }`. The rest are theirs too, and nothing is done with them. */
+  only?: Record<string, string[]>;
   /** Where each thing is in what they send: `data.transaction.id`, or `items.0.id`. */
   where: { id: string; state: string; amount: string; reference: string; currency?: string; at?: string };
   /** Their words, and what each one means here. A word that is not in the list is not guessed. */
@@ -22,7 +27,7 @@ export type Provider = {
   /** `whole`: 80000 is 80,000 pesos. `smallest`: 8000000 is 80,000 pesos and no cents. */
   amountIn: 'whole' | 'smallest';
   currency?: string;
-  /** How a charge is asked for, if this provider needs it. `{{amount}}`, `{{reference}}`, `{{currency}}` and `{{key}}` are filled in. */
+  /** How a charge is asked for, if this provider needs it. `{{amount}}`, `{{reference}}`, `{{currency}}`, `{{once}}` and `{{key}}` are filled in. */
   ask?: { url: string; headers?: Record<string, string>; body: unknown; gives: Record<string, string> };
 };
 export type Reading = { notice: Notice } | { problems: string[] };
@@ -34,7 +39,7 @@ const own = (o: object, k: string) => Object.prototype.hasOwnProperty.call(o, k)
 export function look(body: unknown, where: string): unknown {
   return where.split('.').reduce<unknown>((o, k) => (o !== null && typeof o === 'object' && own(o, k) ? (o as Record<string, unknown>)[k] : undefined), body);
 }
-const text = (x: unknown) => (typeof x === 'string' ? x.trim() : typeof x === 'number' && Number.isFinite(x) ? String(x) : '');
+const text = (x: unknown) => (typeof x === 'string' ? x.trim() : (typeof x === 'number' && Number.isFinite(x)) || typeof x === 'boolean' ? String(x) : '');
 
 /** Money without a single decimal of the machine: it goes from text to text. `null` if it cannot be read without guessing. */
 export function smallest(x: unknown, amountIn: Provider['amountIn'], currency: string): string | null {
@@ -73,20 +78,33 @@ export function signed(p: Provider, raw: string, headers: Headers, env: Record<s
   if (!secret) return false;
   if (s.kind === 'secret') return same(headers.get(s.header) ?? '', secret);
   if (s.kind === 'hmac') {
-    const time = s.time ? headers.get(s.time) ?? '' : '';
-    if (s.time) {
+    const parts = (headers.get(s.header) ?? '').split(',').map((x) => x.trim()), mark = s.timePrefix;
+    const time = s.time ? headers.get(s.time) ?? '' : mark ? parts.find((x) => x.startsWith(mark))?.slice(mark.length) ?? '' : '';
+    if (s.time || mark) {
       const ms = /^\d{10}$/.test(time) ? Number(time) * 1000 : /^\d{13}$/.test(time) ? Number(time) : Date.parse(time);
       if (!(Math.abs(now - ms) <= (s.minutes ?? 5) * 60000)) return false;
     }
     const over = (s.over ?? '{body}').replace(/\{(body|time)\}/g, (_, k) => (k === 'body' ? raw : time));
-    const mine = createHmac('sha256', secret).update(over).digest(s.encoding ?? 'hex'), got = headers.get(s.header) ?? '', prefix = s.prefix ?? '';
-    return got.startsWith(prefix) && same(got.slice(prefix.length), mine);
+    const mine = createHmac('sha256', secret).update(over).digest(s.encoding ?? 'hex'), prefix = s.prefix ?? '';
+    return parts.some((x) => x.startsWith(prefix) && same(x.slice(prefix.length), mine));
   }
   let body: unknown; try { body = JSON.parse(raw); } catch { return false; }
-  const values = s.fields.map((f) => text(look(body, f)));
-  if (!s.fields.length || values.some((x) => !x)) return false;
+  let fields = s.fields;
+  if (s.listAt) {
+    const list = look(body, s.listAt);
+    if (!Array.isArray(list) || !list.every((x) => typeof x === 'string')) return false;
+    const theirs = list.map((x) => (s.under ? `${s.under}.${x}` : x));
+    // The list comes from outside: it does not count if it leaves out what matters or says something twice.
+    if (new Set(theirs).size !== theirs.length || [p.where.id, p.where.state, p.where.amount].some((x) => !theirs.includes(x))) return false;
+    fields = [...theirs, ...s.fields];
+  }
+  const values = fields.map((f) => text(look(body, f)));
+  if (!fields.length || values.some((x) => !x)) return false;
   return same(text(look(body, s.at)).toLowerCase(), createHash('sha256').update(values.join('') + secret).digest('hex'));
 }
+
+/** Whether this notice is one of those that this translation is for. */
+export const ours = (p: Provider, body: unknown): boolean => Object.entries(p.only ?? {}).every(([where, are]) => are.includes(text(look(body, where))));
 
 /** What is wrong in a translation before it is used. An empty list is a good one. */
 export function check(p: Provider): string[] {
@@ -97,7 +115,8 @@ export function check(p: Provider): string[] {
   if (!Object.values(p.words ?? {}).includes('received')) bad.push('words: none of them means "received"');
   for (const [w, m] of Object.entries(p.words ?? {})) if (!STATES.includes(m)) bad.push(`words: "${w}" has to mean one of ${STATES.join(', ')}`);
   if (p.amountIn !== 'whole' && p.amountIn !== 'smallest') bad.push('amountIn: whole or smallest');
-  if (p.signature?.kind === 'fields') for (const f of [p.where?.id, p.where?.state, p.where?.amount]) if (!p.signature.fields.includes(f)) bad.push(`signature: "${f}" is not covered by it, and anybody could change it`);
+  for (const [k, v] of Object.entries(p.only ?? {})) if (!Array.isArray(v) || !v.length || !v.every((x) => typeof x === 'string')) bad.push(`only: "${k}" needs a list of words`);
+  if (p.signature?.kind === 'fields' && !p.signature.listAt) for (const f of [p.where?.id, p.where?.state, p.where?.amount]) if (!p.signature.fields.includes(f)) bad.push(`signature: "${f}" is not covered by it, and anybody could change it`);
   if (p.ask) { try { if (new URL(p.ask.url).protocol !== 'https:' || p.ask.url.includes('{{')) throw 0; } catch { bad.push('ask.url: a fixed address that begins with https'); } }
   return bad;
 }
@@ -112,14 +131,14 @@ CREATE TABLE IF NOT EXISTS provider_notices (
 CREATE UNIQUE INDEX IF NOT EXISTS provider_notices_once ON provider_notices (provider, notice_id, state) WHERE outcome = 'done';
 CREATE UNIQUE INDEX IF NOT EXISTS provider_notices_waiting ON provider_notices (provider, fingerprint) WHERE outcome <> 'done';`;
 
-export type Outcome = 'done' | 'seen' | 'clash' | 'unread';
+export type Outcome = 'done' | 'seen' | 'clash' | 'unread' | 'other';
 /**
  * Takes one notice that is already known to be theirs. `apply` does what it means for this business, with the same transaction: either both stay or neither does.
  * `done`: applied now. `seen`: it had come before, nothing is done. `clash`: the same notice with another amount or another reference; a person looks at it.
- * `unread`: the translation falls short; it is kept whole and `again` reads it when it has been put right. If `apply` fails it throws and nothing is kept: answer 500 and they will send it again.
+ * `other`: it is theirs and it is not a payment, or it is a trial one; nothing is kept. `unread`: the translation falls short; it is kept whole and `again` reads it when it has been put right. If `apply` fails it throws and nothing is kept: answer 500 and they will send it again.
  */
 export async function receive(pool: Pool, p: Provider, raw: string, apply: (query: Query, notice: Notice) => Promise<void>, from?: number): Promise<{ outcome: Outcome; notice?: Notice; problems?: string[] }> {
-  let read: Reading; try { read = translate(p, JSON.parse(raw)); } catch { read = { problems: ['it is not JSON'] }; }
+  let read: Reading; try { const body = JSON.parse(raw); if (!from && !ours(p, body)) return { outcome: 'other' }; read = translate(p, body); } catch { read = { problems: ['it is not JSON'] }; }
   const print = createHash('sha256').update(raw).digest('hex'), c = await pool.connect(); let broken = false;
   const query: Query = (sql, values) => c.query(sql, values);
   const keep = (outcome: 'unread' | 'clash', notice: Notice | null, problems: string[]) => (from
@@ -155,9 +174,10 @@ const fill = (x: unknown, v: Record<string, string>): unknown => (typeof x === '
   ? (/^\{\{number:amount\}\}$/.test(x) ? Number(v.amount) : x.replace(/\{\{(\w+)\}\}/g, (all, k) => (own(v, k) ? v[k] : all)))
   : Array.isArray(x) ? x.map((y) => fill(y, v)) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, fill(y, v)])) : x);
 /** Asks the provider for a charge and gives back what the translation says that comes in the answer (a link, a code to read with the telephone, their number). */
-export async function charge(p: Provider, c: { amount: string; currency: string; reference: string }, env: Record<string, string | undefined> = process.env, send: typeof fetch = fetch): Promise<Record<string, string>> {
+export async function charge(p: Provider, c: { amount: string; currency: string; reference: string; once?: string }, env: Record<string, string | undefined> = process.env, send: typeof fetch = fetch): Promise<Record<string, string>> {
   if (!p.ask) throw new Error(`${p.name} is not asked for charges`);
-  const values = { ...c, amount: p.amountIn === 'whole' ? whole(c.amount, c.currency).replace(/\.0+$/, '') : c.amount, key: env[`${p.secret}_API`] ?? '' };
+  // `once` goes the same in each attempt at the same charge, so that they do not make two.
+  const values = { ...c, once: c.once ?? c.reference, amount: p.amountIn === 'whole' ? whole(c.amount, c.currency).replace(/\.0+$/, '') : c.amount, key: env[`${p.secret}_API`] ?? '' };
   const r = await send(p.ask.url, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000), headers: { 'content-type': 'application/json', ...(fill(p.ask.headers ?? {}, values) as Record<string, string>) }, body: JSON.stringify(fill(p.ask.body, values)) });
   if (!r.ok) throw new Error(`${p.name} answered ${r.status}`);
   const body = await r.json(), got = Object.fromEntries(Object.entries(p.ask.gives).map(([k, where]) => [k, text(look(body, where))]));

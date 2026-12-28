@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict';
 import { createHash, createHmac } from 'node:crypto';
 import { test } from 'node:test';
-import { again, charge, check, receive, signed, smallest, TABLES, translate, whole } from '../line/pieces/provider/provider.ts';
+import { again, charge, check, ours, receive, signed, smallest, TABLES, translate, whole } from '../line/pieces/provider/provider.ts';
+import { firux, mono, wompi } from '../line/pieces/provider/known.ts';
 
 const A = { name: 'one', secret: 'ONE_SECRET', signature: { kind: 'hmac', header: 'x-sign', prefix: 'sha256=', over: '{time}.{body}', time: 'x-time' }, where: { id: 'data.id', state: 'data.status', amount: 'data.amount', reference: 'data.ref', at: 'data.when' }, words: { PAID: 'received', PENDING: 'waiting', REVERSED: 'returned' }, amountIn: 'whole', currency: 'COP' };
 const B = { name: 'two', secret: 'TWO_SECRET', signature: { kind: 'fields', fields: ['tx.id', 'tx.st', 'tx.cents', 'ts'], at: 'sum' }, where: { id: 'tx.id', state: 'tx.st', amount: 'tx.cents', reference: 'tx.note', currency: 'tx.cur' }, words: { ok: 'received' }, amountIn: 'smallest' };
@@ -41,6 +42,40 @@ test('only what they signed gets in, and only for a while', () => {
   assert.equal(signed(B, body(9000), new Headers(), { TWO_SECRET: 'k' }), false);
 });
 
+test('Firux and Mono: the signatures that they publish come out, also while the secret is being changed', () => {
+  const f = '{"id":"evt_test_ejemplo","type":"webhook.test","livemode":false,"data":{"message":"hola"}}', fs = 'v1=e703ad33b45496ea12cb57643fdb783bce339b0550f7cd95ce3f661a47056159', fe = { FIRUX_WEBHOOK_SECRET: 'whsec_ejemplo_123' }, ft = 1791400000;
+  const fh = (sign) => new Headers({ 'firux-timestamp': String(ft), 'firux-signature': sign });
+  assert.equal(signed(firux, f, fh(fs), fe, ft * 1000), true);
+  assert.equal(signed(firux, f, fh(`v1=${'0'.repeat(64)}, ${fs}`), fe, ft * 1000), true);
+  assert.equal(signed(firux, f, fh(`v1=${'0'.repeat(64)}`), fe, ft * 1000), false);
+  assert.equal(signed(firux, f, fh(fs), fe, ft * 1000 + 6 * 60000), false);
+  const m = JSON.stringify({ timestamp: '2025-12-17T20:14:01.947520Z', event: { data: { id: 'bbot_031uOJ6qb0sVclNseQfItQ', state: 'failed', description: 'Comfama', query: { value: '@SBV567', format: 'plain_key' }, target: { id: 'bbtgt_031uOJ6uISEH2QbuvZlW3M', key_value: '@SBV567', key_type: 'alphanumeric', transaction_amount: null, spbvi: 'CRB', resolution_type: 'plain_key', payment_id: null, creditor_account: { type: 'savings_account', number: '892893', currency_code: 'COP' }, creditor: { type: 'natural', full_name: 'Juan Carlos Perez Gomez', document_type: 'CC', document_number: '123143455' }, participant_nit: '1431701149' }, amount: { currency: 'COP', amount: 100 }, external_id: '21752385-357e-450f-94a3-d9a0984da291::5f283bc8-9ee7-404b-8952-5082e5c181a7', inserted_at: '2025-12-17T20:13:57.545628Z', updated_at: '2025-12-17T20:13:57.589888Z', payment_id: null, state_reason: 'target_creditor_mismatch', resolution_request_id: 'bbtgr_031uOJ6qOnaxydvH1CZB3q', timemarks: {}, expected_creditor: { document_type: 'CC', document_number: '21482961' } }, type: 'outgoing_transfer.created' } });
+  const me = { MONO_WEBHOOK_SECRET: 'whsec_1w5dFdWSaGV7qiTpf0VGqRk62rG2FSknb' }, sign = 'v1=62afda2079925823b390e1199060d793aa50d64ec9d7bf184f5b7e96c8bf411c', mh = (x) => new Headers({ 'mono-signature': x });
+  assert.equal(signed(mono, m, mh(`t=1766002441,${sign}`), me, 1766002441000), true);
+  assert.equal(signed(mono, m, mh(`t=1766002442,${sign}`), me, 1766002441000), false);
+  assert.equal(signed(mono, m, mh(sign), me, 1766002441000), false);
+});
+
+test('the three that are filled in are well filled in, and read the notices that they publish', () => {
+  for (const p of [firux, mono, wompi]) assert.deepEqual(check(p), []);
+  const f = { id: 'evt_1', type: 'charge.paid', livemode: true, data: { charge_id: 'chg_1', status: 'PAID', amount: 185000, amount_paid: 185000, currency: 'COP', external_reference: 'pedido-10482', paid_at: '2026-09-24T15:06:12-05:00' } };
+  assert.deepEqual(translate(firux, f).notice, { id: 'chg_1', state: 'received', amount: '18500000', currency: 'COP', reference: 'pedido-10482', at: '2026-09-24T20:06:12.000Z' });
+  assert.deepEqual([ours(firux, f), ours(firux, { ...f, livemode: false }), ours(firux, { ...f, type: 'charge.expired' })], [true, false, false]);
+  const m = { event: { type: 'collection.attempt_reversed', data: { id: 'bbcol_7', external_id: 'invoice-12345', attempt: { id: 'bbcolat_9', state: 'reversed', amount: { amount: 150000, currency: 'COP' } } } }, timestamp: '2025-11-25T09:10:00Z' };
+  assert.deepEqual(translate(mono, m).notice, { id: 'bbcolat_9', state: 'returned', amount: '150000', currency: 'COP', reference: 'invoice-12345', at: '2025-11-25T09:10:00.000Z' });
+  assert.equal(ours(mono, m), true); assert.equal(ours(mono, { event: { type: 'collection.paid' } }), false);
+});
+
+test('Wompi says in each notice what it signs, and the list does not count if it leaves out what matters', () => {
+  const env = { WOMPI_EVENTS_SECRET: 'k' }, transaction = { id: '1234-1610641025-49201', status: 'APPROVED', amount_in_cents: 4490000, reference: 'MZQ3X2DE2SMX', currency: 'COP' };
+  const make = (properties, tx = transaction) => JSON.stringify({ event: 'transaction.updated', data: { transaction: tx }, sent_at: '2018-07-20T16:45:05.000Z', timestamp: 1530291411, signature: { properties, checksum: createHash('sha256').update(`${properties.map((x) => transaction[x.split('.')[1]]).join('')}1530291411k`).digest('hex').toUpperCase() } });
+  const all = ['transaction.id', 'transaction.status', 'transaction.amount_in_cents'], yes = (raw) => signed(wompi, raw, new Headers(), env);
+  assert.equal(yes(make(all)), true); assert.equal(yes(make([...all].reverse())), true);
+  assert.equal(yes(make(all, { ...transaction, amount_in_cents: 1 })), false);
+  assert.equal(yes(make(all.slice(0, 2))), false); assert.equal(yes(make([...all, all[0]])), false); assert.equal(yes(make([])), false);
+  assert.equal(translate(wompi, JSON.parse(make(all))).notice.amount, '4490000');
+});
+
 test('a translation is looked at before it is used', () => {
   assert.deepEqual(check(A), []); assert.deepEqual(check(B), []);
   assert.match(check({ ...A, secret: 'sk_live_123' })[0], /NAME of a variable/);
@@ -65,6 +100,7 @@ test('with a database: once each, together or not at all, and what was unread is
     const apply = async (q, n) => { await q('INSERT INTO paid VALUES ($1, $2)', [n.id, n.state === 'returned' ? `-${n.amount}` : n.amount]); }, sum = async () => (await pool.query('SELECT count(*)::int n, coalesce(sum(amount), 0)::text s FROM paid')).rows[0];
     const raw = JSON.stringify(a()), all = await Promise.all(Array.from({ length: 40 }, () => receive(pool, A, raw, apply)));
     assert.equal(all.filter((x) => x.outcome === 'done').length, 1); assert.deepEqual(await sum(), { n: 1, s: '8000000' });
+    assert.equal((await receive(pool, { ...A, only: { type: ['paid'] } }, JSON.stringify({ ...a({ id: 'p9' }), type: 'test' }), apply)).outcome, 'other');
     assert.equal((await receive(pool, A, JSON.stringify(a({ amount: 90000 })), apply)).outcome, 'clash');
     assert.equal((await receive(pool, A, JSON.stringify(a({ status: 'PENDING' })), apply)).outcome, 'seen'); assert.equal((await sum()).n, 1);
     await assert.rejects(receive(pool, A, JSON.stringify(a({ id: 'p2' })), async () => { throw new Error('no'); }), /no/);
