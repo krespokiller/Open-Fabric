@@ -67,3 +67,9 @@ Rules and hazards together, each server with its share.
 4. How many questions each client had to answer is told together with the result.
 
 **What the assistant expects:** `talk` 70%, `sheet` 83%. The first yes, the goal no. It has been too optimistic nearly every time.
+
+## 6. The control of building, written before any talk in it
+
+Vet passes its control with 87 of 90. **Building does not at the first try: 78 of 87, 89.7%.** Eight of the nine tests fail because one call answers another success status than the general convention of the annex, and one because of something the order says plainly. With those two points put right on a copy, it passes the 53 of its exam of rules. Whoever prepared it found nothing wrong in the order or in the exam.
+
+A status is a form and not a rule, so the annex now says it in the row of each call, and the control is built once more. If it does not pass 95%, building is left out and its two pairs go to rides and foodbank. No talk or build of an arm had started in building when this was written; those of the other three had.

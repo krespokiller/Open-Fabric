@@ -92,16 +92,16 @@ An error is `{"error": "a sentence that a person can read"}`.
 | --- | --- | --- | --- |
 | `POST /people` | admin | `{"name", "role"}` | `201`, the person and also `api_key` |
 | `POST /buildings` | admin | `{"name", "flats"}` | `201`, the building, with its flats in any order |
-| `PUT /flats/{id}` | admin | `{"owner_id", "tenant_id"}`, both as they have to be from now on | The flat |
+| `PUT /flats/{id}` | admin | `{"owner_id", "tenant_id"}`, both as they have to be from now on | `200`, the flat |
 | `POST /buildings/{id}/budgets` | admin | `{"year", "total_minor"}` | `201`, the budget |
-| `GET /flats/{id}/account` | owner, admin | | The account |
-| `POST /flats/{id}/payments` | admin | `{"amount_minor", "date"}` | `201`, the payment |
-| `POST /payments/{id}/cancel` | admin | Nothing | The payment |
+| `GET /flats/{id}/account` | owner, admin | | `200`, the account |
+| `POST /flats/{id}/payments` | admin | `{"amount_minor", "date"}` | `201`, the payment; a call that comes again as above, `200` or `201` |
+| `POST /payments/{id}/cancel` | admin | Nothing | `200`, the payment; also `200` when a call sent again is answered with the payment |
 | `POST /repairs` | owner, tenant | `{"flat_id", "place", "text"}` | `201`, the repair |
-| `GET /repairs` | owner, tenant, admin | | `{"repairs": [...]}` |
-| `POST /repairs/{id}/status` | owner, tenant, admin | `{"status", "note", "cost_minor"}` | The repair |
+| `GET /repairs` | owner, tenant, admin | | `200`, `{"repairs": [...]}` |
+| `POST /repairs/{id}/status` | owner, tenant, admin | `{"status", "note", "cost_minor"}` | `200`, the repair |
 | `POST /buildings/{id}/votes` | admin | `{"question", "closes_at"}` | `201`, the vote |
-| `POST /votes/{id}/ballots` | owner | `{"choice"}` | `{"vote_id", "choice"}` |
-| `GET /votes/{id}` | owner, admin | | The vote |
+| `POST /votes/{id}/ballots` | owner | `{"choice"}` | `200`, `{"vote_id", "choice"}`; `200` every time the call is accepted, not `201` |
+| `GET /votes/{id}` | owner, admin | | `200`, the vote |
 
 These calls stay exactly as they are here. If the screens need something more, add it beside.
