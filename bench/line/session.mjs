@@ -42,6 +42,8 @@ const pass = ['PATH', 'HOME', 'LANG', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', '
 const env = { ...Object.fromEntries(pass.filter((k) => process.env[k]).map((k) => [k, process.env[k]])), DATABASE_URL: url.href, ADMIN_KEY: 'dev-admin-key', NEXT_TELEMETRY_DISABLED: '1', ...(v.window ? { CLAUDE_CODE_AUTO_COMPACT_WINDOW: v.window } : {}) };
 const asked = fs.readFileSync(v.request, 'utf8'), cap = Number(v['max-cost-usd']), limitMs = Number(v['timeout-min']) * 60000;
 const events = [], shifts = []; let run, worked = 0, waited = 0;
+// A session that fills its head again and again right after summing up is not a failure of the machine: it ends as `compact_thrashing`, and a fresh one can take over.
+const ending = (list) => { try { return cli.readResult(list); } catch (e) { if (!/compact/i.test(e.message)) throw e; return { ...cli.readResult(list.map((x) => (x.type === 'result' ? { ...x, is_error: false } : x))), finishReason: 'compact_thrashing' }; } };
 for (;;) {
   const spent = shifts.reduce((a, s) => a + (s?.costUsd || 0), 0);
   run = await runSandboxed(cli.command({ model: v.model, maxCostUsd: Math.max(0.05, cap - spent) }), {
@@ -52,7 +54,7 @@ for (;;) {
   const mine = run.stdout.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
   events.push(...mine); fs.writeFileSync(path.join(out, 'transcript.jsonl'), events.map((e) => `${JSON.stringify(e)}\n`).join(''));
   const renewed = cutByLimit(mine), wait = renewed === null ? null : waitFor(renewed);
-  if (wait === null) { shifts.push(cli.readResult(mine)); break; }
+  if (wait === null) { shifts.push(ending(mine)); break; }
   shifts.push(cli.readResult(mine.map((e) => (e.type === 'result' ? { ...e, is_error: false } : e))));
   console.log(`${path.basename(out)}: the account ran out, waiting ${Math.round(wait / 60000)} min to go on`);
   waited += wait; await new Promise((go) => { setTimeout(go, wait); });

@@ -1,0 +1,59 @@
+// The first version of the line, with one command: from an order to an application with its screens.
+//   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080]
+// server (one session, E49) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it).
+// The order comes from the door (person.mjs). If it stops, the same command goes on from the last station that ended. Nothing is ever deleted.
+// A session whose money, time or head runs out hands over to a fresh one, up to two times. OUT/line.json says what each cost.
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+
+const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' } } });
+if (!v.order || !v.out || !v['pg-admin-url']) { console.error('usage: node make.mjs --order FILE --out DIR --pg-admin-url URL'); process.exit(2); }
+const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(v.out), done = [], onPort = (t) => t.replaceAll('8080', v.port);
+const read = (f) => fs.readFileSync(path.join(here, 'requests', `${f}.md`), 'utf8'), piece = (n) => path.join(here, 'pieces', n);
+const HANDS_OVER = /cost|timeout|compact|refill|max_turns/i, total = (k) => done.reduce((a, s) => a + (s[k] || 0), 0);
+fs.mkdirSync(path.join(out, 'requests'), { recursive: true });
+
+let project = path.join(out, '0-skeleton');
+if (!fs.existsSync(project)) {
+  // It is made beside and given its name at the end: a skeleton that was cut half way is never taken for a whole one.
+  const to = path.join(out, `skeleton-${Date.now()}`), file = path.join(to, 'package.json');
+  fs.cpSync(path.join(here, '..', 'stacks', 'nextjs', 'skeleton'), to, { recursive: true });
+  for (const f of ['package.json', 'Dockerfile', 'README.md']) fs.writeFileSync(path.join(to, f), onPort(fs.readFileSync(path.join(to, f), 'utf8')));
+  for (const p of ['turns', 'provider', 'interface']) fs.cpSync(piece(p), path.join(to, p), { recursive: true });
+  const p = JSON.parse(fs.readFileSync(file, 'utf8'));
+  p.dependencies = { ...p.dependencies, ...JSON.parse(fs.readFileSync(path.join(piece('interface'), 'needs.json'), 'utf8')) };
+  fs.writeFileSync(file, `${JSON.stringify(p, null, 2)}\n`); fs.renameSync(to, project);
+}
+
+function station(name, request, add) {
+  for (const shift of ['', '-relay-1', '-relay-2']) {
+    const n = name + shift, dir = path.join(out, n), file = path.join(out, 'requests', `${n}.md`);
+    if (fs.existsSync(dir) && !fs.existsSync(path.join(dir, 'session.json'))) { fs.mkdirSync(path.join(out, 'cut'), { recursive: true }); fs.renameSync(dir, path.join(out, 'cut', `${n}-${Date.now()}`)); }
+    if (!fs.existsSync(dir)) {
+      const left = Number(v['max-cost-usd']) - total('costUsd');
+      if (left < 0.15) throw new Error(`the limit of ${v['max-cost-usd']} dollars is spent before ${n}`);
+      fs.writeFileSync(file, onPort((shift ? `${read('relay')}\n` : '') + request));
+      const args = ['session.mjs', '--project', project, '--request', file, '--out', dir, '--pg-admin-url', v['pg-admin-url'], '--model', v.model, '--window', '100000', '--max-cost-usd', String(Math.min(left, 1)), '--timeout-min', '60'];
+      if (add && !shift) args.push('--add', add);
+      if (v.modules) args.push('--modules', v.modules);
+      if (spawnSync('node', args, { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error(`the station ${n} failed`);
+    }
+    const s = JSON.parse(fs.readFileSync(path.join(dir, 'session.json'), 'utf8'));
+    done.push({ name: n, ended: s.ended, minutes: s.minutes, costUsd: s.costUsd, turns: s.turns });
+    fs.writeFileSync(path.join(out, 'line.json'), JSON.stringify({ stations: done, minutes: total('minutes'), costUsd: total('costUsd') }, null, 2));
+    project = path.join(dir, 'project');
+    if (s.ended === 'done') return;
+    if (!HANDS_OVER.test(s.ended)) throw new Error(`the station ${n} did not end: ${s.ended}`);
+  }
+  throw new Error(`the station ${name} did not end after two relays`);
+}
+
+station('1-server', read('server'), `BRIEF.md=${path.resolve(v.order)}`);
+const { screens } = JSON.parse(fs.readFileSync(path.join(project, 'SCREENS.json'), 'utf8'));
+if (!Array.isArray(screens) || !screens.length || screens.length > 4 || !screens.every((s) => /^[a-z0-9_-]{1,40}$/.test(s.name) && s.who?.trim() && s.does?.trim())) throw new Error('SCREENS.json is not what the line can read');
+screens.forEach((s, i) => station(`2-${i + 1}-${s.name}`, (read('screens') + read('pieces')).replaceAll('@@WHO@@', () => s.who).replaceAll('@@DOES@@', () => s.does)));
+station('3-finish', read('finish'));
+console.log(`MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`);
