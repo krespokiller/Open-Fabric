@@ -1,10 +1,10 @@
 # E70: a stronger interviewer
 
-**Not decided yet: designed on 2026-12-28, before any talk of this trial.**
+**Not taken: 69.0% when Sonnet asks and 78.5% when Haiku does, above in three of the six. Two servers collapse, and in each one nearly everything hangs from one refusal that the client had not asked for. It cost 5.55 dollars, 0.55 more than was allowed.** Designed and reported on 2026-12-28.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses the operator of a station of the line |
 | Scope | Claude Code, Next.js, servers without screens. Sonnet asks, Haiku does all the rest |
 | Proposed by | The assistant, on 2026-12-28. The owner approved the money, up to 5 dollars. They had said on 2026-12-24 that the stations could have Sonnet, Haiku or Opus. The rule is the assistant's |
@@ -61,3 +61,51 @@ Rules and hazards together, each server with its share.
 4. 5 dollars at most, with the 0.46 of a first talk that was made to know the price. Nothing starts from 4.60 on. If the money ends before, the pairs that are finished count, and it has to be above in two of every three.
 
 **What the assistant expects:** 86%, a yes, and the goal no. It has been too optimistic nearly every time.
+
+## 6. Result
+
+| Business | Haiku asks | Rules | Hazards | Sonnet asks | Difference |
+| --- | --- | --- | --- | --- | --- |
+| Courier | 81.0% | 46 of 53 | 29 of 31 | 89.3% | +8.3 |
+| Daycare | 95.1% | 49 of 54 | 27 of 28 | 92.7% | -2.4 |
+| Florist | 67.5% | 36 of 53 | 24 of 30 | 72.3% | +4.8 |
+| Gym | 88.8% | 24 of 52 | 9 of 28 | 41.2% | -47.5 |
+| Building | 88.5% | 50 of 53 | 31 of 34 | 93.1% | +4.6 |
+| Vet | 50.0% | 13 of 59 | 10 of 31 | 25.6% | -24.4 |
+| **Mean** | **78.5%** | | | **69.0%** | **-9.5** |
+
+1. **Sonnet does not stay in the talk.** The rule asked for 6 points more and 4 of the 6 above. It is 9.5 points below, and above in 3.
+2. Without vet, 77.7% against 84.2%: below too.
+3. **The goal of 90% is not reached.** Two of the six servers pass it, building and daycare.
+
+The assistant expected 86% and a yes. It was wrong again, and by more than any time before.
+
+The talk with Sonnet costs from 0.49 to 0.66 dollars, and with Haiku some 0.05.
+
+## 7. Why the two servers collapse
+
+A reader who may see the exams looked for the root of each fail, by putting the same faults into the reference of each exam and seeing which tests fell. The built servers were not run again. The fails come out exactly the same.
+
+| | Gym | Vet |
+| --- | --- | --- |
+| Fails | 47 of 80 | 67 of 90 |
+| Fails that hang from one root | **47** | **66** |
+| What it is | A refusal that nobody asked for | A limit of the customers put on a person of the house too |
+| Where it came in | Sonnet supposed it, the client let it pass, and it went into the order | The client said whom it was for, and the order put it on one more |
+| The mark without that root, simulated | 95% | 89% |
+
+- In vet, one of the two servers of Haiku in E68 (25.6%) had fallen for nearly the same thing. It is not a fault of Sonnet alone.
+- **The material of gym has a part in it.** A sentence of what its client knows, there from the beginning, invites that supposition, and nothing in it says the opposite plainly. The four points that were made plainer on 2026-12-28 cause no fail. The mark stands as it came out.
+- With the two roots out, the mean would be near 89%. **It is a simulation made after seeing the result, and not a result.** It says where to look: a mean of six hides that most servers are at 90% or near it, and that a few fall to a quarter because of one line.
+- One ordinary case tried on the built server would not have shown either of the two, the reader believes. One needs two things going on at once, and the other the path of somebody of the house.
+
+## 8. What went otherwise than written
+
+- **The limit of 5 dollars was passed: 5.55.** The guard looked at what had been spent before each business and not at what the ones under way were still going to spend, and there were two at a time. From now on it sets aside the whole cost of a business before starting it.
+- The tuning of section 3 that was under way ended so. In library the cases gave **94.3%**, with the first build lost because its session filled up three times in a row and closed; it was built again from the same order. In garage they gave 86.0%, but with the material already corrected, so it is not compared with the 82.2% of the sheet.
+
+## 9. What follows, proposed by the assistant
+
+1. Haiku goes on asking.
+2. **Every refusal has to show who asked for it.** Before building, each line of the order that refuses something or puts a limit is put side by side with the words of the client. If they did not say it, or not for those people, it goes out.
+3. The cases that the client tells go on as a candidate to take the place of the 80 questions.

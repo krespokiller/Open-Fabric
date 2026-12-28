@@ -1,0 +1,2 @@
+gym-exam: 24 of 52, fails t08 t09 t11 t12 t13 t18 t19 t21 t22 t23 t24 t25 t26 t30 t31 t32 t33 t34 t35 t37 t41 t42 t43 t45 t46 t49 t50 t51
+gym-dangers: 9 of 28, fails h01 h03 h04 h05 h09 h11 h12 h13 h14 h16 h17 h18 h19 h20 h23 h25 h26 h27 h28
