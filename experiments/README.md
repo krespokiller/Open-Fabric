@@ -88,6 +88,7 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E78](E78-five-that-did-not-choose/README.md) | 2026-12-29 | None | Reported | Not taken: from 86.4% to 85.0%. Four stay or rise, and one falls 17.4 points | The four questions, in five businesses that had no part in choosing them. Proposed by the assistant |
 | [E79](E79-turns-that-a-program-puts-in/README.md) | 2026-12-29 | None | Reported | Not taken: 3 tests won and 1 lost in the 24 servers that decide, and 10 won in the four where the cause had been found | A program puts in 28 written servers the turns for those who press at the same time, without a model |
 | [E80](E80-each-promise-with-its-proof/README.md) | 2026-12-29 | None | Running | | Of 110 promises of the first large application, 65 worked when somebody tried them, and the gate was open. Each promise with a proof that does it on the screens. Proposed by the assistant |
+| [E81](E81-the-noes-of-ten-servers/README.md) | 2026-12-29 | None | Running | | In the servers that fall furthest, one refusal that nobody asked for takes most of it. The client reads each no (E74) of ten servers that are already made. Proposed by the assistant |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 

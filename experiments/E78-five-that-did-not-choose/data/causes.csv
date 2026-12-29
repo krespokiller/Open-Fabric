@@ -1,0 +1,15 @@
+business,tests,born,day,noes,two,story,kind
+laundry-asked,35,builder,no,yes,yes,no,a refusal of dates that nobody asked for
+laundry-asked,4,new answer,no,no,no,no,a lowest amount read as a refusal
+laundry-both,3,workshop,no,no,no,no,closed days that the client never gave (chance)
+laundry-law,7,builder slip,yes,no,yes,no,a field of the annex left out
+laundry-law,4,builder slip,no,no,yes,no,something ended that stays in a list
+vet,59,sheet lost what the client said,no,yes,no,no,hours of customers put on the house
+vet,3,sheet lost what the client said,no,no,no,no,overlap looked at only by equal start
+vet,3,answer misread,no,no,no,no,a repeated name refused
+repairs,10,order silent,no,yes,no,no,a step allowed only from one state
+repairs,4,order silent,no,no,no,no,something used that is not given back
+repairs,4,order silent,no,no,no,no,money without a top (refusals missing)
+coworking,9,builder against the annex,yes,no,yes,no,a field with another meaning
+gym,6,sheet lost what the client said,no,no,no,no,the house freed of limits that do bind it
+gym,6,new answer,no,no,no,no,people hidden from the house in a list
