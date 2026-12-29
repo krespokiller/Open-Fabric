@@ -49,7 +49,7 @@ The test at the top of this page stays as it is: if an agent is writing common c
 
 The engine is not thrown away. It passes its gauge and an attacker, and its mechanisms are what a chassis is made of. No more is built on its sheet for now.
 
-## The line as it is today (2026-12-28)
+## The line as it is today (2026-12-29)
 
 What exists in [`bench/line`](../bench/line) and works from end to end, with Haiku. It is not the factory of this page yet: it says which of its stations are filled and by what.
 
@@ -64,7 +64,10 @@ What exists in [`bench/line`](../bench/line) and works from end to end, with Hai
 | **The agent that talks** | [`pieces/agent`](../bench/line/pieces/agent/README.md): the turn of a conversation, with the model behind a door that can change, the limits in the tools of the server and the memory of what was done | Each session made its own with fixed sentences, and it was the worst part of all of them (E40). With a real model and tools with limits, 21 of 22 ordinary conversations and all of 16 with people who press and deceive ended as they should ([E50](../experiments/E50-agent-that-talks/README.md), [E51](../experiments/E51-agent-under-pressure/README.md)). Three safeguards were tried and made it worse. It has not yet been put in an application by a session |
 | **Touch up** | `touch.md`: a session receives what people said when they looked at the screens, and puts it right | Ten of ten points for 0.78 dollars, and from a tie to 75% of the pairs against the best version before ([E48](../experiments/E48-what-people-saw/README.md)). Who looks is still outside the line |
 | **Break and repair** | One session tries to break what the others believe finished, and another repairs what it saw | From 73 to 77 of 92 checks, and nothing lost, for 1.14 dollars. Not taken by one check: the one that repairs puts right all that it is told, and the one that breaks finds a third ([E46](../experiments/E46-break-and-repair/README.md)) |
-| **One command** | `make.mjs`: from the order to the application, server first, then the screens of each kind of person, then the finish. It can be resumed and hands over to a fresh session when one runs out | New on 2026-12-28, for applications with screens. No measure yet |
+| **One command** | `make.mjs`: from the order to the application. The server; then other sessions go through the order looking for what is missing, four at most; then the screens of each kind of person, and the finish. It can be resumed and hands over to a fresh session when one runs out | New on 2026-12-28, for applications with screens. No measure yet. The first large application came out without half of its order, and nobody said so: that is why the rounds are there |
+| **The gate** | `gate.mjs`, without a model, after each station: it builds, starts on a database that nobody has used, puts the data in twice, runs the checks and starts again. From the screens on, `eyes.mjs` goes in as each person, on a phone and on a computer, opens every page and presses what opens something. What it refuses goes to a session that mends it, two times at most | New on 2026-12-28. It closes on an application that six stations had given as finished and did not start. The eyes open on screens that are good and close on bad ones, and see the faults put there on purpose. They do not say whether a screen is good, only that it has nothing that nobody would show |
+| **Whom a refusal binds** | `bound.mjs`: a law put in the order. A limit binds whoever does the thing for themselves, and not the people of the house who do it for somebody, unless they are named. No model | In tuning, from 70.5% to 80.4% in five servers ([E73](../experiments/E73-whom-a-refusal-binds/README.md)). On trial in [E75](../experiments/E75-six-that-nobody-has-seen/README.md) |
+| **Who hears a no** | A session takes from the code every no that each person can meet, the client answers each one, *ours*, *should not be* or *never thought of it* (`noes.mjs`), and a session corrects | In tuning, the server that had fallen goes from 32.2% to 88.9% and the other four win nothing ([E74](../experiments/E74-who-hears-a-no/README.md)). About 0.12 dollars and 22 lines to read. On trial in E75 |
 | **Money from outside** | [`pieces/provider`](../bench/line/pieces/provider/README.md): signed notices, amounts and states of any payment provider are translated in one table | It reproduces the sample signatures that two providers publish. No real account has been connected. What it lacked was found only when it was tried with what real providers publish and not with invented ones ([Bre-B](../research/2026-12-breb/README.md)) |
 
 ### What was learned about the line on 2026-12-28
@@ -72,6 +75,13 @@ What exists in [`bench/line`](../bench/line) and works from end to end, with Hai
 - **What fails is the order and not the build.** Of every 100 tests lost, 87 are lost in the four builds of the same order ([E72](../experiments/E72-how-much-is-chance/README.md)). In the lowest server one single refusal, put on people that it was not for, takes nearly everything.
 - **Trials of four businesses see nothing under 6.9 points.** Several changes of the line were accepted or left out with less than that. From now on, six businesses or more, and a rule that does not ask for less than what can be seen.
 - **The car line is the image of the part that already works.** [The study of industry](../research/2026-12-what-industry-solved/README.md) says that lean production is for repeating a known design, and that taking the order is product development: a tailor, and not a press. It proposes five changes. None has been measured, and the first to be tried is that a refusal without words of the client behind it is born as a switch that is off.
+
+### What was learned on 2026-12-29
+
+- **A refusal without words of the client is not wrong because of that.** Switched off, three tests of dangers were lost in two servers; left as they were and written down for the owner, none (E74). It is not the law that was proposed the day before.
+- **Asking what is wrong in a list finds nothing, and asking for an answer to each line does.** The same client before the same 31 lines touched none of the four that held the server down, and then pointed at the four.
+- **A session does what the gate measures and not what it is for.** Told that a page with everything at once is divided, it put twelve buttons that opened the same forms in the same place, and the gate opened. What is asked for has to be the thing itself, here a map of the pages before any screen.
+- **A check that finds nothing has to show that it can find.** The gate passed 120 pages as free of accessibility faults because the program that looks for them had not loaded. Now it says that it is blind, and it is tried on faults put there on purpose.
 
 ## The platform and the order
 

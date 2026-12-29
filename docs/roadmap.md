@@ -24,8 +24,8 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 
 **Later on 2026-12-28.** The first version of the line is closed: 77.0% in the mean of ten servers of seven businesses that it had not seen, for about 0.30 dollars each ([E71](../experiments/E71-the-line-to-its-end/README.md)). Chance was measured afterwards ([E72](../experiments/E72-how-much-is-chance/README.md)): 87% of what is lost comes from the order. The next steps, proposed by the assistant:
 
-1. **Refusals as switches.** Each refusal shows whom it binds and the words of the client. Without words it is born off, and the people of the house are not bound unless they are named. First on the five orders of E72, which have four builds to compare with, and then on six businesses that nobody has seen.
-2. **Fewer questions about limits.** They are more than half of the last sheet at the door, and they invite rules that nobody wanted.
+1. **Refusals as switches.** Done in tuning on 2026-12-29 ([E73](../experiments/E73-whom-a-refusal-binds/README.md), [E74](../experiments/E74-who-hears-a-no/README.md)), in another form: a law that says whom a limit binds, and the client answers each no of the application. What nobody had thought of stays and is written down, because switching it off opened dangers. Next, six businesses that nobody has seen ([E75](../experiments/E75-six-that-nobody-has-seen/README.md)).
+2. **Fewer questions, of every kind.** In ten sheets, 799 questions, two of each three were answered with nothing, and the ones about limits hardly more than the rest (75% against 66%). What was said here before, that limits were the excess, was wrong.
 3. **Different kinds of people at the door**: who answers short, who dictates, who leaves it to us, who changes their mind.
 4. **A fitting**: the person uses what was built and marks it.
 
