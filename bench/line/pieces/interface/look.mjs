@@ -7,14 +7,18 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
 
-const need = createRequire(path.join(process.cwd(), 'package.json'));
-let axe; try { axe = fs.readFileSync(need.resolve('axe-core/axe.min.js'), 'utf8'); } catch { axe = null; }
+const axes = new Map(), axeOf = (root) => {
+  if (!axes.has(root)) { try { axes.set(root, fs.readFileSync(createRequire(path.join(root, 'package.json')).resolve('axe-core/axe.min.js'), 'utf8')); } catch { axes.set(root, null); } }
+  return axes.get(root);
+};
 
-export async function look(page, name, { out = 'look', quiet = false } = {}) {
+export async function look(page, name, { out = 'look', quiet = false, root = process.cwd() } = {}) {
+  const axe = axeOf(root);
   fs.mkdirSync(out, { recursive: true });
   await page.waitForTimeout(400);
   await page.screenshot({ path: path.join(out, `${name}.png`), fullPage: true });
   const found = await page.evaluate(inspect);
+  if (!axe) found.push({ rule: 'blind', what: 'axe-core is not installed in the project: nobody has looked at whether it can be used without seeing it' });
   if (axe) {
     await page.evaluate(axe);
     found.push(...await page.evaluate(async () => (await window.axe.run(document, { rules: { 'target-size': { enabled: true }, region: { enabled: false } } })).violations.filter((v) => v.impact !== 'minor').map((v) => ({ rule: 'access', what: `${v.help} (${v.nodes.length}): ${v.nodes[0].html.slice(0, 120)}` }))));

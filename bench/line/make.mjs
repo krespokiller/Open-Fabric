@@ -41,7 +41,7 @@ async function station(name, request, add) {
     if (!fails.length) return;
     if (n > 2) throw new Error(`the gate stays closed after ${name} and two mends`);
     const file = path.join(path.dirname(project), 'GATE.md'); fs.writeFileSync(file, report(fails));
-    work(`${name}-mend-${n}`, read('mend'), `GATE.md=${file}`);
+    work(`${name}-mend-${n}`, read('mend'), `GATE.md=${file},interface/look.mjs=${path.join(piece('interface'), 'look.mjs')}`); // with the same eyes that the gate has
   }
 }
 
