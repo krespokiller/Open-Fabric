@@ -78,3 +78,13 @@ The test that is lost (`hostel`, `law`) was examined once more in both arms, as 
 **The cause was real, and it was not the usual one.** E77 counted why ten servers lost tests *that their pairs passed*, and 12 of 44 were people pressing at the same time. But a list of what one arm lost and the other did not is a list of bad luck: it picks the servers in which that fault happened to be. In the other 24, almost every server already did it right. So a cause is not to be weighed in the servers in which it was found. The same holds for the other causes of that table, and first for the 9 tests of one line of daycare.
 
 What is left to win is where [E72](../E72-how-much-is-chance/README.md) said: in what is lost in every build.
+
+## 8. Correction, 2026-12-29
+
+Section 5 says that the lost test "is not chance", because it was lost twice. **That is wrong.** A reader ran that test alone 20 times on each copy: the server as it is fails it 13 times, with turns 20, and with turns and one rule of the business put right, none. The fault is in the server, which accepts a step that its order forbids. Without turns the calls sometimes arrive in an order that hides it.
+
+So the turns broke nothing: 3 won and 0 lost by their doing. **The verdict stands**, because 10 won were asked for.
+
+It says something of the gauge too: E72 found that 0.5 of every 100 results change from one exam to the next, but a test of people who press at the same time can be a coin, and two exams do not show it. One of these that changes is to be run 20 times before anything is said of it.
+
+The same reader looked for what the piece could do wrong in other servers and reproduced it in a small laboratory. It is in the README of [`turns`](../../bench/line/pieces/turns/README.md). A search of the text of the 28 servers found none of those cases.

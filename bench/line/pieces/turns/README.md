@@ -26,3 +26,15 @@ export async function POST(req: Request) {
 - If it throws or answers 400 or more, nothing is written. What has to stay written although it is refused, such as a failed attempt, goes in a turn of its own.
 - Nothing slow inside: no calls to other services.
 - What only looks, a list or a balance, does not need a turn.
+
+## In a server that is already written
+
+`node line/turns.mjs --project DIR` puts `pool.ts` where the server makes its pool: whoever takes a connection of its own waits for its turn. It is not in the line by default: in 24 servers it gave back 3 tests ([E79](../../../../experiments/E79-turns-that-a-program-puts-in/README.md)). Before using it, look for these, which were reproduced:
+
+- A connection that is never given back, or that is kept to listen: every later write waits for ever.
+- A turn that calls its own server, or that waits for something that another request is preparing: both wait for ever.
+- Two connections asked for at the same time by one request: the second goes without a turn.
+- A connection given back twice: an error that nobody receives.
+- A `statement_timeout`: it also counts the wait for a turn of another process.
+
+It does not cover what reads and then writes with `pool.query`, nor `connect` with a function.
