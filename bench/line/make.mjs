@@ -1,5 +1,5 @@
 // The first version of the line, with one command: from an order to an application with its screens.
-//   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080] [--have PROJECT]     --have: the application is already made, and only what comes after the finish is done. --until prove: it stops there
+//   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080] [--have PROJECT]     --have: the application is already made, and only what comes after the finish is done. --until prove: it stops there. --from prove: with --have, nobody tries to break it again, and OUT/promises.json can have only some of the promises
 // server (one session, E49) -> what is left of the order, until nothing is (four at most) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it) -> break and repair (somebody tries to break it, and somebody else puts right what they saw) -> prove (each promise of the order has a proof that does it on the screens, and somebody who has not built it says whether it was kept, promises.mjs) -> touch (somebody looks at each picture, viewer.mjs, and what they say is put right).
 // Nobody goes on by saying that they have finished: after each station the gate (gate.mjs) builds and starts what they left on an empty database. If it stays closed, a session mends it, up to two times. From the screens on, it also looks at each page as each person (eyes.mjs).
 // The order comes from the door (person.mjs). If it stops, the same command goes on from the last station that ended. Nothing is ever deleted.
@@ -14,7 +14,7 @@ import { heapsOf, leftOf, written as promised } from './promises.mjs';
 import { numbersOf } from './proofs.mjs';
 import { heaps, unanswered, written } from './viewer.mjs';
 
-const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' }, until: { type: 'string' } } });
+const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' }, until: { type: 'string' }, from: { type: 'string' } } });
 if (!v.order || !v.out || !v['pg-admin-url']) { console.error('usage: node make.mjs --order FILE --out DIR --pg-admin-url URL'); process.exit(2); }
 const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(v.out), done = [], onPort = (t) => t.replaceAll('8080', v.port);
 const read = (f) => fs.readFileSync(path.join(here, 'requests', `${f}.md`), 'utf8'), piece = (n) => path.join(here, 'pieces', n);
@@ -89,7 +89,7 @@ for (const [i, s] of screens.entries()) await station(`2-${i + 1}-${s.name}`, (r
 await station('3-finish', read('finish'));
 }
 // The order says what has to happen, and not what must never happen. So one session tries to break what the others believe finished, and another puts right what it saw (E46, E82).
-await station('3-break', read('break')); await station('3-repair', read('repair'));
+if (v.from !== 'prove') { await station('3-break', read('break')); await station('3-repair', read('repair')); }
 // Two stations were told to go through the order sentence by sentence, and nobody saw whether they did. So each promise has a number and a proof that does it on the screens, the gate runs them all,
 // and a model that has not built it says whether the client would take it as kept. That is written down and sends nothing back: of 23 that it refused and could be compared, 21 worked (E80).
 const promises = path.join(out, 'promises.json');
