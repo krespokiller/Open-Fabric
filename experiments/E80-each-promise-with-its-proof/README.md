@@ -73,3 +73,9 @@ The twenty were run again on foot, without another session: 8 go through, the mo
 The session of the fifth heap was cut at 60 minutes. One that is cut does not say what it cost, and the limit counted it as nothing. Its cost is now worked out from the transcript (`bench/line/cost.mjs`): 0.25 dollars. In 365 sessions of known cost, nine of each ten come out between 8% under and 36% over, and all of them together 10% over.
 
 The line goes on with that cost inside the limit. With about 0.30 dollars for each heap, mends included, it is expected to try 90 of the 159 promises and not all of them.
+
+## 9. The blind examiners, fixed before the station ended, 2026-12-29
+
+Not one examiner but two, each with half of the 110 promises, so that nobody is tired at the end. Each has both applications, with names drawn by lot, from the same clean copies without the papers, the proofs or the pictures of whoever built them, on databases of their own with the same sample data. They try each promise in both, one right after the other, beginning with one in the odd numbers and with the other in the even ones, and before writing two different marks they try both again. They may not read the code.
+
+The marks of the first examiner for the application of before are kept, and are used for one thing only: to say how much two examiners differ on the same application. That is what a difference between before and after has to be compared with.
