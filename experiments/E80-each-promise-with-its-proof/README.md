@@ -79,3 +79,28 @@ The line goes on with that cost inside the limit. With about 0.30 dollars for ea
 Not one examiner but two, each with half of the 110 promises, so that nobody is tired at the end. Each has both applications, with names drawn by lot, from the same clean copies without the papers, the proofs or the pictures of whoever built them, on databases of their own with the same sample data. They try each promise in both, one right after the other, beginning with one in the odd numbers and with the other in the even ones, and before writing two different marks they try both again. They may not read the code.
 
 The marks of the first examiner for the application of before are kept, and are used for one thing only: to say how much two examiners differ on the same application. That is what a difference between before and after has to be compared with.
+
+## 10. How the station ended, written before the examiners answered, 2026-12-29
+
+It ended by money, as expected: ten heaps, 100 of the 159 promises, about 2.85 dollars with the judge and what was spent before. The 59 of the end were never tried.
+
+| Of the 100 | |
+| --- | --- |
+| The model that judges takes them as kept | 54 |
+| It refuses them | 33 |
+| Wait since section 7, because their proof wrote addresses; no session has tried them again | 12 |
+| Left with a reason: it needs an account of somebody else | 1 |
+
+The 33 reasons were read by the assistant and put in three groups:
+
+| Why it was refused | |
+| --- | --- |
+| The proof may well do it, but the picture is of another moment, another screen or another person | 23 |
+| The proof leaves out a step of the promise | 8 |
+| The picture shows the application contradicting itself: a decision approved without a quorum, a date that does not agree with its count of days | 2 |
+
+**Most of what the judge refuses says nothing about the application.** The picture is taken when the proof ends, and all the proofs share one database and are asked not to break the others: so a proof changes a figure, sees it, puts it back, and only then is the picture taken. The fault is in the design of the station. The picture has to be taken at the moment when what was promised is seen. That is a proposal, and it is not tried here.
+
+One more thing was found when the application was set up for the examiners: a session had written the port 8121 inside the command that starts it, because that was where the gate listened, and since then the application ignores the port that it is given. The gate cannot see it, because it always asks at that port. For the exam, the same server was started with another port and nothing else was changed.
+
+It will also be counted, with a table that joins the 159 promises and the 110 of the exam made by somebody who does not know what was kept or refused, how many of the 54 the examiners do not find whole, and how many of the 33 they do.
