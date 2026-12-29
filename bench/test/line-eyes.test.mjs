@@ -14,6 +14,8 @@ const PAGES = {
   '/good': page('<h1>Pagos</h1><p>Hoy no hay pagos.</p><p><a href="/good/1">Ana</a></p>'), '/good/1': page('<h1>Ana</h1><p>Debe $ 80.000</p>'),
   '/bad': page(`<h1>Todo</h1><p>pending_review</p><p style="color:#ddd;background:#fff">No se lee</p><input><div style="height:4000px"></div>${Array.from({ length: 9 }, (_, i) => `<label>Dato ${i}<input name="d${i}"></label>`).join('')}<a href="/bad/lost">Otra</a><a href="/bad/wide">Ancha</a><script>throw new Error('boom')</script>`),
   '/wall': page(`<h1>Todo</h1>${Array.from({ length: 7 }, (_, i) => `<button type="button" onclick="document.querySelector('p').textContent='pending_review '.repeat(9)">Abrir ${i}</button>`).join('')}<p>Nada</p>`),
+  '/menu': page(`<h1>Todo</h1><div role="group" aria-label="Estado">${Array.from({ length: 7 }, (_, i) => `<button type="button" style="padding:14px" aria-pressed="${i === 0}">Estado ${i}</button>`).join('')}</div>${Array.from({ length: 7 }, (_, i) => `<p><a class="Button" href="/good/1">Pagina ${i}</a></p>`).join('')}`),
+  '/cut': page('<h1>Uno</h1><button type="button" style="width:90px;overflow:hidden;white-space:nowrap">Registrar visita o paquete</button><div class="of-bar" style="display:flex"><span>Registros</span><span>Preautorizadas</span></div>'),
   '/bad/wide': page('<h1>Ancha</h1><div style="width:3000px">x</div>'),
 };
 const look = async (who, root) => {
@@ -34,5 +36,9 @@ test('each defect is seen', { skip: !can }, async () => {
 });
 test('what a button opens is looked at too, and a wall of buttons is not a page', { skip: !can }, async () => {
   const [{ said }] = await look('wall', process.env.AXE_ROOT); assert.match(said, /a wall of 7 buttons/); assert.match(said, /pending_review.*> Abrir 0/);
+});
+test('filters of a list and links to pages are not a wall of buttons', { skip: !can }, async () => { assert.deepEqual(await look('menu', process.env.AXE_ROOT), []); });
+test('words that are cut and names that run into each other are seen', { skip: !can }, async () => {
+  const [{ said }] = await look('cut', process.env.AXE_ROOT); assert.match(said, /words of a button are cut: "Registrar visita/); assert.match(said, /"Registros" and "Preautorizadas"/);
 });
 test('without axe-core it says that it is blind, and does not pass in silence', { skip: !can }, async () => { assert.match((await look('good'))[0].said, /blind: /); });
