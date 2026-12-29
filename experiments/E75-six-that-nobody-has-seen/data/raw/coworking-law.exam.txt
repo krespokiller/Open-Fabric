@@ -1,0 +1,2 @@
+coworking-exam: 41 of 60, fails t04 t09 t17 t19 t20 t23 t27 t32 t40 t41 t42 t43 t46 t47 t48 t51 t54 t56 t58
+coworking-dangers: 27 of 31, fails h05 h06 h08 h21

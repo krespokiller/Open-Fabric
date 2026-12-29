@@ -1,0 +1,47 @@
+# E76: the same four questions, for each thing that the business has
+
+**Not reported yet.** Designed on 2026-12-29. The questions of `every` had begun to be asked some minutes before this was written; nobody had looked at an answer.
+
+| Field | Value |
+| --- | --- |
+| Status | `running`, exploratory |
+| Thesis | None: it chooses a station of the line |
+| Scope | The order on paper, and not the server. Claude Code with Haiku asks and plays the client. Ten businesses |
+| Proposed by | The assistant, on 2026-12-29. The owner has not confirmed it |
+
+## 1. Question
+
+A reader went through the 86 tests that the six servers of [E75](../E75-six-that-nobody-has-seen/README.md) still lose. 57 are lost in the talk and the sheet, and 20 in the building. 23 of them come from four questions that would be the same in every business: what goes first in a list, how many things may be open at once, whether something can be written down with a day that has gone by, and what has to come before a step. If each is asked once for each list, each thing and each step, does what was missing come into the order?
+
+[E69](../E69-ask-first-whom-it-binds/README.md) asked nearly this and was not taken. Its reader said why: each question asked several things at once and the client got lost, the new ones took the place of others in the sheet, and a "no rule" took good rules out of the order. Here a program writes the questions, with one single thing in each; they are apart from the sheet; and what has no answer changes nothing ([`every.mjs`](../../bench/line/every.mjs)).
+
+## 2. Why on paper
+
+23 tests are 4 points of the mean, and with six businesses nothing under 5.6 can be told from chance ([E72](../E72-how-much-is-chance/README.md)). So a trial with servers could not see this even if it came out perfect. What can be seen is whether a fact that a test needs is in the order: it has nearly no chance in it and costs cents. What is written plainly is nearly always built (E69), so a fact that comes into the order is worth something. How much, only a server says.
+
+## 3. What is compared
+
+From the talk and the sheet that each business already had:
+
+| Arm | What it is |
+| --- | --- |
+| `sheet` | The order as the sheet left it |
+| `every` | Besides, the four questions for each thing |
+| `drafts` | The control: besides, as many questions as `every` asked, drawn by lot from those that the sheet drafted and left out. If it gives the same, what counts is to ask more and not what is asked |
+
+| Group | Businesses | What it says |
+| --- | --- | --- |
+| Tuning | The six of E75 | Nothing by itself: the four questions were chosen by looking at what these lose |
+| Apart | Courier, daycare, florist and gym, with the sheets of E69 | It decides. Their losses were not looked at to choose |
+
+A reader who did not write the station takes each test of each exam, says which fact it needs, and looks for it in the order of `sheet`. For those that are missing, the reader looks in the other two orders: it is there and right, it is there and wrong, or it is not there. And also for the opposite: facts that were right in `sheet` and that an arm contradicts.
+
+## 4. Rule, fixed now
+
+In the four businesses apart:
+
+1. It goes on to a trial with servers if `every` brings, right, a quarter or more of the facts that were missing, and at least one and a half times what `drafts` brings.
+2. Not if what it brings wrong or contradicts is more than a fifth of what it brings right.
+3. 1 dollar at most.
+
+**What the assistant expects:** a third of what is missing in the four apart, half in the six, and `drafts` a sixth. It has been too optimistic nearly every time.

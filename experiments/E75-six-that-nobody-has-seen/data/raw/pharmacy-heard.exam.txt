@@ -1,0 +1,2 @@
+pharmacy-exam: 50 of 57, fails t40 t41 t45 t47 t49 t50 t57
+pharmacy-dangers: 29 of 32, fails h04 h10 h32

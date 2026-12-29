@@ -1,0 +1,56 @@
+business,tests,station,kind,catch
+pharmacy,1,not asked,a task reserved to one kind of worker for one kind of thing,"a question that is the same in every business: who may do each step, and for which kinds of thing only some may"
+pharmacy,2,not asked,how many the same worker may have open at once,a question that is the same in every business: how many of each thing the same person may have open at once
+pharmacy,2,not asked,how many the same customer may have open at once,a question that is the same in every business: how many of each thing the same person may have open at once
+pharmacy,1,not asked,a part of a record that one role must not see,a question that is the same in every business: what each kind of person must not see of each thing
+pharmacy,1,not asked,something withdrawn stays visible to whom it should not,a question that is the same in every business: what each kind of person must not see of each thing
+pharmacy,3,order in two voices,"an exception to what is given back, said in one place and cancelled in another",a check by a program: the order speaks with one voice
+hostel,2,not asked,a unit that is for one customer alone even if there is room left,"a question that is the same in every business: how many of each thing the same person may have open at once, and what one takes whole"
+hostel,1,not asked,a thing that is not ready is given out,"a question that is the same in every business: what has to be true before each step, and what stops it"
+hostel,1,not asked,a step dated before the one that came first,a question that is the same in every business: whether something can be dated before the step before it
+hostel,2,not asked,what enters the figures of a month and in which month,"a question that is the same in every business: for each figure, what counts, what does not, and by which date"
+hostel,1,not asked,the order of a list,"a question that is the same in every business: for each list, what goes first"
+hostel,1,order in two voices,"a condition before closing, next to an idea of the workshop about what to do if it is not met",a check by a program: the order speaks with one voice
+hostel,1,not built,a datum given to a role that should not have it,"a check by a program: each sentence of the order and of the annex, as a call"
+hostel,1,built badly,rounding done on the group and not on each one,"a question that is the same in every business: on what, and in whose favour, it is rounded"
+hostel,1,built badly,an identifier out of range breaks the server,a piece (identifiers) or a check by a program
+hostel,1,opened or closed by the law or the correction,"a limit of hour that only the house could meet, taken off because the law frees the house",a law: written with its exception
+repairs,1,not asked,giving back more than what is due,"a law (accounts never beyond what is due, either way)"
+repairs,2,not asked,paying more than what is due,"a law (accounts never beyond what is due, either way)"
+repairs,1,not asked,something leaves before the accounts are even,"a question that is the same in every business: what has to be true before each step, and what stops it"
+repairs,1,not asked,a step dated before the one that came first,a question that is the same in every business: whether something can be dated before the step before it
+repairs,4,not asked,what was used or set aside does not come back when the work is given up,"a question that is the same in every business: when each thing is undone, what comes back and to whom"
+repairs,2,not asked,"a right that a thing gives, and that its second time does not give",a question at the talk: what is different the second time
+repairs,2,not asked,how many claims may be open at once on the same thing,a question that is the same in every business: how many of each thing may be open at once
+repairs,1,not asked,"how the earnings of a worker are worked out, and in which month","a question that is the same in every business: for each figure, what counts, what does not, and by which date"
+repairs,1,not asked,the order of a list,"a question that is the same in every business: for each list, what goes first"
+repairs,2,not asked,what enters the figures of a month and in which month,"a question that is the same in every business: for each figure, what counts, what does not, and by which date"
+repairs,1,asked badly,whether the first day of a term counts,an example with dates read to the client
+repairs,1,opened or closed by the law or the correction,an answer to a refusal opens to a worker what is for the owner,a law: an answer to a refusal does not change who sees money
+repairs,1,opened or closed by the law or the correction,an answer to a refusal lets money be taken before anything is due,a law: an answer to a refusal does not leave the accounts wrong
+repairs,1,built badly,two calls at once pass a maximum,a piece (one at a time)
+coworking,7,built badly,an amount field holds the full price where the annex says zero,"a check by a program: each sentence of the annex, as a call"
+coworking,2,built badly,a field with another shape than the one of the annex,a check by a program: the shape of each object against the annex
+coworking,1,not asked,the order of a list,"a question that is the same in every business: for each list, what goes first"
+coworking,1,not asked,what it costs to undo a small thing on the day itself,"a question that is the same in every business: when each thing is undone, what comes back and to whom"
+coworking,1,not asked,a discount for those who have been here long,a question at the talk: who pays something different
+coworking,2,not asked,"how many times the same outsider may come, whoever asks","a question that is the same in every business: how many of each thing the same person may have, counted over everybody"
+coworking,2,not asked,what one customer sees of what another has booked,a question that is the same in every business: what each kind of person must not see of each thing
+coworking,1,asked badly,a price that is different for one kind of customer,the client: an example with figures
+coworking,1,asked badly,which kinds of customer may do something,the client: an example for each kind
+coworking,1,asked badly,a minimum term for one kind of customer,the client: an example for each kind
+coworking,1,lost on the way,"the base of a charge, changed by the workshop in the order",a check by a program: every figure of the order against the words of the client
+coworking,2,not built,a maximum that is in the order only inside the answer to another question,"a check by a program: each sentence of the order, as a call"
+catering,3,built badly,an amount field holds what is left where the annex says the whole,"a check by a program: each sentence of the annex, as a call"
+catering,2,asked badly,what enters the figures of a month,the client: an example with figures
+catering,1,asked badly,something is closed with money still to pay,a question that is the same in every business (what has to be true before each step) and not by a case of the workshop
+catering,2,not asked,a step is closed with people missing,"a question that is the same in every business: what has to be true before each step, and what stops it"
+catering,1,not asked,somebody who owes from before asks again,"a question that is the same in every business: what has to be true before each step, and what stops it"
+catering,1,not asked,where the rounding is done: in each unit or at the end,"a question that is the same in every business: on what, and in whose favour, it is rounded"
+catering,1,not asked,the order of a list,"a question that is the same in every business: for each list, what goes first"
+schoolbus,4,asked badly,"how early a notice may be given: the answer gave only the last moment, as if it were the only day","the client: an example with dates (a week before, is it refused?)"
+schoolbus,1,opened or closed by the law or the correction,"a last moment that the client puts on the house too, taken off because the law frees the house",a law: written with its exception
+schoolbus,1,not asked,a step dated before the one that came first,a question that is the same in every business: whether something can be dated before the step before it
+schoolbus,1,not asked,"the order of a list, that changes with the case","a question that is the same in every business: for each list, what goes first"
+schoolbus,1,not asked,the largest size of a thing that is taken,"a question at the talk: what is too big, too far or too much to be taken"
+schoolbus,2,not built,"a maximum for each thing, said plainly twice","a check by a program: each sentence of the order, as a call"
