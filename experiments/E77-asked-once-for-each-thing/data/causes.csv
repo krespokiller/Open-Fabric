@@ -1,0 +1,28 @@
+business,tests,won_or_lost,letter,kind_of_question,kind
+courier,t20 t21 t51 h03,lost,e,STEP,a true limit on what the office does; the law exempts the house and the builder took it off although the new line names the office
+courier,t19,lost,e,DATE past,"the order in time is kept for one role and not for the office; the law; the new ""how far back: no rule"" does not hold it back"
+courier,h09,lost,d,-,a race on top of a wrong fact that both arms have; it changes from run to run
+daycare,t02 t16 t21 t27 t49 t50 h09 h12 h28,lost,d,-,the plain case with two empty fields is refused; order and annex say it right; one line of code
+daycare,t18 h26,lost,e,STEP,an old rule of the workshop read to the letter; two new questions repeat it
+gym,t22 t43 h03 h13,lost,a,LIST does not appear,a kind of row is said not to be in a list; the technical part says that all of them are there and the builder followed the order
+gym,t27,lost,d,-,a term counted in days and not in hours; the exact text is in the order
+gym,t42,lost,d,-,a check that no text asks for in either arm; one builder guessed it
+courier,t28 h23,not won (law fails too),a,LIST does not appear,"""nothing is hidden from the office""; a secret field is shown to it"
+gym,t23,not won (law fails too),a,OPEN,waiting counted as having a place
+courier,t44,not won (law fails too),d,LIST first/last,right in the order and built by number and not by moment
+gym,t18,not won (law fails too),e,STEP,right in the order and cancelled by the law for the house
+gym,t26,not won (law fails too),e,DATE past,right in the order; the test needs besides another fact that is still missing
+florist,t30,not won (one of two law fails),d,-,a role sees only part of what the order says
+daycare,t15,lost against one of two,d,-,the same line of code as t02
+daycare,t39,lost against one of two,e,-,a limit cancelled by the law for the office
+courier,t43,won,-,LIST does not appear,fields that a role must not see
+daycare,t07 t47,won,-,STEP,a floor that nobody had said
+daycare,t35,won,-,STEP,a condition of the office that the law had taken off or that was not built
+daycare,t10,won,-,DATE past,not before the day of writing
+daycare,t43,won,-,LIST first/last,order of a list
+florist,t24 t32 t33 t36 t41 h06 h08 h09 h14 h23,won,-,STEP,states; who may; how many at once; ceiling of money
+florist,t48,won,-,LIST first/last,order of a list
+gym,t24 h05,won,-,OPEN,two things at the same time
+gym,t25 h06,won,-,OPEN and STEP,two things at the same time
+gym,t33,won,-,STEP,not before it has begun
+gym,t37,won,-,DATE past,the past is allowed

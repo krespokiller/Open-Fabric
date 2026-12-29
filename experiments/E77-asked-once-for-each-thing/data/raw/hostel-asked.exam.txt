@@ -1,0 +1,2 @@
+hostel-exam: 53 of 56, fails t29 t43 t50
+hostel-dangers: 29 of 30, fails h27

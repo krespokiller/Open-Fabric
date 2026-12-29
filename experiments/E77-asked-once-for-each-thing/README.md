@@ -1,10 +1,10 @@
 # E77: asked once for each thing, and built
 
-**Running.** Designed on 2026-12-29, before anything was built.
+**Not taken by its rule. Over ten businesses the mean rises 5.2 points, from 83.7% to 88.8%, but in the four that had no part in choosing the questions it rises 0.9, and 3 were asked for.** Reported on 2026-12-29. [E78](../E78-five-that-did-not-choose/README.md) tries it in five more that did not choose.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses a station of the line |
 | Scope | Claude Code with Haiku, Next.js, servers without screens. Ten businesses that have been used before. The client is played by a model |
 | Proposed by | The assistant, on 2026-12-29. The owner has not confirmed it |
@@ -42,3 +42,50 @@ Rules and dangers together, each server with its share.
 ## 4. Controls
 
 The exams are those of E69 and E75, with their sound servers and their planted faults. Each server is examined with the one that judged its pair. A session in which something is killed is done again, whatever its result. The assistant reads counts only.
+
+## 5. Results
+
+All on one Tuesday. [`data/score.mjs`](data/score.mjs) makes the table. Nothing was killed, and the audit of the builders is clean.
+
+| Business | `law` | `asked` | Difference | Won | Lost |
+| --- | --- | --- | --- | --- | --- |
+| Courier | 86.3% (two builds) | 83.3% | -3.0 | 1 | 6 |
+| Daycare | 92.1% (two builds) | 84.1% | -7.9 | 5 | 11 |
+| Florist | 84.3% (two builds) | 98.8% | 14.5 | 11 | 0 |
+| Gym | 78.8% | 78.8% | 0.0 | 6 | 6 |
+| **Apart** | **85.4%** | **86.3%** | **0.9** | 23 | 23 |
+| Pharmacy | 88.8% | 96.6% | 7.9 | 8 | 1 |
+| Hostel | 86.0% | 95.3% | 9.3 | 9 | 1 |
+| Repairs | 71.3% | 92.6% | 21.3 | 20 | 0 |
+| Coworking | 74.7% | 90.1% | 15.4 | 17 | 3 |
+| Catering | 87.9% | 81.3% | -6.6 | 7 | 13 |
+| Schoolbus | 86.4% | 87.5% | 1.1 | 4 | 3 |
+| **Tuning** | **82.5%** | **90.6%** | **8.1** | 65 | 21 |
+| **All** | **83.7%** | **88.8%** | **5.2** | 88 | 44 |
+
+Won: tests that no server of `law` passes and `asked` does. Lost: the other way round. 2.20 dollars.
+
+## 6. Verdict
+
+1. **Does not hold.** 5.2 points in the ten, where 4.4 were asked for, and 0.9 in the four apart, where 3 were asked for. The rule asked for both.
+2. No server ends more than 8 points under its `law`. Daycare is at 7.9.
+
+**It is not taken as it is.** The assistant expected 4 and 3.
+
+**The trial sees less than was thought.** The differences spread by 10 points and not by the 5.5 that two builds of one order would give, so the error of the mean of ten is 3.2, and 5.2 is not far from what chance can do. A change that adds facts wins a lot in some businesses and nothing in others, and a table made for chance alone does not count that.
+
+## 7. Why the four apart do not rise
+
+A reader who had not written the station went through the four in the code ([`data/causes.csv`](data/causes.csv)). It ran the exams again on copies and put three faults right by hand to count them.
+
+- **What is won comes from the answers**: 22 of the 23 tests go back to facts that were missing before, and 14 of them to what has to come before a step.
+- **What is lost, mostly not.** 12 of the 23 are the builder's own faults that no text explains, 9 of them in one line of code of daycare that refuses the plain case, though every text says it right. 5 come from the law, which frees the house also from limits that the new answer puts on it by name. 4 from one false answer to "what does not appear in it?". 2 from an old rule of the workshop read to the letter.
+- Without that one line, the four would rise 3.9. **That does not change the verdict**: the servers of `law` have their own bad lines, and nobody has taken them out.
+
+What was changed in the station for the false answer is in E78, before anything of it was run.
+
+## 8. Limits
+
+- One build in each arm, but for three.
+- The text of the law has one phrase more in `asked` than in the builds of E73.
+- The questions were chosen looking at the six of tuning. Their 8.1 points say what the station can give when it asks the right thing, and not what it gives.

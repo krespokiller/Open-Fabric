@@ -1,0 +1,2 @@
+repairs-exam: 57 of 60, fails t36 t43 t49
+repairs-dangers: 30 of 34, fails h12 h16 h19 h34
