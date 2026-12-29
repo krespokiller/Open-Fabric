@@ -6,17 +6,16 @@ For each number, one after the other:
 
 1. **Do it as that person would**, on a phone, with what is on the screen. Look at what is left there. What the server can do and has no button does not exist for a person.
 2. If it cannot be done, or what is seen is not what was promised, build what is missing, on the server and on the screen, as the rest is built and with the same pieces (`interface/README.md`). Correct the cause and not only this case.
-3. **Leave its proof** in `checks/promises/NUMBER.mjs`, and run it: `node checks/prove.mjs NUMBER` against the application started with its data (`BASE_URL` and `ADMIN_KEY` in the environment). Then open its picture and see that anybody who only knows the promise would say that it was kept.
+3. **Leave its proof** in `checks/promises/NUMBER.mjs`, and run it: `node checks/prove.mjs NUMBER` against the application started with its data (`BASE_URL` and `ADMIN_KEY` in the environment). Then open its pictures and see that anybody who only knows the promise would say that it was kept.
 
 A proof is this, and nothing more:
 
 ```js
-export default async ({ as, nobody, outside }) => {
+export default async ({ as, nobody, outside, seen }) => {
   const page = await as('The name of the person, as in checks/enter.mjs');
   await page.getByRole('link', { name: 'Reservar' }).click();
   // ...it presses, chooses and writes what that person would
-  await page.getByText('Reservado para el sábado').waitFor(); // it fails if what was promised is not seen
-  return page; // the page where it is seen; two or three in a list, if another person has to find out
+  await seen(page, 'Reservado para el sábado'); // it waits for what was promised, fails if it is not there, and takes the picture at that moment
 };
 ```
 
@@ -24,9 +23,10 @@ export default async ({ as, nobody, outside }) => {
 - `nobody()` gives a phone in which nobody has gone in: what the promise says of going in is done from there.
 - It makes for itself what it needs, and it can run again on the same day: all of them run one after the other, on one database that begins with `npm run seed`, and also those of other numbers that are already there. Do not break them.
 - If the person has no name in the data, or is another one of the same kind, add them to `npm run seed` and to `checks/enter.mjs`. Whatever has to have happened days ago is in the seed too.
-- The result is what is seen, with its figure or its name, and not that a button was pressed.
+- `seen(page, text or locator)` points at the result: what is seen, with its figure or its name, and not that a button was pressed. Up to four, each with only what was promised: before and after if something changes, and one on the phone of the other person if they have to find out. **The pictures are all that will be seen of the proof**: point at it before you go to another screen or put things back as they were.
+- Every step of the promise is done, also the one that is hard to imitate.
 
-Afterwards somebody who has not built it, and only knows the promise, looks at each proof and its picture, and says whether it was kept.
+Afterwards somebody who has not built it, and only knows the promise, looks at each proof and its pictures, and says whether it was kept.
 
 Write `PROVED.md` as you go, one line for each number: `number. proved: what you had to put right, or nothing`. Only what cannot be done here in any way, because it needs an account or a machine of somebody else and cannot be imitated either, is `number. left: why`. **A number without a proof and without a reason does not pass, and the work comes back**: the last ones, which are the hard ones, are the ones that nobody has ever tried.
 

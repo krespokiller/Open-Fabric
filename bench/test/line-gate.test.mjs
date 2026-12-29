@@ -32,4 +32,6 @@ test('it opens for what works on an empty database and stays closed for what nee
   assert.deepEqual(old.map((f) => f.step), ['The data does not go into an empty database', 'The checks fail on a database that was empty', 'What the server said meanwhile']);
   const once = await gate(project('CREATE TABLE things (id int)'), url, 8139);
   assert.equal(once[0].step, 'The data cannot be put in twice');
+  const fixed = project('CREATE TABLE IF NOT EXISTS things (id int)'), start = path.join(fixed, 'start.cjs'); fs.writeFileSync(start, fs.readFileSync(start, 'utf8').replace('process.env.PORT', '8139'));
+  assert.deepEqual((await gate(fixed, url, 8139)).map((f) => f.step), ['It does not start again, on the database that it made and at the port that it is given']);
 });

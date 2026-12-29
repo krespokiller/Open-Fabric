@@ -57,7 +57,7 @@ A sentence that only explains, or that is wholly in others: its number | nothing
 
 Every number gets an answer, from the first to the last, and nothing else is written.`;
 
-const JUDGE = `An application was ordered with a list of promises. For each one, whoever built it left a proof: a file NUMBER.mjs that does it on the screens of a phone as that person, and pictures NUMBER-1.png, NUMBER-2.png of what was left on the screen at the end. You did not build it. You say whether the client would take each one as kept. Open with Read the file and the pictures of each number, and read every word that is in them.
+const JUDGE = `An application was ordered with a list of promises. For each one, whoever built it left a proof: a file NUMBER.mjs that does it on the screens of a phone as that person, and its pictures: NUMBER-seen-1.png, NUMBER-seen-2.png are of the moments that the proof points at with seen(), in that order, and NUMBER-1.png, NUMBER-2.png of what was left on the screen at the end. You did not build it. You say whether the client would take each one as kept. Open with Read the file and the pictures of each number, and read every word that is in them.
 
 A promise is kept only if both hold:
 - (files that begin with _ or have a name are helpers of the proofs: read them too) the person does it by themselves, with what is on the screen (as() gives a phone in which that person has already gone in, and that is right unless the promise is about going in): they open, press, choose and write. A file that calls an address of the server, changes the database or runs something in the page in place of what the person has to do does not count. Only what in real life comes from another system (a bank, WhatsApp, the clock) may come through outside();

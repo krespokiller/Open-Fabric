@@ -31,12 +31,12 @@ export async function gate(project, admin, port, look, proofs, need = []) {
     return good;
   };
   if (!run('It does not build', ['run', 'build'])) return fails;
-  const start = async (step, work) => {
-    let said = ''; const app = spawn('npm', ['start', '--', '-p', String(port)], { cwd: project, detached: true, env: { ...env, NODE_ENV: 'production', PORT: String(port), COOKIE_SECURE: 'false', PUBLIC_URL: base } });
+  const start = async (step, work, at = port) => {
+    const base = `http://127.0.0.1:${at}`; let said = ''; const app = spawn('npm', ['start', '--', '-p', String(at)], { cwd: project, detached: true, env: { ...env, BASE_URL: base, NODE_ENV: 'production', PORT: String(at), COOKIE_SECURE: 'false', PUBLIC_URL: base } });
     for (const s of [app.stdout, app.stderr]) s.on('data', (d) => { said += d; });
     try {
       let up = false; for (let i = 0; i < 90 && !up; i++) { up = await fetch(`${base}/`).then((r) => r.status < 500, () => false); if (!up) await wait(500); }
-      if (!up) fails.push({ step, command: 'npm start', said: said || 'it said nothing' }); else await work(() => said);
+      if (!up) fails.push({ step, command: `PORT=${at} npm start -- -p ${at}`, said: said || 'it said nothing' }); else await work(() => said);
     } finally { try { process.kill(-app.pid); } catch { /* it had already ended */ } await wait(1500); }
   };
   await start('It does not start on an empty database', async (said) => {
@@ -55,7 +55,8 @@ export async function gate(project, admin, port, look, proofs, need = []) {
     if (scripts.check) run('The checks fail on a database that was empty', ['run', 'check'], 20);
     if (fails.length > before) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });
   });
-  if (!fails.length) await start('It does not start again on the database that it made', async () => {});
+  // At another port: an application had the port of the gate written in its start command, and only the gate could open it (E80).
+  if (!fails.length) await start('It does not start again, on the database that it made and at the port that it is given', async () => {}, port + 400);
   return fails;
 }
 

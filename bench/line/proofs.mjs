@@ -1,7 +1,8 @@
 // Runs the proofs of an application: for each promise of its order, a file that does it on the screens as that person. The gate runs it, and it is also left in the project as checks/prove.mjs.
 //   BASE_URL=http://localhost:8080 ADMIN_KEY=... node checks/prove.mjs [NUMBER ...]      without numbers, all
-// A proof is checks/promises/NUMBER.mjs:   export default async ({ as, nobody, outside }) => { const page = await as('A name'); ...; return page; }
-// `as(name)`: a page of a phone where that person has already gone in. `nobody()`: a phone in which nobody has gone in. `outside(address, init)`: a call that in real life comes from another system. It gives back the page, or up to three, where the result can be seen.
+// A proof is checks/promises/NUMBER.mjs:   export default async ({ as, nobody, outside, seen }) => { const page = await as('A name'); ...; await seen(page, 'what was promised'); }
+// `as(name)`: a page of a phone where that person has already gone in. `nobody()`: a phone in which nobody has gone in. `outside(address, init)`: a call that in real life comes from another system. `seen(page, text or locator)`: it waits until that is on the screen and takes the picture then, up to four in a proof. A proof that does not use it gives back the page, or up to three, where the result can be seen.
+// The picture is of the moment: when it was taken at the end, the proof had already put things back as they were, and 23 of the 33 that were not taken showed something else (E80).
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -32,7 +33,7 @@ export async function prove(project, base, { only, out, seconds = 90 } = {}) {
   const browser = await chromium.launch(), inside = new Map();
   try {
     for (const n of numbers) {
-      const file = path.join(dir, `${n}.mjs`), open = [], pictures = []; let clock;
+      const file = path.join(dir, `${n}.mjs`), open = [], pictures = [], marked = []; let clock;
       const fresh = async (storageState) => { const c = await browser.newContext({ locale, viewport: PHONE, hasTouch: true, storageState }), page = await c.newPage(); page.setDefaultTimeout(12000); open.push(page); return page; };
       const as = async (name) => {
         if (inside.has(name)) { const page = await fresh(inside.get(name)); await page.goto(base); await page.waitForTimeout(600); return onFoot(page); }
@@ -40,15 +41,21 @@ export async function prove(project, base, { only, out, seconds = 90 } = {}) {
       };
       const nobody = async () => { const page = await fresh(); await page.goto(base); return onFoot(page); };
       const outside = (address, init) => fetch(new URL(address, base), init);
+      const seen = async (page, what) => {
+        const place = (typeof what === 'string' || what instanceof RegExp ? page.getByText(what) : what).filter({ visible: true }).first();
+        await place.waitFor(); if (marked.length >= 4) throw new Error('four pictures are enough for one promise: point only at what was promised');
+        await place.evaluate((e) => e.scrollIntoView({ block: 'center' })); await page.waitForTimeout(250);
+        const name = `${n}-seen-${marked.length + 1}.png`; marked.push(name); if (out) { await page.screenshot({ path: path.join(out, name) }); pictures.push(name); }
+      };
       const keep = async (pages) => { if (out) for (const [i, p] of pages.slice(0, 3).entries()) { await picture(p, path.join(out, `${n}-${i + 1}`)).then((f) => pictures.push(...f), () => {}); } };
       try {
         if (!fs.existsSync(file)) throw new Error(`there is no checks/promises/${n}.mjs`);
         const { default: run } = await import(`${pathToFileURL(file).href}?${Date.now()}`);
         if (typeof run !== 'function') throw new Error('it does not export a function by default');
-        const gives = await Promise.race([run({ as, nobody, outside, base }), new Promise((_, no) => { clock = setTimeout(() => no(new Error(`it did not end in ${seconds} seconds`)), seconds * 1000); })]);
+        const gives = await Promise.race([run({ as, nobody, outside, seen, base }), new Promise((_, no) => { clock = setTimeout(() => no(new Error(`it did not end in ${seconds} seconds`)), seconds * 1000); })]);
         const pages = [gives].flat().filter((p) => p && typeof p.screenshot === 'function');
-        if (!pages.length) throw new Error('it does not give back the page where the result is seen');
-        await pages.at(-1).waitForTimeout(400); await keep(pages); results.push({ n, ok: true, said: '', pictures });
+        if (!pages.length && !marked.length) throw new Error('it does not say where the result is seen: seen(page, what)');
+        if (!marked.length) { await pages.at(-1).waitForTimeout(400); await keep(pages); } results.push({ n, ok: true, said: '', pictures });
       } catch (e) { await keep(open.slice(-1)); results.push({ n, ok: false, said: String(e?.message ?? e).replace(/\u001b\[[\d;]*m/g, '').slice(0, 600), pictures }); }
       clearTimeout(clock); for (const p of open) await p.context().close().catch(() => {});
     }

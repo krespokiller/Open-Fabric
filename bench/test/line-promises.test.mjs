@@ -36,11 +36,12 @@ test('a proof is done on a phone as that person, and one that fails, never ends 
   fs.writeFileSync(path.join(p, '2.mjs'), "export default async ({ as }) => { const page = await as('Ana'); page.setDefaultTimeout(300); await page.getByText('Never').click(); return page; };");
   fs.writeFileSync(path.join(p, '3.mjs'), 'export default async () => {};'); fs.writeFileSync(path.join(p, '4.mjs'), "export default async ({ as }) => { await as('Ana'); await new Promise(() => {}); };");
   fs.writeFileSync(path.join(p, '6.mjs'), "export default async ({ as, nobody }) => { await nobody(); const page = await as('Ana'); await page.goto('/x'); return page; };");
+  fs.writeFileSync(path.join(p, '7.mjs'), "export default async ({ as, seen }) => { const page = await as('Ana'); await page.getByRole('button').click(); await seen(page, 'Done Ana'); await page.evaluate(() => { document.body.textContent = ''; }); };");
   const server = http.createServer((q, r) => { r.setHeader('content-type', 'text/html'); r.end('<html lang="es"><button onclick="document.body.append(\'Done \' + localStorage.getItem(\'me\'))">Go</button></html>'); }); await new Promise((go) => { server.listen(0, go); });
   try {
-    assert.deepEqual(numbersOf(p), [1, 2, 3, 4, 6]);
-    const r = await prove(dir, `http://127.0.0.1:${server.address().port}`, { out: path.join(dir, 'out'), only: [1, 2, 3, 4, 5, 6], seconds: 4 });
-    assert.deepEqual(r.map((x) => x.ok), [true, false, false, false, false, false]); assert.deepEqual(r[0].pictures, ['1-1.png']); assert.ok(fs.existsSync(path.join(dir, 'out/2-1.png')));
-    assert.match(r[1].said, /Timeout/); assert.match(r[2].said, /give back the page/); assert.match(r[3].said, /did not end/); assert.match(r[4].said, /there is no/); assert.match(r[5].said, /does not write addresses/);
+    assert.deepEqual(numbersOf(p), [1, 2, 3, 4, 6, 7]);
+    const r = await prove(dir, `http://127.0.0.1:${server.address().port}`, { out: path.join(dir, 'out'), only: [1, 2, 3, 4, 5, 6, 7], seconds: 4 });
+    assert.deepEqual(r.map((x) => x.ok), [true, false, false, false, false, false, true]); assert.deepEqual(r[6].pictures, ['7-seen-1.png']); assert.deepEqual(r[0].pictures, ['1-1.png']); assert.ok(fs.existsSync(path.join(dir, 'out/2-1.png')));
+    assert.match(r[1].said, /Timeout/); assert.match(r[2].said, /where the result is seen/); assert.match(r[3].said, /did not end/); assert.match(r[4].said, /there is no/); assert.match(r[5].said, /does not write addresses/);
   } finally { server.close(); }
 });
