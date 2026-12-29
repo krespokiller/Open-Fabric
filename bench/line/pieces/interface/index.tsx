@@ -188,6 +188,11 @@ export function Waiting({ items, calm }: { items: { label: string; count: number
   return <div className="of-lines">{left.map((i) => <Link key={i.href + i.label} className="of-card" href={i.href}><Group wrap="nowrap"><Text className="of-figures" fz={26} fw={700} lh={1} miw={40}>{i.count}</Text><div style={{ flex: 1 }}><Text fw={600}>{i.label}</Text>{i.hint ? <Text size="sm" c="dimmed">{i.hint}</Text> : null}</div><IconChevronRight size={18} aria-hidden /></Group></Link>)}</div>;
 }
 
+/** A page that only leads to others, such as the one of who runs the place: in groups named by what they are for, and each one says what is done there. What waits goes first, with Waiting. */
+export function Places({ groups }: { groups: { label: string; items: { label: string; href: string; hint?: string }[] }[] }) {
+  return <div className="of-places">{groups.filter((g) => g.items.length).map((g) => <section key={g.label}><Title order={2} fz="lg" mb={4}>{g.label}</Title><div className="of-lines">{g.items.map((i) => <Link key={i.href} className="of-card" href={i.href}><Group wrap="nowrap" justify="space-between"><div style={{ minWidth: 0 }}><Text fw={600}>{i.label}</Text>{i.hint ? <Text size="sm" c="dimmed">{i.hint}</Text> : null}</div><IconChevronRight size={18} style={{ flexShrink: 0 }} aria-hidden /></Group></Link>)}</div></section>)}</div>;
+}
+
 export function Figures({ items }: { items: { label: string; value: ReactNode; hint?: ReactNode }[] }) {
   return <SimpleGrid cols={{ base: 2, md: Math.min(items.length, 4) }} spacing="md">{items.map((i) => <div key={i.label}><Text size="sm" c="dimmed">{i.label}</Text><Text component="div" fz={{ base: 20, sm: 26 }} fw={650} lh={1.25} mt={4} style={{ letterSpacing: '-.015em' }}>{i.value}</Text>{i.hint ? <Text component="div" size="sm" c="dimmed" mt={2}>{i.hint}</Text> : null}</div>)}</SimpleGrid>;
 }

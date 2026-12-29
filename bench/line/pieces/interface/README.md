@@ -11,6 +11,7 @@ They already do, and you do not have to think of: phone and wide screen, day and
 | `<Shell brand person nav main onLeave>` | The frame. Up to five places go above, more go at the side; on a phone, a bar below with the four of `main`. `count` is work that waits. `short` is its name of one word for the bar |
 | `<Page title lead actions back>`, `<Section title>` | Every screen begins with a Page. One main button |
 | `<Waiting items>` | What waits for this person: how many, and what to do with them. What is at zero is not shown |
+| `<Places groups>` | A page that only leads to others: in groups of two to five, named by what they are for, and one line that says what is done in each. More than five links in a row, with no order, is not a page |
 | `<Records rows columns open empty>` | Any list. The whole row opens. Table on a wide screen, lines on a phone. `rows` is null while they come |
 | `<State wrong waits>` | In which state something is, in words. Painted only if it is `wrong`, or if it `waits` for somebody to do something |
 | `<Find words states>` | Above a list: the search, in the whole width, and the states, all in sight. No menu for a few states |

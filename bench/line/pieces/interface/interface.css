@@ -82,3 +82,4 @@
 /* What a field suggests before anybody writes: the grey of the set cannot be read by everybody. */
 html[data-mantine-color-scheme='light']:root { --mantine-color-placeholder: #697077; }
 html[data-mantine-color-scheme='dark']:root { --mantine-color-placeholder: #a3a8ad; }
+.of-places { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 2rem 2.5rem; align-items: start; }
