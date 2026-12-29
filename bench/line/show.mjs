@@ -13,7 +13,7 @@ const { values: v } = parseArgs({ options: { show: { type: 'string' }, client: {
 if (fs.existsSync(v.out)) { console.error(`${v.out} exists`); process.exit(2); }
 const parts = fs.readFileSync(v.show, 'utf8').split(/\n(?=## )/).map((x) => x.trim()).filter((x) => x.startsWith('## '));
 let n = 0; if (v.marks) parts.forEach((p, i) => { parts[i] = p.split('\n').map((l) => l.replace(/^\s*[-*] +/, () => `${n += 1}. `)).join('\n'); });
-if (parts.length < 3) throw new Error('there are no parts to show');
+if (parts.length < 2) throw new Error('there are no parts to show');
 const who = `${clientOf(fs.readFileSync(v.client, 'utf8').trim())}
 
 ---

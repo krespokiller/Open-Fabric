@@ -77,7 +77,7 @@ A reader with the exam in sight looked at what still fails in vet, and put the s
 
 ## 9. What follows
 
-[E74](../E74-who-hears-a-no/README.md) asks the client who hears a no, from the code. The law stays in it, because what it gives in the five is over what chance explains (5.0 points for five businesses with two builds against four), and because it costs nothing. **These five were used to make it, so 9.9 points are not what it will give in others.** The last tuning of this kind gave 17 points here and 1.7 in new businesses ([E69](../E69-ask-first-whom-it-binds/README.md)).
+[E74](../E74-who-hears-a-no/README.md) asks the client who hears a no, from the code. The law stays in it, because what it gives in the five is over what chance explains (3.8 points for ten builds against twenty, by E72), and because it costs nothing. **These five were used to make it, so 9.9 points are not what it will give in others.** The last tuning of this kind gave 17 points here and 1.7 in new businesses ([E69](../E69-ask-first-whom-it-binds/README.md)).
 
 ## 10. Limits
 
