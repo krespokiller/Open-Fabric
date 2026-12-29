@@ -12,7 +12,7 @@ import { readAnswers } from './marks.mjs';
 import { clientOf, LEFT, remember, voices } from './voice.mjs';
 
 const KINDS = {
-  LIST: { title: 'What is looked at', most: 12, asks: (what) => [`${what}: what goes first, and what goes last?`, `${what}: what does not appear in it?`] },
+  LIST: { title: 'What is looked at', most: 10, asks: (what) => [`${what}: what goes first, and what goes last?`, `${what}: what does not appear in it?`, `${what}: who must not see something that is in it, and what?`] },
   OPEN: { title: 'What can be left waiting', most: 10, asks: (name) => [`${name}: how many at the same time, without the first one being over?`] },
   DATE: { title: 'Days and hours that are written down', most: 10, asks: (what) => [`${what}: can it be written with a day or an hour that has already gone by? How far back?`] },
   STEP: { title: 'What has to come before', most: 16, asks: (what) => [`${what}: what has to have happened before, or how do things have to be, for it to be possible?`] },
@@ -41,7 +41,7 @@ const HEAD = '## Before refusing something that is not written here', LAW = '## 
 /** The order with what they answered, before the part that says how to refuse. What has no answer is not there: it changes nothing of what the order says. */
 export function withEvery(order, parts, answers) {
   const known = parts.map((p) => ({ ...p, asks: p.asks.filter((q) => /[\p{L}\d]/u.test(answers.get(q.n) ?? '')) })).filter((p) => p.asks.length);
-  const text = `## Lists, limits, days and steps, one by one\n\nThe client answered this last, in their words. It counts over what is above only where it speaks of the same thing and says otherwise.\n\n${known.map((p) => `### ${p.title}\n\n${p.asks.map((q) => `- ${q.text}\n  **${answers.get(q.n)}**`).join('\n')}`).join('\n\n')}`;
+  const text = `## Lists, limits, days and steps, one by one\n\nThe client answered this last, in their words. It counts over what is above only where it speaks of the same thing and says otherwise. It never takes out of a list, nor out of what an answer of the server carries, something that the technical part says is there: that one was settled with all of it in sight.\n\n${known.map((p) => `### ${p.title}\n\n${p.asks.map((q) => `- ${q.text}\n  **${answers.get(q.n)}**`).join('\n')}`).join('\n\n')}`;
   const at = [HEAD, LAW].map((h) => order.indexOf(h)).find((i) => i >= 0) ?? order.length;
   return { known: known.reduce((a, p) => a + p.asks.length, 0), order: known.length ? `${order.slice(0, at).trimEnd()}\n\n${text}\n\n${order.slice(at)}`.trimEnd() + '\n' : order };
 }
