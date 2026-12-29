@@ -35,3 +35,20 @@ test('it opens for what works on an empty database and stays closed for what nee
   const fixed = project('CREATE TABLE IF NOT EXISTS things (id int)'), start = path.join(fixed, 'start.cjs'); fs.writeFileSync(start, fs.readFileSync(start, 'utf8').replace('process.env.PORT', '8139'));
   assert.deepEqual((await gate(fixed, url, 8139)).map((f) => f.step), ['It does not start again, on the database that it made and at the port that it is given']);
 });
+
+// The eyes press a button that takes a thing away, and the proof looks for that thing: each has a database of its own.
+test('what the eyes press does not spoil what the proofs look for', { skip: !url && 'needs PG_TEST_URL' }, async () => {
+  const dir = project('CREATE TABLE IF NOT EXISTS things (id int); INSERT INTO things SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM things)');
+  fs.writeFileSync(path.join(dir, 'start.cjs'), `const sql = (q) => require('node:child_process').spawnSync('psql', [process.env.DATABASE_URL, '-Atqc', q], { encoding: 'utf8' }).stdout.trim() || '0';
+require('node:http').createServer((q, r) => {
+  if (q.method === 'POST') { sql('DELETE FROM things'); return r.end('ok'); }
+  r.setHeader('content-type', 'text/html'); r.end('<!doctype html><html lang="es"><title>Cosas</title><main><h1>Cosas</h1><p>Quedan ' + sql('SELECT count(*) FROM things') + '</p><button style="min-height:48px" onclick="fetch(location, { method: this.value })" value="POST">Cancelar</button></main></html>');
+}).listen(Number(process.env.PORT));`);
+  const axe = path.join(dir, 'node_modules', 'axe-core'); fs.mkdirSync(axe, { recursive: true }); fs.writeFileSync(path.join(axe, 'axe.min.js'), 'window.axe = { run: async () => ({ violations: [] }) };'); // it is not what is tried here
+  fs.mkdirSync(path.join(dir, 'checks', 'promises'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'checks', 'enter.mjs'), "export const people = ['Ana'];\nexport const enter = async (page, who, base) => { await page.goto(base); };\n");
+  fs.writeFileSync(path.join(dir, 'checks', 'promises', '1.mjs'), "export default async ({ as }) => { const p = await as('Ana'); await p.getByText('Quedan 1').waitFor(); return p; };\n");
+  const fails = await gate(dir, url, 8139, path.join(dir, 'look'), path.join(dir, 'proofs'), [1]);
+  assert.deepEqual(fails.map((f) => `${f.step}: ${f.said}`), []);
+  assert.ok(fs.existsSync(path.join(dir, 'proofs', '1-1.png')), 'the proof was done');
+});

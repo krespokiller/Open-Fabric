@@ -20,11 +20,15 @@ export const tail = (text, most = 2500) => { const t = String(text ?? '').replac
 export const report = (fails) => `# What the gate found\n\nThe project was started on a database that nobody had used, as whoever receives it will do.\n\n${fails.map((f) => `## ${f.step}\n\n\`${f.command}\`\n\n\`\`\`\n${f.whole ? f.said : tail(f.said)}\n\`\`\``).join('\n\n')}\n`;
 
 export async function gate(project, admin, port, look, proofs, need = []) {
-  const db = `ofgate_${randomBytes(4).toString('hex')}`, url = new URL(admin), fails = [], base = `http://127.0.0.1:${port}`; url.pathname = `/${db}`;
-  const made = spawnSync('psql', [admin, '-v', 'ON_ERROR_STOP=1', '-qc', `CREATE DATABASE ${db}`], { encoding: 'utf8' }); if (made.status !== 0) throw new Error(made.stderr);
+  const fails = [], base = `http://127.0.0.1:${port}`;
+  const empty = () => {
+    const db = `ofgate_${randomBytes(4).toString('hex')}`, url = new URL(admin); url.pathname = `/${db}`;
+    const made = spawnSync('psql', [admin, '-v', 'ON_ERROR_STOP=1', '-qc', `CREATE DATABASE ${db}`], { encoding: 'utf8' }); if (made.status !== 0) throw new Error(made.stderr);
+    return url.href;
+  };
   const few = { PATH: process.env.PATH, HOME: '/nonexistent', NEXT_TELEMETRY_DISABLED: '1' };
   if (process.env.PLAYWRIGHT_BROWSERS_PATH) few.PLAYWRIGHT_BROWSERS_PATH = process.env.PLAYWRIGHT_BROWSERS_PATH; if (process.env.NODE_PATH) few.NODE_PATH = process.env.NODE_PATH;
-  const env = { ...few, DATABASE_URL: url.href, ADMIN_KEY: KEY, BASE_URL: base }, scripts = JSON.parse(fs.readFileSync(path.join(project, 'package.json'), 'utf8')).scripts ?? {};
+  const env = { ...few, DATABASE_URL: empty(), ADMIN_KEY: KEY, BASE_URL: base }, scripts = JSON.parse(fs.readFileSync(path.join(project, 'package.json'), 'utf8')).scripts ?? {};
   const run = (step, args, minutes = 10) => {
     const r = spawnSync('npm', args, { cwd: project, env, encoding: 'utf8', timeout: minutes * 60000, maxBuffer: 1e8 }), good = r.status === 0;
     if (!good) fails.push({ step, command: `npm ${args.join(' ')}`, said: `${r.stdout ?? ''}\n${r.stderr ?? ''}${r.error ? `\n${r.error.message}` : ''}` });
@@ -45,16 +49,22 @@ export async function gate(project, admin, port, look, proofs, need = []) {
     if (scripts.seed && run('The data does not go into an empty database', ['run', 'seed'])) run('The data cannot be put in twice', ['run', 'seed']);
     // It looks before the checks, which fill the database with things that no client would write.
     if (look && fails.length === before) { fs.mkdirSync(look, { recursive: true }); process.env.ADMIN_KEY = KEY; process.env.BASE_URL = base; fails.push(...await eyes(project, base, { out: look })); }
-    // Each promise of the order that has its proof is done again, on this same day (proofs.mjs).
-    if (proofs && fails.length === before) {
-      process.env.ADMIN_KEY = KEY; const bad = (await prove(project, base, { out: proofs })).filter((r) => !r.ok);
-      if (bad.length) fails.push({ step: 'Promises of the order that are not kept when they are tried', command: `node checks/prove.mjs ${bad.map((r) => r.n).join(' ')}`, whole: true, said: bad.map((r) => `${r.n}. ${r.said}`).join('\n\n') });
-      const said = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : ''), none = need.filter((n) => !left.has(n) && !fs.existsSync(path.join(project, 'checks', 'promises', `${n}.mjs`)));
-      if (none.length) fails.push({ step: 'Promises of the order that nobody has tried', command: `node checks/prove.mjs ${none.join(' ')}`, whole: true, said: `PROMISES.md has them, and says how the others are proved in checks/promises. These have no proof there, and no line in PROVED.md that says "NUMBER. left: why":\n\n${none.join(', ')}\n\nDo each one on the screens as that person, build what is missing, and leave its proof.` });
-    }
-    if (scripts.check) run('The checks fail on a database that was empty', ['run', 'check'], 20);
+    if (scripts.check && !(proofs && fails.length === before)) run('The checks fail on a database that was empty', ['run', 'check'], 20);
     if (fails.length > before) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });
   });
+  // Each promise of the order that has its proof is done again, on this same day (proofs.mjs), and on a database of its own: the eyes press what they see, and they had cancelled the visits that four proofs looked for (E82).
+  if (proofs && !fails.length) {
+    env.DATABASE_URL = empty();
+    await start('It does not start on an empty database', async (said) => {
+      run('The data does not go into an empty database', ['run', 'seed']);
+      process.env.ADMIN_KEY = KEY; const all = await prove(project, base, { out: proofs }), bad = all.filter((r) => !r.ok);
+      if (bad.length) fails.push({ step: 'Promises of the order that are not kept when they are tried', command: 'node checks/prove.mjs', whole: true, said: `Without numbers it does the ${all.length} proofs one after the other. They were done so, on a new database with its data put in once. These were not kept; alone they may be, if another one changes what they look for:\n\n${bad.map((r) => `${r.n}. ${r.said}`).join('\n\n')}` });
+      const file = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''), none = need.filter((n) => !left.has(n) && !fs.existsSync(path.join(project, 'checks', 'promises', `${n}.mjs`)));
+      if (none.length) fails.push({ step: 'Promises of the order that nobody has tried', command: `node checks/prove.mjs ${none.join(' ')}`, whole: true, said: `PROMISES.md has them, and says how the others are proved in checks/promises. These have no proof there, and no line in PROVED.md that says "NUMBER. left: why":\n\n${none.join(', ')}\n\nDo each one on the screens as that person, build what is missing, and leave its proof.` });
+      if (scripts.check) run('The checks fail on a database that was empty', ['run', 'check'], 20);
+      if (fails.length) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });
+    });
+  }
   // At another port: an application had the port of the gate written in its start command, and only the gate could open it (E80).
   if (!fails.length) await start('It does not start again, on the database that it made and at the port that it is given', async () => {}, port + 400);
   return fails;

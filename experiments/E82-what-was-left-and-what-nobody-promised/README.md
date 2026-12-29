@@ -44,3 +44,15 @@ The goal for the application is another thing, and is said apart: 99 of 110, whi
 ## 5. Limits known beforehand
 
 It is the same application a third time. That the stations are good for others has to be seen in another one, made from the order by the line as it stands after this.
+
+## 6. While it runs: the gate spoiled what it was going to try (2026-12-29)
+
+The third heap of ten promises did not pass the gate, with its two mends. The session of the second mend said that it could not reproduce the failure and changed nothing. It was right.
+
+- The gate first sends its eyes to every screen as each person, and they press the buttons that open something. In this application one of those buttons was "Cancelar". The audit of the database of the gate says that they cancelled the two recurring visits of the sample data 41 and 44 seconds after the data went in. Four proofs looked for those visits and did not find them.
+- The same 80 proofs, one after the other on a new database and with nobody pressing before, are all kept (one run, without a model).
+- Cost of the fault: ten promises and three sessions, 0.20 dollars.
+
+The gate now looks on one database and tries the promises on another one. A test has a page with that button: the old gate fails it and the new one does not. The run had already loaded the old gate, so the rest of its heaps still have the fault.
+
+**Said before the examination:** the ten promises of that heap will be tried once more, after the last one and with the gate put right, if the money of the rule (3 dollars in all) is enough. It is a change to the plan of section 2, and is counted in the same cost.
