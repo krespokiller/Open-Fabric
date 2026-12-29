@@ -67,3 +67,9 @@ After the first twenty, the model that judges had taken 8 of 20, and its reasons
 - **12 of the 20 proofs went to the screen by writing its address**, which hides that there may be no way to get there. Now whoever is already in cannot do it.
 
 The twenty were run again on foot, without another session: 8 go through, the model takes the 8, and the other 12 wait. From here each promise is tried once before any is tried twice. What was spent before counts: the limit of 3 dollars is for all of it.
+
+## 8. A cost that was counted as zero, 2026-12-29
+
+The session of the fifth heap was cut at 60 minutes. One that is cut does not say what it cost, and the limit counted it as nothing. Its cost is now worked out from the transcript (`bench/line/cost.mjs`): 0.25 dollars. In 365 sessions of known cost, nine of each ten come out between 8% under and 36% over, and all of them together 10% over.
+
+The line goes on with that cost inside the limit. With about 0.30 dollars for each heap, mends included, it is expected to try 90 of the 159 promises and not all of them.

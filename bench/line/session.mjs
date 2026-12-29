@@ -10,6 +10,7 @@ import { spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
 import fs from 'node:fs';
 import os from 'node:os';
+import { guessCost } from './cost.mjs';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { repoFolders } from '../src/solvers/agent.mjs';
@@ -65,7 +66,7 @@ const context = events.map((e) => e.message?.usage).filter(Boolean).map((u) => (
 const auditHits = cli.toolInputs(events).filter((t) => /open-?fabric|gauge-lab|bench\/suites|github\.com|githubusercontent/i.test(t)).length;
 const done = {
   ended: run.timedOut ? 'timeout' : r ? r.finishReason : `no result, code ${run.code}: ${run.stderr.slice(-300)}`,
-  minutes: Math.round(worked / 6000) / 10, waitedForAccount: Math.round(waited / 60000), limitCuts: shifts.length - 1, costUsd: r?.costUsd ?? null, turns: r?.turns ?? null, output: r?.completionTokens ?? null,
+  minutes: Math.round(worked / 6000) / 10, waitedForAccount: Math.round(waited / 60000), limitCuts: shifts.length - 1, costUsd: r?.costUsd ?? guessCost(events) ?? cap, ...(r?.costUsd == null ? { costGuessed: true } : {}), turns: r?.turns ?? null, output: r?.completionTokens ?? null,
   models: r?.models, largestContext: Math.max(0, ...context), window: v.window ?? null, summaries: events.filter((e) => e.type === 'system' && e.subtype === 'compact_boundary').length, auditHits, database: db, says: r?.text,
 };
 fs.writeFileSync(path.join(out, 'session.json'), JSON.stringify(done, null, 2));
