@@ -41,3 +41,14 @@ It is tuning: these five have been used. It goes on to a trial with six business
 | The list was thought of from the fault of vet | It names no business. That is why a trial on others comes after |
 | The client is played by a model that has its file in sight | It is the same in E71, where it moved nothing. How many lines a person would read is told: it is what it costs them |
 | The correction breaks something | The exams of before and after are compared test by test |
+
+## 5. Change of 2026-12-29, before the second form ran
+
+The first form ran in vet and daycare and was stopped. In vet the list did its part: the limit that holds the server down is in four of its 31 lines, plainly said. **The client read them and touched none**, though what they know contradicts the four. They were asked to mark what is wrong in a list, and whoever reads a list to find what is wrong lets it pass.
+
+So the question changes, and not the list: each line needs an answer, *it is ours*, *it should not be* or *we never thought of it*, six at a time, and saying first what they know about it ([`noes.mjs`](../../bench/line/noes.mjs)). Asked in this way about the same 31 lines, the same client pointed at those four and at no other. That was looked at before writing this, so vet is no surprise any more: what is left to be seen is whether the correction does it and what happens in the other four.
+
+There was also a mistake of the assistant: the server before was examined on Monday at 23:55 and the one after on Tuesday at 00:07, with an exam that depends on the day. All of the second form is examined again on Tuesday.
+
+The rule, the limit of 2 dollars and what is expected stay as they were written. What the first form left is kept in `data/raw/` without `-each` in its name.
+
