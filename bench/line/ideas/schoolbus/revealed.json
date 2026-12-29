@@ -1,0 +1,14 @@
+[
+ {"what": "The header for a repeated call, the calls that carry it, what identifies each one, the statuses and that a refused call is not remembered", "rule": "r14", "near": [], "why": "Only the technical side can name a header. That it counts once is only in the order"},
+ {"what": "Nothing is compared with the clock of the server", "rule": null, "near": ["r08", "r11", "r22", "r24"], "why": "The exams give every moment. It does not say which moments are refused"},
+ {"what": "There is a call that marks a day as closed", "rule": "r17", "near": [], "why": "The exams call it. It does not say what happens on that day"},
+ {"what": "A receiver has a document and is checked or not, and only the office makes that call", "rule": "r30", "near": [], "why": "The exams call it and read it. It does not say what somebody not checked can do"},
+ {"what": "There is a field that says whether the child goes alone, and a child can be delivered to nobody", "rule": "r31", "near": ["r32"], "why": "The exams call it and read it. It says nothing of when or of what age"},
+ {"what": "There is a call that adds something for paying late, and a field for it", "rule": null, "near": ["r11", "r12"], "why": "The exams call it. It gives no amount, no day and no number of times"},
+ {"what": "A child uses both ways or one of them", "rule": null, "near": ["r03", "r15"], "why": "A field. It says nothing of price or of seats"},
+ {"what": "The charge has what each child costs, and something else can be in the total", "rule": null, "near": ["r04", "r07"], "why": "The exams read both. It does not say what else, nor how much"},
+ {"what": "A child can be taken back to the school or be missed", "rule": null, "near": ["r07", "r26"], "why": "Names of statuses and calls. It does not say what follows"},
+ {"what": "The statuses of a trip and which role makes each call", "rule": null, "near": ["r20", "r34"], "why": "Names and roles. It does not say which driver, nor when a trip can be closed"},
+ {"what": "The stops come in the order in which the bus passes in the morning", "rule": null, "near": ["r28"], "why": "It is the order of the list that is sent. It does not say how the children are listed"},
+ {"what": "Bounds of numbers and texts, every moment is accepted as a format, what is not asked for is ignored, and lists come whole", "rule": null, "near": [], "why": "What a field accepts and how the examiners read"}
+]

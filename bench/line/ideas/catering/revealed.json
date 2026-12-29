@@ -1,0 +1,12 @@
+[
+ {"what": "The header for a repeated call, the calls that carry it, what identifies each one, the statuses and that a refused call is not remembered", "rule": "r18", "near": [], "why": "Only the technical side can name a header. That it counts once is only in the order"},
+ {"what": "Everybody who asks gives how many children there are and how far the place is", "rule": null, "near": ["r07", "r10"], "why": "Fields of the call. It gives no price and no share"},
+ {"what": "A menu can be on offer or not", "rule": null, "near": ["r04"], "why": "A field. It does not say what happens with one that is not"},
+ {"what": "An event has food, journey, total, deposit, what is to pay and what is paid", "rule": null, "near": ["r12", "r16", "r17", "r20", "r21"], "why": "Names. It gives no sum, no share and no limit"},
+ {"what": "The statuses of an event and which role makes each call", "rule": null, "near": ["r12", "r15", "r24", "r30"], "why": "Names and roles. It says no way from one status to another, and that a cook makes the call and not which cook"},
+ {"what": "What a caller may not see is null", "rule": null, "near": ["r34"], "why": "The exams tell null from a missing field. It does not say who sees what"},
+ {"what": "A customer has no wages", "rule": "r32", "near": [], "why": "The exam tries it. It says nothing of how much can be paid"},
+ {"what": "The report has events, guests and an amount, and the kitchen sheet grown-ups and children", "rule": null, "near": ["r35", "r36"], "why": "Fields. It does not say what is counted"},
+ {"what": "Every day is accepted as a format, past or to come, and today is the one of the server in UTC", "rule": null, "near": ["r01", "r02"], "why": "So that no server rejects a date as badly formed. Which are refused is only in the order"},
+ {"what": "Bounds of numbers and texts, totals beyond 32 bits, what is not asked for is ignored, and lists come whole", "rule": null, "near": [], "why": "What a field accepts and how the examiners read"}
+]

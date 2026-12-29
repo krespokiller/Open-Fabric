@@ -1,0 +1,83 @@
+[
+ {
+  "what": "The header for repeated calls, the three calls that carry it, what identifies each one, and that a refused call is not remembered",
+  "rule": "r20",
+  "near": [
+   "r21"
+  ],
+  "why": "Only the technical side can name a header. That it counts once is only in the order"
+ },
+ {
+  "what": "Every step carries the time when it happened and nothing is compared with the clock of the server",
+  "rule": null,
+  "near": [
+   "r26"
+  ],
+  "why": "Only so the exams give the same on any day. That steps cannot go back is only in the order"
+ },
+ {
+  "what": "A guest has a day of birth, whether they are a woman and a count of times that they did not come",
+  "rule": null,
+  "near": [
+   "r14",
+   "r15",
+   "r16"
+  ],
+  "why": "Fields that the exams send and read. It does not say what they are for"
+ },
+ {
+  "what": "A room is a dorm or private, and can be for women only",
+  "rule": null,
+  "near": [
+   "r02",
+   "r12",
+   "r15"
+  ],
+  "why": "Fields. It does not say how each is sold or to whom"
+ },
+ {
+  "what": "A booking has a stay, a tax, extras, a deposit, what is paid and what is given back, and no amount goes down when it ends",
+  "rule": "r18",
+  "near": [
+   "r06",
+   "r29",
+   "r30",
+   "r31",
+   "r32"
+  ],
+  "why": "Names. It gives no price, no share and no limit"
+ },
+ {
+  "what": "Time alone does not change the status that is shown, and free beds are asked with a time",
+  "rule": "r17",
+  "why": "Without a clock the exams would not know what to expect. It does not say that anything runs out"
+ },
+ {
+  "what": "The kinds of extras",
+  "rule": "r27",
+  "why": "The exams send them. No price"
+ },
+ {
+  "what": "A bed can be dirty, there is a call that cleans a room, and a booking is given numbers of beds",
+  "rule": "r25",
+  "why": "The exams call it and read it. It does not say what a dirty bed prevents"
+ },
+ {
+  "what": "What a caller may not see is null",
+  "rule": null,
+  "near": [
+   "r35"
+  ],
+  "why": "The exams tell null from a missing field. It does not say who sees what"
+ },
+ {
+  "what": "Any day, time and month is accepted as a form; bounds of numbers and texts, what is not asked for is ignored, and lists come whole",
+  "rule": null,
+  "near": [
+   "r08",
+   "r09",
+   "r10"
+  ],
+  "why": "What a field accepts and how the examiners read"
+ }
+]

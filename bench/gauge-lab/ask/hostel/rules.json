@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "In a dorm the price is for each person and night.",
+    "question": "How do you charge a dorm?",
+    "answer": "By person and night."
+  },
+  {
+    "id": "r02",
+    "text": "In a private room the price is for the room and night, however many they are.",
+    "question": "How do you charge a private room?",
+    "answer": "By room and night, however many they are."
+  },
+  {
+    "id": "r03",
+    "text": "The nights of Friday and Saturday cost 20% more.",
+    "question": "Do all nights cost the same?",
+    "answer": "No: the nights of Friday and Saturday cost 20% more."
+  },
+  {
+    "id": "r04",
+    "text": "A stay of 7 nights or more costs 10% less.",
+    "question": "Is there a discount for long stays?",
+    "answer": "10% less from 7 nights on, for the whole stay."
+  },
+  {
+    "id": "r05",
+    "text": "The 20% of each night and the 10% of the stay are rounded down to a whole pesewa.",
+    "question": "How are those percentages rounded?",
+    "answer": "Down to a whole pesewa: the 20% on each night, and the 10% on the whole stay."
+  },
+  {
+    "id": "r06",
+    "text": "The city charges a tax of 300 for each person and night.",
+    "question": "Is there a tax?",
+    "answer": "300 pesewas for each person and night, in dorms and private rooms."
+  },
+  {
+    "id": "r07",
+    "text": "It is only charged for the first 5 nights.",
+    "question": "Is the tax for all the nights?",
+    "answer": "No, only the first 5 nights of the stay."
+  },
+  {
+    "id": "r08",
+    "text": "A stay has at most 14 nights.",
+    "question": "How long can somebody stay?",
+    "answer": "At most 14 nights."
+  },
+  {
+    "id": "r09",
+    "text": "The arrival is at most 180 days ahead.",
+    "question": "How far ahead can somebody book?",
+    "answer": "180 days, counted to the day of arrival."
+  },
+  {
+    "id": "r10",
+    "text": "It cannot be before the day of `at`.",
+    "question": "Can the arrival have passed?",
+    "answer": "No. The same day is fine."
+  },
+  {
+    "id": "r11",
+    "text": "There are never more people in a room than beds, on any night.",
+    "question": "How many people fit in a room?",
+    "answer": "As many as beds, on each of the nights."
+  },
+  {
+    "id": "r12",
+    "text": "A private room is for one booking at a time.",
+    "question": "Is a private room shared?",
+    "answer": "No, one booking at a time, also if beds are left."
+  },
+  {
+    "id": "r13",
+    "text": "The bed of somebody who leaves is for whoever arrives that same day.",
+    "question": "Can a bed be used on the day somebody leaves?",
+    "answer": "Yes, by somebody who arrives that day."
+  },
+  {
+    "id": "r14",
+    "text": "In a dorm nobody books who is under 18 on the day of arrival.",
+    "question": "Is there a minimum age?",
+    "answer": "18 on the day of arrival, for dorms. Private rooms no."
+  },
+  {
+    "id": "r15",
+    "text": "In a room for women only women book.",
+    "question": "Who can book the room for women?",
+    "answer": "Only women."
+  },
+  {
+    "id": "r16",
+    "text": "Who has been a no-show twice cannot book again.",
+    "question": "What about those who do not come?",
+    "answer": "After two times they cannot book again."
+  },
+  {
+    "id": "r17",
+    "text": "A booking whose deposit has not been paid holds its beds for 24 hours, and after that it counts no more.",
+    "question": "How long is a bed held without paying?",
+    "answer": "24 hours from the booking. Then it is lost and the bed is free."
+  },
+  {
+    "id": "r18",
+    "text": "The deposit is the price of the first night, for all of them and without the tax.",
+    "question": "How much is the deposit?",
+    "answer": "The first night for all the people, without tax and before the discount of a long stay."
+  },
+  {
+    "id": "r19",
+    "text": "A payment can never be more than what is still to pay.",
+    "question": "Can somebody pay more than they owe?",
+    "answer": "No."
+  },
+  {
+    "id": "r20",
+    "text": "A payment or an extra sent twice with the same `Idempotency-Key` header counts once.",
+    "question": "What if a payment or an extra is sent twice?",
+    "answer": "It counts once."
+  },
+  {
+    "id": "r21",
+    "text": "A booking sent twice by the same caller with the same `Idempotency-Key` header is one booking, and the second call returns the first one.",
+    "question": "What if a booking is sent twice?",
+    "answer": "It is one booking."
+  },
+  {
+    "id": "r22",
+    "text": "A booking keeps the price that the room had when it was made.",
+    "question": "What if the price of a room changes?",
+    "answer": "The bookings already made keep the price they had."
+  },
+  {
+    "id": "r23",
+    "text": "Nobody checks in before 14:00 of the day of arrival.",
+    "question": "From when can they check in?",
+    "answer": "From 14:00 of the day of arrival."
+  },
+  {
+    "id": "r24",
+    "text": "To check in, everything has to be paid.",
+    "question": "When do they pay?",
+    "answer": "Everything before they get the key."
+  },
+  {
+    "id": "r25",
+    "text": "A bed that has not been cleaned since the last guest is not given to anybody.",
+    "question": "Can a bed be given before it is cleaned?",
+    "answer": "No."
+  },
+  {
+    "id": "r26",
+    "text": "A step with an `at` earlier than the previous step of that booking is refused.",
+    "question": "What if a step is dated before the one before it?",
+    "answer": "It is refused. The same time is fine."
+  },
+  {
+    "id": "r27",
+    "text": "A towel costs 1000, a breakfast 2500 and a laundry 4000.",
+    "question": "What do the extras cost?",
+    "answer": "A towel 1000, a breakfast 2500 and a laundry 4000 pesewas."
+  },
+  {
+    "id": "r28",
+    "text": "Nobody checks out while they owe something.",
+    "question": "Can somebody leave owing?",
+    "answer": "No."
+  },
+  {
+    "id": "r29",
+    "text": "Who leaves early gets nothing back, and from that day on their beds can be booked.",
+    "question": "What if somebody leaves early?",
+    "answer": "Nothing is given back, and their beds can be booked from that day on."
+  },
+  {
+    "id": "r30",
+    "text": "Who cancels at least 2 days before the day of arrival gets everything back.",
+    "question": "What comes back when somebody cancels in time?",
+    "answer": "Everything, if it is 2 days or more before the day of arrival."
+  },
+  {
+    "id": "r31",
+    "text": "Who cancels later loses the first night, and gets back the rest.",
+    "question": "And if they cancel later?",
+    "answer": "They lose the first night and get back the rest."
+  },
+  {
+    "id": "r32",
+    "text": "From the day after the arrival, somebody who has not come can be marked as a no-show: we keep the first night and give back the rest.",
+    "question": "What happens with somebody who does not come?",
+    "answer": "From the next day on they can be marked as a no-show. The first night is kept and the rest is given back."
+  },
+  {
+    "id": "r33",
+    "text": "Each night and its tax count in the month of that night, and the arrival in the month of the arrival.",
+    "question": "In which month does a stay count?",
+    "answer": "Each night in its own month, with its tax. The arrival in the month of the arrival."
+  },
+  {
+    "id": "r34",
+    "text": "Guests see only their own bookings; the reception and the office see all.",
+    "question": "Who sees the bookings?",
+    "answer": "Guests only their own. The reception and the office all."
+  },
+  {
+    "id": "r35",
+    "text": "Cleaners do not see whose bed it is: `booking_id` is `null` for them.",
+    "question": "What do cleaners see?",
+    "answer": "The beds and whether they are dirty, not whose they are."
+  },
+  {
+    "id": "r36",
+    "text": "The list of bookings starts with the one that arrives first.",
+    "question": "In which order are bookings?",
+    "answer": "By the day of arrival, the first one first."
+  }
+]

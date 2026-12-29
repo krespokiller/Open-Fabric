@@ -1,0 +1,11 @@
+[
+ {"what": "The header for repeated calls, the four calls that carry it, what identifies each one, and that a refused call is not remembered", "rule": "r36", "near": ["r35"], "why": "Only the technical side can name a header. That it counts once is only in the order"},
+ {"what": "The three plans by name, and that a resident comes with a desk", "rule": null, "near": ["r01", "r04", "r05"], "why": "Names and a field. It gives no price and does not say which desk can be given"},
+ {"what": "A desk can be one of the included days, and a room can have included minutes", "rule": null, "near": ["r07", "r18", "r19"], "why": "Fields that the exams read. It does not say how many nor in which plan"},
+ {"what": "What is charged can be other than the price once something is cancelled", "rule": null, "near": ["r11", "r12", "r21", "r22"], "why": "Two fields. It does not say when nor how much"},
+ {"what": "A change of plan and the last month are given as months", "rule": null, "near": ["r30", "r31", "r32"], "why": "The shape of the call. It does not say which months are taken"},
+ {"what": "A visit has a code of six digits that is asked for on arrival, and a wrong one is a 409", "rule": null, "near": ["r28", "r29"], "why": "The exams send it. It does not say who sees it nor on which day it works"},
+ {"what": "What a caller may not see is null", "rule": null, "near": ["r29", "r34"], "why": "The exams tell null from a missing field. It does not say who sees what"},
+ {"what": "A member can be suspended", "rule": "r33", "near": [], "why": "The exams call it. It does not say what it stops"},
+ {"what": "Every time, day and minute is accepted as a format, past or to come", "rule": null, "near": ["r10", "r13", "r14", "r15"], "why": "So that no server rejects one as badly formed. Which are refused is only in the order"}
+]

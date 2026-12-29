@@ -28,7 +28,8 @@ export async function start({ port = 0, adminKey, flags: on = [], jitter = null 
   const gap = (name) => (bug(name) ? wait(randomInt(20, 40)) : null);
   const people = new Map(), byKey = new Map(), menus = new Map(), events = new Map(), sent = new Map();
   let last = 0, made = 0;
-  const id = () => (way('ids-uuid') ? randomUUID() : way('ids-prefix') ? `x_${randomBytes(8).toString('hex')}` : ++last);
+  const each = {}; // `ids-each`: one count for each kind of thing, as the tables of a database do
+  const id = (kind) => (way('ids-uuid') ? randomUUID() : way('ids-prefix') ? `x_${randomBytes(8).toString('hex')}` : way('ids-each') ? (each[kind] = (each[kind] ?? 0) + 1) : ++last);
   const extra = () => (way('extra-fields') ? { created_at: new Date().toISOString(), version: 3, links: { self: '/' } } : {});
   const hidden = () => (way('hide-404') ? 404 : 403);
   const find = (map, key, what) => {
@@ -120,7 +121,6 @@ export async function start({ port = 0, adminKey, flags: on = [], jitter = null 
     if (bug('key-keeps-refusal')) { try { return keep({ made: await act() }); } catch (refused) { keep({ refused }); throw refused; } }
     // The place is taken before the work, as a unique index does; a refused call gives it back.
     const x = keep({ made: null });
-    if (bug(race)) { x.made = await act(); return x; }
     x.work = act();
     try { x.made = await x.work; } catch (e) { sent.delete(mark); throw e; }
     return x;
@@ -141,7 +141,7 @@ export async function start({ port = 0, adminKey, flags: on = [], jitter = null 
     const quoted = () => mine().filter((x) => x.status === 'quoted').length, had = quoted();
     await gap('quotes-race');
     if (told('r05') && self) need((bug('quotes-race') ? had : quoted()) < 3, 409, 'there are three quotes waiting');
-    Object.assign(e, { id: id(), n: ++made }, price(e));
+    Object.assign(e, { id: id('event'), n: ++made }, price(e));
     if (bug('fields-trusted')) { if (whole(body.total_minor, 0, 1e12)) e.total = body.total_minor; if (['confirmed'].includes(body.status)) e.status = body.status; if (whole(body.paid_minor, 0, 1e12)) e.paid = body.paid_minor; }
     events.set(String(e.id), e);
     return e;
@@ -208,12 +208,14 @@ export async function start({ port = 0, adminKey, flags: on = [], jitter = null 
   async function pay(e, amount) {
     const status = e.status, had = e.paid;
     await gap('pay-race');
+    await gap('deposit-old');
     if (told('r16')) need((bug('pay-race') ? had : e.paid) + amount <= toPay(e), 409, 'more than what is still to pay');
     const before = e.paid;
     await gap('pay-old');
     e.paid = (bug('pay-old') ? before : e.paid) + amount;
     if (bug('pay-revives') && status !== 'cancelled') { await wait(randomInt(20, 40)); e.status = e.paid >= e.deposit && status === 'quoted' ? 'confirmed' : status; return e; }
-    if (bug('deposit-old')) { if (status === 'quoted' && had + amount >= e.deposit) e.status = 'confirmed'; } else agree(e);
+    // The state is written from what was paid when the call came in.
+    if (bug('deposit-old')) { if (had + amount >= e.deposit && status === 'quoted') e.status = 'confirmed'; } else agree(e);
     return e;
   }
   async function giveBack(e, amount) {
@@ -282,7 +284,7 @@ export async function start({ port = 0, adminKey, flags: on = [], jitter = null 
       strict(body, 'name', 'role');
       const name = text(body.name);
       need(ROLES.includes(body.role) || (bug('text-any') && typeof body.role === 'string'), 400, 'role is wrong');
-      const p = { id: id(), name, role: body.role, owed: bug('fields-trusted') && whole(body.owed_minor, 0, 1e12) ? body.owed_minor : 0 };
+      const p = { id: id('person'), name, role: body.role, owed: bug('fields-trusted') && whole(body.owed_minor, 0, 1e12) ? body.owed_minor : 0 };
       const apiKey = bug('keys-plain') ? `key-${p.id}` : randomBytes(24).toString('hex');
       people.set(String(p.id), p);
       byKey.set(apiKey, p);
@@ -304,7 +306,7 @@ export async function start({ port = 0, adminKey, flags: on = [], jitter = null 
     if (route === 'POST menus') {
       only(who, 'admin');
       strict(body, 'name', 'price_minor');
-      const m = { id: id(), name: text(body.name), price: number(body.price_minor, 0, 10000000, 'price_minor'), offer: true };
+      const m = { id: id('menu'), name: text(body.name), price: number(body.price_minor, 0, 10000000, 'price_minor'), offer: true };
       menus.set(String(m.id), m);
       return [201, showMenu(m)];
     }

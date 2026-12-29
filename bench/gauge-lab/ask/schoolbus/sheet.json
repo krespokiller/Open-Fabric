@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r27",
+    "text": "A child whose family has two months or more with something unpaid is on no list until it pays.",
+    "question": "What happens to a family that does not pay?",
+    "answer": "With two months or more with something unpaid, its children are on no list until fewer than two are left."
+  },
+  {
+    "id": "r12",
+    "text": "That 5% is added only once to each month.",
+    "question": "Can it be added again?",
+    "answer": "No, once to each month."
+  },
+  {
+    "id": "r32",
+    "text": "Nobody younger than 12 on that day goes home alone, whatever the family says.",
+    "question": "At any age?",
+    "answer": "From 12 on, counted on that day. A younger one never, whatever the family says."
+  },
+  {
+    "id": "r03",
+    "text": "A child who uses only the morning or only the afternoon pays 60% of it.",
+    "question": "What if a child uses the bus one way only?",
+    "answer": "They pay 60%."
+  },
+  {
+    "id": "r24",
+    "text": "An absence is advised before 06:00 of that day; from then on it is refused.",
+    "question": "Until when can a family say that a child will not come?",
+    "answer": "Before 06:00 of that same day."
+  },
+  {
+    "id": "r06",
+    "text": "A child with 8 or more days of advised absence in a month pays half of that month, and never less than half when they also started late in it.",
+    "question": "What if a child is away for a long time?",
+    "answer": "With 8 or more days of advised absence in a month, half of that month; never less than half."
+  },
+  {
+    "id": "r07",
+    "text": "Each time a child was taken back to the school because nobody was waiting, 25.00 more is charged in that month.",
+    "question": "Does it cost something when nobody is waiting for the child?",
+    "answer": "Yes, 25.00 more each time, in the charge of that month."
+  },
+  {
+    "id": "r28",
+    "text": "The list follows the order of the stops in the morning and the other way round in the afternoon.",
+    "question": "In which order is the list?",
+    "answer": "By the stops: in the morning as the bus passes, in the afternoon the other way round."
+  },
+  {
+    "id": "r18",
+    "text": "No trip starts before 06:00.",
+    "question": "How early can a trip start?",
+    "answer": "At 06:00, not before."
+  },
+  {
+    "id": "r33",
+    "text": "A child has at most 4 receivers at a time.",
+    "question": "How many people can take a child?",
+    "answer": "Four at most."
+  },
+  {
+    "id": "r26",
+    "text": "A child who missed the bus in the morning is still on the list in the afternoon.",
+    "question": "And one who was not at the stop in the morning?",
+    "answer": "They are still on the list of the afternoon."
+  },
+  {
+    "id": "r09",
+    "text": "Nothing is charged for August.",
+    "question": "Do you charge all the months?",
+    "answer": "All but August."
+  }
+]

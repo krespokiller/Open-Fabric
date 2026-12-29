@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "Flex costs 60000 a month and resident 150000, and day has no monthly fee.",
+    "question": "What do the plans cost?",
+    "answer": "Flex 60000 cents a month, resident 150000, and day has no monthly fee."
+  },
+  {
+    "id": "r02",
+    "text": "Whoever starts in the middle of a month pays that month by days, with the day they start included, rounded down.",
+    "question": "What does somebody pay who starts in the middle of a month?",
+    "answer": "That month by days, the day they start included, rounded down to a whole cent."
+  },
+  {
+    "id": "r03",
+    "text": "From the thirteenth month as a member on, whatever plans they had, the monthly fee is 10% less.",
+    "question": "Is there a discount for old members?",
+    "answer": "From the thirteenth month on, 10% less on the monthly fee. The month they start is the first."
+  },
+  {
+    "id": "r04",
+    "text": "A resident has a desk of their own, which cannot be one that another resident has or that somebody else has booked from that day on.",
+    "question": "Which desk does a resident get?",
+    "answer": "One of their own. Not one of another resident, nor one that somebody else has booked from that day on."
+  },
+  {
+    "id": "r05",
+    "text": "Nobody can book the desk of a resident.",
+    "question": "Can others use the desk of a resident?",
+    "answer": "No."
+  },
+  {
+    "id": "r06",
+    "text": "A desk costs a day member 2500 a day.",
+    "question": "What does a desk cost?",
+    "answer": "2500 cents a day for a day member."
+  },
+  {
+    "id": "r07",
+    "text": "A flex member has 8 desk days included each month, and each one more costs 1800.",
+    "question": "Are desks included in flex?",
+    "answer": "8 days each month. Each one more costs 1800 cents."
+  },
+  {
+    "id": "r08",
+    "text": "A resident does not book desks.",
+    "question": "Can a resident book another desk?",
+    "answer": "No, they have their own."
+  },
+  {
+    "id": "r09",
+    "text": "A member has at most one desk a day.",
+    "question": "Can a member book several desks for one day?",
+    "answer": "No, one a day."
+  },
+  {
+    "id": "r10",
+    "text": "Desks, rooms and visits are booked at most 90 days ahead, and never for a time that has passed.",
+    "question": "How far ahead can one book?",
+    "answer": "90 days, for desks, rooms and visits. Never for what has passed."
+  },
+  {
+    "id": "r11",
+    "text": "A desk cancelled before its day costs nothing, and if the day was included it can be used again.",
+    "question": "What if a desk is cancelled?",
+    "answer": "Before its day it costs nothing, and an included day comes back."
+  },
+  {
+    "id": "r12",
+    "text": "A desk cancelled on its own day is charged and used all the same.",
+    "question": "And if a desk is cancelled on the same day?",
+    "answer": "It is charged all the same, and an included day is used."
+  },
+  {
+    "id": "r13",
+    "text": "Rooms can be used from 08:00 to 20:00 from Monday to Friday, and from 09:00 to 14:00 on Saturdays and Sundays.",
+    "question": "At what hours can rooms be used?",
+    "answer": "From 8 to 20 from Monday to Friday, and from 9 to 14 on Saturdays and Sundays."
+  },
+  {
+    "id": "r14",
+    "text": "A booking of a room starts and ends on the hour or at the half hour.",
+    "question": "Can a room be booked from any minute?",
+    "answer": "No, on the hour or at the half hour."
+  },
+  {
+    "id": "r15",
+    "text": "It lasts at least 1 hour and at most 4.",
+    "question": "How long can a room be booked for?",
+    "answer": "At least 1 hour and at most 4."
+  },
+  {
+    "id": "r16",
+    "text": "A room does not take more people than it has seats.",
+    "question": "Is there a limit of people for a room?",
+    "answer": "Its seats."
+  },
+  {
+    "id": "r17",
+    "text": "Two bookings of one room cannot overlap, but one can start when the other ends.",
+    "question": "Can two bookings of a room touch?",
+    "answer": "They cannot overlap. One can start when the other ends."
+  },
+  {
+    "id": "r18",
+    "text": "Each month a flex member has 3 hours of rooms included and a resident 8.",
+    "question": "Are rooms included in the plans?",
+    "answer": "3 hours a month for flex and 8 for residents. None for day."
+  },
+  {
+    "id": "r19",
+    "text": "When a booking goes beyond the included hours that are left, only the rest is paid.",
+    "question": "What if a booking is longer than the hours that are left?",
+    "answer": "Only what goes beyond is paid."
+  },
+  {
+    "id": "r20",
+    "text": "A resident pays 20% less for the hours that are not included.",
+    "question": "Do residents pay less for rooms?",
+    "answer": "20% less for the hours that are not included."
+  },
+  {
+    "id": "r21",
+    "text": "A room cancelled 2 days before its day or earlier costs nothing, and its included hours can be used again.",
+    "question": "What if a room is cancelled?",
+    "answer": "2 days before or earlier it costs nothing, and the included hours come back."
+  },
+  {
+    "id": "r22",
+    "text": "Cancelled later, half of its price is charged, rounded down, and its included hours are lost.",
+    "question": "And if a room is cancelled late?",
+    "answer": "Half of the price is charged and the included hours are lost."
+  },
+  {
+    "id": "r23",
+    "text": "A member has at most 4 bookings of rooms waiting, that is, not cancelled and not ended.",
+    "question": "Is there a limit to the bookings of rooms?",
+    "answer": "4 waiting at the same time for each member."
+  },
+  {
+    "id": "r24",
+    "text": "Only flex members and residents can invite.",
+    "question": "Who can invite visitors?",
+    "answer": "Flex members and residents. Day members cannot."
+  },
+  {
+    "id": "r25",
+    "text": "The first 2 visits of a member on one day are free, and each one more costs 700.",
+    "question": "Do visitors cost anything?",
+    "answer": "The first 2 of a day are free, each one more is 700 cents."
+  },
+  {
+    "id": "r26",
+    "text": "A member has at most 5 visits on one day.",
+    "question": "How many visitors can a member have?",
+    "answer": "5 on one day."
+  },
+  {
+    "id": "r27",
+    "text": "The same person, known by their email in capitals or not, can come at most 3 times in one month, whoever invites them.",
+    "question": "Can the same visitor come every day?",
+    "answer": "No, 3 times a month at most, whoever invites them. We know them by their email, in capitals or not."
+  },
+  {
+    "id": "r28",
+    "text": "A visitor can come in only on the day of the visit.",
+    "question": "Can a visitor come on another day?",
+    "answer": "No."
+  },
+  {
+    "id": "r29",
+    "text": "Only the member who invites sees the code of a visit; the front desk gets `null`, and the visitor has to say it.",
+    "question": "Who sees the code of a visitor?",
+    "answer": "Only the member who invites. The front desk does not, the visitor has to say it."
+  },
+  {
+    "id": "r30",
+    "text": "A change of plan begins on the first day of a month that has not begun yet.",
+    "question": "When does a change of plan begin?",
+    "answer": "On the first day of a month that has not begun. Never in the current one."
+  },
+  {
+    "id": "r31",
+    "text": "Whoever leaves tells us one month ahead: the last month can be the next one at the earliest.",
+    "question": "When can somebody leave?",
+    "answer": "The last month can be the next one at the earliest, never the current one."
+  },
+  {
+    "id": "r32",
+    "text": "A resident stays at least 3 months, so their last month cannot be before the third, counting the one in which they become a resident.",
+    "question": "Is there a minimum stay?",
+    "answer": "3 months for residents, counting the month they start."
+  },
+  {
+    "id": "r33",
+    "text": "A suspended member books and invites nothing, but what they had already booked stays.",
+    "question": "What happens when a member is suspended?",
+    "answer": "They cannot book or invite. What they had stays."
+  },
+  {
+    "id": "r34",
+    "text": "In the calendar of a room, a member sees which hours others have taken, but not who nor for what: `member_id` and `title` are `null`.",
+    "question": "What do members see of the bookings of others?",
+    "answer": "That the hour is taken. Not who has it nor for what."
+  },
+  {
+    "id": "r35",
+    "text": "A payment sent twice with the same `Idempotency-Key` header counts once.",
+    "question": "What if the same payment is sent twice?",
+    "answer": "It counts once."
+  },
+  {
+    "id": "r36",
+    "text": "A booking or a visit sent twice with the same `Idempotency-Key` header is one, and the first one is returned.",
+    "question": "What if the same booking is sent twice?",
+    "answer": "It is one, and the first one comes back."
+  }
+]

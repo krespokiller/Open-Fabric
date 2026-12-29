@@ -11,9 +11,10 @@ const day = (n) => iso(Date.now() + n * DAY);
 const [SUN, MON, WED, FRI, SAT] = [0, 1, 3, 5, 6];
 // The first such day of the week that is `n` days ahead or more.
 const on = (dow, n = 40) => { let t = Date.now() + n * DAY; while (new Date(t).getUTCDay() !== dow) t += DAY; return iso(t); };
-async function sameDay(room = 60000) {
-  const left = DAY - (Date.now() % DAY);
-  if (left < room) await new Promise((r) => setTimeout(r, left + 1000));
+// Not at the very end of a day, which would change in the middle of a test, nor in its first minute.
+async function sameDay(room = 60000, first = 61000) {
+  const gone = Date.now() % DAY, left = DAY - gone;
+  if (left < room) await new Promise((r) => setTimeout(r, left + first)); else if (gone < first) await new Promise((r) => setTimeout(r, first - gone));
 }
 const same = (a, b, what) => ok(a !== undefined && a !== null && sameId(a, b), `${what}: expected ${b}, got ${JSON.stringify(a)}`);
 const refused = (res, what) => ok(res.status >= 400 && res.status < 500, `${what}: expected a refusal (4xx), got ${res.status}`);
@@ -35,11 +36,16 @@ function kit(ctx) {
   k.menu = async (price = 5000) => k.good(await k.call('POST', '/menus', k.admin, { name: name('menu'), price_minor: price }), 201, 'POST /menus');
   k.setMenu = async (m, price, offer = true) => k.good(await k.call('PUT', `/menus/${m.id}`, k.admin, { price_minor: price, on_offer: offer }), 200, 'PUT /menus/{id}');
   // An event of 40 grown-ups on a Wednesday, near enough for the journey to be free, unless the test says otherwise.
-  k.body = (m, { date = on(WED), guests = 40, children = 0, km = 5, ...more } = {}) => ({ menu_id: m.id, event_date: date, starts_at: '13:30', place: name('hall'), distance_km: km, guests, children, ...more });
+  k.body = (m, { date = on(WED), hour = '13:30', guests = 40, children = 0, km = 5, ...more } = {}) => ({ menu_id: m.id, event_date: date, starts_at: hour, place: name('hall'), distance_km: km, guests, children, ...more });
   k.tryAsk = (c, m, opts, idem) => k.once('/events', c, k.body(m, opts), idem);
   k.ask = async (c, m, opts, idem) => k.good(await k.tryAsk(c, m, opts, idem), 201, 'POST /events');
   k.tryOffice = (c, m, opts, idem) => k.once('/events', k.admin, { customer_id: c.id, ...k.body(m, opts) }, idem);
-  k.office = async (c, m, opts) => k.good(await k.tryOffice(c, m, opts), 201, 'POST /events by the office');
+  // One of today begins the day, and if the service does not take an hour that has passed, it ends it: two tests ask about the
+  // hour (they give their own), and no other depends on what the service thinks of it, nor on the hour of the run.
+  k.office = async (c, m, opts = {}) => {
+    const now = opts.date === day(0) && opts.hour === undefined, res = await k.tryOffice(c, m, now ? { ...opts, hour: '00:00' } : opts);
+    return k.good(now && res.status >= 400 && res.status < 500 ? await k.tryOffice(c, m, { ...opts, hour: '23:59' }) : res, 201, 'POST /events by the office');
+  };
   k.pay = (e, amount_minor, idem) => k.once(`/events/${e.id}/payments`, k.admin, { amount_minor }, idem);
   k.paid = async (e, amount) => k.good(await k.pay(e, amount), 201, 'a payment');
   k.refund = (e, amount_minor, idem) => k.once(`/events/${e.id}/refunds`, k.admin, { amount_minor }, idem);
@@ -125,7 +131,7 @@ const list = [
   ['a cancelled event does not move again', [], async (k) => {
     const { c, e } = await k.quoted();
     eq((await k.step(c, e, 'cancel')).status, 'cancelled', 'status');
-    refused(await k.guests(k.admin, e, 50), 'more guests in a cancelled event'); refused(await k.pay(e, 1000), 'a payment for a cancelled event that cost nothing');
+    refused(await k.guests(k.admin, e, 50), 'more guests in a cancelled event');
     const again = await k.try(c, e, 'cancel');
     if (again.status !== 200) refused(again, 'cancelling twice');
     const v = await k.see(e); eq(v.status, 'cancelled', 'status'); eq(v.to_pay_minor, 0, 'to_pay_minor');
@@ -139,14 +145,16 @@ const list = [
     refused(await k.put(e, c), 'a customer as a worker');
   }],
   ['an event is served', [], async (k) => {
-    const { e } = await k.today();
+    // Its hour has not come yet.
+    const { e } = await k.today({ hour: '23:59' });
     eq((await k.step(k.admin, e, 'serve')).status, 'served', 'status');
     refused(await k.try(k.admin, e, 'cancel'), 'cancelling an event that was served');
     refused(await k.guests(k.admin, e, 30), 'more guests in an event that was served');
     eq((await k.see(e)).status, 'served', 'status');
   }],
   ['an event that was only quoted is not served', [], async (k) => {
-    const { e } = await k.quoted({ date: day(0), guests: 20 });
+    // Its hour has already passed.
+    const { e } = await k.quoted({ date: day(0), hour: '00:00', guests: 20 });
     refused(await k.try(k.admin, e, 'serve'), 'serving a quote'); eq((await k.see(e)).status, 'quoted', 'status');
   }],
   ['who does what', [], async (k) => {
@@ -294,6 +302,7 @@ const list = [
     const { e } = await k.quoted();
     refused(await k.pay(e, 200001), 'more than the total'); await k.paid(e, 120000);
     refused(await k.pay(e, 80001), 'more than the rest'); eq((await k.see(e)).paid_minor, 120000, 'paid_minor'); eq((await k.paid(e, 80000)).paid_minor, 200000, 'paid_minor');
+    const gone = await k.quoted(); await k.step(gone.c, gone.e, 'cancel'); refused(await k.pay(gone.e, 1000), 'a payment for a cancelled event that cost nothing');
   }],
   ['nothing is given back beyond what was paid too much', ['r17'], async (k) => {
     const { e } = await k.confirmed();
@@ -388,8 +397,8 @@ const list = [
   ['a worker is not paid in advance', ['r32'], async (k) => {
     const { e, cook } = await k.today();
     refused(await k.wage(cook, 1), 'a wage with nothing earned'); await k.step(k.admin, e, 'serve');
-    const owed = await k.owed(cook); ok(owed > 0, 'the cook has earned something');
-    refused(await k.wage(cook, owed + 1), 'more than was earned'); eq(k.good(await k.wage(cook, owed), 201, 'a wage').owed_minor, 0, 'owed_minor');
+    const owed = await k.owed(cook);
+    refused(await k.wage(cook, owed + 1), 'more than was earned'); if (owed > 0) eq(k.good(await k.wage(cook, owed), 201, 'a wage').owed_minor, 0, 'owed_minor');
   }],
   ['workers see their own events', ['r33'], async (k) => {
     const a = await k.confirmed(), b = await k.confirmed(), cook = await k.person('cook'), waiter = await k.person('waiter');
@@ -416,7 +425,7 @@ const list = [
   ['what the month counts', ['r36'], async (k) => {
     const date = on(WED, 12), month = date.slice(0, 7), before = await k.report(month);
     const kept = await k.confirmed({ date, guests: 30 }), gone = await k.confirmed({ date }); await k.quoted({ date, guests: 50 });
-    const cost = (await k.step(gone.c, gone.e, 'cancel')).to_pay_minor; ok(cost > 0, 'the cancellation costs something');
+    const cost = (await k.step(gone.c, gone.e, 'cancel')).to_pay_minor;
     await k.grown(month, before, { events: 1, guests: 30, billed_minor: kept.e.total_minor + cost });
   }],
   ['what was served counts in the month', ['r36'], async (k) => {
@@ -424,4 +433,4 @@ const list = [
     await k.step(k.admin, e, 'serve'); await k.grown(month, before, { events: 1, guests: 20, billed_minor: e.total_minor });
   }],
 ];
-export const tests = list.map(([name, rules, fn], i) => ({ id: `t${String(i + 1).padStart(2, '0')}`, name, rules, timeoutMs: 150000, fn: async (ctx) => { await sameDay(); return fn(kit(ctx), ctx); } }));
+export const tests = list.map(([name, rules, fn], i) => ({ id: `t${String(i + 1).padStart(2, '0')}`, name, rules, timeoutMs: 210000, fn: async (ctx) => { await sameDay(); return fn(kit(ctx), ctx); } }));

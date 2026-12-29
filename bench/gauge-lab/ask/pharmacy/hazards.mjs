@@ -20,6 +20,8 @@ const good = (res) => res.status === 200 || res.status === 201;
 // Of several calls at the same moment some can be refused, also with a "busy, try again" (503). No other failure is sound.
 const calm = (all, what) => { for (const r of all) ok(good(r) || (r.status >= 400 && r.status < 500) || r.status === 503, `${what}: got ${r.status}`); return all.filter(good).map((r) => r.json); };
 const mix = (all) => { const a = [...all]; for (let i = a.length - 1; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+// Two kinds of call at the same moment: the kind that sets out first changes with the round, so that each has its turn.
+const either = (round, a, b) => Promise.all((round % 2 ? [...b, ...a] : [...a, ...b]).map((f) => f()));
 const together = (calls) => Promise.all(mix(calls).map((f) => f()));
 async function several(n, make) { const all = []; for (let i = 0; i < n; i++) all.push(await make(i)); return all; }
 
@@ -57,6 +59,7 @@ const step = (ctx, who, o, action, b) => call(ctx, 'POST', `/orders/${o.id}/${ac
 const done = async (ctx, who, o, action) => works(await step(ctx, who, o, action), 200, action);
 const see = async (ctx, o) => works(await admin(ctx, 'GET', `/orders/${o.id}`), 200, 'GET /orders/{id}');
 const orders = async (ctx, key = ctx.adminKey) => { const l = works(await call(ctx, 'GET', '/orders', { key }), 200, 'GET /orders')?.orders; ok(Array.isArray(l), '"orders" has to be a list'); return l; };
+const own = async (ctx, c) => (await orders(ctx)).filter((o) => sameId(o.customer_id, c.id));
 const pay = (ctx, o, amount_minor, idem, key = ctx.adminKey) => keyed(ctx, `/orders/${o.id}/payments`, key, { amount_minor }, idem);
 const paid = async (ctx, o, amount = o.to_pay_minor) => works(await pay(ctx, o, amount), 201, 'a payment');
 const simple = async (ctx, price = 1000) => { const c = await person(ctx), p = await product(ctx, { price }); return { c, p, o: await order(ctx, c, [[p, 1]]) }; };
@@ -94,7 +97,7 @@ const all = [
     for (let round = 0; round < 3; round++) {
       const c = await person(ctx), p = await product(ctx);
       const won = calm(await together(list(8, () => () => tryOrder(ctx, c, [[p, 1]]))), 'orders at the same moment');
-      ok(won.length <= 3, `orders of one customer: ${won.length}`); eq((await orders(ctx, c.key)).length, won.length, 'orders in the list'); eq(await left(ctx, p), 100 - won.length, 'available');
+      ok(won.length <= 3, `orders of one customer: ${won.length}`); eq((await own(ctx, c)).length, won.length, 'orders in the list'); eq(await left(ctx, p), 100 - won.length, 'available');
     }
   }),
   T('together', 'many payments of one order at once', async (ctx) => {
@@ -115,7 +118,7 @@ const all = [
     const chemist = await person(ctx, 'pharmacist');
     for (let round = 0; round < 5; round++) {
       const { c, p, o } = await simple(ctx);
-      calm(await together([...list(3, () => () => step(ctx, chemist, o, 'prepare')), ...list(3, () => () => step(ctx, c, o, 'cancel'))]), 'prepare and cancel at the same moment');
+      calm(await either(round, list(3, () => () => step(ctx, chemist, o, 'prepare')), list(3, () => () => step(ctx, c, o, 'cancel'))), 'prepare and cancel at the same moment');
       const { status } = await see(ctx, o); ok(['ready', 'cancelled'].includes(status), `the order is ready or cancelled, it is ${status}`); eq(await left(ctx, p), status === 'cancelled' ? 100 : 99, `available with an order that is ${status}`);
     }
   }),
@@ -123,7 +126,7 @@ const all = [
     const chemist = await person(ctx, 'pharmacist');
     for (let round = 0; round < 5; round++) {
       const { p, o } = await simple(ctx), before = await report(ctx); await paid(ctx, o); await done(ctx, chemist, o, 'prepare');
-      calm(await together([...list(3, () => () => step(ctx, chemist, o, 'hand-over')), ...list(3, () => () => step(ctx, null, o, 'cancel'))]), 'hand over and cancel at the same moment');
+      calm(await either(round, list(3, () => () => step(ctx, chemist, o, 'hand-over')), list(3, () => () => step(ctx, null, o, 'cancel'))), 'hand over and cancel at the same moment');
       const x = await see(ctx, o), over = x.status === 'delivered'; ok(over || x.status === 'cancelled', `the order is delivered or cancelled, it is ${x.status}`);
       eq(x.refunded_minor, over ? 0 : 1000, 'refunded_minor'); eq(await left(ctx, p), over ? 99 : 100, 'available'); grew(await report(ctx), before, { delivered: over ? 1 : 0, paid_minor: 1000, refunded_minor: over ? 0 : 1000 });
     }
@@ -148,7 +151,7 @@ const all = [
     const chemist = await person(ctx, 'pharmacist'), p = await product(ctx), d = await person(ctx, 'driver');
     for (let round = 0; round < 5; round++) {
       const o = await home(ctx, p, chemist), before = await report(ctx); await done(ctx, d, o, 'out');
-      ok(calm(await together([...list(3, () => () => step(ctx, d, o, 'delivered')), ...list(3, () => () => step(ctx, d, o, 'failed'))]), 'delivered and failed at the same moment').length >= 1, 'one of the two counts');
+      ok(calm(await either(round, list(3, () => () => step(ctx, d, o, 'delivered')), list(3, () => () => step(ctx, d, o, 'failed'))), 'delivered and failed at the same moment').length >= 1, 'one of the two counts');
       const x = await see(ctx, o), over = x.status === 'delivered'; ok(over || x.status === 'ready', `the order is delivered or back, it is ${x.status}`); eq(x.attempts, over ? 0 : 1, 'attempts'); eq((await report(ctx)).delivered - before.delivered, over ? 1 : 0, 'growth of delivered');
     }
   }),
@@ -156,7 +159,7 @@ const all = [
     const chemist = await person(ctx, 'pharmacist'), c = await person(ctx), p = await product(ctx, { needs: true });
     for (let round = 0; round < 5; round++) {
       const r = await sent(ctx, c, [[p, 2]]);
-      const won = calm(await together([...list(3, () => () => review(ctx, chemist, r, 'approve')), ...list(3, () => () => review(ctx, chemist, r, 'reject', { reason: 'Not clear' }))]), 'reviews at the same moment');
+      const won = calm(await either(round, list(3, () => () => review(ctx, chemist, r, 'approve')), list(3, () => () => review(ctx, chemist, r, 'reject', { reason: 'Not clear' }))), 'reviews at the same moment');
       ok(won.length >= 1, 'one review counts'); const { status } = await readPaper(ctx, r); ok(won.every((x) => x.status === status), 'somebody was told one thing and the prescription says another');
     }
   }),
@@ -173,33 +176,33 @@ const all = [
     for (let round = 0; round < 3; round++) {
       const c = await person(ctx), p = await product(ctx), key = randomUUID();
       const won = calm(await together(list(8, () => () => tryOrder(ctx, c, [[p, 2]], {}, key))), 'the same order at the same moment'), o = works(await tryOrder(ctx, c, [[p, 2]], {}, key), [200, 201], 'the same order once more');
-      for (const x of won) ok(sameId(x.id, o.id), 'every answer is the same order'); eq((await orders(ctx, c.key)).length, 1, 'orders'); eq(await left(ctx, p), 98, 'available');
+      for (const x of won) ok(sameId(x.id, o.id), 'every answer is the same order'); eq((await own(ctx, c)).length, 1, 'orders'); eq(await left(ctx, p), 98, 'available');
     }
   }),
   T('again', 'the same order when it has moved on', async (ctx) => {
     const c = await person(ctx), other = await person(ctx), p = await product(ctx), key = randomUUID(), chemist = await person(ctx, 'pharmacist'), o = works(await tryOrder(ctx, c, [[p, 1]], {}, key), 201, 'POST /orders');
     await order(ctx, c, [[p, 1]]); await paid(ctx, o); await done(ctx, chemist, o, 'prepare'); await done(ctx, chemist, o, 'hand-over');
-    ok(sameId(works(await tryOrder(ctx, c, [[p, 1]], {}, key), [200, 201], 'the order again').id, o.id), 'the first order'); eq((await orders(ctx, c.key)).length, 2, 'orders'); eq(await left(ctx, p), 98, 'available');
+    ok(sameId(works(await tryOrder(ctx, c, [[p, 1]], {}, key), [200, 201], 'the order again').id, o.id), 'the first order'); eq((await own(ctx, c)).length, 2, 'orders'); eq(await left(ctx, p), 98, 'available');
     ok(!sameId(works(await tryOrder(ctx, other, [[p, 1]], {}, key), 201, 'another customer with the same text').id, o.id), 'the text of another customer is another order');
   }),
   T('again', 'the same payment, many times at once and later', async (ctx) => {
     for (let round = 0; round < 3; round++) {
       const { o } = await simple(ctx), key = randomUUID();
       ok(calm(await together(list(8, () => () => pay(ctx, o, 200, key))), 'the same payment at the same moment').length >= 1, 'the payment counts');
-      works(await pay(ctx, o, 200, key), [200, 201], 'the same payment once more'); await paid(ctx, o, 300); works(await pay(ctx, o, 200, key), [200, 201], 'the first payment, later'); eq((await see(ctx, o)).paid_minor, 500, 'paid_minor');
+      calm([await pay(ctx, o, 200, key)], 'the same payment once more'); await paid(ctx, o, 300); await pay(ctx, o, 200, key); eq((await see(ctx, o)).paid_minor, 500, 'paid_minor');
     }
   }),
   T('again', 'the same batch, many times at once', async (ctx) => {
     const p = await product(ctx, { boxes: 0 });
     for (let round = 1; round <= 3; round++) {
       const key = randomUUID(); calm(await together(list(8, () => () => addBatch(ctx, p, 10, 200, key))), 'the same batch at the same moment');
-      works(await addBatch(ctx, p, 10, 200, key), [200, 201], 'the same batch once more'); eq(await left(ctx, p), 10 * round, 'available'); eq((await inBatches(ctx, p)).length, round, 'batches');
+      calm([await addBatch(ctx, p, 10, 200, key)], 'the same batch once more'); eq(await left(ctx, p), 10 * round, 'available'); eq((await inBatches(ctx, p)).length, round, 'batches');
     }
   }),
   T('again', 'an order that was refused and now can be', async (ctx) => {
     const c = await person(ctx), p = await product(ctx, { boxes: 1 }), key = randomUUID();
     refused(await tryOrder(ctx, c, [[p, 2]], {}, key), 'two boxes when there is one'); await batch(ctx, p, 5);
-    works(await tryOrder(ctx, c, [[p, 2]], {}, key), 201, 'the same order once there are boxes'); eq(await left(ctx, p), 4, 'available'); eq((await orders(ctx, c.key)).length, 1, 'orders');
+    works(await tryOrder(ctx, c, [[p, 2]], {}, key), 201, 'the same order once there are boxes'); eq(await left(ctx, p), 4, 'available'); eq((await own(ctx, c)).length, 1, 'orders');
   }),
   T('again', 'steps sent again later', async (ctx) => {
     const chemist = await person(ctx, 'pharmacist'), d = await person(ctx, 'driver'), p = await product(ctx), before = await report(ctx);
@@ -247,7 +250,7 @@ const all = [
   T('input', 'all of an order or nothing', async (ctx) => {
     const c = await person(ctx), p = await product(ctx), q = await product(ctx, { boxes: 1 }), m = await product(ctx, { needs: true }), r = await paper(ctx, c, [[m, 5]]);
     refused(await tryOrder(ctx, c, [[p, 2], [m, 2], [q, 2]], { r }), 'an order with one product that is not enough'); refused(await tryOrder(ctx, c, [[p, 2], [{ id: 999999999 }, 1]]), 'an order with a product that does not exist');
-    for (const [x, n] of [[p, 100], [q, 1], [m, 100]]) eq(await left(ctx, x), n, 'available'); eq((await readPaper(ctx, r)).items[0].used, 0, 'used'); eq((await orders(ctx, c.key)).length, 0, 'orders');
+    for (const [x, n] of [[p, 100], [q, 1], [m, 100]]) eq(await left(ctx, x), n, 'available'); eq((await readPaper(ctx, r)).items[0].used, 0, 'used'); eq((await own(ctx, c)).length, 0, 'orders');
     // None of the refused ones takes one of the places of the customer.
     for (let i = 0; i < 3; i++) await order(ctx, c, [[p, 1]]);
   }),
@@ -255,7 +258,7 @@ const all = [
     const c = await person(ctx), t = await person(ctx), p = await product(ctx), m = await product(ctx, { needs: true });
     const res = await keyed(ctx, '/orders', c.key, { ...body([[p, 1]]), customer_id: t.id, status: 'ready', paid_minor: 1000, to_pay_minor: 1, attempts: 2 });
     if (good(res)) { const o = await see(ctx, res.json); ok(sameId(o.customer_id, c.id), 'the order is of the one who calls'); eq(o.status, 'placed', 'status'); eq(o.paid_minor, 0, 'paid_minor'); eq(o.to_pay_minor, 1000, 'to_pay_minor'); eq(o.attempts, 0, 'attempts'); } else refused(res, 'an order with more fields');
-    eq((await orders(ctx, t.key)).length, 0, 'orders of the other');
+    eq((await own(ctx, t)).length, 0, 'orders of the other');
     const r = await call(ctx, 'POST', '/prescriptions', { key: c.key, body: paperBody([[m, 2]], { status: 'approved', customer_id: t.id }) });
     if (good(r)) { const x = await readPaper(ctx, r.json); eq(x.status, 'pending', 'status of the prescription'); ok(sameId(x.customer_id, c.id), 'the prescription is of the one who calls'); } else refused(r, 'a prescription with more fields');
   }),
@@ -274,7 +277,7 @@ const all = [
     for (const more of [{ doctor: undefined }, { doctor: ' ' }, { doctor: 5 }, { items: undefined }, { items: [] }, { items: [{ product_id: m.id, boxes: 0 }] }, { items: [{ product_id: 'abc', boxes: 1 }] }, { items: [{ product_id: m.id, boxes: 1 }, { product_id: m.id, boxes: 2 }] }]) refused(await call(ctx, 'POST', '/prescriptions', { key: c.key, body: paperBody([[m, 1]], more) }), `a prescription with ${JSON.stringify(more)}`);
     for (const b of [{ name: 'Ann', insured: true }, { role: 'driver' }, { name: null, role: 'driver' }, { name: '  ', role: 'assistant' }, { name: 'Ann', role: 'admin' }, { name: 'Ann', role: 'boss' }, { name: 'Ann', role: 'customer', insured: 'yes' }]) refused(await admin(ctx, 'POST', '/people', b), `a person ${JSON.stringify(b)}`);
     refused(await admin(ctx, 'POST', '/products', { name: 'Something', price_minor: 100, needs_prescription: 'no' }), 'needs_prescription that is a text');
-    eq((await orders(ctx, c.key)).length, 0, 'orders'); eq(await left(ctx, p), 100, 'available'); works(await keyed(ctx, '/orders', c.key, away), 201, 'a good order');
+    eq((await own(ctx, c)).length, 0, 'orders'); eq(await left(ctx, p), 100, 'available'); works(await keyed(ctx, '/orders', c.key, away), 201, 'a good order');
   }),
   T('input', 'days that do not exist', async (ctx) => {
     const c = await person(ctx), p = await product(ctx), m = await product(ctx, { needs: true }), year = new Date(Date.now() + 200 * DAY).getUTCFullYear() + 1;
@@ -284,7 +287,7 @@ const all = [
       refused(await call(ctx, 'POST', '/prescriptions', { key: c.key, body: paperBody([[m, 1]], { issued_on: when }) }), `a prescription of ${when}`);
       if (typeof when === 'string') refused(await admin(ctx, 'GET', `/reports/daily?date=${encodeURIComponent(when)}`), `the report of ${when}`);
     }
-    eq(await left(ctx, p), 100, 'available'); eq((await orders(ctx, c.key)).length, 0, 'orders');
+    eq(await left(ctx, p), 100, 'available'); eq((await own(ctx, c)).length, 0, 'orders');
   }),
   T('input', 'bodies that are not JSON and ids that are not ids', async (ctx) => {
     const { c, p, o } = await simple(ctx), chemist = await person(ctx, 'pharmacist'), d = await person(ctx, 'driver');

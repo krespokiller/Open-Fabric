@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "A month costs 300.00 when the stop is up to 5 kilometres from the school, 400.00 up to 10 and 550.00 beyond.",
+    "question": "What does a month cost?",
+    "answer": "By how far the stop is: 300.00 up to 5 kilometres, 400.00 up to 10 and 550.00 beyond."
+  },
+  {
+    "id": "r02",
+    "text": "We have no stop farther than 25 kilometres.",
+    "question": "How far do you go?",
+    "answer": "25 kilometres at most, exactly 25 included."
+  },
+  {
+    "id": "r03",
+    "text": "A child who uses only the morning or only the afternoon pays 60% of it.",
+    "question": "What if a child uses the bus one way only?",
+    "answer": "They pay 60%."
+  },
+  {
+    "id": "r04",
+    "text": "When a family has several children, the dearest one pays whole and each of the others 20% less.",
+    "question": "Is there something off for brothers and sisters?",
+    "answer": "The dearest child pays whole, and each of the others 20% less."
+  },
+  {
+    "id": "r05",
+    "text": "A child who starts on the 16th or later pays half of that month.",
+    "question": "What does somebody pay who starts in the middle of a month?",
+    "answer": "Half of that month from the 16th on; the whole month before."
+  },
+  {
+    "id": "r06",
+    "text": "A child with 8 or more days of advised absence in a month pays half of that month, and never less than half when they also started late in it.",
+    "question": "What if a child is away for a long time?",
+    "answer": "With 8 or more days of advised absence in a month, half of that month; never less than half."
+  },
+  {
+    "id": "r07",
+    "text": "Each time a child was taken back to the school because nobody was waiting, 25.00 more is charged in that month.",
+    "question": "Does it cost something when nobody is waiting for the child?",
+    "answer": "Yes, 25.00 more each time, in the charge of that month."
+  },
+  {
+    "id": "r08",
+    "text": "A month is charged when it is over, not before.",
+    "question": "When do you charge a month?",
+    "answer": "When it is over, from the 1st of the next one."
+  },
+  {
+    "id": "r09",
+    "text": "Nothing is charged for August.",
+    "question": "Do you charge all the months?",
+    "answer": "All but August."
+  },
+  {
+    "id": "r10",
+    "text": "A family is charged once for each month.",
+    "question": "Can a month be charged twice?",
+    "answer": "No, once for each family."
+  },
+  {
+    "id": "r11",
+    "text": "From the 11th of the following month on, the office can add 5% of what is still unpaid, half a cent up.",
+    "question": "What happens when somebody pays late?",
+    "answer": "From the 11th of the following month on, the office can add 5% of what is still unpaid, half a cent up."
+  },
+  {
+    "id": "r12",
+    "text": "That 5% is added only once to each month.",
+    "question": "Can it be added again?",
+    "answer": "No, once to each month."
+  },
+  {
+    "id": "r13",
+    "text": "A payment is never more than what is still unpaid of that month.",
+    "question": "Can a family pay more than the month?",
+    "answer": "No, never more than what is still unpaid of it."
+  },
+  {
+    "id": "r14",
+    "text": "A child, a trip or a payment sent again with the same `Idempotency-Key` header counts once.",
+    "question": "What if the same thing is sent twice?",
+    "answer": "It counts once, and the first one comes back."
+  },
+  {
+    "id": "r15",
+    "text": "A route never has more children than seats, counted apart in the morning and in the afternoon.",
+    "question": "How many children fit in a route?",
+    "answer": "As many as seats, counted apart in the morning and in the afternoon."
+  },
+  {
+    "id": "r16",
+    "text": "The bus runs only from Monday to Friday.",
+    "question": "Which days does it run?",
+    "answer": "From Monday to Friday."
+  },
+  {
+    "id": "r17",
+    "text": "It does not run on the days that the office has marked as days without school.",
+    "question": "And when there is no school?",
+    "answer": "The office marks those days, and no trip starts on them."
+  },
+  {
+    "id": "r18",
+    "text": "No trip starts before 06:00.",
+    "question": "How early can a trip start?",
+    "answer": "At 06:00, not before."
+  },
+  {
+    "id": "r19",
+    "text": "Each route makes one trip in the morning and one in the afternoon of the same day.",
+    "question": "How many trips does a route make?",
+    "answer": "One in the morning and one in the afternoon of each day."
+  },
+  {
+    "id": "r20",
+    "text": "Only the driver of the route starts its trips, and only the driver who started a trip records what happens in it.",
+    "question": "Can another driver do the trip?",
+    "answer": "Only the driver of the route starts it, and only the one who started it records what happens in it."
+  },
+  {
+    "id": "r21",
+    "text": "A driver has one trip open at a time.",
+    "question": "Can a driver have two trips at once?",
+    "answer": "No, they close one before starting another."
+  },
+  {
+    "id": "r22",
+    "text": "A step with an `at` earlier than the previous step of that trip is refused.",
+    "question": "What if a step is dated before the one before it?",
+    "answer": "It is refused. The same time is fine."
+  },
+  {
+    "id": "r23",
+    "text": "A child is on no list before the day they start.",
+    "question": "Is a child on the list as soon as they are registered?",
+    "answer": "No, from the day they start."
+  },
+  {
+    "id": "r24",
+    "text": "An absence is advised before 06:00 of that day; from then on it is refused.",
+    "question": "Until when can a family say that a child will not come?",
+    "answer": "Before 06:00 of that same day."
+  },
+  {
+    "id": "r25",
+    "text": "A child advised as absent is on no list of that day.",
+    "question": "What happens with a child who was advised as absent?",
+    "answer": "They are not on the list of that day, neither in the morning nor in the afternoon."
+  },
+  {
+    "id": "r26",
+    "text": "A child who missed the bus in the morning is still on the list in the afternoon.",
+    "question": "And one who was not at the stop in the morning?",
+    "answer": "They are still on the list of the afternoon."
+  },
+  {
+    "id": "r27",
+    "text": "A child whose family has two months or more with something unpaid is on no list until it pays.",
+    "question": "What happens to a family that does not pay?",
+    "answer": "With two months or more with something unpaid, its children are on no list until fewer than two are left."
+  },
+  {
+    "id": "r28",
+    "text": "The list follows the order of the stops in the morning and the other way round in the afternoon.",
+    "question": "In which order is the list?",
+    "answer": "By the stops: in the morning as the bus passes, in the afternoon the other way round."
+  },
+  {
+    "id": "r29",
+    "text": "In the afternoon a child is handed only to somebody on their own list of receivers.",
+    "question": "Who can take a child in the afternoon?",
+    "answer": "Only somebody on that child's list."
+  },
+  {
+    "id": "r30",
+    "text": "A receiver can take the child only once the office has checked their document.",
+    "question": "Can somebody just added take the child?",
+    "answer": "Not until the office has checked their document."
+  },
+  {
+    "id": "r31",
+    "text": "A child goes home alone only if the family has allowed it.",
+    "question": "Can a child go home alone?",
+    "answer": "Only if the family has allowed it."
+  },
+  {
+    "id": "r32",
+    "text": "Nobody younger than 12 on that day goes home alone, whatever the family says.",
+    "question": "At any age?",
+    "answer": "From 12 on, counted on that day. A younger one never, whatever the family says."
+  },
+  {
+    "id": "r33",
+    "text": "A child has at most 4 receivers at a time.",
+    "question": "How many people can take a child?",
+    "answer": "Four at most."
+  },
+  {
+    "id": "r34",
+    "text": "A trip is not closed while a child on it is `waiting` or `on_board`.",
+    "question": "When can a trip be closed?",
+    "answer": "When no child on it is waiting or on board."
+  },
+  {
+    "id": "r35",
+    "text": "A family sees only its own children, and a driver only those of the routes they drive.",
+    "question": "Who sees a child?",
+    "answer": "The family its own, the driver those of the routes they drive, and the office all."
+  },
+  {
+    "id": "r36",
+    "text": "A driver sees only the trips that they started.",
+    "question": "Which trips does a driver see?",
+    "answer": "Those that they started."
+  }
+]

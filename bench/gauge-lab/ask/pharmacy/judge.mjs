@@ -1,7 +1,8 @@
 // The exam of the pharmacy of full.md: black-box HTTP tests of its business rules.
 // `rules` holds the ids of the rules of rules.json that a service has to meet to pass the test; it is empty for the rest of the brief.
 // Every test creates what it needs and passes in any order, on any day and at any hour. The days are counted from today, and
-// where the day of the week can matter it is always the same one: a plain delivery is for a Wednesday. A test never starts in
+// where the day of the week can matter it is always the same one: a plain delivery is for a Wednesday. Around
+// a limit of 30 days a test stays two days away from it, so that no month, short or long, changes the result. A test never starts in
 // the last seconds of a day (UTC).
 import { randomUUID } from 'node:crypto';
 import { eq, ok, sameId } from '../../../suites/lib.mjs';
@@ -170,7 +171,7 @@ test([], 'steps out of their turn', async (k) => {
   refused(await k.try(chemist, o, 'hand-over'), 'handing over before it is ready');
   await k.prepare(o); refused(await k.try(d, o, 'out'), 'a driver takes an order that the customer comes for');
   const h = await k.home();
-  refused(await k.try(chemist, h.o, 'hand-over'), 'handing over an order that is taken home'); refused(await k.try(d, h.o, 'delivered'), 'delivered without going out');
+  refused(await k.try(d, h.o, 'delivered'), 'delivered without going out');
   await k.status(h.o, 'ready');
 });
 test([], 'payments add up', async (k) => {
@@ -203,9 +204,9 @@ test(['r01'], 'a medicine asks for a prescription', async (k) => {
 });
 test(['r02'], 'how long a prescription counts', async (k) => {
   const c = await k.person(), p = await k.product({ needs: true });
-  await k.order(c, [[p, 1]], { paper: await k.paper(c, [[p, 2]], day(-30)) });
+  await k.order(c, [[p, 1]], { paper: await k.paper(c, [[p, 2]], day(-27)) });
   // It can be refused when it is sent, when it is reviewed or when it is used.
-  const res = await k.tryPaper(c, [[p, 2]], day(-31));
+  const res = await k.tryPaper(c, [[p, 2]], day(-32));
   if (res.status !== 201) { refused(res, 'an old prescription'); return; }
   const ok2 = await k.approve(res.json); if (ok2.status !== 200) refused(ok2, 'approving an old prescription');
   refused(await k.tryOrder(c, [[p, 1]], { paper: res.json }), 'an order with an old prescription');
@@ -231,8 +232,8 @@ test(['r06'], 'at most five boxes', async (k) => {
 });
 test(['r07'], 'boxes with little time left', async (k) => {
   const c = await k.person(), p = await k.product({ boxes: 0 });
-  await k.batch(p, 10, day(29)); eq(await k.left(p), 0, 'available with 29 days left'); refused(await k.tryOrder(c, [[p, 1]]), 'a box with 29 days left');
-  await k.batch(p, 4, day(30)); eq(await k.left(p), 4, 'available with 30 days left'); await k.order(c, [[p, 4]]);
+  await k.batch(p, 10, day(27)); eq(await k.left(p), 0, 'available with 27 days left'); refused(await k.tryOrder(c, [[p, 1]]), 'a box with 27 days left');
+  await k.batch(p, 4, day(32)); eq(await k.left(p), 4, 'available with 32 days left'); await k.order(c, [[p, 4]]);
 });
 test(['r08'], 'what expires first goes first', async (k) => {
   const c = await k.person(), p = await k.product({ boxes: 0 }), late = await k.batch(p, 10, day(300)), soon = await k.batch(p, 4, day(90)), middle = await k.batch(p, 10, day(150));
@@ -313,7 +314,7 @@ test(['r22'], 'a batch sent twice', async (k) => {
 });
 test(['r23'], 'an order sent twice', async (k) => {
   const c = await k.person(), p = await k.product(), key = randomUUID(), o = k.good(await k.tryOrder(c, [[p, 2]], {}, key), 201, 'POST /orders'), res = await k.tryOrder(c, [[p, 2]], {}, key);
-  ok([200, 201].includes(res.status), `the order again: got ${res.status}`); same(res.json.id, o.id, 'the first order'); eq((await k.list(c)).length, 1, 'orders'); eq(await k.left(p), 98, 'available');
+  ok([200, 201].includes(res.status), `the order again: got ${res.status}`); same(res.json.id, o.id, 'the first order'); eq((await k.list(k.admin)).filter((x) => sameId(x.customer_id, c.id)).length, 1, 'orders'); eq(await k.left(p), 98, 'available');
 });
 test(['r24'], 'who prepares medicines', async (k) => {
   const c = await k.person(), m = await k.product({ needs: true }), p = await k.product(), a = await k.person('assistant'), o = await k.order(c, [[m, 1], [p, 1]], { paper: await k.paper(c, [[m, 1]]) });

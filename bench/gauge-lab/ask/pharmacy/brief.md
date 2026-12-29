@@ -32,7 +32,7 @@ An order is always `{"id", "customer_id", "status", "kind", "address", "delivery
 | `GET /orders`, `GET /orders/{id}` | everybody with a key | `{"orders": [...]}`, or one |
 | `POST /orders/{id}/payments` | admin, pharmacist, assistant | Records a payment, from `{"amount_minor"}`. Returns `201` with the order |
 | `POST /orders/{id}/prepare` | pharmacist, assistant | The bag of a `placed` order is closed. It is `ready` |
-| `POST /orders/{id}/hand-over` | pharmacist, assistant | A `ready` order of kind `pickup` is given to the customer. It is `delivered` |
+| `POST /orders/{id}/hand-over` | pharmacist, assistant | A `ready` order is given to the customer. It is `delivered` |
 | `POST /orders/{id}/out` | driver | The driver takes a `ready` order of kind `home`. It is `out` |
 | `POST /orders/{id}/delivered` | driver | An order that is `out` is `delivered` |
 | `POST /orders/{id}/failed` | driver | Nobody opened. The order comes back to the shop and is `ready` again, without a driver, and `attempts` counts it |

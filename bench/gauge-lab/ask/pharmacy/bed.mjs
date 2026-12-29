@@ -58,6 +58,7 @@ function frame({ adminKey, on }) {
       const done = name && marks.get(name);
       if (!done) return null;
       if (done.failed) throw done.failed;
+      need(!way('again-409') || rule !== 'r22', 'it was written down already');
       if (bug('key-500')) throw new Error('duplicate key value violates unique constraint');
       return [way('again-200') ? 200 : 201, way('replay-current') ? view(done.thing) : done.answer];
     };
@@ -139,7 +140,7 @@ export const flags = Array.from({ length: 36 }, (_, i) => `r${String(i + 1).padS
 // The rules that most developers would follow without being told.
 export const natural = ['r05', 'r09', 'r10', 'r19', 'r21', 'r28', 'r30'];
 
-const HOME = 15000, FREE_FROM = 200000, LEFT = 30, LASTS = 30;
+const HOME = 15000, FREE_FROM = 200000;
 function service({ adminKey, flags: on }) {
   const f = frame({ adminKey, on });
   const { off, bug, way, nextId, extra, find, text, whole, dayIn, once, step } = f;
@@ -147,11 +148,17 @@ function service({ adminKey, flags: on }) {
   const money = [];
   let seq = 0;
   const today = () => dayOf(Date.now());
+  // `calendar-month` reads 30 days as a month, which is not right: the exam has to say the same of it on any date.
+  const later = (d) => {
+    if (!bug('calendar-month')) return plus(d, 30);
+    const [y, m, n] = d.split('-').map(Number);
+    return dayOf(Date.UTC(y, m, Math.min(n, new Date(Date.UTC(y, m + 1, 0)).getUTCDate())));
+  };
   const has = (b, name) => need(typeof b[name] === 'boolean', `${name} is wrong`, 400);
 
   // ---- stock
   const sellable = (p) => {
-    const list = [...batches.values()].filter((b) => b.product === p && b.expires >= (off('r07') ? today() : plus(today(), LEFT)));
+    const list = [...batches.values()].filter((b) => b.product === p && b.expires >= (off('r07') ? today() : later(today())));
     return off('r08') ? list : list.sort((a, b) => a.expires.localeCompare(b.expires) || a.seq - b.seq);
   };
   const available = (p) => sellable(p).reduce((s, b) => s + b.boxes, 0);
@@ -218,7 +225,7 @@ function service({ adminKey, flags: on }) {
       if (!i.product.needs) need(off('r06') || i.boxes <= 5, 'too many boxes');
       else if (!off('r01')) need(paper && paper.status === 'approved' && line(i), 'a prescription is needed');
     }
-    if (paper && items.some((i) => i.product.needs)) need(off('r02') || plus(paper.issued, LASTS) >= today(), 'the prescription is too old');
+    if (paper && items.some((i) => i.product.needs)) need(off('r02') || later(paper.issued) >= today(), 'the prescription is too old');
     const room = () => need(off('r33') || [...orders.values()].filter((o) => o.customer === who && OPEN.includes(o.status)).length < 3, 'too many open orders');
     const left = () => { for (const i of items) if (i.product.needs && line(i)) need(off('r04') || line(i).used + i.boxes <= line(i).boxes, 'more than the prescription says'); };
     const enough = () => { for (const i of items) need(off('r09') || available(i.product) >= i.boxes, 'not enough boxes'); };
@@ -231,6 +238,7 @@ function service({ adminKey, flags: on }) {
     else {
       enough();
       if (bug('stock-race')) await gap();
+      if (bug('stock-lost')) { const seen = [...batches.values()].map((b) => [b, b.boxes]); await gap(); for (const [b, n] of seen) b.boxes = n; }
       for (const i of items) o.taken.push(...take(i.product, i.boxes));
     }
     for (const i of items) if (i.product.needs && line(i)) line(i).used += i.boxes;
@@ -290,7 +298,7 @@ function service({ adminKey, flags: on }) {
         const items = body.items.map((i) => { need(i && typeof i === 'object', 'an item is wrong', 400); return { product: find(products, i.product_id), boxes: whole(i.boxes, 1, 1000), used: 0 }; });
         need(new Set(items.map((i) => i.product)).size === items.length, 'the same product twice', 400);
         need(off('r03') || issued <= today(), 'it is dated after today');
-        need(off('r02') || plus(issued, LASTS) >= today(), 'the prescription is too old');
+        need(off('r02') || later(issued) >= today(), 'the prescription is too old');
         const r = { id: nextId(), customer: who, doctor, issued, items, status: 'pending', reason: null };
         if (bug('body-fields') && body.status) r.status = body.status;
         prescriptions.set(String(r.id), r);
@@ -344,7 +352,7 @@ function service({ adminKey, flags: on }) {
         only('pharmacist', 'assistant');
         const o = order();
         if (again(o, 'delivered')) return shown(o);
-        return step('hand-race', () => { inStatus(o, 'ready'); need(o.kind === 'pickup', 'it is taken home'); paidUp(o); }, () => { over(o); return shown(o); });
+        return step('hand-race', () => { inStatus(o, 'ready'); need(o.kind === 'pickup' || way('counter-any'), 'it is taken home'); paidUp(o); }, () => { over(o); return shown(o); });
       }
       case 'POST orders/*/out': {
         only('driver');

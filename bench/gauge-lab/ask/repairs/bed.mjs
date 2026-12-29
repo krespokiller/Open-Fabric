@@ -228,11 +228,12 @@ export async function start({ port = 0, adminKey, flags: on = [], jitter = null 
       r.labour = workOf(r, minutes);
       if (bug('int32') && total(r) > 2147483647) throw new RangeError('integer out of range');
       r.quoted = total(r);
-      r.status = r.first && told('r25') ? 'accepted' : 'quoted';
+      r.status = r.first && told('r25') && !way('claim-stays-quoted') ? 'accepted' : 'quoted';
     },
     async accept(r, who, body, day) {
       const status = await old('answer-race', () => r.status);
       inStatus(r, status, 'quoted');
+      need(!r.first || !way('claim-stays-quoted'), 'it needs no yes');
       later(r, day);
       need(between(r.quotedOn, day) <= 15 || !told('r07'), 'the quote is too old');
       r.status = 'accepted';
@@ -247,7 +248,7 @@ export async function start({ port = 0, adminKey, flags: on = [], jitter = null 
       mine(r, who);
       if (bug('start-again') && r.status === 'repairing') { for (const l of r.parts) l.part.stock -= l.quantity; return; }
       const status = await old('start-race', () => r.status);
-      inStatus(r, status, 'accepted');
+      inStatus(r, status, 'accepted', ...(r.first && way('claim-stays-quoted') ? ['quoted'] : []));
       later(r, day);
       need(total(r) < 100000 || r.paid * 2 >= total(r) || !told('r08'), 'half has to be paid first');
       const wanted = new Map();

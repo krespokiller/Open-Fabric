@@ -69,6 +69,12 @@ const TASKS = {
   'daycare-whole': whole('daycare'),
   'florist-whole': whole('florist'),
   'gym-whole': whole('gym'),
+  'pharmacy-whole': whole('pharmacy'),
+  'hostel-whole': whole('hostel'),
+  'repairs-whole': whole('repairs'),
+  'coworking-whole': whole('coworking'),
+  'catering-whole': whole('catering'),
+  'schoolbus-whole': whole('schoolbus'),
 };
 export const TASK_NAMES = Object.keys(TASKS);
 export const TASK_SUITES = Object.fromEntries(Object.entries(TASKS).map(([name, t]) => [name, t.suites]));

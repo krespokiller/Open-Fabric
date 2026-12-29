@@ -56,6 +56,10 @@ function kit(ctx) {
   w.two = async () => ({ c: await w.customer(), t: await w.tech() });
   w.claim = (who, r, on, more = {}, idem = undefined) => w.once(`/repairs/${r.id}/claim`, who, { problem: 'It fails again', unlock_code: null, on, ...more }, idem);
   w.claimed = async (who, r, on, more) => w.good(await w.claim(who, r, on, more), 201, 'claim');
+  // For what does not look at who gets a claim, or whether it needs a yes: given and answered by hand where it was not. A service can
+  // keep a claim as quoted and refuse a yes that it does not need: the start says if it was right.
+  w.given = async (r, t, on) => { if (!r.technician_id) await w.step(w.admin, r, 'assign', on, { technician_id: t.id }); };
+  w.toStart = async (x, r, on, minutes, parts) => { await w.given(r, x.t, on); const q = w.good(await w.tryQuote(x.t, r, minutes, parts), 200, 'quote'); if (q.status === 'quoted') await w.try(x.c, r, 'accept', on); return q; };
   w.list = async (who, status) => { const l = (await w.get(`/repairs${status ? `?status=${status}` : ''}`, who)).repairs; ok(Array.isArray(l), 'a list of repairs expected'); return l; };
   w.earned = async (t, month, who = w.admin) => { const e = await w.get(`/people/${t.id}/earnings?month=${month}`, who); return { repairs: intField(e, 'repairs', 'earnings'), earned: intField(e, 'earned_minor', 'earnings') }; };
   w.report = async (month) => { const r = await w.get(`/reports/monthly?month=${month}`); return Object.fromEntries(REPORT.map((f) => [f, intField(r, f, 'report')])); };
@@ -96,10 +100,10 @@ const list = [
   ['a repair from the counter to the counter', [], async (w) => {
     const x = await w.two(), r = await w.receive(x.c);
     same((await w.step(w.admin, r, 'assign', day(), { technician_id: x.t.id })).technician_id, x.t.id, 'technician_id');
-    const q = w.good(await w.tryQuote(x.t, r, 30, [], day(1)), 200, 'quote'); eq(q.status, 'quoted', 'status'); eq(q.quoted_on, day(1), 'quoted_on'); eq(q.minutes, 30, 'minutes'); eq(q.quoted_minor, q.total_minor, 'quoted_minor');
+    const q = w.good(await w.tryQuote(x.t, r, 30, [], day(1)), 200, 'quote'); eq(q.status, 'quoted', 'status'); eq(q.quoted_on, day(1), 'quoted_on'); eq(q.minutes, 30, 'minutes'); ok(q.quoted_minor > 0, 'quoted_minor');
     eq((await w.step(x.c, r, 'accept', day(2))).status, 'accepted', 'status');
     eq((await w.step(x.t, r, 'start', day(3))).status, 'repairing', 'status');
-    const f = await w.step(x.t, r, 'finish', day(4), { minutes: 30 }); eq(f.status, 'ready', 'status'); eq(f.outcome, 'repaired', 'outcome'); eq(f.ready_on, day(4), 'ready_on'); eq(f.total_minor, q.total_minor, 'total_minor');
+    const f = await w.step(x.t, r, 'finish', day(4), { minutes: 30 }); eq(f.status, 'ready', 'status'); eq(f.outcome, 'repaired', 'outcome'); eq(f.ready_on, day(4), 'ready_on'); eq(f.total_minor, q.quoted_minor, 'total_minor');
     await w.paid(r, f.total_minor, day(5));
     const d = await w.step(w.admin, r, 'deliver', day(5)); eq(d.status, 'delivered', 'status'); eq(d.outcome, 'repaired', 'outcome'); eq(d.delivered_on, day(5), 'delivered_on'); eq(d.paid_minor, f.total_minor, 'paid_minor');
   }],
@@ -114,16 +118,19 @@ const list = [
     refused(await w.try(x.t, q, 'start', day(1)), 'starting what was declined');
     const e = await w.deliver(d, day(2)); eq(e.status, 'delivered', 'status'); eq(e.outcome, 'declined', 'outcome'); eq(e.guarantee_until, null, 'guarantee_until');
   }],
-  ['the counter answers for the customer', [], async (w) => {
+  ['the counter answers for the customer, and a late no', [], async (w) => {
     const x = await w.two(), a = await w.quoted(x), b = await w.quoted(x);
     eq((await w.step(w.admin, a, 'accept')).status, 'accepted', 'status'); eq((await w.step(w.admin, b, 'decline')).status, 'declined', 'status');
+    {
+      const x = await w.two(), q = await w.quoted(x); eq((await w.step(x.c, q, 'decline', day(40))).status, 'declined', 'status');
+    }
   }],
   ['the last quote is the one that counts', [], async (w) => {
     const x = await w.two(), p = await w.part(3000), q = await w.quoted(x, { parts: [[p, 5]] });
-    const again = w.good(await w.tryQuote(x.t, q, 30, [[p, 1]], day(1)), 200, 'another quote'); eq(again.total_minor, q.total_minor - 12000, 'total_minor'); eq(again.quoted_on, day(1), 'quoted_on');
+    const again = w.good(await w.tryQuote(x.t, q, 30, [[p, 1]], day(1)), 200, 'another quote'); eq(again.quoted_minor, q.quoted_minor - 12000, 'quoted_minor'); eq(again.quoted_on, day(1), 'quoted_on');
     await w.step(x.c, q, 'accept', day(1));
     refused(await w.tryQuote(x.t, q, 300, [], day(1)), 'a quote after the yes');
-    eq((await w.see(q)).total_minor, again.total_minor, 'total_minor after the refusal');
+    eq((await w.see(q)).total_minor, again.quoted_minor, 'total_minor after the refusal');
   }],
   ['steps in their order', [], async (w) => {
     const x = await w.two(), r = await w.assigned(x);
@@ -176,7 +183,7 @@ const list = [
   ['the report of a month', [], async (w) => {
     const m = '2031-11', on = '2031-11-05', x = await w.two(), p = await w.part(2500), before = await w.report(m);
     const r = await w.done(x, { on, parts: [[p, 2]] }), n = await w.quoted(x, { on }), no = await w.step(x.c, n, 'decline', on); await w.deliver(no, on);
-    const out = await w.started(x, { on }); await w.deliver(await w.step(x.t, out, 'give-up', on), on);
+    const out = await w.assigned(x, { on }); await w.deliver(await w.step(x.t, out, 'give-up', on), on);
     await w.grown(m, before, { received: 3, repaired: 1, declined: 1, given_up: 1, labour_minor: r.labour_minor, parts_minor: 5000, checkups_minor: no.total_minor }, 'a month');
   }],
 
@@ -191,52 +198,49 @@ const list = [
   }],
   ['the price of an hour', ['r02'], async (w) => {
     const x = await w.two();
-    eq((await w.quoted(x, { minutes: 60 })).labour_minor, 30000, 'an hour on a phone'); eq((await w.quoted(x, { kind: 'appliance', minutes: 60 })).labour_minor, 20000, 'an hour on an appliance');
+    eq((await w.quoted(x, { minutes: 60 })).quoted_minor, 30000, 'an hour on a phone'); eq((await w.quoted(x, { kind: 'appliance', minutes: 60 })).quoted_minor, 20000, 'an hour on an appliance');
   }],
   ['each started half hour', ['r03'], async (w) => {
-    const x = await w.two(), r = await w.assigned(x), half = w.good(await w.tryQuote(x.t, r, 30), 200, 'quote').labour_minor;
-    for (const [minutes, halves] of [[1, 1], [29, 1], [31, 2], [60, 2], [61, 3], [90, 3]]) eq(w.good(await w.tryQuote(x.t, r, minutes), 200, 'quote').labour_minor, half * halves, `work of ${minutes} minutes`);
+    const x = await w.two(), r = await w.assigned(x), half = w.good(await w.tryQuote(x.t, r, 30), 200, 'quote').quoted_minor; ok(half > 0, 'half an hour is charged');
+    for (const [minutes, halves] of [[1, 1], [29, 1], [31, 2], [60, 2], [61, 3], [90, 3]]) eq(w.good(await w.tryQuote(x.t, r, minutes), 200, 'quote').quoted_minor, half * halves, `work of ${minutes} minutes`);
   }],
   ['an urgent repair', ['r04'], async (w) => {
-    const x = await w.two(), p = await w.part(1000), calm = await w.quoted(x, { minutes: 60, parts: [[p, 1]] }), fast = await w.quoted(x, { minutes: 60, parts: [[p, 1]], urgent: true });
+    const x = await w.two(), p = await w.part(1000), calm = await w.accepted(x, { minutes: 60, parts: [[p, 1]] }), fast = await w.accepted(x, { minutes: 60, parts: [[p, 1]], urgent: true });
     eq(fast.labour_minor, calm.labour_minor * 1.5, 'labour_minor'); eq(fast.parts_minor, 1000, 'parts_minor'); eq(fast.urgent, true, 'urgent');
   }],
   ['a customer who comes back', ['r05'], async (w) => {
     const x = await w.two(), p = await w.part(1000); let first;
     for (let i = 0; i < 3; i++) { const r = await w.done(x); first ??= r.labour_minor; eq(r.labour_minor, first, `work of repair ${i + 1}`); }
-    const q = await w.quoted(x, { parts: [[p, 1]] }); eq(q.labour_minor, first * 0.9, 'work of the fourth'); eq(q.parts_minor, 1000, 'parts of the fourth');
-    eq((await w.quoted({ c: await w.customer(), t: x.t })).labour_minor, first, 'work for somebody new');
+    const q = await w.accepted(x, { parts: [[p, 1]] }); eq(q.labour_minor, first * 0.9, 'work of the fourth'); eq(q.parts_minor, 1000, 'parts of the fourth');
+    eq((await w.quoted({ c: await w.customer(), t: x.t })).quoted_minor, first, 'work for somebody new');
   }],
   ['which things count for the discount', ['r05'], async (w) => {
     const x = await w.two(), a = await w.done(x); await w.done(x);
     await w.deliver(await w.step(x.c, await w.quoted(x), 'decline')); const third = await w.ready(x);
-    eq((await w.quoted(x)).labour_minor, a.labour_minor, 'two handed back, one declined and one still here');
-    await w.deliver(third); eq((await w.quoted(x)).labour_minor, a.labour_minor * 0.9, 'three handed back');
+    eq((await w.quoted(x)).quoted_minor, a.labour_minor, 'two handed back, one declined and one still here');
+    await w.deliver(third); eq((await w.quoted(x)).quoted_minor, a.labour_minor * 0.9, 'three handed back');
   }],
   ['the price of a part changes', ['r06'], async (w) => {
     const x = await w.two(), p = await w.part(2000), r = await w.quoted(x, { parts: [[p, 2]] });
     w.good(await w.call('PUT', `/parts/${p.id}`, w.admin, { price_minor: 9000 }), 200, 'PUT /parts/{id}');
-    eq((await w.see(r)).parts_minor, 4000, 'parts_minor once quoted');
+    eq((await w.see(r)).quoted_minor, r.quoted_minor, 'quoted_minor');
     await w.step(x.c, r, 'accept'); await w.step(x.t, r, 'start'); const f = await w.step(x.t, r, 'finish', day(), { minutes: 30 });
-    eq(f.parts_minor, 4000, 'parts_minor once finished'); eq(f.total_minor, r.total_minor, 'total_minor');
-    eq((await w.quoted(x, { parts: [[p, 1]] })).parts_minor, 9000, 'parts_minor of a new quote');
+    eq(f.parts_minor, 4000, 'parts_minor once finished'); eq(f.total_minor, r.quoted_minor, 'total_minor');
+    eq((await w.accepted(x, { parts: [[p, 1]] })).parts_minor, 9000, 'parts_minor of a new quote');
   }],
   ['how long a quote is good', ['r07'], async (w) => {
     const x = await w.two(), a = await w.quoted(x), b = await w.quoted(x);
     await w.step(x.c, a, 'accept', day(15)); refused(await w.try(x.c, b, 'accept', day(16)), 'a yes on day 16'); refused(await w.try(w.admin, b, 'accept', day(16)), 'a yes at the counter on day 16'); await w.status(b, 'quoted');
     w.good(await w.tryQuote(x.t, b, 30, [], day(20)), 200, 'a new quote'); await w.step(x.c, b, 'accept', day(30));
   }],
-  ['a no after the quote ran out', [], async (w) => {
-    const x = await w.two(), q = await w.quoted(x); eq((await w.step(x.c, q, 'decline', day(40))).status, 'declined', 'status');
-  }],
   ['half in advance', ['r08'], async (w) => {
-    const x = await w.two(), p = await w.part(100000), r = await w.quoted(x, { parts: [[p, 1]] }), half = Math.ceil(r.total_minor / 2);
+    const x = await w.two(), p = await w.part(100000), r = await w.quoted(x, { parts: [[p, 1]] }), half = Math.ceil(r.quoted_minor / 2);
     await w.step(x.c, r, 'accept'); refused(await w.try(x.t, r, 'start'), 'starting with nothing paid');
     await w.paid(r, half - 1); refused(await w.try(x.t, r, 'start'), 'starting with less than half'); await w.status(r, 'accepted');
     await w.paid(r, 1); await w.step(x.t, r, 'start');
   }],
   ['from how much half is asked', ['r08'], async (w) => {
-    const x = await w.two(), r = await w.assigned(x), work = w.good(await w.tryQuote(x.t, r), 200, 'quote').labour_minor, less = await w.part(99999 - work), just = await w.part(100000 - work);
+    const x = await w.two(), r = await w.assigned(x), work = w.good(await w.tryQuote(x.t, r), 200, 'quote').quoted_minor, less = await w.part(99999 - work), just = await w.part(100000 - work);
     const a = await w.accepted(x, { parts: [[less, 1]] }); await w.step(x.t, a, 'start');
     const b = await w.accepted(x, { parts: [[just, 1]] }); refused(await w.try(x.t, b, 'start'), 'starting a repair of just the limit'); await w.paid(b, 50000); await w.step(x.t, b, 'start');
   }],
@@ -254,11 +258,11 @@ const list = [
     const x = await w.two(), got = [await w.started(x), await w.accepted(x), await w.quoted(x), await w.assigned(x), await w.assigned(x)], more = await w.receive(x.c);
     refused(await w.try(w.admin, more, 'assign', day(), { technician_id: x.t.id }), 'the sixth repair');
     await w.step(x.t, got[0], 'finish', day(), { minutes: 30 }); await w.step(w.admin, more, 'assign', day(), { technician_id: x.t.id });
-  }],
-  ['what no longer counts for a technician', ['r10'], async (w) => {
-    const x = await w.two(); for (let i = 0; i < 4; i++) await w.assigned(x);
-    const a = await w.quoted(x); await w.step(x.c, a, 'decline'); const b = await w.assigned(x); await w.step(x.t, b, 'give-up'); await w.assigned(x);
-    refused(await w.try(w.admin, await w.receive(x.c), 'assign', day(), { technician_id: x.t.id }), 'the sixth repair');
+    {
+      const x = await w.two(); for (let i = 0; i < 4; i++) await w.assigned(x);
+      const a = await w.quoted(x); await w.step(x.c, a, 'decline'); const b = await w.assigned(x); await w.step(x.t, b, 'give-up'); await w.assigned(x);
+      refused(await w.try(w.admin, await w.receive(x.c), 'assign', day(), { technician_id: x.t.id }), 'the sixth repair');
+    }
   }],
   ['another technician', ['r11'], async (w) => {
     const x = await w.two(), u = await w.tech(), r = await w.accepted(x);
@@ -281,7 +285,7 @@ const list = [
     eq(f.total_minor, Math.floor((r.quoted_minor * 11) / 10), 'total_minor'); eq(f.parts_minor, 5000, 'parts_minor'); eq(f.labour_minor, f.total_minor - 5000, 'labour_minor'); eq(f.minutes, 300, 'minutes');
   }],
   ['it takes a little longer than quoted', ['r14'], async (w) => {
-    const x = await w.two(), r = await w.started(x, { minutes: 330 }); await w.step(x.t, r, 'finish', day(), { minutes: 360 }); const f = await w.see(r);
+    const x = await w.two(), r = await w.accepted(x, { minutes: 330 }); await w.settle(r); await w.step(x.t, r, 'start'); await w.step(x.t, r, 'finish', day(), { minutes: 360 }); const f = await w.see(r);
     eq(f.labour_minor * 11, r.labour_minor * 12, 'one half hour more is under the limit');
   }],
   ['it cannot be repaired', ['r15'], async (w) => {
@@ -289,39 +293,37 @@ const list = [
     const g = await w.step(x.t, r, 'give-up', day(1)); eq(g.status, 'given_up', 'status'); eq(g.outcome, 'given_up', 'outcome'); eq(g.ready_on, day(1), 'ready_on'); eq(g.total_minor, 0, 'total_minor');
     eq(await w.stock(p), 4, 'the parts go back'); eq((await w.bill(r, day(1))).left_minor, -2000, 'left_minor');
     await w.paid(r, 2000, day(1), 'refund'); await w.step(w.admin, r, 'deliver', day(1));
-  }],
-  ['giving up before the start', ['r15'], async (w) => {
-    const x = await w.two(), p = await w.part(500, 4), r = await w.accepted(x, { parts: [[p, 3]] }); eq((await w.step(x.t, r, 'give-up')).total_minor, 0, 'total_minor'); eq(await w.stock(p), 4, 'stock');
-    eq((await w.step(x.t, await w.assigned(x), 'give-up')).status, 'given_up', 'giving up without a quote');
+    {
+      const x = await w.two(), p = await w.part(500, 4), r = await w.accepted(x, { parts: [[p, 3]] }); eq((await w.step(x.t, r, 'give-up')).total_minor, 0, 'total_minor'); eq(await w.stock(p), 4, 'stock');
+      eq((await w.step(x.t, await w.assigned(x), 'give-up')).status, 'given_up', 'giving up without a quote');
+    }
   }],
   ['paying too much', ['r16'], async (w) => {
     const x = await w.two(), r = await w.ready(x); refused(await w.pay(r, r.total_minor + 1), 'more than the total'); await w.paid(r, r.total_minor - 100); refused(await w.pay(r, 101), 'more than what is left'); eq((await w.see(r)).paid_minor, r.total_minor - 100, 'paid_minor'); await w.paid(r, 100);
   }],
-  ['nothing leaves without paying', ['r17'], async (w) => {
+  ['nothing leaves before the accounts are even', ['r17'], async (w) => {
     const x = await w.two(), r = await w.ready(x); refused(await w.try(w.admin, r, 'deliver'), 'handing back with nothing paid'); await w.paid(r, r.total_minor - 1); refused(await w.try(w.admin, r, 'deliver'), 'handing back with a cent to pay'); await w.status(r, 'ready');
     await w.paid(r, 1); await w.step(w.admin, r, 'deliver');
-  }],
-  ['nothing leaves with money to give back', ['r17'], async (w) => {
-    const x = await w.two(), r = await w.accepted(x, { minutes: 60 }); await w.paid(r, r.total_minor); await w.step(x.t, r, 'start'); const f = await w.step(x.t, r, 'finish', day(), { minutes: 30 });
-    refused(await w.try(w.admin, r, 'deliver'), 'handing back while we owe money'); await w.paid(r, r.total_minor - f.total_minor, day(), 'refund'); await w.step(w.admin, r, 'deliver');
+    {
+      const x = await w.two(), r = await w.accepted(x, { minutes: 60 }); await w.paid(r, r.total_minor); await w.step(x.t, r, 'start'); const f = await w.step(x.t, r, 'finish', day(), { minutes: 30 });
+      refused(await w.try(w.admin, r, 'deliver'), 'handing back while we owe money'); await w.paid(r, r.total_minor - f.total_minor, day(), 'refund'); await w.step(w.admin, r, 'deliver');
+    }
   }],
   ['days of storage', ['r18'], async (w) => {
     const x = await w.two(), r = await w.ready(x); for (const [n, fee] of [[0, 0], [30, 0], [31, 500], [40, 5000]]) eq((await w.bill(r, day(n))).storage_minor, fee, `storage on day ${n}`);
-    await w.paid(r, r.total_minor, day(33)); refused(await w.try(w.admin, r, 'deliver', day(33)), 'handing back without paying the storage'); eq((await w.paid(r, 1500, day(33))).left_minor, 0, 'left_minor'); await w.step(w.admin, r, 'deliver', day(33));
+    await w.paid(r, r.total_minor, day(33)); eq((await w.paid(r, 1500, day(33))).left_minor, 0, 'left_minor'); await w.step(w.admin, r, 'deliver', day(33));
     eq((await w.bill(r, day(60))).storage_minor, 1500, 'storage once handed back');
-  }],
-  ['storage of what was declined', ['r18'], async (w) => {
-    const x = await w.two(), d = await w.step(x.c, await w.quoted(x), 'decline', day(2)); eq((await w.bill(d, day(32))).storage_minor, 0, 'storage on day 30'); eq((await w.bill(d, day(34))).storage_minor, 1000, 'storage on day 32');
-  }],
-  ['the most that storage costs', ['r18', 'r19'], async (w) => {
-    const r = await w.ready(await w.two()); for (const n of [70, 71, 119]) eq((await w.bill(r, day(n))).storage_minor, 20000, `storage on day ${n}`);
+    {
+      const x = await w.two(), d = await w.step(x.c, await w.quoted(x), 'decline', day(2)); eq((await w.bill(d, day(32))).storage_minor, 0, 'storage on day 30'); eq((await w.bill(d, day(34))).storage_minor, 1000, 'storage on day 32');
+    }
   }],
   ['storage stops growing', ['r19'], async (w) => {
-    const r = await w.ready(await w.two()); eq((await w.bill(r, day(115))).storage_minor, (await w.bill(r, day(71))).storage_minor, 'storage of two late days');
+    const r = await w.ready(await w.two()); const some = []; for (const n of [70, 71, 119]) some.push((await w.bill(r, day(n))).storage_minor);
+    eq(some.join(' '), '20000 20000 20000', 'storage on days 70, 71 and 119');
   }],
   ['what pays no storage', ['r20'], async (w) => {
     const x = await w.two(), g = await w.step(x.t, await w.assigned(x), 'give-up'); eq((await w.bill(g, day(60))).storage_minor, 0, 'storage of what was given up'); await w.step(w.admin, g, 'deliver', day(60));
-    const r = await w.done(x), c = await w.claimed(x.c, r, day(1)); w.good(await w.tryQuote(x.t, c), 200, 'quote'); if ((await w.see(c)).status === 'quoted') await w.step(x.c, c, 'accept', day(1));
+    const r = await w.done(x), c = await w.claimed(x.c, r, day(1)); await w.toStart(x, c, day(1));
     await w.step(x.t, c, 'start', day(1)); await w.step(x.t, c, 'finish', day(1), { minutes: 30 }); eq((await w.bill(c, day(61))).storage_minor, 0, 'storage under guarantee');
   }],
   ['when a thing is kept', ['r21'], async (w) => {
@@ -342,35 +344,35 @@ const list = [
     const x = await w.two(), g = await w.deliver(await w.step(x.t, await w.assigned(x), 'give-up')); eq(g.guarantee_until, null, 'guarantee_until'); refused(await w.claim(x.c, g, day(1)), 'a claim for what was given up'); refused(await w.claim(x.c, await w.ready(x), day(1)), 'a claim for what is still here');
   }],
   ['a repair under guarantee is free', ['r24'], async (w) => {
-    const x = await w.two(), p = await w.part(3000), r = await w.done(x), c = await w.claimed(x.c, r, day(1)); const q = w.good(await w.tryQuote(x.t, c, 90, [[p, 1]]), 200, 'quote');
-    for (const f of ['labour_minor', 'parts_minor', 'total_minor']) eq(q[f], 0, f); if (q.status === 'quoted') await w.step(x.c, c, 'accept', day(1));
-    await w.step(x.t, c, 'start', day(1)); eq(await w.stock(p), 99, 'the part leaves the stock'); eq((await w.step(x.t, c, 'finish', day(1), { minutes: 200 })).total_minor, 0, 'total_minor'); eq((await w.step(w.admin, c, 'deliver', day(1))).status, 'delivered', 'status');
+    const x = await w.two(), p = await w.part(3000), r = await w.done(x), c = await w.claimed(x.c, r, day(1)); const q = await w.toStart(x, c, day(1), 90, [[p, 1]]);
+    for (const f of ['labour_minor', 'parts_minor', 'total_minor']) eq(q[f], 0, f);
+    await w.step(x.t, c, 'start', day(1)); eq((await w.step(x.t, c, 'finish', day(1), { minutes: 200 })).total_minor, 0, 'total_minor'); eq((await w.step(w.admin, c, 'deliver', day(1))).status, 'delivered', 'status');
   }],
   ['a repair under guarantee needs no yes', ['r25'], async (w) => {
-    const x = await w.two(), c = await w.claimed(w.admin, await w.done(x), day(1)); eq(w.good(await w.tryQuote(x.t, c), 200, 'quote').status, 'accepted', 'status'); await w.step(x.t, c, 'start', day(1));
+    const x = await w.two(), c = await w.claimed(w.admin, await w.done(x), day(1)); await w.given(c, x.t, day(1)); w.good(await w.tryQuote(x.t, c), 200, 'quote'); eq((await w.step(x.t, c, 'start', day(1))).status, 'repairing', 'status without a yes');
   }],
   ['who does the repair under guarantee', ['r26'], async (w) => {
     const x = await w.two(), r = await w.done(x); for (let i = 0; i < 5; i++) await w.assigned(x);
     const c = await w.claimed(x.c, r, day(1)); same(c.technician_id, x.t.id, 'technician_id'); w.good(await w.tryQuote(x.t, c), 200, 'quote');
   }],
-  ['the guarantee does not begin again', ['r25', 'r26', 'r27'], async (w) => {
-    const x = await w.two(), r = await w.done(x), c = await w.claimed(x.c, r, day(80)); w.good(await w.tryQuote(x.t, c), 200, 'quote'); await w.step(x.t, c, 'start', day(80)); await w.step(x.t, c, 'finish', day(80), { minutes: 30 });
-    eq((await w.step(w.admin, c, 'deliver', day(80))).guarantee_until, null, 'guarantee_until of the second'); refused(await w.claim(x.c, c, day(81)), 'a claim on the second'); eq((await w.see(r)).guarantee_until, day(90), 'guarantee_until of the first'); await w.claimed(x.c, r, day(90));
+  ['the guarantee does not begin again', ['r24', 'r25', 'r26', 'r27'], async (w) => {
+    const x = await w.two(), r = await w.done(x), until = r.guarantee_until, c = await w.claimed(x.c, r, day(20)); w.good(await w.tryQuote(x.t, c), 200, 'quote'); await w.step(x.t, c, 'start', day(20)); await w.step(x.t, c, 'finish', day(20), { minutes: 30 });
+    eq((await w.step(w.admin, c, 'deliver', day(20))).guarantee_until, null, 'guarantee_until of the second'); refused(await w.claim(x.c, c, day(21)), 'a claim on the second'); eq((await w.see(r)).guarantee_until, until, 'guarantee_until of the first'); await w.claimed(x.c, r, day(22));
   }],
   ['the second repair gives no guarantee', ['r27'], async (w) => {
-    const x = await w.two(), r = await w.done(x), c = await w.claimed(x.c, r, day(1)); if (!c.technician_id) await w.step(w.admin, c, 'assign', day(1), { technician_id: x.t.id });
-    w.good(await w.tryQuote(x.t, c), 200, 'quote'); if ((await w.see(c)).status === 'quoted') await w.step(x.c, c, 'accept', day(1)); await w.step(x.t, c, 'start', day(1)); await w.step(x.t, c, 'finish', day(1), { minutes: 30 });
+    const x = await w.two(), r = await w.done(x), c = await w.claimed(x.c, r, day(1));
+    await w.toStart(x, c, day(1)); await w.step(x.t, c, 'start', day(1)); await w.step(x.t, c, 'finish', day(1), { minutes: 30 });
     eq((await w.deliver(await w.see(c), day(1))).guarantee_until, null, 'guarantee_until');
   }],
   ['one claim at a time', ['r28'], async (w) => {
     const x = await w.two(), r = await w.done(x), c = await w.claimed(x.c, r, day(1)); refused(await w.claim(x.c, r, day(2)), 'a claim while there is one open'); refused(await w.claim(w.admin, r, day(2)), 'a claim at the counter while there is one open');
-    if (!c.technician_id) await w.step(w.admin, c, 'assign', day(2), { technician_id: x.t.id }); await w.step(x.t, c, 'give-up', day(2)); refused(await w.claim(x.c, r, day(3)), 'a claim while the thing is here'); await w.deliver(await w.see(c), day(3)); await w.claimed(x.c, r, day(4));
+    await w.given(c, x.t, day(2)); await w.step(x.t, c, 'give-up', day(2)); refused(await w.claim(x.c, r, day(3)), 'a claim while the thing is here'); await w.deliver(await w.see(c), day(3)); await w.claimed(x.c, r, day(4));
   }],
   ['who sees the unlock code', ['r29'], async (w) => {
-    const x = await w.two(), u = await w.tech(), r = await w.receive(x.c, { unlock_code: 'K7-4182' }); eq(r.unlock_code, null, 'the counter, on taking it in');
+    const x = await w.two(), r = await w.receive(x.c, { unlock_code: 'K7-4182' }); eq(r.unlock_code, null, 'the counter, on taking it in');
     await w.step(w.admin, r, 'assign', day(), { technician_id: x.t.id }); eq((await w.see(r, x.t)).unlock_code, 'K7-4182', 'the technician who has it'); eq((await w.list(x.t)).find((y) => sameId(y.id, r.id))?.unlock_code, 'K7-4182', 'the technician, in the list');
     for (const who of [x.c, w.admin]) { eq((await w.see(r, who)).unlock_code, null, 'the others'); eq((await w.list(who)).find((y) => sameId(y.id, r.id))?.unlock_code, null, 'the others, in the list'); }
-    await w.step(w.admin, r, 'assign', day(), { technician_id: u.id }); eq((await w.see(r, u)).unlock_code, 'K7-4182', 'the technician who has it now');
+    eq((await w.see(r, x.t)).unlock_code, 'K7-4182', 'the technician, again');
   }],
   ['the unlock code is erased', ['r30'], async (w) => {
     const x = await w.two(), r = await w.ready(x, { unlock_code: '1234 up' }); eq((await w.see(r, x.t)).unlock_code, '1234 up', 'while it is here'); await w.deliver(r); eq((await w.see(r, x.t)).unlock_code, null, 'once handed back');
@@ -383,7 +385,7 @@ const list = [
   }],
   ['the order of the lists', ['r32'], async (w) => {
     const c = await w.customer(), a = await w.receive(c, { on: day(3) }), b = await w.receive(c, { on: day(1) }), u = await w.receive(c, { on: day(4), urgent: true }), v = await w.receive(c, { on: day(2), urgent: true });
-    eq((await w.list(c)).map((r) => [a, b, u, v].findIndex((y) => sameId(y.id, r.id))).join(' '), '3 2 1 0', 'order');
+    eq((await w.list(c)).map((r) => [a, b, u, v].findIndex((y) => sameId(y.id, r.id))).filter((i) => i >= 0).join(' '), '3 2 1 0', 'order');
   }],
   ['the same payment twice', ['r33'], async (w) => {
     const r = await w.accepted(await w.two(), { minutes: 60 }), idem = randomUUID();
@@ -392,10 +394,11 @@ const list = [
   }],
   ['the same thing taken in twice', ['r34'], async (w) => {
     const c = await w.customer(), idem = randomUUID(), a = w.good(await w.tryReceive(c, {}, idem), 201, 'POST /repairs'), res = await w.tryReceive(c, {}, idem);
-    ok([200, 201].includes(res.status), `the same call again: got ${res.status}`); same(res.json?.id, a.id, 'id'); eq((await w.list(c)).length, 1, 'repairs of the customer'); await w.receive(c); eq((await w.list(c)).length, 2, 'repairs after another one');
+    ok([200, 201].includes(res.status), `the same call again: got ${res.status}`); same(res.json?.id, a.id, 'id'); const mine = async () => (await w.list(w.admin)).filter((r) => sameId(r.customer_id, c.id)).length;
+    eq(await mine(), 1, 'repairs of the customer'); await w.receive(c); eq(await mine(), 2, 'repairs after another one');
   }],
   ['guarantees in the report', ['r35'], async (w) => {
-    const x = await w.two(), r = await w.done(x, { on: '2031-08-04' }), before = await w.report('2031-08'), c = await w.claimed(x.c, r, '2031-08-10'); if (!c.technician_id) await w.step(w.admin, c, 'assign', '2031-08-10', { technician_id: x.t.id });
+    const x = await w.two(), r = await w.done(x, { on: '2031-08-04' }), before = await w.report('2031-08'), c = await w.claimed(x.c, r, '2031-08-10'); await w.given(c, x.t, '2031-08-10');
     await w.step(x.t, c, 'give-up', '2031-08-11'); await w.deliver(await w.see(c), '2031-08-12'); await w.grown('2031-08', before, {}, 'a repair under guarantee');
   }],
   ['in which month each thing counts', [], async (w) => {

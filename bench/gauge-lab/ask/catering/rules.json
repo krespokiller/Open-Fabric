@@ -67,7 +67,7 @@
   },
   {
     "id": "r12",
-    "text": "The deposit, `deposit_minor`, is 30% of the total, half a cent up, and the event is `confirmed` when what was paid reaches it.",
+    "text": "The deposit, `deposit_minor`, is 30% of the total, rounded to the nearest cent and half a cent up, and the event is `confirmed` when what was paid reaches it.",
     "question": "How much is the deposit?",
     "answer": "30% of the total. The event is confirmed when what was paid reaches it."
   },

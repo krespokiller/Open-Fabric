@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r17",
+    "text": "A booking whose deposit has not been paid holds its beds for 24 hours, and after that it counts no more.",
+    "question": "How long is a bed held without paying?",
+    "answer": "24 hours from the booking. Then it is lost and the bed is free."
+  },
+  {
+    "id": "r21",
+    "text": "A booking sent twice by the same caller with the same `Idempotency-Key` header is one booking, and the second call returns the first one.",
+    "question": "What if a booking is sent twice?",
+    "answer": "It is one booking."
+  },
+  {
+    "id": "r03",
+    "text": "The nights of Friday and Saturday cost 20% more.",
+    "question": "Do all nights cost the same?",
+    "answer": "No: the nights of Friday and Saturday cost 20% more."
+  },
+  {
+    "id": "r14",
+    "text": "In a dorm nobody books who is under 18 on the day of arrival.",
+    "question": "Is there a minimum age?",
+    "answer": "18 on the day of arrival, for dorms. Private rooms no."
+  },
+  {
+    "id": "r12",
+    "text": "A private room is for one booking at a time.",
+    "question": "Is a private room shared?",
+    "answer": "No, one booking at a time, also if beds are left."
+  },
+  {
+    "id": "r11",
+    "text": "There are never more people in a room than beds, on any night.",
+    "question": "How many people fit in a room?",
+    "answer": "As many as beds, on each of the nights."
+  },
+  {
+    "id": "r32",
+    "text": "From the day after the arrival, somebody who has not come can be marked as a no-show: we keep the first night and give back the rest.",
+    "question": "What happens with somebody who does not come?",
+    "answer": "From the next day on they can be marked as a no-show. The first night is kept and the rest is given back."
+  },
+  {
+    "id": "r13",
+    "text": "The bed of somebody who leaves is for whoever arrives that same day.",
+    "question": "Can a bed be used on the day somebody leaves?",
+    "answer": "Yes, by somebody who arrives that day."
+  },
+  {
+    "id": "r29",
+    "text": "Who leaves early gets nothing back, and from that day on their beds can be booked.",
+    "question": "What if somebody leaves early?",
+    "answer": "Nothing is given back, and their beds can be booked from that day on."
+  },
+  {
+    "id": "r25",
+    "text": "A bed that has not been cleaned since the last guest is not given to anybody.",
+    "question": "Can a bed be given before it is cleaned?",
+    "answer": "No."
+  },
+  {
+    "id": "r16",
+    "text": "Who has been a no-show twice cannot book again.",
+    "question": "What about those who do not come?",
+    "answer": "After two times they cannot book again."
+  },
+  {
+    "id": "r05",
+    "text": "The 20% of each night and the 10% of the stay are rounded down to a whole pesewa.",
+    "question": "How are those percentages rounded?",
+    "answer": "Down to a whole pesewa: the 20% on each night, and the 10% on the whole stay."
+  }
+]

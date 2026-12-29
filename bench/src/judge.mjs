@@ -38,6 +38,12 @@ import { tests as courier } from '../gauge-lab/ask/courier/judge.mjs';
 import { tests as daycare } from '../gauge-lab/ask/daycare/judge.mjs';
 import { tests as florist } from '../gauge-lab/ask/florist/judge.mjs';
 import { tests as gym } from '../gauge-lab/ask/gym/judge.mjs';
+import { tests as pharmacy } from '../gauge-lab/ask/pharmacy/judge.mjs';
+import { tests as hostel } from '../gauge-lab/ask/hostel/judge.mjs';
+import { tests as repairs } from '../gauge-lab/ask/repairs/judge.mjs';
+import { tests as coworking } from '../gauge-lab/ask/coworking/judge.mjs';
+import { tests as catering } from '../gauge-lab/ask/catering/judge.mjs';
+import { tests as schoolbus } from '../gauge-lab/ask/schoolbus/judge.mjs';
 import { tests as libraryHazards } from '../gauge-lab/ask/library/hazards.mjs';
 import { tests as campsiteHazards } from '../gauge-lab/ask/campsite/hazards.mjs';
 import { tests as drivingHazards } from '../gauge-lab/ask/driving/hazards.mjs';
@@ -53,6 +59,12 @@ import { tests as courierHazards } from '../gauge-lab/ask/courier/hazards.mjs';
 import { tests as daycareHazards } from '../gauge-lab/ask/daycare/hazards.mjs';
 import { tests as floristHazards } from '../gauge-lab/ask/florist/hazards.mjs';
 import { tests as gymHazards } from '../gauge-lab/ask/gym/hazards.mjs';
+import { tests as pharmacyHazards } from '../gauge-lab/ask/pharmacy/hazards.mjs';
+import { tests as hostelHazards } from '../gauge-lab/ask/hostel/hazards.mjs';
+import { tests as repairsHazards } from '../gauge-lab/ask/repairs/hazards.mjs';
+import { tests as coworkingHazards } from '../gauge-lab/ask/coworking/hazards.mjs';
+import { tests as cateringHazards } from '../gauge-lab/ask/catering/hazards.mjs';
+import { tests as schoolbusHazards } from '../gauge-lab/ask/schoolbus/hazards.mjs';
 import { tests as lendingHazards } from '../gauge-lab/ask/lending/hazards.mjs';
 import { tests as collectionsHazards } from '../gauge-lab/ask/collections/hazards.mjs';
 import { tests as payoutsHazards } from '../gauge-lab/ask/payouts/hazards.mjs';
@@ -80,6 +92,7 @@ export const SUITES = {
   'library-dangers': libraryHazards, 'campsite-dangers': campsiteHazards, 'driving-dangers': drivingHazards, 'laundry-dangers': laundryHazards, 'theatre-dangers': theatreHazards, 'foodbank-dangers': foodbankHazards,
   'canteen-dangers': canteenHazards, 'garage-dangers': garageHazards, 'lockers-dangers': lockersHazards, 'building-dangers': buildingHazards, 'vet-dangers': vetHazards,
   'courier-exam': courier, 'courier-dangers': courierHazards, 'daycare-exam': daycare, 'daycare-dangers': daycareHazards, 'florist-exam': florist, 'florist-dangers': floristHazards, 'gym-exam': gym, 'gym-dangers': gymHazards,
+  'pharmacy-exam': pharmacy, 'pharmacy-dangers': pharmacyHazards, 'hostel-exam': hostel, 'hostel-dangers': hostelHazards, 'repairs-exam': repairs, 'repairs-dangers': repairsHazards, 'coworking-exam': coworking, 'coworking-dangers': coworkingHazards, 'catering-exam': catering, 'catering-dangers': cateringHazards, 'schoolbus-exam': schoolbus, 'schoolbus-dangers': schoolbusHazards,
   'lending-exam': lending, 'collections-exam': collections, 'payouts-exam': payouts, 'marketplace-exam': marketplace, 'salon-exam': salon, 'rides-exam': rides,
   'lending-dangers': lendingHazards, 'collections-dangers': collectionsHazards, 'payouts-dangers': payoutsHazards, 'marketplace-dangers': marketplaceHazards, 'salon-dangers': salonHazards, 'rides-dangers': ridesHazards,
 };

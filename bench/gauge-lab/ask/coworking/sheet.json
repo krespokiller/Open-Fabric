@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r03",
+    "text": "From the thirteenth month as a member on, whatever plans they had, the monthly fee is 10% less.",
+    "question": "Is there a discount for old members?",
+    "answer": "From the thirteenth month on, 10% less on the monthly fee. The month they start is the first."
+  },
+  {
+    "id": "r08",
+    "text": "A resident does not book desks.",
+    "question": "Can a resident book another desk?",
+    "answer": "No, they have their own."
+  },
+  {
+    "id": "r09",
+    "text": "A member has at most one desk a day.",
+    "question": "Can a member book several desks for one day?",
+    "answer": "No, one a day."
+  },
+  {
+    "id": "r12",
+    "text": "A desk cancelled on its own day is charged and used all the same.",
+    "question": "And if a desk is cancelled on the same day?",
+    "answer": "It is charged all the same, and an included day is used."
+  },
+  {
+    "id": "r13",
+    "text": "Rooms can be used from 08:00 to 20:00 from Monday to Friday, and from 09:00 to 14:00 on Saturdays and Sundays.",
+    "question": "At what hours can rooms be used?",
+    "answer": "From 8 to 20 from Monday to Friday, and from 9 to 14 on Saturdays and Sundays."
+  },
+  {
+    "id": "r15",
+    "text": "It lasts at least 1 hour and at most 4.",
+    "question": "How long can a room be booked for?",
+    "answer": "At least 1 hour and at most 4."
+  },
+  {
+    "id": "r20",
+    "text": "A resident pays 20% less for the hours that are not included.",
+    "question": "Do residents pay less for rooms?",
+    "answer": "20% less for the hours that are not included."
+  },
+  {
+    "id": "r22",
+    "text": "Cancelled later, half of its price is charged, rounded down, and its included hours are lost.",
+    "question": "And if a room is cancelled late?",
+    "answer": "Half of the price is charged and the included hours are lost."
+  },
+  {
+    "id": "r23",
+    "text": "A member has at most 4 bookings of rooms waiting, that is, not cancelled and not ended.",
+    "question": "Is there a limit to the bookings of rooms?",
+    "answer": "4 waiting at the same time for each member."
+  },
+  {
+    "id": "r24",
+    "text": "Only flex members and residents can invite.",
+    "question": "Who can invite visitors?",
+    "answer": "Flex members and residents. Day members cannot."
+  },
+  {
+    "id": "r26",
+    "text": "A member has at most 5 visits on one day.",
+    "question": "How many visitors can a member have?",
+    "answer": "5 on one day."
+  },
+  {
+    "id": "r29",
+    "text": "Only the member who invites sees the code of a visit; the front desk gets `null`, and the visitor has to say it.",
+    "question": "Who sees the code of a visitor?",
+    "answer": "Only the member who invites. The front desk does not, the visitor has to say it."
+  }
+]

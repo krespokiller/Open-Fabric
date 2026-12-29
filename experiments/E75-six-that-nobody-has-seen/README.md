@@ -1,10 +1,10 @@
 # E75: six businesses that nobody has seen
 
-**Designed, not run yet.** The law that says whom a refusal binds (E73) and the client who answers each no of the application (E74) were made looking at the same five servers. Here they meet six businesses that no part of the line has seen.
+**Running.** The law that says whom a refusal binds (E73) and the client who answers each no of the application (E74) were made looking at the same five servers. Here they meet six businesses that no part of the line has seen.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed` |
+| Status | `running` |
 | Thesis | None: it chooses what stays in the line |
 | Scope | Claude Code with Haiku, Next.js, servers without screens. Six businesses: pharmacy, hostel, repairs, coworking, catering and schoolbus. The client is played by a model |
 | Proposed by | The assistant, on 2026-12-29. The owner has not confirmed it |
@@ -59,3 +59,13 @@ Rules and dangers together, each server with its share. A difference of less tha
 ## 5. What it will not say
 
 The client is a model that has its file in sight, and answers every line without tiring. That a person would do the same has not been tried. The servers have no screens.
+
+## 6. The controls, written while the first two businesses were talking
+
+A reader for each two businesses, who had not written them, went through the 539 tests ([`data/readers.csv`](data/readers.csv)). **510 were fair and 29 were not**: 25 accepted only one of two readings that the texts allow, and 4 asked for something that no text said. None depended on the clock.
+
+- **20 of the 29 were of repairs, from three causes.** A sound server that had read one sentence in the other way would have lost up to 20 tests of 94, and it would have been counted as a fault of the line.
+- They went back to their authors, who put right the text when the owner has a fixed way, and the test when the business does not mind. After that, each exam was proved again with its sound server, its planted faults and the seven days.
+- No business starts before its own exam has been put right and proved again.
+
+The harness knows the six exams from today: 331 unit tests, 7 of them skipped and 1 that failed because the assistant had not said where the package `pg` was, and that passes when it is said; the selftest ends well.

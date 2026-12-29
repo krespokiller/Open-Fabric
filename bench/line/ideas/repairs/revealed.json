@@ -1,0 +1,11 @@
+[
+ {"what": "The header for repeated calls, the four calls that carry it, what identifies each one, and that a refused call is not remembered", "rule": "r33", "near": ["r34"], "why": "Only the technical side can name a header. That it counts once is only in the order"},
+ {"what": "There is an amount for looking at the thing and one for storage", "rule": null, "near": ["r01", "r18", "r19", "r20"], "why": "The exams read them. It gives no figure, no day and no case"},
+ {"what": "There is a call to keep a thing, and a status for it", "rule": "r21", "near": [], "why": "The exams call it. It does not say when it can be done"},
+ {"what": "There is a claim that makes a new repair tied to the first one, and a last day of the guarantee", "rule": null, "near": ["r22", "r23", "r24", "r25", "r26", "r27", "r28"], "why": "The exams call it and read it. It does not say how long, what has it, what it costs nor who does it"},
+ {"what": "The quote is kept apart from the total, and the minutes come again at the end", "rule": null, "near": ["r14"], "why": "Fields. It does not say that the two are tied"},
+ {"what": "Money can be given back, and what is left can be below 0", "rule": null, "near": ["r15", "r16", "r17"], "why": "The exams call it. It gives no limit"},
+ {"what": "What a caller may not see is null, also the unlock code", "rule": null, "near": ["r29", "r30"], "why": "The exams tell null from a missing field. It does not say who sees what"},
+ {"what": "Days are given in the calls and never compared with the clock of the server", "rule": null, "near": ["r13"], "why": "So that no server refuses a day for being past or to come"},
+ {"what": "A thing can be urgent or wet", "rule": null, "near": ["r04", "r23", "r32"], "why": "Fields. It does not say what they change"}
+]

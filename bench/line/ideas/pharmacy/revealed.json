@@ -1,0 +1,85 @@
+[
+ {
+  "what": "The header for repeated calls, the three calls that carry it, what identifies each one, and that a refused call is not remembered",
+  "rule": "r22",
+  "near": [
+   "r23"
+  ],
+  "why": "Only the technical side can name a header. That it counts once is only in the order"
+ },
+ {
+  "what": "A product needs a prescription or not, and an order can carry the id of one",
+  "rule": null,
+  "near": [
+   "r01"
+  ],
+  "why": "Fields that the exams send. It does not say when one is asked for"
+ },
+ {
+  "what": "A prescription has boxes, used boxes and three statuses",
+  "rule": null,
+  "near": [
+   "r04",
+   "r05"
+  ],
+  "why": "Fields. No sum and no limit"
+ },
+ {
+  "what": "Only a pharmacist approves or rejects, and rejecting takes a reason",
+  "rule": null,
+  "near": [
+   "r24"
+  ],
+  "why": "Who makes each call and the field that it takes. It says nothing of who prepares what"
+ },
+ {
+  "what": "A batch has a day on which it expires",
+  "rule": null,
+  "near": [
+   "r07",
+   "r08"
+  ],
+  "why": "A field. It does not say what is done with it"
+ },
+ {
+  "what": "A customer is insured or not, and an order has a part of the insurer, a delivery, what is to pay, what is paid and what is given back",
+  "rule": "r13",
+  "near": [
+   "r11",
+   "r14",
+   "r28",
+   "r29"
+  ],
+  "why": "Names and the sum of them. It gives no amount, no share, no limit and no moment"
+ },
+ {
+  "what": "A driver says that nobody opened, and there is a count of it",
+  "rule": "r27",
+  "why": "The exams call it and read it. It does not say what happens after how many"
+ },
+ {
+  "what": "What a caller may not see is null",
+  "rule": null,
+  "near": [
+   "r31"
+  ],
+  "why": "The exams tell null from a missing field. It does not say who sees what"
+ },
+ {
+  "what": "Any day is accepted as a form, past or to come",
+  "rule": null,
+  "near": [
+   "r02",
+   "r03",
+   "r15",
+   "r16",
+   "r17"
+  ],
+  "why": "So that no server rejects a day as badly formed. Which are refused is only in the order"
+ },
+ {
+  "what": "Bounds of numbers and texts, each product once in a list, what is not asked for is ignored, and lists come whole",
+  "rule": null,
+  "why": "What a field accepts and how the examiners read"
+ }
+]

@@ -127,9 +127,9 @@
   },
   {
     "id": "r22",
-    "text": "What we repaired has a guarantee from the day it is handed back, of 90 days for a phone and 180 for an appliance, and that last day still counts.",
+    "text": "What we repaired has a guarantee until the 90th day after it is handed back for a phone, and until the 180th for an appliance, that day included.",
     "question": "Is there a guarantee?",
-    "answer": "From the day it is handed back, 90 days for a phone and 180 for an appliance, the last day included."
+    "answer": "Until day 90 after it is handed back for a phone and day 180 for an appliance, that day included."
   },
   {
     "id": "r23",
@@ -145,7 +145,7 @@
   },
   {
     "id": "r25",
-    "text": "It needs no yes: once quoted it is `accepted`.",
+    "text": "It needs no yes: once quoted it can be started.",
     "question": "Does the customer have to accept a repair under guarantee?",
     "answer": "No, as soon as the technician has said what it takes it can be started."
   },
