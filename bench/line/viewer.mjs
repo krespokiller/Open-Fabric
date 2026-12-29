@@ -1,0 +1,56 @@
+// Somebody who looks at each picture of the application as the person who uses it, and has to answer for each one. eyes.mjs leaves the pictures.
+//   node viewer.mjs --look DIR --out FILE [--model haiku] [--max-cost-usd 0.4] [--batch 4] [--only REGEX]
+// A program sees what is cut or painted badly, and not that "480 a 1320" is not an hour. Who made the screens looks at all of them at once and lets it pass. Here no picture goes without an answer, as in noes.mjs.
+// FILE is what a session with requests/touch.md puts right. Only the pictures of a phone.
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parseArgs } from 'node:util';
+import { voice } from './voice.mjs';
+
+/** The pictures of a phone. The one without a page is the page where they begin, which is there with its own name too. */
+export const pictures = (files) => files.filter((f) => /-phone-.+\.png$/.test(f) && !/-phone-\.png$/.test(f)).sort();
+/** `{ file, came, lines }` for each picture that was answered. */
+export const readViews = (text, files) => text.split(/^##\s+/m).slice(1).flatMap((part) => {
+  const [head, ...rest] = part.split('\n'), file = files.filter((f) => head.includes(f.slice(0, -4))).sort((a, b) => b.length - a.length)[0]; if (!file) return [];
+  const lines = rest.map((l) => l.match(/^\s*[-*]\s+(.*\S)/)?.[1]).filter(Boolean).filter((l) => !/^(nothing|nada)\b/i.test(l));
+  return [{ file, came: rest.find((l) => /^\s*came for/i.test(l))?.replace(/^\s*came for:?\s*/i, '').trim() ?? '', lines }];
+});
+
+const WHO = `You are shown pictures of an application on a phone, before it is given to the client who asked for it. In each one you are the person whose name begins the name of the file, in the middle of an ordinary day: you do not know how it is made and you have never seen it. Open each picture with Read, one by one, and read every word and every figure that is in it before you answer.
+
+For each picture, this and nothing else:
+
+## the name of the file
+came for: what this person came to this page to know or to do, in a few words
+- one line for each thing that is wrong, with the words of the screen between quotes and what it should say or be
+
+What is wrong is what such a person would stumble on, laugh at or not believe:
+- a figure that nobody writes like that: an hour, a date, an amount, a percentage or a name as the machine keeps it
+- a word of the machine, or of the ones who made it
+- the same thing said twice
+- what they came for is not there, or is under something that matters less
+- something that says nothing, or does not say who, how much or until when, when they would ask
+- they have to write by hand what could be chosen
+- it asks again for what it already knows
+- there is nothing in it, so nobody can tell whether it is right
+
+Do not speak of colours nor of taste, and do not say what is good. If there is nothing wrong, write "- nothing".`;
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  const { values: v } = parseArgs({ options: { look: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '0.4' }, batch: { type: 'string', default: '4' }, only: { type: 'string' } } });
+  if (!v.look || !v.out) { console.error('usage: node viewer.mjs --look DIR --out FILE'); process.exit(2); }
+  const dir = path.resolve(v.look), all = pictures(fs.readdirSync(dir)).filter((f) => !v.only || new RegExp(v.only).test(f)), size = Number(v.batch), { say, spent } = voice(v.model, Number(v['max-cost-usd']), { folder: dir }), views = [], blind = [];
+  const batches = []; for (let i = 0; i < all.length; i += size) batches.push(all.slice(i, i + size));
+  const one = async (files) => {
+    let left = files;
+    for (let n = 0; n < 3 && left.length; n++) { const got = readViews(await say(WHO, `The pictures are in this folder: ${left.join(', ')}`), left); views.push(...got); left = left.filter((f) => !got.some((g) => g.file === f)); }
+    blind.push(...left);
+  };
+  await Promise.all([0, 1, 2].map(async () => { while (batches.length) await one(batches.shift()); })); // three at once: one after another, 48 pictures take ten minutes
+  if (blind.length > all.length / 5) throw new Error(`no answer for ${blind.join(', ')}`);
+  views.sort((x, y) => (x.file < y.file ? -1 : 1));
+  const page = (x) => `## ${x.file.slice(0, -4)}\n\nThey came for: ${x.came}\n\n${x.lines.map((l) => `- ${l}`).join('\n') || '- nothing'}`;
+  fs.writeFileSync(v.out, `# What people saw\n\nEach one looked at their pages on a phone, on an ordinary day.\n\n${views.map(page).join('\n\n')}\n`);
+  console.log(`${views.length} pictures, ${views.reduce((a, x) => a + x.lines.length, 0)} things, ${views.filter((x) => !x.lines.length).length} with nothing, ${blind.length ? `NOBODY SAW ${blind.join(', ')}, ` : ''}$${spent.costUsd.toFixed(3)}`);
+}

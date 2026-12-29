@@ -14,7 +14,7 @@ import { Spotlight, spotlight } from '@mantine/spotlight';
 import { IconArrowLeft, IconChevronRight, IconCircleCheck, IconDots, IconLogout, IconMoon, IconSearch, IconSun } from '@tabler/icons-react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
-import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { createContext, isValidElement, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { LOOK, themeOf, type Look } from './theme';
 
 export { LOOK, type Look } from './theme';
@@ -142,6 +142,9 @@ export function Pick({ label, find, value, onChange, ...rest }: { label: string;
     onChange={(v) => onChange(seen.find((c) => c.value === v) ?? null)} renderOption={({ option }) => { const c = seen.find((x) => x.value === option.value); return <div><Text size="sm" fw={550}>{option.label}</Text>{c?.hint ? <Text size="xs" c="dimmed">{c.hint}</Text> : null}</div>; }} />;
 }
 
+// A button already says what it does: on a phone the name of its column is not put before it ("Editar Editar").
+const presses = (cell: ReactNode): boolean => isValidElement<{ onClick?: unknown; children?: ReactNode }>(cell) && (cell.type === Button || !!cell.props.onClick || [cell.props.children].flat().some((x) => presses(x as ReactNode)));
+
 /** The first column is the name of the row, and the whole row opens it. right: a figure; on a phone it takes its name with it. side: goes to the right on a phone. hidden: only on a wide screen. Four columns are plenty. */
 export type Column<T> = { label: string; cell: (row: T) => ReactNode; right?: boolean; side?: boolean; hidden?: boolean };
 /** rows is null while they come: the same rows are drawn in grey, so nothing jumps when they arrive. */
@@ -158,7 +161,7 @@ export function Records<T>({ rows, columns, id, open, empty, more, label }: { ro
       </Table></Table.ScrollContainer></div>
       <div className="of-cards" role="list" aria-label={label}>{seen.map((r, k) => {
         if (!r) return <div key={k} className="of-card">{grey(0, '60%')}{grey(1, '35%')}</div>;
-        const inside = <Group justify="space-between" wrap="nowrap" align="flex-start"><div style={{ minWidth: 0 }}><Text component="div" fw={600}>{first.cell(r)}</Text>{others.filter((c) => !c.side && !c.hidden).map((c) => <Text key={c.label} component="div" size="sm" c="dimmed">{c.right ? `${c.label} ` : null}{c.cell(r)}</Text>)}</div><Stack gap={2} align="flex-end" style={{ flexShrink: 0 }}>{others.filter((c) => c.side).map((c) => <div key={c.label}>{c.cell(r)}</div>)}</Stack></Group>;
+        const inside = <Group justify="space-between" wrap="nowrap" align="flex-start"><div style={{ minWidth: 0 }}><Text component="div" fw={600}>{first.cell(r)}</Text>{others.filter((c) => !c.side && !c.hidden).map((c) => <Text key={c.label} component="div" size="sm" c="dimmed">{c.right && !presses(c.cell(r)) ? `${c.label} ` : null}{c.cell(r)}</Text>)}</div><Stack gap={2} align="flex-end" style={{ flexShrink: 0 }}>{others.filter((c) => c.side).map((c) => <div key={c.label}>{c.cell(r)}</div>)}</Stack></Group>;
         return <div key={id(r)} role="listitem">{open ? <Link className="of-card" href={open(r)}>{inside}</Link> : <div className="of-card">{inside}</div>}</div>;
       })}</div>
       {more ? <Group justify="center" p="sm"><Button variant="subtle" onClick={more}>{say(lang, 'Ver más', 'More')}</Button></Group> : null}

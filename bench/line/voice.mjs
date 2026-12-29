@@ -41,14 +41,15 @@ export function voices(model, clientModel, limit) {
   return { say: a.say, answer: b.say, spent: { get calls() { return a.spent.calls + b.spent.calls; }, get costUsd() { return a.spent.costUsd + b.spent.costUsd; }, get clientCostUsd() { return b.spent.costUsd; } } };
 }
 
-export function voice(model, limit) {
+// `folder`: it can besides read the files of that folder, and has no other tool.
+export function voice(model, limit, { folder } = {}) {
   const empty = '/var/tmp/ofline/empty', spent = { calls: 0, costUsd: 0 };
   fs.mkdirSync(empty, { recursive: true });
   // who: what it is and what it does goes as the system prompt, in place of the one of the coding agent. What it reads goes as the message.
   async function say(who, reads) {
     if (spent.costUsd >= limit) throw new Error(`the talk reached its limit of ${limit} dollars`);
-    const command = cli.command({ model, maxCostUsd: limit }).concat('--system-prompt', who).flatMap((a, i, all) => (a === who ? [a] : all[i - 1] === '--tools' ? [''] : a === '--allowedTools' || all[i - 1] === '--allowedTools' ? [] : [a]));
-    const run = await runSandboxed(command, { cwd: empty, env, input: reads, timeoutMs: 600000, hide: [...repoFolders(), path.join(os.homedir(), '.claude', 'projects')] });
+    const command = cli.command({ model, maxCostUsd: limit }).concat('--system-prompt', who).flatMap((a, i, all) => (a === who ? [a] : all[i - 1] === '--tools' ? [folder ? 'Read' : ''] : a === '--allowedTools' ? (folder ? [a] : []) : all[i - 1] === '--allowedTools' ? (folder ? ['Read'] : []) : [a]));
+    const run = await runSandboxed(command, { cwd: folder ?? empty, env, input: reads, timeoutMs: 600000, hide: [...repoFolders(), path.join(os.homedir(), '.claude', 'projects')] });
     const r = cli.readResult(run.stdout.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } }));
     if (!r) throw new Error(`no answer: ${run.stderr.slice(-300)}`);
     spent.costUsd += r.costUsd || 0; spent.calls++;

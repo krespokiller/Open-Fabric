@@ -1,6 +1,6 @@
 // The first version of the line, with one command: from an order to an application with its screens.
 //   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080]
-// server (one session, E49) -> what is left of the order, until nothing is (four at most) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it).
+// server (one session, E49) -> what is left of the order, until nothing is (four at most) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it) -> touch (somebody looks at each picture, viewer.mjs, and what they say is put right).
 // Nobody goes on by saying that they have finished: after each station the gate (gate.mjs) builds and starts what they left on an empty database. If it stays closed, a session mends it, up to two times. From the screens on, it also looks at each page as each person (eyes.mjs).
 // The order comes from the door (person.mjs). If it stops, the same command goes on from the last station that ended. Nothing is ever deleted.
 // A session whose money, time or head runs out hands over to a fresh one, up to two times. OUT/line.json says what each cost.
@@ -35,7 +35,7 @@ async function station(name, request, add) {
   work(name, request, add);
   for (let n = 1; ; n++) {
     const pass = path.join(path.dirname(project), 'gate.json');
-    if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), /^[23]-/.test(name) && path.join(path.dirname(project), 'look')) }, null, 2));
+    if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), /^[234]-/.test(name) && path.join(path.dirname(project), 'look')) }, null, 2));
     const { fails } = JSON.parse(fs.readFileSync(pass, 'utf8'));
     console.log(`${name}: the gate ${fails.length ? `stays closed (${fails.map((f) => f.step).join('; ')})` : 'opens'}`);
     if (!fails.length) return;
@@ -83,4 +83,8 @@ for (const s of screens ?? []) s.name = String(s.name ?? '').normalize('NFD').re
 if (!Array.isArray(screens) || !screens.length || screens.length > 4 || !screens.every((s) => s.name && s.who?.trim() && s.does?.trim())) throw new Error('SCREENS.json is not what the line can read');
 for (const [i, s] of screens.entries()) await station(`2-${i + 1}-${s.name}`, (read('screens') + read('pieces')).replaceAll('@@WHO@@', () => s.who).replaceAll('@@DOES@@', () => s.does));
 await station('3-finish', read('finish'));
+// Who made the screens lets pass what anybody sees. So somebody looks at each picture that the gate left, as the person who uses it, and a session puts right what they say.
+const seen = path.join(out, '4-touch.SEEN.md');
+if (!fs.existsSync(seen) && spawnSync('node', ['viewer.mjs', '--look', path.join(path.dirname(project), 'look'), '--out', seen, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error('nobody could look at the pictures');
+await station('4-touch', read('touch'), `SEEN.md=${seen},interface/look.mjs=${path.join(piece('interface'), 'look.mjs')}`);
 console.log(`MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`);
