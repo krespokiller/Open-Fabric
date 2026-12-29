@@ -76,4 +76,20 @@ The first two conditions hold and the third does not: `laundry-asked` had to ris
 
 That it harms nobody and wins 1.5 points for 0.14 dollars is what E75 had already said. Whether that is worth its place is another question, with another rule, and it was not the one of this trial.
 
-Where the refusal of laundry was lost, in the list, in the answer or in the correction, is being read.
+## 7. Where it was lost, 2026-12-29
+
+The same reader followed the refusal of laundry through the station.
+
+| Step | |
+| --- | --- |
+| The list | It was there, in plain words, in three lines of 46 |
+| **The client** | **"I never thought of it", the three times.** The talk says nothing of it, and the one sentence of theirs that covers it is wide and its example points the other way |
+| The correction | It obeyed: "never thought of it" means that it stays and is written down |
+
+With the three checks taken out by hand, that server scores 85% in three runs. The cause is right, and what was wrong was to suppose that the client would strike it out. In vet and repairs the refusal contradicts something that the client had said in so many words; here it only goes beyond something vague.
+
+**Section 1 is corrected.** Of the 168 tests, the client's reading wins 55 (33%) and not 84. 48 of them are in vet, where the station was tuned: without vet, 7 of 107 (7%). The other three figures of that table are judgements of the same kind, and none has been tried.
+
+The 6 tests won in driving are the doing of the correction, the same in two runs. The 1 won and 2 lost in laundry are chance: they hang from a day that is drawn.
+
+**The exam has a part in it too.** The 35 tests do not ask about this refusal. They need it not to be there, because they live several days in one minute, and whether it may be there rests on one vague sentence of the client. An owner in their senses could keep that refusal. So a fall of 40 points came from one decision that nobody had made, and not from forty faults. From here on, two things are proposed: a trial says, beside the tests lost, **how many causes** they have; and what an exam needs in order to be able to walk is said in the annex that every arm receives.

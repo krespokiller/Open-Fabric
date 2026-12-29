@@ -71,3 +71,7 @@ Laundry stopped before it began, because what was set aside for theatre left no 
 
 - One build in each arm. The spread of the five differences is 9.3 points, so the error of their mean is 4.2: that the questions do harm is not shown either.
 - The client is played by a model.
+
+## 9. Added on 2026-12-29: why laundry fell
+
+A reader put every fault right in copies until both servers passed everything ([`causes.csv`](data/causes.csv)). In `asked`, **one cause takes 35 of the 40 tests lost**: a refusal about dates that the builder added and nobody asked for. The tests do not ask about it; they cannot walk if it is there, and the order that the builder had does not settle whether it may be ([E81](../E81-the-noes-of-ten-servers/README.md), section 7). So the 17.4 points are one decision and not many faults, and they say little of the four questions. The verdict does not change: the other four rise 2.6, under the 3 of the rule.

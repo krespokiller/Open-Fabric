@@ -1,5 +1,5 @@
 business,tests,born,day,noes,two,story,kind
-laundry-asked,35,builder,no,yes,yes,no,a refusal of dates that nobody asked for
+laundry-asked,35,builder,no,no,yes,no,a refusal of dates that nobody asked for
 laundry-asked,4,new answer,no,no,no,no,a lowest amount read as a refusal
 laundry-both,3,workshop,no,no,no,no,closed days that the client never gave (chance)
 laundry-law,7,builder slip,yes,no,yes,no,a field of the annex left out
