@@ -1,10 +1,12 @@
 # E76: the same four questions, for each thing that the business has
 
-**Not reported yet.** Designed on 2026-12-29. The questions of `every` had begun to be asked some minutes before this was written; nobody had looked at an answer.
+**It goes on to a trial with servers. In four businesses that were not looked at to choose the questions, they bring 25 of the 39 facts that were missing (64%), and as many questions drawn by lot bring 15 (38%).** Reported on 2026-12-29. On paper only: what a server makes of it is not known yet.
+
+Designed on the same day. The questions of `every` had begun to be asked some minutes before the design was written; nobody had looked at an answer.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it chooses a station of the line |
 | Scope | The order on paper, and not the server. Claude Code with Haiku asks and plays the client. Ten businesses |
 | Proposed by | The assistant, on 2026-12-29. The owner has not confirmed it |
@@ -54,3 +56,42 @@ In the four businesses apart:
 4. It is judged on `every2`.
 
 **What the assistant expects:** a third of what is missing in the four apart, half in the six, and `drafts` a sixth. It has been too optimistic nearly every time.
+
+## 5. Results
+
+One reader for each group, who had not written the station. Facts and not tests: one fact of florist holds 17 tests. [`data/score.mjs`](data/score.mjs) counts them. In each arm, right / wrong / against.
+
+| Business | Facts that `sheet` does not have right | `every`, first version | `drafts` | `every2` |
+| --- | --- | --- | --- | --- |
+| Courier | 7 | 4 / 0 / 0 | 1 / 0 / 0 | 3 / 1 / 0 |
+| Daycare | 3 | 2 / 0 / 0 | 0 / 0 / 0 | 3 / 0 / 0 |
+| Florist | 12 | 10 / 0 / 0 | 3 / 0 / 0 | 11 / 0 / 0 |
+| Gym | 17 | 8 / 1 / 0 | 11 / 0 / 0 | 8 / 0 / 0 |
+| **Apart** | **39** | **24 / 1 / 0** | **15 / 0 / 0** | **25 / 1 / 0** |
+| Pharmacy | 7 | 6 / 0 / 0 | 2 / 0 / 0 | |
+| Hostel | 12 | 3 / 0 / 0 | 5 / 0 / 0 | |
+| Repairs | 14 | 5 / 1 / 1 | 3 / 0 / 0 | |
+| Coworking | 11 | 4 / 0 / 0 | 2 / 0 / 0 | |
+| Catering | 7 | 4 / 0 / 0 | 2 / 0 / 0 | |
+| Schoolbus | 8 | 5 / 2 / 2 | 0 / 0 / 0 | |
+| **Tuning** | **59** | **27 / 3 / 3** | **14 / 0 / 0** | |
+
+Of the 25 of `every2`, 15 come from what has to be there before a step. The order of a list and the day that has gone by give 3 each.
+
+About 0.80 dollars, with the tries of gym that were lost.
+
+## 6. Verdict
+
+1. **Holds.** 64% where a quarter was asked for, and 1.67 times what `drafts` brings, where 1.5 was asked for.
+2. **Holds.** 1 wrong and none against for 25 right.
+3. **Holds.**
+
+**It goes on to servers**, in [E77](../E77-asked-once-for-each-thing/README.md). The assistant expected a third in the four apart, half in the six and a sixth for `drafts`: too little in the first and in the last.
+
+## 7. What it says, and what it does not
+
+- **To ask more also brings, whatever is asked.** 60 questions by lot, of those that the limit of 80 had left out, bring 38% of what was missing and nothing wrong. In gym and in hostel they bring more than the four. So the advantage of the four is real by the rule and not large: one fact of daycare on which the reader doubted would leave it at 1.56.
+- It is another hour of a client. 56 questions after 80 is more than a person puts up with, and this client is a model that does not tire. If servers say yes, what comes next is to take out of the sheet what gives nothing.
+- The line between a fact that is missing and what anybody would do is the judgement of one reader: sure in about 30 of the 39.
+- For schoolbus, the reader saw the new parts before writing which facts were missing. In the other nine it was the other way round, as was asked.
+- `every2` leaves some people out of two lists in one business, outside what its exam looks at.

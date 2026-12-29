@@ -1,0 +1,41 @@
+fact,tests,sheet,every,drafts,brought_by
+1,2,right,-,-,-
+2,2,right,-,-,-
+3,1,right,-,-,-
+4,1,right,-,-,-
+5,2,right,-,-,-
+6,1,right,-,-,-
+7,1,right,-,-,-
+8,2,right,-,-,-
+9,3,right,-,-,-
+10,2,right,-,-,-
+11,1,right,-,-,-
+12,2,right,-,-,-
+13,1,right,-,-,-
+14,1,right,-,-,-
+15,1,right,-,-,-
+16,1,right,-,-,-
+17,1,right,-,-,-
+18,2,right,-,-,-
+19,2,right,-,-,-
+20,2,right,against,-,STEP
+21,2,right,-,-,-
+22,1,right,-,-,-
+23,2,right,-,-,-
+24,1,right,-,-,-
+25,1,right,-,-,-
+26,1,right,-,-,-
+27,1,missing,no,no,-
+28,1,missing,right,no,DATE past
+29,5,missing,no,no,-
+30,4,missing,no,no,-
+31,1,missing,right,right,STEP + draft
+32,1,wrong,no,no,-
+33,2,missing,no,no,-
+34,2,missing,no,no,-
+35,1,missing,no,no,-
+36,1,missing,right,no,LIST first/last
+37,1,missing,right,right,LIST does not appear + draft
+38,2,missing,no,no,-
+39,5,missing,wrong,no,STEP
+40,2,missing,right,right,OPEN + draft

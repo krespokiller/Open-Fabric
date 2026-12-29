@@ -1,0 +1,37 @@
+fact,tests,sheet,every,drafts,brought_by
+1,1,right,-,-,-
+2,17,missing,right,no,every: DATE past
+3,1,right,-,-,-
+4,1,missing,right,no,every: DATE to come
+5,1,right,-,-,-
+6,4,right,-,-,-
+7,5,right,-,-,-
+8,2,right,-,-,-
+9,1,missing,right,no,every: STEP
+10,2,right,-,-,-
+11,2,right,-,-,-
+12,1,right,-,-,-
+13,1,right,-,-,-
+14,1,missing,right,no,every: STEP
+15,4,right,-,-,-
+16,4,right,-,-,-
+17,2,right,-,-,-
+18,1,right,-,-,-
+19,1,right,-,-,-
+20,1,right,-,-,-
+21,1,missing,right,right,every: STEP; drafts: a draft
+22,2,missing,right,no,every: OPEN
+23,1,missing,right,no,every: STEP
+24,1,missing,no,no,-
+25,2,missing,right,no,every: OPEN
+26,1,right,-,-,-
+27,2,right,-,-,-
+28,1,right,-,-,-
+29,1,right,-,-,-
+30,2,right,-,-,-
+31,4,missing,right,right,every: LIST does not appear; drafts: a draft
+32,3,right,-,-,-
+33,6,right,-,-,-
+34,2,wrong,no,right,drafts: a draft
+35,2,right,-,-,-
+36,1,missing,right,no,every: LIST first/last
