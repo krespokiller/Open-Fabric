@@ -10,6 +10,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { gate, report } from './gate.mjs';
+import { heaps, unanswered, written } from './viewer.mjs';
 
 const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' } } });
 if (!v.order || !v.out || !v['pg-admin-url']) { console.error('usage: node make.mjs --order FILE --out DIR --pg-admin-url URL'); process.exit(2); }
@@ -35,7 +36,7 @@ async function station(name, request, add) {
   work(name, request, add);
   for (let n = 1; ; n++) {
     const pass = path.join(path.dirname(project), 'gate.json');
-    if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), /^[234]-/.test(name) && path.join(path.dirname(project), 'look')) }, null, 2));
+    if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), /^[2-5]-/.test(name) && path.join(path.dirname(project), 'look')) }, null, 2));
     const { fails } = JSON.parse(fs.readFileSync(pass, 'utf8'));
     console.log(`${name}: the gate ${fails.length ? `stays closed (${fails.map((f) => f.step).join('; ')})` : 'opens'}`);
     if (!fails.length) return;
@@ -84,7 +85,16 @@ if (!Array.isArray(screens) || !screens.length || screens.length > 4 || !screens
 for (const [i, s] of screens.entries()) await station(`2-${i + 1}-${s.name}`, (read('screens') + read('pieces')).replaceAll('@@WHO@@', () => s.who).replaceAll('@@DOES@@', () => s.does));
 await station('3-finish', read('finish'));
 // Who made the screens lets pass what anybody sees. So somebody looks at each picture that the gate left, as the person who uses it, and a session puts right what they say.
-const seen = path.join(out, '4-touch.SEEN.md');
+// Each thing has a number and gets an answer. What has none goes to the next session, and at the end once more.
+const seen = path.join(out, '4-seen.json');
 if (!fs.existsSync(seen) && spawnSync('node', ['viewer.mjs', '--look', path.join(path.dirname(project), 'look'), '--out', seen, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error('nobody could look at the pictures');
-await station('4-touch', read('touch'), `SEEN.md=${seen},interface/look.mjs=${path.join(piece('interface'), 'look.mjs')}`);
+let left = [];
+const touch = async (name, views) => {
+  const file = path.join(out, `${name}.SEEN.md`); fs.writeFileSync(file, written(views));
+  await station(name, read('touch'), `SEEN.md=${file},interface/look.mjs=${path.join(piece('interface'), 'look.mjs')}`);
+  const answers = path.join(project, 'TOUCHED.md'), text = fs.existsSync(answers) ? fs.readFileSync(answers, 'utf8') : ''; left.push(...unanswered(views, text));
+  console.log(`${name}: ${views.reduce((a, x) => a + x.lines.length, 0)} things, ${unanswered(views, text).reduce((a, x) => a + x.lines.length, 0)} without an answer`);
+};
+for (const [i, h] of heaps(JSON.parse(fs.readFileSync(seen, 'utf8'))).entries()) await touch(`4-touch-${i + 1}`, h);
+if (left.length) { const again = left; left = []; for (const [i, h] of heaps(again).entries()) await touch(`5-touch-${i + 1}`, h); }
 console.log(`MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`);

@@ -1,6 +1,6 @@
 This application is built and works. `BRIEF.md` is the order it was built from. Some people have looked at its screens as those who would use them all day, and `SEEN.md` is what they said.
 
-Put right what is in `SEEN.md`. For each point ask first why it bothers a person, and correct that everywhere it happens, and not only on the screen they named. When what is missing on a screen is not sent by the server, add it there, without changing what the server already answers to others. If a point is wrong for this business, leave it and say why at the end.
+Put right what is in `SEEN.md`. **Each point has a number, and each number gets an answer**, in `TOUCHED.md`, which you begin empty: `number. done: what you changed` or `number. left: why`. Write it as you go, and not from memory at the end. What has no number there counts as not done, and somebody else will have to come. For each point ask first why it bothers a person, and correct that everywhere it happens, and not only on the screen they named. When what is missing on a screen is not sent by the server, add it there, without changing what the server already answers to others. If a point is wrong for this business, leave it and say why at the end.
 
 `interface/` holds the finished pieces that the screens are built with: read `interface/README.md` again before you draw anything.
 

@@ -1,15 +1,21 @@
 // Somebody who looks at each picture of the application as the person who uses it, and has to answer for each one. eyes.mjs leaves the pictures.
-//   node viewer.mjs --look DIR --out FILE [--model haiku] [--max-cost-usd 0.4] [--batch 4] [--only REGEX]
+//   node viewer.mjs --look DIR --out FILE.json [--model haiku] [--max-cost-usd 0.4] [--batch 4] [--only REGEX]
 // A program sees what is cut or painted badly, and not that "480 a 1320" is not an hour. Who made the screens looks at all of them at once and lets it pass. Here no picture goes without an answer, as in noes.mjs.
-// FILE is what a session with requests/touch.md puts right. Only the pictures of a phone.
+// What they say goes in heaps to sessions with requests/touch.md (make.mjs). Only the pictures of a phone.
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
 import { voice } from './voice.mjs';
 
-/** The pictures of a phone. The one without a page is the page where they begin, which is there with its own name too. */
-export const pictures = (files) => files.filter((f) => /-phone-.+\.png$/.test(f) && !/-phone-\.png$/.test(f)).sort();
+/** The pictures of a phone, each page once: two people who see the same page find the same things in it. The one without a page is the page where they begin, which is there with its own name too. */
+export const pictures = (files) => { const pages = new Set(); return files.filter((f) => /-phone-.+\.png$/.test(f)).sort().filter((f) => { const p = f.slice(f.indexOf('-phone-') + 7).replace(/\d+/g, '#'); if (pages.has(p)) return false; pages.add(p); return true; }); };
+/** In heaps that one session can answer whole, page by page and without cutting a page: one session was given 196 things, did a third and did not say which. */
+export const heaps = (views, most = 35) => views.filter((x) => x.lines.length).reduce((all, x) => { const last = all.at(-1); if (last && last.reduce((a, y) => a + y.lines.length, 0) + x.lines.length <= most) last.push(x); else all.push([x]); return all; }, []);
+/** What a session is given. Each thing has its number in the whole. */
+export const written = (views) => `# What people saw\n\nEach one looked at their pages on a phone, on an ordinary day.\n\n${views.map((x) => `## ${x.file.slice(0, -4)}\n\nThey came for: ${x.came}\n\n${x.lines.map((l) => `${l.n}. ${l.text}`).join('\n')}`).join('\n\n')}\n`;
+/** The numbers without an answer in TOUCHED.md. */
+export const unanswered = (views, text) => { const said = new Set([...text.matchAll(/^\W*(\d+)\W/gm)].map((m) => Number(m[1]))); return views.map((x) => ({ ...x, lines: x.lines.filter((l) => !said.has(l.n)) })).filter((x) => x.lines.length); };
 /** `{ file, came, lines }` for each picture that was answered. */
 export const readViews = (text, files) => text.split(/^##\s+/m).slice(1).flatMap((part) => {
   const [head, ...rest] = part.split('\n'), file = files.filter((f) => head.includes(f.slice(0, -4))).sort((a, b) => b.length - a.length)[0]; if (!file) return [];
@@ -50,7 +56,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   await Promise.all([0, 1, 2].map(async () => { while (batches.length) await one(batches.shift()); })); // three at once: one after another, 48 pictures take ten minutes
   if (blind.length > all.length / 5) throw new Error(`no answer for ${blind.join(', ')}`);
   views.sort((x, y) => (x.file < y.file ? -1 : 1));
-  const page = (x) => `## ${x.file.slice(0, -4)}\n\nThey came for: ${x.came}\n\n${x.lines.map((l) => `- ${l}`).join('\n') || '- nothing'}`;
-  fs.writeFileSync(v.out, `# What people saw\n\nEach one looked at their pages on a phone, on an ordinary day.\n\n${views.map(page).join('\n\n')}\n`);
+  let n = 0; for (const x of views) x.lines = x.lines.map((text) => ({ n: ++n, text }));
+  fs.writeFileSync(v.out, JSON.stringify(views, null, 1));
   console.log(`${views.length} pictures, ${views.reduce((a, x) => a + x.lines.length, 0)} things, ${views.filter((x) => !x.lines.length).length} with nothing, ${blind.length ? `NOBODY SAW ${blind.join(', ')}, ` : ''}$${spent.costUsd.toFixed(3)}`);
 }
