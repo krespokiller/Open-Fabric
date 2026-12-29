@@ -1,0 +1,3 @@
+pharmacy-exam: 55 of 57, fails t40 t47
+pharmacy-dangers: 32 of 32
+seconds 12

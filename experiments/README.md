@@ -86,7 +86,7 @@ Each folder holds one record. The rules are in [`docs/method.md`](../docs/method
 | [E76](E76-the-same-four-for-each-thing/README.md) | 2026-12-29 | None | Reported | It goes on to servers: they bring 64% of the facts that were missing in four businesses apart, and as many drawn by lot 38% | On paper: four questions that are the same in every business, asked once for each list, thing and step, against as many drawn by lot. Proposed by the assistant |
 | [E77](E77-asked-once-for-each-thing/README.md) | 2026-12-29 | None | Reported | Not taken by its rule: from 83.7% to 88.8% in ten businesses, but 0.9 points in the four that had no part in choosing the questions | The four questions of E76, now in servers: ten pairs against the line with the law. Proposed by the assistant |
 | [E78](E78-five-that-did-not-choose/README.md) | 2026-12-29 | None | Running | | The four questions, in five businesses that had no part in choosing them. Proposed by the assistant |
-| [E79](E79-turns-that-a-program-puts-in/README.md) | 2026-12-29 | None | Running | | A program puts in 28 written servers the turns for those who press at the same time, without a model |
+| [E79](E79-turns-that-a-program-puts-in/README.md) | 2026-12-29 | None | Reported | Not taken: 3 tests won and 1 lost in the 24 servers that decide, and 10 won in the four where the cause had been found | A program puts in 28 written servers the turns for those who press at the same time, without a model |
 
 **Parked on 2026-11-29.** By the owner's decision, E05, E06, E07, E08, E09, E10 and E13 are not worked on until E12, E14 and E11 report. Their records and theses keep their status. The order of work is in [`docs/roadmap.md`](../docs/roadmap.md#now).
 

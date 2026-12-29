@@ -1,0 +1,3 @@
+catering-exam: 50 of 60, fails t07 t15 t23 t25 t41 t42 t48 t49 t51 t59
+catering-dangers: 30 of 31, fails h31
+seconds 11

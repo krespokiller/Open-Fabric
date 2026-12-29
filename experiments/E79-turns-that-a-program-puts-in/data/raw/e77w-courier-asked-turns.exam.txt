@@ -1,0 +1,3 @@
+courier-exam: 45 of 53, fails t19 t20 t21 t28 t35 t36 t44 t51
+courier-dangers: 26 of 31, fails h03 h05 h10 h23 h31
+seconds 11
