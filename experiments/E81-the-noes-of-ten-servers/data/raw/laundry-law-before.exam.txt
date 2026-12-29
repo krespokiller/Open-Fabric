@@ -1,0 +1,2 @@
+laundry-exam: 40 of 64, fails t08 t10 t11 t12 t15 t20 t21 t22 t28 t29 t38 t39 t42 t45 t46 t51 t52 t53 t55 t56 t57 t61 t62 t63
+laundry-dangers: 24 of 28, fails h02 h03 h16 h24

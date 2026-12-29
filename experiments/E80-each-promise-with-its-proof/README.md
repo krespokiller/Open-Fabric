@@ -57,3 +57,13 @@ One application, whose faults were known to who wrote the station. That it works
 ## 6. Changed before any result, 2026-12-29
 
 The first heap was of 20 promises, and the station was stopped after it (0.25 dollars, which count). The session proved 12, among them two real faults that it put right, gave a reason for one, and **said nothing of the other 7**: the same hole that the station was made to close. So the heaps are of 10, the gate does not open for a number without an answer, a proof can begin on a phone in which nobody has gone in, and a heap that does not pass the gate after two mends is left out and counted as not kept, in place of stopping the line. It begins again from the application of before, with the same list.
+
+## 7. The instrument was corrected on the way, 2026-12-29
+
+After the first twenty, the model that judges had taken 8 of 20, and its reasons were read. Some were faults of the instrument, and one was a finding:
+
+- It was not given the files that the proofs share, and it refused four because it could not read them. Now they go with them.
+- A list of 600 apartments was one picture so tall that nothing could be read. Now a page goes in pieces.
+- **12 of the 20 proofs went to the screen by writing its address**, which hides that there may be no way to get there. Now whoever is already in cannot do it.
+
+The twenty were run again on foot, without another session: 8 go through, the model takes the 8, and the other 12 wait. From here each promise is tried once before any is tried twice. What was spent before counts: the limit of 3 dollars is for all of it.

@@ -1,10 +1,10 @@
 # E81: the noes of ten servers that are already made
 
-**Running.** Designed on 2026-12-29, before any of its sessions.
+**Not taken by its rule: the server that had fallen does not rise.** Laundry goes from 58.7% to 57.6%. The nine others go from 88.4% to 89.9%, and none falls.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it qualifies a station of the line |
 | Scope | The ten servers of [E78](../E78-five-that-did-not-choose/README.md), five businesses, two of each. Claude Code with Haiku, one stack, the client played by a model |
 | Proposed by | The assistant, design and rule. The owner has not confirmed it |
@@ -49,3 +49,31 @@ and `laundry-asked` rises by 15 points or more. It is an insurance: what is aske
 ## 4. Limits known beforehand
 
 The five businesses were used by the first trials of the line. One correction for each server. That a client who is a person marks the same lines as this one is not known.
+
+## 5. Results, 2026-12-29
+
+| Server | Before | After | Points | Won | Lost | Noes read | Should not be |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| **Laundry, the one that fell** | 58.7% | 57.6% | **-1.1** | 1 | 2 | 46 | 6 |
+| Laundry, the other | 69.6% | 71.7% | 2.2 | 4 | 2 | 52 | 6 |
+| Campsite, asked | 90.7% | 90.7% | 0.0 | 0 | 0 | 64 | 4 |
+| Campsite, law | 90.7% | 90.7% | 0.0 | 0 | 0 | 60 | 2 |
+| Driving, asked | 89.9% | 91.0% | 1.1 | 1 | 0 | 42 | 2 |
+| Driving, law | 84.3% | 91.0% | 6.7 | 6 | 0 | 35 | 2 |
+| Lockers, asked | 89.2% | 92.8% | 3.6 | 3 | 0 | 11 | 1 |
+| Lockers, law | 88.0% | 88.0% | 0.0 | 1 | 1 | 23 | 2 |
+| Theatre, asked | 97.7% | 97.7% | 0.0 | 0 | 0 | 29 | 2 |
+| Theatre, law | 95.3% | 95.3% | 0.0 | 0 | 0 | 20 | 0 |
+| **Mean of the nine** | **88.4%** | **89.9%** | **1.5** | 16 | 3 | | |
+
+1.39 dollars. In one session (theatre, law) a command was killed for lack of memory; its server does not change.
+
+The marks of before are of the same hour as the ones of after. Three are not those of E78 (laundry twice, driving once), because some tests depend on the day or are won and lost by themselves.
+
+## 6. Verdict
+
+The first two conditions hold and the third does not: `laundry-asked` had to rise 15 points and falls 1.1. **It stays out of the line as an insurance.** The assistant expected 80%, and the reader had judged that the client would strike out that refusal: a judgement about what a check would see is not the check.
+
+That it harms nobody and wins 1.5 points for 0.14 dollars is what E75 had already said. Whether that is worth its place is another question, with another rule, and it was not the one of this trial.
+
+Where the refusal of laundry was lost, in the list, in the answer or in the correction, is being read.

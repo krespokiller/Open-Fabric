@@ -1,0 +1,10 @@
+laundry-asked 46 noes shown, 560 words; 32 are theirs, 6 should not be, 8 nobody asked for, $0.034
+laundry-law 52 noes shown, 703 words; 36 are theirs, 6 should not be, 10 nobody asked for, $0.031
+lockers-law 23 noes shown, 318 words; 14 are theirs, 2 should not be, 7 nobody asked for, $0.015
+campsite-law 60 noes shown, 928 words; 57 are theirs, 2 should not be, 1 nobody asked for, $0.035
+theatre-asked 29 noes shown, 411 words; 24 are theirs, 2 should not be, 3 nobody asked for, $0.016
+driving-asked 42 noes shown, 569 words; 38 are theirs, 2 should not be, 2 nobody asked for, $0.024
+driving-law 35 noes shown, 478 words; 31 are theirs, 2 should not be, 2 nobody asked for, $0.016
+lockers-asked 11 noes shown, 171 words; 8 are theirs, 1 should not be, 2 nobody asked for, $0.006
+campsite-asked 64 noes shown, 857 words; 56 are theirs, 4 should not be, 4 nobody asked for, $0.032
+theatre-law 20 noes shown, 259 words; 20 are theirs, 0 should not be, 0 nobody asked for, $0.010

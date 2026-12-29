@@ -20,7 +20,7 @@ export default async ({ as, nobody, outside }) => {
 };
 ```
 
-- It does by pressing and writing whatever the person does. It does not call addresses of the server in their place, and it does not touch the database. `outside('/address', { method, headers, body })` is only for what in real life comes from another system: the notice of a bank, an answer that arrives by WhatsApp.
+- It does by pressing and writing whatever the person does, and it gets to each screen from the first one by what is there to be pressed: `goto` is refused to whoever is already in, because a screen without a way in does not exist. It does not call addresses of the server in their place, and it does not touch the database. `outside('/address', { method, headers, body })` is only for what in real life comes from another system: the notice of a bank, an answer that arrives by WhatsApp.
 - `nobody()` gives a phone in which nobody has gone in: what the promise says of going in is done from there.
 - It makes for itself what it needs, and it can run again on the same day: all of them run one after the other, on one database that begins with `npm run seed`, and also those of other numbers that are already there. Do not break them.
 - If the person has no name in the data, or is another one of the same kind, add them to `npm run seed` and to `checks/enter.mjs`. Whatever has to have happened days ago is in the seed too.

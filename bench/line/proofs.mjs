@@ -10,11 +10,17 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 const PHONE = { width: 390, height: 844 };
 export const numbersOf = (dir) => (fs.existsSync(dir) ? fs.readdirSync(dir).map((f) => f.match(/^(\d+)\.mjs$/)?.[1]).filter(Boolean).map(Number).sort((a, b) => a - b) : []);
 
-async function picture(page, file) {
-  const tall = await page.evaluate(() => document.documentElement.scrollHeight);
+// What is on the screen, in pieces that can be read. A list of 600 in one picture was a strip in which nobody read a word.
+const PIECE = 1600;
+async function picture(page, name) {
+  const { tall, at } = await page.evaluate(() => ({ tall: document.documentElement.scrollHeight, at: window.scrollY })), files = [];
   if (tall > PHONE.height) { await page.setViewportSize({ width: PHONE.width, height: Math.min(tall, 6000) }); await page.waitForTimeout(150); }
-  await page.screenshot({ path: file, fullPage: true });
+  const from = tall <= 3 * PIECE ? [0, PIECE, 2 * PIECE].filter((y) => y === 0 || y < tall) : [0, ...(at > PIECE / 2 ? [Math.max(0, at - 400)] : [])];
+  for (const y of from) { const file = `${name}${y ? `-from-${y}` : ''}.png`; await page.screenshot({ path: file, fullPage: true, clip: { x: 0, y, width: PHONE.width, height: Math.min(PIECE, tall - y) || PIECE } }); files.push(path.basename(file)); }
+  return files;
 }
+// A person presses, and does not write addresses: the first proofs went by the address to screens that had no way in.
+const onFoot = (page) => { page.goto = async () => { throw new Error('a person does not write addresses: get there by pressing what is on the screen, and if there is no way, build it'); }; return page; };
 
 /** `{ n, ok, said, pictures }` for each proof, one after the other on the same database, as a day goes by. */
 export async function prove(project, base, { only, out, seconds = 90 } = {}) {
@@ -29,12 +35,12 @@ export async function prove(project, base, { only, out, seconds = 90 } = {}) {
       const file = path.join(dir, `${n}.mjs`), open = [], pictures = []; let clock;
       const fresh = async (storageState) => { const c = await browser.newContext({ locale, viewport: PHONE, hasTouch: true, storageState }), page = await c.newPage(); page.setDefaultTimeout(12000); open.push(page); return page; };
       const as = async (name) => {
-        if (inside.has(name)) { const page = await fresh(inside.get(name)); await page.goto(base); await page.waitForTimeout(600); return page; }
-        const page = await fresh(); await enter(page, name, base); await page.waitForTimeout(600); inside.set(name, await page.context().storageState()); return page;
+        if (inside.has(name)) { const page = await fresh(inside.get(name)); await page.goto(base); await page.waitForTimeout(600); return onFoot(page); }
+        const page = await fresh(); await enter(page, name, base); await page.waitForTimeout(600); inside.set(name, await page.context().storageState()); return onFoot(page);
       };
-      const nobody = async () => { const page = await fresh(); await page.goto(base); return page; };
+      const nobody = async () => { const page = await fresh(); await page.goto(base); return onFoot(page); };
       const outside = (address, init) => fetch(new URL(address, base), init);
-      const keep = async (pages) => { if (out) for (const p of pages.slice(0, 3)) { const f = `${n}-${pictures.length + 1}.png`; await picture(p, path.join(out, f)).then(() => pictures.push(f), () => {}); } };
+      const keep = async (pages) => { if (out) for (const [i, p] of pages.slice(0, 3).entries()) { await picture(p, path.join(out, `${n}-${i + 1}`)).then((f) => pictures.push(...f), () => {}); } };
       try {
         if (!fs.existsSync(file)) throw new Error(`there is no checks/promises/${n}.mjs`);
         const { default: run } = await import(`${pathToFileURL(file).href}?${Date.now()}`);

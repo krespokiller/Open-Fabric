@@ -105,7 +105,7 @@ const proving = async (name, some) => {
   const proofs = path.join(path.dirname(project), 'proofs'), said = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : ''), verdicts = path.join(out, `${name}.json`), dir = path.join(project, 'checks', 'promises');
   const shown = fs.existsSync(proofs) ? fs.readdirSync(proofs) : [], tried = some.filter((p) => fs.existsSync(path.join(dir, `${p.n}.mjs`))).map((p) => ({ ...p, pictures: shown.filter((f) => f.startsWith(`${p.n}-`)) }));
   if (tried.length && !fs.existsSync(verdicts)) {
-    for (const p of tried) fs.copyFileSync(path.join(dir, `${p.n}.mjs`), path.join(proofs, `${p.n}.mjs`));
+    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.mjs') && (!/^\d+\.mjs$/.test(x) || tried.some((p) => x === `${p.n}.mjs`)))) fs.copyFileSync(path.join(dir, f), path.join(proofs, f)); // with what they share
     const l = path.join(out, `${name}.tried.json`); fs.writeFileSync(l, JSON.stringify(tried));
     if (spawnSync('node', ['promises.mjs', '--judge', proofs, '--list', l, '--out', verdicts, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error(`nobody has judged ${name}`);
   }
@@ -114,9 +114,13 @@ const proving = async (name, some) => {
   fs.writeFileSync(path.join(out, 'kept.json'), JSON.stringify(list.promises.map((p) => ({ ...p, ...state.get(p.n) })), null, 1));
   const not = some.filter((p) => !state.get(p.n).kept && !state.get(p.n).left).map((p) => ({ ...p, why: state.get(p.n).why }));
   console.log(`${name}: ${some.length} promises, ${some.filter((p) => state.get(p.n).kept).length} kept, ${not.length} not, ${some.length - not.length - some.filter((p) => state.get(p.n).kept).length} left with a reason`);
+  // A proof that was not taken is put beside: the gate does not ask for it until somebody has done it well.
+  const beside = path.join(project, 'checks', 'not-taken'); for (const p of not) { const f = path.join(dir, `${p.n}.mjs`); if (fs.existsSync(f)) { fs.mkdirSync(beside, { recursive: true }); fs.renameSync(f, path.join(beside, `${p.n}.mjs`)); } }
   return not;
 };
-for (const [i, h] of heapsOf(list.promises).entries()) { const not = await proving(`3-prove-${i + 1}`, h); if (not.length) await proving(`3-prove-${i + 1}-again`, not); }
+// First each one once, and then what was not taken: if the money ends, it ends on the second time and not on what nobody has tried.
+const back = []; for (const [i, h] of heapsOf(list.promises).entries()) back.push(...await proving(`3-prove-${i + 1}`, h));
+for (const [i, h] of heapsOf(back, 15).entries()) await proving(`3-prove-back-${i + 1}`, h);
 if (v.until === 'prove') { console.log(`MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`); process.exit(0); }
 // Who made the screens lets pass what anybody sees. So somebody looks at each picture that the gate left, as the person who uses it, and a session puts right what they say.
 // Each thing has a number and gets an answer. What has none goes to the next session, and at the end once more.
