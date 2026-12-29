@@ -21,10 +21,12 @@ export async function eyes(project, base, { out, most = 14 } = {}) {
   const { chromium } = createRequire(import.meta.url)('playwright'), { people, enter } = await import(`${pathToFileURL(file).href}?${Date.now()}`);
   if (!Array.isArray(people) || !people.length || typeof enter !== 'function') return [{ step: 'Nobody can look at the screens', command, said: 'It has to export `people`, a list of names, and `enter(page, name, base)`' }];
   const browser = await chromium.launch(), fails = [];
+  // In the language of the page: otherwise the fields of dates and files speak English, and who looks believes that it is a fault of the application.
+  const lang = await fetch(base).then((r) => r.text()).then((t) => t.match(/<html[^>]*\blang="([\w-]+)"/)?.[1]).catch(() => null), locale = lang === 'es' ? 'es-CO' : lang || 'en-US';
   try {
     // The people go in at the same time; the phone and the computer of one person, one after the other, because a second code can cancel the first.
     await Promise.all(people.map(async (who) => { for (const [device, viewport] of [['phone', { width: 390, height: 844 }], ['computer', { width: 1280, height: 800 }]]) {
-      const page = await (await browser.newContext({ viewport, hasTouch: device === 'phone' })).newPage(); let where = `${who} ${device} /`; page.setDefaultTimeout(15000);
+      const page = await (await browser.newContext({ locale, viewport, hasTouch: device === 'phone' })).newPage(); let where = `${who} ${device} /`; page.setDefaultTimeout(15000);
       page.on('pageerror', (e) => found.push({ rule: 'broken', what: `the page fails: ${e.message.slice(0, 160)}`, where }));
       page.on('response', (r) => { if (r.status() >= 500) found.push({ rule: 'broken', what: `${r.request().method()} ${new URL(r.url()).pathname} answers ${r.status()}`, where }); });
       try { await enter(page, who, base); } catch (e) { fails.push({ step: `${who} cannot go in, on a ${device}`, command, said: e.message }); await page.context().close(); continue; }

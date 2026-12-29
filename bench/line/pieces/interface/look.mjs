@@ -16,7 +16,11 @@ export async function look(page, name, { out = 'look', quiet = false, root = pro
   const axe = axeOf(root);
   fs.mkdirSync(out, { recursive: true });
   await page.waitForTimeout(400);
+  // The window as tall as the page: otherwise the bar of the bottom comes out in the middle of the picture, over what is there.
+  const wide = page.viewportSize(), tall = await page.evaluate(() => document.documentElement.scrollHeight);
+  if (wide && tall > wide.height) { await page.setViewportSize({ width: wide.width, height: Math.min(tall, 6000) }); await page.waitForTimeout(150); }
   await page.screenshot({ path: path.join(out, `${name}.png`), fullPage: true });
+  if (wide && tall > wide.height) await page.setViewportSize(wide);
   const found = await page.evaluate(inspect);
   if (!axe) found.push({ rule: 'blind', what: 'axe-core is not installed in the project: nobody has looked at whether it can be used without seeing it' });
   if (axe) {
@@ -52,7 +56,8 @@ async function inspect() {
   for (const e of all.filter((x) => own(x))) {
     const t = own(e);
     if (/\b(undefined|NaN|null|\[object)\b/.test(t)) add('raw', `"${cut(t)}"`);
-    else if (/[0-9a-f]{8}-[0-9a-f]{4}-|\d{4}-\d\d-\d\dT|\b[a-z]+_[a-z_]+\b/.test(t)) add('raw', `it is a code for machines: "${cut(t)}"`);
+    else if (/[0-9a-f]{8}-[0-9a-f]{4}-|\d{4}-\d\d-\d\dT|\b[a-z]+_[a-z_]+\b|\bseed\b/.test(t)) add('raw', `it is a code for machines: "${cut(t)}"`);
+    else if (/(?<![\w-])(19|20)\d\d-(0[1-9]|1[0-2])(-[0-3]\d)?(?![\w-])/.test(t)) add('raw', `a date as a machine keeps it: "${cut(t)}". Write it with the name of the month`);
     else if (/¡|!$/.test(t)) add('words', `it shouts: "${cut(t)}"`);
     if (/inválid|es obligatorio|por favor|lo sentimos|exitosamente|está seguro|ha ocurrido un error|procesad/i.test(t)) add('words', `words of a machine: "${cut(t)}". Say what happened and what to do`);
     if (/\p{Lu}{4,}\s+\p{Lu}{3,}/u.test(t) || (getComputedStyle(e).textTransform === 'uppercase' && words(t))) add('words', `all in capitals: "${cut(t)}"`);

@@ -86,15 +86,19 @@ for (const [i, s] of screens.entries()) await station(`2-${i + 1}-${s.name}`, (r
 await station('3-finish', read('finish'));
 // Who made the screens lets pass what anybody sees. So somebody looks at each picture that the gate left, as the person who uses it, and a session puts right what they say.
 // Each thing has a number and gets an answer. What has none goes to the next session, and at the end once more.
-const seen = path.join(out, '4-seen.json');
+// Twice: the second time they look at what the first one left, and they find what was behind it.
+for (const round of ['', 'again-']) {
+const seen = path.join(out, `4-${round}seen.json`);
 if (!fs.existsSync(seen) && spawnSync('node', ['viewer.mjs', '--look', path.join(path.dirname(project), 'look'), '--out', seen, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error('nobody could look at the pictures');
 let left = [];
 const touch = async (name, views) => {
   const file = path.join(out, `${name}.SEEN.md`); fs.writeFileSync(file, written(views));
-  await station(name, read('touch'), `SEEN.md=${file},interface/look.mjs=${path.join(piece('interface'), 'look.mjs')}`);
+  await station(name, read('touch'), `SEEN.md=${file},${['look.mjs', 'index.tsx', 'interface.css'].map((f) => `interface/${f}=${path.join(piece('interface'), f)}`)}`); // the pieces are of the line: what was put right in them since then comes in here
   const answers = path.join(project, 'TOUCHED.md'), text = fs.existsSync(answers) ? fs.readFileSync(answers, 'utf8') : ''; left.push(...unanswered(views, text));
   console.log(`${name}: ${views.reduce((a, x) => a + x.lines.length, 0)} things, ${unanswered(views, text).reduce((a, x) => a + x.lines.length, 0)} without an answer`);
 };
-for (const [i, h] of heaps(JSON.parse(fs.readFileSync(seen, 'utf8'))).entries()) await touch(`4-touch-${i + 1}`, h);
-if (left.length) { const again = left; left = []; for (const [i, h] of heaps(again).entries()) await touch(`5-touch-${i + 1}`, h); }
+const views = JSON.parse(fs.readFileSync(seen, 'utf8')); if (round) for (const x of views) for (const l of x.lines) l.n += 1000; // TOUCHED.md still has the numbers of the first time
+for (const [i, h] of heaps(views).entries()) await touch(`4-${round}touch-${i + 1}`, h);
+if (left.length) { const again = left; left = []; for (const [i, h] of heaps(again).entries()) await touch(`5-${round}touch-${i + 1}`, h); }
+}
 console.log(`MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`);

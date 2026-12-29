@@ -11,6 +11,7 @@ What makes it good:
 - A person who has never seen it knows what to do next, and is told in plain words what happened when something is refused.
 - Each page is for one thing and has its own address: one can go back, and send it to somebody. Never all the forms one after the other, nor a wall of buttons that open them.
 - It asks for nothing that the system can put by itself, and it takes the fewest steps.
+- What somebody has chosen stays chosen on the next page: which house, which branch, which month. Otherwise they pay for another one and do not notice.
 - It works on a narrow phone and on a wide screen, with the keyboard alone, and for somebody who hears the screen read aloud.
 - It never shows as done something that the server did not do.
 
