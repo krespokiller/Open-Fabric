@@ -1,6 +1,6 @@
 // The first version of the line, with one command: from an order to an application with its screens.
 //   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080] [--have PROJECT]     --have: the application is already made, and only what comes after the finish is done. --until prove: it stops there
-// server (one session, E49) -> what is left of the order, until nothing is (four at most) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it) -> prove (each promise of the order has a proof that does it on the screens, and somebody who has not built it says whether it was kept, promises.mjs) -> touch (somebody looks at each picture, viewer.mjs, and what they say is put right).
+// server (one session, E49) -> what is left of the order, until nothing is (four at most) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it) -> break and repair (somebody tries to break it, and somebody else puts right what they saw) -> prove (each promise of the order has a proof that does it on the screens, and somebody who has not built it says whether it was kept, promises.mjs) -> touch (somebody looks at each picture, viewer.mjs, and what they say is put right).
 // Nobody goes on by saying that they have finished: after each station the gate (gate.mjs) builds and starts what they left on an empty database. If it stays closed, a session mends it, up to two times. From the screens on, it also looks at each page as each person (eyes.mjs).
 // The order comes from the door (person.mjs). If it stops, the same command goes on from the last station that ended. Nothing is ever deleted.
 // A session whose money, time or head runs out hands over to a fresh one, up to two times. OUT/line.json says what each cost.
@@ -88,8 +88,10 @@ if (!Array.isArray(screens) || !screens.length || screens.length > 4 || !screens
 for (const [i, s] of screens.entries()) await station(`2-${i + 1}-${s.name}`, (read('screens') + read('pieces')).replaceAll('@@WHO@@', () => s.who).replaceAll('@@DOES@@', () => s.does));
 await station('3-finish', read('finish'));
 }
+// The order says what has to happen, and not what must never happen. So one session tries to break what the others believe finished, and another puts right what it saw (E46, E82).
+await station('3-break', read('break')); await station('3-repair', read('repair'));
 // Two stations were told to go through the order sentence by sentence, and nobody saw whether they did. So each promise has a number and a proof that does it on the screens, the gate runs them all,
-// and a model that has not built it says whether the client would take it as kept. What it does not take goes once to another session, with the reason.
+// and a model that has not built it says whether the client would take it as kept. That is written down and sends nothing back: of 23 that it refused and could be compared, 21 worked (E80).
 const promises = path.join(out, 'promises.json');
 if (!fs.existsSync(promises) && spawnSync('node', ['promises.mjs', '--order', path.resolve(v.order), '--out', promises, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error('nobody has listed the promises');
 const list = JSON.parse(fs.readFileSync(promises, 'utf8')), state = new Map();
@@ -100,7 +102,7 @@ const proving = async (name, some) => {
   try { await station(name, read('prove'), `PROMISES.md=${file},checks/prove.mjs=${path.join(here, 'proofs.mjs')}`, some.map((p) => p.n)); } catch (e) {
     if (!/the gate stays closed/.test(e.message)) throw e;
     project = before; for (const p of some) if (!state.get(p.n)) state.set(p.n, { kept: false, why: 'what the session left did not pass the gate' });
-    console.log(`${name}: ${some.length} promises, the gate did not open, and the line goes on from what there was`); return [];
+    console.log(`${name}: ${some.length} promises, the gate did not open, and the line goes on from what there was`); return;
   }
   const proofs = path.join(path.dirname(project), 'proofs'), said = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : ''), verdicts = path.join(out, `${name}.json`), dir = path.join(project, 'checks', 'promises');
   const shown = fs.existsSync(proofs) ? fs.readdirSync(proofs) : [], tried = some.filter((p) => fs.existsSync(path.join(dir, `${p.n}.mjs`))).map((p) => ({ ...p, pictures: shown.filter((f) => f.startsWith(`${p.n}-`)) }));
@@ -114,13 +116,8 @@ const proving = async (name, some) => {
   fs.writeFileSync(path.join(out, 'kept.json'), JSON.stringify(list.promises.map((p) => ({ ...p, ...state.get(p.n) })), null, 1));
   const not = some.filter((p) => !state.get(p.n).kept && !state.get(p.n).left).map((p) => ({ ...p, why: state.get(p.n).why }));
   console.log(`${name}: ${some.length} promises, ${some.filter((p) => state.get(p.n).kept).length} kept, ${not.length} not, ${some.length - not.length - some.filter((p) => state.get(p.n).kept).length} left with a reason`);
-  // A proof that was not taken is put beside: the gate does not ask for it until somebody has done it well.
-  const beside = path.join(project, 'checks', 'not-taken'); for (const p of not) { const f = path.join(dir, `${p.n}.mjs`); if (fs.existsSync(f)) { fs.mkdirSync(beside, { recursive: true }); fs.renameSync(f, path.join(beside, `${p.n}.mjs`)); } }
-  return not;
 };
-// First each one once, and then what was not taken: if the money ends, it ends on the second time and not on what nobody has tried.
-const back = []; for (const [i, h] of heapsOf(list.promises).entries()) back.push(...await proving(`3-prove-${i + 1}`, h));
-for (const [i, h] of heapsOf(back, 15).entries()) await proving(`3-prove-back-${i + 1}`, h);
+for (const [i, h] of heapsOf(list.promises).entries()) await proving(`3-prove-${i + 1}`, h);
 if (v.until === 'prove') { console.log(`MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`); process.exit(0); }
 // Who made the screens lets pass what anybody sees. So somebody looks at each picture that the gate left, as the person who uses it, and a session puts right what they say.
 // Each thing has a number and gets an answer. What has none goes to the next session, and at the end once more.
