@@ -3,8 +3,9 @@
 import { createHash, createHmac, timingSafeEqual } from 'node:crypto';
 
 export type State = 'waiting' | 'received' | 'refused' | 'returned';
-/** What the application understands, whoever the provider is. `amount` is whole, in the smallest unit, as text. */
-export type Notice = { id: string; state: State; amount: string; currency: string; reference: string; at: string | null };
+/** What the application understands, whoever the provider is. The money comes in the two ways, as text, and there is no plain `amount` on purpose: an application that kept pesos read the cents, and each payment counted a hundred times.
+ *  `inUnits`: '70000' is 70,000 pesos. `inCents`: '7000000' is the same, in the smallest unit of that currency. Use the one that your tables keep. */
+export type Notice = { id: string; state: State; inUnits: string; inCents: string; currency: string; reference: string; at: string | null };
 
 export type Signature =
   | { kind: 'secret'; header: string }
@@ -68,7 +69,7 @@ export function translate(p: Provider, body: unknown): Reading {
   if (raw && currency && amount === null) problems.push(`amount: "${raw.slice(0, 40)}" cannot be read as money`);
   const when = get('at'), stamp = /^\d{10}$/.test(when) ? Number(when) * 1000 : /^\d{13}$/.test(when) ? Number(when) : Date.parse(when);
   if (problems.length) return { problems };
-  return { notice: { id, state: state as State, amount: amount as string, currency, reference, at: when && Number.isFinite(stamp) ? new Date(stamp).toISOString() : null } };
+  return { notice: { id, state: state as State, inUnits: whole(amount as string, currency).replace(/\.0+$/, ''), inCents: amount as string, currency, reference, at: when && Number.isFinite(stamp) ? new Date(stamp).toISOString() : null } };
 }
 
 const same = (a: string, b: string) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length > 0 && x.length === y.length && timingSafeEqual(x, y); };
@@ -151,7 +152,7 @@ export async function receive(pool: Pool, p: Provider, raw: string, apply: (quer
     // Two at the same moment: the second waits here until the first has ended, and then finds it.
     await query('SELECT pg_advisory_xact_lock(hashtextextended($1, 7205302))', [`${p.name} ${notice.id}`]);
     const before = (await query("SELECT state, notice FROM provider_notices WHERE provider = $1 AND notice_id = $2 AND outcome = 'done' ORDER BY n", [p.name, notice.id])).rows;
-    const other = before.find((r) => ['amount', 'currency', 'reference'].some((k) => r.notice[k] !== (notice as any)[k]));
+    const other = before.find((r) => ['inCents', 'currency', 'reference'].some((k) => r.notice[k] !== (notice as any)[k]));
     if (other) { const problems = ['the same notice had come with another amount, currency or reference']; await keep('clash', notice, problems); await query('COMMIT'); return { outcome: 'clash', notice, problems }; }
     if (before.some((r) => r.state === notice.state)) { if (from) await query('DELETE FROM provider_notices WHERE n = $1', [from]); await query('COMMIT'); return { outcome: 'seen', notice }; }
     // "It is on its way" can arrive after "it has arrived". It is noted, and it takes nothing back.
@@ -174,10 +175,10 @@ const fill = (x: unknown, v: Record<string, string>): unknown => (typeof x === '
   ? (/^\{\{number:amount\}\}$/.test(x) ? Number(v.amount) : x.replace(/\{\{(\w+)\}\}/g, (all, k) => (own(v, k) ? v[k] : all)))
   : Array.isArray(x) ? x.map((y) => fill(y, v)) : x && typeof x === 'object' ? Object.fromEntries(Object.entries(x).map(([k, y]) => [k, fill(y, v)])) : x);
 /** Asks the provider for a charge and gives back what the translation says that comes in the answer (a link, a code to read with the telephone, their number). */
-export async function charge(p: Provider, c: { amount: string; currency: string; reference: string; once?: string }, env: Record<string, string | undefined> = process.env, send: typeof fetch = fetch): Promise<Record<string, string>> {
+export async function charge(p: Provider, c: { inCents: string; currency: string; reference: string; once?: string }, env: Record<string, string | undefined> = process.env, send: typeof fetch = fetch): Promise<Record<string, string>> {
   if (!p.ask) throw new Error(`${p.name} is not asked for charges`);
   // `once` goes the same in each attempt at the same charge, so that they do not make two.
-  const values = { ...c, once: c.once ?? c.reference, amount: p.amountIn === 'whole' ? whole(c.amount, c.currency).replace(/\.0+$/, '') : c.amount, key: env[`${p.secret}_API`] ?? '' };
+  const values = { ...c, once: c.once ?? c.reference, amount: p.amountIn === 'whole' ? whole(c.inCents, c.currency).replace(/\.0+$/, '') : c.inCents, key: env[`${p.secret}_API`] ?? '' };
   const r = await send(p.ask.url, { method: 'POST', redirect: 'error', signal: AbortSignal.timeout(15000), headers: { 'content-type': 'application/json', ...(fill(p.ask.headers ?? {}, values) as Record<string, string>) }, body: JSON.stringify(fill(p.ask.body, values)) });
   if (!r.ok) throw new Error(`${p.name} answered ${r.status}`);
   const body = await r.json(), got = Object.fromEntries(Object.entries(p.ask.gives).map(([k, where]) => [k, text(look(body, where))]));

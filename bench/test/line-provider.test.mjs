@@ -11,7 +11,7 @@ const a = (x = {}) => ({ data: { id: 'p1', status: 'PAID', amount: 80000, ref: '
 
 test('two providers that say it in another way give the same notice', () => {
   const one = translate(A, a()).notice, two = translate(B, { tx: { id: 'p1', st: 'ok', cents: '8000000', note: 'apto-301', cur: 'cop' } }).notice;
-  assert.deepEqual(one, { id: 'p1', state: 'received', amount: '8000000', currency: 'COP', reference: 'apto-301', at: '2026-12-28T15:00:00.000Z' });
+  assert.deepEqual(one, { id: 'p1', state: 'received', inUnits: '80000', inCents: '8000000', currency: 'COP', reference: 'apto-301', at: '2026-12-28T15:00:00.000Z' });
   assert.deepEqual({ ...two, at: one.at }, one);
 });
 
@@ -59,10 +59,10 @@ test('Firux and Mono: the signatures that they publish come out, also while the 
 test('the three that are filled in are well filled in, and read the notices that they publish', () => {
   for (const p of [firux, mono, wompi]) assert.deepEqual(check(p), []);
   const f = { id: 'evt_1', type: 'charge.paid', livemode: true, data: { charge_id: 'chg_1', status: 'PAID', amount: 185000, amount_paid: 185000, currency: 'COP', external_reference: 'pedido-10482', paid_at: '2026-09-24T15:06:12-05:00' } };
-  assert.deepEqual(translate(firux, f).notice, { id: 'chg_1', state: 'received', amount: '18500000', currency: 'COP', reference: 'pedido-10482', at: '2026-09-24T20:06:12.000Z' });
+  assert.deepEqual(translate(firux, f).notice, { id: 'chg_1', state: 'received', inUnits: '185000', inCents: '18500000', currency: 'COP', reference: 'pedido-10482', at: '2026-09-24T20:06:12.000Z' });
   assert.deepEqual([ours(firux, f), ours(firux, { ...f, livemode: false }), ours(firux, { ...f, type: 'charge.expired' })], [true, false, false]);
   const m = { event: { type: 'collection.attempt_reversed', data: { id: 'bbcol_7', external_id: 'invoice-12345', attempt: { id: 'bbcolat_9', state: 'reversed', amount: { amount: 150000, currency: 'COP' } } } }, timestamp: '2025-11-25T09:10:00Z' };
-  assert.deepEqual(translate(mono, m).notice, { id: 'bbcolat_9', state: 'returned', amount: '150000', currency: 'COP', reference: 'invoice-12345', at: '2025-11-25T09:10:00.000Z' });
+  assert.deepEqual(translate(mono, m).notice, { id: 'bbcolat_9', state: 'returned', inUnits: '1500', inCents: '150000', currency: 'COP', reference: 'invoice-12345', at: '2025-11-25T09:10:00.000Z' });
   assert.equal(ours(mono, m), true); assert.equal(ours(mono, { event: { type: 'collection.paid' } }), false);
 });
 
@@ -73,7 +73,7 @@ test('Wompi says in each notice what it signs, and the list does not count if it
   assert.equal(yes(make(all)), true); assert.equal(yes(make([...all].reverse())), true);
   assert.equal(yes(make(all, { ...transaction, amount_in_cents: 1 })), false);
   assert.equal(yes(make(all.slice(0, 2))), false); assert.equal(yes(make([...all, all[0]])), false); assert.equal(yes(make([])), false);
-  assert.equal(translate(wompi, JSON.parse(make(all))).notice.amount, '4490000');
+  assert.equal(translate(wompi, JSON.parse(make(all))).notice.inCents, '4490000');
 });
 
 test('a translation is looked at before it is used', () => {
@@ -87,9 +87,9 @@ test('a translation is looked at before it is used', () => {
 test('a charge is asked for in their words and read in ours', async () => {
   let sent; const send = async (url, o) => { sent = { url, ...o, body: JSON.parse(o.body) }; return Response.json({ data: { link: 'https://pay.test/1' } }); };
   const p = { ...A, ask: { url: 'https://api.test/charges', headers: { authorization: 'Bearer {{key}}' }, body: { value: '{{number:amount}}', memo: 'Cuota {{reference}}' }, gives: { link: 'data.link' } } };
-  assert.deepEqual(await charge(p, { amount: '8000000', currency: 'COP', reference: 'apto-301' }, { ONE_SECRET_API: 'k' }, send), { link: 'https://pay.test/1' });
+  assert.deepEqual(await charge(p, { inCents: '8000000', currency: 'COP', reference: 'apto-301' }, { ONE_SECRET_API: 'k' }, send), { link: 'https://pay.test/1' });
   assert.deepEqual([sent.url, sent.headers.authorization, sent.body], ['https://api.test/charges', 'Bearer k', { value: 80000, memo: 'Cuota apto-301' }]);
-  await assert.rejects(charge({ ...p, ask: { ...p.ask, gives: { code: 'data.code' } } }, { amount: '1', currency: 'COP', reference: 'r' }, {}, send), /without code/);
+  await assert.rejects(charge({ ...p, ask: { ...p.ask, gives: { code: 'data.code' } } }, { inCents: '1', currency: 'COP', reference: 'r' }, {}, send), /without code/);
 });
 
 const url = process.env.PG_TEST_URL;
@@ -97,7 +97,7 @@ test('with a database: once each, together or not at all, and what was unread is
   const { default: pg } = await import(process.env.PG_TEST_MODULE ?? 'pg'), pool = new pg.Pool({ connectionString: url, max: 20 });
   try {
     await pool.query(`${TABLES}; TRUNCATE provider_notices; DROP TABLE IF EXISTS paid; CREATE TABLE paid (id text, amount numeric)`);
-    const apply = async (q, n) => { await q('INSERT INTO paid VALUES ($1, $2)', [n.id, n.state === 'returned' ? `-${n.amount}` : n.amount]); }, sum = async () => (await pool.query('SELECT count(*)::int n, coalesce(sum(amount), 0)::text s FROM paid')).rows[0];
+    const apply = async (q, n) => { await q('INSERT INTO paid VALUES ($1, $2)', [n.id, n.state === 'returned' ? `-${n.inCents}` : n.inCents]); }, sum = async () => (await pool.query('SELECT count(*)::int n, coalesce(sum(amount), 0)::text s FROM paid')).rows[0];
     const raw = JSON.stringify(a()), all = await Promise.all(Array.from({ length: 40 }, () => receive(pool, A, raw, apply)));
     assert.equal(all.filter((x) => x.outcome === 'done').length, 1); assert.deepEqual(await sum(), { n: 1, s: '8000000' });
     assert.equal((await receive(pool, { ...A, only: { type: ['paid'] } }, JSON.stringify({ ...a({ id: 'p9' }), type: 'test' }), apply)).outcome, 'other');

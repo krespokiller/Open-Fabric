@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { prove } from './proofs.mjs';
 import { eyes } from './eyes.mjs';
 
 const KEY = 'dev-admin-key', wait = (ms) => new Promise((go) => { setTimeout(go, ms); });
@@ -17,7 +18,7 @@ export const tail = (text, most = 2500) => { const t = String(text ?? '').replac
 /** What is given to who mends it: each step that failed, with the command and what it said. */
 export const report = (fails) => `# What the gate found\n\nThe project was started on a database that nobody had used, as whoever receives it will do.\n\n${fails.map((f) => `## ${f.step}\n\n\`${f.command}\`\n\n\`\`\`\n${f.whole ? f.said : tail(f.said)}\n\`\`\``).join('\n\n')}\n`;
 
-export async function gate(project, admin, port, look) {
+export async function gate(project, admin, port, look, proofs) {
   const db = `ofgate_${randomBytes(4).toString('hex')}`, url = new URL(admin), fails = [], base = `http://127.0.0.1:${port}`; url.pathname = `/${db}`;
   const made = spawnSync('psql', [admin, '-v', 'ON_ERROR_STOP=1', '-qc', `CREATE DATABASE ${db}`], { encoding: 'utf8' }); if (made.status !== 0) throw new Error(made.stderr);
   const few = { PATH: process.env.PATH, HOME: '/nonexistent', NEXT_TELEMETRY_DISABLED: '1' };
@@ -43,6 +44,11 @@ export async function gate(project, admin, port, look) {
     if (scripts.seed && run('The data does not go into an empty database', ['run', 'seed'])) run('The data cannot be put in twice', ['run', 'seed']);
     // It looks before the checks, which fill the database with things that no client would write.
     if (look && fails.length === before) { fs.mkdirSync(look, { recursive: true }); process.env.ADMIN_KEY = KEY; process.env.BASE_URL = base; fails.push(...await eyes(project, base, { out: look })); }
+    // Each promise of the order that has its proof is done again, on this same day (proofs.mjs).
+    if (proofs && fails.length === before) {
+      process.env.ADMIN_KEY = KEY; const bad = (await prove(project, base, { out: proofs })).filter((r) => !r.ok);
+      if (bad.length) fails.push({ step: 'Promises of the order that are not kept when they are tried', command: `node checks/prove.mjs ${bad.map((r) => r.n).join(' ')}`, whole: true, said: bad.map((r) => `${r.n}. ${r.said}`).join('\n\n') });
+    }
     if (scripts.check) run('The checks fail on a database that was empty', ['run', 'check'], 20);
     if (fails.length > before) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });
   });

@@ -31,7 +31,8 @@ fs.mkdirSync(out, { recursive: true });
 fs.cpSync(from, project, { recursive: true, filter: (f) => !skip.test(f.slice(from.length)) });
 for (const pair of v.add.split(',').filter(Boolean)) { const [name, file] = pair.split('='); fs.copyFileSync(file, path.join(project, name)); }
 
-if (v.modules) { const c = spawnSync('cp', ['-al', path.resolve(v.modules), path.join(project, 'node_modules')], { encoding: 'utf8' }); if (c.status !== 0) throw new Error(c.stderr); }
+// The folder itself, or the one that holds it: given the second, every station with screens installed 640 MB of its own.
+if (v.modules) { const held = path.join(path.resolve(v.modules), 'node_modules'), c = spawnSync('cp', ['-al', fs.existsSync(held) ? held : path.resolve(v.modules), path.join(project, 'node_modules')], { encoding: 'utf8' }); if (c.status !== 0) throw new Error(c.stderr); }
 
 const db = `ofline_${randomBytes(4).toString('hex')}`;
 const made = spawnSync('psql', [v['pg-admin-url'], '-v', 'ON_ERROR_STOP=1', '-qc', `CREATE DATABASE ${db}`], { encoding: 'utf8' });

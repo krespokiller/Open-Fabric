@@ -1,0 +1,55 @@
+# E80: each promise of the order with its proof
+
+**Running.** Designed on 2026-12-29, before the station was run.
+
+| Field | Value |
+| --- | --- |
+| Status | `running`, exploratory |
+| Thesis | None: it qualifies a station of the line |
+| Scope | One large application with screens, made by the whole line from the order of a person: the administration of residential buildings. Claude Code with Haiku |
+| Proposed by | The assistant, station, design and rule. The owner has not confirmed it |
+
+## 1. Why
+
+`make.mjs` had finished its first large application: 24 sessions, 2.38 dollars, the gate open, 187 remarks about its screens answered. Then an examiner that had not taken part tried on a phone, one by one, the 110 things that the order promises:
+
+| | Of 110 |
+| --- | --- |
+| Works | 65 |
+| Works in part | 31 |
+| Does not work | 8 |
+| Is not there | 6 |
+
+A button that always fails, a file that breaks the page, a rent that nobody can confirm because the server knows how and no screen offers it. Two stations had been told to go through the order "sentence by sentence". **Nobody saw whether they did, and the gate did not ask.**
+
+## 2. What is tried
+
+What worked with the pictures: each thing has a number, and each number has to get an answer that can be checked.
+
+1. A model lists what the order promises, sentence by sentence (`promises.mjs`). Here, 159 from 117 sentences.
+2. In heaps of 20, a session does each one on the screens as that person, builds what is missing, and leaves a proof: a small program that does it again by pressing and writing (`requests/prove.md`).
+3. The gate runs all the proofs on a new database (`proofs.mjs`).
+4. A model that has not built it, and only knows the promise, looks at the proof and at the picture of the end, and says whether it was kept. What it does not take goes once more to a session, with the reason.
+
+The sessions do not know that there was an examiner, nor what it found.
+
+## 3. What is measured
+
+A **new** examiner receives the two applications, before and after, with names drawn by lot, and the 110 promises of the first examiner without their marks, and tries each one in both. The first examiner's marks are not used for the comparison.
+
+It is also counted how much the station believes of itself: of the promises that the model takes as kept, how many the examiner does not.
+
+## 4. Rule, fixed now
+
+It is taken, and enters `make.mjs` for every application, if
+
+1. at least 20 more of the 110 work whole;
+2. no more than 3 that worked stop working whole;
+3. no new fault of money or permissions appears;
+4. it costs 3 dollars at most.
+
+**What the assistant expects:** from about 65 to about 90, 4 lost, 2.70 dollars, and the model that judges taking one in ten that is not so.
+
+## 5. Limits known beforehand
+
+One application, whose faults were known to who wrote the station. That it works in general can only be said with others. The faults that are not in the order (somebody who has no account answering for a resident, the same payment twice) are not looked for here, except where the order speaks of them.

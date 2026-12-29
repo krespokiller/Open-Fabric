@@ -6,7 +6,7 @@ Every application that charges ends up tied to one provider, and the next one se
 
 ## What the application understands
 
-`{ id, state, amount, currency, reference, at }`. The state is `waiting`, `received`, `refused` or `returned`. The amount is whole, in the smallest unit, as text.
+`{ id, state, inUnits, inCents, currency, reference, at }`. The state is `waiting`, `received`, `refused` or `returned`. The money comes in the two ways, as text: 70,000 pesos are `inUnits: '70000'` and `inCents: '7000000'`. **Look at which one your tables keep.** The first application that used this kept pesos and read the cents, and each payment counted a hundred times.
 
 ## A translation
 
@@ -28,7 +28,10 @@ It lives in `provider_translations` and is edited on a screen: they paste an exa
 ```ts
 const raw = await req.text();
 if (!signed(p, raw, req.headers)) return problem(401, 'not_theirs');
-const { outcome } = await receive(pool, p, raw, async (query, notice) => { /* what it means here, with this same query */ });
+const { outcome } = await receive(pool, p, raw, async (query, notice) => {
+  // What it means here, with this same query. The three states do something:
+  // received: the debt goes down. returned: it comes back, and who confirmed it finds out. refused: whoever said that they paid is told.
+});
 return Response.json({ outcome });
 ```
 
