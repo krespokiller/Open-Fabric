@@ -1,10 +1,10 @@
 # E80: each promise of the order with its proof
 
-**Running.** Designed on 2026-12-29, before the station was run.
+**Reported on 2026-12-29: not taken.** 63 of 110 promises worked whole before and 83 after, but 4 that worked stopped, and the rule allowed 3. Designed the same day, before the station was run.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it qualifies a station of the line |
 | Scope | One large application with screens, made by the whole line from the order of a person: the administration of residential buildings. Claude Code with Haiku |
 | Proposed by | The assistant, station, design and rule. The owner has not confirmed it |
@@ -104,3 +104,81 @@ The 33 reasons were read by the assistant and put in three groups:
 One more thing was found when the application was set up for the examiners: a session had written the port 8121 inside the command that starts it, because that was where the gate listened, and since then the application ignores the port that it is given. The gate cannot see it, because it always asks at that port. For the exam, the same server was started with another port and nothing else was changed.
 
 It will also be counted, with a table that joins the 159 promises and the 110 of the exam made by somebody who does not know what was kept or refused, how many of the 54 the examiners do not find whole, and how many of the 33 they do.
+
+## 11. Result, 2026-12-29
+
+The two examiners tried the 110 in both applications. Neither knew which was which.
+
+| Of 110 | Before | After |
+| --- | --- | --- |
+| Works | 63 | 83 |
+| Works in part | 32 | 24 |
+| Does not work | 7 | 1 |
+| Is not there | 8 | 2 |
+
+24 began to work whole and 4 stopped.
+
+| Rule | Asked | Came out | |
+| --- | --- | --- | --- |
+| More that work whole | 20 or more | 20 | Met, with nothing to spare |
+| That stopped working whole | 3 at most | 4 | **Not met** |
+| New faults of money or permission | None | One: the second owner of an apartment is refused the vote that the order gives them | **Not met** |
+| Cost | 3 dollars at most | about 2.85 | Met |
+
+**It is not taken as it was tried.** The assistant had expected 90 and 4 lost.
+
+**Is the 20 more than chance?** The first examiner and the new ones looked at the same application of before: they agree on whole or not whole in 94 of 110, and their totals are 65 and 63. The difference is ten times that one. If nothing had changed, 24 against 4 would come out about twice in ten thousand.
+
+### Where the gain is
+
+Each promise of the station that is the same as one or more of the exam (81 of 159):
+
+| What happened to it in the station | | Whole before | Whole after |
+| --- | --- | --- | --- |
+| Tried | 62 | 38 | 55 |
+| Never tried, the money ran out | 19 | 13 | 12 |
+
+What the station went through got better, and what it did not go through did not.
+
+### The judge says nothing
+
+| The judge | | Whole for the examiners |
+| --- | --- | --- |
+| Took it as kept | 31 | 27 |
+| Refused it | 23 | 21 |
+
+The assistant had expected it to be wrong in one of ten that it takes. It was in 4 of 31, near that. But of those that it refuses, 21 of 23 were whole: **what it says does not separate what works from what does not.** Section 10 says why: it was looking at a picture of another moment. A second round on what it refuses would have been money spent on what already worked.
+
+### What was broken, and why
+
+Three of the 4 lost are one fault. The order says in one place that each apartment has one vote, and 200 lines below, in an answer of the client, that any of its owners can vote and that the last vote counts. The list of promises was made sentence by sentence, forty at a time, without the rest in sight. From the first sentence it wrote that the second owner is told no. A session found that the application did not do that, and "put it right". **The station did exactly what it was asked, and what it was asked was false.** Whoever joined the two lists found three such promises among the 159.
+
+The other one is a link to a page of the administration that was put in front of every resident, so that a proof could get there on foot.
+
+### Money and permissions
+
+Three serious faults of before are gone: the payments of the bank multiplied by 100, the rent that went to the key of the building, and the rent that nobody could confirm. These are in both applications, and the station did not find them:
+
+- An administrator of one building can add anybody's phone, read the code to go in, and enter as that person, also in another building.
+- An administrator confirms a rent by correcting it.
+- Money that the bank gives back stays counted, and a payment with an unknown reference is an error that nobody is told about.
+- An answer by WhatsApp can fall on another visit.
+- A vote closed without a quorum is called approved.
+
+The list only has what the order says must happen. None of these is a sentence of the order.
+
+## 12. Limits
+
+- One application, and the faults that it had were known to whoever designed the station.
+- The sample data were not the same in the two: the station adds people and things of days ago to the seed. At least one mark (53) may come from that.
+- One examiner stopped a command by its name and not by its number, against the instructions. The servers and the database were seen to go on.
+- The examiners are models. No client has tried it.
+
+## 13. What follows, proposed
+
+1. The list is read again against the whole order before anybody builds from it, and what an answer contradicts is corrected or taken out.
+2. The picture is of the moment (done after this run, not tried yet).
+3. A judge that does not separate is not used to send work back, until it is seen to separate.
+4. The faults of money and permission need a station of their own, that asks what nobody promised.
+
+Data: [`data/exam.csv`](data/exam.csv), one line for each promise of the exam (W whole, P in part, N does not work, A is not there), and [`data/station.csv`](data/station.csv), what the judge said of each promise of the station and which ones of the exam it goes with.

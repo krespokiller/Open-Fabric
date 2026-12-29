@@ -1,0 +1,160 @@
+station_promise,judge,exam_same,exam_part
+1,kept,2,
+2,kept,3,
+3,kept,,4
+4,kept,,4
+5,kept,,5
+6,by-address,6,
+7,by-address,7,
+8,kept,8,9
+9,by-address,9,
+10,kept,10,
+11,by-address,11,9 56
+12,by-address,,12
+13,by-address,,6 13
+14,by-address,15 22,
+15,by-address,,59
+16,by-address,52,
+17,by-address,66,
+18,by-address,,16 87
+19,kept,17,
+20,by-address,18,
+21,kept,19,
+22,refused,14,
+23,kept,21 23,20
+24,kept,24,
+25,kept,25,
+26,kept,26,
+27,refused,27,
+28,kept,,28
+29,kept,,28
+30,kept,,29 94
+31,refused,,29
+32,refused,30,
+33,refused,31 32,
+34,kept,34,33
+35,kept,,33
+36,kept,35,
+37,kept,36,
+38,refused,37,38
+39,refused,,38
+40,kept,39,
+41,kept,40,
+42,kept,41,
+43,refused,42,
+44,kept,43,
+45,refused,44,
+46,kept,,45
+47,kept,46,45
+48,refused,47,
+49,kept,48,12 13
+50,refused,,49
+51,refused,,49
+52,kept,50,
+53,kept,,50
+54,kept,,50
+55,kept,51,
+56,kept,52,
+57,refused,53,
+58,refused,54,
+59,kept,,55 56
+60,refused,,55
+61,kept,,56
+62,left,,56
+63,kept,57,
+64,kept,,59 60
+65,refused,59,60
+66,kept,61,
+67,kept,,62
+68,kept,,62
+69,kept,,4 13
+70,kept,,4
+71,refused,63,
+72,refused,64,
+73,refused,,64 107
+74,refused,,65
+75,kept,66,65 110
+76,refused,67,
+77,kept,68,
+78,refused,69,
+79,refused,70,66 67 107
+80,refused,,71
+81,kept,,71
+82,kept,,72
+83,kept,,72
+84,refused,73,74
+85,kept,74,
+86,refused,75,
+87,kept,76,
+88,kept,77,
+89,kept,39,
+90,kept,19,
+91,kept,,
+92,refused,78,
+93,refused,79,
+94,refused,5,
+95,kept,,80
+96,kept,,80
+97,refused,81,
+98,refused,,40 81
+99,refused,,72 82
+100,refused,82,
+101,untried,,72
+102,untried,83,
+103,untried,,84
+104,untried,,84
+105,untried,85,
+106,untried,,86
+107,untried,,86
+108,untried,,86
+109,untried,,86
+110,untried,,84
+111,untried,,86
+112,untried,87,16
+113,untried,88,
+114,untried,,89
+115,untried,,89
+116,untried,,89
+117,untried,90,21
+118,untried,,90
+119,untried,91,
+120,untried,,91
+121,untried,22,
+122,untried,,22
+123,untried,92,
+124,untried,93,
+125,untried,,29 94
+126,untried,,94
+127,untried,,95
+128,untried,,95
+129,untried,,25 96
+130,untried,,96
+131,untried,,96
+132,untried,97,
+133,untried,98,
+134,untried,,41
+135,untried,,41
+136,untried,99,43
+137,untried,,100
+138,untried,,100
+139,untried,,100
+140,untried,101,
+141,untried,102,
+142,untried,103,
+143,untried,,103
+144,untried,,104
+145,untried,,104
+146,untried,,104
+147,untried,,104
+148,untried,,104
+149,untried,105,
+150,untried,,51 105
+151,untried,,106
+152,untried,106,
+153,untried,,107
+154,untried,,107
+155,untried,108,63
+156,untried,109,
+157,untried,,110
+158,untried,,110
+159,untried,,68 110
