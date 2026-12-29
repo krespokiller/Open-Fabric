@@ -13,6 +13,7 @@ const page = (body) => `<!doctype html><html lang="es"><head><title>Prueba</titl
 const PAGES = {
   '/good': page('<h1>Pagos</h1><p>Hoy no hay pagos.</p><p><a href="/good/1">Ana</a></p>'), '/good/1': page('<h1>Ana</h1><p>Debe $ 80.000</p>'),
   '/bad': page(`<h1>Todo</h1><p>pending_review</p><p style="color:#ddd;background:#fff">No se lee</p><input><div style="height:4000px"></div>${Array.from({ length: 9 }, (_, i) => `<label>Dato ${i}<input name="d${i}"></label>`).join('')}<a href="/bad/lost">Otra</a><a href="/bad/wide">Ancha</a><script>throw new Error('boom')</script>`),
+  '/wall': page(`<h1>Todo</h1>${Array.from({ length: 7 }, (_, i) => `<button type="button" onclick="document.querySelector('p').textContent='pending_review '.repeat(9)">Abrir ${i}</button>`).join('')}<p>Nada</p>`),
   '/bad/wide': page('<h1>Ancha</h1><div style="width:3000px">x</div>'),
 };
 const look = async (who, root) => {
@@ -30,5 +31,8 @@ test('a plain page passes', { skip: !can }, async () => { assert.deepEqual(await
 test('each defect is seen', { skip: !can }, async () => {
   const [{ said }] = await look('bad', process.env.AXE_ROOT);
   for (const what of [/broken: the page fails: boom/, /broken: GET \/bad\/lost answers 500/, /raw: .*pending_review/, /size: the page is/, /size: it opens with/, /access: .*contrast/i, /access: .*label/i, /wide: /]) assert.match(said, what);
+});
+test('what a button opens is looked at too, and a wall of buttons is not a page', { skip: !can }, async () => {
+  const [{ said }] = await look('wall', process.env.AXE_ROOT); assert.match(said, /a wall of 7 buttons/); assert.match(said, /pending_review.*> Abrir 0/);
 });
 test('without axe-core it says that it is blind, and does not pass in silence', { skip: !can }, async () => { assert.match((await look('good'))[0].said, /blind: /); });

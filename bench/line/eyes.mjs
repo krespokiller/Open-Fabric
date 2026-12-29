@@ -1,4 +1,4 @@
-// The eyes of the gate: it goes in as each person, on a phone and on a computer, opens every page that they can reach by links, and says what nobody would show to a client.
+// The eyes of the gate: it goes in as each person, on a phone and on a computer, opens every page that they can reach by links, presses what opens something, and says what nobody would show to a client.
 // The project says how one goes in: checks/enter.mjs exports `people` (names) and `enter(page, name, base)`, which leaves the page where that person begins.
 //   const fails = await eyes(project, base, { out })      [{ step, command, said }], and the pictures in OUT
 // It only stops what is wrong for anybody: a page that breaks, that goes out at the side, that shows codes, that nobody can use without seeing, or that puts everything at once. Taste is not its business.
@@ -36,7 +36,18 @@ export async function eyes(project, base, { out, most = 14 } = {}) {
         const p = next.shift(); if (seen.has(kind(p))) continue; seen.add(kind(p)); where = `${who} ${device} ${p}`;
         if (new URL(page.url()).pathname !== p) { await page.goto(base + p); await page.waitForTimeout(1200); }
         for (const f of await look(page, `${who}-${device}${p.replace(/[^a-z0-9]+/gi, '-')}`.replace(/[^\p{L}\p{N}-]+/gu, '-'), { out, quiet: true, root: project })) found.push({ ...f, rule: f.rule === 'touch' && /wider than/.test(f.what) ? 'wide' : f.rule, where });
-        looked.push(where); next.push(...await page.$$eval('a[href^="/"]', (a) => a.map((x) => new URL(x.href).pathname)));
+        looked.push(where);
+        // What a button opens has no link, and nobody would look at it: each one that is not of a row and does not send anything is pressed.
+        const opens = page.locator('main button:visible:not([type=submit]):not([disabled]):not([data-variant=filled])'), many = Math.min(await opens.count(), 12), here = page.url();
+        for (let i = 0; i < many; i++) {
+          const b = opens.nth(i); if (!await b.count() || await b.evaluate((e) => !!e.closest('tr, li, [role=listitem], [role=row], [role=tablist], nav'))) continue;
+          const says = (await b.innerText()).trim().slice(0, 30), before = await page.evaluate(() => document.body.innerText.length); where = `${who} ${device} ${p} > ${says}`;
+          await b.click({ timeout: 3000 }).catch(() => {}); await page.waitForTimeout(700);
+          if (page.url() !== here) next.push(new URL(page.url()).pathname);
+          else if (Math.abs(await page.evaluate(() => document.body.innerText.length) - before) > 40) { for (const f of await look(page, `${who}-${device}${p}-${says}`.replace(/[^\p{L}\p{N}-]+/gu, '-'), { out, quiet: true, root: project })) found.push({ ...f, rule: f.rule === 'touch' && /wider than/.test(f.what) ? 'wide' : f.rule, where }); looked.push(where); }
+          await page.goto(here); await page.waitForTimeout(700);
+        }
+        next.push(...await page.$$eval('a[href^="/"]', (a) => a.map((x) => new URL(x.href).pathname)));
       }
       await page.context().close();
     } }));

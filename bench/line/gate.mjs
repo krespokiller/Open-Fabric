@@ -41,8 +41,9 @@ export async function gate(project, admin, port, look) {
     for (const s of ['seed', 'check']) if (!scripts[s]) fails.push({ step: `There is no ${s}`, command: `npm run ${s}`, said: 'package.json does not have it' });
     const before = fails.length;
     if (scripts.seed && run('The data does not go into an empty database', ['run', 'seed'])) run('The data cannot be put in twice', ['run', 'seed']);
-    if (scripts.check) run('The checks fail on a database that was empty', ['run', 'check'], 20);
+    // It looks before the checks, which fill the database with things that no client would write.
     if (look && fails.length === before) { fs.mkdirSync(look, { recursive: true }); process.env.ADMIN_KEY = KEY; process.env.BASE_URL = base; fails.push(...await eyes(project, base, { out: look })); }
+    if (scripts.check) run('The checks fail on a database that was empty', ['run', 'check'], 20);
     if (fails.length > before) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });
   });
   if (!fails.length) await start('It does not start again on the database that it made', async () => {});
