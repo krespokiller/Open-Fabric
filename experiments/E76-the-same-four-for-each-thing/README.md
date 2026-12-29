@@ -36,6 +36,14 @@ From the talk and the sheet that each business already had:
 
 A reader who did not write the station takes each test of each exam, says which fact it needs, and looks for it in the order of `sheet`. For those that are missing, the reader looks in the other two orders: it is there and right, it is there and wrong, or it is not there. And also for the opposite: facts that were right in `sheet` and that an arm contradicts.
 
+### A fault of the program, found on the way
+
+The reader of the six of tuning finished first and saw that many questions about steps had lost the name of the step. The assistant looked at the lists, without the answers: the model does not always put the bars where it is told. In seven of the ten businesses the questions about steps had only half of the name, and in three there was no question at all about how many may be open at once.
+
+It was put right **before anybody had told the result of the four apart**, and their `every` is made again with the new version (`every2`). In it there is besides one question less: how far ahead something can be written down. In tuning it brought none of what was missing, one thing wrong and one against. `drafts` stays as it was. The first version is told too.
+
+In gym the client went on with the talk and did not see the sheet: 64 questions without any answer. Now the second try goes without the talk, and the station stops if more than a fifth comes back empty.
+
 ## 4. Rule, fixed now
 
 In the four businesses apart:
@@ -43,5 +51,6 @@ In the four businesses apart:
 1. It goes on to a trial with servers if `every` brings, right, a quarter or more of the facts that were missing, and at least one and a half times what `drafts` brings.
 2. Not if what it brings wrong or contradicts is more than a fifth of what it brings right.
 3. 1 dollar at most.
+4. It is judged on `every2`.
 
 **What the assistant expects:** a third of what is missing in the four apart, half in the six, and `drafts` a sixth. It has been too optimistic nearly every time.

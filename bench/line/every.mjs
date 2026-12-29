@@ -12,23 +12,22 @@ import { readAnswers } from './marks.mjs';
 import { clientOf, LEFT, remember, voices } from './voice.mjs';
 
 const KINDS = {
-  LIST: { title: 'What is looked at', most: 12, asks: ([what]) => [`${what}: what goes first, and what goes last?`, `${what}: what does not appear in it?`] },
-  OPEN: { title: 'What can be left waiting', most: 10, asks: ([who, what]) => [`${who}: how many can they have at the same time of ${what}, without the first one being over?`] },
-  DATE: { title: 'Days and hours that are written down', most: 10, asks: ([what]) => [`${what}: can it be written with a day or an hour that has already gone by? How far back?`, `${what}: can it be written with a day or an hour that has not come yet? How far ahead?`] },
-  STEP: { title: 'What has to come before', most: 16, asks: ([what]) => [`${what}: what has to have happened before, or how do things have to be, for it to be possible?`] },
+  LIST: { title: 'What is looked at', most: 12, asks: (what) => [`${what}: what goes first, and what goes last?`, `${what}: what does not appear in it?`] },
+  OPEN: { title: 'What can be left waiting', most: 10, asks: (name) => [`${name}: how many at the same time, without the first one being over?`] },
+  DATE: { title: 'Days and hours that are written down', most: 10, asks: (what) => [`${what}: can it be written with a day or an hour that has already gone by? How far back?`] },
+  STEP: { title: 'What has to come before', most: 16, asks: (what) => [`${what}: what has to have happened before, or how do things have to be, for it to be possible?`] },
 };
 const plain = (t) => t.toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim();
 
-/** What the model listed, `KIND | name` or `OPEN | who | thing`, as parts with their questions numbered. Each name once in each kind, and no more than what fits. */
+/** What the model listed, `KIND | name`, as parts with their questions numbered. Each name once in each kind, and no more than what fits. A model puts more bars than it was told, or fewer: what is between them is all name. */
 export function questions(text) {
   const got = Object.fromEntries(Object.keys(KINDS).map((k) => [k, new Map()]));
   for (const l of text.split('\n')) {
-    const [kind, ...names] = l.replace(/^\s*(?:[-*]|\d+[.)])\s*/, '').replace(/\*/g, '').split('|').map((x) => x.trim().replace(/[.:]$/, '')), k = got[kind?.toUpperCase()];
-    if (!k || names.length < (kind.toUpperCase() === 'OPEN' ? 2 : 1) || names.some((x) => !x)) continue;
-    const key = plain(names.join(' ')); if (!k.has(key) && k.size < KINDS[kind.toUpperCase()].most) k.set(key, names);
+    const [kind, ...names] = l.replace(/^\s*(?:[-*]|\d+[.)])\s*/, '').replace(/\*/g, '').split('|').map((x) => x.trim().replace(/[.:]$/, '')), k = got[kind?.toUpperCase()], name = names.filter(Boolean).join(', '), key = plain(name);
+    if (k && key && !k.has(key) && k.size < KINDS[kind.toUpperCase()].most) k.set(key, name);
   }
   let n = 0;
-  return Object.entries(KINDS).map(([k, { title, asks }]) => ({ title, asks: [...got[k].values()].flatMap((names) => asks(names)).map((q) => ({ n: n += 1, text: q[0].toUpperCase() + q.slice(1) })) })).filter((p) => p.asks.length);
+  return Object.entries(KINDS).map(([k, { title, asks }]) => ({ title, asks: [...got[k].values()].flatMap((name) => asks(name)).map((q) => ({ n: n += 1, text: q[0].toUpperCase() + q.slice(1) })) })).filter((p) => p.asks.length);
 }
 
 /** N of the questions that a sheet drafted and left out, by lot, always the same ones for the same sheet. */
@@ -52,7 +51,7 @@ const NAMES = `You work in a workshop that makes software for businesses. A coll
 Go through the order from the first line to the last, and the technical part too, and write one line for each, with bars:
 
 LIST | each list, balance, agenda, queue or summary that somebody looks at, and who looks at it. ${KINDS.LIST.most} at most
-OPEN | who | each thing that the same person or the same place can ask for, book, open, borrow or leave waiting, and that is over later. ${KINDS.OPEN.most} at most
+OPEN | who, and each thing that the same person or the same place can ask for, book, open, borrow or leave waiting, and that is over later. ${KINDS.OPEN.most} at most
 DATE | each thing that is written down with a day or an hour chosen by who writes it. ${KINDS.DATE.most} at most
 STEP | each thing that somebody does and that changes something: who does it and what. ${KINDS.STEP.most} at most, first those that touch money, a promise to somebody, or that cannot be taken back
 
@@ -71,8 +70,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const WHO = `${clientOf(client)}\n\n---\n\nBefore they build your application they ask you a few short things about each part of it. You answer each one from what you know of your business: its number, a colon, and the answer in 25 words at most, with its figure and its exception if there is one. When a question supposes something that is not so in your business, say how it is. If you have never thought about it, a question mark. Nothing else.`;
   for (const p of parts) for (let i = 0; i < p.asks.length; i += 10) { // ten at a time: with more, some are skipped
     const some = p.asks.slice(i, i + 10);
+    // The second time without the talk: there are clients that go on with it and never see the sheet.
     for (let turn = 0; turn < 4 && some.some((q) => !answers.has(q.n)); turn++) {
-      const left = some.filter((q) => !answers.has(q.n)), t = await answer(WHO, `# What you talked about before\n\n${talk}\n\n---\n\n# ${p.title}\n\n${numbered(left)}\n\n---\n\nThat talk is over. Now you fill in this sheet: ${left.length} lines, one for each question, from "${left[0].n}: " to "${left.at(-1).n}: ". Nothing else.`);
+      const left = some.filter((q) => !answers.has(q.n)), t = await answer(WHO, `${turn ? '' : `# What you talked about before\n\n${talk}\n\n---\n\n`}# ${p.title}\n\n${numbered(left)}\n\n---\n\n${turn ? '' : 'That talk is over. '}Now you fill in this sheet: ${left.length} lines, one for each question, from "${left[0].n}: " to "${left.at(-1).n}: ". Nothing else.`);
       if (LEFT.test(t)) continue;
       const told = v.remember ? await remember(answer, client, `Short questions. Each answer has its number, 25 words at most, and is a question mark when they have never thought about it.\n\n${numbered(left)}`, t) : t;
       for (const [n, text] of readAnswers(told)) if (left.some((q) => q.n === n)) answers.set(n, text);
