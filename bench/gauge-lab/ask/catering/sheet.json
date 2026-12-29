@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r15",
+    "text": "On the day before the event and on the day itself nobody changes it.",
+    "question": "Can the number change the day before?",
+    "answer": "No. The day before and on the day nobody changes it, the office neither."
+  },
+  {
+    "id": "r08",
+    "text": "From 100 guests on, children included, the food costs 10% less, and anything that is added for the day is worked out on what is left.",
+    "question": "Is there a discount for a big event?",
+    "answer": "10% off the food from 100 guests on, children counted. What is added for the day goes on what is left."
+  },
+  {
+    "id": "r35",
+    "text": "The kitchen sheet of a day counts only the events that are `confirmed`.",
+    "question": "What is in the kitchen sheet?",
+    "answer": "The plates of the confirmed events of that day, and nothing of the others."
+  },
+  {
+    "id": "r03",
+    "text": "We cook for no fewer than 20 guests.",
+    "question": "Is there a smallest event?",
+    "answer": "20 guests, children counted. Exactly 20 is fine. That holds when the number changes too."
+  },
+  {
+    "id": "r21",
+    "text": "With 7 days or fewer to go, it costs half of the total.",
+    "question": "What does it cost to cancel in the last week?",
+    "answer": "Half of the total, with 7 days or fewer to go."
+  },
+  {
+    "id": "r05",
+    "text": "A customer can have at most 3 events in `quoted` at once; the office can add more for them.",
+    "question": "How many open quotes can a customer have?",
+    "answer": "Three that are not confirmed yet. The office can add more for them."
+  },
+  {
+    "id": "r10",
+    "text": "The first 10 kilometres of the journey are free and each one after them costs 4.00.",
+    "question": "Does the journey cost anything?",
+    "answer": "Up to 10 kilometres nothing; each one beyond the tenth costs 4.00."
+  },
+  {
+    "id": "r26",
+    "text": "When an event is cancelled its workers are taken out of it and are free again that day.",
+    "question": "What happens to the workers of a cancelled event?",
+    "answer": "They are taken out of it and can go to another that day."
+  },
+  {
+    "id": "r34",
+    "text": "Workers see no money of an event: all its amounts are `null`.",
+    "question": "Do the workers see what an event costs?",
+    "answer": "No, none of its amounts."
+  },
+  {
+    "id": "r31",
+    "text": "For each event served a cook earns 200.00 and a waiter 120.00.",
+    "question": "What do the workers earn?",
+    "answer": "For each event served, 200.00 a cook and 120.00 a waiter."
+  },
+  {
+    "id": "r14",
+    "text": "With fewer than 7 days to go the number of guests cannot go down.",
+    "question": "Can the number go down at the last moment?",
+    "answer": "No. With 6 days or fewer to go it can only go up."
+  },
+  {
+    "id": "r22",
+    "text": "An event that is still `quoted` is cancelled for nothing, however near it is.",
+    "question": "And if it was not confirmed yet?",
+    "answer": "Then cancelling costs nothing, however near it is."
+  }
+]

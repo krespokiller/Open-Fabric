@@ -1,0 +1,45 @@
+// The eyes of the gate: it goes in as each person, on a phone and on a computer, opens every page that they can reach by links, and says what nobody would show to a client.
+// The project says how one goes in: checks/enter.mjs exports `people` (names) and `enter(page, name, base)`, which leaves the page where that person begins.
+//   const fails = await eyes(project, base, { out })      [{ step, command, said }], and the pictures in OUT
+// It only stops what is wrong for anybody: a page that breaks, that goes out at the side, that shows codes, that nobody can use without seeing, or that puts everything at once. Taste is not its business.
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+
+export const STOPS = new Set(['raw', 'size', 'access', 'wide', 'broken']);
+/** What was found, one line for each thing, with the pages where it is. */
+export const gather = (found) => {
+  const all = new Map(); for (const f of found.filter((x) => STOPS.has(x.rule))) { const k = `${f.rule}: ${f.what}`; all.set(k, [...(all.get(k) ?? []), f.where]); }
+  return [...all].map(([k, w]) => `- ${k} · in ${[...new Set(w)].slice(0, 4).join(', ')}${new Set(w).size > 4 ? ` and ${new Set(w).size - 4} more` : ''}`);
+};
+
+export async function eyes(project, base, { out, most = 14 } = {}) {
+  const file = path.join(project, 'checks', 'enter.mjs'), command = 'checks/enter.mjs', found = [], looked = [];
+  if (!fs.existsSync(file)) return [{ step: 'Nobody can look at the screens', command, said: 'There is no checks/enter.mjs that exports `people` (a list of names) and `enter(page, name, base)`' }];
+  const { chromium } = createRequire(import.meta.url)('playwright'), { look } = await import(pathToFileURL(path.join(project, 'interface', 'look.mjs')).href), { people, enter } = await import(`${pathToFileURL(file).href}?${Date.now()}`);
+  if (!Array.isArray(people) || !people.length || typeof enter !== 'function') return [{ step: 'Nobody can look at the screens', command, said: 'It has to export `people`, a list of names, and `enter(page, name, base)`' }];
+  const browser = await chromium.launch(), fails = [];
+  try {
+    for (const who of people) for (const [device, viewport] of [['phone', { width: 390, height: 844 }], ['computer', { width: 1280, height: 800 }]]) {
+      const page = await (await browser.newContext({ viewport, hasTouch: device === 'phone' })).newPage(); let where = `${who} ${device} /`; page.setDefaultTimeout(15000);
+      page.on('pageerror', (e) => found.push({ rule: 'broken', what: `the page fails: ${e.message.slice(0, 160)}`, where }));
+      page.on('response', (r) => { if (r.status() >= 500) found.push({ rule: 'broken', what: `${r.request().method()} ${new URL(r.url()).pathname} answers ${r.status()}`, where }); });
+      try { await enter(page, who, base); } catch (e) { fails.push({ step: `${who} cannot go in, on a ${device}`, command, said: e.message }); await page.context().close(); continue; }
+      await page.waitForTimeout(1200);
+      const seen = new Set(), next = [new URL(page.url()).pathname];
+      // One page of each kind: /clients/1 and /clients/2 are the same screen.
+      const kind = (p) => p.replace(/\/[^/]*\d[^/]*/g, '/#');
+      while (next.length && seen.size < most) {
+        const p = next.shift(); if (seen.has(kind(p))) continue; seen.add(kind(p)); where = `${who} ${device} ${p}`;
+        if (new URL(page.url()).pathname !== p) { await page.goto(base + p); await page.waitForTimeout(1200); }
+        for (const f of await look(page, `${who}-${device}${p.replace(/[^a-z0-9]+/gi, '-')}`.replace(/[^\p{L}\p{N}-]+/gu, '-'), { out, quiet: true })) found.push({ ...f, rule: f.rule === 'touch' && /wider than/.test(f.what) ? 'wide' : f.rule, where });
+        looked.push(where); next.push(...await page.$$eval('a[href^="/"]', (a) => a.map((x) => new URL(x.href).pathname)));
+      }
+      await page.context().close();
+    }
+  } finally { await browser.close(); }
+  fs.writeFileSync(path.join(out, 'found.json'), JSON.stringify({ looked, found }, null, 1));
+  const lines = gather(found); if (lines.length) fails.push({ step: 'What nobody would show to a client', command: 'each page, as each person, on a phone and on a computer', said: lines.slice(0, 40).join('\n'), whole: true });
+  return fails;
+}

@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r04",
+    "text": "An urgent repair costs 50% more for the work, not for the parts.",
+    "question": "Does an urgent repair cost more?",
+    "answer": "Half as much again for the work. The parts cost the same."
+  },
+  {
+    "id": "r05",
+    "text": "A customer who has already had 3 things repaired and handed back when we quote pays 10% less for the work.",
+    "question": "Is there a discount for good customers?",
+    "answer": "10% less for the work, not the parts, from the fourth thing on: three have to be repaired and handed back when we quote."
+  },
+  {
+    "id": "r07",
+    "text": "A quote is good for 15 days: on the fifteenth day after it the customer can still say yes, and later they cannot.",
+    "question": "How long is a quote good for?",
+    "answer": "15 days. On the fifteenth day after the quote they can still say yes; on the sixteenth no."
+  },
+  {
+    "id": "r08",
+    "text": "A repair of 100000 or more is not started until at least half of it is paid.",
+    "question": "Do you ask for money in advance?",
+    "answer": "When the quote is 100000 cents or more, half has to be paid before starting. Below that, nothing."
+  },
+  {
+    "id": "r10",
+    "text": "A technician has at most 5 repairs at a time that are `received`, `quoted`, `accepted` or `repairing`.",
+    "question": "How many repairs can a technician have?",
+    "answer": "At most 5 that are not finished, declined or given up."
+  },
+  {
+    "id": "r14",
+    "text": "It is never more than 10% above the quote: what goes over is taken off the work.",
+    "question": "What if it takes longer than quoted?",
+    "answer": "The customer pays at most 10% more than the quote. The rest is our loss, taken off the work."
+  },
+  {
+    "id": "r18",
+    "text": "From the thirty-first day after it can be collected, each day costs 500 of storage.",
+    "question": "What if nobody collects it?",
+    "answer": "30 days are free. From the thirty-first day after it can be collected, 500 cents a day."
+  },
+  {
+    "id": "r19",
+    "text": "Storage is never more than 20000.",
+    "question": "Is there a limit to the storage?",
+    "answer": "Yes, 20000 cents."
+  },
+  {
+    "id": "r23",
+    "text": "What came in wet has no guarantee.",
+    "question": "Is there anything without guarantee?",
+    "answer": "Yes, what came in wet."
+  },
+  {
+    "id": "r29",
+    "text": "Only the technician who has the repair sees the unlock code; the customer and the counter get `null`.",
+    "question": "Who sees the code that unlocks the phone?",
+    "answer": "Only the technician who has it now. Not the counter, nor the customer."
+  },
+  {
+    "id": "r32",
+    "text": "Lists start with the urgent ones, and within each group with the one received first.",
+    "question": "In which order are lists?",
+    "answer": "Urgent ones first, then by the day received, the oldest first."
+  },
+  {
+    "id": "r35",
+    "text": "Repairs under guarantee are left out of the report.",
+    "question": "Do repairs under guarantee count in the month?",
+    "answer": "No, they are left out altogether."
+  }
+]

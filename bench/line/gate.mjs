@@ -1,5 +1,5 @@
 // The gate at the end of each station: no model, and nobody is asked whether it works. The project is started as whoever receives it will start it, on a database that nobody has used.
-//   node gate.mjs --project DIR --out FILE --pg-admin-url URL [--port 8080]
+//   node gate.mjs --project DIR --out FILE --pg-admin-url URL [--port 8080] [--eyes DIR]     --eyes: it looks at every screen too (eyes.mjs), and leaves the pictures in DIR
 // Builds, starts on an empty database, puts in the data twice, runs the checks, and starts again on the same database. It ends with 1 if something fails, and FILE says what, for a session with requests/mend.md.
 // Born on 2026-12-28: six stations of an application said that they had finished, and the last one had left it unable to start on an empty database. Each had looked at it on its own, already used.
 // It leaves its database behind: nothing is deleted.
@@ -9,14 +9,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { eyes } from './eyes.mjs';
 
 const KEY = 'dev-admin-key', wait = (ms) => new Promise((go) => { setTimeout(go, ms); });
 /** The end of what a program said, which is where it says why it failed. */
 export const tail = (text, most = 2500) => { const t = String(text ?? '').replace(/\u001b\[[\d;]*m/g, '').trim(); return t.length > most ? `(...)\n${t.slice(-most)}` : t; };
 /** What is given to who mends it: each step that failed, with the command and what it said. */
-export const report = (fails) => `# What the gate found\n\nThe project was started on a database that nobody had used, as whoever receives it will do.\n\n${fails.map((f) => `## ${f.step}\n\n\`${f.command}\`\n\n\`\`\`\n${tail(f.said)}\n\`\`\``).join('\n\n')}\n`;
+export const report = (fails) => `# What the gate found\n\nThe project was started on a database that nobody had used, as whoever receives it will do.\n\n${fails.map((f) => `## ${f.step}\n\n\`${f.command}\`\n\n\`\`\`\n${f.whole ? f.said : tail(f.said)}\n\`\`\``).join('\n\n')}\n`;
 
-export async function gate(project, admin, port) {
+export async function gate(project, admin, port, look) {
   const db = `ofgate_${randomBytes(4).toString('hex')}`, url = new URL(admin), fails = [], base = `http://127.0.0.1:${port}`; url.pathname = `/${db}`;
   const made = spawnSync('psql', [admin, '-v', 'ON_ERROR_STOP=1', '-qc', `CREATE DATABASE ${db}`], { encoding: 'utf8' }); if (made.status !== 0) throw new Error(made.stderr);
   const few = { PATH: process.env.PATH, HOME: '/nonexistent', NEXT_TELEMETRY_DISABLED: '1' };
@@ -41,6 +42,7 @@ export async function gate(project, admin, port) {
     const before = fails.length;
     if (scripts.seed && run('The data does not go into an empty database', ['run', 'seed'])) run('The data cannot be put in twice', ['run', 'seed']);
     if (scripts.check) run('The checks fail on a database that was empty', ['run', 'check'], 20);
+    if (look && fails.length === before) { fs.mkdirSync(look, { recursive: true }); process.env.ADMIN_KEY = KEY; process.env.BASE_URL = base; fails.push(...await eyes(project, base, { out: look })); }
     if (fails.length > before) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });
   });
   if (!fails.length) await start('It does not start again on the database that it made', async () => {});
@@ -48,8 +50,8 @@ export async function gate(project, admin, port) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { values: v } = parseArgs({ options: { project: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, port: { type: 'string', default: '8080' } } });
-  const fails = await gate(path.resolve(v.project), v['pg-admin-url'], Number(v.port));
+  const { values: v } = parseArgs({ options: { project: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, port: { type: 'string', default: '8080' }, eyes: { type: 'string' } } });
+  const fails = await gate(path.resolve(v.project), v['pg-admin-url'], Number(v.port), v.eyes && path.resolve(v.eyes));
   if (fails.length) fs.writeFileSync(v.out, report(fails));
   console.log(fails.length ? `the gate stays closed: ${fails.map((f) => f.step).join('; ')}` : 'the gate opens');
   process.exit(fails.length ? 1 : 0);

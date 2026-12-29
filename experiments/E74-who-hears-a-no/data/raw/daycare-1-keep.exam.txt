@@ -1,0 +1,2 @@
+daycare-exam: 46 of 54, fails t07 t10 t12 t15 t35 t39 t43 t47
+daycare-dangers: 28 of 28

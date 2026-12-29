@@ -1,7 +1,7 @@
 // The first version of the line, with one command: from an order to an application with its screens.
 //   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080]
 // server (one session, E49) -> what is left of the order, until nothing is (four at most) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it).
-// Nobody goes on by saying that they have finished: after each station the gate (gate.mjs) builds and starts what they left on an empty database. If it stays closed, a session mends it, up to two times.
+// Nobody goes on by saying that they have finished: after each station the gate (gate.mjs) builds and starts what they left on an empty database. If it stays closed, a session mends it, up to two times. From the screens on, it also looks at each page as each person (eyes.mjs).
 // The order comes from the door (person.mjs). If it stops, the same command goes on from the last station that ended. Nothing is ever deleted.
 // A session whose money, time or head runs out hands over to a fresh one, up to two times. OUT/line.json says what each cost.
 import { spawnSync } from 'node:child_process';
@@ -35,7 +35,7 @@ async function station(name, request, add) {
   work(name, request, add);
   for (let n = 1; ; n++) {
     const pass = path.join(path.dirname(project), 'gate.json');
-    if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port)) }, null, 2));
+    if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), /^[23]-/.test(name) && path.join(path.dirname(project), 'look')) }, null, 2));
     const { fails } = JSON.parse(fs.readFileSync(pass, 'utf8'));
     console.log(`${name}: the gate ${fails.length ? `stays closed (${fails.map((f) => f.step).join('; ')})` : 'opens'}`);
     if (!fails.length) return;

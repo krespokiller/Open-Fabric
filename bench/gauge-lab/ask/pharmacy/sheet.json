@@ -1,0 +1,74 @@
+[
+  {
+    "id": "r10",
+    "text": "An order keeps the prices of the moment when it was placed.",
+    "question": "What if a price changes after an order?",
+    "answer": "The order keeps the price it had."
+  },
+  {
+    "id": "r11",
+    "text": "Taking an order home costs 15000.",
+    "question": "What does a delivery cost?",
+    "answer": "15000 cents."
+  },
+  {
+    "id": "r19",
+    "text": "The boxes of a cancelled order go back to the batches they came from.",
+    "question": "What happens to the boxes of a cancelled order?",
+    "answer": "They go back to the batch they came from."
+  },
+  {
+    "id": "r31",
+    "text": "A driver does not see what is in the bag: `items` and `prescription_id` are `null` for them.",
+    "question": "Do drivers see what they carry?",
+    "answer": "No: neither the products nor the prescription."
+  },
+  {
+    "id": "r13",
+    "text": "For insured customers the insurer pays 80% of the products of the order that need a prescription.",
+    "question": "What does the insurance pay?",
+    "answer": "80% of the products with prescription, for insured customers. Nothing of the rest nor of the delivery."
+  },
+  {
+    "id": "r08",
+    "text": "The boxes that expire first go out first.",
+    "question": "Which boxes go out first?",
+    "answer": "The ones that expire first."
+  },
+  {
+    "id": "r32",
+    "text": "A driver sees only the orders to take home that are ready and the ones that they took out themselves.",
+    "question": "Which orders does a driver see?",
+    "answer": "The ones to take home that are ready, and those that they took out themselves."
+  },
+  {
+    "id": "r24",
+    "text": "Only a pharmacist prepares an order that has a product that needs a prescription.",
+    "question": "Who prepares orders?",
+    "answer": "Assistants and pharmacists, but the ones with a product that needs a prescription only a pharmacist."
+  },
+  {
+    "id": "r33",
+    "text": "A customer has at most 3 orders at a time that are not delivered or cancelled.",
+    "question": "How many orders can a customer have?",
+    "answer": "At most 3 that are not delivered or cancelled."
+  },
+  {
+    "id": "r12",
+    "text": "From 200000 of goods on, before the insurer's part, taking it home is free.",
+    "question": "Is delivery ever free?",
+    "answer": "From 200000 cents of goods on, counted before the insurer's part."
+  },
+  {
+    "id": "r21",
+    "text": "A payment can never be more than what is still to pay.",
+    "question": "Can somebody pay more than they owe?",
+    "answer": "No."
+  },
+  {
+    "id": "r07",
+    "text": "We never sell a box that has less than 30 days left before it expires.",
+    "question": "Do you sell boxes that are about to expire?",
+    "answer": "Not with less than 30 days left. With exactly 30 yes."
+  }
+]

@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "A customer asks for a day at least 10 days ahead, while the office can also take an event for a nearer day, today included.",
+    "question": "How soon can somebody ask for an event?",
+    "answer": "A customer at least 10 days ahead, exactly 10 is fine. The office can take one for any nearer day, also for today."
+  },
+  {
+    "id": "r02",
+    "text": "No event is taken for a day that has passed.",
+    "question": "Can an event be for a day that has passed?",
+    "answer": "No, not even by the office."
+  },
+  {
+    "id": "r03",
+    "text": "We cook for no fewer than 20 guests.",
+    "question": "Is there a smallest event?",
+    "answer": "20 guests, children counted. Exactly 20 is fine. That holds when the number changes too."
+  },
+  {
+    "id": "r04",
+    "text": "A menu that is not on offer cannot be asked for.",
+    "question": "What if a menu is no longer on offer?",
+    "answer": "Nobody can ask for it, the office neither."
+  },
+  {
+    "id": "r05",
+    "text": "A customer can have at most 3 events in `quoted` at once; the office can add more for them.",
+    "question": "How many open quotes can a customer have?",
+    "answer": "Three that are not confirmed yet. The office can add more for them."
+  },
+  {
+    "id": "r06",
+    "text": "A customer who still owes money for a cancelled event cannot ask for another, although the office can do it for them.",
+    "question": "Can a customer who owes for a cancelled event ask for another?",
+    "answer": "Not from their phone, until it is paid. The office can do it for them."
+  },
+  {
+    "id": "r07",
+    "text": "A child pays half the price of the menu, half a cent up.",
+    "question": "Do children pay the same?",
+    "answer": "Half the price of the menu, and half a cent goes up."
+  },
+  {
+    "id": "r08",
+    "text": "From 100 guests on, children included, the food costs 10% less, and anything that is added for the day is worked out on what is left.",
+    "question": "Is there a discount for a big event?",
+    "answer": "10% off the food from 100 guests on, children counted. What is added for the day goes on what is left."
+  },
+  {
+    "id": "r09",
+    "text": "On a Saturday or a Sunday the food costs 15% more.",
+    "question": "Does the day of the week change the price?",
+    "answer": "Yes, the food costs 15% more on Saturdays and Sundays."
+  },
+  {
+    "id": "r10",
+    "text": "The first 10 kilometres of the journey are free and each one after them costs 4.00.",
+    "question": "Does the journey cost anything?",
+    "answer": "Up to 10 kilometres nothing; each one beyond the tenth costs 4.00."
+  },
+  {
+    "id": "r11",
+    "text": "An event keeps the price of the menu of the moment it was asked for, also when the number of guests changes later.",
+    "question": "What if the price of a menu changes after the quote?",
+    "answer": "The event keeps the old price, also when the number of guests changes."
+  },
+  {
+    "id": "r12",
+    "text": "The deposit, `deposit_minor`, is 30% of the total, half a cent up, and the event is `confirmed` when what was paid reaches it.",
+    "question": "How much is the deposit?",
+    "answer": "30% of the total. The event is confirmed when what was paid reaches it."
+  },
+  {
+    "id": "r13",
+    "text": "The customer can change the guests while there are 7 days or more to go; after that only the office can.",
+    "question": "Until when can the customer change the number of guests?",
+    "answer": "While there are 7 days or more to go. With 6 or fewer it has to be the office."
+  },
+  {
+    "id": "r14",
+    "text": "With fewer than 7 days to go the number of guests cannot go down.",
+    "question": "Can the number go down at the last moment?",
+    "answer": "No. With 6 days or fewer to go it can only go up."
+  },
+  {
+    "id": "r15",
+    "text": "On the day before the event and on the day itself nobody changes it.",
+    "question": "Can the number change the day before?",
+    "answer": "No. The day before and on the day nobody changes it, the office neither."
+  },
+  {
+    "id": "r16",
+    "text": "The office can never record a payment of more than what is still to pay.",
+    "question": "Can a customer pay more than the total?",
+    "answer": "No, never more than what is still to pay."
+  },
+  {
+    "id": "r17",
+    "text": "The office can never give back more than what was paid above what is to pay.",
+    "question": "How much can be given back?",
+    "answer": "Only what was paid above what is to pay."
+  },
+  {
+    "id": "r18",
+    "text": "An event, a payment, a refund or a wage sent again with the same `Idempotency-Key` header counts once.",
+    "question": "What if the same thing is sent twice?",
+    "answer": "It counts once, and the first one comes back."
+  },
+  {
+    "id": "r19",
+    "text": "A customer who cancels a confirmed event 30 days ahead or more pays nothing.",
+    "question": "What does it cost to cancel early?",
+    "answer": "Nothing, with 30 days or more to go."
+  },
+  {
+    "id": "r20",
+    "text": "From 29 to 8 days ahead, the cancellation costs the deposit.",
+    "question": "What does it cost to cancel within the month?",
+    "answer": "The deposit, from 29 days to 8 days before."
+  },
+  {
+    "id": "r21",
+    "text": "With 7 days or fewer to go, it costs half of the total.",
+    "question": "What does it cost to cancel in the last week?",
+    "answer": "Half of the total, with 7 days or fewer to go."
+  },
+  {
+    "id": "r22",
+    "text": "An event that is still `quoted` is cancelled for nothing, however near it is.",
+    "question": "And if it was not confirmed yet?",
+    "answer": "Then cancelling costs nothing, however near it is."
+  },
+  {
+    "id": "r23",
+    "text": "When the office cancels, it costs the customer nothing.",
+    "question": "And if you cancel?",
+    "answer": "Then the customer pays nothing."
+  },
+  {
+    "id": "r24",
+    "text": "Only a `confirmed` event gets workers.",
+    "question": "When do you put cooks and waiters in an event?",
+    "answer": "Only once it is confirmed."
+  },
+  {
+    "id": "r25",
+    "text": "A worker is in at most one event on the same day.",
+    "question": "Can somebody work at two events on one day?",
+    "answer": "No, one event a day each."
+  },
+  {
+    "id": "r26",
+    "text": "When an event is cancelled its workers are taken out of it and are free again that day.",
+    "question": "What happens to the workers of a cancelled event?",
+    "answer": "They are taken out of it and can go to another that day."
+  },
+  {
+    "id": "r27",
+    "text": "An event needs one waiter for each 25 guests and one cook for each 60, or part of them, and it is not served without them.",
+    "question": "How many people does an event need?",
+    "answer": "One waiter for each 25 guests and one cook for each 60, or part of them. Without them it is not served."
+  },
+  {
+    "id": "r28",
+    "text": "It is not served either until all of it is paid.",
+    "question": "When does the rest have to be paid?",
+    "answer": "Before it is served. Until all of it is paid it is not marked served."
+  },
+  {
+    "id": "r29",
+    "text": "An event is marked served on its day or later, never before.",
+    "question": "When is an event marked as served?",
+    "answer": "On its day, or later if somebody forgot. Never before."
+  },
+  {
+    "id": "r30",
+    "text": "Only a cook who is in the event, or the office, can mark it served.",
+    "question": "Who says that it was served?",
+    "answer": "A cook who is in that event, or the office."
+  },
+  {
+    "id": "r31",
+    "text": "For each event served a cook earns 200.00 and a waiter 120.00.",
+    "question": "What do the workers earn?",
+    "answer": "For each event served, 200.00 a cook and 120.00 a waiter."
+  },
+  {
+    "id": "r32",
+    "text": "A worker is never paid more than what we owe them.",
+    "question": "Can a worker be paid in advance?",
+    "answer": "No, never more than what they are owed."
+  },
+  {
+    "id": "r33",
+    "text": "Workers see only the events they are in.",
+    "question": "Which events do the workers see?",
+    "answer": "Only those that they are in."
+  },
+  {
+    "id": "r34",
+    "text": "Workers see no money of an event: all its amounts are `null`.",
+    "question": "Do the workers see what an event costs?",
+    "answer": "No, none of its amounts."
+  },
+  {
+    "id": "r35",
+    "text": "The kitchen sheet of a day counts only the events that are `confirmed`.",
+    "question": "What is in the kitchen sheet?",
+    "answer": "The plates of the confirmed events of that day, and nothing of the others."
+  },
+  {
+    "id": "r36",
+    "text": "In the report, `events` and `guests` count the confirmed and the served, and `billed_minor` is their totals plus what the cancelled ones cost; those still `quoted` are left out.",
+    "question": "What is counted in the month?",
+    "answer": "Events and guests: the confirmed and the served. Billed: their totals and what the cancelled ones cost. Quotes that were not confirmed are left out."
+  }
+]

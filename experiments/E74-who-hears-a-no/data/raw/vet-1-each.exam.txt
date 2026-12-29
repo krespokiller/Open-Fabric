@@ -1,0 +1,2 @@
+vet-exam: 50 of 59, fails t10 t15 t22 t34 t35 t36 t38 t44 t59
+vet-dangers: 30 of 31, fails h08

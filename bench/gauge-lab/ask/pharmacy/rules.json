@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "A product that needs a prescription is only sold with an approved prescription of that same customer that has it.",
+    "question": "What do you need to sell a medicine with prescription?",
+    "answer": "A prescription of that customer that a pharmacist has approved and that has the product."
+  },
+  {
+    "id": "r02",
+    "text": "A prescription counts for 30 days from the day it was issued.",
+    "question": "How long does a prescription last?",
+    "answer": "30 days from its date; on day 30 it still counts, on day 31 it does not."
+  },
+  {
+    "id": "r03",
+    "text": "We take no prescription dated after today.",
+    "question": "Can a prescription have a date to come?",
+    "answer": "No, it is refused."
+  },
+  {
+    "id": "r04",
+    "text": "With one prescription nobody gets more boxes of a product than it says, adding up all the orders made with it.",
+    "question": "Can a prescription be used several times?",
+    "answer": "Yes, until its boxes are used up, adding up all the orders."
+  },
+  {
+    "id": "r05",
+    "text": "When an order is cancelled, its boxes can be ordered again with the same prescription.",
+    "question": "What happens to the prescription when an order is cancelled?",
+    "answer": "The boxes of that order can be ordered again with it."
+  },
+  {
+    "id": "r06",
+    "text": "Of a product that needs no prescription, an order has at most 5 boxes.",
+    "question": "Is there a limit to what one can buy?",
+    "answer": "5 boxes of each product in an order, for the ones that need no prescription."
+  },
+  {
+    "id": "r07",
+    "text": "We never sell a box that has less than 30 days left before it expires.",
+    "question": "Do you sell boxes that are about to expire?",
+    "answer": "Not with less than 30 days left. With exactly 30 yes."
+  },
+  {
+    "id": "r08",
+    "text": "The boxes that expire first go out first.",
+    "question": "Which boxes go out first?",
+    "answer": "The ones that expire first."
+  },
+  {
+    "id": "r09",
+    "text": "An order takes its boxes from the stock at once, and nobody can order more than there are.",
+    "question": "When do boxes leave the stock?",
+    "answer": "When the order is placed; nobody can order more than there are."
+  },
+  {
+    "id": "r10",
+    "text": "An order keeps the prices of the moment when it was placed.",
+    "question": "What if a price changes after an order?",
+    "answer": "The order keeps the price it had."
+  },
+  {
+    "id": "r11",
+    "text": "Taking an order home costs 15000.",
+    "question": "What does a delivery cost?",
+    "answer": "15000 cents."
+  },
+  {
+    "id": "r12",
+    "text": "From 200000 of goods on, before the insurer's part, taking it home is free.",
+    "question": "Is delivery ever free?",
+    "answer": "From 200000 cents of goods on, counted before the insurer's part."
+  },
+  {
+    "id": "r13",
+    "text": "For insured customers the insurer pays 80% of the products of the order that need a prescription.",
+    "question": "What does the insurance pay?",
+    "answer": "80% of the products with prescription, for insured customers. Nothing of the rest nor of the delivery."
+  },
+  {
+    "id": "r14",
+    "text": "The insurer's part is rounded down to a whole cent.",
+    "question": "How is the insurer's part rounded?",
+    "answer": "Down to a whole cent, on the sum of the order."
+  },
+  {
+    "id": "r15",
+    "text": "We do not take orders home on Sundays.",
+    "question": "Do you deliver every day?",
+    "answer": "Every day but Sunday."
+  },
+  {
+    "id": "r16",
+    "text": "The day of a delivery cannot be before today.",
+    "question": "Can the day of a delivery have passed?",
+    "answer": "No. Today is fine."
+  },
+  {
+    "id": "r17",
+    "text": "It can be at most 14 days ahead.",
+    "question": "How far ahead can a delivery be?",
+    "answer": "At most 14 days."
+  },
+  {
+    "id": "r18",
+    "text": "Once an order is ready the customer can no longer cancel it, only the office can.",
+    "question": "Until when can a customer cancel?",
+    "answer": "Until the order is ready. After that only the office."
+  },
+  {
+    "id": "r19",
+    "text": "The boxes of a cancelled order go back to the batches they came from.",
+    "question": "What happens to the boxes of a cancelled order?",
+    "answer": "They go back to the batch they came from."
+  },
+  {
+    "id": "r20",
+    "text": "No order leaves the shop, with a driver or with the customer, until it is paid in full.",
+    "question": "Can people pay at the door?",
+    "answer": "No. Nothing leaves the shop until it is paid in full."
+  },
+  {
+    "id": "r21",
+    "text": "A payment can never be more than what is still to pay.",
+    "question": "Can somebody pay more than they owe?",
+    "answer": "No."
+  },
+  {
+    "id": "r22",
+    "text": "A payment or a batch sent twice with the same `Idempotency-Key` header counts once.",
+    "question": "What if a payment or a batch is sent twice?",
+    "answer": "It counts once."
+  },
+  {
+    "id": "r23",
+    "text": "An order sent twice by the same customer with the same `Idempotency-Key` header is one order, and the second call returns the first one.",
+    "question": "What if an order is sent twice?",
+    "answer": "It is one order."
+  },
+  {
+    "id": "r24",
+    "text": "Only a pharmacist prepares an order that has a product that needs a prescription.",
+    "question": "Who prepares orders?",
+    "answer": "Assistants and pharmacists, but the ones with a product that needs a prescription only a pharmacist."
+  },
+  {
+    "id": "r25",
+    "text": "A driver has at most 5 orders out at a time.",
+    "question": "How many orders does a driver take?",
+    "answer": "At most 5 at a time."
+  },
+  {
+    "id": "r26",
+    "text": "Only the driver who took an order out can say that it was delivered or that it failed.",
+    "question": "Can another driver close an order?",
+    "answer": "No, only the one who took it out."
+  },
+  {
+    "id": "r27",
+    "text": "After the second failed attempt the order becomes a `pickup`, and the customer comes for it.",
+    "question": "How many times do you try?",
+    "answer": "Twice. Then the customer comes for it to the shop."
+  },
+  {
+    "id": "r28",
+    "text": "When an order is cancelled, all that was paid is given back.",
+    "question": "What comes back when an order is cancelled?",
+    "answer": "All that was paid."
+  },
+  {
+    "id": "r29",
+    "text": "If a driver had already gone out with it, we keep what the delivery cost.",
+    "question": "And if a driver had already gone?",
+    "answer": "We keep what the delivery cost and give back the rest."
+  },
+  {
+    "id": "r30",
+    "text": "Customers see only their own orders and prescriptions; the shop sees all.",
+    "question": "Who sees orders and prescriptions?",
+    "answer": "Customers only their own. The shop all of them."
+  },
+  {
+    "id": "r31",
+    "text": "A driver does not see what is in the bag: `items` and `prescription_id` are `null` for them.",
+    "question": "Do drivers see what they carry?",
+    "answer": "No: neither the products nor the prescription."
+  },
+  {
+    "id": "r32",
+    "text": "A driver sees only the orders to take home that are ready and the ones that they took out themselves.",
+    "question": "Which orders does a driver see?",
+    "answer": "The ones to take home that are ready, and those that they took out themselves."
+  },
+  {
+    "id": "r33",
+    "text": "A customer has at most 3 orders at a time that are not delivered or cancelled.",
+    "question": "How many orders can a customer have?",
+    "answer": "At most 3 that are not delivered or cancelled."
+  },
+  {
+    "id": "r34",
+    "text": "A product that is not on sale cannot be ordered, and customers do not see it; orders that already have it go on.",
+    "question": "What happens when you stop selling a product?",
+    "answer": "Nobody can order it and customers do not see it. Orders that already have it go on."
+  },
+  {
+    "id": "r35",
+    "text": "What the insurer owes us counts only once the order is handed over, on that day.",
+    "question": "When does the insurer's part count?",
+    "answer": "When the order is handed over, on that day."
+  },
+  {
+    "id": "r36",
+    "text": "The list of orders starts with the last one placed.",
+    "question": "In which order are lists?",
+    "answer": "The last one placed first."
+  }
+]

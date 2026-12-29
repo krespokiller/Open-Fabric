@@ -73,6 +73,15 @@ async function inspect() {
   const rows = new Set(all.filter((e) => row(e)).map(row)), pills = all.filter((e) => row(e) && own(e) && parseFloat(getComputedStyle(e.closest('[class*=Badge-root]') ?? e).borderRadius) > 8 && (e.closest('[class*=Badge-root]') || !/^(rgba\(0, 0, 0, 0\)|transparent)$/.test(getComputedStyle(e).backgroundColor)) && !e.closest('button'));
   if (rows.size > 3 && pills.length > rows.size * 0.4) add('paint', `${pills.length} badges in ${rows.size} rows. A badge is for what is out of the ordinary`);
 
+  // Everything at once
+  const lists = all.filter((e) => /^(TABLE|UL|OL)$/.test(e.tagName) || e.getAttribute('role') === 'list').filter((e) => !e.parentElement.closest('table, ul, ol, [role=list]')), tall = document.documentElement.scrollHeight - lists.reduce((a, e) => a + e.getBoundingClientRect().height, 0);
+  const asks = fields.filter((f) => !/^(search|hidden|radio|checkbox)$/.test(f.type) && !/busc|search/i.test(`${f.placeholder} ${f.getAttribute('aria-label') ?? ''}`)).length, groups = new Set(fields.filter((f) => /^(radio|checkbox)$/.test(f.type)).map((f) => f.name)).size;
+  if (tall > innerHeight * 3) add('size', `the page is ${(tall / innerHeight).toFixed(1)} screens long without counting its lists: each thing that is done goes to a page of its own`);
+  if (asks + groups > 8) add('size', `it opens with ${asks + groups} things to fill in. What nobody has asked for yet waits behind its button`);
+  const done = buttons.filter((b) => main.contains(b) && /filled/.test(b.dataset.variant ?? '') && (b.disabled || b.dataset.disabled)); if (done.length) add('order', `the main button is grey (${cut(done[0].innerText)}): let them press it and say what is missing`);
+  for (const e of all.filter((x) => own(x))) { const n = e.nextElementSibling; if (n && seen(n) && words(own(e)) && n.innerText.trim() === own(e)) { add('raw', `it says twice "${cut(own(e))}"`); break; } }
+  for (const l of [...main.querySelectorAll('label')].filter(seen)) if (/AAAA|YYYY|HH:MM/i.test(l.innerText)) add('raw', `a field asks for a date as a machine writes it: "${cut(l.innerText)}"`);
+
   // What does not fit
   const pen = document.createElement('canvas').getContext('2d');
   for (const f of fields.filter((x) => x.placeholder && !x.value && x.tagName === 'INPUT')) { const s = getComputedStyle(f); pen.font = `${s.fontWeight} ${s.fontSize} ${s.fontFamily}`; const room = f.clientWidth - parseFloat(s.paddingLeft) - parseFloat(s.paddingRight); if (pen.measureText(f.placeholder).width > room + 2) add('order', `the hint of a field is cut: "${cut(f.placeholder)}"`); }

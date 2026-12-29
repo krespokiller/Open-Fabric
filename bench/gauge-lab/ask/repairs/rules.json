@@ -1,0 +1,218 @@
+[
+  {
+    "id": "r01",
+    "text": "Looking at a phone costs 5000 and at an appliance 8000, but it is charged only when the customer says no to the quote.",
+    "question": "Do you charge for looking at a thing?",
+    "answer": "5000 cents for a phone and 8000 for an appliance, only if the customer says no to the quote. If they say yes, nothing."
+  },
+  {
+    "id": "r02",
+    "text": "An hour of work costs 30000 on a phone and 20000 on an appliance.",
+    "question": "What does the work cost?",
+    "answer": "30000 cents an hour on a phone, 20000 on an appliance."
+  },
+  {
+    "id": "r03",
+    "text": "Work is charged by the half hour, and each started half hour counts whole.",
+    "question": "How do you count the time?",
+    "answer": "By half hours. Each started half hour counts whole: 31 minutes is two."
+  },
+  {
+    "id": "r04",
+    "text": "An urgent repair costs 50% more for the work, not for the parts.",
+    "question": "Does an urgent repair cost more?",
+    "answer": "Half as much again for the work. The parts cost the same."
+  },
+  {
+    "id": "r05",
+    "text": "A customer who has already had 3 things repaired and handed back when we quote pays 10% less for the work.",
+    "question": "Is there a discount for good customers?",
+    "answer": "10% less for the work, not the parts, from the fourth thing on: three have to be repaired and handed back when we quote."
+  },
+  {
+    "id": "r06",
+    "text": "A part is charged at its price when it was quoted, even if the price changes later.",
+    "question": "What if the price of a part changes?",
+    "answer": "It is charged at the price it had when it was quoted."
+  },
+  {
+    "id": "r07",
+    "text": "A quote is good for 15 days: on the fifteenth day after it the customer can still say yes, and later they cannot.",
+    "question": "How long is a quote good for?",
+    "answer": "15 days. On the fifteenth day after the quote they can still say yes; on the sixteenth no."
+  },
+  {
+    "id": "r08",
+    "text": "A repair of 100000 or more is not started until at least half of it is paid.",
+    "question": "Do you ask for money in advance?",
+    "answer": "When the quote is 100000 cents or more, half has to be paid before starting. Below that, nothing."
+  },
+  {
+    "id": "r09",
+    "text": "Starting a repair takes its parts from the stock, and it cannot start while a part is missing.",
+    "question": "When do parts leave the stock?",
+    "answer": "When the repair is started. If any part is missing it cannot start, and nothing is taken."
+  },
+  {
+    "id": "r10",
+    "text": "A technician has at most 5 repairs at a time that are `received`, `quoted`, `accepted` or `repairing`.",
+    "question": "How many repairs can a technician have?",
+    "answer": "At most 5 that are not finished, declined or given up."
+  },
+  {
+    "id": "r11",
+    "text": "Until a repair is started, the counter can give it to another technician.",
+    "question": "Can a repair change technician?",
+    "answer": "Yes, until it is started."
+  },
+  {
+    "id": "r12",
+    "text": "Only the technician who has the repair can quote it, start it, finish it or give it up.",
+    "question": "Can another technician do a step?",
+    "answer": "No, only the one who has it."
+  },
+  {
+    "id": "r13",
+    "text": "A step, payments included, with an `on` earlier than the previous step of that repair is refused.",
+    "question": "What if a step is dated before the one before it?",
+    "answer": "It is refused. The same day is fine."
+  },
+  {
+    "id": "r14",
+    "text": "It is never more than 10% above the quote: what goes over is taken off the work.",
+    "question": "What if it takes longer than quoted?",
+    "answer": "The customer pays at most 10% more than the quote. The rest is our loss, taken off the work."
+  },
+  {
+    "id": "r15",
+    "text": "When a repair is given up, the customer pays nothing and any parts taken go back to the stock.",
+    "question": "What if it cannot be repaired?",
+    "answer": "The customer pays nothing and the parts we had taken go back to the stock."
+  },
+  {
+    "id": "r16",
+    "text": "Nobody can pay more than what is left to pay on that day.",
+    "question": "Can somebody pay too much?",
+    "answer": "No, at most what is left to pay that day."
+  },
+  {
+    "id": "r17",
+    "text": "A thing that is `ready`, `declined` or `given_up` is handed back only when nothing is left to pay and nothing is left to give back.",
+    "question": "Can a thing be collected without paying?",
+    "answer": "No. Everything has to be paid, storage too, and what we have to give back has to be given back."
+  },
+  {
+    "id": "r18",
+    "text": "From the thirty-first day after it can be collected, each day costs 500 of storage.",
+    "question": "What if nobody collects it?",
+    "answer": "30 days are free. From the thirty-first day after it can be collected, 500 cents a day."
+  },
+  {
+    "id": "r19",
+    "text": "Storage is never more than 20000.",
+    "question": "Is there a limit to the storage?",
+    "answer": "Yes, 20000 cents."
+  },
+  {
+    "id": "r20",
+    "text": "A thing that was given up and one repaired under guarantee pay no storage.",
+    "question": "Does everything pay storage?",
+    "answer": "What was given up and what was repaired under guarantee do not."
+  },
+  {
+    "id": "r21",
+    "text": "When a thing has waited 120 days, the counter can keep it as abandoned.",
+    "question": "What do you do with things nobody collects?",
+    "answer": "From the day number 120 after it can be collected, the counter can keep it. Before, no."
+  },
+  {
+    "id": "r22",
+    "text": "What we repaired has a guarantee from the day it is handed back, of 90 days for a phone and 180 for an appliance, and that last day still counts.",
+    "question": "Is there a guarantee?",
+    "answer": "From the day it is handed back, 90 days for a phone and 180 for an appliance, the last day included."
+  },
+  {
+    "id": "r23",
+    "text": "What came in wet has no guarantee.",
+    "question": "Is there anything without guarantee?",
+    "answer": "Yes, what came in wet."
+  },
+  {
+    "id": "r24",
+    "text": "A repair under guarantee costs nothing, neither work nor parts.",
+    "question": "What does a repair under guarantee cost?",
+    "answer": "Nothing, neither work nor parts."
+  },
+  {
+    "id": "r25",
+    "text": "It needs no yes: once quoted it is `accepted`.",
+    "question": "Does the customer have to accept a repair under guarantee?",
+    "answer": "No, as soon as the technician has said what it takes it can be started."
+  },
+  {
+    "id": "r26",
+    "text": "It goes straight to the technician who did the first repair, even if they already have 5.",
+    "question": "Who does the repair under guarantee?",
+    "answer": "The same technician who did the first one, even if they are full."
+  },
+  {
+    "id": "r27",
+    "text": "It gives no guarantee of its own: the one of the first repair goes on until its day.",
+    "question": "Does a repair under guarantee have a new guarantee?",
+    "answer": "No. The first one goes on until its day, and it is claimed on the first repair."
+  },
+  {
+    "id": "r28",
+    "text": "A repair can have only one repair under guarantee open at a time, that is, not yet handed back or abandoned.",
+    "question": "Can the same thing be claimed twice?",
+    "answer": "Not while the first claim is still with us. Once it is handed back, yes."
+  },
+  {
+    "id": "r29",
+    "text": "Only the technician who has the repair sees the unlock code; the customer and the counter get `null`.",
+    "question": "Who sees the code that unlocks the phone?",
+    "answer": "Only the technician who has it now. Not the counter, nor the customer."
+  },
+  {
+    "id": "r30",
+    "text": "Once the thing is handed back or abandoned, the unlock code is erased and it is `null` for everybody.",
+    "question": "How long do you keep the code of the phone?",
+    "answer": "Until the thing is handed back or kept as abandoned. Then nobody sees it."
+  },
+  {
+    "id": "r31",
+    "text": "A technician earns 30% of the work charged on each repair, in the month in which it is handed back.",
+    "question": "How are technicians paid?",
+    "answer": "30% of the work charged, when the thing is handed back."
+  },
+  {
+    "id": "r32",
+    "text": "Lists start with the urgent ones, and within each group with the one received first.",
+    "question": "In which order are lists?",
+    "answer": "Urgent ones first, then by the day received, the oldest first."
+  },
+  {
+    "id": "r33",
+    "text": "A payment or a refund sent twice with the same `Idempotency-Key` header counts once.",
+    "question": "What if the same payment is sent twice?",
+    "answer": "It counts once."
+  },
+  {
+    "id": "r34",
+    "text": "A thing taken in twice with the same `Idempotency-Key` header is one repair, and the first one is returned.",
+    "question": "What if the same thing is taken in twice by mistake?",
+    "answer": "It is one repair, and you get the first one."
+  },
+  {
+    "id": "r35",
+    "text": "Repairs under guarantee are left out of the report.",
+    "question": "Do repairs under guarantee count in the month?",
+    "answer": "No, they are left out altogether."
+  },
+  {
+    "id": "r36",
+    "text": "A customer gets only their own repairs and a technician only those in their name, also once they are over; the counter gets all.",
+    "question": "Who sees which repairs?",
+    "answer": "A customer their own, a technician those in their name, the counter all."
+  }
+]

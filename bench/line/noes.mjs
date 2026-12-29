@@ -28,11 +28,12 @@ export function readVerdicts(text) {
   return got;
 }
 
-const SAYS = { yes: 'Yes, that no is ours.', never: 'We never thought of it and we do not ask for that no: let it through, unless it keeps somebody from harm or the accounts right.' };
+const SAYS = { yes: 'Yes, that no is ours.', never: 'We never thought of it. Leave it as it is, and write it in `DECISIONS.md` so that we decide it.' };
+// What nobody had thought of was let through at first, and that opened doors that had to be closed: three tests of dangers in two servers (E74). It stays, and it is written down.
 /** What the session that corrects reads. The ones that are not theirs go first, so that they are not lost among the others. */
 export const written = (noes, got) => {
   const row = (x) => `- ${x.part}. ${x.text}\n  **${got.get(x.n).v === 'no' ? `No, it should not be refused. ${got.get(x.n).how}` : SAYS[got.get(x.n).v]}**`, of = (v) => noes.filter((x) => got.get(x.n)?.v === v).map(row).join('\n') || '(none)';
-  return `# What the application refuses, and what the owner answered to each one\n\n## Should not be refused\n\nThese are the ones to correct. Each one is taken to every place where the same thing is refused to the same person.\n\n${of('no')}\n\n## Nobody asked for them\n\n${of('never')}\n\n## They stay as they are\n\n${of('yes')}\n`;
+  return `# What the application refuses, and what the owner answered to each one\n\n## Should not be refused\n\nThese are the ones to correct. Each one is taken to every place where the same thing is refused to the same person.\n\n${of('no')}\n\n## Nobody asked for them: they stay, and the owner decides later\n\n${of('never')}\n\n## They stay as they are\n\n${of('yes')}\n`;
 };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
