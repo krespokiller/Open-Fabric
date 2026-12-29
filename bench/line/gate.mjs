@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
+import { leftOf } from './promises.mjs';
 import { prove } from './proofs.mjs';
 import { eyes } from './eyes.mjs';
 
@@ -18,7 +19,7 @@ export const tail = (text, most = 2500) => { const t = String(text ?? '').replac
 /** What is given to who mends it: each step that failed, with the command and what it said. */
 export const report = (fails) => `# What the gate found\n\nThe project was started on a database that nobody had used, as whoever receives it will do.\n\n${fails.map((f) => `## ${f.step}\n\n\`${f.command}\`\n\n\`\`\`\n${f.whole ? f.said : tail(f.said)}\n\`\`\``).join('\n\n')}\n`;
 
-export async function gate(project, admin, port, look, proofs) {
+export async function gate(project, admin, port, look, proofs, need = []) {
   const db = `ofgate_${randomBytes(4).toString('hex')}`, url = new URL(admin), fails = [], base = `http://127.0.0.1:${port}`; url.pathname = `/${db}`;
   const made = spawnSync('psql', [admin, '-v', 'ON_ERROR_STOP=1', '-qc', `CREATE DATABASE ${db}`], { encoding: 'utf8' }); if (made.status !== 0) throw new Error(made.stderr);
   const few = { PATH: process.env.PATH, HOME: '/nonexistent', NEXT_TELEMETRY_DISABLED: '1' };
@@ -48,6 +49,8 @@ export async function gate(project, admin, port, look, proofs) {
     if (proofs && fails.length === before) {
       process.env.ADMIN_KEY = KEY; const bad = (await prove(project, base, { out: proofs })).filter((r) => !r.ok);
       if (bad.length) fails.push({ step: 'Promises of the order that are not kept when they are tried', command: `node checks/prove.mjs ${bad.map((r) => r.n).join(' ')}`, whole: true, said: bad.map((r) => `${r.n}. ${r.said}`).join('\n\n') });
+      const said = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : ''), none = need.filter((n) => !left.has(n) && !fs.existsSync(path.join(project, 'checks', 'promises', `${n}.mjs`)));
+      if (none.length) fails.push({ step: 'Promises of the order that nobody has tried', command: `node checks/prove.mjs ${none.join(' ')}`, whole: true, said: `PROMISES.md has them, and says how the others are proved in checks/promises. These have no proof there, and no line in PROVED.md that says "NUMBER. left: why":\n\n${none.join(', ')}\n\nDo each one on the screens as that person, build what is missing, and leave its proof.` });
     }
     if (scripts.check) run('The checks fail on a database that was empty', ['run', 'check'], 20);
     if (fails.length > before) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });

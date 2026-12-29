@@ -1,5 +1,5 @@
 // The first version of the line, with one command: from an order to an application with its screens.
-//   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080] [--have PROJECT]     --have: the application is already made, and only what comes after the finish is done
+//   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080] [--have PROJECT]     --have: the application is already made, and only what comes after the finish is done. --until prove: it stops there
 // server (one session, E49) -> what is left of the order, until nothing is (four at most) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it) -> prove (each promise of the order has a proof that does it on the screens, and somebody who has not built it says whether it was kept, promises.mjs) -> touch (somebody looks at each picture, viewer.mjs, and what they say is put right).
 // Nobody goes on by saying that they have finished: after each station the gate (gate.mjs) builds and starts what they left on an empty database. If it stays closed, a session mends it, up to two times. From the screens on, it also looks at each page as each person (eyes.mjs).
 // The order comes from the door (person.mjs). If it stops, the same command goes on from the last station that ended. Nothing is ever deleted.
@@ -14,7 +14,7 @@ import { heapsOf, leftOf, written as promised } from './promises.mjs';
 import { numbersOf } from './proofs.mjs';
 import { heaps, unanswered, written } from './viewer.mjs';
 
-const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' } } });
+const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' }, until: { type: 'string' } } });
 if (!v.order || !v.out || !v['pg-admin-url']) { console.error('usage: node make.mjs --order FILE --out DIR --pg-admin-url URL'); process.exit(2); }
 const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(v.out), done = [], onPort = (t) => t.replaceAll('8080', v.port);
 const read = (f) => fs.readFileSync(path.join(here, 'requests', `${f}.md`), 'utf8'), piece = (n) => path.join(here, 'pieces', n);
@@ -34,11 +34,11 @@ if (!v.have && !fs.existsSync(project)) {
 }
 
 // What a station leaves has to pass the gate, or it does not go on. What the gate said is kept beside the station.
-async function station(name, request, add) {
+async function station(name, request, add, need) {
   work(name, request, add);
   for (let n = 1; ; n++) {
     const pass = path.join(path.dirname(project), 'gate.json');
-    if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), /^[2-5]-/.test(name) && path.join(path.dirname(project), 'look'), numbersOf(path.join(project, 'checks', 'promises')).length ? path.join(path.dirname(project), 'proofs') : undefined) }, null, 2));
+    if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), /^[2-5]-/.test(name) && path.join(path.dirname(project), 'look'), need || numbersOf(path.join(project, 'checks', 'promises')).length ? path.join(path.dirname(project), 'proofs') : undefined, need) }, null, 2));
     const { fails } = JSON.parse(fs.readFileSync(pass, 'utf8'));
     console.log(`${name}: the gate ${fails.length ? `stays closed (${fails.map((f) => f.step).join('; ')})` : 'opens'}`);
     if (!fails.length) return;
@@ -95,7 +95,13 @@ if (!fs.existsSync(promises) && spawnSync('node', ['promises.mjs', '--order', pa
 const list = JSON.parse(fs.readFileSync(promises, 'utf8')), state = new Map();
 const proving = async (name, some) => {
   const file = path.join(out, `${name}.PROMISES.md`); fs.writeFileSync(file, promised(some, list.order));
-  await station(name, read('prove'), `PROMISES.md=${file},checks/prove.mjs=${path.join(here, 'proofs.mjs')}`);
+  const before = project;
+  // What a session leaves broken after two mends is not taken: the line goes on from what there was, and those promises are said to be not kept.
+  try { await station(name, read('prove'), `PROMISES.md=${file},checks/prove.mjs=${path.join(here, 'proofs.mjs')}`, some.map((p) => p.n)); } catch (e) {
+    if (!/the gate stays closed/.test(e.message)) throw e;
+    project = before; for (const p of some) if (!state.get(p.n)) state.set(p.n, { kept: false, why: 'what the session left did not pass the gate' });
+    console.log(`${name}: ${some.length} promises, the gate did not open, and the line goes on from what there was`); return [];
+  }
   const proofs = path.join(path.dirname(project), 'proofs'), said = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : ''), verdicts = path.join(out, `${name}.json`), dir = path.join(project, 'checks', 'promises');
   const shown = fs.existsSync(proofs) ? fs.readdirSync(proofs) : [], tried = some.filter((p) => fs.existsSync(path.join(dir, `${p.n}.mjs`))).map((p) => ({ ...p, pictures: shown.filter((f) => f.startsWith(`${p.n}-`)) }));
   if (tried.length && !fs.existsSync(verdicts)) {
@@ -111,6 +117,7 @@ const proving = async (name, some) => {
   return not;
 };
 for (const [i, h] of heapsOf(list.promises).entries()) { const not = await proving(`3-prove-${i + 1}`, h); if (not.length) await proving(`3-prove-${i + 1}-again`, not); }
+if (v.until === 'prove') { console.log(`MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`); process.exit(0); }
 // Who made the screens lets pass what anybody sees. So somebody looks at each picture that the gate left, as the person who uses it, and a session puts right what they say.
 // Each thing has a number and gets an answer. What has none goes to the next session, and at the end once more.
 // Twice: the second time they look at what the first one left, and they find what was behind it.

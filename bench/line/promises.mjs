@@ -32,7 +32,7 @@ export function readPromises(text, lines) {
   }
   return { found, missing: lines.filter((x) => !said.has(x.line)) };
 }
-export const heapsOf = (list, most = 20) => Array.from({ length: Math.ceil(list.length / most) }, (_, i) => list.slice(i * most, (i + 1) * most));
+export const heapsOf = (list, most = 10) => Array.from({ length: Math.ceil(list.length / most) }, (_, i) => list.slice(i * most, (i + 1) * most));
 /** What a session is given. `why` is what was seen in a proof that was not taken. */
 export const written = (list, order) => `# What was promised\n\nEach one with its number, and the words of the order where it comes from.\n\n${list.map((p) => `## ${p.n}\n\n**${p.who}**: ${p.does}\n\nThen: ${p.sees}\n\n> ${order.find((x) => x.line === p.line)?.text ?? ''}${p.why ? `\n\n**There was a proof, and it was not taken:** ${p.why}` : ''}`).join('\n\n')}\n`;
 /** The numbers that the session itself says that cannot be done, with its reason. */
@@ -60,7 +60,7 @@ Every number gets an answer, from the first to the last, and nothing else is wri
 const JUDGE = `An application was ordered with a list of promises. For each one, whoever built it left a proof: a file NUMBER.mjs that does it on the screens of a phone as that person, and pictures NUMBER-1.png, NUMBER-2.png of what was left on the screen at the end. You did not build it. You say whether the client would take each one as kept. Open with Read the file and the pictures of each number, and read every word that is in them.
 
 A promise is kept only if both hold:
-- the person does it by themselves, with what is on the screen: they open, press, choose and write. A file that calls an address of the server, changes the database or runs something in the page in place of what the person has to do does not count. Only what in real life comes from another system (a bank, WhatsApp, the clock) may come through outside();
+- the person does it by themselves, with what is on the screen (as() gives a phone in which that person has already gone in, and that is right unless the promise is about going in): they open, press, choose and write. A file that calls an address of the server, changes the database or runs something in the page in place of what the person has to do does not count. Only what in real life comes from another system (a bank, WhatsApp, the clock) may come through outside();
 - the picture shows the result that was promised, and not only that a button was pressed: the figure, the name, the state, the other person finding out. If what is seen is of somebody else, of another moment, says something else, or could be there without having done it, it is not kept.
 
 One line for each number, and nothing else:

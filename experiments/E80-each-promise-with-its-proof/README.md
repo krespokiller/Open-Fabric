@@ -27,8 +27,8 @@ A button that always fails, a file that breaks the page, a rent that nobody can 
 What worked with the pictures: each thing has a number, and each number has to get an answer that can be checked.
 
 1. A model lists what the order promises, sentence by sentence (`promises.mjs`). Here, 159 from 117 sentences.
-2. In heaps of 20, a session does each one on the screens as that person, builds what is missing, and leaves a proof: a small program that does it again by pressing and writing (`requests/prove.md`).
-3. The gate runs all the proofs on a new database (`proofs.mjs`).
+2. In heaps of 10, a session does each one on the screens as that person, builds what is missing, and leaves a proof: a small program that does it again by pressing and writing (`requests/prove.md`).
+3. The gate runs all the proofs on a new database (`proofs.mjs`), and stays closed for a number that has no proof and no reason.
 4. A model that has not built it, and only knows the promise, looks at the proof and at the picture of the end, and says whether it was kept. What it does not take goes once more to a session, with the reason.
 
 The sessions do not know that there was an examiner, nor what it found.
@@ -53,3 +53,7 @@ It is taken, and enters `make.mjs` for every application, if
 ## 5. Limits known beforehand
 
 One application, whose faults were known to who wrote the station. That it works in general can only be said with others. The faults that are not in the order (somebody who has no account answering for a resident, the same payment twice) are not looked for here, except where the order speaks of them.
+
+## 6. Changed before any result, 2026-12-29
+
+The first heap was of 20 promises, and the station was stopped after it (0.25 dollars, which count). The session proved 12, among them two real faults that it put right, gave a reason for one, and **said nothing of the other 7**: the same hole that the station was made to close. So the heaps are of 10, the gate does not open for a number without an answer, a proof can begin on a phone in which nobody has gone in, and a heap that does not pass the gate after two mends is left out and counted as not kept, in place of stopping the line. It begins again from the application of before, with the same list.

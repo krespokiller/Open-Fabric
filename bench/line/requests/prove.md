@@ -11,7 +11,7 @@ For each number, one after the other:
 A proof is this, and nothing more:
 
 ```js
-export default async ({ as, outside }) => {
+export default async ({ as, nobody, outside }) => {
   const page = await as('The name of the person, as in checks/enter.mjs');
   await page.getByRole('link', { name: 'Reservar' }).click();
   // ...it presses, chooses and writes what that person would
@@ -21,13 +21,14 @@ export default async ({ as, outside }) => {
 ```
 
 - It does by pressing and writing whatever the person does. It does not call addresses of the server in their place, and it does not touch the database. `outside('/address', { method, headers, body })` is only for what in real life comes from another system: the notice of a bank, an answer that arrives by WhatsApp.
+- `nobody()` gives a phone in which nobody has gone in: what the promise says of going in is done from there.
 - It makes for itself what it needs, and it can run again on the same day: all of them run one after the other, on one database that begins with `npm run seed`, and also those of other numbers that are already there. Do not break them.
 - If the person has no name in the data, or is another one of the same kind, add them to `npm run seed` and to `checks/enter.mjs`. Whatever has to have happened days ago is in the seed too.
 - The result is what is seen, with its figure or its name, and not that a button was pressed.
 
 Afterwards somebody who has not built it, and only knows the promise, looks at each proof and its picture, and says whether it was kept.
 
-Write `PROVED.md` as you go, one line for each number: `number. proved: what you had to put right, or nothing`. Only what cannot be done here in any way, because it needs an account or a machine of somebody else and cannot be imitated either, is `number. left: why`. What has no line counts as not done.
+Write `PROVED.md` as you go, one line for each number: `number. proved: what you had to put right, or nothing`. Only what cannot be done here in any way, because it needs an account or a machine of somebody else and cannot be imitated either, is `number. left: why`. **A number without a proof and without a reason does not pass, and the work comes back**: the last ones, which are the hard ones, are the ones that nobody has ever tried.
 
 What works today must still work. If you run short of room, finish well the number that you are on: somebody else goes on with the rest.
 

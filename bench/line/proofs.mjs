@@ -1,7 +1,7 @@
 // Runs the proofs of an application: for each promise of its order, a file that does it on the screens as that person. The gate runs it, and it is also left in the project as checks/prove.mjs.
 //   BASE_URL=http://localhost:8080 ADMIN_KEY=... node checks/prove.mjs [NUMBER ...]      without numbers, all
-// A proof is checks/promises/NUMBER.mjs:   export default async ({ as, outside }) => { const page = await as('A name'); ...; return page; }
-// `as(name)`: a page of a phone where that person has already gone in. `outside(address, init)`: a call that in real life comes from another system. It gives back the page, or up to three, where the result can be seen.
+// A proof is checks/promises/NUMBER.mjs:   export default async ({ as, nobody, outside }) => { const page = await as('A name'); ...; return page; }
+// `as(name)`: a page of a phone where that person has already gone in. `nobody()`: a phone in which nobody has gone in. `outside(address, init)`: a call that in real life comes from another system. It gives back the page, or up to three, where the result can be seen.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
 import path from 'node:path';
@@ -32,13 +32,14 @@ export async function prove(project, base, { only, out, seconds = 90 } = {}) {
         if (inside.has(name)) { const page = await fresh(inside.get(name)); await page.goto(base); await page.waitForTimeout(600); return page; }
         const page = await fresh(); await enter(page, name, base); await page.waitForTimeout(600); inside.set(name, await page.context().storageState()); return page;
       };
+      const nobody = async () => { const page = await fresh(); await page.goto(base); return page; };
       const outside = (address, init) => fetch(new URL(address, base), init);
       const keep = async (pages) => { if (out) for (const p of pages.slice(0, 3)) { const f = `${n}-${pictures.length + 1}.png`; await picture(p, path.join(out, f)).then(() => pictures.push(f), () => {}); } };
       try {
         if (!fs.existsSync(file)) throw new Error(`there is no checks/promises/${n}.mjs`);
         const { default: run } = await import(`${pathToFileURL(file).href}?${Date.now()}`);
         if (typeof run !== 'function') throw new Error('it does not export a function by default');
-        const gives = await Promise.race([run({ as, outside, base }), new Promise((_, no) => { clock = setTimeout(() => no(new Error(`it did not end in ${seconds} seconds`)), seconds * 1000); })]);
+        const gives = await Promise.race([run({ as, nobody, outside, base }), new Promise((_, no) => { clock = setTimeout(() => no(new Error(`it did not end in ${seconds} seconds`)), seconds * 1000); })]);
         const pages = [gives].flat().filter((p) => p && typeof p.screenshot === 'function');
         if (!pages.length) throw new Error('it does not give back the page where the result is seen');
         await pages.at(-1).waitForTimeout(400); await keep(pages); results.push({ n, ok: true, said: '', pictures });
