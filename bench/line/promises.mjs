@@ -1,5 +1,6 @@
 // What the order promises, one by one and with a number, so that nobody can say that it is done without having done it.
 //   node promises.mjs --order FILE --out FILE.json [--model haiku] [--max-cost-usd 0.3]                          the list
+//   node promises.mjs --against FILE.json --out FILE.json [--model haiku] [--max-cost-usd 0.2]                    the list read again against the whole order (the first one ends with it)
 //   node promises.mjs --judge DIR --list FILE.json --out FILE.json [--model haiku] [--max-cost-usd 0.4]          somebody who has not built it looks at each proof
 // Two stations were already told to go through the order sentence by sentence. Nobody saw whether they did: of 110 promises of the first large application, 65 worked, and the gate was open.
 // So each promise has a file that does it on the screens (proofs.mjs), the gate runs them all, and another model that only knows the promise looks at the proof and its pictures.
@@ -32,6 +33,13 @@ export function readPromises(text, lines) {
   }
   return { found, missing: lines.filter((x) => !said.has(x.line)) };
 }
+/** `n -> null` if the order holds it, `{ line, who, does, sees }` if another sentence of the order says otherwise. Nothing can be taken out: the first time that it could, it took out a good one and pointed at a sentence of something else. */
+export const readAgainst = (text, numbers, lines) => new Map(text.split('\n').flatMap((l) => {
+  const p = l.replace(/^\s*\|?\s*/, '').split('|').map((x) => x.trim()), n = Number(p[0].match(/^\W*(\d+)\W*$/)?.[1]); if (!numbers.includes(n)) return [];
+  if (/^\W*OK\W*$/i.test(p[1] ?? '')) return [[n, null]];
+  const line = Number(p[2]?.match(/\d+/)?.[0]); if (!lines.some((x) => x.line === line)) return [];
+  return /^\W*FIX\W*$/i.test(p[1]) && p[3] && p[4] && p[5] ? [[n, { line, who: p[3], does: p[4], sees: p[5] }]] : [];
+}));
 export const heapsOf = (list, most = 10) => Array.from({ length: Math.ceil(list.length / most) }, (_, i) => list.slice(i * most, (i + 1) * most));
 /** What a session is given. `why` is what was seen in a proof that was not taken. */
 export const written = (list, order) => `# What was promised\n\nEach one with its number, and the words of the order where it comes from.\n\n${list.map((p) => `## ${p.n}\n\n**${p.who}**: ${p.does}\n\nThen: ${p.sees}\n\n> ${order.find((x) => x.line === p.line)?.text ?? ''}${p.why ? `\n\n**There was a proof, and it was not taken:** ${p.why}` : ''}`).join('\n\n')}\n`;
@@ -57,6 +65,25 @@ A sentence that only explains, or that is wholly in others: its number | nothing
 
 Every number gets an answer, from the first to the last, and nothing else is written.`;
 
+const AGAINST = `The order of a client was cut in numbered sentences, and somebody wrote from it, reading a few sentences at a time, a list of what the finished application has to do. People will build whatever the list says, and will change what already works if the list says otherwise. So before it is given to them you read each one against the whole order: a sentence at the beginning may have been explained, limited or changed by an answer of the client much further on, and whoever wrote the list did not have it in sight.
+
+For each one look for every sentence of the order that speaks of the same thing. If the order and it can both be true, it stays, also when the order does not say all of it. If somebody who keeps the order to the letter would make it come out false, it is corrected with what the order says; where two sentences of the order do not agree, the answer of the client to a question about that very case is worth more than the general sentence.
+
+One line for each number, from the first to the last, and nothing else:
+number | OK
+number | FIX | the number of the sentence that says otherwise | who | what they do | what is seen then`;
+
+/** The list read against the whole order. What nobody answers for stays as it was, and is said. */
+async function against({ order, promises }, say) {
+  const all = order.map((x) => `${x.line}. [${x.part}] ${x.text}`).join('\n'), said = new Map(); let left = promises;
+  for (let k = 0; k < 3 && left.length; k++) {
+    for (const h of heapsOf(left, 60)) for (const [n, x] of readAgainst(await say(AGAINST, `# The order\n\n${all}\n\n# The list\n\n${h.map((p) => `${p.n}. ${p.who}: ${p.does} -> ${p.sees}`).join('\n')}`), h.map((p) => p.n), order)) said.set(n, x);
+    left = left.filter((p) => !said.has(p.n));
+  }
+  const changed = promises.filter((p) => said.get(p.n)).map((p) => ({ was: p, ...said.get(p.n) }));
+  return { order, promises: promises.map((p) => { const x = said.get(p.n); return x ? { ...p, who: x.who, does: x.does, sees: x.sees, line: x.line } : p; }), changed, unread: left.map((p) => p.n) };
+}
+
 const JUDGE = `An application was ordered with a list of promises. For each one, whoever built it left a proof: a file NUMBER.mjs that does it on the screens of a phone as that person, and its pictures: NUMBER-seen-1.png, NUMBER-seen-2.png are of the moments that the proof points at with seen(), in that order, and NUMBER-1.png, NUMBER-2.png of what was left on the screen at the end. You did not build it. You say whether the client would take each one as kept. Open with Read the file and the pictures of each number, and read every word that is in them.
 
 A promise is kept only if both hold:
@@ -68,8 +95,8 @@ number | KEPT
 number | NOT | what is missing or wrong, in one sentence, so that somebody can put it right`;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { values: v } = parseArgs({ options: { order: { type: 'string' }, judge: { type: 'string' }, list: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '0.4' } } });
-  if (!v.out || (!v.order && !(v.judge && v.list))) { console.error('usage: node promises.mjs --order FILE --out FILE | --judge DIR --list FILE --out FILE'); process.exit(2); }
+  const { values: v } = parseArgs({ options: { order: { type: 'string' }, against: { type: 'string' }, judge: { type: 'string' }, list: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '0.4' } } });
+  if (!v.out || (!v.order && !v.against && !(v.judge && v.list))) { console.error('usage: node promises.mjs --order FILE --out FILE | --against FILE --out FILE | --judge DIR --list FILE --out FILE'); process.exit(2); }
   if (v.order) {
     const { say, spent } = voice(v.model, Number(v['max-cost-usd'])), lines = sentences(fs.readFileSync(v.order, 'utf8')), list = []; let left = lines;
     for (let n = 0; n < 3 && left.length; n++) {
@@ -79,8 +106,11 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     }
     if (left.length > lines.length / 10) throw new Error(`no answer for ${left.length} of ${lines.length} sentences`);
     list.sort((a, b) => a.line - b.line);
-    fs.writeFileSync(v.out, JSON.stringify({ order: lines, promises: list.map((p, i) => ({ n: i + 1, ...p })) }, null, 1));
-    console.log(`${lines.length} sentences, ${list.length} promises, ${left.length} without an answer, $${spent.costUsd.toFixed(3)}`);
+    const whole = await against({ order: lines, promises: list.map((p, i) => ({ n: i + 1, ...p })) }, say); fs.writeFileSync(v.out, JSON.stringify(whole, null, 1));
+    console.log(`${lines.length} sentences, ${list.length} promises, ${left.length} without an answer, ${whole.changed.length} that the rest of the order did not hold, ${whole.unread.length} not read again, $${spent.costUsd.toFixed(3)}`);
+  } else if (v.against) {
+    const { say, spent } = voice(v.model, Number(v['max-cost-usd'])), whole = await against(JSON.parse(fs.readFileSync(v.against, 'utf8')), say); fs.writeFileSync(v.out, JSON.stringify(whole, null, 1));
+    console.log(`${whole.changed.length} that the rest of the order did not hold, ${whole.unread.length} not read again, $${spent.costUsd.toFixed(3)}`);
   } else {
     const dir = path.resolve(v.judge), { say, spent } = voice(v.model, Number(v['max-cost-usd']), { folder: dir }), all = JSON.parse(fs.readFileSync(v.list, 'utf8')), verdicts = new Map(), heaps = heapsOf(all, 5);
     const one = async (heap) => {

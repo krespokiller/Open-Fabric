@@ -4,7 +4,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { heapsOf, leftOf, readPromises, readVerdicts, sentences, written } from '../line/promises.mjs';
+import { heapsOf, leftOf, readAgainst, readPromises, readVerdicts, sentences, written } from '../line/promises.mjs';
 import { numbersOf, prove } from '../line/proofs.mjs';
 
 const ORDER = `# Order\n\n## 1. Gate\n\n- The porter writes down visits.\n- Can it be cancelled?\n  **Yes, until it begins.**\n\n## What the client has never thought about\n\n- not this\n\n## 2. Votes\n\nOne vote each.\n\n## Before refusing something that is not written here\n\nnor this\n`;
@@ -21,6 +21,11 @@ test('each sentence has to be answered, and what was not is said', () => {
   assert.deepEqual(r.found.map((x) => [x.line, x.who]), [[1, 'the porter'], [1, 'the resident']]); assert.deepEqual(r.missing.map((x) => x.line), [3]);
   assert.deepEqual(heapsOf([1, 2, 3], 2), [[1, 2], [3]]);
   assert.match(written([{ n: 7, line: 1, who: 'the porter', does: 'writes', sees: 'the list', why: 'no list' }], lines), /## 7\n\n\*\*the porter\*\*: writes\n\nThen: the list\n\n> - The porter writes down visits\.\n\n\*\*There was a proof, and it was not taken:\*\* no list/);
+});
+
+test('what the rest of the order does not hold is corrected, never taken out, and only with the sentence that says so', () => {
+  const r = readAgainst('1 | OK\n2 | FIX | 3 | an owner | votes after another | the last one counts\n3 | OUT | 1\n4 | FIX | 99 | a | b | c\n5 | FIX | 2 | a | b\n6 | no', [1, 2, 3, 4, 5, 6], sentences(ORDER));
+  assert.deepEqual([...r], [[1, null], [2, { line: 3, who: 'an owner', does: 'votes after another', sees: 'the last one counts' }]]);
 });
 
 test('the verdicts and what is left are read', () => {
