@@ -79,3 +79,6 @@
 .of-states button { font: inherit; font-weight: 550; min-height: 2.75rem; padding: 0; background: none; border: 0; border-bottom: 2px solid transparent; color: var(--mantine-color-dimmed); cursor: pointer; }
 .of-states button[aria-pressed='true'] { color: var(--mantine-color-text); border-bottom-color: var(--mantine-color-accent-filled); }
 .of-states button span { margin-left: .4rem; font-variant-numeric: tabular-nums; }
+/* What a field suggests before anybody writes: the grey of the set cannot be read by everybody. */
+html[data-mantine-color-scheme='light']:root { --mantine-color-placeholder: #697077; }
+html[data-mantine-color-scheme='dark']:root { --mantine-color-placeholder: #a3a8ad; }
