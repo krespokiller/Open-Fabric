@@ -153,6 +153,17 @@ Three more recommendations come from the assistant on 2026-11-17 and are also un
 
 On 2026-11-16 the confirmation of language, frontend, piece delivery, agent and budget was "phase 0", the first step of the plan. In the roadmap proposed on 2026-11-17 only the model and the budget block research work. The other three wait for verdicts.
 
+## What E86 decides (proposed, 2026-12-30)
+
+Proposed by the assistant on the day that the owner asked to end in something that a decision can be taken from. Written before [E86](../experiments/E86-three-ways-to-one-application/README.md) had any answer. It is a recommendation until the owner confirms it.
+
+| What E86 says | What the assistant will recommend |
+| --- | --- |
+| The line beats asking directly, and the stations add to the kit | Go on with the line as it is, and take it to the owner's four applications. The next trial is a business that it has not seen |
+| The kit beats asking directly, and the line does not add to the kit | **The product is the kit**: the door that takes the order, the finished pieces with their notices, and the gate, for the agent that the person already has. It is what the owner decided on 2026-11-16. The stations stop being built as product; the ones that proved something stay as checks that the gate can run |
+| Neither beats asking directly | Stop building the line and the kit. What stays is what was measured by itself: the talk before building (E65) and the pieces (E45, E50). The question goes back to the owner with these numbers |
+| A line of the rule is not decided | That line alone is tried again on a business that the line has not seen, and nothing is built meanwhile on what hangs from it |
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

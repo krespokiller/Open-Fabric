@@ -1,0 +1,68 @@
+# E86: three ways to one application
+
+**Running.** Designed on 2026-12-30, before the two new versions were built and before anybody had answered the list for any of the three.
+
+| Field | Value |
+| --- | --- |
+| Status | `running`. It is the trial that a decision hangs from, on one application: see the limits |
+| Thesis | T28, the full line: an agent builds an application better through the line than when it is asked directly |
+| Scope | One large application with screens, the second one of the line (collections, E84 and E85). Claude Code with Haiku in the three ways |
+| Proposed by | The assistant, design and rule. The owner asked on 2026-12-30 to go faster and to end in something that a decision can be taken from; the numbers of the rule are the assistant's and are not confirmed |
+
+## 1. Why
+
+The line has been compared with asking the agent directly only on servers without screens, of businesses that it had not seen: 73.2% against 40.8%, and the talk alone already gave 67.7% ([E65](../E65-new-businesses/README.md)). Since then eleven stations were added and tried one by one on two large applications, and none of those trials says what the owner needs to know to decide:
+
+1. Does the line beat asking the agent directly, on an application of real size with screens?
+2. Do the stations pay for themselves, or is it enough to give the person's own agent what the line knows: the order, the finished pieces and the gate?
+
+The second is the form that the owner decided for the product on 2026-11-16: the developer's agent is the assembler. The line that conducts its own sessions came later, as research.
+
+## 2. The three ways
+
+The same person, the same idea, the same model, the same machine and the same tools in every session (`session.mjs`).
+
+| Way | What the agent receives | Who looks at what comes out |
+| --- | --- | --- |
+| **Alone** (`direct.mjs --way alone`) | The idea as the person said it, 228 words, and an empty Next.js project | Nobody. At the end, if it does not start on a new database, the person says so once |
+| **Kit** (`direct.mjs --way kit`) | The order that the door wrote from the talk with the person, 2,837 words, and the project with the finished pieces in it, as the line had them when it began this application (commit 362161f) | The gate of the line after each session, with its eyes and two mends |
+| **Line** | The same order and the same pieces, through the stations: server, what is left, screens, finish, the table of what can go wrong (E84) and what was left comes back (E85) | The gate after each station |
+
+In *alone* and *kit* one agent does everything, and the person says twice, with the same words in both, "read again everything that I asked for and finish what is missing". A session that runs out of money or time hands over to a fresh one, as in the line. Each of the two may spend 3 dollars.
+
+The line is not run again: its version is the one that E85 ends with, whatever E85 says of itself. It was chosen before either E85 or this trial had an answer.
+
+*Alone* is told the same facts of the installation as the others (the database, the port, how messages go out), because without them nobody could examine it. It is told nothing of what the line knows about how to build.
+
+## 3. How it is judged
+
+The closed list of E84, written from the order by somebody who saw no application: 59 looks, each with yes or no. Two examiners who have not seen any of this, each with their own copies of the versions under names drawn by lot, try every look in all of them, one right after the other. It is the same sitting as the examination of E85, so that the line is seen by the same eyes and on the same day as the other two.
+
+The list comes from the order, and *alone* never saw the order. That is not a fault of the measure: what the person wants and did not say at first is exactly what the door is for. But it mixes two things, so somebody who sees no result marks, before the examination, which looks can be answered from the idea alone. The result is given on the whole list and on those.
+
+What is serious and is not in the list (money, somebody who sees or does what is not theirs) is written apart by each examiner and counted by version. As since E84, the result is also said by causes.
+
+## 4. Rule, fixed now
+
+On the looks that both examiners could try in the versions that are compared, in points of 100, and it has to hold **with both examiners**:
+
+| Line of the rule | It is met if | What it would mean |
+| --- | --- | --- |
+| 1. The line against asking directly | line − alone ≥ 15 | On a large application the line gives more than what a person gets today |
+| 2. The stations | line − kit ≥ 10 | Conducting the sessions adds to giving the agent the order, the pieces and the gate |
+| 3. The kit against asking directly | kit − alone ≥ 15 | The order, the pieces and the gate are worth having by themselves |
+
+A difference that is within 5 points of its number, or that one examiner gives and the other does not, is **not decided**, and that line is tried again on a business that the line has not seen. A version that wins a line and has more serious things apart than the one it wins against does not win it.
+
+What follows from each outcome is in the [decision map](../../docs/decisions.md#what-e86-decides-proposed-2026-12-30), written at the same time.
+
+**What the assistant expects:** alone 35, kit 62, line 84. That is: lines 1 and 3 met, line 2 met.
+
+## 5. Limits known beforehand
+
+- **One application, and one that the line has seen.** The agent piece and the provider piece were made with this kind of business in mind, and the table and the coming back were tried on this same application. A business that nobody has seen would be cleaner and takes about three times as long; it is what a line that is not decided goes to.
+- **59 looks.** Between two versions that are equally good, a difference of about 9 points happens by chance alone one time in three. That is why the numbers are 15 and 10 and there is a band of 5.
+- **The line had more money and more time**: about 5 dollars and 12 hours in all its runs, against 3 dollars at most. The cost and the minutes of each way are reported, and what each point cost.
+- **The kit was written for this trial.** Its request is the one of the server station with the paragraph of the pieces, and nobody had tried it before. If it does badly it may be the request.
+- The gate that the kit goes through is the one of today, which is a little stricter than the one that the line went through on its first day.
+- Who wrote the rule knows how the line version did in E84 with other examiners: 46 and 47 of 57.
