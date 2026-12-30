@@ -1,0 +1,73 @@
+# E87: the table inside the kit, on a business that nobody has seen
+
+**Running.** Designed on 2026-12-31, before the order of the new business was written and before anything was built.
+
+| Field | Value |
+| --- | --- |
+| Status | `running`, exploratory |
+| Thesis | None: it says which form the product takes after [E86](../E86-three-ways-to-one-application/README.md) |
+| Scope | One large application with screens, of a business that the line, its pieces and its requests have never been tried on. Claude Code with Haiku |
+| Proposed by | The assistant, design and rule. The owner asked on 2026-12-30 for a form between the line and the kit, "a kit with stations"; the trial and its numbers are the assistant's and are not confirmed |
+
+## 1. Why
+
+E86 left three things on one application that the line had been worked on three times:
+
+1. One agent with the order, the finished pieces and the gate (the kit) gives 75 and 78 of 100 for 0.45 dollars, against 39 alone.
+2. The seven stations from the server to the finish do not beat it.
+3. The line ends 10 and 14 points above the kit, which is not decided, and seven of the eleven looks of that advantage were gained by two stations: the table of what can go wrong and the second pass over what was left.
+
+So the form that is worth trying is the kit with those two stations on top of it. Two things are not known: whether they add anything on a business that nobody has seen, and whether somebody has to deal the work out to the agent or it is enough to hand it the table.
+
+## 2. The three versions
+
+A new business, written for this trial by somebody who builds nothing: a shop that rents out tools and small machinery for construction. A model that knows only what that person knows talks with the door that a person uses (`person.mjs`), and the door writes the order. The same order, the pieces as they are today and the same model in the three.
+
+| Version | What is done |
+| --- | --- |
+| **Kit** | `direct.mjs --way kit`, as in E86: one agent, the order, the pieces, the gate with two mends, and "read again what I asked for" twice |
+| **Kit and the table, dealt out** | From what the kit left. `make.mjs --have … --table --until table`: the table is made from the order, the things go to sessions in heaps of six with the gate after each, and what is left or not kept comes back once |
+| **Kit and the table, handed whole** | From what the kit left. `direct.mjs --way kit-table`: the same table, whole, to one agent, with the gate and its proofs after each session, and "read the table again" twice |
+
+The two with the table start from the same application, so what differs between them and the kit is only what was added. Each may spend 1.75 dollars on top of the kit.
+
+**The line is not run.** By the decision map, the line of E86 that was not decided goes to a business that nobody has seen. The assistant departs from that here and says so: the whole line takes about twelve hours, and its first seven stations came out below the kit. The line of E86 stays not decided as it was written.
+
+One thing was changed in the line after E85 and is in the dealt-out version: when the only thing that keeps the gate closed after two mends is promises that are not kept, their proofs are put aside and the rest of the heap is kept, where before the six were thrown away.
+
+## 3. How it is judged
+
+As in E86. A closed list of looks, each with yes or no, written once from the order by somebody who sees no application. Two examiners who have seen nothing of this, each with their own copies of the three versions under names drawn by lot, try every look in all of them. What is serious and is not in the list is written apart and counted by version, and the noes are grouped by causes by somebody who does not build the line.
+
+## 4. Rule, fixed now
+
+On the looks that both examiners could try in the versions that are compared, in points of 100, with **both examiners**:
+
+| Line of the rule | It is met if | What it would mean |
+| --- | --- | --- |
+| 1. The table, dealt out | dealt out − kit ≥ 10 | The two stations add to the kit on a business that nobody has seen |
+| 2. The table, handed whole | handed whole − kit ≥ 10 | The table adds without anybody who deals it out |
+| 3. Who deals it out | dealt out − handed whole ≥ 10 | Somebody has to conduct the agent through the table |
+
+Within 5 points of its number, or with the examiners on both sides of it, a line is **not decided**. A version that wins a line and has more serious things apart than the one it wins against does not win it.
+
+What the assistant will recommend after each outcome, written now:
+
+| What comes out | Recommendation |
+| --- | --- |
+| 1 and 2 met, 3 not met | The product is the kit and the table, handed to the person's agent. No conductor |
+| 1 met, 2 not met | The product is the kit with a conductor for the table: a program of the kit that runs the person's own agent, heap by heap |
+| 1 not met and 2 not met | The table does not add to the kit on a new business. The product is the kit alone, and the advantage of E86 was of an application worked on three times |
+| Something not decided | It is said as it is, with what each version cost, and it is tried once more at most |
+
+It is also said, for each version, how far it is from what could be given to a business: 90 of 100 and nothing serious of money or of who may do what.
+
+**What the assistant expects:** kit 70, dealt out 82, handed whole 76. That is: line 1 met, line 2 not decided, line 3 not decided.
+
+## 5. Limits known beforehand
+
+- One business and one build of each. Between two builds of the same way there are about 4 points ([E72](../E72-how-much-is-chance/README.md)).
+- The client is a model, and the person who wrote what it knows is another. A real person says less and changes their mind.
+- The pieces of today have three that no whole application has used yet (how people get in, what is tried again, the day and the minus sign). The three versions carry them alike.
+- The money of the table is a limit and not a measure of what it needs: a version that runs out is judged as it is.
+- Whoever wrote the rule knows E86.

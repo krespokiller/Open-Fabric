@@ -1,0 +1,5 @@
+`PROMISES.md` holds what has to hold in this application when things do not go as they should, each with its number. You, or somebody before you, have gone through it once.
+
+Read `PROMISES.md` again, from the first number to the last, and `PROVED.md`, which says what was done with each. For each number that has neither a proof in `checks/promises` nor a `left:` with a reason that is worth something, do it now. A reason is that it needs something from outside that is not here, or that the order says otherwise: that it was not built is not a reason, it is the work. Then run every proof, `node checks/prove.mjs`, on the application started on a new database with its data, and put right what does not pass.
+
+`DATABASE_URL` points to an empty PostgreSQL database that is yours, and `ADMIN_KEY` is set. It is built with `npm run build` and started with `npm start` on port 8080, and `npm run seed` puts in the sample data. Chromium and Playwright are installed. Stop what you start. Nobody can answer more questions: decide by yourself.

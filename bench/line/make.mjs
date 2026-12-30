@@ -9,7 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { gate, refused, report } from './gate.mjs';
+import { gate, onlyUnkept, refused, report } from './gate.mjs';
 import { heapsOf, leftOf, takeBack, written as promised } from './promises.mjs';
 import { numbersOf } from './proofs.mjs';
 import { heaps, unanswered, written } from './viewer.mjs';
@@ -135,7 +135,20 @@ const proving = async (name, some, list, request = read('prove')) => {
   // What a session leaves broken after two mends is not taken: the line goes on from what there was, and those promises are said to be not kept.
   try { await station(name, request, `PROMISES.md=${file},${PROOFS}`, some.map((p) => p.n)); } catch (e) {
     if (!/the gate stays closed/.test(e.message)) throw e;
-    const said = refused(JSON.parse(fs.readFileSync(path.join(path.dirname(project), 'gate.json'), 'utf8')).fails);
+    const { fails } = JSON.parse(fs.readFileSync(path.join(path.dirname(project), 'gate.json'), 'utf8')), said = refused(fails);
+    // Thing by thing, and not heap by heap: when all that is wrong is promises that are not kept, their proofs are put aside and the gate looks again. If it opens, what the others did stays, and those come back with what was left.
+    if (onlyUnkept(fails)) {
+      const dir = path.join(project, 'checks', 'promises'), aside = path.join(path.dirname(project), 'gate-aside.json');
+      for (const n of said.keys()) { const f = path.join(dir, `${n}.mjs`); if (fs.existsSync(f)) fs.renameSync(f, path.join(dir, `${n}.refused.mjs`)); }
+      if (!fs.existsSync(aside)) fs.writeFileSync(aside, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), undefined, path.join(path.dirname(project), 'proofs-aside')) }, null, 2));
+      if (!JSON.parse(fs.readFileSync(aside, 'utf8')).fails.length) {
+        const wrote = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(wrote) ? fs.readFileSync(wrote, 'utf8') : '');
+        for (const [n, why] of said) state.set(n, { kept: false, why: `its proof did not pass the gate: ${why}` });
+        for (const p of some) if (!said.has(p.n)) state.set(p.n, fs.existsSync(path.join(dir, `${p.n}.mjs`)) ? { kept: true } : { kept: false, why: left.get(p.n) || 'it has no proof', left: left.has(p.n) });
+        keep(list);
+        console.log(`${name}: ${some.length} promises, ${some.filter((p) => state.get(p.n).kept).length} kept, and ${said.size} put aside because the gate did not take their proof: ${[...said.keys()].join(', ')}`); return;
+      }
+    }
     project = before; for (const p of some) if (!state.get(p.n)) state.set(p.n, { kept: false, why: `what the session left did not pass the gate${said.has(p.n) ? `: ${said.get(p.n)}` : ''}` });
     keep(list);
     console.log(`${name}: ${some.length} promises, the gate did not open, and the line goes on from what there was`); return;

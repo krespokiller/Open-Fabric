@@ -3,6 +3,8 @@
 //   node direct.mjs --way kit   --asked ORDER.md --skeleton DIR --out DIR --pg-admin-url URL ...
 // alone: the idea as the person said it, an empty project, and nobody who looks at what comes out. It is what somebody does today with a coding agent.
 // kit:   the order that the door wrote, the finished pieces already in the project, and the gate after each session, with its two mends. One agent does everything: no stations.
+// kit-table: an application that is already made (--have PROJECT) and the whole table of what can go wrong (--table FILE.json, of table.mjs), given at once to one agent, with the gate and its proofs after each session. It is the table station of the line without anybody who deals the work out (E87).
+//   node direct.mjs --way kit-table --have PROJECT --table FILE.json --asked ORDER.md --out DIR --pg-admin-url URL ...
 // In both the person says twice, with the same words, "read again what I asked for and finish what is missing" (requests/direct/again.md). A session that runs out hands over, as in the line.
 // alone, at the end: if it does not start on a new database, the person says so once with what they saw (requests/direct/dead.md). That is all the looking that it gets.
 import { spawnSync } from 'node:child_process';
@@ -10,20 +12,25 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { gate, report } from './gate.mjs';
+import { gate, refused, report } from './gate.mjs';
+import { written as promised } from './promises.mjs';
+import { numbersOf } from './proofs.mjs';
 
-const { values: v } = parseArgs({ options: { way: { type: 'string' }, asked: { type: 'string' }, skeleton: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' } } });
-if (!['alone', 'kit'].includes(v.way) || !v.asked || !v.skeleton || !v.out || !v['pg-admin-url']) { console.error('usage: node direct.mjs --way alone|kit --asked FILE --skeleton DIR --out DIR --pg-admin-url URL'); process.exit(2); }
-const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(v.out), done = [], onPort = (t) => t.replaceAll('8080', v.port), kit = v.way === 'kit', ASKED = kit ? 'BRIEF.md' : 'IDEA.md';
+const { values: v } = parseArgs({ options: { way: { type: 'string' }, asked: { type: 'string' }, skeleton: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' }, table: { type: 'string' } } });
+const tabled = v.way === 'kit-table';
+if (!['alone', 'kit', 'kit-table'].includes(v.way) || !v.asked || !(tabled ? v.have && v.table : v.skeleton) || !v.out || !v['pg-admin-url']) { console.error('usage: node direct.mjs --way alone|kit --asked FILE --skeleton DIR --out DIR --pg-admin-url URL'); process.exit(2); }
+const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(v.out), done = [], onPort = (t) => t.replaceAll('8080', v.port), kit = v.way !== 'alone', ASKED = kit ? 'BRIEF.md' : 'IDEA.md';
 const read = (f) => fs.readFileSync(path.join(here, 'requests', `${f}.md`), 'utf8').replaceAll('@@ASKED@@', ASKED);
 const HANDS_OVER = /cost|timeout|compact|refill|max_turns/i, total = (k) => done.reduce((a, s) => a + (s[k] || 0), 0);
 fs.mkdirSync(path.join(out, 'requests'), { recursive: true });
+const PROOFS = `checks/prove.mjs=${path.join(here, 'proofs.mjs')},checks/world.mjs=${path.join(here, 'world.mjs')}`, table = tabled ? JSON.parse(fs.readFileSync(path.resolve(v.table), 'utf8')) : null; process.env.WORLD_PORT ??= String(8390 + 2 * (Number(v.port) % 400));
 
-let project = path.join(out, '0-skeleton');
+let project = path.join(out, tabled ? '0-start' : '0-skeleton');
 if (!fs.existsSync(project)) {
-  const from = path.resolve(v.skeleton), to = path.join(out, `skeleton-${Date.now()}`);
+  const from = path.resolve(tabled ? v.have : v.skeleton), to = path.join(out, `skeleton-${Date.now()}`);
   fs.cpSync(from, to, { recursive: true, filter: (f) => !/^[\\/](node_modules|\.next|\.git)([\\/]|$)/.test(f.slice(from.length)) });
-  for (const f of ['package.json', 'Dockerfile', 'README.md']) if (fs.existsSync(path.join(to, f))) fs.writeFileSync(path.join(to, f), fs.readFileSync(path.join(to, f), 'utf8').replace(/(-p |--port[= ]|PORT=|EXPOSE )\d+/g, `$1${v.port}`).replaceAll('8080', v.port));
+  if (tabled) { const file = path.join(to, 'package.json'), of = JSON.parse(fs.readFileSync(file, 'utf8')); of.scripts.start = of.scripts.start?.replace(/(-p |--port[= ])\d+/, `$1${v.port}`); fs.writeFileSync(file, `${JSON.stringify(of, null, 2)}\n`); } // as make.mjs --have does: only where it starts
+  else for (const f of ['package.json', 'Dockerfile', 'README.md']) if (fs.existsSync(path.join(to, f))) fs.writeFileSync(path.join(to, f), fs.readFileSync(path.join(to, f), 'utf8').replace(/(-p |--port[= ]|PORT=|EXPOSE )\d+/g, `$1${v.port}`).replaceAll('8080', v.port));
   fs.renameSync(to, project);
 }
 
@@ -52,7 +59,7 @@ function work(name, request, add) {
 
 const passes = async (name, look) => {
   const pass = path.join(path.dirname(project), 'gate.json');
-  if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), look && path.join(path.dirname(project), 'look')) }, null, 2));
+  if (!fs.existsSync(pass)) fs.writeFileSync(pass, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), look && path.join(path.dirname(project), 'look'), tabled ? path.join(path.dirname(project), 'proofs') : undefined, tabled ? table.promises.map((p) => p.n) : undefined) }, null, 2));
   const { fails } = JSON.parse(fs.readFileSync(pass, 'utf8'));
   console.log(`${name}: the gate ${fails.length ? `stays closed (${fails.map((f) => f.step).join('; ')})` : 'opens'}`);
   return fails;
@@ -66,13 +73,25 @@ async function session(name, request, add) {
     if (!fails.length) return;
     if (n > 2) { console.log(`${name}: the gate stays closed after two mends, and it goes on`); return; }
     const file = path.join(path.dirname(project), 'GATE.md'); fs.writeFileSync(file, report(fails));
-    if (!work(`${name}-mend-${n}`, read('mend'), `GATE.md=${file},interface/look.mjs=${path.join(here, 'pieces', 'interface', 'look.mjs')}`)) { console.log(`${name}: no money left to mend`); return; }
+    if (!work(`${name}-mend-${n}`, read('mend'), `GATE.md=${file},interface/look.mjs=${path.join(here, 'pieces', 'interface', 'look.mjs')}${tabled ? `,${PROOFS}` : ''}`)) { console.log(`${name}: no money left to mend`); return; }
   }
 }
 
+if (tabled) {
+  const file = path.join(out, 'PROMISES.md'); fs.writeFileSync(file, promised(table.promises, table.order));
+  await session('1-table', `${read('table')}\n${read('prove')}`, `PROMISES.md=${file},${PROOFS}`);
+  await session('2-again', read('direct/table-again'), PROOFS);
+  await session('3-again', read('direct/table-again'), PROOFS);
+  // What is counted is what the gate takes at the end: a proof that is there and that it did not refuse.
+  const pass = path.join(path.dirname(project), 'gate.json'), fails = fs.existsSync(pass) ? JSON.parse(fs.readFileSync(pass, 'utf8')).fails : [{ step: 'no gate' }], said = refused(fails), there = new Set(numbersOf(path.join(project, 'checks', 'promises')));
+  const closed = fails.some((f) => !/^(Promises of the order|What the server said)/.test(f.step));
+  fs.writeFileSync(path.join(out, 'held.json'), JSON.stringify(table.promises.map((p) => ({ ...p, kept: !closed && there.has(p.n) && !said.has(p.n) })), null, 1));
+  console.log(`${table.promises.length} things, ${closed ? 0 : table.promises.filter((p) => there.has(p.n) && !said.has(p.n)).length} with a proof that the gate takes${closed ? ' (the gate is closed by something else)' : ''}`);
+} else {
 await session('1-build', read(`direct/${v.way}`), `${ASKED}=${path.resolve(v.asked)}`);
 await session('2-again', read('direct/again'));
 await session('3-again', read('direct/again'));
+}
 if (!kit) {
   const fails = await passes('4-starts', false), dead = fails.filter((f) => !/check/i.test(f.step) && f.step !== 'What the server said meanwhile'); // it was never asked for checks: only whether it is built, seeded and started
   if (dead.length) { const file = path.join(out, 'DEAD.md'); fs.writeFileSync(file, report(fails.filter((f) => !/check/i.test(f.step)))); work('4-dead', read('direct/dead'), `DEAD.md=${file}`); }

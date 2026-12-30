@@ -20,6 +20,9 @@ export const tail = (text, most = 2500) => { const t = String(text ?? '').replac
 /** What is given to who mends it: each step that failed, with the command and what it said. */
 export const report = (fails) => `# What the gate found\n\nThe project was started on a database that nobody had used, as whoever receives it will do.\n\n${fails.map((f) => `## ${f.step}\n\n\`${f.command}\`\n\n\`\`\`\n${f.whole ? f.said : tail(f.said)}\n\`\`\``).join('\n\n')}\n`;
 
+/** True when the only thing that keeps the gate closed is promises that are not kept: it builds, takes its data, starts and passes its checks. Then those proofs can be put aside and the rest of what the session did is kept (E85: two heaps of six were thrown away for one or two promises in each). */
+export const onlyUnkept = (fails) => fails.some((f) => f.step === UNKEPT) && fails.every((f) => f.step === UNKEPT || f.step === 'What the server said meanwhile') && refused(fails).size > 0;
+
 /** Which proofs were not taken, and what was said of each one. */
 export const refused = (fails) => new Map((fails.find((f) => f.step === UNKEPT)?.said ?? '').split('\n\n').map((x) => x.match(/^(\d+)\. ([\s\S]*)/)).filter(Boolean).map((m) => [Number(m[1]), m[2]]));
 

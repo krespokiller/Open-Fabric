@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { gate, refused, report, tail } from '../line/gate.mjs';
+import { gate, onlyUnkept, refused, report, tail } from '../line/gate.mjs';
 
 test('what a program said is cut by the beginning, where the reason is not', () => {
   assert.equal(tail('\u001b[31mred\u001b[0m \n'), 'red');
@@ -57,4 +57,16 @@ require('node:http').createServer((q, r) => {
   const fails = await gate(dir, url, 8139, path.join(dir, 'look'), path.join(dir, 'proofs'), [1]);
   assert.deepEqual(fails.map((f) => `${f.step}: ${f.said}`), []);
   assert.ok(fs.existsSync(path.join(dir, 'proofs', '1-1.png')), 'the proof was done');
+});
+
+test('a heap is kept thing by thing only when all that is wrong is promises that are not kept', () => {
+  const unkept = { step: 'Promises of the order that are not kept when they are tried', said: 'They were done so. These were not kept;\n\n512. it answered 500\n\n530. nothing was written' };
+  const server = { step: 'What the server said meanwhile', said: 'ready' };
+  assert.equal(onlyUnkept([unkept, server]), true);
+  assert.deepEqual([...refused([unkept, server]).keys()], [512, 530]);
+  assert.equal(onlyUnkept([unkept, { step: 'The checks fail after the proofs', said: 'x' }, server]), false);
+  assert.equal(onlyUnkept([{ step: 'It does not build', said: 'x' }]), false);
+  assert.equal(onlyUnkept([server]), false);
+  assert.equal(onlyUnkept([{ ...unkept, said: 'nothing with a number' }, server]), false);
+  assert.equal(onlyUnkept([]), false);
 });
