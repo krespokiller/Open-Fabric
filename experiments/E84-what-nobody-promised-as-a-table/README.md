@@ -71,3 +71,13 @@ The second application was finished in 92 minutes, 9 sessions and 0.96 dollars. 
 The two arms were started and stopped a few minutes later, before either had ended a session, because the application had its port written in it and each could have tried the server of the other. Each now begins from its own copy, equal but for the port, and the line makes that copy by itself from now on.
 
 The shared libraries lacked the one that the agent piece needs, so each session installed it again, which is also what filled the disk. It was added a few minutes after the arms began: the first session of break and repair installed it by itself, and the ones after it, in both arms, had it.
+
+## Seen while the table was still running, before anybody examined anything (2026-12-30)
+
+**The gate accepts "left: not built" as a reason.** The request says that only what needs an account or a machine of somebody else can be left. In the third heap 8 of 10 were left, and in seven of those eight the reason is that it was not built, or that the proof was not written. The session had spent 2.5 minutes and 0.04 dollars. The program only looks for a number followed by a reason, and does not look at the reason. Three more, in the second heap, were left because there was no secret with which to sign a notice of the provider, which the line could have given. The station is frozen and goes on as it is; whatever the result, it is read with this in mind.
+
+**How it is examined, fixed now:**
+
+- The three versions (start, break and repair, table), each built twice, so that each examiner has their own. Six names drawn by lot. Same sample data, one pretend provider of SMS and WhatsApp, and two of payments, connected in the same way in the six, with a program that sends their signed notices.
+- Each examiner tries the whole list in the three. The rule is computed with each one's answers separately, and **it is met only if it is met with both**. How often they agree is reported.
+- A look that one of them could not try in one of the three counts in none.
