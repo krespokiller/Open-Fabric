@@ -186,3 +186,15 @@ The order that the kit and the line start from was written by the door in a talk
 ### What follows
 
 By the [decision map](../../docs/decisions.md#what-e86-decides-proposed-2026-12-30) written beforehand, line 2 goes to a business that the line has not seen, and nothing is built meanwhile on what hangs from it. With the reading by station, the assistant proposes that trial as three ways on that business: the kit as here, **the kit with the table and the second pass inside it**, run by the same agent and held by the gate, and the line. The owner has not confirmed it.
+
+## Correction (2026-12-31): what the list is a list of
+
+The report says "59 looks" and does not say of what. The list was written for E84, and it is only of **what has to hold when things do not go as they should**: money, who gets in, who may see or do what, and what other systems say. It has no look of the ordinary use of the application, of whether each person can do what the order says that they do.
+
+So three sentences of the report say less than they seem to:
+
+- The 39, the 75 and 78, and the 88 are of that kind of thing. How much of the ordinary order works in the kit version and in the alone version, nobody has measured.
+- "Seven of the eleven looks of the advantage were gained by the table or by the coming back" is partly by construction: the table is a list of the same kind, made from the same order, though by somebody else and without seeing this one. On a list of ordinary use those two stations might add nothing.
+- "The stations from the server to the finish do not beat the kit" holds for this kind of look. Those stations were made to get the order built, and this list does not look at that.
+
+The rule and its three answers stand as they were written. [E87](../E87-the-table-inside-the-kit/README.md) has a list with the two halves.

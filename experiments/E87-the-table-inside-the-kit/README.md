@@ -37,7 +37,7 @@ One thing was changed in the line after E85 and is in the dealt-out version: whe
 
 ## 3. How it is judged
 
-As in E86. A closed list of looks, each with yes or no, written once from the order by somebody who sees no application. Two examiners who have seen nothing of this, each with their own copies of the three versions under names drawn by lot, try every look in all of them. What is serious and is not in the list is written apart and counted by version, and the noes are grouped by causes by somebody who does not build the line.
+As in E86, with one difference. A closed list of looks, each with yes or no, written once from the order by somebody who sees no application. **The list of E86 was only of what has to hold when things go wrong, and this one has two halves of the same size**: the ordinary use (each person does what the order says that they do), and what has to hold when things go wrong (money, who gets in, who may do what, what other systems say). The rule is over the whole list, and the result is also given for each half. Added on 2026-12-31 before the order was written and before anything was built. Two examiners who have seen nothing of this, each with their own copies of the three versions under names drawn by lot, try every look in all of them. What is serious and is not in the list is written apart and counted by version, and the noes are grouped by causes by somebody who does not build the line.
 
 ## 4. Rule, fixed now
 
