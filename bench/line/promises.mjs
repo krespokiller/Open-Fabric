@@ -42,7 +42,7 @@ export const readAgainst = (text, numbers, lines) => new Map(text.split('\n').fl
 }));
 export const heapsOf = (list, most = 10) => Array.from({ length: Math.ceil(list.length / most) }, (_, i) => list.slice(i * most, (i + 1) * most));
 /** What a session is given. `why` is what was seen in a proof that was not taken. */
-export const written = (list, order) => `# What was promised\n\nEach one with its number, and the words of the order where it comes from.\n\n${list.map((p) => `## ${p.n}\n\n**${p.who}**: ${p.does}\n\nThen: ${p.sees}\n\n> ${order.find((x) => x.line === p.line)?.text ?? ''}${p.why ? `\n\n**There was a proof, and it was not taken:** ${p.why}` : ''}`).join('\n\n')}\n`;
+export const written = (list, order) => `# What was promised\n\nEach one with its number, and the words of the order where it comes from.\n\n${list.map((p) => `## ${p.n}\n\n**${p.who}**: ${p.does}\n\nThen: ${p.sees}\n\n> ${order.find((x) => x.line === p.line)?.text ?? p.of ?? ''}${p.why ? `\n\n**There was a proof, and it was not taken:** ${p.why}` : ''}`).join('\n\n')}\n`;
 /** The numbers that the session itself says that cannot be done, with its reason. */
 export const leftOf = (text) => new Map([...text.matchAll(/^\W*(\d+)\W+left:\s*(.*\S)/gim)].map((m) => [Number(m[1]), m[2]]));
 /** `n -> { kept, why }` */
