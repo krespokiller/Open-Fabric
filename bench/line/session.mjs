@@ -40,7 +40,7 @@ const made = spawnSync('psql', [v['pg-admin-url'], '-v', 'ON_ERROR_STOP=1', '-qc
 if (made.status !== 0) throw new Error(made.stderr);
 const url = new URL(v['pg-admin-url']); url.pathname = `/${db}`;
 
-const pass = ['PATH', 'HOME', 'LANG', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', 'NODE_PATH', 'PLAYWRIGHT_BROWSERS_PATH', ...cli.hostEnv];
+const pass = ['PATH', 'HOME', 'LANG', 'HTTPS_PROXY', 'HTTP_PROXY', 'NO_PROXY', 'NODE_EXTRA_CA_CERTS', 'SSL_CERT_FILE', 'NODE_PATH', 'PLAYWRIGHT_BROWSERS_PATH', 'WORLD_PORT', ...cli.hostEnv];
 const env = { ...Object.fromEntries(pass.filter((k) => process.env[k]).map((k) => [k, process.env[k]])), DATABASE_URL: url.href, ADMIN_KEY: 'dev-admin-key', NEXT_TELEMETRY_DISABLED: '1', ...(v.window ? { CLAUDE_CODE_AUTO_COMPACT_WINDOW: v.window } : {}) };
 const asked = fs.readFileSync(v.request, 'utf8'), cap = Number(v['max-cost-usd']), limitMs = Number(v['timeout-min']) * 60000;
 const events = [], shifts = []; let run, worked = 0, waited = 0;

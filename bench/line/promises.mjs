@@ -41,12 +41,24 @@ export const readAgainst = (text, numbers, lines) => new Map(text.split('\n').fl
   return /^\W*FIX\W*$/i.test(p[1]) && p[3] && p[4] && p[5] ? [[n, { line, who: p[3], does: p[4], sees: p[5] }]] : [];
 }));
 export const heapsOf = (list, most = 10) => Array.from({ length: Math.ceil(list.length / most) }, (_, i) => list.slice(i * most, (i + 1) * most));
-/** What a session is given. `why` is what was seen in a proof that was not taken. */
-export const written = (list, order) => `# What was promised\n\nEach one with its number, and the words of the order where it comes from.\n\n${list.map((p) => `## ${p.n}\n\n**${p.who}**: ${p.does}\n\nThen: ${p.sees}\n\n> ${order.find((x) => x.line === p.line)?.text ?? p.of ?? ''}${p.why ? `\n\n**There was a proof, and it was not taken:** ${p.why}` : ''}`).join('\n\n')}\n`;
+/** What a session is given. `why` is what was seen in a proof that was not taken, and `undone` what somebody wrote who left it. */
+export const written = (list, order) => `# What was promised\n\nEach one with its number, and the words of the order where it comes from.\n\n${list.map((p) => `## ${p.n}\n\n**${p.who}**: ${p.does}\n\nThen: ${p.sees}\n\n> ${order.find((x) => x.line === p.line)?.text ?? p.of ?? ''}${p.why ? `\n\n**There was a proof, and it was not taken:** ${p.why}` : ''}${p.undone ? `\n\n**Somebody left it undone, and what they wrote is not a reason:** ${p.undone}` : ''}`).join('\n\n')}\n`;
 /** The numbers that the session itself says that cannot be done, with its reason. */
 export const leftOf = (text) => new Map([...text.matchAll(/^\W*(\d+)\W+left:\s*(.*\S)/gim)].map((m) => [Number(m[1]), m[2]]));
 /** `n -> { kept, why }` */
 export const readVerdicts = (text, numbers) => new Map(text.split('\n').flatMap((l) => { const m = l.match(/^\W*(\d+)\W*\|\W*(KEPT|NOT)\b\W*\|?\s*(.*)$/i); return m && numbers.includes(Number(m[1])) ? [[Number(m[1]), { kept: /kept/i.test(m[2]), why: m[3].trim() }]] : []; }));
+
+/** `n -> 'outside' | 'order' | 'work'`: what a reason for leaving a promise is worth. What nobody answered for is work. */
+export const readReasons = (text, numbers) => new Map(numbers.map((n) => [n, text.split('\n').map((l) => l.match(/^\W*(\d+)\W+(outside|order|work)\b/i)).find((m) => Number(m?.[1]) === n)?.[2].toLowerCase() ?? 'work']));
+const REASONS = `An application is being made. Whoever makes it was given a list of promises, each with its number, to try each one, build what was missing and leave a proof. Some they left undone, and wrote why. You say what each reason is worth.
+
+They had there, to try with: a company that sends SMS and WhatsApp and shows what was sent, two payment providers that charge and send signed notices (paid, refused, returned, repeated, false), with the secret that signs them, and a database of their own where they can put any other business, person or past day. A reason that says that one of these was not there is wrong, and it is work. What they did not have: a real model of artificial intelligence, a real account in a bank or in any other company, and another machine.
+
+One line for each number, and nothing else:
+number | outside | if what is missing is something that they did not have, and it cannot be imitated with what they had
+number | order | if they say that the order asks for something else, or that it is a decision that only the owner can take and that the order has not taken
+number | work | anything else: it was not built, it was not tried, it is built and has no proof, it takes long, a person or a business was missing in the data. If a reason has two parts and one is work, it is work`;
+export async function reasonsOf(say, left) { return readReasons(await say(REASONS, left.map((p) => `${p.n}. The promise: ${p.who}: ${p.does} Then: ${p.sees}\n   Why it was left: ${p.why}`).join('\n')), left.map((p) => p.n)); }
 
 const LIST = `You work in a workshop that makes applications for businesses. The order of a client comes to you cut in sentences, each with its number. Before the application is given to them, somebody will sit down with a phone and try, one by one, everything that it promises. You write what they have to try.
 
@@ -95,9 +107,13 @@ number | KEPT
 number | NOT | what is missing or wrong, in one sentence, so that somebody can put it right`;
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { values: v } = parseArgs({ options: { order: { type: 'string' }, against: { type: 'string' }, judge: { type: 'string' }, list: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '0.4' } } });
-  if (!v.out || (!v.order && !v.against && !(v.judge && v.list))) { console.error('usage: node promises.mjs --order FILE --out FILE | --against FILE --out FILE | --judge DIR --list FILE --out FILE'); process.exit(2); }
-  if (v.order) {
+  const { values: v } = parseArgs({ options: { order: { type: 'string' }, against: { type: 'string' }, judge: { type: 'string' }, list: { type: 'string' }, left: { type: 'string' }, out: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '0.4' } } });
+  if (!v.out || (!v.order && !v.against && !v.left && !(v.judge && v.list))) { console.error('usage: node promises.mjs --order FILE --out FILE | --against FILE --out FILE | --left FILE --out FILE | --judge DIR --list FILE --out FILE'); process.exit(2); }
+  if (v.left) {
+    const { say, spent } = voice(v.model, Number(v['max-cost-usd'])), left = JSON.parse(fs.readFileSync(v.left, 'utf8')), worth = await reasonsOf(say, left);
+    fs.writeFileSync(v.out, JSON.stringify(left.map((p) => ({ n: p.n, worth: worth.get(p.n) })), null, 1)); const of = (k) => [...worth.values()].filter((x) => x === k).length;
+    console.log(`${left.length} left: ${of('work')} are work, ${of('outside')} need something from outside, ${of('order')} are of the owner, $${spent.costUsd.toFixed(3)}`);
+  } else if (v.order) {
     const { say, spent } = voice(v.model, Number(v['max-cost-usd'])), lines = sentences(fs.readFileSync(v.order, 'utf8')), list = []; let left = lines;
     for (let n = 0; n < 3 && left.length; n++) {
       const some = left.slice(0, 1e9), got = [];

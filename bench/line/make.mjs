@@ -14,12 +14,13 @@ import { heapsOf, leftOf, written as promised } from './promises.mjs';
 import { numbersOf } from './proofs.mjs';
 import { heaps, unanswered, written } from './viewer.mjs';
 
-const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' }, until: { type: 'string' }, from: { type: 'string' }, table: { type: 'boolean', default: false } } });
+const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' }, until: { type: 'string' }, from: { type: 'string' }, held: { type: 'string' }, table: { type: 'boolean', default: false } } });
 if (!v.order || !v.out || !v['pg-admin-url']) { console.error('usage: node make.mjs --order FILE --out DIR --pg-admin-url URL'); process.exit(2); }
 const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(v.out), done = [], onPort = (t) => t.replaceAll('8080', v.port);
 const read = (f) => fs.readFileSync(path.join(here, 'requests', `${f}.md`), 'utf8'), piece = (n) => path.join(here, 'pieces', n);
 const HANDS_OVER = /cost|timeout|compact|refill|max_turns/i, total = (k) => done.reduce((a, s) => a + (s[k] || 0), 0);
 fs.mkdirSync(path.join(out, 'requests'), { recursive: true });
+const PROOFS = `checks/prove.mjs=${path.join(here, 'proofs.mjs')},checks/world.mjs=${path.join(here, 'world.mjs')}`; process.env.WORLD_PORT ??= String(8390 + 2 * (Number(v.port) % 400)); // two lines at once do not read each other's messages
 
 const ended = () => `MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`;
 
@@ -59,7 +60,7 @@ async function station(name, request, add, need) {
     if (!fails.length) return;
     if (n > 2) throw new Error(`the gate stays closed after ${name} and two mends`);
     const file = path.join(path.dirname(project), 'GATE.md'); fs.writeFileSync(file, report(fails));
-    work(`${name}-mend-${n}`, read('mend'), `GATE.md=${file},interface/look.mjs=${path.join(piece('interface'), 'look.mjs')},checks/prove.mjs=${path.join(here, 'proofs.mjs')}`); // with the same eyes that the gate has
+    work(`${name}-mend-${n}`, read('mend'), `GATE.md=${file},interface/look.mjs=${path.join(piece('interface'), 'look.mjs')},${PROOFS}`); // with the same eyes that the gate has
   }
 }
 
@@ -110,11 +111,19 @@ if (v.until === 'repair') { console.log(ended()); process.exit(0); }
 // Two stations were told to go through the order sentence by sentence, and nobody saw whether they did. So each promise has a number and a proof that does it on the screens, and the gate runs them all.
 // A model that has not built it was asked whether the client would take each one as kept, and it is not asked any more: what it took was whole in 83 of 100, and what it refused in 84 (E82).
 const state = new Map();
+// What is left undone needs a reason, and a reason that is worth something. Eight of ten were left once because "it was not built", and the gate took it (E84). Those go to somebody else at the end, once.
+const comeBack = async (name, list, request) => {
+  const left = list.promises.filter((p) => state.get(p.n)?.left).map((p) => ({ ...p, why: undefined, undone: state.get(p.n).why })); if (!left.length) return;
+  const file = path.join(out, `${name}-left.json`), to = path.join(out, `${name}-worth.json`); fs.writeFileSync(file, JSON.stringify(left.map(({ n, who, does, sees, undone }) => ({ n, who, does, sees, why: undone })), null, 1));
+  if (!fs.existsSync(to) && spawnSync('node', ['promises.mjs', '--left', file, '--out', to, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error('nobody has read the reasons');
+  const work = new Set(JSON.parse(fs.readFileSync(to, 'utf8')).filter((x) => x.worth === 'work').map((x) => x.n));
+  for (const [i, h] of heapsOf(left.filter((p) => work.has(p.n)), 6).entries()) await proving(`${name}-back-${i + 1}`, h, list, request);
+};
 const proving = async (name, some, list, request = read('prove')) => {
   const file = path.join(out, `${name}.PROMISES.md`); fs.writeFileSync(file, promised(some, list.order));
   const before = project;
   // What a session leaves broken after two mends is not taken: the line goes on from what there was, and those promises are said to be not kept.
-  try { await station(name, request, `PROMISES.md=${file},checks/prove.mjs=${path.join(here, 'proofs.mjs')}`, some.map((p) => p.n)); } catch (e) {
+  try { await station(name, request, `PROMISES.md=${file},${PROOFS}`, some.map((p) => p.n)); } catch (e) {
     if (!/the gate stays closed/.test(e.message)) throw e;
     project = before; for (const p of some) if (!state.get(p.n)) state.set(p.n, { kept: false, why: 'what the session left did not pass the gate' });
     console.log(`${name}: ${some.length} promises, the gate did not open, and the line goes on from what there was`); return;
@@ -130,13 +139,18 @@ if (v.table) {
   const file = path.join(out, 'table.json');
   if (!fs.existsSync(file) && spawnSync('node', ['table.mjs', '--order', path.resolve(v.order), '--out', file, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error('nobody has made the table');
   const table = JSON.parse(fs.readFileSync(file, 'utf8'));
-  for (const [i, h] of heapsOf(table.promises).entries()) await proving(`3-table-${i + 1}`, h, table, `${read('table')}\n${read('prove')}`);
+  const request = `${read('table')}\n${read('prove')}`;
+  // --held FILE: the held.json of another run of the same table. What has an answer there is not done again.
+  if (v.held) for (const p of JSON.parse(fs.readFileSync(v.held, 'utf8'))) if ('kept' in p) state.set(p.n, { kept: p.kept, why: p.why, left: p.left });
+  for (const [i, h] of heapsOf(table.promises.filter((p) => !v.held || !state.has(p.n))).entries()) await proving(`3-table-${i + 1}`, h, table, request);
+  await comeBack('3-table', table, request);
   if (v.until === 'table') { console.log(ended()); process.exit(0); }
 }
 const promises = path.join(out, 'promises.json');
 if (!fs.existsSync(promises) && spawnSync('node', ['promises.mjs', '--order', path.resolve(v.order), '--out', promises, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error('nobody has listed the promises');
 const list = JSON.parse(fs.readFileSync(promises, 'utf8'));
 for (const [i, h] of heapsOf(list.promises).entries()) await proving(`3-prove-${i + 1}`, h, list);
+await comeBack('3-prove', list);
 if (v.until === 'prove') { console.log(ended()); process.exit(0); }
 // Who made the screens lets pass what anybody sees. So somebody looks at each picture that the gate left, as the person who uses it, and a session puts right what they say.
 // Each thing has a number and gets an answer. What has none goes to the next session, and at the end once more.

@@ -50,3 +50,9 @@ test('a proof is done on a phone as that person, and one that fails, never ends 
     assert.match(r[1].said, /Timeout/); assert.match(r[2].said, /where the result is seen/); assert.match(r[3].said, /did not end/); assert.match(r[4].said, /there is no/); assert.match(r[5].said, /does not write addresses/);
   } finally { server.close(); }
 });
+
+test('a reason for leaving a promise is worth something only if somebody says so, and what is left without one says why it comes back', async () => {
+  const { readReasons, written } = await import('../line/promises.mjs');
+  assert.deepEqual([...readReasons('1 | outside | a model\n**2** | WORK\n4. order', [1, 2, 3, 4])], [[1, 'outside'], [2, 'work'], [3, 'work'], [4, 'order']]);
+  assert.match(written([{ n: 7, line: 0, who: 'a', does: 'b', sees: 'c', of: 'd', undone: 'not built' }], []), /left it undone, and what they wrote is not a reason:\*\* not built/);
+});

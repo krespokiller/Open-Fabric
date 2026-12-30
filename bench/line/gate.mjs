@@ -12,6 +12,7 @@ import { parseArgs } from 'node:util';
 import { leftOf } from './promises.mjs';
 import { prove } from './proofs.mjs';
 import { eyes } from './eyes.mjs';
+import { world } from './world.mjs';
 
 const KEY = 'dev-admin-key', wait = (ms) => new Promise((go) => { setTimeout(go, ms); });
 /** The end of what a program said, which is where it says why it failed. */
@@ -54,16 +55,16 @@ export async function gate(project, admin, port, look, proofs, need = []) {
   });
   // Each promise of the order that has its proof is done again, on this same day (proofs.mjs), and on a database of its own: the eyes press what they see, and they had cancelled the visits that four proofs looked for (E82).
   if (proofs && !fails.length) {
-    env.DATABASE_URL = empty();
-    await start('It does not start on an empty database', async (said) => {
+    env.DATABASE_URL = empty(); const outside = await world(); Object.assign(env, outside.env); // the proofs are done with the companies outside connected, and the checks without them, as on the first day
+    try { await start('It does not start on an empty database', async (said) => {
       run('The data does not go into an empty database', ['run', 'seed']);
       process.env.ADMIN_KEY = KEY; const all = await prove(project, base, { out: proofs }), bad = all.filter((r) => !r.ok);
       if (bad.length) fails.push({ step: 'Promises of the order that are not kept when they are tried', command: 'node checks/prove.mjs', whole: true, said: `Without numbers it does the ${all.length} proofs one after the other. They were done so, on a new database with its data put in once. These were not kept; alone they may be, if another one changes what they look for:\n\n${bad.map((r) => `${r.n}. ${r.said}`).join('\n\n')}` });
       const file = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''), none = need.filter((n) => !left.has(n) && !fs.existsSync(path.join(project, 'checks', 'promises', `${n}.mjs`)));
       if (none.length) fails.push({ step: 'Promises of the order that nobody has tried', command: `node checks/prove.mjs ${none.join(' ')}`, whole: true, said: `PROMISES.md has them, and says how the others are proved in checks/promises. These have no proof there, and no line in PROVED.md that says "NUMBER. left: why":\n\n${none.join(', ')}\n\nDo each one on the screens as that person, build what is missing, and leave its proof.` });
-      if (scripts.check) run('The checks fail on a database that was empty', ['run', 'check'], 20);
       if (fails.length) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });
-    });
+    }); } finally { outside.stop(); for (const k of Object.keys(outside.env)) delete env[k]; }
+    if (scripts.check) await start('It does not start again after the proofs', async (said) => { if (!run('The checks fail after the proofs', ['run', 'check'], 20)) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() }); });
   }
   // At another port: an application had the port of the gate written in its start command, and only the gate could open it (E80).
   if (!fails.length) await start('It does not start again, on the database that it made and at the port that it is given', async () => {}, port + 400);
