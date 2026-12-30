@@ -66,3 +66,7 @@ What follows from each outcome is in the [decision map](../../docs/decisions.md#
 - **The kit was written for this trial.** Its request is the one of the server station with the paragraph of the pieces, and nobody had tried it before. If it does badly it may be the request.
 - The gate that the kit goes through is the one of today, which is a little stricter than the one that the line went through on its first day.
 - Who wrote the rule knows how the line version did in E84 with other examiners: 46 and 47 of 57.
+
+## Added before the examination (2026-12-30)
+
+- Somebody who saw no version and no answer marked each of the 59 looks: **34 can be answered from the idea alone, and 25 need something that only the order says.** The file is kept with the hidden list. The result will be given on the 59 and on the 34.
