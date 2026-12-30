@@ -26,7 +26,7 @@ export default async ({ as, nobody, outside, seen }) => {
 - `seen(page, text or locator)` points at the result: what is seen, with its figure or its name, and not that a button was pressed. Up to four, each with only what was promised: before and after if something changes, and one on the phone of the other person if they have to find out. **The pictures are all that will be seen of the proof**: point at it before you go to another screen or put things back as they were.
 - Every step of the promise is done, also the one that is hard to imitate.
 
-Afterwards somebody who has not built it, and only knows the promise, looks at each proof and its pictures, and says whether it was kept.
+Afterwards somebody who has not built it, and only knows the order, sits down with a phone and tries each promise.
 
 Write `PROVED.md` as you go, one line for each number: `number. proved: what you had to put right, or nothing`. Only what cannot be done here in any way, because it needs an account or a machine of somebody else and cannot be imitated either, is `number. left: why`. **A number without a proof and without a reason does not pass, and the work comes back**: the last ones, which are the hard ones, are the ones that nobody has ever tried.
 
