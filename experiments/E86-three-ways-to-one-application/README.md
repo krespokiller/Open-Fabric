@@ -73,3 +73,17 @@ What follows from each outcome is in the [decision map](../../docs/decisions.md#
 - The two new versions are built. *Alone*: 3 sessions, 26 minutes, 0.29 dollars; it builds, takes its data and starts. *Kit*: 6 sessions, 56 minutes, 0.45 dollars; the gate stayed closed after the first session and its two mends, and opened after the second and the third. Neither came near its 3 dollars: each agent said that it had finished.
 - **How they are installed for the examination**, the same for all: an empty database, the sample data of each one, a mailbox that receives what they send by SMS and WhatsApp, and the secrets that each one says that it reads. Each version has its own page that tells the examiner who its people are and how its messages and payments are tried. Nothing that a version leaves at its default is changed.
 - **One thing cannot be made equal.** In the line version a payment provider is data that the owner writes on a screen, so two pretend providers were connected to it. The kit version knows three real providers by name and the alone version one of its own; the real ones cannot be reached from the machine. A look that needs a charge from one of them is marked as not tried in that version, and leaves the comparison. That favours the kit version, and how many looks it is will be said.
+
+## Added before the examination: where the line's advantage comes from (2026-12-30)
+
+Written while the line version was at its last gate and before any examiner had started.
+
+The owner asked the same day whether the answer could be neither the line nor the kit but something between them: "a factory of stations of kits", or "a kit with stations". The assistant proposes to read the result for that too, with a count fixed now:
+
+- **The looks of the advantage** are those that both examiners answer yes in the line version and no in the kit version.
+- Each one is placed by where it was first right in the line, with the answers that E84 and this sitting already hold: right before the table (the stations from server to finish), gained by the table (E84), or gained when what was left came back (E85).
+- With fewer than 6 such looks nothing is read from where they fall.
+- If half or more were gained by the table or by the coming back, the advantage belongs to stations that can be handed over as they are: a list of what can go wrong, tried against the running application, and a second pass over what was left. Then the form to try next is **the kit with those stations inside it**, conducted by the person's own agent and held by the gate, not by a conductor of the line.
+- If two thirds or more were already right before the table, the advantage is of building in several sessions with a gate between them, and the form to try next is the kit cut in the same few steps.
+
+That next trial, whichever it is, is on a business that the line has not seen. Raised by the owner as a question; the count, the two readings and the next trial are the assistant's proposal.
