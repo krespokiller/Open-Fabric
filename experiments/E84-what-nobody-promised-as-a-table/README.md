@@ -1,10 +1,12 @@
 # E84: what nobody promised, as a table
 
-**Running.** Designed on 2026-12-30, before the application existed.
+**Taken by its rule, by little; counted by causes it is much weaker.** Of what was wrong at the start the table closed 11 of 19 for one examiner and 11 of 20 for the other, and break and repair 4 and 5. But six of those eleven are one and the same fault, and it broke two things that worked. Counted by causes, the table closed 4 of 14 and broke 2, and break and repair closed 2 and broke none, for an eighth of the money. See [the report](#report-2026-12-30).
+
+Designed on 2026-12-30, before the application existed.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`, exploratory |
+| Status | `reported`, exploratory. Verdict: taken |
 | Thesis | None: it qualifies a station of the line |
 | Scope | One large application with screens that the line has never made, a business that lends in small instalments and collects. Claude Code with Haiku |
 | Proposed by | The assistant, station, design and rule. The owner has not confirmed it |
@@ -87,3 +89,50 @@ The shared libraries lacked the one that the agent piece needs, so each session 
 15 sessions, 235 minutes, 1.38 dollars, and 0.07 for the table. Of the 76 things: 23 with a proof that the gate took, 33 left with a reason, and 20 in two heaps that did not pass the gate after two mends, so that the line went on from what there was before them. One of those two heaps had its ten things done and proved, and lost them because something that the proofs use asked for the database, which the session has and the gate has not. The other had four proofs that asked for a secret of the payment provider, and six things left. In the fifth heap all ten were left, in 2.3 minutes.
 
 [E85](../E85-what-was-left-comes-back/README.md) was designed after seeing this and before any answer.
+
+## Report (2026-12-30)
+
+59 situations, two examiners. 57 count: one of them could not try 46 and 53 in any version.
+
+| | Right, examiner one | Right, examiner two | Wrong at the start that it closed | Right that it broke | Cost | Time |
+| --- | --- | --- | --- | --- | --- | --- |
+| Start | 38 of 57 | 37 | | | | |
+| Break and repair | 42 | 42 | 4 of 19, 5 of 20 | 0, 0 | $0.19 | 15 min |
+| The table | 47 | 46 | 11 of 19, 11 of 20 | 2, 2 | $1.45 | 235 min |
+
+The two examiners gave the same answer in 167 of 171. The three answers of each look are in [`data/looks.csv`](data/looks.csv), without what the look says.
+
+| Line of the rule | Examiner one | Examiner two | |
+| --- | --- | --- | --- |
+| 1. It closes at least half | 11 of 19 | 11 of 20 | Met |
+| 2. At least twice as many as break and repair | 11 against 4 | 11 against 5 | Met |
+| 3. At most 2 lost | 2 | 2 | Met, at the limit |
+| 4. At most 1.5 dollars | 1.45 | 1.45 | Met, by 5 cents |
+
+**Verdict: taken**, with both. With one thing less closed for the second examiner, or one more lost, it would not be. The assistant expected 45 of 100, one lost and 1.3 dollars.
+
+### Counted by causes
+
+The rule counts looks, and it should have counted causes. This was not foreseen, and it was looked at after the answers. A reader who does not build the line grouped the looks by the repair that would turn them ([`data/causes.csv`](data/causes.csv)):
+
+| | Causes at the start | Closed | Broken |
+| --- | --- | --- | --- |
+| Break and repair | 14 | 2 | 0 |
+| The table | 14 | 4 | 2 |
+
+Six of the eleven looks that the table closed are one fault: a screen to which one of the people had no way by pressing. Three more are another one, and break and repair closed it too. Three of the groupings are doubtful; with the three the other way it is 1 against 3 of 13. In no case does the table close half.
+
+So for each cause closed the table cost 0.36 dollars and break and repair 0.10, and taking away what each one broke they are even, 2 and 2. **What the verdict holds is that the table reaches what the open request does not** (three of its four causes are its own). It does not hold that the table by itself leaves the application well: ten of fourteen causes are as they were.
+
+### What follows
+
+- Taken, the station does not go alone. What was left undone (53 of 76) is the first suspect of the ten causes that stay, and it is what [E85](../E85-what-was-left-comes-back/README.md) tries.
+- Break and repair is so cheap, and what it closes so little shared, that there is no reason to take it out: one of its two causes the table did not close. The assistant proposes to keep both. The rule spoke of taking its place, so this is a decision for the owner and not a result.
+- From now on a rule over a closed list says causes and not only looks.
+- Outside the list, both examiners found in the three versions faults of money and of who may touch what, that no station had seen. One of them comes from a shared piece of the line: the payment providers of an installation belong to all its businesses, and the owner of any of them can change them.
+
+### Limits
+
+- One application, one run of each arm, and one model for the two examiners.
+- The first start of the second application, 12 minutes of one session that was stopped, was never measured. It is before the two arms and changes no line of the rule.
+- The table had to work with a gate that took excuses and lost work already done. How it would do without that is not known yet.

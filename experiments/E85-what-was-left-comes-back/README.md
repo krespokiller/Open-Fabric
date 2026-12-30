@@ -1,10 +1,10 @@
 # E85: what was left comes back
 
-**Designed on 2026-12-30, before anybody had answered the list of [E84](../E84-what-nobody-promised-as-a-table/README.md), and not started.**
+**Running.** Designed on 2026-12-30, before anybody had answered the list of [E84](../E84-what-nobody-promised-as-a-table/README.md).
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `running`, exploratory |
 | Thesis | None: it qualifies a station of the line |
 | Scope | The same application and the same table as E84. Claude Code with Haiku |
 | Proposed by | The assistant, station, design and rule. The owner has not confirmed it |
@@ -56,3 +56,9 @@ If fewer than 8 things are wrong at the start, line 2 cannot be answered, and it
 - One application, and the second time that the same one is worked on: part of what is closed could be only because somebody went by again. Break and repair in E84 says something of how much that is worth.
 - The changes were made after looking at how the sessions of this same application failed. If it is taken, it still has to be seen in another one.
 - Who wrote the rule had seen the counts of the line, and none of the answers of the examiners.
+
+## Added after E84 was answered, and before this one had ended (2026-12-30)
+
+- E84 leaves 10 things wrong for one examiner and 11 for the other, so line 2 can be answered.
+- In E84 six looks were one and the same fault. **The rule is not touched, and the result will also be said by causes**, grouped by somebody who does not build the line. If it is met by looks and it does not close at least a third of the causes, that is said in the first line of the report.
+- With the gate of today, 1 of the 23 proofs that E84 had taken is not taken, and it comes back with the others: 519, which had been proved only where there was no SMS. Of the 33 reasons, 31 were read as work, 1 as needing something from outside and 1 as a decision of the owner. So 52 things come back.

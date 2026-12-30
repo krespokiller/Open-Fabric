@@ -32,7 +32,7 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 **Since 2026-12-29, a large application to its end.** One application with screens, the administration of residential buildings, made from its order and then gone through promise by promise: 20 and 14 more promises that work whole in two rounds, 4 and 0 lost ([E80](../experiments/E80-each-promise-with-its-proof/README.md), [E82](../experiments/E82-what-was-left-and-what-nobody-promised/README.md)). Neither was taken by its rule: what nobody promised, five serious faults of money and entrance, is still there. The next steps, proposed by the assistant and in this order:
 
 1. ~~A fixed ruler for an application with screens.~~ Done on 2026-12-30 ([E83](../experiments/E83-a-ruler-that-does-not-move/README.md)): a closed list, written once from the order by somebody who sees no application, gives the same total twice. The first large application keeps 42 of 55 with it; the goal is 90 of each 100.
-2. **Each thing by each way of going wrong, and each person by each thing**, as numbered promises with their proof, in place of the open request to break it.
+2. ~~**Each thing by each way of going wrong, and each person by each thing**, as numbered promises with their proof, in place of the open request to break it.~~ Tried on 2026-12-30 ([E84](../experiments/E84-what-nobody-promised-as-a-table/README.md)): taken by its rule, by little, and weaker counted by causes. Two thirds of the table was left undone or lost at the gate, and [E85](../experiments/E85-what-was-left-comes-back/README.md) tries that part.
 3. **Another application from its order**, with both, by a line that nobody touches meanwhile.
 
 ## Where things stand (2026-11-18)

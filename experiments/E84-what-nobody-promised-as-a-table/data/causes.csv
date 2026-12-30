@@ -1,0 +1,17 @@
+cause,looks,break,table
+1,6,open,closed
+2,9 10 11 13 43 56,open,closed
+3,14 16 39,closed,closed
+4,17,open,open
+5,21,closed,open
+6,23,open,open
+7,25,open,open
+8,28,open,open
+9,30,open,open
+10,34,open,open
+11,35,open,closed
+12,37,open,open
+13,53,open,open
+14,54,open,open
+A,8,closed,lost
+B,52,closed,lost
