@@ -1,10 +1,10 @@
 # E83: a ruler that does not move
 
-**Running.** Designed on 2026-12-30, before the list was written.
+**Reported: the list becomes the ruler, by the rule fixed before.** Designed on 2026-12-30, before the list was written.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it qualifies the instrument with which applications with screens are measured |
 | Scope | One application with screens, in three states of it. Examiners are subagents of the assistant |
 | Proposed by | The assistant, design and rule. The owner has not confirmed it |
@@ -43,3 +43,48 @@ The list becomes the ruler if
 ## 5. Limits known beforehand
 
 One application and one list. The list says only what the order says, so it does not see the faults of money and entrance that nobody promised: those need a list of their own.
+
+## 6. Result (2026-12-30)
+
+159 things looked at in 55 promises. Four of them could not be tried here, in any of the four applications (they need a real sending by WhatsApp), and the other 155 have an answer everywhere. By look: [`data/looks.csv`](data/looks.csv).
+
+| Who looks | Application | Looks that are yes, of 155 | Promises whole, of 55 |
+| --- | --- | --- | --- |
+| First | The worse one, where E80 began | 112 | 29 |
+| First | **The one that is the same**, end of E80 | 133 | **39** |
+| Second | **The one that is the same** | 133 | **39** |
+| Second | The better one, end of E82 | 141 | 42 |
+
+| Rule | Asked for | Expected | Found |
+| --- | --- | --- | --- |
+| Difference between the two totals of the same application | 4 at most | 3 | **0** |
+| The same answer, of each 100 looks | 90 | 91 | **100** (155 of 155, with 22 of them no) |
+| Over the worse one, by the first | 5 | 8 | 10 |
+| Under the better one, by the second | 3 | 5 | **3, with nothing to spare** |
+
+The three are met. The earlier marks of the same application, on these same 55 promises, were 45 and 35.
+
+## 7. Whether it can be believed
+
+An agreement without a single exception was not expected, and it was looked at before it was written down. In the record of what each examiner did, neither opened the marks, the notes nor the folder of the other, nor called the servers of the other. The reasons that they wrote are different and come from different trials (other people, amounts and hours) that end in the same place. They disagree outside the list: each wrote apart serious things that the other did not see.
+
+What it does not prove:
+
+- **The two examiners are the same model.** What the list leaves to be understood, they understand alike. Twenty of the looks were pointed out by the first as able to be answered in two ways, and ten by the second; two people might part there.
+- **That they agree does not make them right.** Nobody has checked the 133.
+- With 155 of 155, what can be said is that they agree in 97.6 of each 100 at least (95%), on this application and this list.
+- It has been tried with the odd half of the list. The even half has not been used.
+
+## 8. What it says of the application
+
+With this ruler the application as E82 left it keeps 42 of 55, 76 of each 100, and E82 added 3 where its examiners saw 14 of 110. The goal of the line is 90. This is the figure from which the next applications are measured, and it is not compared with the 68 and 82 of E82.
+
+Apart from the list there are faults that no promise names, in the application of E80 and also, where the second examiner could look, in that of E82: a vote closes as approved when the first meeting has no quorum; a power given to somebody from outside does not let them vote, and the owner believes that they are represented; a minus sign is dropped, and a fee of -10,000 is kept as 10,000; a visit authorised at night begins the next day, because the date is that of another time zone; a payment that the provider takes back stays as confirmed (seen by the first). They are of the kind that [E84](../E84-what-nobody-promised-as-a-table/README.md) looks for.
+
+One is of a shared piece: a payment provider can be switched on without saying how it signs, and then every notice fails.
+
+## 9. What it changes
+
+- Every application with screens is looked at with a closed list, written from the order by somebody who sees no application. Its total can be compared between experiments, for the same order.
+- The list costs one author for each order, and a pass over two applications took each examiner about 70 minutes.
+- What is serious and nobody promised needs its own list, as in E84.

@@ -100,6 +100,7 @@ What exists in [`bench/line`](../bench/line) and works from end to end, with Hai
 ### What was learned on 2026-12-30
 
 - **The same application was worth 83 for two people and 68 for two others** ([E82](../experiments/E82-what-was-left-and-what-nobody-promised/README.md#the-ruler-moved)). Beside something broken, what works is taken as whole; beside something good, they look finer. The difference that one person sees at one time can be trusted, the total cannot. A goal in percent needs a fixed list of what is looked at.
+- **With a closed list the ruler stops moving** ([E83](../experiments/E83-a-ruler-that-does-not-move/README.md)). What is looked at in each promise is written once, from the order, and each thing is yes or no. Two examiners who did not know of each other gave the same application 39 of 55, with the same answer in 155 things of 155. It measures only what was promised: the serious faults that nobody promised need a list of their own.
 - **An open request to find what is wrong does not find what matters.** It has now been seen three times: in the order, in the pictures and in the application. What works is a list where each thing has its number and has to be answered.
 - **The person who fits in no box is forgotten in all of them.** 6 of the 28 promises that are not whole are the tenant, who is neither owner nor resident for the application.
 - **A check that looks before must not touch what is tried afterwards.** The eyes of the gate cancelled the visits that the proofs were going to look for, and three sessions paid for it.
