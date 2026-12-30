@@ -1,5 +1,5 @@
 // The first version of the line, with one command: from an order to an application with its screens.
-//   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080] [--have PROJECT]     --have: the application is already made, and only what comes after the finish is done. --until finish | repair | table | prove: it stops there. --table: in place of breaking and repairing, a table of what has to hold when things go wrong. --from prove: with --have, nobody tries to break it again, and OUT/promises.json can have only some of the promises
+//   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080] [--have PROJECT]     --have: the application is already made, and only what comes after the finish is done. --until finish | repair | table | prove: it stops there. --table: in place of breaking and repairing, a table of what has to hold when things go wrong. --recall: with --have, what was put right in the pieces since the application was made goes into it (pieces/NOTICES.md), and nothing else. --from prove: with --have, nobody tries to break it again, and OUT/promises.json can have only some of the promises
 // server (one session, E49) -> what is left of the order, until nothing is (four at most) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it) -> break and repair (somebody tries to break it, and somebody else puts right what they saw) -> prove (each promise of the order has a proof that does it on the screens, and somebody who has not built it says whether it was kept, promises.mjs) -> touch (somebody looks at each picture, viewer.mjs, and what they say is put right).
 // Nobody goes on by saying that they have finished: after each station the gate (gate.mjs) builds and starts what they left on an empty database. If it stays closed, a session mends it, up to two times. From the screens on, it also looks at each page as each person (eyes.mjs).
 // The order comes from the door (person.mjs). If it stops, the same command goes on from the last station that ended. Nothing is ever deleted.
@@ -14,7 +14,7 @@ import { heapsOf, leftOf, takeBack, written as promised } from './promises.mjs';
 import { numbersOf } from './proofs.mjs';
 import { heaps, unanswered, written } from './viewer.mjs';
 
-const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' }, until: { type: 'string' }, from: { type: 'string' }, held: { type: 'string' }, table: { type: 'boolean', default: false } } });
+const { values: v } = parseArgs({ options: { order: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' }, until: { type: 'string' }, from: { type: 'string' }, held: { type: 'string' }, table: { type: 'boolean', default: false }, recall: { type: 'boolean', default: false } } });
 if (!v.order || !v.out || !v['pg-admin-url']) { console.error('usage: node make.mjs --order FILE --out DIR --pg-admin-url URL'); process.exit(2); }
 const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(v.out), done = [], onPort = (t) => t.replaceAll('8080', v.port);
 const read = (f) => fs.readFileSync(path.join(here, 'requests', `${f}.md`), 'utf8'), piece = (n) => path.join(here, 'pieces', n);
@@ -36,7 +36,7 @@ if (!v.have && !fs.existsSync(project)) {
   const to = path.join(out, `skeleton-${Date.now()}`), file = path.join(to, 'package.json');
   fs.cpSync(path.join(here, '..', 'stacks', 'nextjs', 'skeleton'), to, { recursive: true });
   for (const f of ['package.json', 'Dockerfile', 'README.md']) fs.writeFileSync(path.join(to, f), onPort(fs.readFileSync(path.join(to, f), 'utf8')));
-  for (const p of ['turns', 'provider', 'interface', 'agent']) fs.cpSync(piece(p), path.join(to, p), { recursive: true });
+  for (const p of ['turns', 'entry', 'provider', 'interface', 'agent']) fs.cpSync(piece(p), path.join(to, p), { recursive: true });
   const p = JSON.parse(fs.readFileSync(file, 'utf8'));
   for (const from of ['interface', 'agent']) Object.assign(p.dependencies, JSON.parse(fs.readFileSync(path.join(piece(from), 'needs.json'), 'utf8')));
   fs.writeFileSync(file, `${JSON.stringify(p, null, 2)}\n`); fs.renameSync(to, project);
@@ -104,6 +104,12 @@ if (!Array.isArray(screens) || !screens.length || screens.length > 4 || !screens
 for (const [i, s] of screens.entries()) await station(`2-${i + 1}-${s.name}`, (read('screens') + read('pieces')).replaceAll('@@WHO@@', () => s.who).replaceAll('@@DOES@@', () => s.does));
 await station('3-finish', read('finish'));
 if (v.until === 'finish') { console.log(ended()); process.exit(0); }
+}
+if (v.recall) {
+  if (!v.have) throw new Error('--recall is for an application that is already made: --have PROJECT');
+  const all = fs.readdirSync(path.join(here, 'pieces'), { recursive: true, withFileTypes: true }).filter((f) => f.isFile()).map((f) => path.relative(path.join(here, 'pieces'), path.join(f.parentPath, f.name))).filter((f) => !/^door|pool\.ts$/.test(f));
+  await station('3-recall', read('recall'), all.map((f) => `recall/${f}=${path.join(here, 'pieces', f)}`).join(','));
+  console.log(ended()); process.exit(0);
 }
 // The order says what has to happen, and not what must never happen. So one session tries to break what the others believe finished, and another puts right what it saw (E46, E82).
 if (v.from !== 'prove' && !v.table) { await station('3-break', read('break')); await station('3-repair', read('repair')); }
@@ -179,7 +185,7 @@ if (!fs.existsSync(seen) && spawnSync('node', ['viewer.mjs', '--look', path.join
 let left = [];
 const touch = async (name, views) => {
   const file = path.join(out, `${name}.SEEN.md`); fs.writeFileSync(file, written(views));
-  await station(name, read('touch'), `SEEN.md=${file},${['look.mjs', 'index.tsx', 'interface.css'].map((f) => `interface/${f}=${path.join(piece('interface'), f)}`)}`); // the pieces are of the line: what was put right in them since then comes in here
+  await station(name, read('touch'), `SEEN.md=${file},${['look.mjs', 'index.tsx', 'figures.ts', 'interface.css'].map((f) => `interface/${f}=${path.join(piece('interface'), f)}`)}`); // the pieces are of the line: what was put right in them since then comes in here
   const answers = path.join(project, 'TOUCHED.md'), text = fs.existsSync(answers) ? fs.readFileSync(answers, 'utf8') : ''; left.push(...unanswered(views, text));
   console.log(`${name}: ${views.reduce((a, x) => a + x.lines.length, 0)} things, ${unanswered(views, text).reduce((a, x) => a + x.lines.length, 0)} without an answer`);
 };

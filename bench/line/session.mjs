@@ -30,7 +30,7 @@ if (fs.existsSync(out)) { console.error(`${out} exists: a session never starts o
 const skip = /[\\/](node_modules|\.next|\.git)([\\/]|$)/;
 fs.mkdirSync(out, { recursive: true });
 fs.cpSync(from, project, { recursive: true, filter: (f) => !skip.test(f.slice(from.length)) });
-for (const pair of v.add.split(',').filter(Boolean)) { const [name, file] = pair.split('='); fs.copyFileSync(file, path.join(project, name)); }
+for (const pair of v.add.split(',').filter(Boolean)) { const [name, file] = pair.split('='), to = path.join(project, name); fs.mkdirSync(path.dirname(to), { recursive: true }); fs.copyFileSync(file, to); }
 
 // The folder itself, or the one that holds it: given the second, every station with screens installed 640 MB of its own.
 if (v.modules) { const held = path.join(path.resolve(v.modules), 'node_modules'), c = spawnSync('cp', ['-al', fs.existsSync(held) ? held : path.resolve(v.modules), path.join(project, 'node_modules')], { encoding: 'utf8' }); if (c.status !== 0) throw new Error(c.stderr); }

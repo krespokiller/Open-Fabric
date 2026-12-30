@@ -15,7 +15,7 @@ They already do, and you do not have to think of: phone and wide screen, day and
 | `<Records rows columns open empty>` | Any list. The whole row opens. Table on a wide screen, lines on a phone. `rows` is null while they come |
 | `<State wrong waits>` | In which state something is, in words. Painted only if it is `wrong`, or if it `waits` for somebody to do something |
 | `<Find words states>` | Above a list: the search, in the whole width, and the states, all in sight. No menu for a few states |
-| `<Money>`, `<MoneyField>`, `<When>` | Figures, how they are written, and moments. `amount` is whole, in the smallest unit, as text |
+| `<Money>`, `<MoneyField>`, `<When>`, `useToday()` | Figures, how they are written, and moments. `amount` is whole, in the smallest unit, as text. `<When>` takes a moment or a day without an hour (`2026-12-30`). `useToday()` is the day it is in the business: a date field begins and ends with it, not with the clock of the telephone |
 | `<Pick label find>` | To choose somebody or something among many: one field that searches |
 | `<Choose label options>` | To choose one of six or fewer: all in sight |
 | `<Facts items>`, `<Story steps>`, `<Figures items>` | What is known of something, what happened with it, and two figures that somebody uses every day |

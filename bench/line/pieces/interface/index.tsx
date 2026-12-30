@@ -15,6 +15,7 @@ import { IconArrowLeft, IconChevronRight, IconCircleCheck, IconDots, IconLogout,
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { createContext, isValidElement, useCallback, useContext, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { dayIn, minorOf, plain, spoken, text } from './figures';
 import { LOOK, themeOf, type Look } from './theme';
 
 export { LOOK, type Look } from './theme';
@@ -97,35 +98,27 @@ export function Section({ title, actions, children }: { title: ReactNode; action
 
 // ---------------------------------------------------------------- money and time
 
-const text = (amount: string | bigint | number, decimals: number, lang: string) => {
-  const n = BigInt(amount), digits = (n < 0n ? -n : n).toString().padStart(decimals + 1, '0');
-  const whole = BigInt(digits.slice(0, digits.length - decimals)).toLocaleString(lang), cents = decimals ? digits.slice(-decimals) : '';
-  return { negative: n < 0n, value: whole + (/[1-9]/.test(cents) ? (lang.startsWith('en') ? '.' : ',') + cents : '') };
-};
-
 /** amount: whole, in the smallest unit of the currency. direction paints it and puts its sign: money that comes in or goes out. */
 export function Money({ amount, currency, decimals = 2, direction, size, fw = 600 }: { amount: string | bigint | number; currency?: string; decimals?: number; direction?: 'in' | 'out'; size?: string; fw?: number }) {
   const { lang, home } = useContext(Place), { negative, value } = text(amount, decimals, lang), minus = negative || direction === 'out';
   return <Text component="span" className="of-figures" size={size} inherit={!size} fw={fw} data-out={minus || undefined} data-in={(!minus && direction === 'in') || undefined}>{minus ? '−' : direction === 'in' ? '+' : ''}{currency && currency === home ? '$\u00a0' : ''}{value}{currency && currency !== home ? <span className="of-currency">{currency}</span> : null}</Text>;
 }
 
-/** Gives the smallest unit as text, or '' while there is nothing. */
-export function MoneyField({ label, currency, decimals = 2, value, onChange, ...rest }: { label: string; currency?: string; decimals?: number; value: string; onChange: (minor: string) => void; description?: ReactNode; error?: ReactNode; autoFocus?: boolean; required?: boolean }) {
+/** Gives the smallest unit as text, or '' while there is nothing or what is typed has a minus sign, which it says below. */
+export function MoneyField({ label, currency, decimals = 2, value, onChange, error, ...rest }: { label: string; currency?: string; decimals?: number; value: string; onChange: (minor: string) => void; description?: ReactNode; error?: ReactNode; autoFocus?: boolean; required?: boolean }) {
   const { lang } = useContext(Place), point = lang.startsWith('en') ? '.' : ',';
-  const [typed, setTyped] = useState<string>(() => (value ? plain(value, decimals) : '')), last = useRef(value);
+  const [typed, setTyped] = useState<string>(() => (value ? plain(value, decimals) : '')), last = useRef(value), signed = typed.startsWith('-');
   useEffect(() => { if (value !== last.current) { last.current = value; setTyped(value ? plain(value, decimals) : ''); } }, [value, decimals]);
-  return <NumberInput {...rest} label={label} value={typed} valueIsNumericString hideControls allowNegative={false} decimalScale={decimals} decimalSeparator={point} thousandSeparator={point === ',' ? '.' : ','} inputMode="decimal" rightSection={currency ? <Text size="sm" c="dimmed" pr="md">{currency}</Text> : null} rightSectionWidth={64} styles={{ input: { fontVariantNumeric: 'tabular-nums', fontWeight: 600, fontSize: '1.25rem' } }}
-    onChange={(v) => { const s = String(v); setTyped(s); const [a, b = ''] = s.split('.'); const minor = s === '' ? '' : BigInt(`${a || '0'}${b.padEnd(decimals, '0').slice(0, decimals)}`).toString(); last.current = minor; onChange(minor); }} />;
+  return <NumberInput {...rest} label={label} value={typed} valueIsNumericString hideControls error={signed ? say(lang, 'Escribe el valor sin el signo menos', 'Write the amount without the minus sign') : error} decimalScale={decimals} decimalSeparator={point} thousandSeparator={point === ',' ? '.' : ','} inputMode="decimal" rightSection={currency ? <Text size="sm" c="dimmed" pr="md">{currency}</Text> : null} rightSectionWidth={64} styles={{ input: { fontVariantNumeric: 'tabular-nums', fontWeight: 600, fontSize: '1.25rem' } }}
+    onChange={(v) => { const s = String(v); setTyped(s); const { minor } = minorOf(s, decimals); last.current = minor; onChange(minor); }} />;
 }
-const plain = (minor: string, d: number) => { const s = minor.padStart(d + 1, '0'); return d ? `${s.slice(0, -d)}.${s.slice(-d)}`.replace(/\.?0+$/, (z) => (z.startsWith('.') ? '' : z)) : s; };
+/** The day it is in the business, "2026-12-30": for what a date field begins with and for its limits. The telephone and the server can be in another day. */
+export const useToday = () => dayIn(useContext(Place).zone);
 
-/** A moment, in the hour of the business: "hoy, 3:20 p. m.", "ayer, 9:05 a. m.", "24 dic". It does not change while one looks at it. day: only the day. */
+/** A moment, in the hour of the business: "hoy, 3:20 p. m.", "ayer, 9:05 a. m.", "24 dic". It does not change while one looks at it. day: only the day. A date with no hour, "2026-12-30", is said as that day. */
 export function When({ at, day }: { at: string | number | Date; day?: boolean }) {
-  const { lang, zone } = useContext(Place), d = new Date(at), name = (x: Date) => x.toLocaleDateString('en-CA', { timeZone: zone }), now = new Date();
-  const ago = Math.round((Date.parse(name(now)) - Date.parse(name(d))) / 86400000), hour = d.toLocaleTimeString(lang, { timeZone: zone, hour: 'numeric', minute: '2-digit' });
-  const date = d.toLocaleDateString(lang, { timeZone: zone, day: 'numeric', month: 'short', year: name(now).slice(0, 4) !== name(d).slice(0, 4) ? 'numeric' : undefined }).replace(/ de /g, ' ').replace('.', '');
-  const near = ago >= -1 && ago <= 1 ? new Intl.RelativeTimeFormat(lang, { numeric: 'auto' }).format(-ago, 'day') : null;
-  return <time dateTime={d.toISOString()} title={`${date}, ${hour}`} suppressHydrationWarning>{near ? (day ? near : `${near}, ${hour}`) : date}</time>;
+  const { lang, zone } = useContext(Place), { machine, whole, short } = spoken(at, { lang, zone, onlyDay: day });
+  return <time dateTime={machine} title={whole} suppressHydrationWarning>{short}</time>;
 }
 
 // ---------------------------------------------------------------- to choose, to list, to see

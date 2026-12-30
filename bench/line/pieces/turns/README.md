@@ -23,7 +23,7 @@ export async function POST(req: Request) {
 - **Read and decide inside, with `db`.** What was read outside, or with `pool`, may have changed. That goes too for who is calling, if they can be blocked, and for what happens by itself when its time comes.
 - No `FOR UPDATE`, no `BEGIN` and no locks: they are not needed.
 - A function that asks for a turn inside another turn joins it.
-- If it throws or answers 400 or more, nothing is written. What has to stay written although it is refused, such as a failed attempt, goes in a turn of its own.
+- If it throws or answers 400 or more, nothing is written. **What has to stay written although it is refused** goes in `stay((db) => db.query(...))`: a wrong code that counts, somebody who tried what they may not. Written with `db` as the rest, it disappears with the refusal, and a limit of five tries never arrives.
 - Nothing slow inside: no calls to other services.
 - What only looks, a list or a balance, does not need a turn.
 
