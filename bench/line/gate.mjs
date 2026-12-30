@@ -14,11 +14,14 @@ import { prove } from './proofs.mjs';
 import { eyes } from './eyes.mjs';
 import { world } from './world.mjs';
 
-const KEY = 'dev-admin-key', wait = (ms) => new Promise((go) => { setTimeout(go, ms); });
+const UNKEPT = 'Promises of the order that are not kept when they are tried', KEY = 'dev-admin-key', wait = (ms) => new Promise((go) => { setTimeout(go, ms); });
 /** The end of what a program said, which is where it says why it failed. */
 export const tail = (text, most = 2500) => { const t = String(text ?? '').replace(/\u001b\[[\d;]*m/g, '').trim(); return t.length > most ? `(...)\n${t.slice(-most)}` : t; };
 /** What is given to who mends it: each step that failed, with the command and what it said. */
 export const report = (fails) => `# What the gate found\n\nThe project was started on a database that nobody had used, as whoever receives it will do.\n\n${fails.map((f) => `## ${f.step}\n\n\`${f.command}\`\n\n\`\`\`\n${f.whole ? f.said : tail(f.said)}\n\`\`\``).join('\n\n')}\n`;
+
+/** Which proofs were not taken, and what was said of each one. */
+export const refused = (fails) => new Map((fails.find((f) => f.step === UNKEPT)?.said ?? '').split('\n\n').map((x) => x.match(/^(\d+)\. ([\s\S]*)/)).filter(Boolean).map((m) => [Number(m[1]), m[2]]));
 
 export async function gate(project, admin, port, look, proofs, need = []) {
   const fails = [], base = `http://127.0.0.1:${port}`;
@@ -59,7 +62,7 @@ export async function gate(project, admin, port, look, proofs, need = []) {
     try { await start('It does not start on an empty database', async (said) => {
       run('The data does not go into an empty database', ['run', 'seed']);
       process.env.ADMIN_KEY = KEY; const all = await prove(project, base, { out: proofs }), bad = all.filter((r) => !r.ok);
-      if (bad.length) fails.push({ step: 'Promises of the order that are not kept when they are tried', command: 'node checks/prove.mjs', whole: true, said: `Without numbers it does the ${all.length} proofs one after the other. They were done so, on a new database with its data put in once. These were not kept; alone they may be, if another one changes what they look for:\n\n${bad.map((r) => `${r.n}. ${r.said}`).join('\n\n')}` });
+      if (bad.length) fails.push({ step: UNKEPT, command: 'node checks/prove.mjs', whole: true, said: `Without numbers it does the ${all.length} proofs one after the other. They were done so, on a new database with its data put in once. These were not kept; alone they may be, if another one changes what they look for:\n\n${bad.map((r) => `${r.n}. ${r.said}`).join('\n\n')}` });
       const file = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : ''), none = need.filter((n) => !left.has(n) && !fs.existsSync(path.join(project, 'checks', 'promises', `${n}.mjs`)));
       if (none.length) fails.push({ step: 'Promises of the order that nobody has tried', command: `node checks/prove.mjs ${none.join(' ')}`, whole: true, said: `PROMISES.md has them, and says how the others are proved in checks/promises. These have no proof there, and no line in PROVED.md that says "NUMBER. left: why":\n\n${none.join(', ')}\n\nDo each one on the screens as that person, build what is missing, and leave its proof.` });
       if (fails.length) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });

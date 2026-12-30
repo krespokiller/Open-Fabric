@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { gate, report, tail } from '../line/gate.mjs';
+import { gate, refused, report, tail } from '../line/gate.mjs';
 
 test('what a program said is cut by the beginning, where the reason is not', () => {
   assert.equal(tail('\u001b[31mred\u001b[0m \n'), 'red');
@@ -14,6 +14,12 @@ test('what a program said is cut by the beginning, where the reason is not', () 
 test('the report says each step with its command', () => {
   const t = report([{ step: 'It does not build', command: 'npm run build', said: 'no such file' }]);
   assert.match(t, /## It does not build\n\n`npm run build`\n\n```\nno such file\n```/);
+});
+
+test('which proofs were not taken is read from what the gate says', () => {
+  const said = 'Without numbers it does the 2 proofs one after the other:\n\n531. it needs a secret\n\n12. locator: Timeout\nCall log';
+  assert.deepEqual([...refused([{ step: 'What the server said meanwhile', said: '9. no' }, { step: 'Promises of the order that are not kept when they are tried', said }])], [[531, 'it needs a secret'], [12, 'locator: Timeout\nCall log']]);
+  assert.equal(refused([{ step: 'It does not build', said: '1. x' }]).size, 0);
 });
 
 // With a database: PG_TEST_URL=postgres://... A small server that has the fault for which the gate was made: it only starts if somebody has already made the table.

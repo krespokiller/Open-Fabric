@@ -9,8 +9,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { gate, report } from './gate.mjs';
-import { heapsOf, leftOf, written as promised } from './promises.mjs';
+import { gate, refused, report } from './gate.mjs';
+import { heapsOf, leftOf, takeBack, written as promised } from './promises.mjs';
 import { numbersOf } from './proofs.mjs';
 import { heaps, unanswered, written } from './viewer.mjs';
 
@@ -111,26 +111,32 @@ if (v.until === 'repair') { console.log(ended()); process.exit(0); }
 // Two stations were told to go through the order sentence by sentence, and nobody saw whether they did. So each promise has a number and a proof that does it on the screens, and the gate runs them all.
 // A model that has not built it was asked whether the client would take each one as kept, and it is not asked any more: what it took was whole in 83 of 100, and what it refused in 84 (E82).
 const state = new Map();
-// What is left undone needs a reason, and a reason that is worth something. Eight of ten were left once because "it was not built", and the gate took it (E84). Those go to somebody else at the end, once.
+// What is left undone needs a reason, and a reason that is worth something. Eight of ten were left once because "it was not built", and the gate took it (E84). Those go to somebody else at the end, once, and so does each one of a heap that did not pass the gate: there were twenty of those, and ten of them were done.
 const comeBack = async (name, list, request) => {
-  const left = list.promises.filter((p) => state.get(p.n)?.left).map((p) => ({ ...p, why: undefined, undone: state.get(p.n).why })); if (!left.length) return;
+  const not = new Set(list.promises.filter((p) => state.get(p.n)?.kept === false && !state.get(p.n).left).map((p) => p.n));
+  const left = list.promises.filter((p) => state.get(p.n)?.left).map((p) => ({ ...p, why: undefined, undone: state.get(p.n).why })); if (!left.length && !not.size) return;
   const file = path.join(out, `${name}-left.json`), to = path.join(out, `${name}-worth.json`); fs.writeFileSync(file, JSON.stringify(left.map(({ n, who, does, sees, undone }) => ({ n, who, does, sees, why: undone })), null, 1));
+  if (!left.length) fs.writeFileSync(to, '[]');
   if (!fs.existsSync(to) && spawnSync('node', ['promises.mjs', '--left', file, '--out', to, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error('nobody has read the reasons');
   const work = new Set(JSON.parse(fs.readFileSync(to, 'utf8')).filter((x) => x.worth === 'work').map((x) => x.n));
-  for (const [i, h] of heapsOf(left.filter((p) => work.has(p.n)), 6).entries()) await proving(`${name}-back-${i + 1}`, h, list, request);
+  const wrote = path.join(project, 'PROVED.md'); if (fs.existsSync(wrote)) fs.writeFileSync(wrote, takeBack(fs.readFileSync(wrote, 'utf8'), [...work, ...not]));
+  for (const [i, h] of heapsOf(list.promises.filter((p) => work.has(p.n) || not.has(p.n)).map((p) => left.find((x) => x.n === p.n) ?? { ...p, why: state.get(p.n).why }), 6).entries()) await proving(`${name}-back-${i + 1}`, h, list, request);
 };
+const keep = (list) => fs.writeFileSync(path.join(out, list.boxes ? 'held.json' : 'kept.json'), JSON.stringify(list.promises.map((p) => ({ ...p, ...state.get(p.n) })), null, 1));
 const proving = async (name, some, list, request = read('prove')) => {
   const file = path.join(out, `${name}.PROMISES.md`); fs.writeFileSync(file, promised(some, list.order));
   const before = project;
   // What a session leaves broken after two mends is not taken: the line goes on from what there was, and those promises are said to be not kept.
   try { await station(name, request, `PROMISES.md=${file},${PROOFS}`, some.map((p) => p.n)); } catch (e) {
     if (!/the gate stays closed/.test(e.message)) throw e;
-    project = before; for (const p of some) if (!state.get(p.n)) state.set(p.n, { kept: false, why: 'what the session left did not pass the gate' });
+    const said = refused(JSON.parse(fs.readFileSync(path.join(path.dirname(project), 'gate.json'), 'utf8')).fails);
+    project = before; for (const p of some) if (!state.get(p.n)) state.set(p.n, { kept: false, why: `what the session left did not pass the gate${said.has(p.n) ? `: ${said.get(p.n)}` : ''}` });
+    keep(list);
     console.log(`${name}: ${some.length} promises, the gate did not open, and the line goes on from what there was`); return;
   }
   const said = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : ''), dir = path.join(project, 'checks', 'promises');
   for (const p of some) state.set(p.n, fs.existsSync(path.join(dir, `${p.n}.mjs`)) ? { kept: true } : { kept: false, why: left.get(p.n) || 'it has no proof', left: left.has(p.n) }); // the gate has run every proof that there is
-  fs.writeFileSync(path.join(out, list.boxes ? 'held.json' : 'kept.json'), JSON.stringify(list.promises.map((p) => ({ ...p, ...state.get(p.n) })), null, 1));
+  keep(list);
   const not = some.filter((p) => !state.get(p.n).kept && !state.get(p.n).left).map((p) => ({ ...p, why: state.get(p.n).why }));
   console.log(`${name}: ${some.length} promises, ${some.filter((p) => state.get(p.n).kept).length} kept, ${not.length} not, ${some.length - not.length - some.filter((p) => state.get(p.n).kept).length} left with a reason`);
 };
@@ -141,7 +147,19 @@ if (v.table) {
   const table = JSON.parse(fs.readFileSync(file, 'utf8'));
   const request = `${read('table')}\n${read('prove')}`;
   // --held FILE: the held.json of another run of the same table. What has an answer there is not done again.
-  if (v.held) for (const p of JSON.parse(fs.readFileSync(v.held, 'utf8'))) if ('kept' in p) state.set(p.n, { kept: p.kept, why: p.why, left: p.left });
+  if (v.held) {
+    for (const p of JSON.parse(fs.readFileSync(v.held, 'utf8'))) if ('kept' in p) state.set(p.n, { kept: p.kept, why: p.why, left: p.left });
+    // What the gate took that day is tried with the gate of today. A proof that it does not take is put aside, and its number comes back with the others.
+    const again = path.join(out, 'again.json'), dir = path.join(project, 'checks', 'promises'), modules = path.join(project, 'node_modules');
+    if (!fs.existsSync(again)) {
+      if (v.modules && !fs.existsSync(modules)) { const held = path.join(path.resolve(v.modules), 'node_modules'), c = spawnSync('cp', ['-al', fs.existsSync(held) ? held : path.resolve(v.modules), modules], { encoding: 'utf8' }); if (c.status !== 0) throw new Error(c.stderr); }
+      for (const [f, from] of PROOFS.split(',').map((x) => x.split('='))) fs.copyFileSync(from, path.join(project, f));
+      fs.writeFileSync(again, JSON.stringify({ fails: await gate(project, v['pg-admin-url'], Number(v.port), undefined, path.join(out, 'again')) }, null, 2));
+    }
+    const { fails } = JSON.parse(fs.readFileSync(again, 'utf8')), said = refused(fails);
+    for (const [n, why] of said) { state.set(n, { kept: false, why }); const f = path.join(dir, `${n}.mjs`); if (fs.existsSync(f)) fs.renameSync(f, path.join(dir, `${n}.refused.mjs`)); }
+    console.log(`of ${numbersOf(dir).length + said.size} proofs that there were, ${said.size} are not taken today: ${[...said.keys()].join(', ')}${fails.length && !said.size ? `. The gate: ${fails.map((f) => f.step).join('; ')}` : ''}`);
+  }
   for (const [i, h] of heapsOf(table.promises.filter((p) => !v.held || !state.has(p.n))).entries()) await proving(`3-table-${i + 1}`, h, table, request);
   await comeBack('3-table', table, request);
   if (v.until === 'table') { console.log(ended()); process.exit(0); }

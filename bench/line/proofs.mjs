@@ -66,6 +66,8 @@ export async function prove(project, base, { only, out, seconds = 90 } = {}) {
 }
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  // Whoever writes a proof has a database in the environment, and the gate has not. Ten things that were done were lost because their proofs used it, and only the gate said so (E84). So here it is not there either.
+  delete process.env.DATABASE_URL;
   const project = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), out = path.join(project, 'look', 'promises');
   const all = await prove(project, process.env.BASE_URL ?? 'http://localhost:8080', { only: process.argv.slice(2).map(Number).filter(Boolean), out });
   for (const r of all) console.log(`${r.n}. ${r.ok ? 'kept' : `NOT KEPT: ${r.said}`}${r.pictures.length ? `  (look/promises/${r.pictures.join(', ')})` : ''}`);

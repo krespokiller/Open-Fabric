@@ -4,7 +4,7 @@ import http from 'node:http';
 import os from 'node:os';
 import path from 'node:path';
 import { test } from 'node:test';
-import { heapsOf, leftOf, readAgainst, readPromises, readVerdicts, sentences, written } from '../line/promises.mjs';
+import { heapsOf, leftOf, readAgainst, readPromises, readVerdicts, sentences, takeBack, written } from '../line/promises.mjs';
 import { numbersOf, prove } from '../line/proofs.mjs';
 
 const ORDER = `# Order\n\n## 1. Gate\n\n- The porter writes down visits.\n- Can it be cancelled?\n  **Yes, until it begins.**\n\n## What the client has never thought about\n\n- not this\n\n## 2. Votes\n\nOne vote each.\n\n## Before refusing something that is not written here\n\nnor this\n`;
@@ -32,6 +32,7 @@ test('the verdicts and what is left are read', () => {
   const v = readVerdicts('1 | KEPT\n- 2 | NOT | the figure is of another\n**3** | **KEPT** |\n8 | KEPT', [1, 2, 3]);
   assert.deepEqual([...v], [[1, { kept: true, why: '' }], [2, { kept: false, why: 'the figure is of another' }], [3, { kept: true, why: '' }]]);
   assert.deepEqual([...leftOf('1. proved: nothing\n2. left: it needs a bank\n')], [[2, 'it needs a bank']]);
+  const t = takeBack('1. left: not built\n- **2**. left: it needs a bank\n3. proved: nothing\n', [1, 3]); assert.equal(t, '1. came back: not built\n- **2**. left: it needs a bank\n3. proved: nothing\n'); assert.deepEqual([...leftOf(t).keys()], [2]);
 });
 
 test('a proof is done on a phone as that person, and one that fails, never ends or is not there says so', async () => {

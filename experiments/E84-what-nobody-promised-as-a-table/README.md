@@ -81,3 +81,9 @@ The shared libraries lacked the one that the agent piece needs, so each session 
 - The three versions (start, break and repair, table), each built twice, so that each examiner has their own. Six names drawn by lot. Same sample data, one pretend provider of SMS and WhatsApp, and two of payments, connected in the same way in the six, with a program that sends their signed notices.
 - Each examiner tries the whole list in the three. The rule is computed with each one's answers separately, and **it is met only if it is met with both**. How often they agree is reported.
 - A look that one of them could not try in one of the three counts in none.
+
+## How the table ended, before anybody had answered the list (2026-12-30)
+
+15 sessions, 235 minutes, 1.38 dollars, and 0.07 for the table. Of the 76 things: 23 with a proof that the gate took, 33 left with a reason, and 20 in two heaps that did not pass the gate after two mends, so that the line went on from what there was before them. One of those two heaps had its ten things done and proved, and lost them because something that the proofs use asked for the database, which the session has and the gate has not. The other had four proofs that asked for a secret of the payment provider, and six things left. In the fifth heap all ten were left, in 2.3 minutes.
+
+[E85](../E85-what-was-left-comes-back/README.md) was designed after seeing this and before any answer.
