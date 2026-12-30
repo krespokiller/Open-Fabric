@@ -63,3 +63,11 @@ It was adjusted on the order of the first application, whose five known faults a
 | 3 | 33 | 113 | 90 | 10 | 13 | $0.055 | Six contradicted the order further on, and are put right by the same check as the promises; some asked for a record of each refused attempt, which nobody ordered (the request now says so, without another trial) |
 
 With the third version the line gets 90 numbers for an order of this size. The second application was stopped once at its first station, after 12 minutes, because its session installed its own copy of the libraries and the disk was almost full (117 MB left). It was started again from nothing, with the same order, on another disk; what the first start cost was not written down and is estimated in the report.
+
+## The start, and what happened before the two arms (2026-12-30)
+
+The second application was finished in 92 minutes, 9 sessions and 0.96 dollars. It says of itself what it lacks: a screen to set a payment provider, one to put a route in order by hand, and one to change the date of the first instalment.
+
+The two arms were started and stopped a few minutes later, before either had ended a session, because the application had its port written in it and each could have tried the server of the other. Each now begins from its own copy, equal but for the port, and the line makes that copy by itself from now on.
+
+The shared libraries lacked the one that the agent piece needs, so each session installed it again, which is also what filled the disk. It was added a few minutes after the arms began: the first session of break and repair installed it by itself, and the ones after it, in both arms, had it.

@@ -23,7 +23,13 @@ fs.mkdirSync(path.join(out, 'requests'), { recursive: true });
 
 const ended = () => `MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`;
 
-let project = v.have ? path.resolve(v.have) : path.join(out, '0-skeleton');
+let project = v.have ? path.join(out, '0-start') : path.join(out, '0-skeleton');
+// Each run has its own copy with its own port written in it: two that began from the same application would try each other's server.
+if (v.have && !fs.existsSync(project)) {
+  const from = path.resolve(v.have), file = path.join(project, 'package.json');
+  fs.cpSync(from, project, { recursive: true, filter: (f) => !/^[\\/](node_modules|\.next|\.git)([\\/]|$)/.test(f.slice(from.length)) });
+  const of = JSON.parse(fs.readFileSync(file, 'utf8')); of.scripts.start = of.scripts.start?.replace(/(-p |--port[= ])\d+/, `$1${v.port}`); fs.writeFileSync(file, `${JSON.stringify(of, null, 2)}\n`);
+}
 if (!v.have && !fs.existsSync(project)) {
   // It is made beside and given its name at the end: a skeleton that was cut half way is never taken for a whole one.
   const to = path.join(out, `skeleton-${Date.now()}`), file = path.join(to, 'package.json');
@@ -31,8 +37,15 @@ if (!v.have && !fs.existsSync(project)) {
   for (const f of ['package.json', 'Dockerfile', 'README.md']) fs.writeFileSync(path.join(to, f), onPort(fs.readFileSync(path.join(to, f), 'utf8')));
   for (const p of ['turns', 'provider', 'interface', 'agent']) fs.cpSync(piece(p), path.join(to, p), { recursive: true });
   const p = JSON.parse(fs.readFileSync(file, 'utf8'));
-  p.dependencies = { ...p.dependencies, ...JSON.parse(fs.readFileSync(path.join(piece('interface'), 'needs.json'), 'utf8')) };
+  for (const from of ['interface', 'agent']) Object.assign(p.dependencies, JSON.parse(fs.readFileSync(path.join(piece(from), 'needs.json'), 'utf8')));
   fs.writeFileSync(file, `${JSON.stringify(p, null, 2)}\n`); fs.renameSync(to, project);
+}
+
+// What the shared libraries lack, each session would install again for itself, with hundreds of megabytes.
+if (v.modules) {
+  const held = [path.join(path.resolve(v.modules), 'node_modules'), path.resolve(v.modules)].find((d) => fs.existsSync(d));
+  const lacks = Object.keys(JSON.parse(fs.readFileSync(path.join(project, 'package.json'), 'utf8')).dependencies ?? {}).filter((d) => !fs.existsSync(path.join(held, d)));
+  if (lacks.length) console.log(`the shared libraries lack ${lacks.join(', ')}: each session will install them for itself`);
 }
 
 // What a station leaves has to pass the gate, or it does not go on. What the gate said is kept beside the station.
