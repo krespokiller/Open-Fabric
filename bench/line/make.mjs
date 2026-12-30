@@ -90,8 +90,8 @@ await station('3-finish', read('finish'));
 }
 // The order says what has to happen, and not what must never happen. So one session tries to break what the others believe finished, and another puts right what it saw (E46, E82).
 if (v.from !== 'prove') { await station('3-break', read('break')); await station('3-repair', read('repair')); }
-// Two stations were told to go through the order sentence by sentence, and nobody saw whether they did. So each promise has a number and a proof that does it on the screens, the gate runs them all,
-// and a model that has not built it says whether the client would take it as kept. That is written down and sends nothing back: of 23 that it refused and could be compared, 21 worked (E80).
+// Two stations were told to go through the order sentence by sentence, and nobody saw whether they did. So each promise has a number and a proof that does it on the screens, and the gate runs them all.
+// A model that has not built it was asked whether the client would take each one as kept, and it is not asked any more: what it took was whole in 83 of 100, and what it refused in 84 (E82).
 const promises = path.join(out, 'promises.json');
 if (!fs.existsSync(promises) && spawnSync('node', ['promises.mjs', '--order', path.resolve(v.order), '--out', promises, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error('nobody has listed the promises');
 const list = JSON.parse(fs.readFileSync(promises, 'utf8')), state = new Map();
@@ -104,15 +104,8 @@ const proving = async (name, some) => {
     project = before; for (const p of some) if (!state.get(p.n)) state.set(p.n, { kept: false, why: 'what the session left did not pass the gate' });
     console.log(`${name}: ${some.length} promises, the gate did not open, and the line goes on from what there was`); return;
   }
-  const proofs = path.join(path.dirname(project), 'proofs'), said = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : ''), verdicts = path.join(out, `${name}.json`), dir = path.join(project, 'checks', 'promises');
-  const shown = fs.existsSync(proofs) ? fs.readdirSync(proofs) : [], tried = some.filter((p) => fs.existsSync(path.join(dir, `${p.n}.mjs`))).map((p) => ({ ...p, pictures: shown.filter((f) => f.startsWith(`${p.n}-`)) }));
-  if (tried.length && !fs.existsSync(verdicts)) {
-    for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.mjs') && (!/^\d+\.mjs$/.test(x) || tried.some((p) => x === `${p.n}.mjs`)))) fs.copyFileSync(path.join(dir, f), path.join(proofs, f)); // with what they share
-    const l = path.join(out, `${name}.tried.json`); fs.writeFileSync(l, JSON.stringify(tried));
-    if (spawnSync('node', ['promises.mjs', '--judge', proofs, '--list', l, '--out', verdicts, '--model', v.model], { cwd: here, stdio: ['ignore', 'inherit', 'inherit'] }).status !== 0) throw new Error(`nobody has judged ${name}`);
-  }
-  const judged = new Map((fs.existsSync(verdicts) ? JSON.parse(fs.readFileSync(verdicts, 'utf8')) : []).map((x) => [x.n, x]));
-  for (const p of some) state.set(p.n, judged.get(p.n)?.kept ? { kept: true } : { kept: false, why: judged.get(p.n)?.why || left.get(p.n) || 'it has no proof', left: !judged.has(p.n) && left.has(p.n) });
+  const said = path.join(project, 'PROVED.md'), left = leftOf(fs.existsSync(said) ? fs.readFileSync(said, 'utf8') : ''), dir = path.join(project, 'checks', 'promises');
+  for (const p of some) state.set(p.n, fs.existsSync(path.join(dir, `${p.n}.mjs`)) ? { kept: true } : { kept: false, why: left.get(p.n) || 'it has no proof', left: left.has(p.n) }); // the gate has run every proof that there is
   fs.writeFileSync(path.join(out, 'kept.json'), JSON.stringify(list.promises.map((p) => ({ ...p, ...state.get(p.n) })), null, 1));
   const not = some.filter((p) => !state.get(p.n).kept && !state.get(p.n).left).map((p) => ({ ...p, why: state.get(p.n).why }));
   console.log(`${name}: ${some.length} promises, ${some.filter((p) => state.get(p.n).kept).length} kept, ${not.length} not, ${some.length - not.length - some.filter((p) => state.get(p.n).kept).length} left with a reason`);

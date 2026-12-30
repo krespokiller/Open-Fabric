@@ -182,3 +182,5 @@ The list only has what the order says must happen. None of these is a sentence o
 4. The faults of money and permission need a station of their own, that asks what nobody promised.
 
 Data: [`data/exam.csv`](data/exam.csv), one line for each promise of the exam (W whole, P in part, N does not work, A is not there), and [`data/station.csv`](data/station.csv), what the judge said of each promise of the station and which ones of the exam it goes with.
+
+**Correction, 2026-12-30.** Above it is said that the examiners agree with the first one (65 and 63), and so that the ruler is firm. In [E82](../E82-what-was-left-and-what-nobody-promised/README.md#the-ruler-moved) two others marked the application that ended this experiment, the same files, and found 68 whole and not 83. The difference of 20 was measured by the same people at the same time and stands. The 83 does not stand as a total. The explanation given in section 10 for why the model that judges does not separate (when the picture is taken) was put right there, and the model still does not separate.
