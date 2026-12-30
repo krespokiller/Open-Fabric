@@ -51,3 +51,15 @@ If fewer than 10 things are wrong at the start, the trial cannot say anything an
 
 - The fixed words were chosen by somebody who knew the five faults of the other application. That is why it is tried in this one.
 - One application. The two arms do not cost the same, and it is said how much each one costs for each thing closed.
+
+## The station, as it is frozen (2026-12-30, before the second application exists)
+
+It was adjusted on the order of the first application, whose five known faults are known to its author, so what it reaches there proves nothing. Three versions:
+
+| Version | Things | Boxes | To try | Same as another | Nothing | Cost | What was wrong with it |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 1 | 38 | 141 | 115 | 26 | 0 | $0.101 | It repeated the order, invented the texts of the screens, and clearly reached two of the five |
+| 2 | 32 | 107 | 68 | 20 | 19 | $0.042 | In the 14 boxes of money it wrote the harm and not how it has to end: the line would have built the harm |
+| 3 | 33 | 113 | 90 | 10 | 13 | $0.055 | Six contradicted the order further on, and are put right by the same check as the promises; some asked for a record of each refused attempt, which nobody ordered (the request now says so, without another trial) |
+
+With the third version the line gets 90 numbers for an order of this size. The second application was stopped once at its first station, after 12 minutes, because its session installed its own copy of the libraries and the disk was almost full (117 MB left). It was started again from nothing, with the same order, on another disk; what the first start cost was not written down and is estimated in the report.

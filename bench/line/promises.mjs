@@ -74,7 +74,7 @@ number | OK
 number | FIX | the number of the sentence that says otherwise | who | what they do | what is seen then`;
 
 /** The list read against the whole order. What nobody answers for stays as it was, and is said. */
-async function against({ order, promises }, say) {
+export async function against({ order, promises }, say) {
   const all = order.map((x) => `${x.line}. [${x.part}] ${x.text}`).join('\n'), said = new Map(); let left = promises;
   for (let k = 0; k < 3 && left.length; k++) {
     for (const h of heapsOf(left, 60)) for (const [n, x] of readAgainst(await say(AGAINST, `# The order\n\n${all}\n\n# The list\n\n${h.map((p) => `${p.n}. ${p.who}: ${p.does} -> ${p.sees}`).join('\n')}`), h.map((p) => p.n), order)) said.set(n, x);

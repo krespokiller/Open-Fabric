@@ -6,15 +6,15 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseArgs } from 'node:util';
-import { heapsOf, sentences } from './promises.mjs';
+import { against, heapsOf, sentences } from './promises.mjs';
 import { voice } from './voice.mjs';
 
 export const KINDS = {
-  MONEY: { most: 7, words: ['somebody says that it came, or that it was handed over, and it did not', 'it is another amount than what was owed or written, more or less', 'it comes twice, or two people write it down at the same time', 'it goes back after it had been counted', 'it belongs to somebody else, or nobody can tell whose it is', 'it comes when that was already paid, closed or cancelled', 'it is changed by another way than the one that has permission for it'] },
+  MONEY: { most: 5, words: ['somebody says that it came, or that it was handed over, and it did not', 'it is another amount than what was owed or written, more or less', 'it comes twice, or two people write it down at the same time', 'it goes back after it had been counted', 'it belongs to somebody else, or nobody can tell whose it is', 'it comes when that was already paid, closed or cancelled', 'it is changed by another way than the one that has permission for it'] },
   DOOR: { most: 5, words: ['somebody gets in, or is taken, as another person', 'somebody gives themselves, or another, more than what is theirs', 'somebody goes on using it after they have lost the right', 'somebody reaches by it what is of another business, branch or house'] },
-  OUTSIDE: { most: 5, words: ['it comes from somebody who is not who they say', 'it comes twice, or in another order', 'it speaks of something that is not known here', 'it can be about more than one thing', 'it says the opposite of what it said before', 'it comes in another form, unit or words than expected'] },
-  DECISION: { most: 7, words: ['it is taken without everything that it needs to be valid', 'somebody without the right takes it', 'it is taken or changed when that was already closed', 'afterwards somebody asks who did it, when, and what there was before'] },
-  DONE: { most: 22, words: ['each person who may do it finds it and can, also the ones that the order names only once; and each one who may not is told no'] },
+  OUTSIDE: { most: 4, words: ['it comes from somebody who is not who they say', 'it comes twice, or in another order', 'it speaks of something that is not known here', 'it can be about more than one thing', 'it says the opposite of what it said before', 'it comes in another form, unit or words than expected'] },
+  DECISION: { most: 5, words: ['it is taken without everything that it needs to be valid', 'somebody without the right takes it', 'it is taken or changed when that was already closed', 'afterwards somebody asks who did it, when, and what there was before'] },
+  DONE: { most: 14, words: ['each person who may do it finds it and can, also the ones that the order names only once; and each one who may not is told no'] },
 };
 const plain = (t) => t.toLowerCase().replace(/[^\p{L}\d]+/gu, ' ').trim();
 
@@ -51,15 +51,19 @@ DONE | each thing that is done or looked at in the application by somebody, with
 
 At most ${Object.entries(KINDS).map(([k, x]) => `${x.most} ${k}`).join(', ')}: first those that would do most harm. Write nothing else.`;
 
-const BOXES = `You work in a workshop that makes applications for businesses. The order of a client is below, and then some boxes: something of that business and one way in which it does not go as it should. Before the application is given to them, somebody will try each box with a phone in their hand. You write, for each one, what has to hold.
+const BOXES = `You work in a workshop that makes applications for businesses. The order of a client is below, and then some boxes: something of that business and one way in which it does not go as it should. What the order says in so many words is already going to be tried by others. You look for what nobody has said and would cost dear: money that is lost or counted wrong, somebody who gets in as another or does what is another's, something that is taken as good and is not.
 
-number of the box | who: the person who does it or to whom it happens, with the words of the order | what they do or what happens to them, one concrete case that somebody can carry out, with its names and figures | what they and the others see then, with its figures, that shows that nobody has lost money, that nobody has seen or done what is not theirs, and that the person knows what to do now
+For each box think of the ways in which it could happen in this business: by mistake, in a hurry, or by somebody who wants to gain by it, and also by a part of the application that is there for something else (a change where a confirmation was needed, a list that lets one write what one should not, a permission that was given for one thing and is used for another). Choose the one that would be missed most easily, and write what has to hold:
 
-- What the order says is worth more than anything. Where it says nothing, write what the owner of any business like this one would take for granted, and nothing more: no new limits, terms, steps or requirements. If an honest owner could want it otherwise, it is nothing.
+number of the box | who | what they do or what happens to them: one concrete case that somebody can carry out, in one or two sentences | how it has to end, for them and for whoever would have lost, with its figures, in one or two sentences
+
+- **The last part is what will be built, to the letter.** It says how it ends when the application does it well ("it counts once, and the fee is still owed"), and never the harm that there would be if it did not.
+- Say what is true and not how it is written on the screen: no texts of the application, no buttons, no colours.
+- What the order says is worth more than anything. Where it says nothing, write only what the owner of any business like this one would take for granted: no new limits, terms, steps, records or requirements. If an honest owner could want it otherwise, it is nothing.
 - Let people do things. What nobody knows how to settle is not refused nor lost: it stays in sight of whoever can settle it.
-- Take the case that would really happen in this business and that would be missed most easily, not the one that anybody would think of first.
-- If what has to be tried and seen is the same as in another box of this list: number | same as | the other number
-- If it cannot happen here, or nobody would lose anything: number | nothing | why, in a few words
+- Write in the language of the order, without titles inside the parts.
+- If what has to be tried and seen is the same as in another box: number | same as | the other number
+- If the order already says it in so many words, if it cannot happen here, or if nobody would lose anything: number | nothing | why, in a few words
 
 Every number gets an answer, from the first to the last, and nothing else is written.`;
 
@@ -75,8 +79,9 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     for (const h of heapsOf(left, 35)) for (const [k, x] of readBoxes(await say(BOXES, `# The order\n\n${order}\n\n# The boxes\n\n${h.map((b) => `${b.box}. ${b.kind}: ${b.name}. In this case: ${b.word}`).join('\n')}`), h.map((b) => b.box))) said.set(k, x);
     left = left.filter((b) => !said.has(b.box));
   }
-  const promises = promisesOf(boxes, said, Number(v.from)), count = (k) => [...said.values()].filter((x) => k in x).length;
+  // What nobody has said cannot be the opposite of what somebody said further on.
+  const { promises, changed } = await against({ order: sentences(order), promises: promisesOf(boxes, said, Number(v.from)) }, say), count = (k) => [...said.values()].filter((x) => k in x).length;
   fs.mkdirSync(path.dirname(path.resolve(v.out)), { recursive: true });
-  fs.writeFileSync(v.out, JSON.stringify({ order: sentences(order), promises, boxes: boxes.map((b) => ({ ...b, said: said.get(b.box) ?? null })) }, null, 1));
-  console.log(`${things.length} things, ${boxes.length} boxes: ${promises.length} to try, ${count('same')} the same as another, ${count('nothing')} nothing, ${left.length} without an answer, $${spent.costUsd.toFixed(3)}`);
+  fs.writeFileSync(v.out, JSON.stringify({ order: sentences(order), promises, changed, boxes: boxes.map((b) => ({ ...b, said: said.get(b.box) ?? null })) }, null, 1));
+  console.log(`${things.length} things, ${boxes.length} boxes: ${promises.length} to try, ${count('same')} the same as another, ${count('nothing')} nothing, ${left.length} without an answer, ${changed.length} that the order did not hold, $${spent.costUsd.toFixed(3)}`);
 }
