@@ -27,6 +27,16 @@ export async function POST(req: Request) {
 - Nothing slow inside: no calls to other services.
 - What only looks, a list or a balance, does not need a turn.
 
+## Once, although it is asked for twice
+
+Somebody presses "charge", the network goes, and nobody knows whether it was done. They press again, and it is charged twice. The screens of `interface/` (`useDo`) already send an `idempotency-key` that stays the same while the same thing is tried again, and they tell the person that it will not be done twice. **That is only true if the server keeps it.** So every call that changes something goes with `once` in place of `turn`:
+
+```ts
+return once(pool, { req, who: me.id, body }, async (db) => { /* the same as in a turn */ });
+```
+
+`ONCE` goes with the rest of the tables. Whoever comes again with the same key gets the answer of the first time, and nothing is written. The same key with something else in it is refused with 422. `who` is who calls, and not what they say that they are: the answer of one is never given to another. Not for what gives out a session or a code: its answer would stay written.
+
 ## In a server that is already written
 
 `node line/turns.mjs --project DIR` puts `pool.ts` where the server makes its pool: whoever takes a connection of its own waits for its turn. It is not in the line by default: in 24 servers it gave back 3 tests ([E79](../../../../experiments/E79-turns-that-a-program-puts-in/README.md)). Before using it, look for these, which were reproduced:

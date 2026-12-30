@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { caller, cellphone, cookie, enter, leave, makeCode, operator, setPassword, TABLES, tryCode, tryPassword } from '../line/pieces/entry/entry.ts';
-import { stay, tables, turn } from '../line/pieces/turns/turns.ts';
+import { ONCE, once, stay, tables, turn } from '../line/pieces/turns/turns.ts';
 
 const url = process.env.PG_TEST_URL, skip = url ? false : 'PG_TEST_URL is not set';
 const opened = async () => { const pg = await import(process.env.PG_TEST_MODULE ?? 'pg'), pool = new (pg.default ?? pg).Pool({ connectionString: url, max: 20 }); await tables(pool, TABLES); return pool; };
@@ -82,5 +82,19 @@ test('a session goes in by cookie or by header, and out here or everywhere', { s
     await turn(pool, (db) => leave(db, by(a))); assert.equal(await caller(pool, by(a)), null); assert.equal(await caller(pool, by(b)), who);
     await turn(pool, (db) => leave(db, who)); assert.equal(await caller(pool, by(b)), null);
     assert.match(cookie(new Headers({ 'x-forwarded-proto': 'https' }), 't'), /HttpOnly.*Secure$/); assert.doesNotMatch(cookie(new Headers(), 't'), /Secure/); assert.match(cookie(new Headers()), /Max-Age=0/);
+  } finally { await pool.end(); }
+});
+
+test('the same thing with the same key is done once, also when both come at the same time', { skip }, async () => {
+  const pool = await opened(), who = some(); let done = 0;
+  try {
+    await turn(pool, (db) => db.query(ONCE));
+    const pay = async (key, body, by = who, status = 201) => { const r = await once(pool, { req: new Request('http://x/api/payments', { method: 'POST', headers: key ? { 'idempotency-key': key } : {} }), who: by, body }, async () => (status > 399 ? no(status) : Response.json({ n: ++done }, { status }))); return [r.status, r.headers.get('content-type'), await r.text()]; };
+    const all = await Promise.all([pay('a', { v: 1 }), pay('a', { v: 1 }), pay('a', { v: 1 })]);
+    assert.deepEqual(all, Array(3).fill([201, 'application/json', '{"n":1}'])); assert.equal(done, 1);
+    assert.equal((await pay('a', { v: 2 }))[0], 422); assert.equal(done, 1);
+    assert.equal((await pay('a', { v: 1 }, some()))[2], '{"n":2}'); // another person with the same key is another thing
+    await pay('b', { v: 1 }); await pay(null, { v: 1 }); await pay(null, { v: 1 }); assert.equal(done, 5);
+    assert.equal((await pay('c', { v: 1 }, who, 409))[0], 409); assert.equal((await pay('c', { v: 1 }))[0], 201); // a refusal is looked at again
   } finally { await pool.end(); }
 });

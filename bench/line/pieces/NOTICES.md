@@ -2,6 +2,14 @@
 
 When a car leaves with a part that turns out to be bad, the factory calls the cars that carry it. This is that list, for the applications that were already made. The newest goes first. Each one says what happens, how it is recognised in an application, and what is done. `node make.mjs --have PROJECT --recall` takes one through it.
 
+## 4. What was tried again was done twice (2026-12-30, `turns/` and `interface/`)
+
+**What happens.** When an answer is lost, `useDo` tells the person: "trying again will not do it twice", and sends an `idempotency-key`. No piece read it, and nobody told whoever built the server. A payment that was tried again was counted twice, with the person sure that it was not.
+
+**How it is recognised.** `idempotency-key` is in what the screens send and not in the server. Or it is, and only in some of the calls that change something.
+
+**What is done.** Bring in `turns/turns.ts` with `once` and its table `ONCE`, and put it in place of `turn` in every call of a person that changes something, beginning with money. Do not take out what the application already had against repeating, such as a reference that is unique. See it: the same call twice with the same key writes once and answers the same; with another key it writes again. See also that the screens pass the key to every call.
+
 ## 3. The day before, and the minus sign (2026-12-30, `interface/`)
 
 **What happens.** `<When at="2026-12-30">` says the 29th in any country to the west of Greenwich: a day without an hour was read as a midnight of London. And `<MoneyField>` took away the minus sign without saying so: somebody who wrote -5.000 was sending 5.000.
