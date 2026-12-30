@@ -4,7 +4,7 @@ Go through the order sentence by sentence, from the first to the last, the answe
 
 **The screens are not yours.** They come next, and somebody else makes them with other pieces. Do not make any and do not list them: what has an address that works and no screen is written in `SCREENS.json`, and is not missing. And what nobody has tried is not left either: try it now, and it either works or you put it right.
 
-Build it as the rest is built, with the same pieces (`turns/`, `provider/`), and without breaking what works. Bring up to date `API.md`, `PLAN.md`, the data of `npm run seed`, what is in `checks/` and `SCREENS.json`: one screen for each kind of person, four at most, and `does` says everything that they do in it, with what you have added.
+Build it as the rest is built, with the same pieces (`turns/`, `provider/`, `agent/`), and without breaking what works. Bring up to date `API.md`, `PLAN.md`, the data of `npm run seed`, what is in `checks/` and `SCREENS.json`: one screen for each kind of person, four at most, and `does` says everything that they do in it, with what you have added.
 
 At the end write `LEFT.json` again: `{"left": ["..."], "outside": ["..."]}`. In `left`, each thing that the order asks for and the server does not do yet, in one sentence that somebody can build from, with the words of the order that ask for it. If you have gone through the whole order and nothing is missing, it is empty. If you run short of room, finish well what you have begun and leave the rest in it: somebody else goes on after you. In `outside`, only what waits for an account or a key of somebody else, and already works by hand.
 

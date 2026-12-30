@@ -1,5 +1,5 @@
 // The first version of the line, with one command: from an order to an application with its screens.
-//   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080] [--have PROJECT]     --have: the application is already made, and only what comes after the finish is done. --until prove: it stops there. --from prove: with --have, nobody tries to break it again, and OUT/promises.json can have only some of the promises
+//   node make.mjs --order FILE --out DIR --pg-admin-url URL [--modules DIR] [--model haiku] [--max-cost-usd 3] [--port 8080] [--have PROJECT]     --have: the application is already made, and only what comes after the finish is done. --until finish | prove: it stops there. --from prove: with --have, nobody tries to break it again, and OUT/promises.json can have only some of the promises
 // server (one session, E49) -> what is left of the order, until nothing is (four at most) -> screens (one session for each kind of person, with the finished pieces) -> finish (somebody lives a day in it) -> break and repair (somebody tries to break it, and somebody else puts right what they saw) -> prove (each promise of the order has a proof that does it on the screens, and somebody who has not built it says whether it was kept, promises.mjs) -> touch (somebody looks at each picture, viewer.mjs, and what they say is put right).
 // Nobody goes on by saying that they have finished: after each station the gate (gate.mjs) builds and starts what they left on an empty database. If it stays closed, a session mends it, up to two times. From the screens on, it also looks at each page as each person (eyes.mjs).
 // The order comes from the door (person.mjs). If it stops, the same command goes on from the last station that ended. Nothing is ever deleted.
@@ -27,7 +27,7 @@ if (!v.have && !fs.existsSync(project)) {
   const to = path.join(out, `skeleton-${Date.now()}`), file = path.join(to, 'package.json');
   fs.cpSync(path.join(here, '..', 'stacks', 'nextjs', 'skeleton'), to, { recursive: true });
   for (const f of ['package.json', 'Dockerfile', 'README.md']) fs.writeFileSync(path.join(to, f), onPort(fs.readFileSync(path.join(to, f), 'utf8')));
-  for (const p of ['turns', 'provider', 'interface']) fs.cpSync(piece(p), path.join(to, p), { recursive: true });
+  for (const p of ['turns', 'provider', 'interface', 'agent']) fs.cpSync(piece(p), path.join(to, p), { recursive: true });
   const p = JSON.parse(fs.readFileSync(file, 'utf8'));
   p.dependencies = { ...p.dependencies, ...JSON.parse(fs.readFileSync(path.join(piece('interface'), 'needs.json'), 'utf8')) };
   fs.writeFileSync(file, `${JSON.stringify(p, null, 2)}\n`); fs.renameSync(to, project);
@@ -87,6 +87,7 @@ for (const s of screens ?? []) s.name = String(s.name ?? '').normalize('NFD').re
 if (!Array.isArray(screens) || !screens.length || screens.length > 4 || !screens.every((s) => s.name && s.who?.trim() && s.does?.trim())) throw new Error('SCREENS.json is not what the line can read');
 for (const [i, s] of screens.entries()) await station(`2-${i + 1}-${s.name}`, (read('screens') + read('pieces')).replaceAll('@@WHO@@', () => s.who).replaceAll('@@DOES@@', () => s.does));
 await station('3-finish', read('finish'));
+if (v.until === 'finish') { console.log(`MAKE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}`); process.exit(0); }
 }
 // The order says what has to happen, and not what must never happen. So one session tries to break what the others believe finished, and another puts right what it saw (E46, E82).
 if (v.from !== 'prove') { await station('3-break', read('break')); await station('3-repair', read('repair')); }

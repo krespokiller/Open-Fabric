@@ -1,0 +1,53 @@
+# E84: what nobody promised, as a table
+
+**Running.** Designed on 2026-12-30, before the application existed.
+
+| Field | Value |
+| --- | --- |
+| Status | `running`, exploratory |
+| Thesis | None: it qualifies a station of the line |
+| Scope | One large application with screens that the line has never made, a business that lends in small instalments and collects. Claude Code with Haiku |
+| Proposed by | The assistant, station, design and rule. The owner has not confirmed it |
+
+## 1. Why
+
+In [E82](../E82-what-was-left-and-what-nobody-promised/README.md) an open request to break the application found six true faults and none of the five serious ones that were known. In [E63](../E63-go-through-the-grid/README.md) a session was asked to make a grid by itself and go through it: it made few rows, and decided alone what was worth telling. What has worked is another thing: each thing with its number, made by a program, and none without an answer.
+
+## 2. What is tried
+
+A table made from the order, before looking at the application, in three steps:
+
+1. A model without tools lists, from the order, what there is of each kind: **money** that moves or is owed, **doors** (ways to get in, or to be given a right), what comes from **outside**, **decisions** that have an effect, **people**, and what is **done** in it.
+2. A program crosses each one with fixed words. They are not ours: they are the ones of two old trades, HAZOP in chemical plants (none, more, less, reverse, other than, twice, early, late, part of) and STRIDE in security (as somebody else, changed on the way, without a trace, seen by whom it should not be, more right than was given). And each person with each thing that is done.
+3. A model answers each box: what must be true, taken from the order or evident in any business like it, or nothing. What has an answer is one more promise with its number. A session does it on the screens, puts it right and leaves its proof, as in [E80](../E80-each-promise-with-its-proof/README.md), and the gate runs them.
+
+It takes the place of the two sessions that break and repair.
+
+## 3. The trial
+
+1. The line makes the application from its order, up to the finish. That is the start.
+2. From the same start, two arms: **break and repair** as it is today, and **the table**.
+3. **What is looked at is written beforehand** by somebody who sees only the order: neither the application, nor the table, nor this page. Between 40 and 60 things of money, entrance, what comes from outside and who may see or do what, each one answered yes or no.
+4. Two examiners who do not know which is which try that list in the three.
+
+The order was taken at the door of the line, with the assistant in the place of the owner: 5 rounds of talk and 40 questions, 0.06 dollars. Read whole before building, it had one sentence that said the opposite of what had been answered (that the agent is given examples of what it must not copy, where the owner had said good examples, that it does not copy word for word). It was corrected by hand, as an owner who reads would do.
+
+The line also gives the sessions, for the first time, the finished piece of [the agent that talks](../E50-agent-that-talks/README.md).
+
+## 4. Rule, fixed now
+
+The table takes the place of break and repair if
+
+1. of what is wrong at the start, it closes at least half;
+2. it closes at least twice as many as break and repair;
+3. at most 2 things that were right stop being so;
+4. it costs 1.5 dollars at most.
+
+If fewer than 10 things are wrong at the start, the trial cannot say anything and that is what is reported.
+
+**What the assistant expects:** 45 of 100 closed against 15, one lost, 1.3 dollars. That is, by little the first line is not met.
+
+## 5. Limits known beforehand
+
+- The fixed words were chosen by somebody who knew the five faults of the other application. That is why it is tried in this one.
+- One application. The two arms do not cost the same, and it is said how much each one costs for each thing closed.
