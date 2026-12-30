@@ -71,3 +71,9 @@ It is also said, for each version, how far it is from what could be given to a b
 - The pieces of today have three that no whole application has used yet (how people get in, what is tried again, the day and the minus sign). The three versions carry them alike.
 - The money of the table is a limit and not a measure of what it needs: a version that runs out is judged as it is.
 - Whoever wrote the rule knows E86.
+
+## Before anything was built (2026-12-31)
+
+- **The order**: the model that plays the client and the door talked for 5 rounds, and the client answered 30 of the 40 questions that were left. 3,103 words, 0.09 dollars for both.
+- **The list**: 60 looks, written from that order by somebody who opened nothing else. 30 of the ordinary use; 30 of what has to hold when things go wrong (14 of money, 7 of what other systems say, 6 of who may do what, 3 of who gets in). 39 are marked as serious. 45 are by the words of the order and 15 by what any owner would ask. The two halves are mixed in one list, and the examiners are not told which is which.
+- The names of the versions and the order in which each examiner tries them were drawn by lot.
