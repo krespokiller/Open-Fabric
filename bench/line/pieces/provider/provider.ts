@@ -117,7 +117,9 @@ export function check(p: Provider): string[] {
   for (const [w, m] of Object.entries(p.words ?? {})) if (!STATES.includes(m)) bad.push(`words: "${w}" has to mean one of ${STATES.join(', ')}`);
   if (p.amountIn !== 'whole' && p.amountIn !== 'smallest') bad.push('amountIn: whole or smallest');
   for (const [k, v] of Object.entries(p.only ?? {})) if (!Array.isArray(v) || !v.length || !v.every((x) => typeof x === 'string')) bad.push(`only: "${k}" needs a list of words`);
-  if (p.signature?.kind === 'fields' && !p.signature.listAt) for (const f of [p.where?.id, p.where?.state, p.where?.amount]) if (!p.signature.fields.includes(f)) bad.push(`signature: "${f}" is not covered by it, and anybody could change it`);
+  if (!['secret', 'hmac', 'fields'].includes(p.signature?.kind) || !((p.signature as { header?: string }).header || (p.signature as { at?: string }).at)) bad.push('signature: it has to say how they sign and where the signature comes, or no notice can be believed');
+  if (p.signature?.kind === 'fields' && !Array.isArray(p.signature.fields)) bad.push('signature: the list of fields that they sign is missing');
+  else if (p.signature?.kind === 'fields' && !p.signature.listAt) for (const f of [p.where?.id, p.where?.state, p.where?.amount]) if (!p.signature.fields.includes(f)) bad.push(`signature: "${f}" is not covered by it, and anybody could change it`);
   if (p.ask) { try { if (new URL(p.ask.url).protocol !== 'https:' || p.ask.url.includes('{{')) throw 0; } catch { bad.push('ask.url: a fixed address that begins with https'); } }
   return bad;
 }
@@ -132,13 +134,15 @@ CREATE TABLE IF NOT EXISTS provider_notices (
 CREATE UNIQUE INDEX IF NOT EXISTS provider_notices_once ON provider_notices (provider, notice_id, state) WHERE outcome = 'done';
 CREATE UNIQUE INDEX IF NOT EXISTS provider_notices_waiting ON provider_notices (provider, fingerprint) WHERE outcome <> 'done';`;
 
+/** What a notice means for this business. If it cannot be placed (the reference is of nobody, it is more than what is owed), it gives back why in one sentence, and the notice stays in sight for a person: money that arrived is neither lost nor refused. */
+export type Apply = (query: Query, notice: Notice) => Promise<string | void>;
 export type Outcome = 'done' | 'seen' | 'clash' | 'unread' | 'other';
 /**
  * Takes one notice that is already known to be theirs. `apply` does what it means for this business, with the same transaction: either both stay or neither does.
  * `done`: applied now. `seen`: it had come before, nothing is done. `clash`: the same notice with another amount or another reference; a person looks at it.
- * `other`: it is theirs and it is not a payment, or it is a trial one; nothing is kept. `unread`: the translation falls short; it is kept whole and `again` reads it when it has been put right. If `apply` fails it throws and nothing is kept: answer 500 and they will send it again.
+ * `other`: it is theirs and it is not a payment, or it is a trial one; nothing is kept. `unread`: the translation falls short; or `apply` said why it has no place; it is kept whole and `again` reads it when it has been put right. If `apply` fails it throws and nothing is kept: answer 500 and they will send it again.
  */
-export async function receive(pool: Pool, p: Provider, raw: string, apply: (query: Query, notice: Notice) => Promise<void>, from?: number): Promise<{ outcome: Outcome; notice?: Notice; problems?: string[] }> {
+export async function receive(pool: Pool, p: Provider, raw: string, apply: Apply, from?: number): Promise<{ outcome: Outcome; notice?: Notice; problems?: string[] }> {
   let read: Reading; try { const body = JSON.parse(raw); if (!from && !ours(p, body)) return { outcome: 'other' }; read = translate(p, body); } catch { read = { problems: ['it is not JSON'] }; }
   const print = createHash('sha256').update(raw).digest('hex'), c = await pool.connect(); let broken = false;
   const query: Query = (sql, values) => c.query(sql, values);
@@ -159,13 +163,14 @@ export async function receive(pool: Pool, p: Provider, raw: string, apply: (quer
     const late = notice.state === 'waiting' && before.length > 0;
     if (from) await query("UPDATE provider_notices SET outcome = 'done', notice_id = $2, state = $3, notice = $4, problems = NULL, read_at = now() WHERE n = $1", [from, notice.id, notice.state, JSON.stringify(notice)]);
     else await query("INSERT INTO provider_notices (provider, notice_id, state, notice, raw, fingerprint, outcome) VALUES ($1, $2, $3, $4, $5, $6, 'done')", [p.name, notice.id, notice.state, JSON.stringify(notice), raw, print]);
-    if (!late) await apply(query, notice);
+    const no = late ? undefined : await apply(query, notice);
+    if (no) { await query('ROLLBACK'); await query('BEGIN'); await keep('unread', notice, [no]); await query('COMMIT'); return { outcome: 'unread', notice, problems: [no] }; }
     await query('COMMIT'); return { outcome: late ? 'seen' : 'done', notice };
   } catch (e) { await query('ROLLBACK').catch(() => { broken = true; }); throw e; } finally { c.release(broken); }
 }
 
 /** Reads again what had been left unread, once the translation has been put right. Gives how many are still waiting. */
-export async function again(pool: Pool, p: Provider, apply: (query: Query, notice: Notice) => Promise<void>): Promise<{ read: number; left: number }> {
+export async function again(pool: Pool, p: Provider, apply: Apply): Promise<{ read: number; left: number }> {
   const c = await pool.connect(); let rows: any[]; try { ({ rows } = await c.query("SELECT n, raw FROM provider_notices WHERE provider = $1 AND outcome = 'unread' ORDER BY n", [p.name])); } finally { c.release(); }
   let left = 0; for (const r of rows) if ((await receive(pool, p, r.raw, apply, Number(r.n))).outcome === 'unread') left++;
   return { read: rows.length - left, left };

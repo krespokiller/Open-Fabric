@@ -39,6 +39,7 @@ return Response.json({ outcome });
 - A trial notice, or one that is not a payment, is `other`: answer 200 and nothing happens.
 - What cannot be read is kept whole. When the translation is put right, `again` reads it.
 - The same notice with another amount is a `clash`: a person looks at it, and nothing is applied.
+- **Money that has no place is not refused.** If the reference is of nobody, or it is more than what is owed, `apply` gives back why in one sentence (`return 'no loan has this reference'`): what it did is undone, the notice is kept as `unread` with that reason, and it is answered 200. Somebody has to see those on a screen, with the amount, and say whose they are. An application that threw an error instead answered 500, and nobody found out that there was money.
 - `apply` still has to look at whether the reference exists and the amount is what was owed. That is of the business. Not every provider signs the reference (Wompi does not): there, ask them for the payment by its number before giving it to somebody.
 
 **Without a provider the application works too**: whoever charges shows where to pay, the payer says that they paid, and a person confirms it. The day that a provider is connected, the notice does what that person did.

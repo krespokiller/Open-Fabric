@@ -80,6 +80,8 @@ test('a translation is looked at before it is used', () => {
   assert.deepEqual(check(A), []); assert.deepEqual(check(B), []);
   assert.match(check({ ...A, secret: 'sk_live_123' })[0], /NAME of a variable/);
   assert.match(check({ ...B, signature: { ...B.signature, fields: ['tx.id', 'tx.st'] } })[0], /tx.cents.*anybody could change it/);
+  for (const signature of [undefined, {}, { kind: 'hmac' }, { kind: 'other', header: 'x' }]) assert.match(check({ ...A, signature })[0], /signature: it has to say how they sign/);
+  assert.match(check({ ...B, signature: { kind: 'fields', at: 'sig' } })[0], /list of fields/);
   assert.match(check({ ...A, words: { PENDING: 'waiting' } })[0], /received/);
   assert.match(check({ ...A, ask: { url: 'http://x.test', body: {}, gives: {} } })[0], /https/);
 });
@@ -109,5 +111,10 @@ test('with a database: once each, together or not at all, and what was unread is
     assert.equal((await sum()).n, 2);
     assert.deepEqual(await again(pool, { ...A, words: { ...A.words, SETTLED: 'received' } }, apply), { read: 1, left: 0 }); assert.equal((await sum()).n, 3);
     assert.equal((await receive(pool, A, JSON.stringify(a({ status: 'REVERSED' })), apply)).outcome, 'done'); assert.deepEqual(await sum(), { n: 4, s: '16000000' });
+    // Money that has no place stays in sight: what was done is undone, twice is once, and it is read again when it has one.
+    const nobody = JSON.stringify(a({ id: 'p4' })), none = async (q, n) => { await apply(q, n); return 'nobody has this reference'; };
+    for (let i = 0; i < 2; i++) assert.deepEqual((({ outcome, problems }) => ({ outcome, problems }))(await receive(pool, A, nobody, none)), { outcome: 'unread', problems: ['nobody has this reference'] });
+    assert.equal((await sum()).n, 4); assert.deepEqual((await pool.query("SELECT notice->>'inCents' AS c, problems->>0 AS why FROM provider_notices WHERE outcome = 'unread'")).rows, [{ c: '8000000', why: 'nobody has this reference' }]);
+    assert.deepEqual(await again(pool, A, none), { read: 0, left: 1 }); assert.deepEqual(await again(pool, A, apply), { read: 1, left: 0 }); assert.equal((await sum()).n, 5);
   } finally { await pool.end(); }
 });
