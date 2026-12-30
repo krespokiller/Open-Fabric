@@ -56,3 +56,7 @@ The third heap of ten promises did not pass the gate, with its two mends. The se
 The gate now looks on one database and tries the promises on another one. A test has a page with that button: the old gate fails it and the new one does not. The run had already loaded the old gate, so the rest of its heaps still have the fault.
 
 **Said before the examination:** the ten promises of that heap will be tried once more, after the last one and with the gate put right, if the money of the rule (3 dollars in all) is enough. It is a change to the plan of section 2, and is counted in the same cost.
+
+**Correction (2026-12-30).** The last sentence of the paragraph above stopped being true: the run was stopped during the fifth heap and resumed with the gate put right, so only heaps 1 to 4 were judged by the old gate. One session was cut by the stop; its cost, about 0.06 dollars, was not recorded by the line and is taken from the limit (2.80 became 2.74).
+
+Did the same fault spoil E80? No heap was lost there: the ten gates opened, five of them after a mend. The reasons that are kept from those five are a missing secret of the provider, a changed list of a page and two sums that another proof had changed. The databases do not say whether the eyes pressed something before the last two, so that one is not ruled out.
