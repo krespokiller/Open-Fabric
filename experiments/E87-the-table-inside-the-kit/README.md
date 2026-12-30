@@ -1,6 +1,6 @@
 # E87: the table inside the kit, on a business that nobody has seen
 
-**Running.** Designed on 2026-12-31, before the order of the new business was written and before anything was built.
+**Running.** Designed on 2026-12-30, before the order of the new business was written and before anything was built.
 
 | Field | Value |
 | --- | --- |
@@ -37,7 +37,7 @@ One thing was changed in the line after E85 and is in the dealt-out version: whe
 
 ## 3. How it is judged
 
-As in E86, with one difference. A closed list of looks, each with yes or no, written once from the order by somebody who sees no application. **The list of E86 was only of what has to hold when things go wrong, and this one has two halves of the same size**: the ordinary use (each person does what the order says that they do), and what has to hold when things go wrong (money, who gets in, who may do what, what other systems say). The rule is over the whole list, and the result is also given for each half. Added on 2026-12-31 before the order was written and before anything was built. Two examiners who have seen nothing of this, each with their own copies of the three versions under names drawn by lot, try every look in all of them. What is serious and is not in the list is written apart and counted by version, and the noes are grouped by causes by somebody who does not build the line.
+As in E86, with one difference. A closed list of looks, each with yes or no, written once from the order by somebody who sees no application. **The list of E86 was only of what has to hold when things go wrong, and this one has two halves of the same size**: the ordinary use (each person does what the order says that they do), and what has to hold when things go wrong (money, who gets in, who may do what, what other systems say). The rule is over the whole list, and the result is also given for each half. Added on 2026-12-30 before the order was written and before anything was built. Two examiners who have seen nothing of this, each with their own copies of the three versions under names drawn by lot, try every look in all of them. What is serious and is not in the list is written apart and counted by version, and the noes are grouped by causes by somebody who does not build the line.
 
 ## 4. Rule, fixed now
 
@@ -72,7 +72,7 @@ It is also said, for each version, how far it is from what could be given to a b
 - The money of the table is a limit and not a measure of what it needs: a version that runs out is judged as it is.
 - Whoever wrote the rule knows E86.
 
-## Before anything was built (2026-12-31)
+## Before anything was built (2026-12-30)
 
 - **The order**: the model that plays the client and the door talked for 5 rounds, and the client answered 30 of the 40 questions that were left. 3,103 words, 0.09 dollars for both.
 - **The list**: 60 looks, written from that order by somebody who opened nothing else. 30 of the ordinary use; 30 of what has to hold when things go wrong (14 of money, 7 of what other systems say, 6 of who may do what, 3 of who gets in). 39 are marked as serious. 45 are by the words of the order and 15 by what any owner would ask. The two halves are mixed in one list, and the examiners are not told which is which.
