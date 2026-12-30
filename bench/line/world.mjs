@@ -15,9 +15,9 @@ const base = (port) => ({ messages: `http://127.0.0.1:${port}`, charges: `https:
 /** The variables that connect an application to it. The certificate is only for this machine. */
 export const envOf = (cert, port = PORT) => ({
   SMS_URL: `${base(port).messages}/sms`, SMS_TOKEN: 'pretend', WHATSAPP_URL: `${base(port).messages}/whatsapp`, WHATSAPP_TOKEN: 'pretend', WHATSAPP_INBOUND_SECRET: INBOUND,
-  PRETEND_SECRET: SECRET, PRETEND_SECRET_API: 'pretend', NODE_EXTRA_CA_CERTS: cert,
+  PRETEND_SECRET: SECRET, PRETEND_SECRET_API: 'pretend', PROVIDER_KEYS_SECRET: 'pretend-secret-that-closes-the-keys', NODE_EXTRA_CA_CERTS: cert,
 });
-/** The translation (provider/README.md) of `pretend-one` or `pretend-two`, to be kept and turned on as the owner would. */
+/** The translation (provider/README.md) of `pretend-one` or `pretend-two`, to be kept and turned on as the owner would. The key that signs their notices is SECRET. */
 export const translation = (name = 'pretend-one', port = PORT) => ({
   name, secret: 'PRETEND_SECRET', signature: { kind: 'hmac', header: HEADER, encoding: 'hex' }, where: { id: 'id', state: 'state', amount: 'amount', reference: 'reference', currency: 'currency' },
   words: { PAID: 'received', FAILED: 'refused', RETURNED: 'returned', PENDING: 'waiting' }, amountIn: 'whole',

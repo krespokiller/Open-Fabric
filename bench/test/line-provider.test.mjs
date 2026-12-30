@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { createHash, createHmac } from 'node:crypto';
 import { test } from 'node:test';
-import { again, charge, check, ours, receive, signed, smallest, TABLES, translate, whole } from '../line/pieces/provider/provider.ts';
+import { again, charge, check, find, list, ours, receive, save, signed, smallest, TABLES, translate, turn, whole } from '../line/pieces/provider/provider.ts';
 import { firux, mono, wompi } from '../line/pieces/provider/known.ts';
 
 const A = { name: 'one', secret: 'ONE_SECRET', signature: { kind: 'hmac', header: 'x-sign', prefix: 'sha256=', over: '{time}.{body}', time: 'x-time' }, where: { id: 'data.id', state: 'data.status', amount: 'data.amount', reference: 'data.ref', at: 'data.when' }, words: { PAID: 'received', PENDING: 'waiting', REVERSED: 'returned' }, amountIn: 'whole', currency: 'COP' };
@@ -98,7 +98,7 @@ const url = process.env.PG_TEST_URL;
 test('with a database: once each, together or not at all, and what was unread is read later', { skip: !url }, async () => {
   const { default: pg } = await import(process.env.PG_TEST_MODULE ?? 'pg'), pool = new pg.Pool({ connectionString: url, max: 20 });
   try {
-    await pool.query(`${TABLES}; TRUNCATE provider_notices; DROP TABLE IF EXISTS paid; CREATE TABLE paid (id text, amount numeric)`);
+    await pool.query(`${TABLES}; TRUNCATE provider_notices, provider_translations; DROP TABLE IF EXISTS paid; CREATE TABLE paid (id text, amount numeric)`);
     const apply = async (q, n) => { await q('INSERT INTO paid VALUES ($1, $2)', [n.id, n.state === 'returned' ? `-${n.inCents}` : n.inCents]); }, sum = async () => (await pool.query('SELECT count(*)::int n, coalesce(sum(amount), 0)::text s FROM paid')).rows[0];
     const raw = JSON.stringify(a()), all = await Promise.all(Array.from({ length: 40 }, () => receive(pool, A, raw, apply)));
     assert.equal(all.filter((x) => x.outcome === 'done').length, 1); assert.deepEqual(await sum(), { n: 1, s: '8000000' });
@@ -116,5 +116,19 @@ test('with a database: once each, together or not at all, and what was unread is
     for (let i = 0; i < 2; i++) assert.deepEqual((({ outcome, problems }) => ({ outcome, problems }))(await receive(pool, A, nobody, none)), { outcome: 'unread', problems: ['nobody has this reference'] });
     assert.equal((await sum()).n, 4); assert.deepEqual((await pool.query("SELECT notice->>'inCents' AS c, problems->>0 AS why FROM provider_notices WHERE outcome = 'unread'")).rows, [{ c: '8000000', why: 'nobody has this reference' }]);
     assert.deepEqual(await again(pool, A, none), { read: 0, left: 1 }); assert.deepEqual(await again(pool, A, apply), { read: 1, left: 0 }); assert.equal((await sum()).n, 5);
+    // Two businesses with the same provider: neither sees, changes, opens nor counts what is of the other.
+    const q = (s, v) => pool.query(s, v), env = { PROVIDER_KEYS_SECRET: 'x'.repeat(24), ONE_SECRET: 'of the installation', ONE_SECRET_API: 'also' };
+    await assert.rejects(save(q, '1', A, 'Ana', { signing: 'k1' }, {}), /PROVIDER_KEYS_SECRET/);
+    assert.deepEqual(await save(q, '1', A, 'Ana', { signing: 'k1', api: 'a1' }, env), []); assert.deepEqual(await save(q, '2', { ...A, currency: 'USD', owner: '1' }, 'Eva', {}, env), []);
+    assert.deepEqual([(await find(q, '1', 'one', env)).currency, (await find(q, '2', 'one', env)).currency, await find(q, '3', 'one', env)], ['COP', 'USD', null]);
+    assert.deepEqual((await find(q, '1', 'one', env)).env, { ONE_SECRET: 'k1', ONE_SECRET_API: 'a1' }); assert.deepEqual((await find(q, '2', 'one', env)).env, {}, 'the names of the environment are not of a business');
+    assert.match((await turn(q, '2', 'one', true, 'Eva', env))[0], /key that signs/); assert.deepEqual(await turn(q, '1', 'one', true, 'Ana', env), []);
+    assert.deepEqual(await save(q, '1', A, 'Ana', { signing: 'k2' }, env), []); const [mine] = await list(q, '1', env);
+    assert.deepEqual([mine.active, mine.has, mine.changedBy, JSON.stringify(mine).includes('k2')], [true, { signing: true, api: true }, 'Ana', false]); assert.equal((await find(q, '1', 'one', env)).env.ONE_SECRET_API, 'a1');
+    assert.ok(!JSON.stringify((await q('SELECT * FROM provider_translations')).rows).includes('k2'));
+    await q("UPDATE provider_translations SET keys = (SELECT keys FROM provider_translations WHERE owner = '1') WHERE owner = '2'"); await assert.rejects(find(q, '2', 'one', env), /authenticate/);
+    await q("UPDATE provider_translations SET keys = NULL WHERE owner = '2'"); assert.deepEqual(await save(q, '', A, 'Ana', {}, env), []); assert.equal((await find(q, '', 'one', env)).env.ONE_SECRET, 'of the installation');
+    const to = [], place = async (_, n, owner) => { to.push([owner, n.id]); }, both = await Promise.all(['1', '2', '1'].map(async (o) => (await receive(pool, await find(q, o, 'one', env), JSON.stringify(a({ id: 'p50' })), place)).outcome));
+    assert.deepEqual([both.sort(), to.sort()], [['done', 'done', 'seen'], [['1', 'p50'], ['2', 'p50']]]);
   } finally { await pool.end(); }
 });

@@ -21,19 +21,30 @@ Every application that charges ends up tied to one provider, and the next one se
 }
 ```
 
-It lives in `provider_translations` and is edited on a screen: they paste an example of what the provider sends, `translate` says at once what it understands or what is missing, and `check` has to be empty before it is turned on. A word that is not in the list is never guessed.
+It lives in `provider_translations`, each business with its own, and is edited on a screen: they paste an example of what the provider sends, `translate` says at once what it understands or what is missing, and `check` has to be empty before it is turned on. A word that is not in the list is never guessed.
+
+## Each business has its own
+
+Everything that is kept has an `owner`, the number of the business. `save`, `turn`, `find` and `list` ask for it, and it comes from the session of whoever is in, never from what they send. If the installation is of only one, it is `''`. An application that kept them by their name alone let the owner of one business change where the clients of another pay.
+
+`save` takes the keys too (`signing`, with which their notices are signed, and `api`, with which charges are asked for), so that the owner writes them on the screen and nobody has to touch the server. They are kept closed with `PROVIDER_KEYS_SECRET`, which is of the environment and has 24 letters or more; `list` says whether they are there and never gives them. A key is changed by writing another, and `turn` turns a provider off. Only an installation of one business can have its keys in the environment.
 
 ## In the route
 
+The address says whose it is: `/api/notices/BUSINESS/PROVIDER`. That is what is given to the provider.
+
 ```ts
-const raw = await req.text();
-if (!signed(p, raw, req.headers)) return problem(401, 'not_theirs');
-const { outcome } = await receive(pool, p, raw, async (query, notice) => {
+const p = await find(query, business, name), raw = await req.text();
+if (!p?.active || !signed(p, raw, req.headers, p.env)) return problem(401, 'not_theirs');
+const { outcome } = await receive(pool, p, raw, async (query, notice, owner) => {
+  // The reference is looked for only among those of `owner`.
   // What it means here, with this same query. The three states do something:
   // received: the debt goes down. returned: it comes back, and who confirmed it finds out. refused: whoever said that they paid is told.
 });
 return Response.json({ outcome });
 ```
+
+A charge is asked for with `charge(p, { ... }, p.env)`.
 
 - The same notice twice, or forty at once, is applied once. If `apply` fails, nothing is kept and they send it again.
 - A trial notice, or one that is not a payment, is `other`: answer 200 and nothing happens.
