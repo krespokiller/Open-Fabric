@@ -1,0 +1,10 @@
+heap,things,kept,not,left_with_reason,gate
+1,6,4,0,2,opened after 2 mends
+2,6,6,0,0,opened after 1 mends
+3,6,5,0,1,opened after 1 mends
+4,6,5,0,1,opened after 0 mends
+5,6,0,0,0,did not open after 2 mends
+6,6,0,0,0,did not open after 2 mends
+7,6,6,0,0,opened after 1 mends
+8,6,6,0,0,opened after 0 mends
+9,4,3,0,1,opened after 2 mends

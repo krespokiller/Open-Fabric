@@ -164,6 +164,13 @@ Proposed by the assistant on the day that the owner asked to end in something th
 | Neither beats asking directly | Stop building the line and the kit. What stays is what was measured by itself: the talk before building (E65) and the pieces (E45, E50). The question goes back to the owner with these numbers |
 | A line of the rule is not decided | That line alone is tried again on a business that the line has not seen, and nothing is built meanwhile on what hangs from it |
 
+**What E86 said (2026-12-30).** The kit beats asking directly (36 and 39 points, 15 asked) and so does the line (49). The line against the kit is not decided: 14 and 10 points, 10 asked, inside the band of 5. So the table gives two rows at once, and the assistant recommends, without the owner having confirmed it:
+
+1. **The kit is the base of the product, and that part is not waiting for anything.** The door that takes the order, the finished pieces with their notices and the gate, for the agent that the person already has: 0.45 dollars and an hour for 75 to 78 of 100, against 39 without them. It is the owner's decision of 2026-11-16, now with a number on a large application.
+2. **The stations from the server to the finish stop being built as product.** One agent with the kit came out above them for half the money.
+3. **The table of what can go wrong and the second pass are the stations that earned something**, seven of the eleven looks of the advantage, and above all in money: 1 cause and 1 serious thing against 3 and 5. They are tried next inside the kit, run by the person's agent, on a business that the line has not seen. The owner asked on the same day for a form between the two, "a kit with stations"; this is the assistant's reading of it.
+4. **Nothing is ready to hand to a business.** The best version has 7 causes in the list and 7 serious things apart. The gate that the product needs is that number at zero for money and for who may do what.
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

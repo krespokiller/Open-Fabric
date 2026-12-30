@@ -1,0 +1,60 @@
+version,cause,class,looks,examiners
+start,1,MONEY,8,both
+start,2,WRONG,13,both
+start,3,WORDS,17,both
+start,4,WRONG,21,both
+start,5,WRONG,23,both
+start,6,MONEY,25 52,both
+start,7,MISSING,28,both
+start,8,MISSING,30,both
+start,9,ACCESS,34,both
+start,10,MISSING,37,both
+start,11,MISSING,53,both
+start,12,MISSING,54,two
+back,1,MONEY,8,both
+back,2,WRONG,13,both
+back,3,WRONG,21,both
+back,4,WRONG,23,both
+back,5,WORDS,25,both
+back,6,ACCESS,34,both
+back,7,MISSING,53,both
+alone,1,WRONG,3,both
+alone,2,MONEY,5,both
+alone,3,MONEY,6,both
+alone,4,WORDS,7,two
+alone,5,MISSING,9,both
+alone,6,MISSING,10 11 12 13,both
+alone,7,MISSING,15 18,both
+alone,8,MISSING,16 17 39,both
+alone,9,MISSING,19 20,both
+alone,10,MISSING,40 41,both
+alone,11,MISSING,21,both
+alone,12,MISSING,22,both
+alone,13,MISSING,23,both
+alone,14,WRONG,24,both
+alone,15,MONEY,25,both
+alone,16,MISSING,28,both
+alone,17,ACCESS,29,both
+alone,18,ACCESS,31,both
+alone,19,MISSING,33 44 45 53,both
+alone,20,ACCESS,34,both
+alone,21,MISSING,37,both
+alone,22,ACCESS,38,both
+alone,23,ACCESS,42,one
+alone,24,MISSING,43,both
+alone,25,MONEY,51,both
+alone,26,MISSING,54,both
+kit,1,WRONG,10,both
+kit,2,WORDS,16,both
+kit,3,WORDS,17,both
+kit,4,MONEY,18,both
+kit,5,WRONG,21,one
+kit,6,WRONG,23,both
+kit,7,MISSING,28,both
+kit,8,MISSING,30,both
+kit,9,MISSING,37,both
+kit,10,ACCESS,39,one
+kit,11,MISSING,43,both
+kit,12,MONEY,50 51,both
+kit,13,MONEY,52,both
+kit,14,MISSING,53,both

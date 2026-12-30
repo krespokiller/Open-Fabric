@@ -110,6 +110,9 @@ What exists in [`bench/line`](../bench/line) and works from end to end, with Hai
 - **The person who fits in no box is forgotten in all of them.** 6 of the 28 promises that are not whole are the tenant, who is neither owner nor resident for the application.
 - **A check that looks before must not touch what is tried afterwards.** The eyes of the gate cancelled the visits that the proofs were going to look for, and three sessions paid for it.
 - **A model that says "I do not see it" about a picture does not add anything to a proof that runs.** 83% and 84%. Out of the line.
+- **Most of what the line gives is not of the line** ([E86](../experiments/E86-three-ways-to-one-application/README.md)). The same agent with the order, the finished pieces and the gate, in one sitting, gives 75 and 78 of 100 where alone it gives 39 and the line 88. The seven stations from the server to the finish come out below it for twice the money. What the line adds is the table of what can go wrong and the second pass, and it adds it in money. It is one application.
+- **A heap goes through the gate whole or not at all, and that throws away finished work** ([E85](../experiments/E85-what-was-left-comes-back/README.md)). Four heaps and 32 things in two trials, for one or two promises in each. The heaps that pass keep 35 of 40.
+- **A closed list gives the same number to other people on another day**: 46 and 47 of 57 with two examiners, 46 and 45 with two others.
 
 ## The platform and the order
 

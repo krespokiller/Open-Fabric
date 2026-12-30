@@ -1,0 +1,20 @@
+version,cause,class,looks,examiners
+start,1,MONEY,8,both
+start,2,WRONG,13,both
+start,3,WORDS,17,both
+start,4,WRONG,21,both
+start,5,WRONG,23,both
+start,6,MONEY,25 52,both
+start,7,MISSING,28,both
+start,8,MISSING,30,both
+start,9,ACCESS,34,both
+start,10,MISSING,37,both
+start,11,MISSING,53,both
+start,12,MISSING,54,two
+back,1,MONEY,8,both
+back,2,WRONG,13,both
+back,3,WRONG,21,both
+back,4,WRONG,23,both
+back,5,WORDS,25,both
+back,6,ACCESS,34,both
+back,7,MISSING,53,both
