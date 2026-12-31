@@ -64,7 +64,7 @@ test('a heap is kept thing by thing only when all that is wrong is promises that
   const server = { step: 'What the server said meanwhile', said: 'ready' };
   assert.equal(onlyUnkept([unkept, server]), true);
   assert.deepEqual([...refused([unkept, server]).keys()], [512, 530]);
-  assert.equal(onlyUnkept([unkept, { step: 'The checks fail after the proofs', said: 'x' }, server]), false);
+  assert.equal(onlyUnkept([unkept, { step: 'The checks fail on a database that was empty', said: 'x' }, server]), false);
   assert.equal(onlyUnkept([{ step: 'It does not build', said: 'x' }]), false);
   assert.equal(onlyUnkept([server]), false);
   assert.equal(onlyUnkept([{ ...unkept, said: 'nothing with a number' }, server]), false);
