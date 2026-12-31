@@ -64,3 +64,5 @@ Also said, without a line: each half of the list; how far each version is from 9
 - A heap is tried when it is built and not again. What a later heap breaks, nobody inside sees.
 - The kit is examined by other examiners than in E87, and line 2 compares across them. Line 0 is what allows it.
 - The two judged versions spend the same money after the lists. The lists are paid apart and said.
+- Added on 2026-12-31, before any examiner began: the examined copies are installed as in E87, with the same variables, so that line 0 and line 2 read the same ruler. That installation gives no key to close a provider's keys with (`PROVIDER_KEYS_SECRET`) and no pretend payment company, and the judge inside tried each heap with both. What needs a provider's keys kept through the screens can therefore be yes inside and no outside by the installation and not by the application, in the three versions alike. The reader counts those looks apart in the control.
+- The examiners hand back counts only. What is serious and not in the list is read by the reader and not by the assistant before the report.
