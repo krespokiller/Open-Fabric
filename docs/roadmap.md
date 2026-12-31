@@ -47,6 +47,12 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 2. **The kit owes screens**: nine looks fail in three versions because the server does the thing and no person can reach it. Corrected in the kit's requests.
 3. Items 2 and 3 above stand. The gate runs the application's checks on a database of their own since 2026-12-31.
 
+**The same day, item 1 was tried** ([E88](../experiments/E88-who-proves-is-not-who-builds/README.md)). A session that cannot see the code tried each thing of a heap on the screens, in place of the builder's proofs: 63 and 62 of 100 against 45 and 43 for the kit, the same as the dealt-out version with proofs (63), in a third of the minutes and with two serious things of its own in place of six. Adding the order's own promises to what is dealt out gave nothing (62 and 62). The judge's answers were the examiners' in 8 of 19 looks, and three of its thirty yes were mistakes: it sees what it is asked, and the things of the table are not what a person looks at. With the same money it got to 60 of the 95 things; where it got to, ten looks of eighteen turned, and where it did not, none. Five ways of putting the table to work now end between 50 and 63, none nearer than 27 points to 90. What is next, proposed by the assistant and not confirmed:
+
+1. **The whole table, once**: the correction of what the judge answers no leaves the conductor (9 sessions, 0.63 dollars, 11 of 37 turned) and the money goes to the heaps that were not reached. The sum of E88 gives 70 to 75 for it. It is the mark that a stronger operator is read against.
+2. **A stronger operator on the same heaps.** The distance to 90 is not in the gate: it is in things that are there with a part missing and in what the table asks for. Whether a stronger model closes it costs more than the owner has allowed, and is asked.
+3. Item 2 above (the kit owes screens) stands: five of the nine came by themselves where the line got to.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |

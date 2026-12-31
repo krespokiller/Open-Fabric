@@ -122,6 +122,12 @@ What exists in [`bench/line`](../bench/line) and works from end to end, with Hai
 - **The server does it and nobody can reach it**: nine looks of 60 in the kit. The requests of the kit ask for the rule and do not ask who presses what to use it.
 - **Dealing out wears down**: from the fifth heap the agent wrote "left, with a reason" for 35 of 45 things, and 44 of the 45 reasons were work not done. Each heap does all the earlier proofs again, and four sessions ran out of their hour.
 - **The checks need a database of their own.** On the one that 56 proofs had used there was no machine left to rent, the checks failed there and nowhere else, and twelve sessions looked for a fault that the application did not have. The gate said what failed and not after what.
+- **A judge that cannot see the code is worth what the builder's proofs were worth, and costs a third of the time** ([E88](../experiments/E88-who-proves-is-not-who-builds/README.md)): 63 and 62 of 100 against 63, in 167 minutes against 512, with two serious things of its own against six. In the line it takes the place of the proofs. It does not close the distance.
+- **What gives the points is taking the table heap by heap**, 15 to 18 over the kit. Who looks afterwards does not change them: of the twelve looks won, the judge had ended on yes in three.
+- **The judge sees what it is asked** (three mistakes in thirty yes, none in fourteen no), **and what the table asks is not what a person looks at**: its answer was the examiners' in 8 of 19 looks. A list of things written for a builder is not a list of looks.
+- **Correcting is dear**: 11 of 37 no came back yes for 0.63 dollars, and 9 of 14 things that ended as no inside were yes to a person. The money is better spent on the heaps not reached.
+- **The order's promises, listed and dealt out, are yes at once (39 of 40) and add nothing** by a person's eyes.
+- **A conductor must ask again for what was not answered.** Nine things of one heap were built and nobody looked.
 
 ## The platform and the order
 

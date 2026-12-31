@@ -179,6 +179,13 @@ Proposed by the assistant on the day that the owner asked to end in something th
 4. **What the product lacks is a judge that the builder does not write.** Every gate since E82 ran proofs written by the session that built the thing, and those proofs say little of what a person sees (24 of 54 when they try less than asked, against 19 of 56 with no proof at all). The only judge here that no version could satisfy with less is the list of looks written from the order by somebody who sees no application. The next trial puts that inside the kit.
 5. **Point 4 stands, further away**: the best version is 27 points and 13 serious things of money or of who may do what from something that can be handed to a business.
 
+**What E88 said (2026-12-31).** [E88](../experiments/E88-who-proves-is-not-who-builds/README.md) tried point 4 above, with its rule and its table of recommendations written before anything was built. The table gives "a judge that is not the builder is worth what the proofs were worth; they are chosen by hours, dollars and serious things" and "the table alone is dealt out; ordinary use needs something else". Proposed by the assistant, not confirmed by the owner:
+
+1. **Point 4 above was wrong about what was lacking.** A judge that the builder does not write gives 63 and 62 of 100, and the builder's proofs gave 63. It replaces them in the line, because it takes a third of the time and leaves fewer faults of its own. It is not what closes the distance.
+2. **What the line adds to the kit is known now, and it is the same by three roads**: 15 to 18 points for about 1.6 dollars. Insisting, proving and judging do not change it.
+3. **The distance to 90 is 27 points, and it has three parts** by the looks of E88: twelve looks of things that the money did not reach, eight of things that were reached and are not right (most of them there with a part missing), and two or three that no thing of the table asks for. The first part is money, and the sum gives 70 to 75 with it. The second is the operator and the list.
+4. **So the question left for the factory, as it was thought, is one: whether a stronger operator on the same line gets near 90.** If it does, the factory is the kit, the conductor, the judge and a mix of operators, at tens of dollars an application. If it does not, what can be handed over is two thirds of an application with a true list of what is missing, and a person or their agent finishes it. That trial costs more than the owner has allowed.
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

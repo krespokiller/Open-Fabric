@@ -1,0 +1,11 @@
+thing,class,versions_reported,found_by,e87_letter,also_in_kit_code
+A,other,kit judged,both,A,reported
+B,money,kit judged judged-both,both,B,reported
+C,money,judged,both,O,yes
+D,money,judged,both,new,no
+E,who,kit,one,new,reported
+F,who,judged judged-both,both,new,no
+G,money,kit judged judged-both,two,new,reported
+H,money,kit judged judged-both,two,I,reported
+I,who,kit judged-both,two,new,reported
+J,money,kit,two,U,reported
