@@ -77,3 +77,21 @@ It is also said, for each version, how far it is from what could be given to a b
 - **The order**: the model that plays the client and the door talked for 5 rounds, and the client answered 30 of the 40 questions that were left. 3,103 words, 0.09 dollars for both.
 - **The list**: 60 looks, written from that order by somebody who opened nothing else. 30 of the ordinary use; 30 of what has to hold when things go wrong (14 of money, 7 of what other systems say, 6 of who may do what, 3 of who gets in). 39 are marked as serious. 45 are by the words of the order and 15 by what any owner would ask. The two halves are mixed in one list, and the examiners are not told which is which.
 - The names of the versions and the order in which each examiner tries them were drawn by lot.
+
+## While it was built (2026-12-31, before any examination)
+
+Written before the examiners start, with the third version still being built. Nothing here is a result of the rule.
+
+| Version | Sessions | Minutes | Dollars | How it ended |
+| --- | --- | --- | --- | --- |
+| Kit | 5 | 76 | 0.52 | The gate stayed closed after the first session and its two mends (the last reason: it did not build), and opened after each of the two "read again" |
+| Handed whole, on top of the kit | 6 | 25 | 0.27 | Of the 95 things of the table, 19 have a proof that the gate takes. The gate stayed closed at the end only by promises that nobody tried |
+| Dealt out, on top of the kit | running | | | After two heaps of ten: 14 kept, 6 left with a reason |
+
+- **The table**: 33 things of the order crossed with what can go wrong give 113 boxes, and 95 of them are things to try. It cost 0.07 dollars.
+- **The agent that was handed the whole table worked on it for about five minutes and said it was done.** It spent 0.27 of the 1.75 dollars that it could spend, and it left no thing written down as left with a reason. The gate told it twice which promises nobody had tried, and it did not try them. This is the first thing seen of line 3 of the rule, and it is not a result: what the examiners find in the application is what counts.
+- **The dealt-out version takes about half an hour for each heap of ten things**, so its ten heaps are five hours or more, and at about 0.19 dollars a heap it will reach its 1.75 dollars before the last heap. It is judged as it is when it stops, as the limits say.
+- **One session of the kit failed once when it started**, with no message, and started well the second time with the same command. The cause is not known. Its minutes and its cost are not in the table, because the session did nothing.
+- The kit left the messages to clients (SMS, WhatsApp) not made, and says so in its own notes; and its clients get in with their cellphone number alone, which it wrote down as the most important risk to decide.
+- The list that the examiners get has no mark of which half a look belongs to, nor of which are serious: those two marks are kept apart for the count.
+- Unit tests of the harness at this head: 370 tests, 354 pass, 0 fail, 16 skipped.
