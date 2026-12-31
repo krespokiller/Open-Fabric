@@ -104,7 +104,7 @@ Heap by heap, in the order it was done (yes at the first try, yes after the corr
 What is seen before the examiners say anything:
 
 - **Half of what was spent went to trying and correcting, and it bought half the road.** The dealt-out version of E87 took 85 of the 95 things with the same money. These took 60 and 40.
-- **A correction turns one no in three into a yes.** In the first version 9 of the 23 no that went back and were tried again came back yes; in the second, 2 of 13.
+- **A correction turns a no into a yes less than half the time.** In the first version 9 of the 23 no that went back and were tried again came back yes; in the second, 2 of 14.
 - **The judge inside left nine things of one heap without an answer** and its session ended as done. The conductor does not ask again for what was not answered and sends nothing back: those nine were built and nobody inside looked at them. That is a fault of the conductor, found here and not corrected during the trial.
 - **The same four heaps of the table did not go alike in the two versions**: 2, 1, 6 and 5 yes at the first try in one, and 6, 9, 10 and 2 in the other. The second had built forty promises of the order in between. One build each: it says how much one heap moves, and not why.
 - **The order's promises came back yes 39 times of 40 at the first try.** Either the kit already did them, or they are easier to see, or the judge inside is softer with them. The control against the examiners is what can tell.
