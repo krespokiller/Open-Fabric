@@ -1,9 +1,10 @@
 // A conductor whose judge is not the builder: the things that an order asks for are dealt out in heaps, one session builds each heap, and another one, which cannot see how the application is made, tries each thing on the screens and answers yes or no.
-//   node judge.mjs --have PROJECT --things FILE.json[,FILE.json] --out DIR --pg-admin-url URL [--modules DIR] [--port 8080] [--heap 10] [--max-cost-usd 1.75] [--model haiku] [--hide DIR,...]
+//   node judge.mjs --have PROJECT --things FILE.json[,FILE.json] --out DIR --pg-admin-url URL [--modules DIR] [--port 8080] [--heap 10] [--max-cost-usd 1.75] [--model haiku] [--hide DIR,...] [--back 1] [--judge yes]
 // Born on 2026-12-31: a version that was not let go until each thing had a proof went from 19 things proved to 56, and two people saw one and two looks more of 60. The proofs were the builder's own, and 32 of 34 tried less than the thing says (E87).
 // --things: lists like those of promises.mjs and table.mjs ({ order, promises: [{ n, who, does, sees }] }). With several, a heap is taken from each in turn.
 // For each heap: a session builds (requests/judged.md), the gate looks (it builds, starts on an empty database, puts in the data twice, goes in as each person, runs the checks), the application is started on a new database with its data,
 // and a session that sees only the things, how one goes in and how the server is called tries them (requests/examine.md). What it answers no goes back to a builder once (requests/judged-no.md), and is tried once more.
+// --back 0: what was answered no does not go back, and the money goes to the next heap. --judge no: nobody tries the things (requests/heap.md), to compare with. What is left without an answer is asked once more.
 // --hide: folders that the one who tries cannot see, besides those of this run where the application is built. DIR/held.json says what was answered for each thing; DIR/line.json, each session.
 import { spawn, spawnSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -23,7 +24,7 @@ export const verdictsOf = (text, numbers) => { let all = []; try { all = JSON.pa
 export const inTurn = (lists, most) => { const hs = lists.map((l) => heapsOf(l.promises, most)); return Array.from({ length: Math.max(0, ...hs.map((h) => h.length)) }, (_, i) => hs.flatMap((h, k) => (h[i] ? [{ name: `${k + 1}-${i + 1}`, some: h[i], order: lists[k].order ?? [] }] : []))).flat(); };
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const { values: v } = parseArgs({ options: { have: { type: 'string' }, things: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '1.75' }, port: { type: 'string', default: '8080' }, heap: { type: 'string', default: '10' }, hide: { type: 'string', default: '' } } });
+  const { values: v } = parseArgs({ options: { have: { type: 'string' }, things: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '1.75' }, port: { type: 'string', default: '8080' }, heap: { type: 'string', default: '10' }, hide: { type: 'string', default: '' }, back: { type: 'string', default: '1' }, judge: { type: 'string', default: 'yes' } } });
   if (!v.have || !v.things || !v.out || !v['pg-admin-url']) { console.error('usage: node judge.mjs --have PROJECT --things FILE.json --out DIR --pg-admin-url URL'); process.exit(2); }
   const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(v.out), built = path.join(out, 'build'), port = Number(v.port), shown = port + 1, wport = 8390 + 2 * (port % 400), done = [];
   const read = (f) => fs.readFileSync(path.join(here, 'requests', `${f}.md`), 'utf8').replaceAll('8080', v.port), total = (k) => done.reduce((a, s) => a + (s[k] || 0), 0), there = (t) => t.replace(/(localhost|127\.0\.0\.1):\d{4,5}/g, `127.0.0.1:${shown}`);
@@ -107,18 +108,25 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const lists = v.things.split(',').map((f) => JSON.parse(fs.readFileSync(path.resolve(f), 'utf8'))), state = new Map();
   const keep = () => fs.writeFileSync(path.join(out, 'held.json'), JSON.stringify(lists.flatMap((l) => l.promises).map(({ n, who, does, sees }) => ({ n, who, does, sees, ...(state.get(Number(n)) ?? { answer: 'not reached' }) })), null, 1));
   const count = (a) => [...state.values()].filter((x) => x.answer === a).length;
-  const ended = () => `JUDGE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}; ${lists.reduce((a, l) => a + l.promises.length, 0)} things: ${count('yes')} yes, ${count('no')} no, ${count('cannot')} cannot, ${count('not answered')} not answered, ${count('not taken')} not taken`;
+  const ended = () => `JUDGE-DONE ${project}: ${done.length} sessions, ${total('minutes').toFixed(0)} min, $${total('costUsd').toFixed(2)}; ${lists.reduce((a, l) => a + l.promises.length, 0)} things: ${count('yes')} yes, ${count('no')} no, ${count('cannot')} cannot, ${count('not answered')} not answered, ${count('not taken')} not taken${count('not looked at') ? `, ${count('not looked at')} not looked at` : ''}`;
   try {
     for (const heap of inTurn(lists, Number(v.heap))) {
       const before = project, file = path.join(out, `h${heap.name}.THINGS.md`), mark = (said, round) => { for (const p of heap.some) if (said.has(Number(p.n)) || round === 1) state.set(Number(p.n), { ...(said.get(Number(p.n)) ?? { answer: 'not answered' }), heap: heap.name, round }); keep(); };
       fs.writeFileSync(file, thingsOf(heap.some, heap.order));
-      try { await build(`h${heap.name}`, read('judged'), `THINGS.md=${file},${WORLD}`); } catch (e) {
+      try { await build(`h${heap.name}`, read(v.judge === 'no' ? 'heap' : 'judged'), `THINGS.md=${file},${WORLD}`); } catch (e) {
         if (!/the gate stays closed/.test(e.message)) throw e;
         // What a session leaves broken after two mends is not taken: it goes on from what there was, and those things are said to be not taken.
         project = before; for (const p of heap.some) state.set(Number(p.n), { answer: 'not taken', heap: heap.name }); keep(); console.log(`h${heap.name}: the gate did not open, and it goes on from what there was`); continue;
       }
-      const first = await examine(`h${heap.name}-try-1`, heap.some, heap.order); mark(first, 1);
-      const noes = heap.some.filter((p) => first.get(Number(p.n))?.answer === 'no');
+      // Without a judge (--judge no) the heap is built, the gate looks, and nobody tries the things: it is the version that the judge is compared with.
+      if (v.judge === 'no') { for (const p of heap.some) state.set(Number(p.n), { answer: 'not looked at', heap: heap.name }); keep(); console.log(`h${heap.name}: ${heap.some.length} things, built and not looked at`); continue; }
+      let first = await examine(`h${heap.name}-try-1`, heap.some, heap.order);
+      // What was left without an answer is asked once more. Until 2026-12-31 it was not: a session answered one thing of ten and ended, and nine were built and never looked at (E88).
+      const silent = heap.some.filter((p) => !first.has(Number(p.n)));
+      if (silent.length) first = new Map([...first, ...await examine(`h${heap.name}-try-1-again`, silent, heap.order)]);
+      mark(first, 1);
+      // What was answered no goes back once (--back 0: it does not, and the money goes to the next heap. In E88 a correction turned 11 no of 37).
+      const noes = Number(v.back) > 0 ? heap.some.filter((p) => first.get(Number(p.n))?.answer === 'no') : [];
       if (noes.length) {
         const taken = project, said = path.join(out, `h${heap.name}.NOES.md`);
         fs.writeFileSync(said, `# What was answered no\n\n${noes.map((p) => `## ${p.n}\n\n**${p.who}**: ${p.does}\n\nThen: ${p.sees}\n\n**What the one who tried it says:** ${first.get(Number(p.n)).saw}`).join('\n\n')}\n`);
