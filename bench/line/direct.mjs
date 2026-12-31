@@ -5,6 +5,7 @@
 // kit:   the order that the door wrote, the finished pieces already in the project, and the gate after each session, with its two mends. One agent does everything: no stations.
 // kit-table: an application that is already made (--have PROJECT) and the whole table of what can go wrong (--table FILE.json, of table.mjs), given at once to one agent, with the gate and its proofs after each session. It is the table station of the line without anybody who deals the work out (E87).
 //   node direct.mjs --way kit-table --have PROJECT --table FILE.json --asked ORDER.md --out DIR --pg-admin-url URL ...
+//   --insist (kit-table): after the last session the gate does not let go. It is mended again and again, each time with what the gate says, until the gate opens or the money of the way is spent. It is what a stop inside the kit would do, with nobody who deals the work out (E87, added before the examination).
 // In both the person says twice, with the same words, "read again what I asked for and finish what is missing" (requests/direct/again.md). A session that runs out hands over, as in the line.
 // alone, at the end: if it does not start on a new database, the person says so once with what they saw (requests/direct/dead.md). That is all the looking that it gets.
 import { spawnSync } from 'node:child_process';
@@ -16,7 +17,7 @@ import { gate, refused, report } from './gate.mjs';
 import { written as promised } from './promises.mjs';
 import { numbersOf } from './proofs.mjs';
 
-const { values: v } = parseArgs({ options: { way: { type: 'string' }, asked: { type: 'string' }, skeleton: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' }, table: { type: 'string' } } });
+const { values: v } = parseArgs({ options: { way: { type: 'string' }, asked: { type: 'string' }, skeleton: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, modules: { type: 'string' }, model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '3' }, port: { type: 'string', default: '8080' }, have: { type: 'string' }, table: { type: 'string' }, insist: { type: 'boolean', default: false } } });
 const tabled = v.way === 'kit-table';
 if (!['alone', 'kit', 'kit-table'].includes(v.way) || !v.asked || !(tabled ? v.have && v.table : v.skeleton) || !v.out || !v['pg-admin-url']) { console.error('usage: node direct.mjs --way alone|kit --asked FILE --skeleton DIR --out DIR --pg-admin-url URL'); process.exit(2); }
 const here = path.dirname(fileURLToPath(import.meta.url)), out = path.resolve(v.out), done = [], onPort = (t) => t.replaceAll('8080', v.port), kit = v.way !== 'alone', ASKED = kit ? 'BRIEF.md' : 'IDEA.md';
@@ -71,7 +72,7 @@ async function session(name, request, add) {
   for (let n = 1; ; n++) {
     const fails = await passes(name, true);
     if (!fails.length) return;
-    if (n > 2) { console.log(`${name}: the gate stays closed after two mends, and it goes on`); return; }
+    if (n > 2 && !(v.insist && name === '3-again')) { console.log(`${name}: the gate stays closed after two mends, and it goes on`); return; }
     const file = path.join(path.dirname(project), 'GATE.md'); fs.writeFileSync(file, report(fails));
     if (!work(`${name}-mend-${n}`, read('mend'), `GATE.md=${file},interface/look.mjs=${path.join(here, 'pieces', 'interface', 'look.mjs')}${tabled ? `,${PROOFS}` : ''}`)) { console.log(`${name}: no money left to mend`); return; }
   }

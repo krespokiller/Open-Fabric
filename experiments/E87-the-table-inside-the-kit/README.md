@@ -95,3 +95,37 @@ Written before the examiners start, with the third version still being built. No
 - The kit left the messages to clients (SMS, WhatsApp) not made, and says so in its own notes; and its clients get in with their cellphone number alone, which it wrote down as the most important risk to decide.
 - The list that the examiners get has no mark of which half a look belongs to, nor of which are serious: those two marks are kept apart for the count.
 - Unit tests of the harness at this head: 370 tests, 354 pass, 0 fail, 16 skipped.
+
+## A fourth version, added on 2026-12-31 before any examination
+
+Added by the assistant, with the dealt-out version still being built and no examiner started. It is said here so that nobody takes it for part of the design of the day before.
+
+**Why.** The agent that was handed the whole table was asked nine times at most (three sessions, and two mends after each), did a little each time, and left 76 of the 95 things untried with 1.48 of its 1.75 dollars unspent. That is not yet an answer to "does somebody have to deal the work out": it may be that the agent only needs a gate that does not let go. In the product that would be a stop inside the kit that the person's agent cannot pass, and not a program that conducts it. The dealt-out version, on its side, has shown what dealing costs: each heap runs all the proofs of the heaps before it, and the third heap took two sessions that ran out of their hour.
+
+| Version | What is done |
+| --- | --- |
+| **Handed whole, and the gate does not let go** | It goes on from where the handed-whole version stopped, with `direct.mjs --way kit-table --insist`: the gate is run again and the agent is told what it says, again and again, until the gate opens or the 1.75 dollars of the version are spent. What the handed-whole version spent counts in those 1.75 |
+
+The handed-whole version stays as it is and is examined as it is. The fourth one is another copy that goes on from it.
+
+Two lines more of the rule, with the same numbers and the same band as the other three:
+
+| Line of the rule | It is met if | What it would mean |
+| --- | --- | --- |
+| 4. The gate that does not let go | not let go − kit ≥ 10 | The table adds to the kit with nobody who deals it out, if the gate insists |
+| 5. Dealing against insisting | dealt out − not let go ≥ 10 | Dealing the work out gives more than a gate that insists |
+
+What the assistant will recommend, written now, on top of the table above:
+
+| What comes out | Recommendation |
+| --- | --- |
+| 4 met, 5 not met | The product is the kit with the table and a gate that the person's agent cannot pass until it opens. No conductor |
+| 4 met and 5 met | The conductor gives more than the gate. Both are counted with what each cost in hours and dollars before one is chosen |
+| 4 not met, 1 met | Insisting is not enough: the conductor is what adds |
+| 4 not met, 1 not met | As in the table above: the product is the kit alone |
+
+**What the assistant expects:** not let go 80. The gate can be opened by writing that a thing is left, with a reason, and the agent may open it that way for most of the table; if it does, that is what is reported.
+
+A limit of this version: each time the gate says no, the agent that goes on is a new session that reads what was left, and in the product it would be the same session. And it was thought of after seeing how the handed-whole version was built, though before seeing how any version does with the examiners.
+
+The examiners get four versions. The fourth name of each and its place among the others were drawn by lot.
