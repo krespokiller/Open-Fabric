@@ -1,0 +1,13 @@
+thing,class,versions_reported,found_by,e89_letter,in_start_code,asked_by_client_thing
+B,money,start round,both,none,yes,none
+C,money,start round,one,C,yes,none
+H,money,start round,one,none,yes,none
+K,money,start,one,K,yes,908
+M,money,start round,both,M,yes,none
+S,money,start,both,none,yes,901
+T,money,round,both,none,no,927
+U,money,start,both,none,yes,910
+V,who,start,one,none,yes,918
+W,other,start round,two,none,yes,none
+X,money,start round,two,none,yes,none
+Y,money,start,two,none,yes,911

@@ -193,6 +193,14 @@ Proposed by the assistant on the day that the owner asked to end in something th
 3. **The line with Haiku is measured**: about 65 of 100 on a list that it has not seen, for about 2 dollars and three and a half hours from nothing, with two or three serious things of money of its own that nothing inside sees. More arrangements of the same operator on the same table are not worth trying.
 4. **Three roads are open, and the owner chooses.** (a) A stronger operator on the same heaps: the only trial that can say whether the factory as it was thought gets near 90; it costs more than what is allowed. (b) What can be handed over today: two thirds of an application, with a round where the client says what is missing; whether that round works has not been measured and can be with what is allowed. (c) Stop here, with the kit as what was found: it gives 42 to 48 by itself for half a dollar.
 
+**What E90 said (2026-12-31).** [E90](../experiments/E90-a-round-with-the-client/README.md) tried road (b) of point 4 above, with its rule and its table of recommendations written before anything was built. The table gives "what can be handed over is the kit, the plain conductor and rounds with the client; the next trial is a second round". Proposed by the assistant, not confirmed by the owner:
+
+1. **Point 4 above was wrong to set (a) and (b) apart as it did.** A stronger operator was thought of as the builder. Used as the one who looks, for half an hour, it took a build of Haiku from 63 and 60 to 82 and 82. The factory as it was thought, a mix of operators on a line, is what gave the first number near 90.
+2. **The fifteen looks were not the operator's ceiling.** Seven turned when somebody said what part was missing. What E88 and E89 put down to the operator was the lack of a station.
+3. **The form that the numbers support today**: the kit; the table of the order taken in heaps by a cheap operator with a gate after each; then rounds, where somebody with the order and a phone uses the application and says what is missing, first a strong model and then the person who asked. About 2.2 dollars and four hours of the line for 82 of 100 on a list it has not seen, plus the sittings of the strong model, whose cost was not measured.
+4. **What is not known, and decides whether this is a product**: whether a second round reaches 90; whether it holds on an application of another kind; what a person, who says less and less exactly than this client, gives; what the sittings cost in dollars. The first two can be tried with what is allowed. The third is the owner's.
+5. The request of 25 dollars for a stronger builder is withdrawn. If the rounds stop short of 90, it comes back with a number.
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

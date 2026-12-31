@@ -133,6 +133,10 @@ What exists in [`bench/line`](../bench/line) and works from end to end, with Hai
 - **The judge inside does not earn its place by these numbers.** Twice it has not moved the points, and after its yes a look is yes 10 times of 18, after its no 6 times of 14. It stays as an option, not as the default.
 - **What every way leaves is the thing with a part missing**: 7 in the kit, 9 or 10 after any way of building, while what is absent goes from 9 to 2. Thirteen looks have never been a yes in eleven examinations.
 - **Two builds of one way can be 7 to 10 points apart.** One build says little about a way; the level is read from several.
+- **What the line lacked was somebody who uses the application and says what is missing** ([E90](../experiments/E90-a-round-with-the-client/README.md)). One round of it took the application from 63 and 60 of 100 to 82 and 82, for 33 cents and 23 minutes of Haiku. Told in a sentence what part is missing, Haiku finishes it four times of five; the table, the proofs and the judge never carried that sentence.
+- **The strong model's place is at the end of the line, looking, before it is at the bench, building.** Half an hour of it between two passes of the cheap operator gave 18 to 22 points. It works from the order and from use, not from a list of things, and when it says a thing is done the examiners see it 20 times of 24.
+- **A change can be asked without breaking the rest**: thirty things asked, no look lost, one serious thing added and five put right.
+- **What somebody names gets put right, and what nobody names stays**, looks and serious things of money alike. The quality of what is handed over is the quality of who looks.
 
 ## The platform and the order
 

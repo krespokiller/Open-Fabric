@@ -59,6 +59,13 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 2. **A stronger operator on the same heaps** is still the question for the factory as it was thought, now without the part that was put down to money: whether it turns the fifteen looks. Asked to the owner on 2026-12-31, not answered.
 3. **A round with the client**, which can be done with what is allowed: somebody who uses the application from the order says what is missing, the line takes it as its next heaps, and the same list is looked at again. It measures what nothing has measured: whether a change can be asked without breaking the rest.
 
+**The same day, item 3 was tried** ([E90](../experiments/E90-a-round-with-the-client/README.md)), and it is the first trial of the series that came out over what was expected. A stronger model played the owner: with the order and a phone, and no list, it used the version built once and alone and said thirty things that were missing or wrong. The plain conductor took them in three heaps of Haiku, 33 cents and 23 minutes. The same 60 looks, two new examiners: 63 and 60 of 100 before, **82 and 82 after**. No look went from yes to no. The client saw 24 of its 30 things done. Five of the eleven serious things were put right, all asked for by the client, and one was added. Every look that turned is about something the client had said, and seven of the fifteen looks that no build had ever got turned. What is next, proposed by the assistant and not confirmed:
+
+1. **A second round** on the same application: what the client says is left, taken by the line, looked at by new examiners. Whether 90 is reached and what two rounds cost.
+2. **The same on an application of another kind**: one of the owner's ideas, by the kit, the plain conductor and rounds. One application is not a result.
+3. **The station enters the line**: after the heaps, somebody with the order and a phone uses the application and says what is missing. A stronger model first, then the person who asked. It takes the judge's place.
+4. The request for a stronger builder is withdrawn until the rounds have said what they give.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |

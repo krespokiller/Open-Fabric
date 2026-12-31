@@ -1,0 +1,11 @@
+version,class,looks,ids
+start,absent,2,36 50
+start,wrong,5,26 38 42 43 47
+start,no-screen,4,8 9 14 27
+start,partly,11,19 24 25 33 37 39 40 51 53 54 57
+start,split,2,6 44
+round,absent,1,36
+round,wrong,0,
+round,no-screen,2,8 27
+round,partly,7,19 24 40 42 50 54 57
+round,split,2,6 47
