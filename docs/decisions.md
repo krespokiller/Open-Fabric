@@ -171,6 +171,14 @@ Proposed by the assistant on the day that the owner asked to end in something th
 3. **The table of what can go wrong and the second pass are the stations that earned something**, seven of the eleven looks of the advantage, and above all in money: 1 cause and 1 serious thing against 3 and 5. They are tried next inside the kit, run by the person's agent, on a business that the line has not seen. The owner asked on the same day for a form between the two, "a kit with stations"; this is the assistant's reading of it.
 4. **Nothing is ready to hand to a business.** The best version has 7 causes in the list and 7 serious things apart. The gate that the product needs is that number at zero for money and for who may do what.
 
+**What E87 said (2026-12-31).** [E87](../experiments/E87-the-table-inside-the-kit/README.md) tried point 3 on a business that nothing here had seen, with a rule and two tables of recommendations written beforehand. The tables give "the product is the kit with a conductor" (the dealt-out table beats the kit by 15 points; the table handed whole to the person's agent does not, 2 and 3; nor does it with a gate that does not let go, 3 and 5), and the rule's last clause takes that win away: the dealt-out version has more serious things outside the list than the kit, six of its own. So nothing won, and the assistant recommends, without the owner having confirmed it:
+
+1. **Point 1 stands with a smaller number.** The kit is still the base, and on a new business it gives 48 of 100, not 75. What it does not carry to a new business is ordinary use (40 of 100) and screens for what the server already does.
+2. **Point 3 is answered: no.** The table and the second pass do not work inside the kit when the person's agent runs them, with or without a gate that insists. Nothing is built as product on them.
+3. **The conductor is not the product either, as it is.** It adds 15 points for 1.71 dollars and eight and a half hours, and what it adds comes with faults of money and of who may do what.
+4. **What the product lacks is a judge that the builder does not write.** Every gate since E82 ran proofs written by the session that built the thing, and those proofs say little of what a person sees (24 of 54 when they try less than asked, against 19 of 56 with no proof at all). The only judge here that no version could satisfy with less is the list of looks written from the order by somebody who sees no application. The next trial puts that inside the kit.
+5. **Point 4 stands, further away**: the best version is 27 points and 13 serious things of money or of who may do what from something that can be handed to a business.
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

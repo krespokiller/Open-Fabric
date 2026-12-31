@@ -1,0 +1,21 @@
+version,class,looks,ids
+kit,absent,8,19 22 36 50 51 53 55 57
+whole,absent,8,19 22 36 50 51 53 55 57
+dealt,absent,3,36 50 51
+insisted,absent,5,19 22 36 50 51
+kit,wrong,7,12 18 20 21 38 42 47
+whole,wrong,5,12 21 38 42 47
+dealt,wrong,3,38 42 47
+insisted,wrong,5,12 21 42 44 47
+kit,no-screen,9,8 9 11 17 25 27 28 48 49
+whole,no-screen,9,8 9 11 17 25 27 28 48 49
+dealt,no-screen,4,8 9 27 28
+insisted,no-screen,9,8 9 11 17 25 27 28 48 49
+kit,partly,7,23 24 33 37 39 40 54
+whole,partly,7,23 24 33 37 39 40 54
+dealt,partly,12,17 19 24 33 37 39 40 48 53 54 55 57
+insisted,partly,9,23 24 33 37 39 40 53 54 55
+kit,unclear,0,
+whole,unclear,1,20
+dealt,unclear,0,
+insisted,unclear,1,20

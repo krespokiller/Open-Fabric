@@ -1,0 +1,13 @@
+version,state_of_the_table_thing,yes_by_both,no_by_both,split
+whole,proof-tries-it,2,0,0
+whole,proof-tries-less,4,5,0
+whole,left,0,0,0
+whole,nothing,11,22,1
+dealt,proof-tries-it,5,0,0
+dealt,proof-tries-less,7,6,0
+dealt,left,8,8,0
+dealt,nothing,5,6,0
+insisted,proof-tries-it,2,0,0
+insisted,proof-tries-less,13,19,0
+insisted,left,0,0,0
+insisted,nothing,3,7,1

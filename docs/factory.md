@@ -114,6 +114,15 @@ What exists in [`bench/line`](../bench/line) and works from end to end, with Hai
 - **A heap goes through the gate whole or not at all, and that throws away finished work** ([E85](../experiments/E85-what-was-left-comes-back/README.md)). Four heaps and 32 things in two trials, for one or two promises in each. The heaps that pass keep 35 of 40.
 - **A closed list gives the same number to other people on another day**: 46 and 47 of 57 with two examiners, 46 and 45 with two others.
 
+### What was learned on 2026-12-31
+
+- **A gate that runs the builder's own proofs holds nothing** ([E87](../experiments/E87-the-table-inside-the-kit/README.md)). A version that was not let go until every thing of the table had a proof went from 19 things proved to 56, and two examiners saw one and two looks more of 60. Thirty-two of its 34 proofs try less than the thing says: they check less, or they go to the server when the thing is about a screen. A proof that does what was asked was seen every time, 9 of 9. Who proves cannot be who builds.
+- **The number a version gives of itself is not a result.** 19, 40 and 56 things proved came out as 51, 63 and 52 of 100.
+- **On a business that nothing here had seen, the kit gives 48 of 100**, 40 in ordinary use, against 75 and 78 on the business that its pieces grew up with (another list, of what goes wrong only). The table handed to the same agent does not move it; a conductor that deals it out adds 15 points and six serious things of its own.
+- **The server does it and nobody can reach it**: nine looks of 60 in the kit. The requests of the kit ask for the rule and do not ask who presses what to use it.
+- **Dealing out wears down**: from the fifth heap the agent wrote "left, with a reason" for 35 of 45 things, and 44 of the 45 reasons were work not done. Each heap does all the earlier proofs again, and four sessions ran out of their hour.
+- **The checks need a database of their own.** On the one that 56 proofs had used there was no machine left to rent, the checks failed there and nowhere else, and twelve sessions looked for a fault that the application did not have. The gate said what failed and not after what.
+
 ## The platform and the order
 
 On 2026-12-24 the owner corrected the first version of this page (translated from Spanish): "behind it, does not every client want the same? Webhooks, endpoints, interface, experience, good accessibility, good gestures, that it stays up to date, that it follows the latest trends, that it is not vulnerable, encryption: it is the same." The page spoke only of the rules, which are what changes. A car is first a platform.

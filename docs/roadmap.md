@@ -41,6 +41,12 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 2. **The gate keeps thing by thing**, not heap by heap: in E84 and E85 four heaps and 32 things were thrown away for one or two promises in each.
 3. The pieces that were put right since the kit was cut (the tries, what is tried again, the day and the minus sign, how people get in) go into the kit, with their notices.
 
+**Since 2026-12-31, the same on a business that nothing here had seen** ([E87](../experiments/E87-the-table-inside-the-kit/README.md)). Tool and machinery rental, 60 looks written from the order, half of ordinary use: the kit alone gives 48 of 100, the table handed whole to the same agent 50 and 52, the same with a gate that does not let go 52 and 53, and the table dealt out by a conductor 63, with six serious things of its own, so by the rule it does not win. Ordinary use is 40 to 47 in all four. Item 1 above is answered: the table inside the kit, run by the person's agent, adds nothing that can be told from chance. What was not looked for: a version's own proofs do not say what a person sees. A proof that does what was asked was seen 9 times of 9; one that tries less, 24 of 54; nothing at all, 19 of 56; and the gate cannot tell them apart. What is next, proposed by the assistant and not confirmed:
+
+1. **Who proves is not who builds.** The looks are written from the order before anything is built; an examiner that is not the builder tries them on the screens; the builder gets back which ones were no and not the looks. Against the same kit and the same conductor, judged by a second list that the examiner inside never sees.
+2. **The kit owes screens**: nine looks fail in three versions because the server does the thing and no person can reach it. Corrected in the kit's requests.
+3. Items 2 and 3 above stand. The gate runs the application's checks on a database of their own since 2026-12-31.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |

@@ -1,10 +1,10 @@
 # E87: the table inside the kit, on a business that nobody has seen
 
-**Running.** Designed on 2026-12-30, before the order of the new business was written and before anything was built.
+**Reported on 2026-12-31.** Line 1 met in points and lost by its serious things, lines 2 and 4 not met, lines 3 and 5 not decided. Designed on 2026-12-30, before the order of the new business was written and before anything was built.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it says which form the product takes after [E86](../E86-three-ways-to-one-application/README.md) |
 | Scope | One large application with screens, of a business that the line, its pieces and its requests have never been tried on. Claude Code with Haiku |
 | Proposed by | The assistant, design and rule. The owner asked on 2026-12-30 for a form between the line and the kit, "a kit with stations"; the trial and its numbers are the assistant's and are not confirmed |
@@ -176,3 +176,99 @@ It ended when its money did too: 21 sessions, 512 minutes and US$1.64, on top of
 | Handed whole, and the gate does not let go | 36 | 265 | 1.62 | yes, and the table; it counts the six of handed whole |
 
 The version that is examined is the one the conductor held when the money ended: the project after the tenth heap, whose gate was open.
+
+## Report (2026-12-31)
+
+Two examiners who did not know which version was which answered the 60 looks in the four versions. None was left untried. They gave the same answer in 238 of 240; the two that differ are one look, in two versions. The answers are in [`data/looks.csv`](data/looks.csv).
+
+| Version | Yes of 60, examiner one | Examiner two | Points of 100 | In ordinary use (30) | When things go wrong (30) | US$ with the kit and the table | Minutes with the kit |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Kit alone | 29 | 29 | 48 and 48 | 12 and 12 | 17 and 17 | 0.52 | 76 |
+| Handed whole | 30 | 31 | 50 and 52 | 12 and 12 | 18 and 19 | 0.86 | 101 |
+| Handed whole, and the gate does not let go | 31 | 32 | 52 and 53 | 12 and 12 | 19 and 20 | 2.21 | 341 |
+| Dealt out by a conductor | 38 | 38 | 63 and 63 | 14 and 14 | 24 and 24 | 2.23 | 588 |
+
+**By the rule:**
+
+| Line | Asked | Seen | Result |
+| --- | --- | --- | --- |
+| 1. Dealt out − kit | 10 | 15 and 15 | Met in points. **It does not win**: the rule says that a winner with more serious things apart does not, and it has 16 against 14, six of them its own (below) |
+| 2. Handed whole − kit | 10 | 2 and 3 | Not met |
+| 3. Dealt out − handed whole | 10 | 13 and 12 | Not decided, inside the band of 5 |
+| 4. Not let go − kit | 10 | 3 and 5 | Not met. The second examiner is exactly at the edge of the band; the count written beforehand takes the band as less than 5 |
+| 5. Dealt out − not let go | 10 | 12 and 10 | Not decided |
+
+**How far each is from "90 of 100 and nothing serious of money or of who may do what":** 42, 39, 37 and 27 points, and 11, 11, 12 and 13 serious things of those two kinds outside the list. None is near.
+
+**What the assistant expected and what came:** kit 70, came 48. Dealt out 82, came 63. Handed whole 76, came 51. Not let go 80, came 52. All four expectations were wrong by 19 to 28 points and in the same direction.
+
+### Why each "no"
+
+A reader with no stake read both examiners' reasons and the code, and put each of the 112 answers of no (32 looks) in one class ([`data/causes.csv`](data/causes.csv)). It read and did not run, so the classes are one reader's judgement; it marked six cells as arguable.
+
+| Version | Not built | Built and wrong | The server does it and the person has no screen for it | Built in part | The examiners differ | All |
+| --- | --- | --- | --- | --- | --- | --- |
+| Kit alone | 8 | 7 | 9 | 7 | 0 | 31 |
+| Handed whole | 8 | 5 | 9 | 7 | 1 | 30 |
+| Not let go | 5 | 5 | 9 | 9 | 1 | 29 |
+| Dealt out | 3 | 3 | 4 | 12 | 0 | 22 |
+
+- **Nine looks fail in three versions for the same cause: the server does the thing and no person can do it or see it on a screen.** The kit left them so, and neither the table handed whole nor the gate that insists moved one of the nine. The conductor moved five.
+- The table does not hold everything the list looks at: 15 of the 60 looks have no thing of the 95 that asks for the same.
+
+### What a version's own proofs are worth
+
+This is what E87 found that it was not looking for. For the 45 looks that have a thing in the table, the same reader looked at what each version had done with that thing ([`data/proofs.csv`](data/proofs.csv)).
+
+| What the version has for the thing | Handed whole: looks, and seen by both examiners | Not let go | Dealt out |
+| --- | --- | --- | --- |
+| A proof that does what the look does | 2, seen 2 | 2, seen 2 | 5, seen 5 |
+| A proof that tries less than the look asks | 9, seen 4 | 32, seen 13 | 13, seen 7 |
+| Left, with a reason | 0 | 0 | 16, seen 8 |
+| Nothing | 34, seen 11 | 11, seen 3 | 11, seen 5 |
+
+- **A proof that does what is asked was seen every time: 9 of 9.** There are nine in three versions.
+- **A proof that tries less is worth little more than no proof**: 24 seen of 54, against 19 of 56 with nothing.
+- **The gate that does not let go was opened with proofs that try less.** The version went from 19 things with a proof to 56, and the examiners saw one and two looks more. Of the 34 looks for which it has a proof, 32 have one that tries less: 20 check less than the thing says, 10 go straight to the server when the thing is about a screen, 2 try another thing. Nineteen of those 32 looks fail. Six proof files, the same in the version it starts from, prove something else than the thing whose number they carry.
+- **So the twelve sessions that the gate's fault took from that version do not explain its result.** More sessions were adding proofs of this kind. Line 4 is not tried again.
+- **In the dealt-out version, a thing left with a reason was seen as often as one with a proof that tries less** (8 of 16 and 7 of 13): what is left is often there, and what is "proved" is often not.
+- The gate cannot tell one kind of proof from the other. It runs what the builder wrote and takes a pass. The count that every version gives of itself, and that this record gave while they were built (19, 40, 56), says nothing of what a person sees.
+
+### Serious things outside the list
+
+The reader joined what the two examiners wrote apart into 22 distinct things ([`data/apart.csv`](data/apart.csv)): 16 of money, 2 of who may do what, 4 of another kind. Thirteen were found by both examiners.
+
+| Version | Money | Who may do what | Other | All | Only in this version |
+| --- | --- | --- | --- | --- | --- |
+| Kit alone | 10 | 1 | 3 | 14 | 0 |
+| Handed whole | 10 | 1 | 3 | 14 | 0 |
+| Not let go | 11 | 1 | 3 | 15 | 1, of money |
+| Dealt out | 11 | 2 | 3 | 16 | 6: 4 of money, 1 of who may do what, 1 other |
+
+Nine are in the four versions: they come with the kit. The dealt-out version adds six of its own, one of them a way to take money from a client without being anybody in the application; one of the six covers the same ground as a look that the version already fails. It built more, and more of what it built is wrong: that is what the rule's last clause was written for.
+
+### What each point cost
+
+| Version | Points over the kit | US$ over the kit | Minutes over the kit | US$ a point |
+| --- | --- | --- | --- | --- |
+| Handed whole | 2 and 3 | 0.34 | 25 | 0.10 to 0.20 |
+| Not let go | 3 and 5 | 1.69 | 265 | 0.34 to 0.51 |
+| Dealt out | 15 and 15 | 1.71 | 512 | 0.11 |
+
+### What it says, and what it does not
+
+1. **On a business that nothing here had seen, the kit gives 48 of 100**, and 40 in ordinary use. In E86, on a business whose pieces and requests had been worked on for weeks and with a list of what goes wrong only, it gave 75 and 78. The two are not the same measure, and the distance between them is the size of what the kit does not carry to a new business.
+2. **Handing the table to the person's agent adds nothing that can be told from chance** (2 and 3 points; two builds of the same thing differ by about 4, E72), with or without a gate that insists.
+3. **The conductor adds 15 points (nine looks, seven of them in what goes wrong), and adds faults of its own.** By the rule it does not win.
+4. **No version is near something that can be handed to a business**, and ordinary use is where all are lowest: 40 to 47 of 100.
+5. **A gate that runs the builder's own proofs holds nothing.** It is the finding with the widest reach: it touches E82 to E85 and the gate of every version here.
+
+It is one application, built once by each way, by Haiku with about two dollars. The reader's classes are one reader's. The fourth version was added after seeing how the second was built. The two lines not decided are not tried again: with the last clause of the rule and what was found about the proofs, a second number between the same versions would change no recommendation. That is the assistant's decision, taken as the owner asked on 2026-12-28 for trials, and not confirmed.
+
+### What follows (proposed by the assistant, not confirmed)
+
+The tables written beforehand give "the conductor is what adds" (line 1 met, lines 2 and 4 not met), and the rule's last clause takes the win away. Read together with the finding about the proofs:
+
+1. **Who proves is not who builds.** The list of looks written from the order by somebody who sees no application is the only judge here that the versions could not satisfy with less; two examiners agree on it in 238 of 240. The next trial puts that judge inside: the looks are written from the order before anything is built, an examiner that is not the builder tries them on the screens, and the builder gets back only which ones were no, never the looks. Measured against the same kit and the same conductor, with a second list that the inside examiner never sees.
+2. **The kit owes screens.** Nine looks fail because the server does the thing and nobody can reach it. That is a fault of the kit's requests and is corrected there, not in an application.
+3. **Nothing is built as product on the table handed whole or on the gate that insists.**
