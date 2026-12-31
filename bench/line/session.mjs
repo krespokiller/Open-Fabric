@@ -1,7 +1,8 @@
 // One station of the line that a coding agent works at: a copy of a project, a request, one session, and what it leaves.
-//   node session.mjs --project DIR --request FILE --out DIR --pg-admin-url URL [--add NAME=FILE,...] [--modules DIR] [--model haiku] [--max-cost-usd 1] [--timeout-min 40] [--window 100000]
+//   node session.mjs --project DIR --request FILE --out DIR --pg-admin-url URL [--add NAME=FILE,...] [--modules DIR] [--model haiku] [--max-cost-usd 1] [--timeout-min 40] [--window 100000] [--hide DIR,...]
 // The agent runs in the sandbox of the harness: it sees neither this repository nor another session. --add puts files in the project first.
 // --modules links the installed dependencies of a folder on the same disk, so that a campaign does not keep a copy of them for each project.
+// --hide DIR,...: folders that this session cannot see either, for somebody who tries an application and must not read how it is made (judge.mjs).
 // --window is how many tokens the session may hold before it sums itself up and goes on (Claude Code; 100000 is its minimum).
 // If the account runs out, it waits until it is renewed and another session goes on from what was left (limitCuts in session.json).
 // OUT must be new and outside /tmp, which the sandbox replaces: the agent works in OUT/project, and nothing is deleted at the end.
@@ -20,7 +21,7 @@ import { cutByLimit, waitFor } from './limit.mjs';
 
 const { values: v } = parseArgs({ options: {
   project: { type: 'string' }, request: { type: 'string' }, out: { type: 'string' }, 'pg-admin-url': { type: 'string' }, add: { type: 'string', default: '' }, modules: { type: 'string' },
-  model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '1' }, 'timeout-min': { type: 'string', default: '40' }, window: { type: 'string' },
+  model: { type: 'string', default: 'haiku' }, 'max-cost-usd': { type: 'string', default: '1' }, 'timeout-min': { type: 'string', default: '40' }, window: { type: 'string' }, hide: { type: 'string', default: '' },
 } });
 if (!v.project || !v.request || !v.out || !v['pg-admin-url']) { console.error('usage: node session.mjs --project DIR --request FILE --out DIR --pg-admin-url URL'); process.exit(2); }
 const out = path.resolve(v.out), project = path.join(out, 'project'), from = path.resolve(v.project);
@@ -50,7 +51,7 @@ for (;;) {
   const spent = shifts.reduce((a, s) => a + (s?.costUsd || 0), 0);
   run = await runSandboxed(cli.command({ model: v.model, maxCostUsd: Math.max(0.05, cap - spent) }), {
     cwd: project, env, input: shifts.length ? `${fs.readFileSync(new URL('requests/relay.md', import.meta.url), 'utf8')}\n${asked}` : asked, timeoutMs: Math.max(60000, limitMs - worked),
-    hide: [...repoFolders(), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions')],
+    hide: [...repoFolders(), path.join(os.homedir(), '.claude', 'projects'), path.join(os.homedir(), '.codex', 'sessions'), ...v.hide.split(',').filter(Boolean).map((d) => path.resolve(d))],
   });
   worked += run.ms;
   const mine = run.stdout.split('\n').flatMap((l) => { try { return [JSON.parse(l)]; } catch { return []; } });
