@@ -74,7 +74,8 @@ async function session(name, request, add) {
     if (!fails.length) return;
     if (n > 2 && !(v.insist && name === '3-again')) { console.log(`${name}: the gate stays closed after two mends, and it goes on`); return; }
     const file = path.join(path.dirname(project), 'GATE.md'); fs.writeFileSync(file, report(fails));
-    if (!work(`${name}-mend-${n}`, read('mend'), `GATE.md=${file},interface/look.mjs=${path.join(here, 'pieces', 'interface', 'look.mjs')}${tabled ? `,${PROOFS}` : ''}`)) { console.log(`${name}: no money left to mend`); return; }
+    const owed = v.insist && n > 2 && fails.every((f) => /^(Promises of the order|What the server said)/.test(f.step)); // nothing is broken: the table is not done, and that is asked for as what it is
+    if (!work(`${name}-mend-${n}`, owed ? `${read('direct/table-gate')}${read('direct/table-again')}` : read('mend'), `GATE.md=${file},interface/look.mjs=${path.join(here, 'pieces', 'interface', 'look.mjs')}${tabled ? `,${PROOFS}` : ''}`)) { console.log(`${name}: no money left to mend`); return; }
   }
 }
 

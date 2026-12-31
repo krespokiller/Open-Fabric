@@ -1,0 +1,2 @@
+The gate of this application stays closed, and it does not open until every number of `PROMISES.md` has a proof in `checks/promises` that passes, or a `left:` in `PROVED.md` with a reason that is worth something. `GATE.md` says what it found the last time: the numbers that have neither, and the proofs that did not pass when it ran them. Nothing else is wrong with the application: what is missing is that work.
+
