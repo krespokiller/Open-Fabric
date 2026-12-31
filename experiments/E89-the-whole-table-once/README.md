@@ -61,3 +61,43 @@ Also said, without a line: each half of the list; how far each is from 90; dolla
 - The judge inside is Haiku, and had what the examined installation does not: a key to close a provider's keys with and pretend companies outside. In E88 no disagreement came from it.
 - The version without a judge is told that nobody tries. If it does less for that, it is what the line measures, and it cannot be told apart from the judge's own work.
 - The requests were written after E88 was reported. They name no business and no rule.
+
+## 6. How the building ended (2026-12-31, before any examiner had answered)
+
+Both versions built the ten heaps of the table, the 95 things. No session ran out of time. None of the ten sessions of the judge inside names the folders where the application was built.
+
+| | Once, with a judge that only tells | Once, alone |
+| --- | --- | --- |
+| Sessions, minutes, US$ after the kit | 23, 191, 1.63 | 14, 132, 1.30 |
+| Of that: building a heap | 10 sessions, 74 min, US$0.87 | 10 sessions, 98 min, US$1.11 |
+| Mending for the gate | 3 sessions, 19 min, US$0.11 | 4 sessions, 34 min, US$0.19 |
+| Trying it (the judge inside) | 9 sessions, 87 min, US$0.60 | none |
+| Asking again for what was not answered | 1 session, 10 min, US$0.05 | none |
+| From nothing, with the kit (US$0.52, 76 min) | US$2.15, 267 min | US$1.82, 208 min |
+| Things built | 95 of 95 | 95 of 95 |
+| Tried by the judge inside | 90: 45 yes, 39 no, 6 cannot | none |
+| Built and not tried | 5, the last heap: the limit of money was spent before its try | 95 |
+| Heaps where the gate stayed closed at first | 3 of 10, all opened after one mend | 4 of 10, all opened after one mend |
+
+Heap by heap, yes of ten at the only try, beside the first try of the same heap in the judged version of E88:
+
+| Heap | Here | E88 |
+| --- | --- | --- |
+| 1 | 2 | 2 |
+| 2 | 5 | 1, and nine without an answer |
+| 3 | 8 | 6 |
+| 4 | 7 | 5 |
+| 5 | 0 (six no, four cannot) | 0 (six no, four cannot) |
+| 6 | 7 | 7 |
+| 7 | 7 | not reached |
+| 8 | 5 | not reached |
+| 9 | 4, and two that it could not try when asked again | not reached |
+| 10 (five things) | built, not tried | not reached |
+
+What is seen before the examiners say anything:
+
+- **Without the correction the same money reaches the whole table.** E88 spent US$1.62 and reached 60 things; this spent US$1.63 and reached 95, of which the judge tried 90.
+- **Half of what was built is a yes for the judge inside at the first and only try**: 45 of 90. In E88 it was 21 of 60 at the first try and 30 of 60 after correcting.
+- **The asking again worked once**: two things left without an answer in heap 9 were asked again, and the answer was that they cannot be tried. Nothing was left without an answer.
+- **Heap 5 gives the same answer in the two trials**, none yes, six no and four that cannot be tried, by two different builds and two different sessions of the judge. That is the heap, or what the installation of the judge lacks for it, and not one bad session.
+- **Building alone cost more than building with a judge behind** (US$1.30 against US$0.98 for the ten heaps and their mends). One build each: it is said and nothing is read from it.
