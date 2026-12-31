@@ -144,4 +144,35 @@ The fourth version ended when its money did: 36 sessions, 265 minutes and US$1.6
 
 **The last twelve sessions added nothing, and the cause was the gate, not the agent.** The gate did the proofs on a new database and then ran the application's own checks on that same database. With 56 proofs done, that database had no machine left to rent, 14 of the 35 checks failed there, and the gate reported "the checks fail after the proofs" without saying that the proofs had been done first on that database. Each session ran the checks on a new database, saw them pass, looked for the cause in clocks, time zones and old servers, changed nothing and said so. They were right: on a database of its own the same project passes its checks (seen on 2026-12-31 with the corrected gate, on a copy of the final project; one proof of the 56 was not kept in that run and had been in the version's last gate).
 
-The gate is corrected from now on: the checks run on a database of their own with the sample data and nothing else. The fourth version is examined as it was built, with those twelve sessions lost, and so what the rule says of it is the least that insisting gives at this money: US$0.51 of its US$1.48 went to a fault of the instrument. If lines 4 or 5 turn on that, it is said, and the version may be the one that is tried once more.
+The gate is corrected from now on: the checks run on a database of their own with the sample data and nothing else. The fourth version is examined as it was built, with those twelve sessions lost, and so what the rule says of it is the least that insisting gives at this money: US$0.51 of the US$1.35 that insisting spent went to a fault of the instrument. If lines 4 or 5 turn on that, it is said, and the version may be the one that is tried once more.
+
+## How the dealt-out version ended (2026-12-31, before any examination)
+
+It ended when its money did too: 21 sessions, 512 minutes and US$1.64, on top of the kit that both it and the other two start from (5 sessions, 76 minutes, US$0.52) and of the table (US$0.07). The sessions of the four versions are in [`data/sessions.csv`](data/sessions.csv).
+
+| Heap | Things | Kept, with a proof the gate takes | Left with a reason | What happened |
+| --- | --- | --- | --- | --- |
+| 1 | 10 | 5 | 5 | |
+| 2 | 10 | 9 | 1 | |
+| 3 | 10 | 10 | 0 | Two sessions ran out of their hour before a third ended it |
+| 4 | 10 | 6 | 4 | Its mend ran out of its hour |
+| 5 | 10 | 3 | 7 | |
+| 6 | 10 | 5 | 5 | |
+| 7 | 10 | 1 | 9 | |
+| 8 | 10 | 0 | 10 | |
+| 9 | 10 | 0 | 0 | The gate did not open after two mends: nothing of the heap was taken (three sessions, 50 minutes, US$0.19) |
+| 10 | 5 | 1 | 4 | |
+| All | 95 | 40 | 45 | 10 not kept |
+
+- **From the fifth heap on the agent wrote "left, with a reason" for most of what it was given**: 39 of the 45 things of heaps 5 to 8 and 10, against 10 of the 40 of heaps 1 to 4. A reader with no stake (a session that sees the reasons and not the application) called 44 of the 45 reasons work that was not done, and one a matter for the owner. The conductor sends those back once, in heaps of six; the money ended in the first of them, which is not in the version that is examined.
+- **Four sessions ran out of their hour.** Each heap does again every proof that came before, and with thirty or more proofs that takes most of a session.
+- **Things with a proof, by version, as built:** kit 0 (it has no table), handed whole 19, dealt out 40, not let go 56. This is what each version says of itself to its own gate. What the rule counts is what the two examiners see.
+
+| Version | Sessions | Minutes | US$ | Each on top of the kit |
+| --- | --- | --- | --- | --- |
+| Kit alone | 5 | 76 | 0.52 | |
+| Handed whole | 6 | 25 | 0.27 | yes |
+| Dealt out by a conductor | 21 | 512 | 1.64 | yes, and the table |
+| Handed whole, and the gate does not let go | 36 | 265 | 1.62 | yes, and the table; it counts the six of handed whole |
+
+The version that is examined is the one the conductor held when the money ended: the project after the tenth heap, whose gate was open.
