@@ -66,3 +66,45 @@ Also said, without a line: each half of the list; how far each version is from 9
 - The two judged versions spend the same money after the lists. The lists are paid apart and said.
 - Added on 2026-12-31, before any examiner began: the examined copies are installed as in E87, with the same variables, so that line 0 and line 2 read the same ruler. That installation gives no key to close a provider's keys with (`PROVIDER_KEYS_SECRET`) and no pretend payment company, and the judge inside tried each heap with both. What needs a provider's keys kept through the screens can therefore be yes inside and no outside by the installation and not by the application, in the three versions alike. The reader counts those looks apart in the control.
 - The examiners hand back counts only. What is serious and not in the list is read by the reader and not by the assistant before the report.
+
+## 6. How the building ended (2026-12-31, before any examiner had answered)
+
+Both judged versions stopped at the limit of money, and neither got to the end of its lists. No session ran out of time. None of the 22 sessions of the judge inside names the folders where the application was built.
+
+| | Judged, the table | Judged, the order and the table |
+| --- | --- | --- |
+| Sessions, minutes, US$ after the kit | 21, 167, 1.62 | 27, 184, 1.62 |
+| Of that: building a heap | 6 sessions, 46 min, US$0.61 | 9 sessions, 61 min, US$0.67 |
+| Trying it (the judge inside) | 10 sessions, 76 min, US$0.61 | 12 sessions, 88 min, US$0.64 |
+| Correcting what it answered no | 5 sessions, 45 min, US$0.41 | 4 sessions, 23 min, US$0.22 |
+| Mending for the gate | none | 2 sessions, 12 min, US$0.10 |
+| The list of the order's promises, paid apart | not used | 185 promises of 139 sentences, US$0.06 |
+| Things reached | 60 of the 95 of the table | 40 of the 95 of the table and 50 of the 185 of the order |
+| Yes at the first try | 21 of 60 | table 27 of 40, order 39 of 40 |
+| Yes in the end | 30 of 60 | table 29 of 40, order 39 of 40 |
+| No in the end | 17 | table 11, order 1 |
+| Cannot be tried | 4 | 0 |
+| Left without an answer | 9 | 0 |
+| Not taken, because the gate did not open | 0 | 10 of the order |
+
+Heap by heap, in the order it was done (yes at the first try, yes after the correction, of ten):
+
+| Judged, the table | | Judged, the order and the table | |
+| --- | --- | --- | --- |
+| Table 1 | 2, then 4 | Order 1 | 10 |
+| Table 2 | 1, and nine without an answer | Table 1 | 6, then 7 |
+| Table 3 | 6, then 9 | Order 2 | 10 |
+| Table 4 | 5, then 7 | Table 2 | 9, and the one no stayed |
+| Table 5 | 0 (six no, four cannot), then 2 | Order 3 | 10 |
+| Table 6 | 7, the three no corrected and not tried again | Table 3 | 10 |
+| | | Order 4 | 9, and the one no stayed |
+| | | Table 4 | 2, then 3 |
+| | | Order 5 | the gate did not open after two mends: a person could not go in |
+
+What is seen before the examiners say anything:
+
+- **Half of what was spent went to trying and correcting, and it bought half the road.** The dealt-out version of E87 took 85 of the 95 things with the same money. These took 60 and 40.
+- **A correction turns one no in three into a yes.** In the first version 9 of the 23 no that went back and were tried again came back yes; in the second, 2 of 13.
+- **The judge inside left nine things of one heap without an answer** and its session ended as done. The conductor does not ask again for what was not answered and sends nothing back: those nine were built and nobody inside looked at them. That is a fault of the conductor, found here and not corrected during the trial.
+- **The same four heaps of the table did not go alike in the two versions**: 2, 1, 6 and 5 yes at the first try in one, and 6, 9, 10 and 2 in the other. The second had built forty promises of the order in between. One build each: it says how much one heap moves, and not why.
+- **The order's promises came back yes 39 times of 40 at the first try.** Either the kit already did them, or they are easier to see, or the judge inside is softer with them. The control against the examiners is what can tell.
