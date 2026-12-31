@@ -58,3 +58,9 @@ Also said, without a line: how many of the fifteen looks turn; how many of the c
 - The client is not the examiners and has not seen the list, but both read the same order: what the client says will be nearer to the list than what a stranger would say.
 - The second sitting is the client's own and is not blind to the round. It is read beside the examiners' looks, never in their place.
 - Looked at a second time, the same code got a different mark in two to five looks of 60 in E89.
+
+## 6. How the round went (2026-12-31, before any examiner or the client's second sitting had answered)
+
+- **The client** used the starting version for 18 minutes (36 actions) and wrote 30 things, the most it was allowed: 14 about money and 4 about who may see or do what. It also noted 29 things that it tried and found right. It did not try what needs a bank to call, a builder's credit already loaded, nor days going by; late returns it tried with rentals dated in the past. To see that each person stays out of the others' pages it typed addresses in the browser.
+- **The round**: three heaps of ten, three sessions of Haiku, 23 minutes, US$0.33. The gate opened at the first try after each heap. The builder wrote "done" for the 30 and "left" for none. Nobody inside tried them.
+- From nothing, the version after the round: US$2.22 and 231 minutes of the line, and the client's sitting.
