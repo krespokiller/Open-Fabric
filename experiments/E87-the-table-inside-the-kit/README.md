@@ -131,3 +131,17 @@ A limit of this version: each time the gate says no, the agent that goes on is a
 The examiners get four versions. The fourth name of each and its place among the others were drawn by lot.
 
 **Corrected the same day, before any examination: what the gate says when it insists.** The first session of the fourth version lasted a minute and a half and changed nothing. It had been given the request that is used when the gate finds something broken ("make it fail as the gate did, and correct the cause"); it ran the four steps of the gate, saw them pass, and said, rightly, that nothing failed and that what was missing was work that it had not been asked for. That was the request and not the agent, and it is also what the handed-whole version got in its last two mends. The fourth version was stopped and started again from the same point with one change: when all that keeps the gate closed is numbers of the table, the agent is told so and is asked for that work (`requests/direct/table-gate.md` and the same "read the table again"). The two sessions that were thrown away took three minutes and about 0.02 dollars, and are not counted in its money. The handed-whole version is not run again: it is examined as it was built, with the request that it had.
+
+## How the fourth version ended, and a fault of the gate that it met (2026-12-31, before any examination)
+
+The fourth version ended when its money did: 36 sessions, 265 minutes and US$1.62, counting the six sessions of the handed-whole version that it starts from (25 minutes, US$0.27). Of the 95 things of the table, 56 have a proof that the gate takes and 39 have none; two more are written as left with a reason.
+
+| Stretch | Sessions | Minutes | US$ | Things with a proof |
+| --- | --- | --- | --- | --- |
+| Handed whole, where it starts | 6 | 25 | 0.27 | 19 |
+| The gate insists, sessions 3 to 20 | 18 | 167 | 0.84 | 19 → 56 |
+| The gate insists, sessions 21 to 32 | 12 | 73 | 0.51 | 56 → 56 |
+
+**The last twelve sessions added nothing, and the cause was the gate, not the agent.** The gate did the proofs on a new database and then ran the application's own checks on that same database. With 56 proofs done, that database had no machine left to rent, 14 of the 35 checks failed there, and the gate reported "the checks fail after the proofs" without saying that the proofs had been done first on that database. Each session ran the checks on a new database, saw them pass, looked for the cause in clocks, time zones and old servers, changed nothing and said so. They were right: on a database of its own the same project passes its checks (seen on 2026-12-31 with the corrected gate, on a copy of the final project; one proof of the 56 was not kept in that run and had been in the version's last gate).
+
+The gate is corrected from now on: the checks run on a database of their own with the sample data and nothing else. The fourth version is examined as it was built, with those twelve sessions lost, and so what the rule says of it is the least that insisting gives at this money: US$0.51 of its US$1.48 went to a fault of the instrument. If lines 4 or 5 turn on that, it is said, and the version may be the one that is tried once more.
