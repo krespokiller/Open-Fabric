@@ -164,7 +164,7 @@ It ended when its money did too: 21 sessions, 512 minutes and US$1.64, on top of
 | 10 | 5 | 1 | 4 | |
 | All | 95 | 40 | 45 | 10 not kept |
 
-- **From the fifth heap on the agent wrote "left, with a reason" for most of what it was given**: 39 of the 45 things of heaps 5 to 8 and 10, against 10 of the 40 of heaps 1 to 4. A reader with no stake (a session that sees the reasons and not the application) called 44 of the 45 reasons work that was not done, and one a matter for the owner. The conductor sends those back once, in heaps of six; the money ended in the first of them, which is not in the version that is examined.
+- **From the fifth heap on the agent wrote "left, with a reason" for most of what it was given**: 35 of the 45 things of heaps 5 to 8 and 10, against 10 of the 40 of heaps 1 to 4. A reader with no stake (a session that sees the reasons and not the application) called 44 of the 45 reasons work that was not done, and one a matter for the owner. The conductor sends those back once, in heaps of six; the money ended in the first of them, which is not in the version that is examined.
 - **Four sessions ran out of their hour.** Each heap does again every proof that came before, and with thirty or more proofs that takes most of a session.
 - **Things with a proof, by version, as built:** kit 0 (it has no table), handed whole 19, dealt out 40, not let go 56. This is what each version says of itself to its own gate. What the rule counts is what the two examiners see.
 
