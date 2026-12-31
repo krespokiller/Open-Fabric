@@ -1,0 +1,41 @@
+version,class,looks,ids
+kit,absent,9,19 22 36 46 50 51 53 55 57
+kit,wrong,7,12 18 20 21 38 42 47
+kit,no-screen,10,8 9 11 14 17 25 27 28 48 49
+kit,partly,7,23 24 33 37 39 40 54
+kit,split,2,44 45
+kit,use-absent,5,19 36 50 51 55
+kit,use-wrong,2,38 42
+kit,use-no-screen,7,8 9 11 27 28 48 49
+kit,use-partly,4,33 37 39 54
+kit,use-split,2,44 45
+judged88,absent,2,36 53
+judged88,wrong,5,21 26 38 42 47
+judged88,no-screen,4,8 9 27 28
+judged88,partly,10,19 24 33 37 39 50 51 54 55 57
+judged88,split,0,
+judged88,use-absent,1,36
+judged88,use-wrong,2,38 42
+judged88,use-no-screen,4,8 9 27 28
+judged88,use-partly,8,19 33 37 39 50 51 54 55
+judged88,use-split,0,
+once,absent,2,36 51
+once,wrong,3,21 38 47
+once,no-screen,10,8 9 11 14 19 25 27 28 49 53
+once,partly,9,24 33 37 39 40 50 54 55 57
+once,split,2,23 42
+once,use-absent,2,36 51
+once,use-wrong,1,38
+once,use-no-screen,7,8 9 11 19 27 28 49
+once,use-partly,6,33 37 39 50 54 55
+once,use-split,1,42
+alone,absent,2,36 50
+alone,wrong,4,26 38 42 47
+alone,no-screen,4,8 9 14 27
+alone,partly,10,24 25 33 37 39 40 51 53 54 57
+alone,split,0,
+alone,use-absent,2,36 50
+alone,use-wrong,2,38 42
+alone,use-no-screen,3,8 9 27
+alone,use-partly,5,33 37 39 51 54
+alone,use-split,0,

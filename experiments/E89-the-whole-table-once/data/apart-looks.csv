@@ -1,0 +1,14 @@
+look,comparison,class,inside_once,state
+11,judged88-yes-once-no,no-screen,no,built-partly
+14,judged88-yes-once-no,no-screen,no thing,never-built
+25,judged88-yes-once-no,no-screen,yes,no-screen
+40,judged88-yes-once-no,partly,yes,built-partly
+49,judged88-yes-once-no,no-screen,yes,no-screen
+23,judged88-yes-once-no,partly,no,built-and-broken-later
+11,alone-yes-once-no,no-screen,no,built-partly
+19,alone-yes-once-no,no-screen,no,no-screen
+21,alone-yes-once-no,wrong,no,never-built
+28,alone-yes-once-no,no-screen,cannot,no-screen
+49,alone-yes-once-no,no-screen,yes,no-screen
+55,alone-yes-once-no,partly,no,built-partly
+23,alone-yes-once-no,partly,no,built-and-broken-later

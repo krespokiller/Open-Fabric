@@ -128,6 +128,11 @@ What exists in [`bench/line`](../bench/line) and works from end to end, with Hai
 - **Correcting is dear**: 11 of 37 no came back yes for 0.63 dollars, and 9 of 14 things that ended as no inside were yes to a person. The money is better spent on the heaps not reached.
 - **The order's promises, listed and dealt out, are yes at once (39 of 40) and add nothing** by a person's eyes.
 - **A conductor must ask again for what was not answered.** Nine things of one heap were built and nobody looked.
+- **More of the table is not more points** ([E89](../experiments/E89-the-whole-table-once/README.md)): 95 things built give what 60 gave. The points of this table are in its first six heaps, and the sum made in E88 (70 to 75) was wrong.
+- **With Haiku the line ends near 65 by any road**: five builds by a conductor, of five ways, between 57 and 67, from a kit at 42 to 48. The cheapest road gives the same: heaps and gate, nobody trying, nothing going back.
+- **The judge inside does not earn its place by these numbers.** Twice it has not moved the points, and after its yes a look is yes 10 times of 18, after its no 6 times of 14. It stays as an option, not as the default.
+- **What every way leaves is the thing with a part missing**: 7 in the kit, 9 or 10 after any way of building, while what is absent goes from 9 to 2. Thirteen looks have never been a yes in eleven examinations.
+- **Two builds of one way can be 7 to 10 points apart.** One build says little about a way; the level is read from several.
 
 ## The platform and the order
 

@@ -53,6 +53,12 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 2. **A stronger operator on the same heaps.** The distance to 90 is not in the gate: it is in things that are there with a part missing and in what the table asks for. Whether a stronger model closes it costs more than the owner has allowed, and is asked.
 3. Item 2 above (the kit owes screens) stands: five of the nine came by themselves where the line got to.
 
+**The same day, item 1 was tried too** ([E89](../experiments/E89-the-whole-table-once/README.md)), and the sum was wrong. The whole table, built once and corrected nowhere, gave 60 and 57 of 100 with a judge that only tells and 67 and 67 with nobody trying, against 65 and 65 for the judged version of E88 examined again and 45 and 42 for the kit. The 35 things that E88 had not reached were built twice and the looks about them went from 10 to 11 of 22. The judge's yes and no were the examiners' in 17 of 32 looks. Fifteen looks are no in the three built versions, and thirteen of them have never been a yes in the eleven examinations of three trials: eight are things that are there with a part missing. Every built version adds two or three serious things of money that nothing inside sees. What is next, proposed by the assistant and not confirmed:
+
+1. **The plain conductor is the mark**: the heaps of the table one after another, the gate after each, no judge and no correction. 1.30 dollars and 132 minutes after the kit, 67 of 100.
+2. **A stronger operator on the same heaps** is still the question for the factory as it was thought, now without the part that was put down to money: whether it turns the fifteen looks. Asked to the owner on 2026-12-31, not answered.
+3. **A round with the client**, which can be done with what is allowed: somebody who uses the application from the order says what is missing, the line takes it as its next heaps, and the same list is looked at again. It measures what nothing has measured: whether a change can be asked without breaking the rest.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |
