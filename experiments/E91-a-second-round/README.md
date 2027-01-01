@@ -51,3 +51,10 @@ Also said, without a line: the gain of the second round next to the first (18 an
 - One application, one client. The client is a model that plays a person and reads the same order as the examiners (E90: thirteen of its thirty things asked what a look asks).
 - The client has now sat twice with this application. What it finds a third time is less than what a new person would.
 - With ten looks left, one look is 1.7 points, and the same code got a different mark in two to four looks of 60 when it was examined twice (E89, E90). A difference of two looks cannot be read.
+
+## 6. How the round went (2027-01-01, before any examiner or the client's sitting after had answered)
+
+- **The client** went on with the copy of its second sitting for 66 minutes and wrote 28 things: 11 said again from before (they cover 10 of its earlier things, one of which is now two), 14 about money and 2 about who may see or do what. It noted 20 things that it tried now and found right. It did not try renting on credit, the monthly cut-off and the suspension, what needs a bank to call, nor the release of a reservation at its hour.
+- **The round**: three heaps (ten, ten and eight), three sessions of Haiku, 34 minutes, US$0.46. The gate opened at the first try after each. The builder wrote "done" for the 28 and "left" for none.
+- **A fault of the assistant.** The round was started when the client's file held 27 things and the client had not ended; it then wrote the twenty-eighth. The conductor was stopped during the session of the first heap, whose ten things are the same in the finished list, and started again when that session had ended by itself; it took the heaps from the finished list. No session was cut and nothing was built twice.
+- From nothing, the version after two rounds: US$2.68 and 265 minutes of the line, and the client's sittings.
