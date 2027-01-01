@@ -36,7 +36,8 @@ export async function eyes(project, base, { out, most = 14 } = {}) {
       const kind = (p) => p.replace(/\/[^/]*\d[^/]*/g, '/#');
       while (next.length && seen.size < most) {
         const p = next.shift(); if (seen.has(kind(p))) continue; seen.add(kind(p)); where = `${who} ${device} ${p}`;
-        if (new URL(page.url()).pathname !== p) { await page.goto(base + p); await page.waitForTimeout(1200); }
+        // A link that hands over a file is not a page: the browser says that a download begins, and there is nothing to look at (E92: the conductor fell on an export).
+        if (new URL(page.url()).pathname !== p) { try { await page.goto(base + p); } catch (e) { if (/Download is starting/.test(e.message)) continue; throw e; } await page.waitForTimeout(1200); }
         for (const f of await look(page, `${who}-${device}${p.replace(/[^a-z0-9]+/gi, '-')}`.replace(/[^\p{L}\p{N}-]+/gu, '-'), { out, quiet: true, root: project })) found.push({ ...f, rule: f.rule === 'touch' && /wider than/.test(f.what) ? 'wide' : f.rule, where });
         looked.push(where);
         // What a button opens has no link, and nobody would look at it: each one that is not of a row and does not send anything is pressed.
