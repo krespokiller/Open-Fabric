@@ -93,6 +93,8 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 4. **Money and permissions as pieces that are right before any builder touches them**, tried against more inspectors: which of the two closes the gap for less.
 5. A second build of one application from nothing with the corrected conductor.
 
+**Item 4 was begun the same day** ([E96](../experiments/E96-a-ledger-and-who-may-in-the-kit/README.md)): a ledger and a piece for who may were written for the kit, and the first application is being built twice from one order and one table, with and without them. Its arm without them is also item 5.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |
