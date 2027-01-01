@@ -78,3 +78,20 @@ The client sat 21 minutes and said 30 things (8 of money, 4 of who may see or do
 **The first heap was not taken.** The gate stayed closed after the session and after its two mends, and the conductor did as it is written: it threw that work away and went on from the application as it was. The gate's own reports say why. After the session, one check of the application called the server at the port where the heaps had been built; this round runs at another, which was the assistant's choice of ports and not the client's matter. After the mends, the two checks of one thing (an answer that comes in by WhatsApp) failed: the application refuses such a message when no secret is set, and the gate runs the checks with no company outside connected, as on a first day. The session wrote a check that cannot pass there and did not move it to where the line does try such things.
 
 So ten things, the client's first ten, would be left unbuilt by a fault that is not in what the client asked. Nothing in sections 2 to 6 says what is done then. **Added now, by the assistant:** the things of a heap that is not taken are given to the line once more at the end of that round, as one more heap, with the same request and inside the same limit of dollars of the round (US$1.75 for all of it). If the gate stays closed again, they stay unbuilt and are counted so. The same holds for the second round. It is a change made after seeing how the building went and before any copy was examined or any thing was tried; the numbers of the round will say which sessions and dollars were of the second giving.
+
+## 9. What was built was lost, and it is built again (2027-01-01, before anything was examined)
+
+Two faults of the assistant, both about the machine and not about the line.
+
+**The round fell for lack of memory.** The applications, their builds and the databases of the trials live in the memory of the machine, and the copies and databases of trials that had ended were still there. During the gate of the second heap of the round the machine killed the gate's browser. What was left of ended trials was removed and the round was resumed with the same command.
+
+**Then the machine was restarted, and everything that lived in memory went with it**: the kit, the heaps, what there was of the first round, the copies set up for the examiners and the final versions of the first application. There was no copy on disk. What is kept: the order, the list of looks, the client's 30 things and notes, and the numbers written in sections 7 and 8. The client's things speak of an application that no longer exists, so they are of no use.
+
+So the trial is built again from the kit, with the same order, the same list, the same commands and the same rule. What changes, all of it written here before the new kit ended:
+
+- A new kit, a new table, new heaps, and a new client who sits at the new application. Sections 7 and 8 stay as the record of the build that was lost; its US$2.71 of Haiku (kit 0.52, table 0.07, heaps 1.75, the part of a round 0.37) and its client's sitting were spent and gave no number.
+- One port for the kit, the heaps and the rounds, so that a check that names a port does not close the gate for that alone (section 8).
+- What is built is copied to disk every three minutes, and modules and builds of ended sessions are removed while the line works.
+- What section 8 added stays: a heap that the gate does not take is given once more at the end of its round.
+
+Nothing of the lost build was examined, and the assistant read no answer of any examiner, because there was none. It did see how the lost build went through its gates, and that the client said 30 things of which 8 were of money.
