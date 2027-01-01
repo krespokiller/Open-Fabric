@@ -1,0 +1,13 @@
+look,kind,class,subclass,things
+8,use,never-said,reachable,
+24,outside,said-and-done,look-asks-more,910
+27,use,never-said,reachable,
+36,use,never-said,not-reachable-days,
+40,money,said-and-done,look-asks-more,923 1006 1007
+41,who,never-said,reachable,
+42,use,said-and-done,look-asks-more,907
+47,money,said-and-done,look-asks-more,908
+50,use,said-and-done,look-asks-more,921
+51,use,said-and-done,look-asks-more,921 922 1026
+54,use,said-and-done,look-asks-more,906 1001 1025
+57,money,never-said,not-reachable-days,

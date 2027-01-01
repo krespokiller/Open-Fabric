@@ -66,6 +66,12 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 3. **The station enters the line**: after the heaps, somebody with the order and a phone uses the application and says what is missing. A stronger model first, then the person who asked. It takes the judge's place.
 4. The request for a stronger builder is withdrawn until the rounds have said what they give.
 
+**On 2027-01-01 item 1 was tried** ([E91](../experiments/E91-a-second-round/README.md)): a second round with the same client gave no look, 83 and 82 of 100 before and 82 and 80 after. The client sees 24 of its 28 things done and five serious things of money were put right, with one look broken. Only 2 of its 28 things asked what a look asks. Of the eleven looks left, in seven the client had asked, saw it done, and the look asks for more than the client did. The line does what it is told and ends where its inspector ends. What is next, proposed by the assistant and not confirmed:
+
+1. **An inspector of another kind** on the same start: somebody who goes through the order sentence by sentence on the screens and says what part is not there. Compared with E91.
+2. Item 2 above goes on ([E92](../experiments/E92-the-form-on-another-application/README.md)), with a second round of the kind that item 1 supports.
+3. The stronger builder is not asked for: the causes say that the builder is not what is short.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |

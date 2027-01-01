@@ -201,6 +201,12 @@ Proposed by the assistant on the day that the owner asked to end in something th
 4. **What is not known, and decides whether this is a product**: whether a second round reaches 90; whether it holds on an application of another kind; what a person, who says less and less exactly than this client, gives; what the sittings cost in dollars. The first two can be tried with what is allowed. The third is the owner's.
 5. The request of 25 dollars for a stronger builder is withdrawn. If the rounds stop short of 90, it comes back with a number.
 
+**What E91 said (2027-01-01).** [E91](../experiments/E91-a-second-round/README.md) tried the first unknown of point 4 above. The table written beforehand gives "the rounds stop near 82 on this application; what is left needs a stronger builder or a person, and the request for a stronger builder comes back". Proposed by the assistant, not confirmed by the owner:
+
+1. **A second round of the same client does not reach 90**: 82 and 80 after it, 83 and 82 before.
+2. **The assistant does not follow the table in its last clause, and says so.** The reader's causes were not foreseen when the table was written: in seven of the eleven looks left, the builder did what the client asked, and the look asks for more. A stronger builder would be given the same words. What is short is an inspector who reads the whole order against the screens.
+3. **What can be said to the owner today about this form**: on one application, for about 2.2 dollars of the cheap operator and half an hour of the strong one, 82 of 100 on a list it has not seen, with four or five serious things of money left that nobody named. Whether the other eight points are worth a second kind of inspector, or are what the owner says when they sit down with it, is open.
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

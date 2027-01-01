@@ -1,0 +1,11 @@
+thing,class,versions_reported,found_by,e90_letter,put_right_by_round,asked_by_client_thing
+B,money,start,both,B,yes,1004
+C,money,start round,two,C,no,none
+H,money,start round,both,H,no,none
+M,money,start round,one,M,no,none
+X,money,start round,both,X,no,none
+T1,money,start,both,T,yes,1017
+T2,money,start round,both,T,no,none
+Z,money,start,one,none,yes,1012
+AA,money,start,one,none,yes,1002
+AB,money,start,one,none,yes,1003
