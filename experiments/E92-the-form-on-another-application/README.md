@@ -89,7 +89,7 @@ Two faults of the assistant, both about the machine and not about the line.
 
 So the trial is built again from the kit, with the same order, the same list, the same commands and the same rule. What changes, all of it written here before the new kit ended:
 
-- A new kit, a new table, new heaps, and a new client who sits at the new application. Sections 7 and 8 stay as the record of the build that was lost; its US$2.71 of Haiku (kit 0.52, table 0.07, heaps 1.75, the part of a round 0.37) and its client's sitting were spent and gave no number.
+- A new kit, a new table, new heaps, and a new client who sits at the new application. Sections 7 and 8 stay as the record of the build that was lost; at least US$2.71 of Haiku (kit 0.52, table 0.07, heaps 1.75, the round 0.37 until it fell; what the round spent after it was resumed went with its log) and its client's sitting were spent and gave no number.
 - One port for the kit, the heaps and the rounds, so that a check that names a port does not close the gate for that alone (section 8).
 - What is built is copied to disk every three minutes, and modules and builds of ended sessions are removed while the line works.
 - What section 8 added stays: a heap that the gate does not take is given once more at the end of its round.
