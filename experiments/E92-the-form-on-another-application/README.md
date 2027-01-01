@@ -110,3 +110,23 @@ Written as each step ends. Nothing is examined until the second round has ended.
 - **The second round**: the reader's 30 things in 3 heaps of ten, nobody tries them. 4 sessions of Haiku (3 heaps and 1 mend), 37 minutes, US$0.46. The gate opened after the first and the second heap and, after one mend, after the third (three of its people could not get in on a computer). No heap was left untaken.
 - **The second build in all**: 22 sessions of Haiku and the table, 353 minutes of sessions and gates, US$2.77 (kit 0.56, table 0.09, heaps 1.30, first round 0.36, second round 0.46), and three sittings of an Opus (client 12 minutes, its second sitting 8, reader 17) that are not counted in dollars. With the lost build, this trial has spent at least US$5.48 of Haiku.
 - **The reader's second sitting** (the same reader, a new copy of the version after the second round): of its 30 things, 27 yes and 3 no, the 3 done in part; 3 things that were right before and are wrong now. One of its yes carries a reservation that it wrote down.
+
+## 11. The score as it was written (2027-01-01)
+
+Two new examiners, four copies each under names that say nothing, the list of 60 looks. Examiner one took 63 minutes and examiner two 55. The score was written before anything was examined and counts a look only when both examiners could try it in the four versions.
+
+**A fault of the assistant in how the copies were set up, which the score shows**: the copies were started with the outside keys of the first application. This application names the key of its test bank otherwise, so in no copy could a bank's notice be signed, and the pages that tell an examiner how to get in did not give the key of the answers that come in by WhatsApp. Both examiners wrote "-" for the looks that need one or the other, as their page told them to, and did not go around it. 12 of the 60 looks fall out of the score for that: they are the looks of what comes from outside, which are among the hardest. So the numbers below are of 48 looks and are kinder than the list.
+
+| On 48 looks | Kit | Heaps | After the client's round | After the reader's round |
+| --- | --- | --- | --- | --- |
+| Examiner one | 41.7 | 64.6 | 77.1 | 91.7 |
+| Examiner two | 43.8 | 64.6 | 75.0 | 89.6 |
+
+- **Line 1, ninety**: not decided. One examiner has it above 90 and the other 0.4 below.
+- **Line 2, the two rounds add ten points or more to the heaps**: met, +27.1 and +25.0.
+- **Line 3, what the rounds break**: held. No look was yes after the heaps and no after the second round, with either examiner.
+- **Line 4, the sittings**: after the first round the client saw 20 of its 30 things, 66.7%, not decided; after the second round the reader saw 27 of its 30, 90%, met.
+- The examiners agree in 56 of 57, 53 of 53, 53 of 54 and 48 of 49 looks. Four looks are no in the four versions with both.
+- A slip that examiner one told itself: one search of text ran over the whole folder of the pages of addresses and showed it lines of the four pages of the other examiner's names. They are pages of the same four versions under other names.
+
+Because a fault of the setup took 12 looks out, the copies are started again with the keys that this application names, the examiners are told both keys, and each finishes the looks that it could not try. That is done after this score was seen, and it is reported beside it and not in its place.
