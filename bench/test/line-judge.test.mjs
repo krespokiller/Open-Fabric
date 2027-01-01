@@ -1,7 +1,7 @@
 // The conductor whose judge is not the builder (line/judge.mjs): what it reads of a plan, of what was answered, and how it deals the heaps.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { howOf, inTurn, verdictsOf } from '../line/judge.mjs';
+import { howOf, inTurn, undoneOf, verdictsOf } from '../line/judge.mjs';
 
 test('of a plan, the one who tries gets only the part that says how each person goes in', () => {
   const plan = '# Plan\n\n## Datos\n\ntabla rentals\n\n## Cómo entra cada persona\n\n| Yuliana | `yuliana` |\n\nEntrada en `/entrar`.\n\n## Dinero\n\nen pesos\n';
@@ -23,4 +23,15 @@ test('with two lists a heap is taken from each in turn, and the longer one goes 
   assert.deepEqual(heaps.map((h) => h.name), ['1-1', '2-1', '1-2', '1-3']);
   assert.deepEqual(heaps.map((h) => h.some.map((p) => p.n)), [[1, 2], [501, 502], [3, 4], [5]]);
   assert.deepEqual(inTurn([list(1, 3)], 10).map((h) => h.some.length), [3]);
+});
+
+test('what a builder says that it left is every number whose last line in DONE.md is not done, and a number with no line', () => {
+  const told = 'Regla que prevalece (2128): el pedido manda.\n\n2201. done: el valor se lee en pesos.\n2202. left: no se hizo en esta sesión; sigue por revisar.\n- **2203**. left: falta\n2204. done: nada\n2203. done: ahora sí\n2206. Done: nada\n';
+  const left = undoneOf(told, [2201, 2202, 2203, 2204, 2205, 2206]);
+  assert.deepEqual([...left.keys()], [2202, 2205]);
+  assert.equal(left.get(2202), 'no se hizo en esta sesión; sigue por revisar.');
+  assert.equal(left.get(2205), '');
+  assert.deepEqual([...undoneOf('', [1, 2]).keys()], [1, 2]);
+  // A number of another heap that is in the file is nobody's here, and a line that is done and then left is left.
+  assert.deepEqual([...undoneOf('501. done: a\n501. left: b\n777. left: c\n', [501]).keys()], [501]);
 });
