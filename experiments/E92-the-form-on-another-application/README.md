@@ -57,3 +57,7 @@ Also said, without a line: the four numbers next to those of the first applicati
 - One build of each step. Two builds of one way were 7 to 10 points apart in E89.
 - What the order asks from companies outside is tried with pretend ones, and what needs a signed notice from a payment company could not be tried by the examiners of E89 to E91.
 - The order is from 2026-12-27. What the owner said after that day about this idea is not in it.
+
+## 6. Changed on 2027-01-01, before any round of this trial began
+
+[E91](../E91-a-second-round/README.md) was scored after this record was written: on the first application a second round with the same client gave no look. So step 5 above will not be done as written. [E93](../E93-an-inspector-who-reads-the-order/README.md) tries, on the first application, a second round by an inspector who reads the order sentence by sentence. If its line 1 is met, the second round here is of that kind, by a new session that has not seen the application. If it is not met, there is no second round here, and lines 1 to 3 are read on the state after the first round. Line 4 is read on the rounds that are done. At this moment the kit of this trial is being built and nothing else of it exists.
