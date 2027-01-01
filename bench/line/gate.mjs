@@ -13,6 +13,7 @@ import { leftOf } from './promises.mjs';
 import { prove } from './proofs.mjs';
 import { eyes } from './eyes.mjs';
 import { world } from './world.mjs';
+import { SOUND } from './pieces/ledger/ledger.ts';
 
 const UNKEPT = 'Promises of the order that are not kept when they are tried', KEY = 'dev-admin-key', wait = (ms) => new Promise((go) => { setTimeout(go, ms); });
 /** The end of what a program said, which is where it says why it failed. */
@@ -36,6 +37,12 @@ export async function gate(project, admin, port, look, proofs, need = []) {
   const few = { PATH: process.env.PATH, HOME: '/nonexistent', NEXT_TELEMETRY_DISABLED: '1' };
   if (process.env.PLAYWRIGHT_BROWSERS_PATH) few.PLAYWRIGHT_BROWSERS_PATH = process.env.PLAYWRIGHT_BROWSERS_PATH; if (process.env.NODE_PATH) few.NODE_PATH = process.env.NODE_PATH;
   const env = { ...few, DATABASE_URL: empty(), ADMIN_KEY: KEY, BASE_URL: base }, scripts = JSON.parse(fs.readFileSync(path.join(project, 'package.json'), 'utf8')).scripts ?? {};
+  // An application that has the ledger of the line (pieces/ledger) is asked, after its data and its checks, whether its money adds up. It is the ledger that answers, not the builder.
+  const adds = () => {
+    const ask = (sql) => spawnSync('psql', [env.DATABASE_URL, '-AtXqc', sql], { encoding: 'utf8' });
+    if (ask("SELECT to_regclass('ledger_money') IS NOT NULL").stdout?.trim() !== 't') return;
+    const r = ask(SOUND); if (r.status !== 0 || r.stdout.trim()) fails.push({ step: 'The ledger does not add up', command: 'ledger/ledger.ts: sound(db)', said: r.stdout.trim() || r.stderr });
+  };
   const run = (step, args, minutes = 10) => {
     const r = spawnSync('npm', args, { cwd: project, env, encoding: 'utf8', timeout: minutes * 60000, maxBuffer: 1e8 }), good = r.status === 0;
     if (!good) fails.push({ step, command: `npm ${args.join(' ')}`, said: `${r.stdout ?? ''}\n${r.stderr ?? ''}${r.error ? `\n${r.error.message}` : ''}` });
@@ -71,7 +78,7 @@ export async function gate(project, admin, port, look, proofs, need = []) {
       if (fails.length) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });
     }); } finally { outside.stop(); for (const k of Object.keys(outside.env)) delete env[k]; }
     // The checks on a database of their own, with its data and nothing else. Until 2026-12-31 they ran on the one the proofs had used: with 56 proofs it had no machine left to rent, the checks failed there and nowhere else, and thirteen sessions looked for a fault that the application did not have (E87).
-    if (scripts.check) { env.DATABASE_URL = empty(); await start('It does not start on an empty database', async (said) => { const before = fails.length; if (run('The data does not go into an empty database', ['run', 'seed'])) run('The checks fail on a database that was empty', ['run', 'check'], 20); if (fails.length > before) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() }); }); }
+    if (scripts.check) { env.DATABASE_URL = empty(); await start('It does not start on an empty database', async (said) => { const before = fails.length; if (run('The data does not go into an empty database', ['run', 'seed'])) { run('The checks fail on a database that was empty', ['run', 'check'], 20); adds(); } if (fails.length > before) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() }); }); }
   }
   // At another port: an application had the port of the gate written in its start command, and only the gate could open it (E80).
   if (!fails.length) await start('It does not start again, on the database that it made and at the port that it is given', async () => {}, port + 400);
