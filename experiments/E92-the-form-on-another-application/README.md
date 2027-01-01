@@ -1,0 +1,59 @@
+# E92: the form, on another application, from nothing
+
+**Running.** Designed on 2027-01-01, before anything of it was built and before E91 was scored.
+
+| Field | Value |
+| --- | --- |
+| Status | `running`, exploratory |
+| Thesis | None: it asks whether what [E90](../E90-a-round-with-the-client/README.md) found is a form or a thing of one application |
+| Scope | An application of another kind than the one of E87 to E91, from the order that a conversation through the door left on 2026-12-27 for one of the owner's ideas. The business is not named here. Claude Code with Haiku builds; a stronger model plays the client |
+| Proposed by | The assistant: design, rule and recommendations. Not confirmed by the owner |
+| Controls | A list of 60 looks written for this trial from the order alone, by somebody who sees no application, in the form qualified in [E83](../E83-a-ruler-that-does-not-move/README.md); neither the assistant, nor the line, nor the client sees it. Two examiners who do not know which version is which. The four states of the application examined together by the same two |
+
+## 1. Why
+
+On one application, a build of Haiku went from 63 and 60 of 100 to 82 and 82 with one round in which somebody used it and said what was missing (E90). Everything before that, on the same application, had ended between 57 and 67. One application, one client and one round are not a form. Before anything is decided on it, it has to be seen from nothing on an application that nothing here was tuned on: other people, other money, other rules.
+
+## 2. What is done
+
+From nothing, in the order a factory would do it, every step with Haiku and each run under 3 dollars:
+
+1. **The kit** from the order (`bench/line/direct.mjs --way kit`), as in E87.
+2. **The table** of what has to hold, from the order (`bench/line/table.mjs`).
+3. **The heaps**: the plain conductor takes the table in heaps of ten, a session for each, the gate after it, nobody trying and nothing going back (`bench/line/judge.mjs --judge no`). US$2.50 at most, so that the whole table is reached if it is larger than the one of E89.
+4. **A first round**: a session of a stronger model plays the owner of this business with the order and a phone, no list, no code, no calls to the server. It says at most 30 things. The plain conductor takes them with the request of E90 (`--request round`).
+5. **A second round**: the same client goes on and says what is left, as in E91.
+
+## 3. How it is judged
+
+Two new examiners look at four copies under names drawn by lot: after the kit, after the heaps, after the first round and after the second. The same 60 looks, yes or no for each, what is serious and not in the list written apart, counts only in their closing words. A reader with no stake puts the causes in classes, counts the serious things and joins what the client said to the looks. The client's own sittings after each round are read beside them.
+
+## 4. Rule, fixed now
+
+In points of 100, on the looks that both examiners could try in the versions compared.
+
+| Line | Asked |
+| --- | --- |
+| 1. Ninety | After the second round, 90 or more with both examiners is met; under 85 with both is not met; anything else is not decided |
+| 2. The rounds give | After the second round − after the heaps: 10 or more with both. Within less than 5 points of 10 by either, or with the examiners on both sides, it is not decided |
+| 3. Nothing is broken | Looks that are yes after the heaps and no after the second round, with both examiners: 2 or fewer is held, 5 or more is not held, between is not decided |
+| 4. What was said is done | At the client's sitting after each round, yes in 70 of 100 of its things or more is met; 50 or fewer is not met; between is not decided |
+
+Also said, without a line: the four numbers next to those of the first application (kit 42 to 48, heaps 60 to 67, one round 82, two rounds as E91 says); each half of the list; the serious things apart, and how many each round puts right and adds; dollars, minutes and sessions of each step; how long the client sat.
+
+| What E92 says | What the assistant will recommend |
+| --- | --- |
+| 2 met and 1 met | The form holds on two applications of different kinds and reaches 90. The assistant will propose to the owner that the gate of the decision map for building the conductor is met in this form, and that the owner sits as the client of one of their own ideas, which is the one point of the definition that only they can give |
+| 2 met, 1 not met or not decided | The rounds are a form, and two of them stop short of 90 here. What is left is read by its causes: a third round, a stronger builder for what stays half done, or what the list asks and the client never says |
+| 2 not met | What E90 found was of that application or of that client. The line is where E89 left it |
+| 3 not held | Rounds break what worked on an application of this kind. Before anything else the line needs what protects it |
+
+**What the assistant expects:** the kit 40, the heaps 58, one round 75, two rounds 83. Its expectations were too high in E87, E88 and E89 and 9 points too low in E90.
+
+## 5. Limits known beforehand
+
+- The list is new. Its method was qualified on another business (E83), and this list has been looked at by nobody before the examiners. There is no anchor from an earlier trial for any of the four numbers.
+- The client is a model that plays a person and reads the same order as the author of the list. In E90 thirteen of its thirty things asked in substance what a look asks.
+- One build of each step. Two builds of one way were 7 to 10 points apart in E89.
+- What the order asks from companies outside is tried with pretend ones, and what needs a signed notice from a payment company could not be tried by the examiners of E89 to E91.
+- The order is from 2026-12-27. What the owner said after that day about this idea is not in it.
