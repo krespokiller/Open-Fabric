@@ -58,3 +58,7 @@ Also said, without a line: the start on the money list, which says how much mone
 - The money list is new and is looked at by nobody before the examiners. Its author and the inspector are models that read the same order.
 - The checker tries the four known things from notes written by other examiners. A thing that the notes do not say how to repeat cannot be judged.
 - What needs days to go by is prepared by the examiners in the database, as before.
+
+## 6. How it goes (2027-01-01, before anything was examined)
+
+- **The money list** was finished while the inspector was still sitting: 30 looks (6 of how a debt is born, 6 of what is paid, 4 of what comes back, 6 of what comes from the bank, 3 of the same number in every place, 5 of who may see or do), 26 of them grave. Its author found 10 places where the order can be read in two ways about money, and says that 5 looks (110, 116, 118, 119, 129) ask for what is evident and is not in the order's own words, against what its page asked. They are left in, and the score will be said with them and without them. That is decided now, before any answer exists.
