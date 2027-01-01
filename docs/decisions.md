@@ -220,6 +220,13 @@ Proposed by the assistant on the day that the owner asked to end in something th
 3. **The gate, as the assistant sees it**: met for building the conductor of this form, and not met for handing an application to somebody who will put money through it. The last version has two serious things of money and one of permissions that nobody named. The inspector who follows the money has to be in the form first.
 4. **What only the owner can say** is whether an application at this point is one they would use, and that is the next thing asked of them: to sit as the client of one of their ideas.
 
+**What E94 and E95 said (2027-01-01).** [E94](../experiments/E94-an-inspector-who-follows-the-money/README.md) tried the inspector who follows the money on the last version of E92, and [E95](../experiments/E95-the-line-keeps-its-word/README.md) a correction of the conductor that the builders' own notes pointed to. Proposed by the assistant, not confirmed by the owner:
+
+1. **The inspector of the money enters the form.** A list of money written from the order alone: 63 of 100 before and 90 after, for 33 cents of the cheap operator and 18 minutes of the strong one, nothing broken.
+2. **The conductor gives once more what a builder leaves.** It was in the request and not in the conductor. Every number from E87 to E94 was got without it and is a floor.
+3. **The condition that the assistant set for handing an application to somebody who moves money is not met, and the inspector of the money alone does not meet it.** The last version has 10 distinct serious things that two examiners found outside the lists, 4 of money and 4 of permissions, and they share only 2: there are more. A list at 90 and a list at 92 sit beside that.
+4. **What the gate for the conductor means now**: the form can be built as a thing on its own (kit, table, heaps that give again what is left, a client, a reader of the order, one who follows the money), and what it makes is an application for an ordinary day of work, not yet one to be trusted with money. Whether that is worth building now, or only after money and permissions are closed, is the owner's to say.
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

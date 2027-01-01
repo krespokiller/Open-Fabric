@@ -99,7 +99,7 @@ A reader with no stake, numbers only:
 By the table of section 4, row "1 met": *the correction stays in the conductor, and every number of E87 to E94 that came from the plain conductor is read as a floor*. Proposed by the assistant, not confirmed by the owner:
 
 1. **The correction stays.** Nine cents and six minutes built what 26 minutes of a round had left, with nothing broken. It is the cheapest gain found in this line, and it was the line's own promise.
-2. **The numbers before it are floors**: in E92, 18 of the 79 things of the order were left by their builders and never given again, so the 65 of 100 after the heaps was got with less than a fourth of the order unbuilt by the builders' own word.
+2. **The numbers before it are floors**: in E92, 18 of the 79 things of the order were left by their builders and never given again, so the 65 of 100 after the heaps was got with 18 of the 79 things unbuilt, by the builders' own word.
 3. **A count of serious things apart is not a ruler.** Two pairs of examiners wrote 2 and 10 for one version. It tells what somebody found, not what is there. What can be compared is the same pair on two versions at one sitting, as here.
 4. **The inspection has not closed.** After a client, a reader of the order and one who follows the money, with 90 of 100 on a list of money and 92 on a list of everything, two more pairs of eyes find 10 serious things and the arithmetic points to about 17. The form so far makes an application that works for its ordinary day; it does not yet make one that can be trusted with money or with who sees what. That takes more inspectors of other kinds, or pieces for money and permissions that are right before any builder touches them, and the assistant cannot say yet which.
 

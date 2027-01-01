@@ -85,6 +85,14 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 3. **The conductor as a thing on its own**, if the owner says that the gate is met: kit, table, heaps, client's round, reader's round, money's round.
 4. A second build of one application from nothing, to know how far two builds of this form are from each other.
 
+**The same day items 2 and part of 3 were tried** ([E94](../experiments/E94-an-inspector-who-follows-the-money/README.md), [E95](../experiments/E95-the-line-keeps-its-word/README.md)). An inspector who follows the money took a list of money from 63 to 90 of 100 for 33 cents, and put right none of the serious things that were already known. The builders' own notes showed that the plain conductor never gave a second time what a builder wrote down as left: 18 of 79 things in the heaps of E92, 9 of 30 in the round of E94. The conductor was corrected and the nine were built for 9 cents. Two more examiners then found 10 distinct serious things in that version. What is next, proposed by the assistant and not confirmed:
+
+1. **The owner sits as the client** of one of their ideas. Still the one thing only they can give.
+2. **An inspector of permissions**, who has the page of addresses and calls the server as each person who may not.
+3. **A stop rule for inspection**: rounds go on until two lookers who do not know of each other share most of what they find. Today they share 2 of 10.
+4. **Money and permissions as pieces that are right before any builder touches them**, tried against more inspectors: which of the two closes the gap for less.
+5. A second build of one application from nothing with the corrected conductor.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |
