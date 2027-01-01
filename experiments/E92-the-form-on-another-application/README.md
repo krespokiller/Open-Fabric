@@ -61,3 +61,9 @@ Also said, without a line: the four numbers next to those of the first applicati
 ## 6. Changed on 2027-01-01, before any round of this trial began
 
 [E91](../E91-a-second-round/README.md) was scored after this record was written: on the first application a second round with the same client gave no look. So step 5 above will not be done as written. [E93](../E93-an-inspector-who-reads-the-order/README.md) tries, on the first application, a second round by an inspector who reads the order sentence by sentence. If its line 1 is met, the second round here is of that kind, by a new session that has not seen the application. If it is not met, there is no second round here, and lines 1 to 3 are read on the state after the first round. Line 4 is read on the rounds that are done. At this moment the kit of this trial is being built and nothing else of it exists.
+
+## 7. How the building goes (2027-01-01, before anything was examined)
+
+- **The list**: 60 looks written from the order alone in 3 minutes by a session of a stronger model: 30 of ordinary use, 10 of money, 8 of who may do what, 7 of what comes from outside, 5 of who gets in; 42 grave. Its author noted 16 places where the order can be read in two ways. Nobody has looked at it since.
+- **The kit**: 6 sessions of Haiku, 61 minutes, US$0.52. The gate stayed closed after the first and the second session and opened after two mends and one. (The kit of the first application: 5 sessions, 76 minutes, US$0.52.)
+- **The table**: 33 things of the order crossed into 113 boxes, 101 to try, US$0.07. (The first application: 95.)

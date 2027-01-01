@@ -53,3 +53,9 @@ Also said, without a line: how many of the inspector's things ask what a look as
 - The list has now measured this application thirteen times. The assistant has not seen it, but it has seen its causes by class and has designed this trial from them.
 - The inspector and the author of the list both read the order sentence by sentence. That is the point of the trial, and also why a gain here says less about a person than about a method.
 - One look is 1.7 points, and the same code has moved by one to two looks between two examinations.
+
+## 6. How the round went (2027-01-01, before any examiner had answered)
+
+- **The inspector** took 18 minutes (36 actions). By its own count, made by hand and approximate, it went through 91 sentences of the order: 50 were there whole, 31 had a part missing, and 10 it could not try, because they need hours or days to go by or a customer with credit that the screens did not let it make. It wrote 29 things: 15 about money and 5 about who may see or do what. Four of them use a sample rental that it left returned.
+- **The round**: three heaps (ten, ten and nine), four sessions of Haiku with one mend for the gate, 42 minutes, US$0.42. The builder wrote "done" for the 29 and "left" for none.
+- From nothing, this version: US$2.64 and 273 minutes of the line, and the sittings of the client and of the inspector.
