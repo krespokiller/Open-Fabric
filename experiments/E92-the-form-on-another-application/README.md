@@ -95,3 +95,10 @@ So the trial is built again from the kit, with the same order, the same list, th
 - What section 8 added stays: a heap that the gate does not take is given once more at the end of its round.
 
 Nothing of the lost build was examined, and the assistant read no answer of any examiner, because there was none. It did see how the lost build went through its gates, and that the client said 30 things of which 8 were of money.
+
+## 10. The second build (2027-01-01)
+
+Written as each step ends. Nothing is examined until the second round has ended.
+
+- **The kit**: 5 sessions of Haiku, 109 minutes, US$0.56. The gate stayed closed after the first session and after its first mend (nobody could look at the screens), and opened after the second mend and after each of the two sessions that followed. (The lost kit: 6 sessions, 61 minutes, US$0.52.)
+- **The table**: the same 33 things of the order crossed into the same 113 boxes, and this time 79 to try, 16 the same as another and 18 nothing, US$0.09. The lost table said 101 to try from the same order. The table is made by one session of Haiku and its count moved by 22 between two makings: the heaps of this build have fewer things to build than those of the lost one, by chance of the table and by nothing that was chosen.
