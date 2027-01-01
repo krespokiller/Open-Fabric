@@ -75,3 +75,8 @@ Also said, without a line: the serious things apart in each arm, by class; how m
 - The pieces were designed after reading, by class, the faults of the other application. This application's exams (E87 to E93) were never read by the assistant beyond counts, but they are of the same line and the same operator.
 - The two new lists are looked at by nobody before the examiners.
 - The assistant wrote the pieces and designed the trial that judges them.
+
+## 7. How it goes (2027-01-01, before anything was examined)
+
+- **The two lists** were finished while the kits were being made, by an author who saw neither. Money: 30 looks (7 of how a debt is born, 7 of what is paid, 5 of what comes back, 6 of what comes from outside, 5 of the same number in every place), all 30 grave. Who may: 20 looks (4 of somebody doing what another kind may, 4 of what belongs to another of the same kind, 3 of access that ended, 7 of who approves or undoes, 2 of who is told), 17 grave. The author says that 13 of the 50 ask for what is evident and is not in the order's own words (210, 220, 224, 225, 226, 230, 305 to 310, 319), 7 more in part, and that 8 can be read in two ways. Decided now: lines 1 and 2 are scored on the whole lists, and said also without the 13.
+- Both kits were started at the same minute, on two ports, each with its own copy of the line.
