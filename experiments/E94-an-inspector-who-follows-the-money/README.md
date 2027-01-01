@@ -1,0 +1,60 @@
+# E94: an inspector who follows the money
+
+**Designed on 2027-01-01, before anything of it was built.** It decides whether a third inspector, who follows every peso of the order through the screens and plays the bank, finds and gets put right the serious things of money that two applications carried to the end of the line with nobody naming them.
+
+| Field | Value |
+| --- | --- |
+| Status | `designed`, exploratory |
+| Thesis | None: it tries what [E92](../E92-the-form-on-another-application/README.md) and [E93](../E93-an-inspector-who-reads-the-order/README.md) left open |
+| Scope | The second application (one of the owner's ideas, not named), from the version that E92 ended with. Claude Code with Haiku builds; a stronger model inspects |
+| Proposed by | The assistant: design, rule and recommendations. Not confirmed by the owner |
+| Controls | A list of 30 looks about money only, written for this trial from the order alone by somebody who sees no application, before the inspector sits; the list of 60 looks of E92; neither the assistant, nor the line, nor the inspector sees either. Two new examiners who do not know which version is which. The start examined again by them |
+
+## 1. Why
+
+At 92 of 100 the second application has two serious things of money and one of permissions that no list and no inspector named; the first application carried seven of money from 82 to 88. The line puts right what somebody names. A client uses the application and a reader goes through the order sentence by sentence; neither keeps an account of its own beside the application's, and neither can be the bank. Whether somebody who does both finds what is left, and whether the plain conductor then puts it right without breaking the rest, is the question.
+
+## 2. What is done
+
+1. **The start**: the last version of E92, after its two rounds.
+2. **The inspector**: a new session of a stronger model, which has not seen the application. It has the order, a phone, and the bank's side: it may send the bank's notices to the application, signed with the key of the test bank, and nothing else of the server. It follows each peso of the order from where it is born to where it ends, writes on its side what every place should show after each movement, and looks at every place as each person who can see it. It writes what is wrong with the money by the order, at most 30 things, in the form of the other inspectors'.
+3. **The round**: the plain conductor with the same request as the rounds of E90 to E93, heaps of ten, Haiku, US$1.75 at most, nobody tries them. A heap that the gate does not take is given once more at the end, inside the same dollars, as in E92.
+
+One thing changes against the rounds before: who looks and how.
+
+## 3. How it is judged
+
+- **The money list**: 30 looks, all of money, written from the order alone by an author who sees no application, in the form qualified in [E83](../E83-a-ruler-that-does-not-move/README.md), finished before the inspector hands anything back.
+- **The list of E92**: its 60 looks, for what the round breaks.
+- Two new examiners, the two versions (the start, and after the round) under names drawn by lot, 90 looks each, counts only in their closing words. The copies are started with the keys that this application names, and the examiners' pages give them, so that what comes from outside can be tried from the first sitting.
+- **The serious things known at the start**: the four that the examiners of E92 wrote apart for the last version (two of money, one of who sees or does what is not theirs, one other). After the exam, a checker who has their notes and no stake tries each of the four on a new copy of each version, the way the notes say to repeat it, and says for each: still there, or put right.
+- A reader with no stake classes the causes and joins what the inspector said to the looks and to the four.
+
+## 4. Rule, fixed now
+
+In points of 100, on the looks that both examiners could try in the two versions.
+
+| Line | Asked |
+| --- | --- |
+| 0. The ruler has not moved | On the 60 looks of E92, the start gets between 87 and 98 with both examiners (93 and 92 in E92) |
+| 1. The inspector gives, on the money list | Round − start: 10 or more with both is met (three looks of 30); 3.3 or less with both is not met (one look); anything else is not decided |
+| 2. What nobody named | Of the three serious things of money and permissions known at the start: two or more put right, by the checker, is met; none is not met; one is not decided |
+| 3. Nothing is broken | Looks from yes to no with both examiners, over the 90: 2 or fewer is held, 5 or more is not held |
+
+Also said, without a line: the start on the money list, which says how much money the two first inspectors leave unlooked; the serious things that the new examiners write apart in each version; how many of the inspector's things ask what a look of the money list asks; how many movements it followed and how many added up; dollars, minutes and sessions of the round; how long the inspector sat.
+
+| What E94 says | What the assistant will recommend |
+| --- | --- |
+| 1 met and 2 met, 3 held | The inspector who follows the money is the third round of the form. The assistant's condition for handing an application to somebody who moves money through it is met as far as a model can say |
+| 1 met, 2 not met | It finds money that is wrong and not the things that were known: following the money by the screens does not reach them. The assistant will look at what kind they are before proposing anything |
+| 1 not met | After a client and a reader, following the money by the screens adds nothing that a list of money sees. What is left is not a matter of who looks |
+| 3 not held | A round about money breaks what worked. The line needs what protects it before a third round is part of it |
+
+**What the assistant expects:** the start at 70 of 100 on the money list and 83 after the round; one of the three known things put right; one or two looks broken.
+
+## 5. Limits known beforehand
+
+- One application, one build, one inspector, one round. The first application's versions were lost with the machine (E92, section 9), so this cannot be tried on it.
+- The money list is new and is looked at by nobody before the examiners. Its author and the inspector are models that read the same order.
+- The checker tries the four known things from notes written by other examiners. A thing that the notes do not say how to repeat cannot be judged.
+- What needs days to go by is prepared by the examiners in the database, as before.
