@@ -1,10 +1,10 @@
 # E94: an inspector who follows the money
 
-**Designed on 2027-01-01, before anything of it was built.** It decides whether a third inspector, who follows every peso of the order through the screens and plays the bank, finds and gets put right the serious things of money that two applications carried to the end of the line with nobody naming them.
+**Reported on 2027-01-01.** Designed the same day, before anything of it was built. The result is in sections 7 and 8. It asked whether a third inspector, who follows every peso of the order through the screens and plays the bank, finds and gets put right the serious things of money that two applications carried to the end of the line with nobody naming them.
 
 | Field | Value |
 | --- | --- |
-| Status | `designed`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it tries what [E92](../E92-the-form-on-another-application/README.md) and [E93](../E93-an-inspector-who-reads-the-order/README.md) left open |
 | Scope | The second application (one of the owner's ideas, not named), from the version that E92 ended with. Claude Code with Haiku builds; a stronger model inspects |
 | Proposed by | The assistant: design, rule and recommendations. Not confirmed by the owner |
@@ -67,3 +67,32 @@ Also said, without a line: the start on the money list, which says how much mone
 - **Added before any answer exists**: the inspector sits a second time at a new copy of the version after the round and says yes or no to each of its 30 things, as the client and the reader did in E92. It has no line in the rule; it is said beside the lines.
 - **The checker of the four known things** (a new session with the notes of the examiners of E92, two new copies under names drawn by lot, 4 minutes): the four are still there in the start and the four are still there after the round. None was put right and none could not be told.
 - **The inspector's second sitting** (the same inspector, a new copy of the version after the round): of its 30 things, 21 yes and 9 no, one of the no done in part. Of the 13 that lost, invented or doubled money, 7 are yes and 6 are still no. Two movements that added up before no longer do, and one more fault of money turned up that it had not tried the first time.
+
+## 7. The score (2027-01-01)
+
+Two new examiners, 38 and 51 minutes, the two versions under names drawn by lot, 90 looks each, all of them tried by both in both versions. The copies had the keys of the bank and of WhatsApp from the first sitting.
+
+| | The start | After the round of the money |
+| --- | --- | --- |
+| Money list, 30 looks, examiner one | 63.3 (19) | 90.0 (27) |
+| Money list, 30 looks, examiner two | 63.3 (19) | 90.0 (27) |
+| The same without the 5 looks that its author flagged (25 looks), both | 68.0 (17) | 92.0 (23) |
+| List of E92, 60 looks, examiner one | 90.0 (54) | 91.7 (55) |
+| List of E92, 60 looks, examiner two | 93.3 (56) | 95.0 (57) |
+| The four serious things known at the start, by the checker | 4 there | 4 there |
+| The inspector's own 30 things | | 21 seen, 9 not |
+
+| Line | Result |
+| --- | --- |
+| 0. The ruler has not moved | **Held**: 90.0 and 93.3 on the 60 looks (93.3 and 91.7 in E92, with other examiners) |
+| 1. The inspector gives, on the money list | **Met**: +26.7 with both, eight looks of 30. Without the 5 flagged looks, +24.0 |
+| 2. What nobody named | **Not met**: of the three serious things of money and permissions known at the start, none was put right |
+| 3. Nothing is broken | **Held**: no look of the 90 went from yes to no with either examiner |
+
+- **The start on the money list is 63 of 100.** The version that two lists of everything put at 92 loses more than a third of the looks of a list that asks only about money, 10 of them grave. Ninety on a list of everything says little about the money.
+- By kind, at the start and after: what is paid and where it goes 2 and 5 of 6; the same number in every place 1 and 2 of 3; who may see or do 3 and 4 of 5; how a debt is born 5 and 6 of 6; what comes from the bank 5 and 6 of 6; what comes back 3 and 4 of 4. Grave: 16 and 23 of 26.
+- The examiners agree in 88 of 90 looks in each version. Each wrote serious things apart: 5 and 3 at the start, 2 and 2 after the round.
+- The round: 3 sessions, 26 minutes, US$0.33. The inspector: 18 minutes.
+- A slip that examiner one told itself: a search of text over the folder of the pages of addresses showed it cut lines of the other examiner's two pages. They are pages of the same two versions.
+
+**What the builders themselves said, read after the round and before this score.** The first heap held the ten things that the inspector put first. Its builder worked two and a half minutes, put right two, and wrote the other eight down as left; the builder of the second heap left one. The conductor marked the thirty as built and went on. That is a fault of the line and it is what [E95](../E95-the-line-keeps-its-word/README.md) is about: the 26.7 points above were got with 9 of the 30 things never given a second time.

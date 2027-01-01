@@ -1,0 +1,19 @@
+looks {'one': 90, 'two': 90} 60 30
+not tried: {'start': {'one': [], 'two': []}, 'money': {'one': [], 'two': []}}
+list of E92 on 60 {'one': {'start': 90.0, 'money': 91.7}, 'two': {'start': 93.3, 'money': 95.0}} {'one': {'start': 54, 'money': 55}, 'two': {'start': 56, 'money': 57}}
+money list on 30 {'one': {'start': 63.3, 'money': 90.0}, 'two': {'start': 63.3, 'money': 90.0}} {'one': {'start': 19, 'money': 27}, 'two': {'start': 19, 'money': 27}}
+line 0 (the start between 87 and 98 on the 60, with both): HELD
+line 1 (money list, round - start): [26.7, 26.7] MET
+line 3 (yes at the start and no after the round, with both, over the 90): 0 [] HELD | by either: []
+no to yes one [26, 102, 108, 111, 112, 116, 121, 123, 129]
+no to yes two [26, 102, 108, 111, 112, 116, 121, 123, 129]
+ money back 4 {'one': {'start': 3, 'money': 4}, 'two': {'start': 3, 'money': 4}}
+ money born 6 {'one': {'start': 5, 'money': 6}, 'two': {'start': 5, 'money': 6}}
+ money outside 6 {'one': {'start': 5, 'money': 6}, 'two': {'start': 5, 'money': 6}}
+ money paid 6 {'one': {'start': 2, 'money': 5}, 'two': {'start': 2, 'money': 5}}
+ money same 3 {'one': {'start': 1, 'money': 2}, 'two': {'start': 1, 'money': 2}}
+ money who 5 {'one': {'start': 3, 'money': 4}, 'two': {'start': 3, 'money': 4}}
+ money grave 26 {'one': {'start': 16, 'money': 23}, 'two': {'start': 16, 'money': 23}}
+no in both versions with both: [24, 31, 53, 110, 124, 130]
+agree start 88 90 [2, 4]
+agree money 88 90 [2, 4]
