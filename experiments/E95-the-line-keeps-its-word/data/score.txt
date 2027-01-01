@@ -1,0 +1,21 @@
+looks {'one': 90, 'two': 90} 60 30
+not tried: {'before': {'one': [], 'two': []}, 'after': {'one': [], 'two': []}}
+list of E92 on 60 {'one': {'before': 90.0, 'after': 90.0}, 'two': {'before': 93.3, 'after': 93.3}} {'one': {'before': 54, 'after': 54}, 'two': {'before': 56, 'after': 56}}
+money list on 30 {'one': {'before': 86.7, 'after': 86.7}, 'two': {'before': 90.0, 'after': 90.0}} {'one': {'before': 26, 'after': 26}, 'two': {'before': 27, 'after': 27}}
+line 2 (money list, after - before): [0.0, 0.0] NOT MET
+line 3 (yes before and no after, with both, over the 90): 0 [] HELD | by either: []
+no to yes one []
+no to yes two []
+ money back 4 {'one': {'before': 4, 'after': 4}, 'two': {'before': 4, 'after': 4}}
+ money born 6 {'one': {'before': 6, 'after': 6}, 'two': {'before': 6, 'after': 6}}
+ money outside 6 {'one': {'before': 6, 'after': 6}, 'two': {'before': 6, 'after': 6}}
+ money paid 6 {'one': {'before': 4, 'after': 4}, 'two': {'before': 5, 'after': 5}}
+ money same 3 {'one': {'before': 2, 'after': 2}, 'two': {'before': 2, 'after': 2}}
+ money who 5 {'one': {'before': 4, 'after': 4}, 'two': {'before': 4, 'after': 4}}
+ money grave 26 {'one': {'before': 22, 'after': 22}, 'two': {'before': 23, 'after': 23}}
+no in both versions with both: [4, 24, 31, 53, 110, 124, 130]
+agree before 87 90 [2, 44, 111]
+agree after 87 90 [2, 44, 111]
+line 1 (of the 9 left things, seen by the inspector): 8 MET | they were 3 at the second sitting
+of the 21 seen after the round of E94, still seen: 21 HELD
+all thirty: 26 yes
