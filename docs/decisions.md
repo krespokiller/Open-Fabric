@@ -207,6 +207,12 @@ Proposed by the assistant on the day that the owner asked to end in something th
 2. **The assistant does not follow the table in its last clause, and says so.** The reader's causes were not foreseen when the table was written: in seven of the eleven looks left, the builder did what the client asked, and the look asks for more. A stronger builder would be given the same words. What is short is an inspector who reads the whole order against the screens.
 3. **What can be said to the owner today about this form**: on one application, for about 2.2 dollars of the cheap operator and half an hour of the strong one, 82 of 100 on a list it has not seen, with four or five serious things of money left that nobody named. Whether the other eight points are worth a second kind of inspector, or are what the owner says when they sit down with it, is open.
 
+**What E93 said (2027-01-01).** [E93](../experiments/E93-an-inspector-who-reads-the-order/README.md) tried what the causes of E91 pointed to. Its table gives "the line has two inspectors; the second round of E92 is of this kind". Proposed by the assistant, not confirmed by the owner:
+
+1. **The first application is at 85 and 88 of 100** with the kit, the table in heaps, a round with a client and a round with a reader of the order: 2.64 dollars and four and a half hours of Haiku, and three sittings of a stronger model of about 18 minutes each, whose cost in dollars is not measured.
+2. **What moves the application at the end of the line is who inspects and how, not who builds.** A stronger builder has not been needed to go from 62 to 85 and 88.
+3. **It is not a result yet**: one application, measured fifteen times with one list, and the inspectors are models that read the same order as the author of the list. E92 is the trial that says whether it is a form.
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

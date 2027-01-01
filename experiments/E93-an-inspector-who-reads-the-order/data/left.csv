@@ -1,0 +1,10 @@
+look,kind,class,subclass,things
+8,use,never-said,reachable,
+19,use,said-and-done,not-built-right,1111
+24,outside,never-said,reachable,
+27,use,never-said,reachable,
+36,use,inspector-could-not-try,,
+40,money,said-and-done,look-asks-more,1114
+50,use,said-and-done,look-asks-more,1127
+54,use,said-and-done,look-asks-more,1103 1104
+57,money,inspector-could-not-try,,

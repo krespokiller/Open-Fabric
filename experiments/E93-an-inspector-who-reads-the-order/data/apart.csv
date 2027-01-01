@@ -1,0 +1,9 @@
+thing,class,versions_reported,found_by,earlier_letter,put_right_by_round,asked_by_inspector_thing
+B,money,start round,one,B,no,none
+C,money,start round,one,C,no,none
+H,money,start round,both,H,no,none
+M,money,start round,both,M,no,none
+T1,money,start round,one,T1,no,none
+Z,money,start,both,Z,yes,1105
+AC,money,start round,two,none,no,none
+AD,money,start round,one,none,no,none

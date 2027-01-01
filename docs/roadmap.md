@@ -72,6 +72,12 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 2. Item 2 above goes on ([E92](../experiments/E92-the-form-on-another-application/README.md)), with a second round of the kind that item 1 supports.
 3. The stronger builder is not asked for: the causes say that the builder is not what is short.
 
+**The same day item 1 was tried** ([E93](../experiments/E93-an-inspector-who-reads-the-order/README.md)): from the same start, an inspector who reads the order sentence by sentence against the screens gave 5 points with both examiners, 85 and 88 of 100, and broke no look. The first application now has its curve: kit 42 to 48, heaps 60 to 67, a round with the client 80 to 83, a round with the reader of the order 85 to 88, for 2.64 dollars of the cheap operator. Seven serious things of money that nobody named are in every version. What is next, proposed by the assistant and not confirmed:
+
+1. E92 to its end: the same form from nothing on another application.
+2. A third inspector, who follows the money, after E92.
+3. The examined copies are given the business's hour, so that a version that keeps its opening hours is not examined at night.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |

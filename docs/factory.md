@@ -139,6 +139,8 @@ What exists in [`bench/line`](../bench/line) and works from end to end, with Hai
 - **What somebody names gets put right, and what nobody names stays**, looks and serious things of money alike. The quality of what is handed over is the quality of who looks.
 - **A round with the same client gives once** ([E91](../experiments/E91-a-second-round/README.md)): 18 to 22 points the first time and none the second. The client goes on to things the list does not look at, and what it asked for and saw done is, in seven looks, less than the order says.
 - **The line ends where its inspector ends.** One who uses the application as its owner does not read the order sentence by sentence. That is another inspector, and it has not been tried.
+- **Two inspectors, for two things** ([E93](../experiments/E93-an-inspector-who-reads-the-order/README.md)). The one who uses the application as its owner finds what stops the work and money that is lost (18 to 22 points, five serious things put right a round). The one who reads the order sentence by sentence finds the part of a sentence that is missing (5 points from 82, where the owner sitting again gave none). Same builder, same request, same number of things: what changed was who looked.
+- **Money that nobody names stays**: seven serious things of it are in every version of the first application from 82 to 88. No inspector yet follows each peso.
 
 ## The platform and the order
 
