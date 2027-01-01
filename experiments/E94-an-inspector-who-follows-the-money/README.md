@@ -96,3 +96,33 @@ Two new examiners, 38 and 51 minutes, the two versions under names drawn by lot,
 - A slip that examiner one told itself: a search of text over the folder of the pages of addresses showed it cut lines of the other examiner's two pages. They are pages of the same two versions.
 
 **What the builders themselves said, read after the round and before this score.** The first heap held the ten things that the inspector put first. Its builder worked two and a half minutes, put right two, and wrote the other eight down as left; the builder of the second heap left one. The conductor marked the thirty as built and went on. That is a fault of the line and it is what [E95](../E95-the-line-keeps-its-word/README.md) is about: the 26.7 points above were got with 9 of the 30 things never given a second time.
+
+## 8. Causes, and what the assistant recommends
+
+A reader with no stake, who sees the lists, the things and the notes and reports numbers only:
+
+- **Every look that turned had been asked by the inspector**: 9 of 9 (8 of the money list and one of the 60), seven by a thing of their own and two by one thing that names a fault common to several movements. Nothing came along by itself.
+- **Of the 11 looks of money that were no at the start, the inspector's things covered 8, one in part, and 2 not**: one of those two is the look that its author says is not in the order's own words, and the other needs days to go by, which the inspector could not try. The three that stay no: those two, and one that a thing asked in part and whose builder wrote done while describing the contrary of the thing.
+- **The list sees a quarter of what the inspector found**: 7 of its 30 things ask what some look asks, 23 ask what no look of either list asks.
+- **The serious things that the new examiners wrote apart**: 5 distinct at the start and 2 after the round. The 3 that went had all been named by the inspector. Of the 2 that stay, one was named and its builder left it (E95 gives it again), and one was named by nobody. No examiner wrote a new one after the round; the inspector, at its second sitting, wrote two movements broken by the round, and both examiners' notes on one look record an exposure that is only in the later version.
+- **The four known from E92**: the inspector named none of the two of money, which the reader classes as visible on the screens and not tried. It named the one of permissions in part; the reader says that thing shows mostly to somebody who calls the server directly, which the inspector's page forbade. It used the fourth on the screen and did not call it wrong.
+- **Of the inspector's 9 no after the round**: 6 are things that their builder had left, and 3 are things that their builder wrote as done.
+- No examiner's note names which version is the later, and no answer rests on a comparison.
+
+By the table of section 4, this is the row "1 met, 2 not met": *it finds money that is wrong and not the things that were known*. What the assistant reads in it, proposed and not confirmed by the owner:
+
+1. **The inspector who follows the money belongs in the form.** For 33 cents of Haiku and 18 minutes of a stronger model it took a list of money from 63 to 90 and three of five serious things away, and broke no look. Nothing else tried in this repository has given as much on money.
+2. **No single inspector is the guard.** It wrote 30 things in 18 minutes and did not try two faults of money that were on the screens. Each inspector so far finds a part: the client a third of the looks that were no, the reader half, this one 8 of 11 on its own matter and none of the two that others had seen. What an application is handed over with is what the sum of its inspectors looked at.
+3. **One kind of fault is outside what a person at the screens can see**: somebody who calls the server with the addresses as a person who may not. The examiners try it and no inspector so far may. An inspector of permissions who has the page of addresses is the next one to try.
+4. **A list of everything does not measure money.** 92 of 100 on the list of E92 and 63 of 100 on a list of money are the same version. A ruler for an application that moves money needs its own looks of money.
+5. **A builder's done is not a fact**: 3 of 21 things written as done were not there for the inspector, and 3 of 9 written as left were.
+
+## 9. Limits
+
+- One application, one build, one inspector, one round, two examiners who are the same kind of model. The money list was used here for the first time; two of its looks can be answered in two ways by one examiner and five by the other.
+- The start was examined by other examiners in E92 and by these here: 93.3 and 91.7 there, 90.0 and 93.3 here.
+- The checker tried the four known things from the notes of other examiners, in four minutes.
+- The inspector sent about 60 notices as the bank to find the words of the test bank, because the application's page of addresses does not give them. They stayed in its copy and not in any examined copy.
+- Nine of the thirty things were never given a second time (section 7), so the round's number is a floor for what the inspector's things are worth.
+
+Data: [`data/looks.csv`](data/looks.csv), [`data/score.txt`](data/score.txt), [`data/score.py`](data/score.py). The lists, the notes and the inspector's things are not published: they speak of an idea of the owner.
