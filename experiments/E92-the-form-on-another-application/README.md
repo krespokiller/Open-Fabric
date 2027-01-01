@@ -1,10 +1,10 @@
 # E92: the form, on another application, from nothing
 
-**Running.** Designed on 2027-01-01, before anything of it was built and before E91 was scored.
+**Reported on 2027-01-01.** Designed the same day, before anything of it was built and before E91 was scored. The result is in sections 11 to 13.
 
 | Field | Value |
 | --- | --- |
-| Status | `running`, exploratory |
+| Status | `reported`, exploratory |
 | Thesis | None: it asks whether what [E90](../E90-a-round-with-the-client/README.md) found is a form or a thing of one application |
 | Scope | An application of another kind than the one of E87 to E91, from the order that a conversation through the door left on 2026-12-27 for one of the owner's ideas. The business is not named here. Claude Code with Haiku builds; a stronger model plays the client |
 | Proposed by | The assistant: design, rule and recommendations. Not confirmed by the owner |
@@ -130,3 +130,77 @@ Two new examiners, four copies each under names that say nothing, the list of 60
 - A slip that examiner one told itself: one search of text ran over the whole folder of the pages of addresses and showed it lines of the four pages of the other examiner's names. They are pages of the same four versions under other names.
 
 Because a fault of the setup took 12 looks out, the copies are started again with the keys that this application names, the examiners are told both keys, and each finishes the looks that it could not try. That is done after this score was seen, and it is reported beside it and not in its place.
+
+## 12. The score on the whole list (2027-01-01, after section 11 was published)
+
+The eight copies were started again on the same data with the keys that this application names, each examiner's pages were given both keys, and each examiner did again the looks it had not been able to try and those it had answered by another way for lack of a key: 16 looks each, about 10 minutes. Every look now has an answer from both examiners in the four versions. This was done after the score of section 11 was seen.
+
+| On 60 looks | Kit | Heaps | After the client's round | After the reader's round |
+| --- | --- | --- | --- | --- |
+| Examiner one | 40.0 | 65.0 | 75.0 | 93.3 |
+| Examiner two | 41.7 | 65.0 | 73.3 | 91.7 |
+| The first application (E89 to E93) | 42 to 48 | 60 to 67 | 80 to 83 | 85 to 88 |
+| What the assistant expected | 40 | 58 | 75 | 83 |
+
+| Line | As it was written, on 48 | On the whole list, 60 |
+| --- | --- | --- |
+| 1. Ninety | **Not decided**: 91.7 and 89.6 | **Met**: 93.3 and 91.7 |
+| 2. The rounds give | **Met**: +27.1 and +25.0 | **Met**: +28.3 and +26.7 |
+| 3. Nothing is broken | **Held**: 0 looks | **Held**: 0 looks |
+| 4. What was said is done | Client 20 of 30, **not decided**; reader 27 of 30, **met** | the same |
+
+**One answer of the second sitting is a second reading and not the key.** One look went from no to yes in the last version with both examiners. A reader of their notes says that the first no rested on a fault that has nothing to do with the key, that the fault is still there, and that both examiners wrote it apart the second time, as their page tells them to do with what is bad beside what a look asks. If that look is left at no, the last version is at 91.7 and 90.0: line 1 is met at its edge. The other 15 looks follow from the key or did not change.
+
+**Each half of the list.**
+
+| Both examiners agree except where two numbers are given | Kit | Heaps | Client's round | Reader's round |
+| --- | --- | --- | --- | --- |
+| Ordinary use (30 looks) | 36.7 | 43.3 | 56.7 | 90.0 |
+| When things go wrong (30 looks) | 43.3 and 46.7 | 86.7 | 93.3 and 90.0 | 96.7 and 93.3 |
+| Grave (42 looks) | 40.5 and 42.9 | 71.4 | 78.6 and 76.2 | 95.2 and 92.9 |
+
+The heaps build the rules and hardly the use: 40 to 43 points of what happens when things go wrong and 7 of ordinary use. The rounds build the use: 47 points of it, and 7 to 10 of the other half.
+
+**Where the points of the rounds come from** (a reader who sees the list and the things, and reports numbers only). Of the 21 looks that were no after the heaps, the client's 30 things asked for what 12 of them look at, the reader's 30 for 15, and neither for 3. The client's round turned 6 looks and all 6 had been asked by the client. The reader's round turned 11, 10 of them asked by the reader. No look turned the other way in any step, with either examiner. Of the looks that are no at the end (4 with both examiners and 1 more with one): two were asked by nobody, and in one of them the order is not clear; two were asked and built in part; in one the examiners read the look differently.
+
+**What the list does not see.**
+
+- **Serious things apart, in the last version: 4** (3 found by both examiners): 2 of money, 1 of somebody who sees or does what is not theirs, 1 other. None is new in the second round. Three come from the heaps and one from the first round. Two were asked by nobody; one was made easier to reach by a thing that the second round built; one was asked by the client and put right in part. The heaps had 6; 3 of them are no longer reported, and the reader of the order says that one of those 3 remains in part.
+- **What the rounds broke, as who sat saw it: 5 things** (2 after the first round, 3 after the second; 2 of money, 2 of who may see or do what, 1 of use). The list looks at all five places and its answers there are yes: the look asks one thing and the break is beside it. Line 3 holds on the list, and the list is not a full guard against what a round breaks.
+- **The client's 10 no after its round**: the list looks at 8 of them. In 5 the examiners also say no for that version, and the second round then put all 5 right. In 3 the examiners say yes where the client says no.
+
+**Sessions, minutes and dollars** are in section 10: US$2.77 of Haiku and 353 minutes for the second build, against US$2.64 and 273 minutes for the first application, and three sittings of a stronger model of 8 to 17 minutes. From the start of the kit to the end of the second round, with the sittings, 6 hours and 52 minutes by the clock.
+
+## 13. What it says, and what the assistant recommends
+
+By the table of section 4, written before anything was built:
+
+- **Line 2 is met either way**: the rounds are a form. On a second application, of another kind, from nothing, a round with a client and a round with a reader of the order add 27 to 28 points to what the heaps leave, and no look is lost. The first application went from 60 to 67 after the heaps to 85 to 88 after its two rounds.
+- **Line 1 is not decided by the score as it was written and is met on the whole list.** The assistant reads it as: two rounds reach 90 on this application, by 0 to 3 points, in one build, on a measurement that had to be completed after a fault of its own setup. It is not the same as a clear 90.
+- The row of the table for "2 met and 1 met" says: *the form holds on two applications of different kinds and reaches 90; the assistant will propose to the owner that the gate of the decision map for building the conductor is met in this form, and that the owner sits as the client of one of their own ideas*. The assistant proposes that, with what follows said beside it.
+
+**What stands against calling it done** (proposed by the assistant, not confirmed by the owner):
+
+1. **A version at 92 of 100 still has two serious things of money and one of permissions that no list and no inspector named.** It was so on the first application (seven of money from 82 to 88) and it is so here. The line puts right what somebody names. The inspector who follows the money is not an extra: without it the form hands over applications that lose or invent money in ways nobody looked for.
+2. **A round breaks things that the list does not see**: five in two rounds here. The gate and the list both let them through. What protects a round is still the next inspector.
+3. **It is one build of each step.** Two builds of one way were 7 to 10 points apart in E89, and here the table of the lost build said 101 things and the table of this one 79 from the same order. A second build could land at 85 or at 95.
+4. **The inspectors and the author of the list are models that read the same order.** What the owner would say at the phone is not in any of these numbers. That is the point of the definition that only the owner can give.
+5. **The first half of the line is weak at ordinary use**: after the kit and the heaps, 43 of 100 of what a person does on an ordinary day works, and the two inspectors are what carry it to 90. The line leans on its inspectors more than on its pieces.
+
+**Next, proposed by the assistant:**
+
+1. The owner sits as the client of one of their ideas, on the version that this trial ended with or on a new one, and says what is missing. That is a round like the first of this trial, with the person in the place of the model.
+2. The inspector who follows the money, tried on the two final versions that exist, before any new application is built.
+3. The conductor as a thing on its own (kit, table, heaps, client's round, reader's round, money's round), since the form has now held twice. Whether that gate is met is the owner's to say.
+
+## 14. Limits
+
+- One build of each step, one application, one client, one reader, two examiners. Everything built before 09:27 UTC was lost and built again (section 9); the numbers are of the second build.
+- The score on the whole list was completed after the score as written was seen (sections 11 and 12), because of a fault of the assistant's setup. One of its answers is a second reading.
+- The examiners prepared some looks in the databases (a rate, a price and a deposit that the list names), in the same way in the versions that have the thing.
+- Examiner one saw, by a slip of its own, lines of the pages of addresses of the other examiner's copies. The client opened screens by typing their address in its second sitting.
+- The examiners agree in 59 of 60 looks in three versions and 60 of 60 in one. They are the same kind of model and read the same list.
+- The sittings of the stronger model are counted in minutes and tokens, not in dollars.
+- The list is new and was looked at by nobody before the examiners: both found looks that can be answered in two ways (6 and 11 of 60 at the first sitting).
+
+Data: [`data/looks.csv`](data/looks.csv) and [`data/score.txt`](data/score.txt) (the whole list), [`data/looks-as-written.csv`](data/looks-as-written.csv) and [`data/score-as-written.txt`](data/score-as-written.txt) (section 11), [`data/score.py`](data/score.py). The list, the examiners' notes and the things said by the client and the reader are not published: they speak of an idea of the owner.

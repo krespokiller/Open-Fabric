@@ -213,6 +213,13 @@ Proposed by the assistant on the day that the owner asked to end in something th
 2. **What moves the application at the end of the line is who inspects and how, not who builds.** A stronger builder has not been needed to go from 62 to 85 and 88.
 3. **It is not a result yet**: one application, measured fifteen times with one list, and the inspectors are models that read the same order as the author of the list. E92 is the trial that says whether it is a form.
 
+**What E92 said (2027-01-01).** [E92](../experiments/E92-the-form-on-another-application/README.md) built the form from nothing on an application of another kind. Its table, written before anything was built, gives for "the rounds give, and ninety is met": *the form holds on two applications of different kinds and reaches 90; the assistant proposes to the owner that the gate for building the conductor is met in this form, and that the owner sits as the client of one of their own ideas*. Proposed by the assistant, not confirmed by the owner:
+
+1. **The form holds twice.** Kit, table in heaps, a round with a client, a round with a reader of the order: 85 to 88 on the first application and 92 to 93 on the second, for 2.64 and 2.77 dollars of the cheap operator and four and a half to six hours of it, with no look lost by any round.
+2. **Ninety is reached here at its edge, not clearly.** The score as it was written could not try 12 looks, by a fault of the assistant's setup, and left ninety not decided (91.7 and 89.6). Completed, it is 93.3 and 91.7, or 91.7 and 90.0 if one answer that is a second reading is left out. It is one build.
+3. **The gate, as the assistant sees it**: met for building the conductor of this form, and not met for handing an application to somebody who will put money through it. The last version has two serious things of money and one of permissions that nobody named. The inspector who follows the money has to be in the form first.
+4. **What only the owner can say** is whether an application at this point is one they would use, and that is the next thing asked of them: to sit as the client of one of their ideas.
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

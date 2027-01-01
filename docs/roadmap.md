@@ -78,6 +78,13 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 2. A third inspector, who follows the money, after E92.
 3. The examined copies are given the business's hour, so that a version that keeps its opening hours is not examined at night.
 
+**On 2027-01-01 item 1 ended** ([E92](../experiments/E92-the-form-on-another-application/README.md)): the same form from nothing on an application of another kind, with a new list and new examiners. Kit 40 and 42 of 100, heaps 65 and 65, the client's round 75 and 73, the reader's round 93 and 92, for 2.77 dollars of the cheap operator and no look lost. The rounds are a form: 27 to 28 points here, on a second application. Ninety is met on the whole list and not decided on the score as it was first written, after a fault of the assistant's setup took 12 looks out. Two serious things of money and one of permissions that nobody named are in the last version, and the rounds broke five things that the list does not see. What is next, proposed by the assistant and not confirmed:
+
+1. **The owner sits as the client** of one of their ideas and says what is missing: the point of the definition that only they can give.
+2. **The inspector who follows the money**, tried on the two final versions that exist.
+3. **The conductor as a thing on its own**, if the owner says that the gate is met: kit, table, heaps, client's round, reader's round, money's round.
+4. A second build of one application from nothing, to know how far two builds of this form are from each other.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |

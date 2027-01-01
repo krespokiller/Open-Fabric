@@ -1,0 +1,47 @@
+looks {'one': 60, 'two': 60}
+not tried: {'kit': {'one': [], 'two': []}, 'heaps': {'one': [], 'two': []}, 'round1': {'one': [], 'two': []}, 'round2': {'one': [], 'two': []}}
+
+whole list (60 looks, 60 tried in the four by both): {'one': {'kit': 24, 'heaps': 39, 'round1': 45, 'round2': 56}, 'two': {'kit': 25, 'heaps': 39, 'round1': 44, 'round2': 55}}
+  round2 - heaps on 60: [('one', 93.3, 65.0, 28.3), ('two', 91.7, 65.0, 26.7)] -> MET
+  round1 - heaps on 60: [('one', 75.0, 65.0, 10.0), ('two', 73.3, 65.0, 8.3)] -> NOT DECIDED
+  round2 - round1 on 60: [('one', 93.3, 75.0, 18.3), ('two', 91.7, 73.3, 18.3)] -> MET
+  heaps - kit on 60: [('one', 65.0, 40.0, 25.0), ('two', 65.0, 41.7, 23.3)] -> MET
+
+use (30 looks, 30 tried in the four by both): {'one': {'kit': 11, 'heaps': 13, 'round1': 17, 'round2': 27}, 'two': {'kit': 11, 'heaps': 13, 'round1': 17, 'round2': 27}}
+  round2 - heaps on 30: [('one', 90.0, 43.3, 46.7), ('two', 90.0, 43.3, 46.7)] -> MET
+  round1 - heaps on 30: [('one', 56.7, 43.3, 13.3), ('two', 56.7, 43.3, 13.3)] -> NOT DECIDED
+  round2 - round1 on 30: [('one', 90.0, 56.7, 33.3), ('two', 90.0, 56.7, 33.3)] -> MET
+  heaps - kit on 30: [('one', 43.3, 36.7, 6.7), ('two', 43.3, 36.7, 6.7)] -> NOT DECIDED
+
+when things go wrong (30 looks, 30 tried in the four by both): {'one': {'kit': 13, 'heaps': 26, 'round1': 28, 'round2': 29}, 'two': {'kit': 14, 'heaps': 26, 'round1': 27, 'round2': 28}}
+  round2 - heaps on 30: [('one', 96.7, 86.7, 10.0), ('two', 93.3, 86.7, 6.7)] -> NOT DECIDED
+  round1 - heaps on 30: [('one', 93.3, 86.7, 6.7), ('two', 90.0, 86.7, 3.3)] -> NOT DECIDED
+  round2 - round1 on 30: [('one', 96.7, 93.3, 3.3), ('two', 93.3, 90.0, 3.3)] -> NOT MET
+  heaps - kit on 30: [('one', 86.7, 43.3, 43.3), ('two', 86.7, 46.7, 40.0)] -> MET
+
+grave (42 looks, 42 tried in the four by both): {'one': {'kit': 17, 'heaps': 30, 'round1': 33, 'round2': 40}, 'two': {'kit': 18, 'heaps': 30, 'round1': 32, 'round2': 39}}
+  round2 - heaps on 42: [('one', 95.2, 71.4, 23.8), ('two', 92.9, 71.4, 21.4)] -> MET
+  round1 - heaps on 42: [('one', 78.6, 71.4, 7.1), ('two', 76.2, 71.4, 4.8)] -> NOT DECIDED
+  round2 - round1 on 42: [('one', 95.2, 78.6, 16.7), ('two', 92.9, 76.2, 16.7)] -> MET
+  heaps - kit on 42: [('one', 71.4, 40.5, 31.0), ('two', 71.4, 42.9, 28.6)] -> MET
+
+points on 60 {'one': {'kit': 40.0, 'heaps': 65.0, 'round1': 75.0, 'round2': 93.3}, 'two': {'kit': 41.7, 'heaps': 65.0, 'round1': 73.3, 'round2': 91.7}}
+line 1 (90 with both after the second round): MET
+line 2 (second round - heaps, 10 or more with both), on 60 [28.3, 26.7] MET
+line 3 (yes after heaps and no after the second round, with both): 0 [] HELD | by either: []
+to 90: {'one': {'kit': 50.0, 'heaps': 25.0, 'round1': 15.0, 'round2': -3.3}, 'two': {'kit': 48.3, 'heaps': 25.0, 'round1': 16.7, 'round2': -1.7}}
+heaps yes & kit no one [32, 33, 34, 35, 37, 39, 40, 42, 43, 47, 48, 49, 50, 51, 52] | reverse []
+heaps yes & kit no two [32, 33, 34, 35, 37, 39, 40, 42, 43, 47, 48, 49, 51, 52] | reverse []
+round1 yes & heaps no one [27, 28, 29, 31, 36, 55] | reverse []
+round1 yes & heaps no two [27, 28, 29, 36, 55] | reverse []
+round2 yes & round1 no one [7, 10, 11, 13, 14, 17, 18, 23, 25, 41, 44] | reverse []
+round2 yes & round1 no two [7, 10, 11, 13, 14, 17, 18, 23, 25, 41, 44] | reverse []
+round2 yes & heaps no one [7, 10, 11, 13, 14, 17, 18, 23, 25, 27, 28, 29, 31, 36, 41, 44, 55] | reverse []
+round2 yes & heaps no two [7, 10, 11, 13, 14, 17, 18, 23, 25, 27, 28, 29, 36, 41, 44, 55] | reverse []
+no in the four with both: [4, 24, 26, 53]
+agree kit 59 60 [50]
+agree heaps 60 60 []
+agree round1 59 60 [31]
+agree round2 59 60 [31]
+line 4, sitting after the first round: 20 of 30 66.7 NOT DECIDED
+line 4, sitting after the second round: 27 of 30 90.0 MET
