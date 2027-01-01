@@ -58,3 +58,8 @@ The conductor was corrected the same day: without a judge, it reads `DONE.md` af
 - One application, one build, 9 things. The inspector who answers is the one who wrote the things.
 - The start is not the same as E94's start, so its numbers are set beside those of E94 and not in their place.
 - How many of the 18 things left in the heaps of E92 were later built by a round is not known, and this trial does not go back to them.
+
+## 6. How it goes (2027-01-01, before anything was examined)
+
+- **The build**: the 9 things in one heap, with what their builders had written when they left them. 1 session of Haiku, 6 minutes, US$0.09. The gate opened at once. By the builder's own word in `DONE.md` the 9 are done and none is left again; it says that it proved them by calling the server and did not walk the screens for any of them.
+- The inspector sits a third time and does its 30 things again, and two new examiners look at the version before and the version after with the two lists.
