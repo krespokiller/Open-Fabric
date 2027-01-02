@@ -91,7 +91,7 @@ Also said, without a line: the serious things apart in each arm, by class; how m
 | Heaps: sessions, minutes, dollars | 12, 170, 2.01 | 16, 226, 1.74 |
 | The gate stayed closed in the heaps | 1 time | 4 times |
 | Of them, for the ledger not adding up | does not apply | 0 |
-| Things that their builder said it left, at the first deal | 17 | 27 |
+| Things that their builder said it left, at the first deal | 16 | 29 |
 | Things left after they were dealt again | 2 of 89 | 14 of 89 |
 | Whole arm: minutes, dollars | 226, 2.53 | 292, 2.42 |
 
