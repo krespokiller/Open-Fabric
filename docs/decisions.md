@@ -235,6 +235,14 @@ Proposed by the assistant on the day that the owner asked to end in something th
 4. **The condition for handing an application to somebody who moves money is still not met**: 9 and 11 distinct serious things outside the lists in the two arms. The ledger takes the ones of money from 10 of 11 to 5 of 9 and does not end them.
 5. **What the assistant would decide with this**, if it were the owner's chair: go on by pieces for what is the same in every business and serious when wrong (money first, then the notices from outside that already are a piece), each with a station that refuses work done beside it, and keep inspectors for what is of each business. Not yet build the conductor as a thing on its own.
 
+**What E97 said (2027-01-02).** [E97](../experiments/E97-the-ledger-finished-and-a-gate-for-the-second-book/README.md) built the first application a third time, with the ledger finished and its builders told that money is only in it. Proposed by the assistant, not confirmed by the owner:
+
+1. **The gain of a ledger in the kit repeats with two more examiners, smaller: +13 and +10**, after +17 and +17. Four examiners of four put the ledger as it was ahead of no pieces.
+2. **Finishing the piece and telling of it gained nothing**: money 30 and 37 of 100 against 57 and 50. One build each, on a list where four examiners put the same build 17 to 20 points apart; it is not a loss that can be called, and it is not a gain.
+3. **The station that refuses was not tried**: the gate asked the ledger nothing, in E96 or in E97, by a fault of the assistant found after the build. Corrected, it sees the second book of E97, and one mending session took it out at its root for 8 cents. That is one session and no examination.
+4. **What fails is not where a piece of the server reaches**: of 18 looks of money that fail, 10 are not built, 5 are rules written wrong, 3 have no screen; none is the second book or the piece. E92, E94 and E96 said the same.
+5. **What the assistant would decide with this**, if it were the owner's chair: stop finishing pieces of the server to gain looks. Keep the ledger of E96 and the gate that asks. Put the next work in two places and measure each once: what is the same in every business brought made up to its screen, and the same line with a better operator for what is of each business. The line as it is, with Haiku and no inspector, makes an application at 52 to 60 of 100 of an ordinary day and 30 to 57 of money for about 3 dollars, whichever of the three ways: that is the number to decide with.
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

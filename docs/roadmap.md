@@ -103,6 +103,15 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 4. **The next pieces are chosen the same way**, from what builders write from nothing with serious faults. Who may is not one of them as it was made: what fails there is screens and refusals that are not written.
 5. An inspector of permissions and the stop rule for inspection, as before.
 
+**On 2027-01-02 item 2 of that list ended** ([E97](../experiments/E97-the-ledger-finished-and-a-gate-for-the-second-book/README.md)), and against what the assistant expected. The arm with the finished ledger has 30 and 37 of 100 on the list of money, against 57 and 50 for the ledger as it was and 43 and 40 for no pieces; the 60 looks hold (55 and 52 against 60 and 53); it cost 1.24 times the dollars and left 20 of 89 things. The gate never asked the ledger anything while the arm was built, nor in E96: a fault of the assistant, corrected and tested after the build, and said in both records. None of the 18 looks of money that fail comes from a second book or from the piece. Four examiners put the same build 17 to 20 points apart on that list. What is next, proposed by the assistant, not confirmed by the owner:
+
+1. **The owner sits as the client** of one of their ideas, and says which of the ways below is worth its cost.
+2. **Three faults of the line, before any other build**: a session reads the dollars left of its ceiling as scarcity and stops (5 of 27 sessions, 43 things not built); what a project names in `package.json` is not installed for the next session; the gate had no test without proofs (done).
+3. **The list of money is corrected by its author**: the looks that examiners read in two ways are rewritten or taken out, and a difference is called only outside what one build differs between examiners.
+4. **What is the same in every business comes made up to its screen**, money first: the key of a provider set by the client, the payment, the return, the end of a deposit in one call, the receipt. One build with that, with the gate that now asks, against the ledger as it was.
+5. **One build with a better operator** (the same line, the same order, Sonnet in the place of Haiku): it is the one measure of what is of the business, rules and things not built, that no piece touches. It costs more than the owner has allowed, and is theirs to allow.
+6. The four faults found in the finished ledger are corrected; an inspector of permissions and the stop rule for inspection, as before.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |
