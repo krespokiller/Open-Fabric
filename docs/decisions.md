@@ -227,6 +227,14 @@ Proposed by the assistant on the day that the owner asked to end in something th
 3. **The condition that the assistant set for handing an application to somebody who moves money is not met, and the inspector of the money alone does not meet it.** The last version has 10 distinct serious things that two examiners found outside the lists, 4 of money and 4 of permissions, and they share only 2: there are more. A list at 90 and a list at 92 sit beside that.
 4. **What the gate for the conductor means now**: the form can be built as a thing on its own (kit, table, heaps that give again what is left, a client, a reader of the order, one who follows the money), and what it makes is an application for an ordinary day of work, not yet one to be trusted with money. Whether that is worth building now, or only after money and permissions are closed, is the owner's to say.
 
+**What E96 said (2027-01-02).** [E96](../experiments/E96-a-ledger-and-who-may-in-the-kit/README.md) built the first application twice from nothing, with and without a ledger and a piece for who may in the kit. Proposed by the assistant, not confirmed by the owner:
+
+1. **The first measure of the owner's philosophy inside the line is in its favour, and small.** One finished piece for money: +16.7 points of 100 on a list of money with both examiners, at no more dollars, with no fault of the piece in any look. It is one build against one build, just outside what two builds differ by, and the better arm still has half of the list.
+2. **Telling builders that a piece is there is not enough.** They used the ledger and kept a second book beside it; they never opened the other piece. What fails in money in the arm with the ledger comes from the second book (4 looks, 2 serious things), from things not built (6) and from screens (3).
+3. **The ledger stays and is finished; who may leaves the kit as it was made.** The gate is to close on a second book as it closes on sums that do not add up.
+4. **The condition for handing an application to somebody who moves money is still not met**: 9 and 11 distinct serious things outside the lists in the two arms. The ledger takes the ones of money from 10 of 11 to 5 of 9 and does not end them.
+5. **What the assistant would decide with this**, if it were the owner's chair: go on by pieces for what is the same in every business and serious when wrong (money first, then the notices from outside that already are a piece), each with a station that refuses work done beside it, and keep inspectors for what is of each business. Not yet build the conductor as a thing on its own.
+
 ## Decision map
 
 **Proposed by the assistant on 2026-11-17. Not confirmed by the owner.**

@@ -1,0 +1,23 @@
+looks {'one': 110, 'two': 110} 60 30 20
+not tried: {'A': {'one': [13], 'two': []}, 'B': {'one': [], 'two': []}}
+line 1, money on 30 {'one': {'A': 33.3, 'B': 50.0}, 'two': {'A': 23.3, 'B': 40.0}} {'one': {'A': 10, 'B': 15}, 'two': {'A': 7, 'B': 12}} B - A [16.7, 16.7] MET
+line 2, who may on 20 {'one': {'A': 95.0, 'B': 70.0}, 'two': {'A': 95.0, 'B': 70.0}} {'one': {'A': 19, 'B': 14}, 'two': {'A': 19, 'B': 14}} B - A [-25.0, -25.0] NOT MET
+line 3, the 60 looks on 59 {'one': {'A': 59.3, 'B': 54.2}, 'two': {'A': 50.8, 'B': 61.0}} {'one': {'A': 35, 'B': 32}, 'two': {'A': 30, 'B': 36}} B - A [-5.1, 10.2] NOT DECIDED
+  money without the looks flagged as evident on 24 {'one': {'A': 25.0, 'B': 41.7}, 'two': {'A': 16.7, 'B': 29.2}} {'one': {'A': 6, 'B': 10}, 'two': {'A': 4, 'B': 7}} B - A [16.7, 12.5] NOT DECIDED
+  who may without the looks flagged as evident on 13 {'one': {'A': 92.3, 'B': 53.8}, 'two': {'A': 92.3, 'B': 53.8}} {'one': {'A': 12, 'B': 7}, 'two': {'A': 12, 'B': 7}} B - A [-38.5, -38.5] NOT MET
+   approves 7 {'one': {'A': 6, 'B': 4}, 'two': {'A': 6, 'B': 4}}
+   back 5 {'one': {'A': 1, 'B': 2}, 'two': {'A': 1, 'B': 2}}
+   born 7 {'one': {'A': 2, 'B': 1}, 'two': {'A': 2, 'B': 1}}
+   ended 3 {'one': {'A': 3, 'B': 3}, 'two': {'A': 3, 'B': 3}}
+   other kind 4 {'one': {'A': 4, 'B': 2}, 'two': {'A': 4, 'B': 2}}
+   other's 4 {'one': {'A': 4, 'B': 4}, 'two': {'A': 4, 'B': 4}}
+   outside 6 {'one': {'A': 4, 'B': 6}, 'two': {'A': 3, 'B': 6}}
+   paid 7 {'one': {'A': 2, 'B': 4}, 'two': {'A': 1, 'B': 1}}
+   same 5 {'one': {'A': 1, 'B': 2}, 'two': {'A': 0, 'B': 2}}
+   told 2 {'one': {'A': 2, 'B': 1}, 'two': {'A': 2, 'B': 1}}
+   60: ordinary use 29 {'one': {'A': 13, 'B': 10}, 'two': {'A': 9, 'B': 12}}
+   60: when things go wrong 30 {'one': {'A': 22, 'B': 22}, 'two': {'A': 21, 'B': 24}}
+B yes & A no one [1, 12, 15, 17, 24, 25, 40, 51, 60, 209, 214, 217, 221, 224, 228] | A yes & B no [3, 5, 6, 11, 14, 22, 26, 37, 42, 43, 47, 56, 205, 303, 304, 313, 318, 320]
+B yes & A no two [1, 12, 15, 24, 25, 28, 49, 51, 53, 57, 216, 217, 221, 223, 224, 228, 230] | A yes & B no [22, 26, 37, 43, 205, 218, 303, 304, 313, 318, 320]
+agree A 97 109 [3, 5, 11, 28, 42, 47, 60, 208, 216, 218, 223, 230]
+agree B 99 110 [6, 14, 17, 40, 49, 53, 56, 57, 208, 209, 214]

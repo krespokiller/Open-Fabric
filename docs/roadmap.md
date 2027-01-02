@@ -95,6 +95,14 @@ This roadmap was proposed by the assistant on 2026-11-17, from the owner's state
 
 **Item 4 was begun the same day** ([E96](../experiments/E96-a-ledger-and-who-may-in-the-kit/README.md)): a ledger and a piece for who may were written for the kit, and the first application is being built twice from one order and one table, with and without them. Its arm without them is also item 5.
 
+**On 2027-01-02 item 4 ended** (E96). On a new list of money the arm with the ledger has 50 and 40 of 100 against 33 and 23, +16.7 with both examiners, for the same dollars; the builders call the ledger in 22 of 26 addresses of money and keep a second book of their own beside it, and what fails in money comes from that book, from things not built and from screens, never from the piece. The piece for who may was never called. Item 5: the arm without pieces, with the corrected conductor, has 59 and 51 on the 60 looks, within what E89 had. What is next, proposed by the assistant, not confirmed by the owner:
+
+1. **The owner sits as the client** of one of their ideas. Still the one thing only they can give.
+2. **The ledger is finished and the gate asks for the second book**: the four faults found in it corrected, what the builders had to copy given by the piece, and the gate closed when a table that is not the ledger's holds an amount owed or paid. Then the same comparison once more, which is also the second build that says how much of +16.7 is one build against another.
+3. **The conductor gives again while a deal still builds something**: 4 of 28 builders stopped after their first summary saying that they had run out of a budget nobody gave them.
+4. **The next pieces are chosen the same way**, from what builders write from nothing with serious faults. Who may is not one of them as it was made: what fails there is screens and refusals that are not written.
+5. An inspector of permissions and the stop rule for inspection, as before.
+
 ## Where things stand (2026-11-18)
 
 | Item | State |
