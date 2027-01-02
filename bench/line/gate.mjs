@@ -65,7 +65,8 @@ export async function gate(project, admin, port, look, proofs, need = []) {
     if (scripts.seed && run('The data does not go into an empty database', ['run', 'seed'])) run('The data cannot be put in twice', ['run', 'seed']);
     // It looks before the checks, which fill the database with things that no client would write.
     if (look && fails.length === before) { fs.mkdirSync(look, { recursive: true }); process.env.ADMIN_KEY = KEY; process.env.BASE_URL = base; fails.push(...await eyes(project, base, { out: look })); }
-    if (scripts.check && !(proofs && fails.length === before)) run('The checks fail on a database that was empty', ['run', 'check'], 20);
+    // Until 2027-01-02 the ledger was asked only after the proofs, and a conductor that gives no proofs never asked it: two arms were built behind a gate that was said to look for a second book and did not (E96, E97).
+    if (scripts.check && !(proofs && fails.length === before)) { run('The checks fail on a database that was empty', ['run', 'check'], 20); adds(); }
     if (fails.length > before) fails.push({ step: 'What the server said meanwhile', command: 'npm start', said: said() });
   });
   // Each promise of the order that has its proof is done again, on this same day (proofs.mjs), and on a database of its own: the eyes press what they see, and they had cancelled the visits that four proofs looked for (E82).

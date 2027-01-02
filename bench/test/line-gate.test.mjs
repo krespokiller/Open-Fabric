@@ -42,6 +42,18 @@ test('it opens for what works on an empty database and stays closed for what nee
   assert.deepEqual((await gate(fixed, url, 8139)).map((f) => f.step), ['It does not start again, on the database that it made and at the port that it is given']);
 });
 
+// A conductor that gives no proofs still has the ledger asked: the two questions are the ledger's own, and here a table of the builder repeats a payment with its amount.
+test('without proofs the gate still asks the ledger, and stays closed for a second book', { skip: !url && 'needs PG_TEST_URL' }, async () => {
+  const { TABLES } = await import('../line/pieces/ledger/ledger.ts');
+  const book = `${TABLES}; CREATE TABLE IF NOT EXISTS things (id int)`, hand = "SELECT set_config('ledger.hand', 'in', true)";
+  const paid = `INSERT INTO ledger_money (debtor, creditor, cents, currency, evidence, by, cause) SELECT 'ana', 'shop', 500, 'COP', 'ref-1', 'seed', 'seed' WHERE NOT EXISTS (SELECT 1 FROM ledger_money);
+    INSERT INTO ledger_moves (money, place, cents, by, cause) SELECT id, 'favour', 500, 'seed', 'seed' FROM ledger_money WHERE NOT EXISTS (SELECT 1 FROM ledger_moves)`;
+  assert.deepEqual((await gate(project(`BEGIN; ${hand}; ${book}; ${paid}; COMMIT`), url, 8139)).map((f) => f.step), []);
+  const copy = `BEGIN; ${hand}; ${book}; ${paid}; CREATE TABLE IF NOT EXISTS my_payments (ref text, amount bigint); INSERT INTO my_payments SELECT 'ref-1', 500 WHERE NOT EXISTS (SELECT 1 FROM my_payments); COMMIT`;
+  const fails = await gate(project(copy), url, 8139);
+  assert.deepEqual(fails.map((f) => f.step), ['A second book beside the ledger', 'What the server said meanwhile']); assert.match(fails[0].said, /my_payments/);
+});
+
 // The eyes press a button that takes a thing away, and the proof looks for that thing: each has a database of its own.
 test('what the eyes press does not spoil what the proofs look for', { skip: !url && 'needs PG_TEST_URL' }, async () => {
   const dir = project('CREATE TABLE IF NOT EXISTS things (id int); INSERT INTO things SELECT 1 WHERE NOT EXISTS (SELECT 1 FROM things)');

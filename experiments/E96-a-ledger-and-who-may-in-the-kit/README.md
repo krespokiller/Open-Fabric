@@ -152,3 +152,6 @@ A reader with the lists, the marks and the code of both versions classed each lo
 - The classes of section 9 are one reader's, from the code and the marks, and nothing of them was run but the faults of the ledger.
 - The kit's sessions of arm B were told of the pieces in two paragraphs; the sessions of the heaps were told nothing of them and found them in the project.
 
+## Correction, 2027-01-02
+
+The record says that the gate of arm B closed four times in the heaps and "never for the ledger". That is true and says nothing: the gate asked the ledger whether it adds up only after the proofs of promises, and the conductor of this experiment gave it no proofs, so in arm B the question was never asked (a fault of the assistant, found during E97 and corrected there with a test). What is said here of the ledger's soundness in arm B comes from the readers and from the assistant's own query on the examined database (sound, with three tables that repeat it), not from the gate. No score of this record changes.
