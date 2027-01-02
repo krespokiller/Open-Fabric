@@ -1,0 +1,66 @@
+# E97: the ledger finished, and a gate for the second book
+
+**Designed on 2027-01-02, before anything of it was built.** It decides whether builders stop writing around a piece when the piece gives all that their work needs and a station refuses the work done beside it, and whether the gain of E96 on money repeats on a second build.
+
+| Field | Value |
+| --- | --- |
+| Status | `designed`, exploratory |
+| Thesis | None yet. With E96, the nearest trial to T14 inside the line, for one matter |
+| Scope | The first application (tool and machinery rental), built a third time from nothing from the same order and the same table as the two arms of E96. Claude Code with Haiku builds. No inspector and no round |
+| Proposed by | The assistant: the changes, the design, the rule and the recommendations. Not confirmed by the owner |
+| Controls | The three lists of E96, unchanged; two new examiners who do not know which version is which, with the three versions at one sitting; the two arms of E96 examined again beside the new one; the same table of things; the same reader's count of how the money is written |
+
+## 1. Why
+
+[E96](../E96-a-ledger-and-who-may-in-the-kit/README.md) put a ledger in the kit. Money went from 33 and 23 of 100 to 50 and 40, and the builders kept a second book beside the ledger: a table of payments of their own for who paid, for what and who took it, which the piece did not keep. Four looks and two serious things came from that book, and the gate, which asks the ledger whether it adds up, never closed: the ledger's sums were right and the second book was outside what it asked.
+
+## 2. What changes, in one arm
+
+| Change | What it is |
+| --- | --- |
+| The ledger is finished | It keeps who paid and how; gives the account of one thing, the list of payments by any of their facts, and what waits aside; holds a deposit until somebody says what it pays; four faults corrected (a changed debt keeps its payment; a return finds money that was placed; one evidence is of one debtor; a write outside a turn says so) |
+| The gate looks for a second book | After the ledger's sums, it asks the database for any table that repeats a payment or a debt of the ledger with its amount beside it, and stays closed with the table and the columns named. On the database of arm B of E96 it names the three tables of that second book and none of its tables of prices |
+| The builders are told | The kit's request and the heaps' request say that money is only in the ledger, that whoever receives the work looks for a second book, and that what the piece lacks is added to the piece and written in one line of `LACKS.md` |
+| `may/` is not in the kit | Nobody called it in E96 |
+| The conductor deals again while a deal builds something | At most three times, and not once as in E96 |
+
+The four come together and are not told apart by this trial.
+
+## 3. What is done
+
+- **Arm C** is built from nothing: the kit, then the same table of 89 things in heaps, with the plain conductor. Limits as in E96: US$3 for the kit, US$2.50 for the heaps.
+- The last versions of **arm A** (no pieces) and **arm B** (the ledger as it was, and `may/`) of E96 are started again from their code as it was left, each on an empty database with its sample data.
+- Two new examiners, each with the three versions under names drawn by lot, 110 looks in each.
+- A reader counts from the code of arm C what the reader of E96 counted in arm B, with the same page of instructions.
+
+## 4. Rule, fixed now
+
+Points of 100 on the looks that both examiners could try in the three versions. One build of each arm.
+
+| Line | Asked |
+| --- | --- |
+| 1. The piece is used | In arm C, 8 of 10 or more of the addresses of money go only through the ledger, and no table of the builders holds an amount owed or paid: met. Fewer than half only through the ledger: not met |
+| 2. Money gains over the ledger as it was | List of money, C − B: 10 or more with both examiners is met; 0 or less with both is not met |
+| 3. The gain of a ledger repeats | List of money, C − A: 15 or more with both is met; 5 or less with both is not met. Said beside it: B − A with these examiners, which in E96 was +16.7 and +16.7 |
+| 4. The ordinary day does not pay for it | List of 60, C − A: −5 or better with both is held; −10 or worse with both is not held |
+| 5. What it costs | Dollars and minutes of arm C no more than one and a half times those of arm A in E96 (2.53 dollars, 226 minutes): held |
+| 6. Nothing is left | 5 or fewer of the 89 things are left by their builders at the end: met. More than 14, which arm B left: not met |
+
+Also said, without a line: how many times the gate closed for a second book and what the builder did then (took the table out, or hid it from the question); what the builders wrote in `LACKS.md`; the list of who may; the serious things apart, by class.
+
+| What E97 says | What the assistant will recommend |
+| --- | --- |
+| 1 met, and 2 or 3 met | A piece with a station that refuses work beside it is the form for what is the same in every business. The next pieces are made that way, money first in every kit |
+| 1 met, 2 and 3 not met | The second book was not what cost the looks. What fails in money is what is not built and what has no screen: the table and the inspectors |
+| 1 not met | Telling and refusing is not enough for this operator: the addresses of money are to be written by the piece itself (the kit brings them made), and the builder only joins them to the business |
+| 4 or 5 not held | The piece and its gate cost the ordinary day or the budget, and are made smaller |
+
+**What the assistant expects:** the gate closes for a second book two or three times; 6 of 10 addresses only through the ledger; money 55 to 60 for arm C; C − B +8; the 60 looks within 5; cost 1.3 times; 6 things left.
+
+## 5. Limits known beforehand
+
+- One build. Two builds of one way were 7 to 10 points apart in E89, and E96's own line 3 had the examiners on opposite sides.
+- Four changes at once.
+- The gate's question sees a copy of a payment or of a debt. It does not see a balance kept in a column, nor a sum made in an address over the builder's own tables.
+- Arms A and B are the builds of E96: the comparison with them has the chance of those two builds in it.
+- The lists are those of E96. The assistant has not read them; the pieces were corrected from a reader's counts and from faults of the piece that the assistant then tried itself.
