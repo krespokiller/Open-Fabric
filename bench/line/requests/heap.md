@@ -6,6 +6,7 @@ For each number, one after the other:
 
 1. **Do it as that person would**, on a phone, with what is on the screen. Look at what is left there. What the server can do and has no button does not exist for a person.
 2. If it cannot be done, or what is seen is not everything that the thing says, build what is missing, on the server and on the screen, as the rest is built and with the same pieces (`interface/README.md`). Correct the cause and not only this case.
+   Each folder at the root with a `README.md` of its own is a finished piece, and what a piece does is not written again beside it. **Money** above all: what is owed, what was paid, by whom, how and for what is only in `ledger/`, if the project has it (`ledger/README.md`). No table of yours repeats it, and whoever receives your work looks for that. If a piece lacks what you need, add it in the piece and say so in one line of `LACKS.md`.
 3. **Do it again from the first screen**, on a database that has only what `npm run seed` puts in, and see every part of what the thing says after "Then".
 
 - The person gets to each screen from the first one by what is there to be pressed. A screen without a way in does not exist.

@@ -13,7 +13,7 @@ import { leftOf } from './promises.mjs';
 import { prove } from './proofs.mjs';
 import { eyes } from './eyes.mjs';
 import { world } from './world.mjs';
-import { SOUND } from './pieces/ledger/ledger.ts';
+import { COPIES, SOUND } from './pieces/ledger/ledger.ts';
 
 const UNKEPT = 'Promises of the order that are not kept when they are tried', KEY = 'dev-admin-key', wait = (ms) => new Promise((go) => { setTimeout(go, ms); });
 /** The end of what a program said, which is where it says why it failed. */
@@ -42,6 +42,8 @@ export async function gate(project, admin, port, look, proofs, need = []) {
     const ask = (sql) => spawnSync('psql', [env.DATABASE_URL, '-AtXqc', sql], { encoding: 'utf8' });
     if (ask("SELECT to_regclass('ledger_money') IS NOT NULL").stdout?.trim() !== 't') return;
     const r = ask(SOUND); if (r.status !== 0 || r.stdout.trim()) fails.push({ step: 'The ledger does not add up', command: 'ledger/ledger.ts: sound(db)', said: r.stdout.trim() || r.stderr });
+    // And whether a table of the builder repeats what the ledger holds: a second book, which says another thing the first time that a debt is forgiven or a payment placed (E96).
+    const c = ask(COPIES); if (c.status !== 0 || c.stdout.trim()) fails.push({ step: 'A second book beside the ledger', command: 'ledger/ledger.ts: copies(db)', said: c.stdout.trim() ? `${c.stdout.trim()}\nA table of yours may hold the number of a payment or of a debt of the ledger, never its amount beside it, and never the evidence of a payment with its amount: keep the number and ask the ledger (receipt, payments, one, thing), or keep neither. What a payment was for is the kind and the of of its debt; who paid and how go in take (ledger/README.md).` : c.stderr });
   };
   const run = (step, args, minutes = 10) => {
     const r = spawnSync('npm', args, { cwd: project, env, encoding: 'utf8', timeout: minutes * 60000, maxBuffer: 1e8 }), good = r.status === 0;

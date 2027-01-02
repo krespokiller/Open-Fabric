@@ -48,8 +48,9 @@ test('with a database: what they are, what they are tied to, and never what the 
       assert.deepEqual(await audience(db, RULES, 'see bill', bill), ['h', 'm']); assert.deepEqual(await audience(db, RULES, 'see bill', bill, { on: '2026-06-01' }), ['g']);
       assert.deepEqual(await audience(db, RULES, 'approve return', { asked_by: 'c' }), ['m']);
       // a tie ends, and it ends everywhere
-      await untie(db, { id: h.id, last: '2027-01-01', by: 'm' }); assert.equal(await may(db, RULES, 'h', 'see bill', bill, { on: '2027-01-01' }), true); assert.equal(await may(db, RULES, 'h', 'see bill', bill, { on: '2027-01-02' }), false);
-      assert.deepEqual(await audience(db, RULES, 'see bill', bill, { on: '2027-01-02' }), ['m']); assert.equal((await ties(db, 'h', { on: '2027-01-02' })).length, 0);
+      const day = (n) => new Date(Date.now() + n * 864e5).toISOString().slice(0, 10), last = day(3), next = day(4); // the tie began today: its last day is counted from today, and not from a date that was once ahead
+      await untie(db, { id: h.id, last, by: 'm' }); assert.equal(await may(db, RULES, 'h', 'see bill', bill, { on: last }), true); assert.equal(await may(db, RULES, 'h', 'see bill', bill, { on: next }), false);
+      assert.deepEqual(await audience(db, RULES, 'see bill', bill, { on: next }), ['m']); assert.equal((await ties(db, 'h', { on: next })).length, 0);
       await assert.rejects(tie(db, { person: 'x', kind: 'holder', of: 1, by: ' ' }), /who made it/);
     });
     // a refusal is 403, says nothing of what exists, and stays written although the turn is refused

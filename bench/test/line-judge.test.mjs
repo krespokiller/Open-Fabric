@@ -1,7 +1,7 @@
 // The conductor whose judge is not the builder (line/judge.mjs): what it reads of a plan, of what was answered, and how it deals the heaps.
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { howOf, inTurn, undoneOf, verdictsOf } from '../line/judge.mjs';
+import { howOf, inTurn, undoneOf, verdictsOf, dealtAgain } from '../line/judge.mjs';
 
 test('of a plan, the one who tries gets only the part that says how each person goes in', () => {
   const plan = '# Plan\n\n## Datos\n\ntabla rentals\n\n## Cómo entra cada persona\n\n| Yuliana | `yuliana` |\n\nEntrada en `/entrar`.\n\n## Dinero\n\nen pesos\n';
@@ -34,4 +34,12 @@ test('what a builder says that it left is every number whose last line in DONE.m
   assert.deepEqual([...undoneOf('', [1, 2]).keys()], [1, 2]);
   // A number of another heap that is in the file is nobody's here, and a line that is done and then left is left.
   assert.deepEqual([...undoneOf('501. done: a\n501. left: b\n777. left: c\n', [501]).keys()], [501]);
+});
+
+test('what was left is dealt again while a deal still builds something, and no more than it is told', () => {
+  assert.equal(dealtAgain(0, 3, 0, 29), true); // after the lists, whatever was left
+  assert.equal(dealtAgain(1, 3, 29, 14), true); // the deal built 15 of its 29
+  assert.equal(dealtAgain(2, 3, 14, 14), false); // a deal that built none of what it was given ends it
+  assert.equal(dealtAgain(3, 3, 14, 5), false); // three deals and no more
+  assert.equal(dealtAgain(1, 3, 29, 0), false); assert.equal(dealtAgain(0, 0, 0, 29), false); // nothing left; --again 0
 });

@@ -1,5 +1,7 @@
 # Who may
 
+> **Not in the kit.** It was put in one kit (E96): no builder called it, and of the six looks of who may that were lost there it would have given none. What failed were screens and refusals that nobody wrote, and the builders went on with the lists of roles of `entry/`. It is kept for the record and is not given to builders as it is.
+
 An address checks that the caller is a cashier and then changes the row whose number came in the call, whoever it belongs to. A list reads everybody's rows and takes some out in a loop, and the day a new kind of row is added nobody writes the loop. Somebody stopped being a guest in March and still sees the bills, because the end of a tie was written in three places with three rules. A notice goes to people who cannot open what it speaks of. In one application, people who looked for such things found twenty-five, and in its code 48 refusals were written by hand, each address deciding alone.
 
 Here it is said once. **The rules are data, in one file of yours, and every address, list and message asks the same rule.**
