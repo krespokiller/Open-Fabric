@@ -88,3 +88,27 @@ Also said, without a line: how many times the gate closed for a second book and 
 - **The conductor dealt again twice.** The first deal left 34; the second deal (4 heaps) built 13 of them; the third deal (2 heaps of 3) built 1, and the limit of 2.50 dollars was spent before its last heap of one thing.
 - **Five of the 27 sessions of the heaps ended saying that a budget had run out**, after 18 to 70 turns and 3 to 9 cents, with 7 to 10 of their 10 things not built (50 things dealt to them, 43 left: 10, 7, 7, 10 and 9). The tool shows a session the dollars that are left of its ceiling. The first of them had 0.92 of 1.00 dollars left and called it "nearly exhausted"; the other four were in the later deals, with 0.21 to 0.45 dollars left of the arm's limit. In E96 two sessions of arm B's heaps said the same, and none of arm A's. No builder was told what a heap costs (10 to 25 cents).
 - **`LACKS.md` was written** (38 lines). One line is something the ledger lacked and the builder added in the piece (`hand`, `holding`, `caja`, and two tables, for the cash a driver carries). The other lines are things not built or not decided, which is not what the file was asked for.
+
+## 8. The score (2027-01-02)
+
+Two new examiners, each with the three versions under names drawn by lot, 110 looks; all were tried in the three versions by both. The examiners agree with each other on 103 of 110 looks in arm A, 103 in arm B and 100 in arm C. Points of 100, first examiner / second examiner.
+
+| Line | Arm A | Arm B | Arm C | Difference | By the rule |
+| --- | ---: | ---: | ---: | ---: | --- |
+| 1. The piece is used | | | 10 of 28 addresses of money only through the ledger; one table of the builders holds an amount paid | | **Not met** |
+| 2. Money, 30 looks, C − B | | 56.7 / 50.0 | 30.0 / 36.7 | −26.7 / −13.3 | **Not met** |
+| 3. Money, 30 looks, C − A | 43.3 / 40.0 | | 30.0 / 36.7 | −13.3 / −3.3 | **Not met** |
+| 4. The 60 looks, C − A | 60.0 / 53.3 | 58.3 / 55.0 | 55.0 / 51.7 | −5.0 / −1.6 | **Held** |
+| 5. What it costs | 2.53 dollars, 226 minutes | 2.42 dollars, 292 minutes | 3.14 dollars, 328 minutes | 1.24 and 1.45 times arm A | **Held** |
+| 6. Nothing is left | 2 of 89 left | 14 | 20 | | **Not met** |
+
+- **Said beside line 3: B − A with these examiners is +13.4 and +10.0**, not decided by the rule of E96 (15 with both), where it was +16.7 and +16.7. The ledger as it was is ahead of no pieces with four examiners out of four, by 10 to 17 points.
+- **The same two builds, examined twice.** On the 30 looks of money, arm A had 10 and 7 yes in E96 and 13 and 12 now; arm B had 15 and 12, and 17 and 15 now. Four examiners put one build between 23 and 43 points, and the other between 40 and 57. On the 60 looks the four are within 5 looks of each other in each build, and on who may within one. A difference of less than 20 points on the list of money between two builds is within what examiners differ on one build.
+- **Who may, 20 looks**: A 95.0 / 95.0, B 65.0 / 70.0, C 65.0 / 65.0. Arm C has no `may/` and arm B never called it: the two are the same.
+- **Without the looks that their author flagged as evident**, money on 24: A 37.5 / 33.3, B 50.0 / 41.7, C 29.2 / 33.3.
+- **Money by kind** (yes of the looks, each examiner; A, then B, then C). What is paid, 7: 2 and 2; 5 and 4; 1 and 3. What comes from outside, 6: 4 and 4; 6 and 6; 4 and 4. The same number in every place, 5: 2 and 1; 2 and 2; 0 and 1. What comes back, 5: 3 and 3; 3 and 2; 1 and 1. How a debt is born, 7: 2 and 2; 1 and 1; 3 and 2.
+- **The 60 looks by half**: ordinary use, 30: A 14 and 12, B 12 and 11, C 11 and 9. When things go wrong, 30: A 22 and 20, B 23 and 22, C 22 and 22.
+- **The serious things that the examiners wrote apart**: arm A 4 and 8, arm B 3 and 4, arm C 5 and 5.
+- **What the assistant expected, and what came**: the gate closing for a second book two or three times (it never asked: section 6); 6 of 10 addresses only through the ledger (less than 4 of 10); money 55 to 60 for arm C (30.0 and 36.7); C − B +8 (−26.7 and −13.3); the 60 looks within 5 (−5.0 and −1.6); cost 1.3 times (1.24 and 1.45); 6 things left (20). Two of seven.
+- **What the examiners did that the page did not ask**: the counters of arms A and C refuse work before 7:00, so the three versions were not looked at side by side and part of arm A was tried with the owner's account; in arm C both examiners had to point the key of the provider's notices by hand to be able to send one, and one set the switch of the ledger's write guard by hand, in arms B and C, to insert old debts.
+
