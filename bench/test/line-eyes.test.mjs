@@ -26,6 +26,10 @@ const look = async (who, root) => {
 };
 
 test('without a way to go in, nobody has looked, and that stops it', async () => { assert.match((await look(null))[0].step, /Nobody can look/); });
+test('a way in that does not load closes the gate, and does not end whoever asked', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'eyes-')); fs.mkdirSync(path.join(dir, 'checks')); fs.writeFileSync(path.join(dir, 'checks', 'enter.mjs'), "import x from 'a-package-nobody-installed'; export const people = ['ana']; export const enter = () => x;");
+  const [fail] = await eyes(dir, 'http://127.0.0.1:9', { out: dir }); assert.match(fail.step, /Nobody can look/); assert.match(fail.said, /a-package-nobody-installed/);
+});
 test('the same thing on several pages is one line, and taste does not stop anybody', () => {
   assert.deepEqual(gather([{ rule: 'raw', what: 'x', where: 'a' }, { rule: 'raw', what: 'x', where: 'b' }, { rule: 'words', what: 'y', where: 'a' }]), ['- raw: x · in a, b']);
 });

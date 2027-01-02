@@ -18,7 +18,9 @@ export const gather = (found) => {
 export async function eyes(project, base, { out, most = 14 } = {}) {
   const file = path.join(project, 'checks', 'enter.mjs'), command = 'checks/enter.mjs', found = [], looked = [];
   if (!fs.existsSync(file)) return [{ step: 'Nobody can look at the screens', command, said: 'There is no checks/enter.mjs that exports `people` (a list of names) and `enter(page, name, base)`' }];
-  const { chromium } = createRequire(import.meta.url)('playwright'), { people, enter } = await import(`${pathToFileURL(file).href}?${Date.now()}`);
+  // A file that does not load closes the gate. Until 2027-01-02 it ended the conductor: a project named a package in its package.json that a later session did not install, and six heaps of nine were built (E97).
+  let people, enter; try { ({ people, enter } = await import(`${pathToFileURL(file).href}?${Date.now()}`)); } catch (e) { return [{ step: 'Nobody can look at the screens', command, said: `checks/enter.mjs does not load on what \`npm install\` leaves from package.json:\n\n${e.message}` }]; }
+  const { chromium } = createRequire(import.meta.url)('playwright');
   if (!Array.isArray(people) || !people.length || typeof enter !== 'function') return [{ step: 'Nobody can look at the screens', command, said: 'It has to export `people`, a list of names, and `enter(page, name, base)`' }];
   const browser = await chromium.launch(), fails = [];
   // In the language of the page: otherwise the fields of dates and files speak English, and who looks believes that it is a fault of the application.

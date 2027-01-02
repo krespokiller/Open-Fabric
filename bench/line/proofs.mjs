@@ -28,7 +28,8 @@ const onFoot = (page) => { page.goto = async () => { throw new Error('a person d
 export async function prove(project, base, { only, out, seconds = 90 } = {}) {
   const dir = path.join(project, 'checks', 'promises'), numbers = only?.length ? only : numbersOf(dir), results = [];
   if (!numbers.length) return results;
-  const { chromium } = createRequire(import.meta.url)('playwright'), { enter } = await import(`${pathToFileURL(path.join(project, 'checks', 'enter.mjs')).href}?${Date.now()}`);
+  let enter; try { ({ enter } = await import(`${pathToFileURL(path.join(project, 'checks', 'enter.mjs')).href}?${Date.now()}`)); } catch (e) { return numbers.map((n) => ({ n, ok: false, said: `checks/enter.mjs does not load: ${e.message}` })); }
+  const { chromium } = createRequire(import.meta.url)('playwright');
   if (out) fs.mkdirSync(out, { recursive: true });
   const lang = await fetch(base).then((r) => r.text()).then((t) => t.match(/<html[^>]*\blang="([\w-]+)"/)?.[1]).catch(() => null), locale = lang === 'es' ? 'es-CO' : lang || 'en-US';
   const browser = await chromium.launch(), inside = new Map();
