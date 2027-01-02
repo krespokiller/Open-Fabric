@@ -1,0 +1,386 @@
+{
+ "money": [
+  {
+   "path": "POST /api/alquileres",
+   "does": "writes",
+   "through": "mixed",
+   "note": "rentOut: owe/take, but sums pagado+reservado, computes what is missing and the surplus itself, stores the surplus in refs (sobra), discount copied in decisiones"
+  },
+  {
+   "path": "POST /api/apartados",
+   "does": "writes",
+   "through": "mixed",
+   "note": "apartar: owe/take, and keeps the same amount in apartados.monto"
+  },
+  {
+   "path": "POST /api/apartados/:id/alquilar",
+   "does": "writes",
+   "through": "mixed",
+   "note": "goes through rentOut, same own sums"
+  },
+  {
+   "path": "POST /api/apartados/:id/cancelar",
+   "does": "writes",
+   "through": "mixed",
+   "note": "back/gone, but the amount given back and shown is apartados.monto"
+  },
+  {
+   "path": "POST /api/arreglos",
+   "does": "writes",
+   "through": "mixed",
+   "note": "owe of a difference computed from danoCobrado, an own SELECT and sum over ledger_debts"
+  },
+  {
+   "path": "POST /api/alquileres/:id/devolver",
+   "does": "writes",
+   "through": "mixed",
+   "note": "owe/take/gone/use, and the damage amount is also kept in decisiones.cents"
+  },
+  {
+   "path": "POST /api/alquileres/:id/ampliacion/cobro",
+   "does": "writes",
+   "through": "ledger",
+   "note": "amount is the owed of one(); take"
+  },
+  {
+   "path": "POST /api/alquileres/mios/:id/ampliar",
+   "does": "writes",
+   "through": "mixed",
+   "note": "owe; on the first request \"pagar\" is the price, not what the ledger says is owed after favour"
+  },
+  {
+   "path": "POST /api/decisiones/:id/decidir",
+   "does": "writes",
+   "through": "mixed",
+   "note": "amend/owe/gone/use; new rent is renta.cents - decisiones.cents, computed by hand"
+  },
+  {
+   "path": "POST /api/alquileres/:id/reembolso",
+   "does": "writes",
+   "through": "mixed",
+   "note": "back only held, but spreads and subtracts the amount over the payments by hand"
+  },
+  {
+   "path": "POST /api/pagos/:id/anular",
+   "does": "writes",
+   "through": "ledger",
+   "note": "payments + back"
+  },
+  {
+   "path": "POST /api/viajes/:id/efectivo",
+   "does": "writes",
+   "through": "ledger",
+   "note": "one + take; cash of a closed rental goes in with no debtor"
+  },
+  {
+   "path": "POST /api/efectivo/entregas",
+   "does": "writes",
+   "through": "mixed",
+   "note": "holding + hand (added by the builders in ledger); the total is summed in the handler"
+  },
+  {
+   "path": "POST /api/avisos/:provider",
+   "does": "writes",
+   "through": "ledger",
+   "note": "back for a returned transfer (payment id found by own SELECT); a received transfer is not written to the ledger"
+  },
+  {
+   "path": "GET /api/credito",
+   "does": "shows",
+   "through": "mixed",
+   "note": "debts(), then own reduce for deuda and vencido"
+  },
+  {
+   "path": "POST /api/credito/:id/(dar|retirar|cupo|reactivar|suspender)",
+   "does": "shows",
+   "through": "mixed",
+   "note": "returns the same state with own sums of debts()"
+  },
+  {
+   "path": "GET /api/dueno/devueltas",
+   "does": "shows",
+   "through": "own",
+   "note": "amounts from provider_notices"
+  },
+  {
+   "path": "GET /api/dueno/sin_aplicar",
+   "does": "shows",
+   "through": "own",
+   "note": "amounts from provider_notices; ledger_money only looked up by own SELECT; aside() not used"
+  },
+  {
+   "path": "GET /api/apartados",
+   "does": "shows",
+   "through": "own",
+   "note": "apartados.monto, shown on screen as Pagado"
+  },
+  {
+   "path": "GET /api/apartados/mios",
+   "does": "shows",
+   "through": "own",
+   "note": "apartados.monto, shown on screen as Pagado (30 %)"
+  },
+  {
+   "path": "GET /api/arreglos",
+   "does": "shows",
+   "through": "mixed",
+   "note": "one() for what is owed; cobrado_total is an own sum over ledger_debts"
+  },
+  {
+   "path": "GET /api/alquileres/mios",
+   "does": "shows",
+   "through": "ledger",
+   "note": "owed of damages and extensions from one()"
+  },
+  {
+   "path": "GET /api/decisiones",
+   "does": "shows",
+   "through": "own",
+   "note": "decisiones.cents"
+  },
+  {
+   "path": "GET /api/ampliaciones/por_cobrar",
+   "does": "shows",
+   "through": "ledger",
+   "note": "one()"
+  },
+  {
+   "path": "GET /api/viajes",
+   "does": "shows",
+   "through": "ledger",
+   "note": "one()"
+  },
+  {
+   "path": "GET /api/dueno/resumen",
+   "does": "shows",
+   "through": "ledger",
+   "note": "caja (added by the builders in ledger) + collected"
+  },
+  {
+   "path": "GET /api/dueno/pagos_hoy",
+   "does": "shows",
+   "through": "ledger",
+   "note": "payments(); only the reason of a void is read by own SELECT"
+  },
+  {
+   "path": "GET /api/efectivo",
+   "does": "shows",
+   "through": "ledger",
+   "note": "holding (added by the builders in ledger)"
+  }
+ ],
+ "tables": [
+  {
+   "table": "apartados",
+   "column": "monto",
+   "read_for_owed_or_paid": true
+  },
+  {
+   "table": "decisiones",
+   "column": "cents",
+   "read_for_owed_or_paid": true
+  },
+  {
+   "table": "refs",
+   "column": "ref (clave = 'sobra')",
+   "read_for_owed_or_paid": false
+  }
+ ],
+ "refusals": [
+  {
+   "path": "GET /api/credito",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/credito/(\\d+)/(dar|retirar|cupo|reactivar|suspender)",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/dueno/devueltas",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/dueno/sin_aplicar",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/clientes",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/clientes",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/alquileres/cotizar",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/alquileres",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/apartados",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/apartados/mios",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/apartados",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/apartados/(\\d+)/alquilar",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/apartados/(\\d+)/cancelar",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/alquileres/(\\d+)/llegada",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/revisiones",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/arreglos",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/arreglos",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/alquileres/(\\d+)/devolver",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/alquileres/(\\d+)/revision",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/alquileres",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/alquileres/mios",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/alquileres/mios/(\\d+)/ampliar",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/decisiones",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/decisiones/(\\d+)/decidir",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/esperas",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/ampliaciones/por_cobrar",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/alquileres/(\\d+)/ampliacion/cobro",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/viajes",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/viajes/(\\d+)/(tomar|hecho)",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/alquileres/(\\d+)/reembolso",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/equipos/([A-Za-z0-9_-]+)/deposito",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/equipos/([A-Za-z0-9_-]+)/abiertos",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/equipos/([A-Za-z0-9_-]+)/precios",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/equipos/([A-Za-z0-9_-]+)/revision",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/equipos/([A-Za-z0-9_-]+)/estado",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/dueno/resumen",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/pagos/(\\d+)/anular",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/dueno/pagos_hoy",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/viajes/cobro",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/viajes/(\\d+)/cobro",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/viajes/(\\d+)/efectivo",
+   "through": "own"
+  },
+  {
+   "path": "GET /api/efectivo",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/efectivo/entregas",
+   "through": "own"
+  },
+  {
+   "path": "POST /api/avisos/:provider",
+   "through": "provider"
+  }
+ ],
+ "around": [],
+ "pieces_changed": [
+  "ledger/ledger.ts: table ledger_hands - cash hand-overs driver to counter",
+  "ledger/ledger.ts: table ledger_hand_money - which payments each hand-over covers",
+  "ledger/ledger.ts: guard extended - protects the two new tables",
+  "ledger/ledger.ts: const VIAJE - means for cash from trips",
+  "ledger/ledger.ts: holding() - cash drivers still hold",
+  "ledger/ledger.ts: hand() - records a cash hand-over once",
+  "ledger/ledger.ts: caja() - what the counter has today"
+ ],
+ "money_lines_outside": 58,
+ "handwritten_refusals": 12,
+ "ledger_read_by_hand": [
+  "lib/domain.ts:356 (danoCobrado): ledger_debts, ledger_gone",
+  "app/api/[...path]/route.ts:98 (POST /api/avisos): ledger_money",
+  "app/api/[...path]/route.ts:169 (GET /api/dueno/sin_aplicar): ledger_money",
+  "app/api/[...path]/route.ts:741 (GET /api/dueno/pagos_hoy): ledger_moves",
+  "checks/banco.mjs:20 (a check, not the server): ledger_money"
+ ]
+}

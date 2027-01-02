@@ -69,3 +69,21 @@ Also said, without a line: how many times the gate closed for a second book and 
 
 - **2027-01-02, the kit of arm C.** 8 sessions, 91 minutes, 0.79 dollars. The gate closed five times: for what nobody would show to a client (4), for the checks on an empty database (2), never for a second book and never because the ledger did not add up. Its tables of its own have no table of payments.
 - **2027-01-02, the conductor ended at the sixth heap, and a change was made to the gate while the arm was being built.** The kit's first session named `playwright` in `package.json` and its `checks/enter.mjs` imports it. Each later session begins with the dependencies of the shared folder, which does not have that package, and installs it if its builder runs `npm install`. The sixth builder did not. The gate imports `checks/enter.mjs` to look at the screens, the import failed, and the failure ended the conductor instead of closing the gate (11 sessions, 97 minutes, 1.07 dollars; 50 of 89 things dealt). The gate now closes with "Nobody can look at the screens" and what the import said, and the builder is sent to mend (commit 09bf873, with its test). The conductor was started again with the same command and folder; what was built was not built again. Arms A and B were built before this change and did not meet the fault. It is one more difference between the arms, said here before any look was answered.
+
+## 7. What was built (written before any look was answered)
+
+| | Arm A (E96) | Arm B (E96) | Arm C |
+| --- | --- | --- | --- |
+| Kit: sessions, minutes, dollars | 6, 56, 0.52 | 5, 66, 0.68 | 8, 91, 0.79 |
+| Kit: times the gate closed | 3 | 2 | 5 |
+| Heaps: sessions, minutes, dollars | 12, 170, 2.01 | 16, 226, 1.74 | 27, 237, 2.35 |
+| Heaps: times the gate closed | 1 | 4 | 12 |
+| Things left by their builders at the first deal, of 89 | 16 | 29 | 34 |
+| Things left at the end, of 89 | 2 | 14 | 20 |
+| Whole arm: dollars, minutes | 2.53, 226 | 2.42, 292 | 3.14, 328 |
+
+- **The gate never closed for a second book, nor because the ledger did not add up**, in the kit or in the heaps (17 closures in all). What the builders did about money is counted by the reader (section 9), not by the gate's silence.
+- **Five of the twelve closures of the heaps were "Nobody can look at the screens"**: the package that the kit's first session named in `package.json` is not in the shared folder of dependencies, and a builder that does not run `npm install` leaves a project whose way in does not load. Each cost a mending session (5 sessions, 0.18 dollars, 29 minutes). It is a fault of the line (the dependencies a project names are not installed for the next session), not of the arm's treatment, and arms A and B did not have it.
+- **The conductor dealt again twice.** The first deal left 34; the second deal (4 heaps) built 13 of them; the third deal (2 heaps of 3) built 1, and the limit of 2.50 dollars was spent before its last heap of one thing.
+- **Five of the 27 sessions of the heaps ended saying that a budget had run out**, after 18 to 70 turns and 3 to 9 cents, with 7 to 10 of their 10 things not built (50 things dealt to them, 43 left: 10, 7, 7, 10 and 9). The tool shows a session the dollars that are left of its ceiling. The first of them had 0.92 of 1.00 dollars left and called it "nearly exhausted"; the other four were in the later deals, with 0.21 to 0.45 dollars left of the arm's limit. In E96 two sessions of arm B's heaps said the same, and none of arm A's. No builder was told what a heap costs (10 to 25 cents).
+- **`LACKS.md` was written** (38 lines). One line is something the ledger lacked and the builder added in the piece (`hand`, `holding`, `caja`, and two tables, for the cash a driver carries). The other lines are things not built or not decided, which is not what the file was asked for.
