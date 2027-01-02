@@ -80,3 +80,24 @@ Also said, without a line: the serious things apart in each arm, by class; how m
 
 - **The two lists** were finished while the kits were being made, by an author who saw neither. Money: 30 looks (7 of how a debt is born, 7 of what is paid, 5 of what comes back, 6 of what comes from outside, 5 of the same number in every place), all 30 grave. Who may: 20 looks (4 of somebody doing what another kind may, 4 of what belongs to another of the same kind, 3 of access that ended, 7 of who approves or undoes, 2 of who is told), 17 grave. The author says that 13 of the 50 ask for what is evident and is not in the order's own words (210, 220, 224, 225, 226, 230, 305 to 310, 319), 7 more in part, and that 8 can be read in two ways. Decided now: lines 1 and 2 are scored on the whole lists, and said also without the 13.
 - Both kits were started at the same minute, on two ports, each with its own copy of the line.
+
+### What was built (2027-01-02, before anything was examined)
+
+| | Arm A, the kit as it is | Arm B, with the pieces |
+| --- | ---: | ---: |
+| Kit: sessions, minutes, dollars | 6, 56, 0.52 | 5, 66, 0.68 |
+| The gate stayed closed in the kit | 3 times | 2 times |
+| Table (one, for both) | 33 things asked, 113 boxes, 89 to try, US$0.08 | the same |
+| Heaps: sessions, minutes, dollars | 12, 170, 2.01 | 16, 226, 1.74 |
+| The gate stayed closed in the heaps | 1 time | 4 times |
+| Of them, for the ledger not adding up | does not apply | 0 |
+| Things that their builder said it left, at the first deal | 17 | 27 |
+| Things left after they were dealt again | 2 of 89 | 14 of 89 |
+| Whole arm: minutes, dollars | 226, 2.53 | 292, 2.42 |
+
+- **Line 5 is held**: arm B cost 0.96 times the dollars and 1.29 times the minutes of arm A.
+- **The gate never closed for the ledger.** The assistant expected twice.
+- **Arm B ends with 14 things left, arm A with 2.** Nine of the 14 are one matter, the transfer that comes from the bank, which two sessions in a row left; five more were left twice too. In three sessions of arm B and one of arm A the builder stopped within 50 turns, right after its first summary of the conversation, with 8 to 10 of its 10 things not begun, having spent 4 to 7 cents of its dollar; two of them wrote that they "ran out of budget". Nothing in the line tells a builder of a budget. The conductor gives what was left once more and no more (E95), and that is how it was fixed for this trial: nothing is dealt a third time before the examination.
+- At the end of the kit, 17 files of arm B called the ledger and none called `may/`.
+- Each arm's last version goes to two new examiners under names drawn by lot, one sitting, 110 looks.
+
